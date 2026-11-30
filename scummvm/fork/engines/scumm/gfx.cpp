@@ -1712,7 +1712,8 @@ void ScummEngine::renderHDComposite() {
 		if (!hdStateFile)
 			hdStateFile = fopen("hd_state.log", "a");
 		if (hdStateFile) {
-			fprintf(hdStateFile, "FRAMESTATE mx=%d my=%d userPut=%d inv=%d verb=%dx%d\n",
+			fprintf(hdStateFile, "FRAMESTATE t=%u mx=%d my=%d userPut=%d inv=%d verb=%dx%d\n",
+			        g_system->getMillis(),
 			        _mouse.x, _mouse.y, (int)_userPut, _hdVerbSurface.w > 0 ? 1 : 0,
 			        _hdVerbSurface.w, _hdVerbSurface.h);
 			fflush(hdStateFile);
@@ -2523,21 +2524,27 @@ int step2_fgPixels = 0;
 			// ── HD wait cursor (hourglass) during room-enter loading ──
 			// The original game shows an hourglass while loading; we show
 			// the HD wait icon (obj 257 = 0003_system-wait-icon, room 3)
-			// as the OS cursor during the prewarm decode. The SDL cursor
-			// is an overlay, so it stays visible live while the frame is
-			// being composited; the next frame's setCursorFromImg
-			// restores the normal cursor automatically.
+			// as the OS cursor during the prewarm decode.
+			// Die Vorladung darunter blockiert. Deshalb wird die Sanduhr vorher
+			// gesetzt und das Bild sofort ausgegeben; erst nach der Vorladung wird
+			// der vorher geltende Cursor wiederhergestellt. Frueher hing das am
+			// naechsten setCursorFromImg — das kommt nach einem Raumwechsel oft
+			// nicht, dann blieb die Sanduhr stehen (Issue #32).
+			bool hdWaitShown = false;
+			const bool hdGameWantsWait = (_hdCursorObject == 257);
 			{
 				const Graphics::Surface *waitSurf = _hdObjectManager->getObjectSurface(257, 3, 0);
 				if (waitSurf && waitSurf->getPixels()) {
-					int cw = MAX(1, waitSurf->w / 4), ch = MAX(1, waitSurf->h / 4);
-					Graphics::Surface scaled;
-					scaled.create(cw, ch, waitSurf->format);
-					for (int y = 0; y < ch; y++)
-						for (int x = 0; x < cw; x++)
-							*(uint32 *)scaled.getBasePtr(x, y) = *(const uint32 *)waitSurf->getBasePtr(x * 4, y * 4);
-					CursorMan.replaceCursor(scaled, cw / 2, ch / 2, 0, true);
-					scaled.free();
+					// Das HD-Symbol ist bereits 320x224. dontScale haelt es in dieser
+					// Groesse; die frueher hier benutzte 1/4-Fassung (80x56) war viermal
+					// kleiner als jeder andere Cursor und erschien als Punkte/Streifen.
+					CursorMan.replaceCursor(*waitSurf, waitSurf->w / 2, waitSurf->h / 2, 0, true);
+					hdWaitShown = true;
+					hdPrintf("WAITCURSOR an frame=%d room=%d t=%u sz=%dx%d",
+					         _hdFrameCount, _currentRoom, g_system->getMillis(), waitSurf->w, waitSurf->h);
+					// Sofort ausgeben, damit die Sanduhr waehrend der blockierenden
+					// Vorladung auf dem Schirm steht und nicht erst danach.
+					_system->updateScreen();
 				}
 			}
 
@@ -2615,6 +2622,22 @@ int step2_fgPixels = 0;
 				hdPrintf("PREWARM: room %d — %d objects, %d costume frames cached", _currentRoom, prewarmObjs, prewarmCostumes);
 			if (hdEntryPrewarmStart != 0)
 				hdEntryPrewarmMs = g_system->getMillis() - hdEntryPrewarmStart;
+			// Sanduhr beenden: das Spiel hat vor dem Laden bereits seinen normalen
+			// Cursor gesetzt (in COMI img=105). Den hier wiederherstellen, statt auf
+			// einen spaeteren setCursorFromImg zu hoffen (Issue #32).
+			if (hdWaitShown) {
+				if (hdGameWantsWait) {
+					// Das Spiel hat 257 selbst gesetzt und noch nicht ersetzt. Dann bleibt
+					// unsere 320x224-Fassung als Cursor stehen (nicht die 4x vergroesserte
+					// 8-Bit-Fassung); der HD-Pfad zeichnet sie nicht ein zweites Mal.
+					_hdCursorObject = 0;
+					_hdCursorRoom = 0;
+				} else {
+					updateCursor();
+				}
+				hdPrintf("WAITCURSOR aus frame=%d room=%d t=%u bleibt=%d", _hdFrameCount, _currentRoom,
+				         g_system->getMillis(), hdGameWantsWait ? 1 : 0);
+			}
 		}
 	// ── Inventory Active Detection ──────────────────────────
 		// Uses cursor (obj=105) visibility in the 8-bit composite:
@@ -4305,6 +4328,12 @@ int step2_fgPixels = 0;
 		_hdCursorObject = 0;
 		_hdCursorRoom = 0;
 	}
+
+	// Der Backend-Cursor wird vor dieser Komposition in die Bildflaeche gemalt und hier
+	// ueberschrieben. Deshalb wird er hier mitgezeichnet; sonst fehlt er im fertigen Bild
+	// oder bleibt als Rest der vorigen Szene stehen (Issue #35).
+	if (_hdCursorObject == 0 && _hdComposite.getPixels())
+		hdDrawCursorInto(&_hdComposite, _hdScale, _mouse.x, _mouse.y);
 
 	// Vor dem Blanken pruefen, ob es fuer das Cursorobjekt in diesem Raum eine Flaeche gibt.
 	// Fehlte sie, blieb der Systemcursor geblankt stehen und das Symbol war weg (Issue #35).

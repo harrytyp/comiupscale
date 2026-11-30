@@ -2562,9 +2562,21 @@ void SurfaceSdlGraphicsManager::undrawMouse() {
 }
 
 void SurfaceSdlGraphicsManager::drawMouse() {
+	static int hdCursorBlits = 0;
 	if (!_cursorVisible || !_mouseSurface || !_mouseCurState.w || !_mouseCurState.h) {
 		return;
 	}
+	// Kennung des tatsaechlich gezeichneten Cursorbildes. Nur damit laesst sich belegen,
+	// welches Bild (Sanduhr oder Pfeil) in einem Bild auf dem Schirm liegt (Issue #32).
+	uint32 hdCursorHash = 2166136261u;
+	const byte *hdCursorPixels = (const byte *)_mouseSurface->pixels;
+	const int hdCursorBytes = _mouseSurface->pitch * _mouseSurface->h;
+	for (int i = 0; i < hdCursorBytes; i++) {
+		hdCursorHash ^= hdCursorPixels[i];
+		hdCursorHash *= 16777619u;
+	}
+	warning("CURSORBLIT %d t=%u w=%u h=%u hash=%08x", ++hdCursorBlits, g_system->getMillis(),
+	        _mouseCurState.w, _mouseCurState.h, hdCursorHash);
 
 	SDL_Rect dst;
 

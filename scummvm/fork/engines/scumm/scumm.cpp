@@ -3525,6 +3525,14 @@ void ScummEngine::scummLoop(int delta) {
 			else if (ConfMan.hasKey("jev_cmd_fifo"))
 				jevPath = ConfMan.get("jev_cmd_fifo");
 			jevFifoFd = jevPath.empty() ? -1 : open(jevPath.c_str(), O_RDONLY | O_NONBLOCK);
+		if (const char *hdGive = getenv("HD_GIVE_ITEM")) {
+			static bool gegeben = false;
+			if (!gegeben && atoi(hdGive) > 0) {
+				gegeben = true;
+				addObjectToInventory(atoi(hdGive), _currentRoom);
+				warning("HD_GIVE_ITEM: Objekt %s ins Inventar gelegt", hdGive);
+			}
+		}
 			warning("JEV HARNESS: init v=%d hasKey=%d fd=%d path=%s", _game.version,
 			        ConfMan.hasKey("jev_cmd_fifo") ? 1 : 0, jevFifoFd, jevPath.c_str());
 		}
@@ -3556,6 +3564,16 @@ void ScummEngine::scummLoop(int delta) {
 						_jevMouseX = jx;
 						_jevMouseY = jy;
 						warning("JEV HARNESS: LEFT_CLICK %d %d", jx, jy);
+					} else if (jevPrefix(jp, "room")) {
+						jp += 5;
+						const int ziel = jevInt(jp);
+						if (ziel > 0) {
+							_actors[VAR(VAR_EGO)]->_room = ziel;
+							_sound->stopAllSounds();
+							startScene(ziel, nullptr, 0);
+							_fullRedraw = true;
+							warning("JEV HARNESS: ROOM %d", ziel);
+						}
 					} else if (jevPrefix(jp, "rclick")) {
 						jp += 6;
 						int jx = jevInt(jp), jy = jevInt(jp);
