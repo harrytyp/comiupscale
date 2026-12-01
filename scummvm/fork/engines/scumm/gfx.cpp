@@ -1347,9 +1347,12 @@ void ScummEngine::redrawBGStrip(int start, int num) {
 static void hdDrawCursorInto(Graphics::Surface *surf, int k, int mx, int my) {
 	const byte *px = nullptr, *mask = nullptr, *pal = nullptr;
 	int cw = 0, ch = 0, hsx = 0, hsy = 0, key = -1, pstart = 0, pcount = 0, bpp = 1;
-	if (!CursorMan.getCursorData(&px, &mask, &pal, &cw, &ch, &hsx, &hsy, &key, &pstart, &pcount, &bpp))
-		{ static int miss = 0; if (++miss % 30 == 1) warning("CURSORDUMP: kein Cursor (%d. Aufruf)", miss); }
+	if (!CursorMan.getCursorData(&px, &mask, &pal, &cw, &ch, &hsx, &hsy, &key, &pstart, &pcount, &bpp)) {
+		static int miss = 0;
+		if (++miss % 30 == 1)
+			warning("CURSORDUMP: kein Cursor (%d. Aufruf)", miss);
 		return;
+	}
 	{ static int hit = 0; if (++hit % 30 == 1) warning("CURSORDUMP: da w=%d h=%d bpp=%d pal=%d vis=%d", cw, ch, bpp, pal ? 1 : 0, (int)CursorMan.isVisible()); }
 	if (!px || !cw || !ch)
 		return;
