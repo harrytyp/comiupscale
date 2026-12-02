@@ -4190,7 +4190,7 @@ int step2_fgPixels = 0;
 
 	// Step 2.7: Render HD font characters recorded during 8-bit drawing
 	int step27_drawn = 0;
-	if (_hdFontManager && _hdFontManager->isEnabled() && !_hdFontChars.empty()) {
+	if (_hdFontManager && _hdFontManager->isEnabled() && _hdFontGlyphs > 0) {
 		for (Common::List<HdFontChar>::iterator fi = _hdFontChars.begin(); fi != _hdFontChars.end(); ++fi) {
 			int hdX = fi->x * hdW / MAX(1, visW);
 			int hdY = fi->y * hdH / MAX(1, visH);
@@ -4203,40 +4203,23 @@ int step2_fgPixels = 0;
 				tG = _currentPalette[fi->col * 3 + 1];
 				tB = _currentPalette[fi->col * 3 + 2];
 			}
-			// Nur zeichnen, wenn an der Stelle im 8-Bit-Bild noch Text steht. Die Liste wird
-			// beim 8-Bit-Zeichnen gefuellt; bleiben Eintraege stehen (Raum 87: der Titeltext
-			// aus dem Titelbild), erscheint HD-Text, den das Original nicht zeigt.
-			if (_hdCleanValid && _hdCurrentRoom == _currentRoom) {
-				bool hatText = false;
-				for (int dy = 0; dy < 8 && !hatText; dy++) {
-					const int yy = fi->y + dy;
-					if (yy < 0 || yy >= visH)
-						continue;
-					const uint8 *vrow = (const uint8 *)vs->getBasePtr(sdX, yy + sdTop);
-					const uint8 *crow = (const uint8 *)_hdCleanBackground.getBasePtr(0, yy);
-					for (int dx = 0; dx < 8; dx++) {
-						const int xx = fi->x + dx;
-						if (xx < 0 || xx >= visX)
-							continue;
-						if (!_hdCleanValid[yy * visW + xx])
-							continue;
-						if (vrow[xx] != crow[xx]) {
-							hatText = true;
-							break;
-						}
-					}
-				}
-				if (!hatText)
-					continue;
-			}
+			// Issue #36: The font hook counts every glyph it really drew in this
+			// frame (_hdFontGlyphs) and stamps it with _hdFrameCount. Trust that
+			// record instead of probing the 8-bit buffer: the Nut hook skips the
+			// 8-bit draw, so the old hatText probe always saw a clean background
+			// and discarded the HD glyph. Stale entries from an earlier frame
+			// (e.g. a former title text) are rejected by the frame stamp.
+			if (fi->frame != _hdFrameCount)
+				continue;
 
 			if (_hdFontManager->drawChar(fi->fontSlot, fi->chr, _hdComposite, hdX, hdY, tR, tG, tB))
 				step27_drawn++;
 		}
 		if (_hdFrameCount % 30 == 0)
-			hdPrintf("step2.7 fonts: chars=%d drawn=%d fontMgr=%d",
-				(int)_hdFontChars.size(), step27_drawn, _hdFontManager->isEnabled());
+			hdPrintf("step2.7 fonts: chars=%d glyphs=%d drawn=%d fontMgr=%d",
+				(int)_hdFontChars.size(), _hdFontGlyphs, step27_drawn, _hdFontManager->isEnabled());
 		_hdFontChars.clear();
+		_hdFontGlyphs = 0;
 	}
 
 	if (hdDumpNow())

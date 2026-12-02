@@ -1388,7 +1388,9 @@ void CharsetRendererClassic::drawChar(int chr, Graphics::Surface &s, int x, int 
 			fc.fontSlot = _curId;
 			fc.x = x;
 			fc.y = y;
+			fc.frame = _vm->_hdFrameCount;
 			_vm->_hdFontChars.push_back(fc);
+			_vm->_hdFontGlyphs++;
 		}
 	}
 
@@ -2154,7 +2156,9 @@ int CharsetRendererNut::drawCharV7(byte *buffer, Common::Rect &clipRect, int x, 
 			fc.x = x;
 			fc.y = y;
 			fc.col = col;
+			fc.frame = _vm->_hdFrameCount;
 			_vm->_hdFontChars.push_back(fc);
+			_vm->_hdFontGlyphs++;
 
 			// Issue #17: the HD glyph (drawn in Step 2.7) REPLACES the
 			// 8-bit text. Skip the 8-bit draw so the two don't double up

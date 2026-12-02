@@ -571,8 +571,10 @@ public:
 		int fontSlot;
 		int x, y;
 		int col;   // text color palette index (for HD glyph tinting)
+		int frame; // Issue #36: frame in which the font hook recorded this glyph
 	};
 	Common::List<HdFontChar> _hdFontChars;
+	int _hdFontGlyphs = 0; // Issue #36: glyphs recorded by the font hook this frame
 	int _hdScale = 1;
 	Graphics::Surface _hdBackgroundSurface;
 	Graphics::Surface _hdComposite;
