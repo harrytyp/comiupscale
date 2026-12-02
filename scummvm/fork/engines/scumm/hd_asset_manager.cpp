@@ -146,7 +146,10 @@ bool HDAssetManager::loadBackground(int room, Graphics::Surface &surf) {
 		// because ScummVM's fillRect etc. don't support 3 bytes/pixel.
 		if (pngSurf->format.bytesPerPixel == 3) {
 				warning("HDAssetManager: Converting 24-bit PNG to 32-bit RGBA");
-			Graphics::PixelFormat dstFmt(4, 8, 8, 8, 8, 24, 16, 8, 0); // 32-bit RGBA
+			// Die Bytes werden unten als R,G,B,A geschrieben. Der deklarierte PixelFormat
+			// muss dazu passen (endian-aware RGBA32); vorher stand hier (r=24 a=0), also
+			// ABGR-Metadaten auf RGBA-Bytes - genau die Kanalverschiebung aus Issue #38.
+			Graphics::PixelFormat dstFmt = Graphics::PixelFormat::createFormatRGBA32();
 			surf.create(pngSurf->w, pngSurf->h, dstFmt);
 			// Manual pixel conversion: RGB24 → RGBA32 (alpha = 255)
 			for (int y = 0; y < pngSurf->h; ++y) {
