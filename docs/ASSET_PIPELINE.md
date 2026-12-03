@@ -1,41 +1,59 @@
-# Asset-Pipeline: Stand je Plattform
+# Asset pipeline: one pipeline, configurable
 
-Diese Datei ist die Checkliste für „from source" bei den Assets. Sie beschreibt, was ein Lauf
-braucht und was davon tatsächlich belegt ist. Eine Zeile ohne Beleg ist keine Zusage.
+This document is binding. It describes the only supported way to produce the HD pack.
 
-## Was erzeugt wird
+## The rule
 
-| Artefakt | Erzeugt von | Ergebnis |
-|---|---|---|
-| Hintergründe | `scripts/extract_all_raw.py` + Upscaler | `hd/backgrounds/*.png` |
-| Objekte | dieselbe Extraktion, `upscale_objects.sh` | `hd/objects/*.png` |
-| Layer | `fix_mask_alpha.py --layer` | `hd/objects_layers/*.png` |
-| Kostüme | RealESRGAN-Batch | `hd/costumes/*.png` |
-| Fonts | `scripts/` Font-Pipeline | `hd/fonts/` |
-| Pack-Manifest | `scripts/pack_manifest.py` | `hd/hd.json` |
-| Videos | **nicht im Repo** | `hd/videos/<SAN>.mp4` |
-| Musik | **nicht im Repo** | `hd/audio/*.wav` |
+There is exactly **one** pipeline. It starts at `setup.sh` / `python setup.py`, its steps live in
+`setup_wizard/pipeline.py`, and everything it does is configured in `setup_wizard/config.yaml`.
+Variants are configuration, not separate scripts.
 
-Videos und Musik haben keinen Erzeugungsschritt. Sie werden abgelegt, und der Fork findet sie über
-den SAN-Basisnamen beziehungsweise den Mixer-Pfad. Wer sie „from source" will, braucht eine
-dokumentierte Quelle und einen Konvertierungsschritt; beides existiert heute nicht.
+Consequences:
 
-## Voraussetzungen je Plattform
+- No second entry point that produces pack content. `scripts/full_pipeline.sh`, `scripts/export_all.sh`
+  and any other script that builds assets on its own are not a supported path and must not grow.
+- A helper script is allowed only as an internal function called by a pipeline step. If someone can
+  run it instead of the pipeline and get a pack, it is a second pipeline and does not belong here.
+- Every new option (upscaler model, alpha handling, tile size, GPU, output format) is a key in
+  `config.yaml`, asked for by the wizard, and executed by `pipeline.py`.
+- The same entry point also installs and starts the game and fetches pre-built assets, so a user
+  never has to know which script to call. See #40.
 
-| Baustein | Linux | macOS | Windows |
-|---|---|---|---|
-| Python 3 + numpy, Pillow, opencv | belegt | nicht geprüft | nicht geprüft |
-| `parse`, `deal` (NUTcracker) | belegt | nicht geprüft | nicht geprüft |
-| RealESRGAN (ncnn-vulkan) | belegt, Linux-Binary | nicht geprüft | Windows-Binary im Repo-Pfad erwartet |
-| Vulkan-Treiber | vorhanden | nicht geprüft | nicht geprüft |
-| bash-Skripte | belegt | nicht geprüft | nur unter MSYS2 denkbar |
+## Modes
 
-## Was als Nächstes zu tun ist
+| Mode | What happens |
+|---|---|
+| `express` | Download pre-built assets, no extraction, no upscaling |
+| `full` | Extract from the game files and upscale everything locally |
+| `bring-your-own` | User supplies HD PNGs, extract and upscale are skipped |
 
-1. `scripts/extract_all_raw.py` auf macOS und Windows/MSYS2 ausführen und Fehler beheben.
-2. Prüfen, ob RealESRGAN auf beiden Plattformen startet und dieselben Ergebnisse liefert
-   (Stichprobe: gleiche Datei, gleicher Hash).
-3. Die bash-Skripte unter MSYS2 lauffähig machen oder durch Python ersetzen.
-4. Ergebnis in die CI aufnehmen, damit ein Plattformbruch auffällt statt gemeldet zu werden.
+## Steps
 
-Erst wenn 1 bis 3 belegt sind, darf „Assets from source auf allen Plattformen" irgendwo stehen.
+| Step in `pipeline.py` | Produces |
+|---|---|
+| `step_detect` | system check, tool paths |
+| `step_find_game` | game files located and validated |
+| `step_extract` | 1x PNGs from COMI.LA0/1/2 (`hd/.work/extract`) |
+| `step_upscale` | 4x textures via the configured model (`hd/backgrounds`, `hd/objects`, `hd/costumes`, `hd/fonts`) |
+| `step_alpha` | alpha mask treatment, edge handling per `alpha.*` config |
+| `step_deploy` | files placed where the fork expects them |
+| `step_manifest` | `hd/hd.json` |
+| `step_assets_download` | pre-built packs for `express` |
+| `step_videos` | cutscene videos, or a clear message that they are not included |
+| `step_packcheck` | pack completeness and checksums |
+| `step_summary` | what was produced, where, with which settings |
+
+## Configuration keys that matter
+
+- `upscale.model`, `upscale.tile_size`, `upscale.gpu`: upscaler choice, no code change needed.
+- `alpha.filter`: how the alpha channel is resized.
+- `alpha.edge`: how the colour under transparent pixels is treated before upscaling. The measured
+  best option is `bleed` (fill edge colour outward, alpha untouched), see #43. Default stays what
+  the shipped pack used until the candidate pack is verified on all 982 object textures.
+- `scummvm.source`: build the fork or download a binary.
+
+## What is still open
+
+Videos and music have no generation step; they are placed, not built. Whoever wants
+"assets from source" on every platform has to add them as steps here, not as a side script.
+macOS and Windows/MSYS2 are untested for extraction and upscaling.
