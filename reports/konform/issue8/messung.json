@@ -1,0 +1,48 @@
+{
+  "frames": [
+    {
+      "frame": 10,
+      "hd_new": {
+        "n": 4088,
+        "mean": 139.17,
+        "median": 146.83,
+        "mad": 33.04,
+        "bg_mean": 176.31,
+        "ratio_mean": 0.789,
+        "ratio_median": 0.75,
+        "darker20": 2339
+      },
+      "hd_old": {
+        "n": 4088,
+        "mean": 145.58,
+        "median": 148.03,
+        "mad": 39.77,
+        "bg_mean": 176.31,
+        "ratio_mean": 0.826,
+        "ratio_median": 0.963,
+        "darker20": 1843
+      },
+      "ab": {
+        "changed": 1108,
+        "new_ratio": 0.732,
+        "old_ratio": 0.869
+      },
+      "bit8": {
+        "shadow_mean": 140.53,
+        "ground_mean": 178.57,
+        "ratio": 0.787,
+        "mad": 32.55
+      }
+    }
+  ],
+  "aggregat": {
+    "n_frames": 1,
+    "hd_new_ratio": 0.789,
+    "hd_old_ratio": 0.826,
+    "bit8_ratio": 0.787,
+    "hd_new_mad": 33.04,
+    "ab_changed": 1108.0,
+    "ab_new_ratio": 0.732,
+    "ab_old_ratio": 0.869
+  }
+}
