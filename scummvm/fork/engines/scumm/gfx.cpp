@@ -1834,6 +1834,16 @@ void ScummEngine::renderHDComposite() {
 	}
 	VirtScreen *vs = &_virtscr[kMainVirtScreen];
 
+	// Issue #37: Das Inventarbrett (Objekt 114) wird nicht mehr im fruehen
+	// Objektschritt gezeichnet. Dort konnte es von spaeter gezeichneten
+	// Raumobjekten uebermalt werden und war im Sprunglauf nur als 8-Bit-Ebene
+	// vorhanden. Stattdessen wird die HD-Textur gemerkt und nach Schritt 2.6b
+	// (also nach Raumobjekten, Kostuemen und 8-Bit-UI) als oberste Ebene
+	// komponiert. Schritt 2.8b zeichnet danach die Inventarsymbole darauf.
+	const Graphics::Surface *hdInvBoardSurf = nullptr;
+	int hdInvBoardX = 0, hdInvBoardY = 0;
+	bool hdInvBoardDeferred = false;
+
 	// COMI V8 uses the Verb system (drawVerbBitmap) for inventory rendering.
 	// _hdVerbSurfaceValid is the native "inventory open" signal.
 	// Step 2.8 composites _hdVerbSurface for large overlays.
@@ -2893,6 +2903,27 @@ int step2_fgPixels = 0;
 							}
 						}
 					}
+				}
+
+				// Issue #37: Das Inventarbrett selbst nie frueh zeichnen. Ist es
+				// sichtbar (deutlich mehr als ein Viertel seiner Flaeche im 8-Bit-Bild),
+				// wird die HD-Textur fuer den spaeten Overlay-Schritt gemerkt; sonst
+				// bleibt es wie bisher unsichtbar. Der 8-Bit-Anteil (Schritt 2.6b)
+				// wird spaeter vollstaendig vom HD-Brett ueberdeckt.
+				if (od.obj_nr == 114 && od.fl_object_index != 0) {
+					if (sw > 0 && sh > 0 && visiblePixels > sw * sh / 4) {
+						hdInvBoardSurf = hdObjSurfPtr;
+						// Das Inventarbrett steht in Bildschirmkoordinaten. Der
+						// generische Objektpfad zieht die Kamera ab (in Raum 25
+						// xstart=344 -> hdX=-1376); fuer das Brett gilt (0,0),
+						// solange die Blast-Queue keine Bildschirmposition liefert.
+						hdInvBoardX = (blastX >= 0) ? (int)hdX : 0;
+						hdInvBoardY = (blastY >= 0) ? (int)hdY : 0;
+						hdInvBoardDeferred = true;
+					} else {
+						step25_culled++;
+					}
+					continue;
 				}
 
 				// Determine threshold: for FLOBJs use 2% of object area,
@@ -4256,6 +4287,34 @@ int step2_fgPixels = 0;
 
 		if (_hdFrameCount % 30 == 0)
 			hdPrintf("step2.6b ui-overlay: pixels=%d (optimized: 8-bit scan)", step26b_count);
+	}
+	// Issue #37: Inventarbrett als HD-Ebene nach Raumobjekten, Kostuemen und
+	// 8-Bit-UI. Damit liegt es deckend ueber dem Raum (auch in Sprunglaeufen,
+	// in denen die 8-Bit-Erkennung das Brett als geschlossen ansah) und kann
+	// nicht mehr von einem spaeter gezeichneten HD-Raumobjekt uebermalt werden.
+	if (hdInvBoardDeferred && hdInvBoardSurf) {
+		const int bw = MIN<int>((int)hdInvBoardSurf->w, (int)hdW - hdInvBoardX);
+		const int bh = MIN<int>((int)hdInvBoardSurf->h, (int)hdH - hdInvBoardY);
+		const int bx0 = MAX<int>(0, hdInvBoardX), by0 = MAX<int>(0, hdInvBoardY);
+		const int bx1 = MIN<int>((int)hdW, hdInvBoardX + bw);
+		const int by1 = MIN<int>((int)hdH, hdInvBoardY + bh);
+		int drawn = 0;
+		for (int my = by0; my < by1; my++) {
+			const uint32 *srcRow = (const uint32 *)hdInvBoardSurf->getBasePtr(hdInvBoardX >= 0 ? 0 : -hdInvBoardX, my - hdInvBoardY);
+			uint32 *dstRow = (uint32 *)_hdComposite.getBasePtr(0, my);
+			for (int mx = bx0; mx < bx1; mx++) {
+				const uint32 pix = srcRow[mx - hdInvBoardX];
+				if (((pix >> 24) & 0xFF) >= 128) {
+					dstRow[mx] = pix;
+					drawn++;
+				}
+			}
+		}
+		_hdInventoryOpen = true;
+		if (_hdFrameCount % 30 == 0)
+			hdPrintf("step2.6c inv-board: deferred=1 pos=(%d,%d) surf=%dx%d drawn=%d",
+			         hdInvBoardX, hdInvBoardY, (int)hdInvBoardSurf->w, (int)hdInvBoardSurf->h, drawn);
+		hdInvBoardDeferred = false;
 	}
 	// Alpha mask persists across frames (pool-reuse in _hdAlphaMask)
 
