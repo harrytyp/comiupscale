@@ -200,6 +200,45 @@ def step_alpha(cfg, progress):
     return True
 
 
+def step_alpha_bleed(cfg, progress):
+    """Fill colour below transparent object pixels before the upscale (alpha.edge)."""
+    if not cfg["alpha"].get("enabled", True):
+        ui.info("Alpha fixup disabled — skipping alpha bleed")
+        return False
+    if cfg["alpha"].get("edge", "filter") != "bleed":
+        ui.info("Alpha edge mode 'filter' — using existing alpha fixup")
+        return False
+    if cfg["mode"] in ("express", "bring-your-own"):
+        ui.info(f"{cfg['mode']} mode — skipping alpha bleed")
+        return False
+
+    source = _p("assets", "extracted", "COMI", "IMAGES", "objects")
+    reference = _p("hd", "objects")
+    if not os.path.isdir(reference):
+        reference = _p("game", "hd", "objects")
+    output = _p("assets", "upscaled", "objects_bleed")
+    if not os.path.isdir(source) or not os.path.isdir(reference):
+        ui.warn("Alpha bleed skipped — missing 1x objects or 4x alpha reference")
+        return False
+
+    from setup_wizard import alpha_bleed
+
+    task = progress.add_task("  Alpha bleed + upscale (objects)...", total=100)
+
+    def report(done, total, name):
+        progress.update(task, completed=int(done * 100 / max(total, 1)))
+
+    ui.info("Filling colour below alpha 0, upscaling RGB, carrying alpha separately...")
+    stats = alpha_bleed.upscale_objects(
+        source, reference, output,
+        alpha_interp="bilinear", workers=2, progress=report)
+    progress.update(task, completed=100)
+    ui.success(
+        f"Alpha bleed: {stats['written']} written, {stats['skipped']} skipped, "
+        f"{stats['alpha_diff']} alpha pixels differ")
+    return True
+
+
 def step_deploy(cfg, progress):
     """Copy upscaled assets to the ScummVM HD directory."""
     task = progress.add_task("  Deploying HD assets...", total=1)
@@ -219,6 +258,17 @@ def step_deploy(cfg, progress):
                     cwd=ROOT, capture_output=True, timeout=600
                 )
                 ui.success(f"{label} deployed")
+
+    if cfg["alpha"].get("edge", "filter") == "bleed":
+        bleed_src = _p("assets", "upscaled", "objects_bleed")
+        bleed_dst = _p("game", "hd", "objects")
+        if os.path.isdir(bleed_src):
+            os.makedirs(bleed_dst, exist_ok=True)
+            for f in os.listdir(bleed_src):
+                if f.endswith(".png"):
+                    shutil.copy2(os.path.join(bleed_src, f),
+                                 os.path.join(bleed_dst, f))
+            ui.success("Bleed objects deployed")
 
     # Also copy backgrounds if they exist at root level
     hd_root = _p("game", "hd")
@@ -365,6 +415,7 @@ PIPELINE_STEPS = [
     ("🎨  Upscaling",              step_upscale),
     ("🎬  Videos",                 step_videos),
     ("✨  Alpha Fixup",            step_alpha),
+    ("🩸  Alpha Bleed",            step_alpha_bleed),
     ("📋  Deploy",                 step_deploy),
     ("📝  Manifest",               step_manifest),
     ("📦  Pack Check",            step_packcheck),

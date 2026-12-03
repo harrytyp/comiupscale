@@ -66,6 +66,14 @@ def wizard_mode(cfg):
         filt = "lanczos"
     cfg.setdefault("alpha", {})["filter"] = filt
 
+    ui.info("Controls how the colour below transparent pixels is handled:")
+    ui.info("  filter → Existing mask fixup (default)")
+    ui.info("  bleed  → Fill colour below alpha 0 before upscale")
+    edge = ui.ask("Edge", default=cfg.get("alpha", {}).get("edge", "filter"))
+    if edge not in {"filter", "bleed"}:
+        edge = "filter"
+    cfg.setdefault("alpha", {})["edge"] = edge
+
     # ── Upscale model ──
     if mode == "full":
         ui.section("Upscale Model")
@@ -94,11 +102,14 @@ def main():
     )
     ap.add_argument("--mode", choices=["express", "full", "bring-your-own"],
                     help="Skip wizard, set mode directly")
-    ap.add_argument("--config-only", action="store_true",
+    ap.add_argument("--config-only", "--configure-only", dest="config_only",
+                    action="store_true",
                     help="Configure and save, but don't run the pipeline")
     ap.add_argument("--game", help="Path to Monkey Island 3 game folder")
     ap.add_argument("--alpha-filter", choices=["lanczos", "bilinear", "nearest"],
                     help="Alpha mask resize filter")
+    ap.add_argument("--alpha-edge", choices=["filter", "bleed"],
+                    help="Alpha edge mode: existing filter or pre-upscale bleed")
     ap.add_argument("--model", help="RealESRGAN model name")
     ap.add_argument("--gpu", default="auto", help="GPU device ID")
     ap.add_argument("--version", action="store_true", help="Show version")
@@ -119,6 +130,8 @@ def main():
         cfg["game"]["path"] = os.path.abspath(args.game)
     if args.alpha_filter:
         cfg["alpha"]["filter"] = args.alpha_filter
+    if args.alpha_edge:
+        cfg["alpha"]["edge"] = args.alpha_edge
     if args.model:
         cfg["upscale"]["model"] = args.model
     if args.gpu:
