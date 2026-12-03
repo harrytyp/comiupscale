@@ -928,7 +928,7 @@ void hdFillAlphaHoles(Graphics::Surface &s, int passes) {
 bool HdCostumeManager::loadCostume(int akosId, int frame, Graphics::Surface &dest,
                                    const Graphics::Surface **cachedOut,
                                    const uint16 **rowFirstOut, const uint16 **rowLastOut,
-                                   int *spanRowsOut) {
+                                   int *spanRowsOut, const char *caller) {
 	if (rowFirstOut)
 		*rowFirstOut = nullptr;
 	if (rowLastOut)
@@ -938,6 +938,8 @@ bool HdCostumeManager::loadCostume(int akosId, int frame, Graphics::Surface &des
 	if (!_enabled)
 		return false;
 
+	// Issue #14: Gesamtdauer eines kalten Cel-Ladevorgangs inklusive Nacharbeit und Cache.
+	const uint64 hdCmT0 = hdCmUsNow();
 
 	// Search all available subs for this AKOS ID
 	if (!_akosSubs.contains(akosId))
@@ -1037,6 +1039,10 @@ bool HdCostumeManager::loadCostume(int akosId, int frame, Graphics::Surface &des
 		const uint64 tPrune = hdCmUsNow();
 		pruneCache();
 		s_usPrune += hdCmUsNow() - tPrune;
+		if (_vm)
+			_vm->hdPerfLogf("hdperf: lade kostuem akos=%d frame=%d ms=%llu w=%d h=%d call=%s cache=kalt",
+			              akosId, loadFrame, (unsigned long long)((hdCmUsNow() - hdCmT0) / 1000),
+			              surf.w, surf.h, caller ? caller : "intern");
 		return true;
 	}
 	return false;

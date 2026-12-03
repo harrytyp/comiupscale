@@ -2723,7 +2723,7 @@ int step2_fgPixels = 0;
 							continue;
 						maxCel = MAX(maxCel, cel);
 						if (!_hdCostumeManager->isFrameCached(a->_costume, cel)) {
-							_hdCostumeManager->loadCostume(a->_costume, cel, tmpSurf);
+							_hdCostumeManager->loadCostume(a->_costume, cel, tmpSurf, nullptr, nullptr, nullptr, nullptr, "prewarm-raum");
 							tmpSurf.free();
 							prewarmCostumes++;
 						}
@@ -2750,7 +2750,24 @@ int step2_fgPixels = 0;
 						         a->_costume, n, (int)((hdUsNow() - pfT0) / 1000), pfEntryAsync);
 						prewarmCostumes += n;
 					} else {
-						prewarmCostumes += _hdCostumeManager->preloadCostumeRange(a->_costume, maxCel + 1, maxCel + 8);
+						// Issue #14: statt nur der naechsten 8 Bilder den ganzen
+						// Animationsausschnitt um das aktuelle Cel vorbereiten (8 zurueck,
+						// 48 voraus, gedeckelt). Der Satz laeuft mehrfaeddig ueber
+						// hdPreloadCels; damit dekodiert die erste Animationsrunde nicht
+						// mehr im Renderpfad. Vorher ruckelte Raum 10 bei F=1 mit 119 ms
+						// kalter Cels (akos=45 frame=5 83 ms, akos=35 frame=4 36 ms),
+						// weil diese Bilder knapp ausserhalb des 8-Bild-Vorlaufs lagen.
+						// HD_PF_ROOM_WINDOW=0 stellt fuer die A/B-Messung den alten
+						// 8-Bild-Vorlauf wieder her.
+						const char *pwEnv = getenv("HD_PF_ROOM_WINDOW");
+						const int pwVoraus = pwEnv ? atoi(pwEnv) : 48;
+						if (pwVoraus <= 0) {
+							prewarmCostumes += _hdCostumeManager->preloadCostumeRange(a->_costume, maxCel + 1, maxCel + 8);
+						} else {
+							const int pwFrom = MAX(0, maxCel - 8);
+							const int pwTo = maxCel + pwVoraus;
+							prewarmCostumes += _hdCostumeManager->preloadCostumeRange(a->_costume, pwFrom, pwTo);
+						}
 					}
 				}
 			}
@@ -2904,7 +2921,7 @@ int step2_fgPixels = 0;
 					}
 			}
 
-			const Graphics::Surface *hdObjSurfPtr = _hdObjectManager->getObjectSurface(od.obj_nr, objRoom, objState);
+			const Graphics::Surface *hdObjSurfPtr = _hdObjectManager->getObjectSurface(od.obj_nr, objRoom, objState, "render-raumobj");
 			if (!hdObjSurfPtr) {
 				hdPrintf("MISS obj=%d(%s) room=%d state=%d fl=%d — loadObject failed",
 					od.obj_nr, _hdObjectManager->getObjectName(od.obj_nr).c_str(),
@@ -3405,7 +3422,7 @@ int step2_fgPixels = 0;
 				step25b_skipped++;
 				continue;
 			}
-			const Graphics::Surface *hdObjSurfPtr = _hdObjectManager->getObjectSurface(obj_nr, objRoom, objState);
+			const Graphics::Surface *hdObjSurfPtr = _hdObjectManager->getObjectSurface(obj_nr, objRoom, objState, "render-blast");
 			if (!hdObjSurfPtr) {
 				step25b_skipped++;
 				continue;
@@ -3687,7 +3704,7 @@ int step2_fgPixels = 0;
 			const uint64 s26T0 = hdUsNow();
 			const int s26PxVorher = step26_px;
 			const bool s26Geladen = _hdCostumeManager->loadCostume(a->_costume, cel, hdCostumeScratch, &hdCostumeSurfPtr,
-			                                    &rowFirst, &rowLast, &spanRows);
+			                                    &rowFirst, &rowLast, &spanRows, "render");
 			s26LoadUs += hdUsNow() - s26T0;
 			const uint64 s26T1 = hdUsNow();
 			if (!s26Geladen) {
@@ -5210,7 +5227,7 @@ int step2_fgPixels = 0;
 							pfBudget = false;
 							break;
 						}
-						_hdCostumeManager->loadCostume(a->_costume, cel, tmpSurf);
+						_hdCostumeManager->loadCostume(a->_costume, cel, tmpSurf, nullptr, nullptr, nullptr, nullptr, "prefetch");
 						tmpSurf.free();
 						if (_system->getMillis() - pfStart >= pfSliceMs) {
 							pfBudget = false;
@@ -5276,6 +5293,15 @@ void ScummEngine::hdPrintf(const char* fmt, ...) {
 		buf[prefix + n] = '\n';
 		hdAppendDebugLog(buf, prefix + n + 1);
 	}
+}
+
+void ScummEngine::hdPerfLogf(const char* fmt, ...) {
+	char buf[512];
+	va_list args;
+	va_start(args, fmt);
+	vsnprintf(buf, sizeof(buf), fmt, args);
+	va_end(args);
+	hdPrintf("%s", buf);
 }
 
 void ScummEngine::hdDebugDump() {

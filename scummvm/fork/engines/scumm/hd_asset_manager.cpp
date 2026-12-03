@@ -1,3 +1,5 @@
+#define FORBIDDEN_SYMBOL_ALLOW_ALL
+
 /* ScummVM - Graphic Adventure Engine
  *
  * ScummVM is the legal property of its developers, whose names
@@ -27,7 +29,16 @@
 #include "common/fs.h"
 #include "image/png.h"
 
+#include <chrono>
+
 namespace Scumm {
+
+// Issue #14: Messung des Ladevorgangs. Die Managerschicht kennt den Bildtakt nicht,
+// deshalb steht die Frame-Nummer im Praefix von hdPrintf.
+static inline uint64 hdAmUsNow() {
+	return (uint64)std::chrono::duration_cast<std::chrono::microseconds>(
+	       std::chrono::steady_clock::now().time_since_epoch()).count();
+}
 
 // ── Tracing helper ────────────────────────────────────
 #define HD_TRACE(path, exists) \
@@ -140,6 +151,7 @@ bool HDAssetManager::hasBackground(int room) const {
 }
 
 bool HDAssetManager::loadBackground(int room, Graphics::Surface &surf) {
+	const uint64 hdAmT0 = hdAmUsNow();
 	if (_hdPath.empty())
 		return false;
 
@@ -202,6 +214,9 @@ bool HDAssetManager::loadBackground(int room, Graphics::Surface &surf) {
 			surf.copyFrom(*pngSurf);
 		}
 		png.destroy();
+		if (_vm)
+			_vm->hdPerfLogf("hdperf: lade hintergrund room=%d ms=%llu w=%d h=%d cache=kalt",
+			              room, (unsigned long long)((hdAmUsNow() - hdAmT0) / 1000), surf.w, surf.h);
 		return true;
 	}
 

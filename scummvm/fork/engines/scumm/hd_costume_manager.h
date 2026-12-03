@@ -98,7 +98,7 @@ public:
 	bool loadCostume(int akosId, int frame, Graphics::Surface &dest,
 	                 const Graphics::Surface **cachedOut = nullptr,
 	                 const uint16 **rowFirstOut = nullptr, const uint16 **rowLastOut = nullptr,
-	                 int *spanRowsOut = nullptr);
+	                 int *spanRowsOut = nullptr, const char *caller = nullptr);
 	bool isFrameCached(int akosId, int frame) const;
 	/**
 	 * Liefert je Quellzeile die erste und letzte Spalte mit Deckung.
