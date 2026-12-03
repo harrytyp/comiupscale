@@ -1,0 +1,23 @@
+{
+  "issue": 28,
+  "title": "Water textures flicker",
+  "room": 40,
+  "stand": "2026-12-03, Lane B: Referenz nur nach echter Hintergrundstreifen-Zeichnung erneuern",
+  "findings": [
+    "Raum 44 (statische Kamera): 134 8-Bit-Frames verglichen, Wasser links x=0..79, y=240..479 aendert 285..634 Punkte je Bildpaar mit 10er-Periode; das Wasser ist Akteur-Kostuem 0253 mit 30 HD-Cels, das Komposit trifft die Cels 0,3,6,...,27. Kein Flackern.",
+    "Raum 34 (statische Kamera): 89 8-Bit-Frames, Wasser x=0..64, y=143..479 aendert 347..785 Punkte je Bildpaar mit 10er-Periode; die Aenderung ist Palettenzyklus, der Vordergrundtest meldet dort nach Bild 0 null Punkte. Kein Flackern.",
+    "Ursache der Flacker-Signatur in kamerabewegten Wasserraeumen: redrawBGAreas laeuft bei reiner Kamerabewegung ohne Streifenzeichnung, rief aber hdRefreshCleanBackground unbedingt auf. Gemessen mit HD_TRACE_ANIM vor dem Fix: Raum 41 60 Aufrufe, 51 davon ohne STRIP, dabei 3.499.197 neu aufgenommene Punkte (max 85.594 je Aufruf); Raum 40 52 ohne STRIP, 1.941.854 Punkte (max 51.947).",
+    "Nach dem Fix: Raum 41 60 Aufrufe, 0 mit reason=bg ohne STRIP (3 Aufnahmen: 2 nach Streifen, 1 Selbstheilung nach Szenenwechsel); Raum 40 60 Aufrufe, 0 mit reason=bg ohne STRIP (9 Aufnahmen, alle nach Streifen). Die Vorlage wird also nicht mehr mit Figuren/Animationen des vorherigen Bildes ueberschrieben.",
+    "A/B-Schalter HD_REFRESH_ALWAYS=1 stellt das alte Verhalten wieder her; ohne ihn gilt der Fix. Rauchprobe Raeume 25,40,41,43,44,67: rc=0, HD aktiv, kein Absturz."
+  ],
+  "questions": [
+    {
+      "text": "Der Fix erneuert die Vergleichsvorlage nur noch nach wirklich gezeichneten Hintergrundstreifen. Soll er so uebernommen werden, oder soll die Vorlage zusaetzlich eine explizite Wasser-Maske bekommen?",
+      "options": [
+        "a) So uebernehmen: Referenz nur nach Streifenzeichnung erneuern (HD_REFRESH_ALWAYS bleibt nur als A/B-Schalter).",
+        "b) Zusaetzlich eine per Raum gemessene Wasser-Maske einbauen, die animierte Wasserflaechen grundsaetzlich vom Vordergrundtest ausnimmt.",
+        "c) Fix zuruecknehmen und zuerst den vom Melder gesehenen Raum/Moment nachliefern, weil Raum 40/41 den Befund nur teilweise reproduzieren."
+      ]
+    }
+  ]
+}

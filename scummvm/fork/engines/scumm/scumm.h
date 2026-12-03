@@ -1598,7 +1598,7 @@ protected:
 	 *  (viewport space) so it stays aligned when the camera moves. */
 	void hdShiftCleanBackground(int dx);
 	int hdWindowLeft() const;
-	void hdRefreshCleanBackground();
+	void hdRefreshCleanBackground(const char *grund = "bg");
 	void hdShiftCleanBackgroundY(int dy);
 	/** HD debug: dump all surfaces and state to files. */
 	void hdDebugDump();

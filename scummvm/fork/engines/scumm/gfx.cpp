@@ -1190,6 +1190,14 @@ void ScummEngine::initBGBuffers(int height) {
 	}
 }
 
+static void hdAnimLog(const char *fmt, ...);
+static void hdParseFgRegion();
+static int hdFgRegionX();
+static int hdFgRegionY();
+static int hdFgRegionW();
+static int hdFgRegionH();
+static bool hdFgRegionOn();
+
 /**
  * Redraw background as needed, i.e. the left/right sides if scrolling took place etc.
  * Note that this only updated the virtual screen, not the actual display.
@@ -1198,6 +1206,9 @@ void ScummEngine::redrawBGAreas() {
 	int i;
 	int diff;
 	int val = 0;
+	bool bgRedrawn = false;
+	hdAnimLog("BGAREAS room=%d full=%d needs=%d cam=%d", _currentRoom, _fullRedraw ? 1 : 0,
+	          _bgNeedsRedraw ? 1 : 0, (int)camera._cur.x);
 
 	if (_game.id != GID_PASS && _game.version >= 4 && _game.version <= 6) {
 		// Starting with V4 games (with the exception of the PASS demo), text
@@ -1214,6 +1225,7 @@ void ScummEngine::redrawBGAreas() {
 		for (i = 0; i != _gdi->_numStrips; i++) {
 			if (testGfxUsageBit(_screenStartStrip + i, USAGE_BIT_DIRTY)) {
 				redrawBGStrip(i, 1);
+				bgRedrawn = true;
 			}
 		}
 	}
@@ -1223,12 +1235,15 @@ void ScummEngine::redrawBGAreas() {
 		if (_fullRedraw || ABS(diff) >= _gdi->_numStrips) {
 			_bgNeedsRedraw = false;
 			redrawBGStrip(0, _gdi->_numStrips);
+			bgRedrawn = true;
 		} else if (diff > 0) {
 			val = -diff;
 			redrawBGStrip(_gdi->_numStrips - diff, diff);
+			bgRedrawn = true;
 		} else if (diff < 0) {
 			val = -diff;
 			redrawBGStrip(0, -diff);
+			bgRedrawn = true;
 		}
 	} else {
 		diff = camera._cur.x - camera._last.x;
@@ -1244,6 +1259,7 @@ void ScummEngine::redrawBGAreas() {
 			}
 			_bgNeedsRedraw = false;
 			redrawBGStrip(0, _gdi->_numStrips);
+			bgRedrawn = true;
 		}
 	}
 
@@ -1253,14 +1269,21 @@ void ScummEngine::redrawBGAreas() {
 
 	drawRoomObjects(val);
 	_bgNeedsRedraw = false;
-	// Die Referenz fuer die Vordergrundpruefung muss den Hintergrund samt den
-	// Raumobjekten enthalten. Sie entsteht sonst beim Neuzeichnen der Hintergrund-
-	// streifen, also vor diesem Aufruf. Die animierten Hintergrundteile, die das Spiel
-	// als Raumobjekte zeichnet, gelten dann in jedem Bild als Vordergrund und werden in
-	// 8-Bit ueber das HD-Bild gemalt: flackerndes Wasser, das Rechteck um das Boot in
-	// den Schiffskampfkarten und die zweite kleine Kopie in der Banjo-Szene.
-	// Figuren sind hier noch nicht gezeichnet, die bleiben also Vordergrund.
-	hdRefreshCleanBackground();
+	// Die Referenz muss den Hintergrund samt Raumobjekten enthalten, damit sie nicht
+	// als Vordergrund ueber das HD-Bild gemalt werden (Issue 26/28). Sie darf aber nur
+	// dann aus dem Virt-Screen neu aufgenommen werden, wenn in diesem Durchlauf wirklich
+	// Hintergrundstreifen gezeichnet wurden. Sonst enthaelt der Virt-Screen noch die
+	// Figuren und Animationen des VORHERIGEN Bildes; redrawBGAreas laeuft naemlich auch
+	// bei reiner Kamerabewegung ohne Streifenzeichnung (Schiffskampf 40/41: dutzende
+	// solcher Aufrufe je Lauf, gemessen mit HD_TRACE_ANIM). Diese Reste landeten in der
+	// Vorlage, wichen im naechsten Bild vom Bildschirm ab und wurden als Vordergrund in
+	// 8 Bit ueber das HD-Bild gemalt - das Flackern im Wasser. Ohne Streifenzeichnung
+	// bleibt die Vorlage unveraendert und wird nur per hdShiftCleanBackground(x/y)
+	// mitgefuehrt.
+	// HD_REFRESH_ALWAYS=1 stellt das alte Verhalten fuer den A/B-Vergleich wieder her.
+	static const bool refreshAlways = getenv("HD_REFRESH_ALWAYS") != nullptr;
+	if (bgRedrawn || refreshAlways)
+		hdRefreshCleanBackground();
 }
 
 #ifdef ENABLE_HE
@@ -1286,6 +1309,7 @@ void ScummEngine_v72he::redrawBGAreas() {
 
 void ScummEngine::redrawBGStrip(int start, int num) {
 	byte *room;
+	hdAnimLog("STRIP room=%d start=%d num=%d xstart=%d", _currentRoom, start, num, (int)_virtscr[kMainVirtScreen].xstart);
 
 	int s = _screenStartStrip + start;
 
@@ -1584,7 +1608,7 @@ int ScummEngine::hdWindowLeft() const {
 	return links;
 }
 
-void ScummEngine::hdRefreshCleanBackground() {
+void ScummEngine::hdRefreshCleanBackground(const char *grund) {
 	VirtScreen *vs = &_virtscr[kMainVirtScreen];
 	int visW = MIN<int>(_screenWidth, vs->w);
 	int visH = MIN<int>(_screenHeight, vs->h);
@@ -1601,8 +1625,22 @@ void ScummEngine::hdRefreshCleanBackground() {
 		return;
 	const int refTop = ((int)_roomHeight > _screenHeight)
 	                   ? CLIP((int)_screenTop, 0, (int)_roomHeight - (int)_screenHeight) : 0;
+	// HD_TRACE_ANIM: wie viele Punkte die neue Aufnahme gegenueber der bisherigen Vorlage
+	// aendert. Bei einer Aufnahme aus einem Bild mit Figuren/Animationen ist das die
+	// Kontamination, die der Vordergrundtest spaeter als 8-Bit-Vordergrund sieht.
+	int changed = 0;
+	if (getenv("HD_TRACE_ANIM")) {
+		for (int y = 0; y < visH; y++) {
+			const byte *src = (const byte *)vs->getBasePtr(refLeft, y + refTop);
+			const byte *alt = (const byte *)_hdCleanBackground.getBasePtr(0, y);
+			for (int x = 0; x < visW; x++)
+				if (src[x] != alt[x])
+					changed++;
+		}
+	}
 	for (int y = 0; y < visH; y++)
 		memcpy(_hdCleanBackground.getBasePtr(0, y), vs->getBasePtr(refLeft, y + refTop), visW);
+	hdAnimLog("REFRESH reason=%s room=%d xstart=%d changed=%d", grund, _currentRoom, (int)vs->xstart, changed);
 	memset(_hdCleanValid, 1, (size_t)visW * visH);
 	_hdCleanXStart = refLeft;
 	_hdCleanYStart = refTop;
@@ -1684,6 +1722,45 @@ static void hdSkipReason(const char *grund) {
 		fprintf(f, "%s\n", grund);
 		fclose(f);
 	}
+}
+
+// HD_TRACE_ANIM=1: Spuren fuer die Frage, wer die 8-Bit-Ebene animiert (Raumhintergrund,
+// Raumobjekt, Zeichen-Warteschlange). Nur mit der Variable aktiv.
+static void hdAnimLog(const char *fmt, ...) {
+	if (!getenv("HD_TRACE_ANIM"))
+		return;
+	FILE *f = fopen("/opt/data/projects/comi-hd/work/dumps/hd_anim.log", "a");
+	if (!f)
+		return;
+	va_list ap;
+	va_start(ap, fmt);
+	vfprintf(f, fmt, ap);
+	va_end(ap);
+	fputc('\n', f);
+	fclose(f);
+}
+
+// HD_TRACE_FG=x,y,w,h: je Bild Vordergrundpixel und Abweichungen von der Vorlage in
+// diesem 8-Bit-Fenster (Koordinaten wie die Komposition sie liest) nach hd_fg_region.log.
+// Damit laesst sich ein Wasserbereich vor und nach einem Fix mit derselben Zahl messen.
+struct HdFgRegion { int x, y, w, h; bool on; };
+static HdFgRegion hdFgRegion = {0, 0, 0, 0, false};
+static bool hdFgRegionOn() { return hdFgRegion.on; }
+static int hdFgRegionX() { return hdFgRegion.x; }
+static int hdFgRegionY() { return hdFgRegion.y; }
+static int hdFgRegionW() { return hdFgRegion.w; }
+static int hdFgRegionH() { return hdFgRegion.h; }
+static void hdParseFgRegion() {
+	static int init = 0;
+	if (init)
+		return;
+	init = 1;
+	const char *v = getenv("HD_TRACE_FG");
+	if (!v || !*v)
+		return;
+	if (sscanf(v, "%d,%d,%d,%d", &hdFgRegion.x, &hdFgRegion.y, &hdFgRegion.w, &hdFgRegion.h) == 4 &&
+	    hdFgRegion.w > 0 && hdFgRegion.h > 0)
+		hdFgRegion.on = true;
 }
 
 // Dieselbe Datei mit Formatierung. Nur fuer die env-gesteuerte Spur (HD_TRACE_SKIP=1),
@@ -1808,7 +1885,7 @@ void ScummEngine::renderHDComposite() {
 				}
 			}
 			if (geprueft > 0 && anders * 10 > geprueft * 6)
-				hdRefreshCleanBackground();
+				hdRefreshCleanBackground("heal");
 			if (geprueft > 0)
 				hdHealPct = (int)(100.0 * anders / geprueft + 0.5);
 		} else {
@@ -2171,6 +2248,11 @@ void ScummEngine::renderHDComposite() {
 
 int step2_fgPixels = 0;
 	int step2_invFg = 0, step2_invTotal = 0;
+	hdParseFgRegion();
+	const bool regOn = hdFgRegionOn();
+	const int regX0 = hdFgRegionX(), regY0 = hdFgRegionY();
+	const int regX1 = regX0 + hdFgRegionW(), regY1 = regY0 + hdFgRegionH();
+	int regFg = 0, regDiff = 0, regTotal = 0;
 	hdMaskSum += g_system->getMillis() - hdMaskT0;
 	hdMaskN++;
 	uint32 hdStep2T0 = g_system->getMillis();
@@ -2278,6 +2360,13 @@ int step2_fgPixels = 0;
 				// Skip AKOS transparent color (index 255)
 				if (isForeground && curPix == 255)
 					isForeground = false;
+				if (regOn && sx >= regX0 && sx < regX1 && sy >= regY0 && sy < regY1) {
+					regTotal++;
+					if (isForeground)
+						regFg++;
+					if (useClean && cleanRow && curPix != cleanRow[sx])
+						regDiff++;
+				}
 				// Spur der 8-Bit-Ebene merken (Schritt 2.6 schneidet daran ab).
 				if (hdFg8Map)
 					hdFg8Map[sy * visW + sx] = isForeground ? 1 : 0;
@@ -2355,6 +2444,16 @@ int step2_fgPixels = 0;
 		delete[] hdYStart;
 		delete[] hdXStart;
 		delete[] rowHasFg;
+	}
+	if (hdFgRegionOn()) {
+		FILE *rf = fopen("/opt/data/projects/comi-hd/work/dumps/hd_fg_region.log", "a");
+		if (rf) {
+			fprintf(rf, "frame=%d room=%d fg=%d diff=%d total=%d rect=%d,%d,%d,%d xstart=%d clean=%d\n",
+			        (int)_hdFrameCount, _currentRoom, regFg, regDiff, regTotal,
+			        hdFgRegionX(), hdFgRegionY(), hdFgRegionW(), hdFgRegionH(),
+			        sdX, (_hdCurrentRoom == _currentRoom && _hdCleanValid) ? 1 : 0);
+			fclose(rf);
+		}
 	}
 	{
 		uint32 hdStep2T = g_system->getMillis() - hdStep2T0;
