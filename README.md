@@ -399,11 +399,14 @@ comiupscale/
 
 ## License
 
-- **ScummVM fork:** GNU General Public License v3. The fork under `scummvm/fork/` ships the
-  original `COPYING`, `COPYRIGHT` and the third-party `LICENSES/` folder unchanged. The root
-  `LICENSE` file carries the notice, the license text stays with the sources.
-- **Documentation and helper scripts:** MIT, see `LICENSE-MIT`.
-- **Game Data:** (c) LucasArts / Disney, not included in this repository.
+- **Everything in this repository:** GNU General Public License v3. The fork under
+  `scummvm/fork/` ships the original `COPYING`, `COPYRIGHT` and the third-party `LICENSES/`
+  folder unchanged. The root `LICENSE` file carries the license text.
+- **Game data and game art:** not licensed, not part of this repository, and remains the
+  property of LucasArts / Disney. The HD packs in the releases are builds for personal use
+  with a legally acquired copy of the game; no right to redistribute them is granted.
+
+Details, including what happens if a rights holder objects: [`LICENSING.md`](LICENSING.md).
 
 *COMI-HD is a fan project. Not affiliated with LucasArts, Disney, or ScummVM.*
 
