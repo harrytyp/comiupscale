@@ -215,7 +215,10 @@ def inpaint_mask_colour(rgb, mask_binary, mode=None):
 
 
 def model_forward(bgr):
-    """RRDBNet auf einem BGR-Bild, Ergebnis als BGR float 0..255."""
+    """RRDBNet auf einem BGR-Bild, Ergebnis als RGB float 0..255.
+
+    Achtung: Eingang BGR, Ausgang RGB. `upscale_bgr` gibt trotz des Namens RGB zurueck.
+    """
     rgb = bgr[:, :, ::-1].copy()
     t = torch.from_numpy(rgb.astype(np.float32) / 255.0).permute(2, 0, 1).unsqueeze(0)
     with torch.no_grad():

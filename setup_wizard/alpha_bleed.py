@@ -96,8 +96,9 @@ def _process_one(name):
     holes = src_alpha < 128
 
     filled = flood_fill_border(rgb, holes)
+    # upscale_bgr erwartet BGR und gibt RGB zurueck (siehe model_forward), deshalb hier
+    # nur der eine Weg RGB->BGR und kein Rueckweg.
     out_rgb = np.clip(_ESRGAN.upscale_bgr(filled[:, :, ::-1].copy()), 0, 255).astype(np.uint8)
-    out_rgb = out_rgb[:, :, ::-1]
     out_alpha = alpha_up(src_alpha, ow, oh, _ALPHA_MODE)
     rgba = np.dstack([out_rgb, out_alpha]).astype(np.uint8)
     Image.fromarray(rgba, "RGBA").save(out_path, optimize=True)
