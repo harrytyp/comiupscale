@@ -80,22 +80,52 @@ void HDAssetManager::scanBackgrounds() {
 		return;
 	}
 
-	int count = 0;
+	// Ein Raum kann zwei Dateien haben: "<raum>_<name>.png" aus dem
+	// Extraktionslauf und "bg_<raum>.png" aus dem Rohpaket. Vorher gewann
+	// schlicht die zuletzt gelistete Datei, was vom Dateisystem abhing. In
+	// Raum 25 stand dadurch "0025_banjo.png" (versehentlich der Hotel-Hof aus
+	// Raum 60) vor der richtigen "bg_0025.png"; im Bild erschien die Figur
+	// dadurch ein zweites Mal klein oben rechts (#31). "bg_<raum>.png" ist die
+	// kanonische Raumbild-Fassung und gewinnt deshalb immer. Sind beide Dateien
+	// verschieden gross, wird das gemeldet, damit ein kuenftiger Konflikt nicht
+	// still wieder zu einem falschen Hintergrund fuehrt.
+	Common::HashMap<int, Common::String> namedFiles;
+	Common::HashMap<int, Common::String> bgPrefixedFiles;
 	for (Common::FSList::iterator it = files.begin(); it != files.end(); ++it) {
 		Common::String name = it->getName();
 		if (!name.hasSuffixIgnoreCase(".png"))
 			continue;
 
-		// Extract room number from "ROOMNAME_..." or "bg_ROOM_..." pattern
 		int room = 0;
-		if (sscanf(name.c_str(), "%d", &room) == 1 || sscanf(name.c_str(), "bg_%d", &room) == 1) {
-			Common::String fullPath = bgDirPath + "/" + name;
-			_bgFiles[room] = fullPath;
-			count++;
+		if (sscanf(name.c_str(), "bg_%d", &room) == 1) {
+			bgPrefixedFiles[room] = bgDirPath + "/" + name;
+		} else if (sscanf(name.c_str(), "%d", &room) == 1) {
+			namedFiles[room] = bgDirPath + "/" + name;
 		}
 	}
 
-	debug(1, "HDAssetManager: Scanned %d backgrounds from %s", count, bgDirPath.c_str());
+	for (Common::HashMap<int, Common::String>::iterator it = namedFiles.begin();
+	     it != namedFiles.end(); ++it) {
+		_bgFiles[it->_key] = it->_value;
+	}
+	for (Common::HashMap<int, Common::String>::iterator it = bgPrefixedFiles.begin();
+	     it != bgPrefixedFiles.end(); ++it) {
+		if (namedFiles.contains(it->_key)) {
+			Common::FSNode a(Common::Path(hdNativePath(namedFiles[it->_key]), Common::Path::kNativeSeparator));
+			Common::FSNode b(Common::Path(hdNativePath(it->_value), Common::Path::kNativeSeparator));
+			Common::SeekableReadStream *sa = a.exists() ? a.createReadStream() : nullptr;
+			Common::SeekableReadStream *sb = b.exists() ? b.createReadStream() : nullptr;
+			const bool differ = sa && sb && sa->size() != sb->size();
+			delete sa;
+			delete sb;
+			if (differ)
+				warning("HDAssetManager: room %d has two different backgrounds (%s, %s); using %s",
+				        it->_key, namedFiles[it->_key].c_str(), it->_value.c_str(), it->_value.c_str());
+		}
+		_bgFiles[it->_key] = it->_value;
+	}
+
+	debug(1, "HDAssetManager: Scanned %d backgrounds from %s", (int)_bgFiles.size(), bgDirPath.c_str());
 }
 
 bool HDAssetManager::hasBackground(int room) const {
