@@ -1,0 +1,32 @@
+HD_TINT_8BIT: Magenta-Pixel der 8-Bit-Vordergrundmaske im h-Dump (1280x960, /4 = 8-Bit-Pixel).
+Ort: <variante>_tintmask.png (schwarz = kein Vordergrund, magenta = Vordergrund).
+links = Bildschirmspalten 0..295 (h 0..591), rechts = 296..639 (h 592..1279, gewrappte Fensterhaelfte).
+Kommando je Lauf: HD_CAPTURE_ROOM=<raum> HD_DUMP_SEQ=1 HD_EXIT_AFTER=400 HD_EXIT_AFTER_SHOTS=4
+  HD_DUMP_DIR=<dir> HD_DUMP_STEPS=1 HD_DUMP_CLEAN=1 HD_FIXED_DELTA=20 HD_TINT_8BIT=1
+  <build>/scummvm --config=/opt/data/local/comi-hd-repo/release/linux/scummvm_video.ini
+  --path=game --boot-param=<raum> comi
+
+Raum Variante           fg%     mag8    links   rechts      Spalten
+25   HEAD visX=visW    49.0    21970    21970        0       0..591
+25   A %vs->w          87.2   137400    21970   115430      0..1279
+25   A %vs->pitch      82.9   124270    21970   102300      0..1279
+25   B Deckel          45.6    21970    21970        0       0..591
+44   HEAD visX=visW     3.9      223        9      214     32..1083
+44   A %vs->w          10.1    19471        9    19462     32..1279
+44   A %vs->pitch       7.3    10751        9    10742     32..1279
+44   B Deckel           3.9      223        9      214     32..1083
+
+Composite-Diff (h-Dump ohne Tint, >25 Summenabweichung, meanMAD ueber alle Kanaele):
+  Raum 25: HEAD vs B    changed>25=   99767 meanMAD=9.613
+  Raum 25: HEAD vs A%w  changed>25=  464830 meanMAD=47.766
+  Raum 25: B vs A%w     changed>25=  564177 meanMAD=57.37
+  Raum 44: HEAD vs B    changed>25=    4754 meanMAD=0.228
+  Raum 44: HEAD vs A%w  changed>25=   76992 meanMAD=9.029
+  Raum 44: B vs A%w     changed>25=   81746 meanMAD=9.257
+
+A %vs->pitch: derselbe Ringindex, aber Period pitch=648 statt w=640. Fuellt die rechte
+Haelfte ebenfalls mit Vordergrund (mag8 rechts 102300 in Raum 25, 10742 in Raum 44).
+Ursache: die saubere Vorlage wird ab sdX nur bis vs->w kopiert (keine gewrappte Haelfte);
+jeder Ringindex vergleicht die rechte Haelfte gegen ungueltige Vorlagenpixel.
+
+Entscheidung: B (Deckel auf vs->w - sdX). HEAD und A sind verworfen.

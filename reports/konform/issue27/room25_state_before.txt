@@ -1,0 +1,36 @@
+F=0 ROOM CHANGE: entering room 25, 200 objects:
+F=0 ROOM OBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) name=dialog-increment-icon
+F=0 ROOM OBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) name=dialog-decrement-icon
+F=0 ROOM OBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) name=system-cursor-icon
+F=0 ROOM OBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) name=inventory-bg-object
+F=0 ROOM OBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) name=increment-inventory-arrow
+F=0 ROOM OBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) name=decrement-inventory-arrow
+F=0 JEV EGO: actor=1 x=664 y=327 room=25
+F=0 PREWARM: room 25 — 0 objects, 42 costume frames cached
+F=0 step2.5 objects: loaded=0 skipped=0 culled=1 randdeckend=0 randhalb=0
+F=0 costume HIT: actor=22 costume=0149 cel=0 pos=(-96,960) surf=596x1004 sort=229 scl=255,255 blit=500x960
+F=0 costume HIT: actor=4 costume=0147 cel=2 pos=(-1108,1412) surf=2292x272 sort=240 scl=255,255 blit=1184x272
+F=0 costume HIT: actor=2 costume=0147 cel=0 pos=(-1088,1352) surf=2272x128 sort=240 scl=255,255 blit=1184x128
+F=0 costume HIT: actor=6 costume=0147 cel=3 pos=(-1068,1444) surf=2252x332 sort=240 scl=255,255 blit=1184x332
+F=0 costume HIT: actor=7 costume=0147 cel=4 pos=(-1028,1468) surf=2212x408 sort=240 scl=255,255 blit=1184x408
+F=0 costume HIT: actor=3 costume=0147 cel=1 pos=(-1100,1384) surf=2284x200 sort=240 scl=255,255 blit=1184x200
+F=0 costume HIT: actor=21 costume=0148 cel=0 pos=(-96,960) surf=1472x1484 sort=250 scl=255,255 blit=1376x960
+F=0 costume HIT: actor=1 costume=0002 cel=22 pos=(1120,508) surf=332x856 sort=327 scl=255,255 blit=332x856
+F=0 costume HIT: actor=1 costume=0002 cel=34 pos=(1208,280) surf=152x260 sort=327 scl=255,255 blit=152x260
+F=0 step2.6 costumes: loaded=9 skipped=71 (noCostume=71 noCel=0 noHdCostume=0 loadFail=0) maskiert=0 saum=0 randdeckend=0 randhalb=101914 px=1072122 rest8=0 schatten=18974
+F=1 ACTOR: id=5 costume=0146 cel=1 pos=(320,230) elev=-10 xstart=344 scale=(255,255) w=24 top=0 bot=480 room=25 hd=1 rel=(-320,-240) limb0=(-320,-240) nLimb=1 face=1
+F=30 F=30 JEV EGO: actor=1 x=664 y=327 room=25
+F=30 hdgeom: scale=4 camX=1376 camY=0 bg=5120x1920 room=1280x480 comp=2560x1920 xstart=344 vs=640x480 pitch=648
+F=30 step2.5 objects: loaded=0 skipped=0 culled=1 randdeckend=0 randhalb=0
+F=30 ACTOR: id=5 costume=0146 cel=1 pos=(320,230) elev=-10 xstart=344 scale=(255,255) w=24 top=0 bot=480 room=25 hd=1 rel=(-320,-240) limb0=(-320,-240) nLimb=1 face=1
+F=30 costume HIT: actor=22 costume=0149 cel=16 pos=(588,792) surf=596x1004 sort=229 scl=255,255 blit=596x1004
+F=30 costume HIT: actor=4 costume=0147 cel=2 pos=(-1108,1412) surf=2292x272 sort=240 scl=255,255 blit=1184x272
+F=30 costume HIT: actor=2 costume=0147 cel=0 pos=(-1088,1352) surf=2272x128 sort=240 scl=255,255 blit=1184x128
+F=30 costume HIT: actor=6 costume=0147 cel=3 pos=(-1068,1444) surf=2252x332 sort=240 scl=255,255 blit=1184x332
+F=30 costume HIT: actor=7 costume=0147 cel=4 pos=(-1028,1468) surf=2212x408 sort=240 scl=255,255 blit=1184x408
+F=30 costume HIT: actor=3 costume=0147 cel=1 pos=(-1100,1384) surf=2284x200 sort=240 scl=255,255 blit=1184x200
+F=30 costume HIT: actor=21 costume=0148 cel=0 pos=(-96,960) surf=1472x1484 sort=250 scl=255,255 blit=1376x960
+F=30 costume HIT: actor=1 costume=0002 cel=22 pos=(1120,508) surf=332x856 sort=327 scl=255,255 blit=332x856
+F=30 costume HIT: actor=1 costume=0002 cel=34 pos=(1208,280) surf=152x260 sort=327 scl=255,255 blit=152x260
+F=30 step2.6 costumes: loaded=9 skipped=71 (noCostume=71 noCel=0 noHdCostume=0 loadFail=0) maskiert=0 saum=0 randdeckend=0 randhalb=106166 px=1107137 rest8=0 schatten=18655
+F=0 hdgeom: scale=4 camX=1376 camY=0 bg=5120x1920 room=1280x480 comp=2560x1920 xstart=344 vs=640x480 pitch=648

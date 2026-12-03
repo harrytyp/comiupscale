@@ -1917,7 +1917,21 @@ void ScummEngine::renderHDComposite() {
 	// sdLeft (in Raum 44 die 46). Jede 8-Bit-Zeile wird deshalb ab sdLeft gelesen, sonst
 	// klebt die 8-Bit-Ebene eine Kamerabreite neben dem HD-Hintergrund ein und der
 	// Vordergrundvergleich stellt zwei verschiedene Raumstellen gegeneinander.
-	// visX begrenzt die Schleifen auf die Spalten, die im Puffer wirklich stehen.
+	//
+	// Achtung, Zeilengrenze: drawStripToScreen kappt width auf vs->w - x und liest
+	// nicht ueber das Zeilenende. Die 8 Extrabytes aus initVirtScreen liegen im pitch
+	// (Spaltenpolster fuer das weiche Scrollen), nicht als Extrazeilen. Ein lineares
+	// visRow[sx] ab sdX wuerde deshalb ab sdX+sx >= vs->w das Polster und ab dem
+	// pitch die naechste Bildzeile lesen; die 8-Bit-Maske waere um eine Bildzeile
+	// versetzt. Ein Ringindex (sdX+sx) % vs->w loest das hier nicht: die saubere
+	// Vergleichsvorlage enthaelt nur die Fensterspalten ab sdX und keine gewrappte
+	// Haelfte, der Ringindex stellt die rechte Fensterhaelfte also gegen ungueltige
+	// Vorlagenpixel und malt fast das ganze Bild als Vordergrund (gemessen Raum 25:
+	// fg 87,2 statt 45,6 Prozent, Raum 44: 10,1 statt 3,9). Deshalb bleibt der Deckel
+	// auf vs->w - sdX: die rechte, im Puffer gewrappte Fensterhaelfte wird in 8 Bit
+	// nicht verglichen, dort bleibt der HD-Hintergrund stehen. Der Banjo-Koerper
+	// (AKOS 0146) liegt mit seiner sichtbaren Flaeche vollstaendig in den linken
+	// 296 Spalten und wird ueber das HD-Kostuem gezeichnet.
 	const int sdX = sdLeft;
 	const int visX = MIN(visW, MAX(0, (int)vs->w - sdX));
 
@@ -2215,8 +2229,8 @@ int step2_fgPixels = 0;
 			int hdY0 = hdYStart[sy], hdY1 = hdYStart[sy + 1];
 			if (hdY1 <= hdY0) continue;
 			// Die 8-Bit-Ebene steht in Pufferspalten (Pufferspalte 0 = Raumspalte 0), das
-			// sichtbare Fenster beginnt bei sdX: Zeile ab sdX lesen, dann ist Spalte sx
-			// dieselbe Raumstelle wie in der Vorlage und im HD-Hintergrund.
+			// sichtbare Fenster beginnt bei sdX. visX ist auf vs->w - sdX begrenzt, damit
+			// die Zeile nicht in Polster oder Folgezeile laeuft (siehe oben).
 			const uint8 *visRow = (const uint8 *)vs->getBasePtr(sdX, sy + sdTop);
 			const uint8 *cleanRow = (const uint8 *)_hdCleanBackground.getPixels()
 				? (const uint8 *)_hdCleanBackground.getBasePtr(0, sy) : nullptr;
@@ -3658,8 +3672,15 @@ int step2_fgPixels = 0;
 			int64 hdCX = (int64)(drawX + limbDrawX * sclX / 255) * hdW / MAX(1, visW);
 			int64 hdCY = (int64)(drawY + entries[ei].drawY * sclY / 255) * hdH / MAX(1, visH);
 
-			// Skip if the actor hasn't been positioned yet (origin = loading state)
-			if (hdCX <= 0 && hdCY <= 0) {
+			// Nur den echten Ladezustand (Anker exakt 0,0) verwerfen. Vorher stand hier
+			// <= 0 fuer beide Achsen; damit fiel jedes Kostuem weg, dessen linker Rand
+			// links vom Bildschirm liegt und dessen Oberkante genau auf 0 sitzt. In Raum 25
+			// ist das die Banjo-Figur (actor 5, akos 0146): Anker hdCX=-1376, hdCY=0. Sie
+			// wurde geladen, aber nie gezeichnet (Trace: kein DRAW kostuem fuer 0146),
+			// waehrend das HD-Bild 1184x1920 sichtbar gewesen waere. Der Banjo-Koerper
+			// fehlte dadurch im HD-Bild (#27). Das spaetere Clipping unten verwirft
+			// ohnehin alles, was ganz ausserhalb liegt.
+			if (hdCX == 0 && hdCY == 0) {
 				if (hdCostumeOwn) hdCostumeScratch.free();
 				continue;
 			}

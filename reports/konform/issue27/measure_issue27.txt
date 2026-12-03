@@ -1,0 +1,25 @@
+== Kamera / Vordergrundanteil (cam.txt)
+  before_cam.txt 00000 344 0 640 480 fg=45.6 clean=1 heal=-2 mask=6 ref=640x480 cw=296x480 maskpx=139712
+  after_cam.txt 00000 344 0 640 480 fg=45.6 clean=1 heal=-2 mask=6 ref=640x480 cw=296x480 maskpx=139712
+
+== Hintergrunddateien (HD gegen Extraktion, 1280x480)
+  bg_0025.png    vs Extraktion 0025_bg.png: MAD   20.95
+  0025_banjo.png vs Extraktion 0025_bg.png: MAD  149.92
+
+== h-Dump vor/nach Fix (Fenster links 0..295, rechts 296..639)
+  vorher : gesamt
+    links 0..295   bg_0025 MAD  95.21 (>10  79.7%)  0025_banjo MAD 101.66 (>10  98.3%)
+    rechts 296..639 bg_0025 MAD   6.96 (>10   6.9%)  0025_banjo MAD 150.58 (>10  99.8%)
+  nachher: gesamt
+    links 0..295   bg_0025 MAD  57.60 (>10  75.8%)  0025_banjo MAD 141.88 (>10  99.1%)
+    rechts 296..639 bg_0025 MAD   6.96 (>10   6.9%)  0025_banjo MAD 150.58 (>10  99.8%)
+
+== Vorher/Nachher: 268261 h-Pixel (>10) geaendert
+
+== Banjo-Koerper (akos 0146): HD-Textur an hdCX=-1376, hdCY=0
+  vorher : MAD  121.05 auf 355504 sichtbaren h-Pixeln
+  nachher: MAD   22.95 auf 355504 sichtbaren h-Pixeln
+
+== Roh-Cel gegen HD-Textur (Issue-Kandidat 4: Weisser Hals)
+  LFLF_0025_AKOS_0146_aframe_1.png     raw*4 vs HD MAD  7.55, sichtbar 59.0%, Mittel [148.7 180.9 115.6], weiss  1.8%
+  LFLF_0025_AKOS_0149_aframe_0.png     raw*4 vs HD MAD  9.34, sichtbar 34.6%, Mittel [238.9 237.9 186.2], weiss  1.6%

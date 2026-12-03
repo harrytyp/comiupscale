@@ -1,0 +1,26 @@
+{
+  "issue": 27,
+  "title": "Banjo-Szene (Raum 25) falsch zusammengesetzt",
+  "room": 25,
+  "stand": "2026-12-03: HD-Banjo-Koerper AKOS 0146 wird gezeichnet; 8-Bit-Vordergrund bleibt auf die linke Fensterhaelfte begrenzt (Deckel vs->w - sdX). Sichtpaar als Ersatzpaar auf Kamera x=344 normalisiert",
+  "findings": [
+    "Keine Raumobjekte fuer das Banjo: ROOM CHANGE room 25 listet nur die UI-Objekte 189,188,105,114,115,116; in hd/objects gibt es keinen Eintrag mit Praefix 0025. Das Banjo besteht aus den Akteurs-Kostuemen 0146 (Koerper), 0147 (Saiten), 0148 und 0149 (Hals/Teile), nicht aus Objekten.",
+    "Kamera vertikal: hdgeom camY=0, weil room=1280x480 und screen=640x480. Der vertikale Versatz ist 0 px; Candidate 2 trifft nur horizontal zu.",
+    "Horizontaler Overlay-Fehler: bei xstart=344 deckte der Deckel vs->w - sdX nur 296 von 640 Spalten ab (cam.txt cw=296x480, fg=45.6%). Eine Ausweitung auf die volle Breite (visX=visW) liest ab sdX+sx >= vs->w in das Pitch-Polster bzw. die Folgezeile. Ein Ringindex (sdX+sx)%w oder %pitch repariert das nicht, weil die saubere Vorlage nur die Spalten ab sdX bis vs->w enthaelt und keine gewrappte Haelfte; gemessen fuellt er die rechte Haelfte fast komplett mit Vordergrund (Raum 25 fg 87.2% bzw. 82.9%, Magenta rechts 115430 bzw. 102300; Raum 44 fg 10.1% bzw. 7.3%). Deshalb bleibt der Deckel: die linken 296 Spalten werden geprueft (fg=45.6%), die rechte gewrappte Fensterhaelfte bleibt HD (rechts MAD 6.96 gegen bg_0025, 150.58 gegen 0025_banjo). Der Banjo-Koerper liegt mit seiner sichtbaren Flaeche vollstaendig in den linken 296 Spalten.",
+    "Hintergrund ist richtig: Engine laedt bg_0025.png (Log), MAD 20.95 gegen die Extraktion 0025_bg.png; 0025_banjo.png ist der Hotel-Hof von Raum 60 (MAD 149.92 gegen 0025, bytegleich zu 0060_hotel-ex.png). Candidate 3 ausgeschlossen.",
+    "Banjo-Koerper fehlte in HD: actor 5 (akos 0146) war sichtbar und geladen, wurde aber durch die Pruefung 'hdCX <= 0 && hdCY <= 0' verworfen (hdCX=-1376, hdCY=0). Trace vorher: kein DRAW kostuem fuer 0146, step2.6 loaded=9, px=1.072.122. Nachher: DRAW kostuem actor=5 costume=0146 cel=1 hd=(-1376,0) blit=1184x1920, loaded=10, px=2.635.509.",
+    "Wirkung am Koerper: MAD gegen die HD-Textur 0146 im sichtbaren Bereich vorher 121.05, nachher 22.95 auf 355.504 h-Pixeln; 269.646 h-Pixel (>10) aendern sich zwischen vorher/nachher.",
+    "Weisser Hals ist keine Maske und kein 8-Bit-Rest: die HD-Kostueme sind treue 4x-Upscales der Roh-Cels (0146 raw*4 vs HD MAD 7.55, 0149 MAD 9.34). 0149 ist auch im Roh-Cel hell (Mittel 238.9/237.9/186.2, weiss 1.6%); der helle Hals ist Quellgrafik, kein Extraktionsfehler. Candidate 4 ausgeschlossen.",
+    "Sichtpruefung: sicht.sh 27 25 30 mit dem Lane-Build ergab 8bit=(640,480), hd=(1600,1200), Korrelation -0.000 und 1866569 abweichende Pixel (97.2%): die Laeufe treffen nicht denselben Moment (ausrichtung.txt=unsicher). Das committete Paar ist deshalb ein Ersatzpaar, beide Bilder 1280x960 auf Kamera x=344: 8bit.png aus dem sicht-Lauf (Crop 640x480, auf 1280x960 skaliert), hd.png aus dem reproduzierbaren Dump reports/konform/issue27/after2_dumps/h00000.ppm (Lane-Build, HD_FIXED_DELTA=20). diff_pixel=1009923 (82.2%)."
+  ],
+  "questions": [
+    {
+      "text": "Passt die Banjo-Szene mit dem jetzt gezeichneten HD-Koerper (AKOS 0146) so, oder soll fuer Raum 25 anders verfahren werden?",
+      "options": [
+        "a) Fix behalten: Koerper als HD-Kostuem 0146 zeichnen; 8-Bit-Vordergrund bleibt auf die linke Fensterhaelfte begrenzt, die rechte gewrappte Haelfte bleibt HD (Stand jetzt).",
+        "b) Nur 8-Bit-Fallback: die HD-Kostueme 0146-0149 in Raum 25 abschalten, damit das Banjo wie im Original in 8 Bit erscheint.",
+        "c) Assets neu erzeugen: AKOS 0146-0149 aus den Spieldaten neu extrahieren/upscalen, obwohl die aktuellen Texturen den Roh-Cels bereits mit MAD 7.5-9.3 entsprechen."
+      ]
+    }
+  ]
+}
