@@ -4087,6 +4087,11 @@ load_game:
 				const int px = MIN(maxCam, (idx % nx) * step) + _screenWidth / 2;
 				const int py = ((maxCamY > 0) ? MIN(maxCamY, (idx / nx) * step) : 0) + _screenHeight / 2;
 				setCameraAt(px, py);
+				// setCameraAt setzt nur die Waagerechte; im Rasterpfad kam die Senkrechte
+				// deshalb nie an und die Kamera blieb auf ihrer Spielposition. Hier beide
+				// Achsen setzen, damit HD_SCROLL_HOLD eine senkrechte Messfahrt erlaubt.
+				camera._cur.x = camera._dest.x = px;
+				camera._cur.y = camera._dest.y = py;
 				camera._follows = 0;
 				_cameraIsFrozen = true;	// moveCamera steigt vorher aus (camera.cpp:294)
 			} else {

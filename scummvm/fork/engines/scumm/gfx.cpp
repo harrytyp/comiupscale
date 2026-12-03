@@ -2909,7 +2909,7 @@ int step2_fgPixels = 0;
 			// Inventory FLOBJs (obj_nr >= 105) have their real screen position in the
 			// blast queue cache. Override the FLOBJ's (0,0) position with it.
 			int blastX = -1, blastY = -1;
-			if (od.x_pos == 0 && od.y_pos == 0 && od.obj_nr >= 105) {
+			if (od.x_pos == 0 && od.y_pos == 0 && od.obj_nr > 0) {
 				Common::HashMap<int, Common::Point>::iterator it = _inventoryHDPositions.find(od.obj_nr);
 				if (it != _inventoryHDPositions.end()) {
 					blastX = it->_value.x;
@@ -2917,17 +2917,20 @@ int step2_fgPixels = 0;
 				}
 			}
 			// od.x_pos/y_pos are room coordinates (drawObject blits them via
-			// strips, i.e. relative to _screenStartStrip); the blast-cache
-			// override for inventory FLOBJs is already screen based. Convert
-			// both to HD viewport coordinates.
+			// strips, i.e. relative to _screenStartStrip). The blast cache stores
+			// x screen based and y as a room row (see script_v8 superBlastObject),
+			// so x comes straight across while y needs the camera row subtracted.
+			// For inventory/cursor objects the old, unscrolled path is kept.
 			// Senkrecht muss die Kamera ebenso abgezogen werden. Vorher fehlte das,
 			// weshalb in senkrecht scrollenden Raeumen jedes Objekt auf seiner
 			// Raumzeile stand und mit der Kamera durchs Bild wanderte (die Fahne in
 			// den Schiffskampfkarten). Nur wenn der Raum hoeher ist als der
 			// Bildschirm, sonst bleibt es bei der alten Rechnung.
-			int camYSd = sdTop;
+			const int camYSd = sdTop;
+			const bool blastIstInventar = (od.obj_nr >= 105 && od.obj_nr <= 274);
 			int xPos = (blastX >= 0) ? blastX : od.x_pos - sdLeft;
-			int yPos = (blastY >= 0) ? blastY : od.y_pos - camYSd;
+			int yPos = (blastY >= 0) ? (blastY - (blastIstInventar ? 0 : camYSd))
+			                          : od.y_pos - camYSd;
 			int64 hdX = (int64)xPos * hdW / MAX(1, visW);
 			int64 hdY = (int64)yPos * hdH / MAX(1, visH);
 			int hdObjW = MIN<int>(hdObjSurfPtr->w, (int)(hdW - hdX));
@@ -2951,8 +2954,9 @@ int step2_fgPixels = 0;
 			if (od.fl_object_index != 0) {
 				int sx = xPos;
 				int sy = yPos;
-				// Override with cached blast position if available (inventory items)
-				if (blastX >= 0) { sx = blastX; sy = blastY; }
+				// xPos/yPos tragen die Blast-Position bereits (y mit Kamera);
+				// ein zweites Einsetzen von blastY wuerde die Senkrechte wieder
+				// auf die Raumzeile zuruecksetzen.
 				int sw = MIN<int>(od.width, visX - sx);
 				int sh = MIN<int>(od.height, visH - sy);
 				int visiblePixels = 0;

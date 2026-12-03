@@ -1,0 +1,207 @@
+Using configuration file: /opt/data/local/comi-hd-repo/release/linux/scummvm_video.ini
+WARNING: Could not initialize SDL joystick: SDL not built with joystick support!
+WARNING: You are missing a valid 'translations.dat' file. GUI translation will not be available!
+WARNING: generateZipSet: Could not find 'gui-icons.dat'!
+WARNING: ScummEngine: HD path from game-dir sibling: ./hd!
+WARNING: HDAssetManager: HD mode ENABLED at ./hd!
+WARNING: HDAssetManager: room 25 has two different backgrounds (./hd/backgrounds/0025_banjo.png, ./hd/backgrounds/bg_0025.png); using ./hd/backgrounds/bg_0025.png!
+WARNING: hd_trace: HdCostumeManager: 25302 HD costume frames available!
+WARNING: HdFontManager: Font 0 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: ./hd/fonts/FONT0.NUT_chars.png!
+WARNING: HdFontManager: Font 1 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: ./hd/fonts/FONT1.NUT_chars.png!
+WARNING: HdFontManager: Font 2 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: ./hd/fonts/FONT2.NUT_chars.png!
+WARNING: HdFontManager: Font 3 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: ./hd/fonts/FONT3.NUT_chars.png!
+WARNING: HdFontManager: Font 4 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: ./hd/fonts/FONT4.NUT_chars.png!
+WARNING: HD mode enabled, scale=4, path=./hd!
+WARNING: HDAssetManager: Converting 24-bit PNG to 32-bit RGBA!
+WARNING: HD: preloaded bg_0000 (2560x1920) scale=4!
+WARNING: HD: init at 2560x1920 fmt=32 bpp err=0!
+WARNING: HQ-MUSIC: no audio file ./hd/audio/43 Unleash the Cannons.wav (cue 1320-S~1.IMX) via mixer path!
+WARNING: HD: loaded bg for room 40 (4800x4800) scale=4 (room 1200x1200)!
+WARNING: JEV HARNESS: init v=8 hasKey=0 fd=9 path=/opt/data/tmp/jev26_head.fifo!
+WARNING: OBJQUEUE: 982 object textures queued for lazy loading!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=0 mask=0 pal=1!
+WARNING: CURSORDUMP: da w=80 h=56 bpp=4 pal=0 vis=0!
+WARNING: CURSORBLIT 1 t=3841 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 2 t=3926 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 3 t=4008 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 4 t=4232 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 5 t=4318 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 6 t=4405 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 7 t=4612 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 8 t=4699 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 9 t=4786 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 10 t=4986 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 11 t=5072 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 12 t=5162 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 13 t=5362 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 14 t=5449 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 15 t=5531 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 16 t=5762 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 17 t=5842 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 18 t=5976 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 19 t=6193 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 20 t=6275 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 21 t=6288 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 22 t=6373 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 23 t=6561 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 24 t=6657 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 25 t=6751 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 26 t=6972 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 27 t=7049 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 28 t=7131 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 29 t=7374 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 30 t=7480 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: HD DEBUG: frame=30 bg=4800x4800 screen=640x480 comp=2560x1920 autoshots=0!
+WARNING: CURSORBLIT 31 t=7579 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORDUMP: da w=80 h=56 bpp=4 pal=0 vis=1!
+WARNING: CURSORBLIT 32 t=7874 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 33 t=7945 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 34 t=8024 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 35 t=8228 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 36 t=8311 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 37 t=8401 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 38 t=8604 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 39 t=8685 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 40 t=8782 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 41 t=9000 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 42 t=9091 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 43 t=9163 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 44 t=9178 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 45 t=9379 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 46 t=9632 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 47 t=9859 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 48 t=10067 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 49 t=10162 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 50 t=10249 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 51 t=10484 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 52 t=10561 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 53 t=10640 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 54 t=10860 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 55 t=10946 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 56 t=10957 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 57 t=11039 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 58 t=11264 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 59 t=11360 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 60 t=11446 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 61 t=11670 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 62 t=11763 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 63 t=11840 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORDUMP: da w=80 h=56 bpp=4 pal=0 vis=1!
+WARNING: CURSORBLIT 64 t=12120 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 65 t=12199 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 66 t=12277 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 67 t=12510 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 68 t=12608 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 69 t=12702 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 70 t=12916 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 71 t=13000 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 72 t=13078 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 73 t=13285 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 74 t=13361 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 75 t=13437 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 76 t=13675 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 77 t=13760 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 78 t=13855 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 79 t=14085 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 80 t=14172 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 81 t=14271 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 82 t=14516 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 83 t=14604 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 84 t=14691 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 85 t=14900 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 86 t=14986 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 87 t=15071 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 88 t=15285 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 89 t=15369 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 90 t=15379 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 91 t=15462 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 92 t=15667 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: HD_EXIT_AFTER_SHOTS=30 erreicht (30 Aufnahmen), Spiel wird beendet!
+User picked target 'comi' (engine ID 'scumm', game ID 'comi')...

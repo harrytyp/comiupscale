@@ -1,0 +1,758 @@
+FRAMESTATE t=3074 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=0 CURSOR_SET img=257 room=3 idx=1 mouse=(104,56)
+F=0 CURSOR_ITEM obj=257 room=3 img=1 pos=(104,56)
+F=0 CURSOR_SET img=257 room=3 idx=1 mouse=(104,56)
+F=0 CURSOR_ITEM obj=257 room=3 img=1 pos=(104,56)
+F=0 CURSOR_SET img=257 room=3 idx=1 mouse=(104,56)
+F=0 CURSOR_ITEM obj=257 room=3 img=1 pos=(104,56)
+F=0 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=0 JEV HARNESS: INVENTORY 0 invScript=0 room=40
+F=0 room=40 hdRoom=40 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=0 hdgeom: scale=4 camX=0 camY=660 bg=4800x4800 room=1200x1200 comp=2560x1920 xstart=0 vs=640x1200 pitch=648
+F=0 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=0 step2 invArea: fg=121872/2867200 (4.3%) hdRoom=40 curRoom=40 cleanValid=1 verbDraw=0
+F=0 ROOM CHANGE: entering room 40, 200 objects:
+F=0 ROOM OBJ: oi=7 obj=836 fl=7 state=0 pos=(0,0) sz=(40x88) name=windsock-ssw
+F=0 ROOM OBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) name=dialog-increment-icon
+F=0 ROOM OBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) name=dialog-decrement-icon
+F=0 ROOM OBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) name=system-cursor-icon
+F=0 ROOM OBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) name=inventory-bg-object
+F=0 ROOM OBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) name=increment-inventory-arrow
+F=0 ROOM OBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) name=decrement-inventory-arrow
+F=0 JEV EGO: actor=2 x=86 y=403 room=40
+F=0 JEV INV: count=0 objs=
+F=0 WAITCURSOR an frame=0 room=40 t=3195 sz=320x224
+F=0 PREWARM: room 40 — 0 objects, 16 costume frames cached
+F=0 WAITCURSOR aus frame=0 room=40 t=3414 bleibt=0
+F=0 step2.5 FLOBJ: oi=7 obj=836 fl=7 state=0 pos=(0,0) sz=(40x88) room=40
+F=0 RENDER obj=836 fl=7 visible=3504 invActive=0
+F=0 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=40
+F=0 RENDER obj=189 fl=6 visible=1024 invActive=0
+F=0 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=40
+F=0 RENDER obj=188 fl=5 visible=1280 invActive=0
+F=0 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=40
+F=0 RENDER obj=105 fl=4 visible=4480 invActive=0
+F=0 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=40
+F=0 CULL obj=114 fl=3 visible=113104 invActive=0
+F=0 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=40
+F=0 RENDER obj=115 fl=2 visible=3200 invActive=0
+F=0 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=40
+F=0 RENDER obj=116 fl=1 visible=3200 invActive=0
+F=0 step2.5 objects: loaded=6 skipped=0 culled=1 randdeckend=0 randhalb=0
+F=0 DRAW objekt obj=836 hd=(128,864) 8bit=(32,216) sz=(160x352)
+F=0 INV-BLAST obj=836 art=raum room=39 img=2 pstate=1 mode=0 pos=(32,216) loaded=1 skip=0 sz=(160x352)
+F=0 BLAST_DUMP[0] obj=836 mode=0 pos=(32,381) img=2
+F=0 step2.5b blast-inventory: loaded=1 skipped=0
+F=0 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=403
+F=0 costume HIT: actor=2 costume=0244 cel=0 pos=(180,548) surf=312x648 sort=403 scl=255,255 blit=312x648
+F=0 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=404
+F=0 costume HIT: actor=18 costume=0245 cel=0 pos=(184,556) surf=320x464 sort=404 scl=255,255 blit=320x464
+F=0 step2.6 costumes: loaded=2 skipped=78 (noCostume=78 noCel=0 noHdCostume=0 loadFail=0) maskiert=0 saum=2126 randdeckend=0 randhalb=21953 px=182542 rest8=11727 schatten=0
+F=0 hdperf: kostuempfad je Eintrag laden=10821 vorbereiten=23 punkte=3447 rest8=182 us
+F=0 hdperf: kostuempfad 2 Eintraege, 182542 Punkte, 1112 Zeilen, rest8-Flaeche=21916, gesamt 28 ms, dies Bild Treffer 0 Dekodes 2
+F=0 step2.6b ui-overlay: pixels=0 (optimized: 8-bit scan)
+F=0 hdperf: raumeintritt room=40 t0=2464 bg=531 ms davor=151 ms vorladung=188 ms rest=319 ms erstes_bild=1189 ms dekodes=2
+FRAMESTATE t=3851 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=1 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=1 step2.5 FLOBJ: oi=7 obj=836 fl=7 state=0 pos=(0,0) sz=(40x88) room=40
+F=1 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=40
+F=1 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=40
+F=1 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=40
+F=1 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=40
+F=1 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=40
+F=1 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=40
+F=1 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=1 INV-BLAST obj=836 art=raum room=39 img=3 pstate=2 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=1 ACTOR: id=2 costume=0244 cel=0 pos=(86,401) elev=0 xstart=0 scale=(255,255) w=24 top=300 bot=462 room=40 hd=1 rel=(-41,-101) limb0=(-41,-101) nLimb=1 face=1
+F=1 ACTOR: id=18 costume=0245 cel=0 pos=(86,402) elev=0 xstart=0 scale=(255,255) w=24 top=302 bot=418 room=40 hd=1 rel=(-40,-100) limb0=(-40,-100) nLimb=1 face=1
+F=1 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=401
+F=1 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=402
+FRAMESTATE t=3936 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=2 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=2 step2.5 FLOBJ: oi=7 obj=836 fl=7 state=0 pos=(0,0) sz=(40x88) room=40
+F=2 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=40
+F=2 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=40
+F=2 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=40
+F=2 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=40
+F=2 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=40
+F=2 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=40
+F=2 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=2 INV-BLAST obj=836 art=raum room=39 img=4 pstate=3 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=2 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=399
+F=2 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=400
+FRAMESTATE t=4018 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=3 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=3 step2.5 FLOBJ: oi=7 obj=836 fl=7 state=0 pos=(0,0) sz=(40x88) room=40
+F=3 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=40
+F=3 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=40
+F=3 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=40
+F=3 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=40
+F=3 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=40
+F=3 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=40
+F=3 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=3 INV-BLAST obj=836 art=raum room=39 img=5 pstate=4 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=3 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=397
+F=3 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=398
+FRAMESTATE t=4244 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=4 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=4 step2.5 FLOBJ: oi=7 obj=836 fl=7 state=0 pos=(0,0) sz=(40x88) room=40
+F=4 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=40
+F=4 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=40
+F=4 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=40
+F=4 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=40
+F=4 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=40
+F=4 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=40
+F=4 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=4 INV-BLAST obj=836 art=raum room=39 img=6 pstate=5 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=4 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=395
+F=4 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=396
+FRAMESTATE t=4328 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=5 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=5 step2.5 FLOBJ: oi=7 obj=836 fl=7 state=0 pos=(0,0) sz=(40x88) room=40
+F=5 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=40
+F=5 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=40
+F=5 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=40
+F=5 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=40
+F=5 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=40
+F=5 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=40
+F=5 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=5 INV-BLAST obj=836 art=raum room=39 img=7 pstate=6 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=5 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=393
+F=5 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=394
+FRAMESTATE t=4415 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=6 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=6 step2.5 FLOBJ: oi=7 obj=836 fl=7 state=0 pos=(0,0) sz=(40x88) room=40
+F=6 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=40
+F=6 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=40
+F=6 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=40
+F=6 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=40
+F=6 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=40
+F=6 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=40
+F=6 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=6 INV-BLAST obj=836 art=raum room=39 img=8 pstate=7 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=6 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=391
+F=6 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=392
+FRAMESTATE t=4621 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=7 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=7 step2.5 FLOBJ: oi=7 obj=836 fl=7 state=0 pos=(0,0) sz=(40x88) room=40
+F=7 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=40
+F=7 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=40
+F=7 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=40
+F=7 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=40
+F=7 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=40
+F=7 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=40
+F=7 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=7 INV-BLAST obj=836 art=raum room=39 img=9 pstate=8 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=7 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=389
+F=7 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=390
+FRAMESTATE t=4708 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=8 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=8 step2.5 FLOBJ: oi=7 obj=836 fl=7 state=0 pos=(0,0) sz=(40x88) room=40
+F=8 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=40
+F=8 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=40
+F=8 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=40
+F=8 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=40
+F=8 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=40
+F=8 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=40
+F=8 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=8 INV-BLAST obj=836 art=raum room=39 img=10 pstate=9 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=8 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=387
+F=8 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=388
+FRAMESTATE t=4796 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=9 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=9 step2.5 FLOBJ: oi=7 obj=836 fl=7 state=0 pos=(0,0) sz=(40x88) room=40
+F=9 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=40
+F=9 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=40
+F=9 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=40
+F=9 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=40
+F=9 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=40
+F=9 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=40
+F=9 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=9 INV-BLAST obj=836 art=raum room=39 img=1 pstate=0 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=9 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=385
+F=9 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=386
+FRAMESTATE t=4996 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=10 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=10 step2.5 FLOBJ: oi=7 obj=836 fl=7 state=0 pos=(0,0) sz=(40x88) room=40
+F=10 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=40
+F=10 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=40
+F=10 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=40
+F=10 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=40
+F=10 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=40
+F=10 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=40
+F=10 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=10 INV-BLAST obj=836 art=raum room=39 img=2 pstate=1 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=10 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=383
+F=10 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=384
+FRAMESTATE t=5082 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=11 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=11 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=11 INV-BLAST obj=836 art=raum room=39 img=3 pstate=2 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=11 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=381
+F=11 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=382
+FRAMESTATE t=5171 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=12 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=12 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=12 INV-BLAST obj=836 art=raum room=39 img=4 pstate=3 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=12 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=379
+F=12 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=380
+FRAMESTATE t=5372 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=13 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=13 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=13 INV-BLAST obj=836 art=raum room=39 img=5 pstate=4 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=13 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=377
+F=13 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=378
+FRAMESTATE t=5461 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=14 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=14 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=14 INV-BLAST obj=836 art=raum room=39 img=6 pstate=5 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=14 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=375
+F=14 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=376
+FRAMESTATE t=5540 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=15 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=15 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=15 INV-BLAST obj=836 art=raum room=39 img=7 pstate=6 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=15 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=373
+F=15 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=374
+FRAMESTATE t=5772 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=16 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=16 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=16 INV-BLAST obj=836 art=raum room=39 img=8 pstate=7 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=16 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=371
+F=16 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=372
+FRAMESTATE t=5852 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=17 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=17 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=17 INV-BLAST obj=836 art=raum room=39 img=9 pstate=8 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=17 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=369
+F=17 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=370
+FRAMESTATE t=5985 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=18 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=18 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=18 INV-BLAST obj=836 art=raum room=39 img=10 pstate=9 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=18 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=367
+F=18 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=368
+FRAMESTATE t=6204 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=19 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=19 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=19 INV-BLAST obj=836 art=raum room=39 img=1 pstate=0 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=19 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=365
+F=19 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=366
+FRAMESTATE t=6301 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=20 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=20 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=20 INV-BLAST obj=836 art=raum room=39 img=2 pstate=1 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=20 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=363
+F=20 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=364
+FRAMESTATE t=6382 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=21 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=21 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=21 INV-BLAST obj=836 art=raum room=39 img=3 pstate=2 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=21 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=361
+F=21 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=362
+FRAMESTATE t=6571 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=22 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=22 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=22 INV-BLAST obj=836 art=raum room=39 img=4 pstate=3 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=22 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=359
+F=22 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=360
+FRAMESTATE t=6670 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=23 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=23 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=23 INV-BLAST obj=836 art=raum room=39 img=5 pstate=4 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=23 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=357
+F=23 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=358
+FRAMESTATE t=6760 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=24 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=24 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=24 INV-BLAST obj=836 art=raum room=39 img=6 pstate=5 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=24 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=355
+F=24 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=356
+FRAMESTATE t=6982 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=25 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=25 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=25 INV-BLAST obj=836 art=raum room=39 img=7 pstate=6 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=25 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=353
+F=25 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=354
+FRAMESTATE t=7058 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=26 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=26 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=26 INV-BLAST obj=836 art=raum room=39 img=8 pstate=7 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=26 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=351
+F=26 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=352
+FRAMESTATE t=7145 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=27 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=27 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=27 INV-BLAST obj=836 art=raum room=39 img=9 pstate=8 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=27 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=349
+F=27 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=350
+FRAMESTATE t=7386 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=28 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=28 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=28 INV-BLAST obj=836 art=raum room=39 img=10 pstate=9 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=28 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=347
+F=28 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=348
+FRAMESTATE t=7490 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=29 hdperf: hintergrund 3 ms im Schnitt, max 16 ms (30 Bilder)
+F=29 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=29 hdperf: vordergrund 2 ms im Schnitt, max 5 ms, 8575 Vordergrundpixel (30 Bilder)
+F=29 hdperf: vorstufe 0 ms, maskenaufbau 0 ms, zwischenschritt 2 ms (30 Bilder)
+F=29 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=29 INV-BLAST obj=836 art=raum room=39 img=1 pstate=0 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=29 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=345
+F=29 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=346
+F=29 hdperf: objekte+kostueme+schrift 25 ms im Schnitt, max 461 ms (30 Bilder)
+F=29 hdperf: kostuemzugriffe treffer=58 dekode=4 (seit Start)
+F=29 hdperf: celdekode je Cel laden=6.8 (png=4.9 konv=0.5 franse=1.0) loecher=2.1 kopie=0.9 dest=0.8 prune=0.0 ms, 0.20 MPix je Cel, 23.83 ms/MPix Dekode
+F=29 hdperf: step2.5 objekte 14 ms, step2.6 kostueme 7 ms (30 Bilder)
+F=29 hdperf: uebergabe an die grafik 2 ms im Schnitt, max 7 ms (30 Bilder)
+FRAMESTATE t=7588 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=30 FRAME-TIMING: avg=86ms max=715ms FPS=11.6 (30 frames)
+F=30 F=30 JEV EGO: actor=2 x=86 y=345 room=40
+F=30 F=30 JEV INVTICK: count=0 objs=
+F=30 F=30 JEV INPUT: userPut=0 cutsceneDepth=0 leftBtn=0
+F=30 hdperf: vorladung 13 ms im Schnitt, max 69 ms (30 Bilder)
+F=30 hdperf: komposition gesamt 99 ms im Schnitt, max 718 ms (30 Bilder)
+F=30 hdperf: bildzeit 151 ms im Schnitt, max 795 ms (30 Runden, 6.6 FPS, davon warten 50 ms, scummLoop 101 ms)
+F=30 room=40 hdRoom=40 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=30 hdgeom: scale=4 camX=0 camY=420 bg=4800x4800 room=1200x1200 comp=2560x1920 xstart=0 vs=640x1200 pitch=648
+F=30 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=30 step2 invArea: fg=117216/2867200 (4.1%) hdRoom=40 curRoom=40 cleanValid=1 verbDraw=0
+F=30 step2.5 objects: loaded=6 skipped=0 culled=1 randdeckend=0 randhalb=0
+F=30 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=30 INV-BLAST obj=836 art=raum room=39 img=2 pstate=1 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=30 BLAST_DUMP[0] obj=836 mode=0 pos=(32,488) img=2
+F=30 step2.5b blast-inventory: loaded=1 skipped=0
+F=30 ACTOR: id=2 costume=0244 cel=0 pos=(86,343) elev=0 xstart=0 scale=(255,255) w=24 top=242 bot=404 room=40 hd=1 rel=(-41,-101) limb0=(-41,-101) nLimb=1 face=1
+F=30 ACTOR: id=18 costume=0245 cel=0 pos=(86,344) elev=0 xstart=0 scale=(255,255) w=24 top=244 bot=360 room=40 hd=1 rel=(-40,-100) limb0=(-40,-100) nLimb=1 face=1
+F=30 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=343
+F=30 costume HIT: actor=2 costume=0244 cel=0 pos=(180,548) surf=312x648 sort=343 scl=255,255 blit=312x648
+F=30 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=344
+F=30 costume HIT: actor=18 costume=0245 cel=0 pos=(184,556) surf=320x464 sort=344 scl=255,255 blit=320x464
+F=30 step2.6 costumes: loaded=2 skipped=78 (noCostume=78 noCel=0 noHdCostume=0 loadFail=0) maskiert=0 saum=2126 randdeckend=0 randhalb=21953 px=182542 rest8=11727 schatten=0
+F=30 hdperf: kostuempfad je Eintrag laden=350 vorbereiten=14 punkte=3028 rest8=192 us
+F=30 hdperf: kostuempfad 62 Eintraege, 5658802 Punkte, 34472 Zeilen, rest8-Flaeche=679396, gesamt 222 ms, dies Bild Treffer 2 Dekodes 0
+F=30 step2.6b ui-overlay: pixels=0 (optimized: 8-bit scan)
+FRAMESTATE t=7884 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=31 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=31 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=31 INV-BLAST obj=836 art=raum room=39 img=3 pstate=2 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=31 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=341
+F=31 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=342
+FRAMESTATE t=7954 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=32 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=32 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=32 INV-BLAST obj=836 art=raum room=39 img=4 pstate=3 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=32 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=339
+F=32 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=340
+FRAMESTATE t=8036 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=33 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=33 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=33 INV-BLAST obj=836 art=raum room=39 img=5 pstate=4 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=33 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=337
+F=33 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=338
+FRAMESTATE t=8238 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=34 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=34 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=34 INV-BLAST obj=836 art=raum room=39 img=6 pstate=5 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=34 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=335
+F=34 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=336
+FRAMESTATE t=8320 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=35 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=35 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=35 INV-BLAST obj=836 art=raum room=39 img=7 pstate=6 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=35 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=333
+F=35 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=334
+FRAMESTATE t=8410 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=36 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=36 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=36 INV-BLAST obj=836 art=raum room=39 img=8 pstate=7 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=36 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=331
+F=36 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=332
+FRAMESTATE t=8613 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=37 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=37 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=37 INV-BLAST obj=836 art=raum room=39 img=9 pstate=8 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=37 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=329
+F=37 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=330
+FRAMESTATE t=8695 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=38 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=38 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=38 INV-BLAST obj=836 art=raum room=39 img=10 pstate=9 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=38 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=327
+F=38 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=328
+FRAMESTATE t=8792 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=39 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=39 DRAW raumobj obj=836 room=39 state=0 hd=(0,-348) 8bit=(0,-87) sz=160x352 surf=160x352 fl=7
+F=39 VERIFY obj=836(windsock-ssw) src=160x352 exp=160x352 sizeOK=1 isHD=0 colors=44 posOK=0 matches=0/5
+F=39 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=39 INV-BLAST obj=836 art=raum room=39 img=1 pstate=0 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=39 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=325
+F=39 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=326
+FRAMESTATE t=9010 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=40 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=40 DRAW raumobj obj=836 room=39 state=0 hd=(0,-340) 8bit=(0,-85) sz=160x352 surf=160x352 fl=7
+F=40 VERIFY obj=836(windsock-ssw) src=160x352 exp=160x352 sizeOK=1 isHD=0 colors=44 posOK=0 matches=0/6
+F=40 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=40 INV-BLAST obj=836 art=raum room=39 img=2 pstate=1 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=40 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=323
+F=40 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=324
+FRAMESTATE t=9100 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=41 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=41 DRAW raumobj obj=836 room=39 state=0 hd=(0,-332) 8bit=(0,-83) sz=160x352 surf=160x352 fl=7
+F=41 VERIFY obj=836(windsock-ssw) src=160x352 exp=160x352 sizeOK=1 isHD=0 colors=44 posOK=0 matches=0/9
+F=41 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=41 INV-BLAST obj=836 art=raum room=39 img=3 pstate=2 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=41 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=321
+F=41 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=322
+FRAMESTATE t=9187 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=42 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=42 DRAW raumobj obj=836 room=39 state=0 hd=(0,-324) 8bit=(0,-81) sz=160x352 surf=160x352 fl=7
+F=42 VERIFY obj=836(windsock-ssw) src=160x352 exp=160x352 sizeOK=1 isHD=0 colors=44 posOK=0 matches=0/5
+F=42 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=42 INV-BLAST obj=836 art=raum room=39 img=4 pstate=3 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=42 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=319
+F=42 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=320
+FRAMESTATE t=9390 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=43 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=43 DRAW raumobj obj=836 room=39 state=0 hd=(0,-316) 8bit=(0,-79) sz=160x352 surf=160x352 fl=7
+F=43 VERIFY obj=836(windsock-ssw) src=160x352 exp=160x352 sizeOK=1 isHD=0 colors=44 posOK=1 matches=1/10
+F=43 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=43 INV-BLAST obj=836 art=raum room=39 img=5 pstate=4 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=43 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=317
+F=43 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=318
+FRAMESTATE t=9642 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=44 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=44 DRAW raumobj obj=836 room=39 state=0 hd=(0,-308) 8bit=(0,-77) sz=160x352 surf=160x352 fl=7
+F=44 VERIFY obj=836(windsock-ssw) src=160x352 exp=160x352 sizeOK=1 isHD=0 colors=44 posOK=0 matches=0/13
+F=44 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=44 INV-BLAST obj=836 art=raum room=39 img=6 pstate=5 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=44 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=315
+F=44 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=316
+FRAMESTATE t=9869 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=45 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=45 DRAW raumobj obj=836 room=39 state=0 hd=(0,-300) 8bit=(0,-75) sz=160x352 surf=160x352 fl=7
+F=45 VERIFY obj=836(windsock-ssw) src=160x352 exp=160x352 sizeOK=1 isHD=0 colors=44 posOK=0 matches=0/12
+F=45 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=45 INV-BLAST obj=836 art=raum room=39 img=7 pstate=6 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=45 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=313
+F=45 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=314
+FRAMESTATE t=10077 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=46 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=46 DRAW raumobj obj=836 room=39 state=0 hd=(0,-292) 8bit=(0,-73) sz=160x352 surf=160x352 fl=7
+F=46 VERIFY obj=836(windsock-ssw) src=160x352 exp=160x352 sizeOK=1 isHD=0 colors=44 posOK=1 matches=1/8
+F=46 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=46 INV-BLAST obj=836 art=raum room=39 img=8 pstate=7 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=46 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=311
+F=46 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=312
+FRAMESTATE t=10172 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=47 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=47 DRAW raumobj obj=836 room=39 state=0 hd=(0,-284) 8bit=(0,-71) sz=160x352 surf=160x352 fl=7
+F=47 VERIFY obj=836(windsock-ssw) src=160x352 exp=160x352 sizeOK=1 isHD=0 colors=44 posOK=0 matches=0/8
+F=47 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=47 INV-BLAST obj=836 art=raum room=39 img=9 pstate=8 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=47 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=309
+F=47 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=310
+FRAMESTATE t=10259 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=48 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=48 DRAW raumobj obj=836 room=39 state=0 hd=(0,-276) 8bit=(0,-69) sz=160x352 surf=160x352 fl=7
+F=48 VERIFY obj=836(windsock-ssw) src=160x352 exp=160x352 sizeOK=1 isHD=0 colors=44 posOK=0 matches=0/6
+F=48 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=48 INV-BLAST obj=836 art=raum room=39 img=10 pstate=9 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=48 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=307
+F=48 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=308
+FRAMESTATE t=10493 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=49 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=49 SKIP obj=836 verdeckt (Treffer 0 von 8)
+F=49 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=49 INV-BLAST obj=836 art=raum room=39 img=1 pstate=0 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=49 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=305
+F=49 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=306
+FRAMESTATE t=10571 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=50 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=50 SKIP obj=836 verdeckt (Treffer 0 von 8)
+F=50 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=50 INV-BLAST obj=836 art=raum room=39 img=2 pstate=1 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=50 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=303
+F=50 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=304
+FRAMESTATE t=10652 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=51 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=51 SKIP obj=836 verdeckt (Treffer 0 von 11)
+F=51 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=51 INV-BLAST obj=836 art=raum room=39 img=3 pstate=2 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=51 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=301
+F=51 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=302
+FRAMESTATE t=10873 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=52 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=52 SKIP obj=836 verdeckt (Treffer 0 von 11)
+F=52 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=52 INV-BLAST obj=836 art=raum room=39 img=4 pstate=3 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=52 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=299
+F=52 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=300
+FRAMESTATE t=10968 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=53 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=53 SKIP obj=836 verdeckt (Treffer 0 von 13)
+F=53 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=53 INV-BLAST obj=836 art=raum room=39 img=5 pstate=4 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=53 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=297
+F=53 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=298
+FRAMESTATE t=11049 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=54 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=54 SKIP obj=836 verdeckt (Treffer 0 von 13)
+F=54 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=54 INV-BLAST obj=836 art=raum room=39 img=6 pstate=5 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=54 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=295
+F=54 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=296
+FRAMESTATE t=11273 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=55 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=55 SKIP obj=836 verdeckt (Treffer 0 von 16)
+F=55 DRAW raumobj obj=105 room=3 state=0 hd=(0,-220) 8bit=(0,-55) sz=320x224 surf=320x224 fl=4
+F=55 VERIFY obj=105(system-cursor-icon) src=320x224 exp=320x224 sizeOK=1 isHD=0 colors=8 posOK=0 matches=0/2
+F=55 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=55 INV-BLAST obj=836 art=raum room=39 img=7 pstate=6 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=55 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=293
+F=55 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=294
+FRAMESTATE t=11369 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=56 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=56 SKIP obj=836 verdeckt (Treffer 0 von 16)
+F=56 DRAW raumobj obj=105 room=3 state=0 hd=(0,-212) 8bit=(0,-53) sz=320x224 surf=320x224 fl=4
+F=56 VERIFY obj=105(system-cursor-icon) src=320x224 exp=320x224 sizeOK=1 isHD=0 colors=8 posOK=0 matches=0/5
+F=56 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=56 INV-BLAST obj=836 art=raum room=39 img=8 pstate=7 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=56 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=291
+F=56 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=292
+FRAMESTATE t=11457 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=57 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=57 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=57 INV-BLAST obj=836 art=raum room=39 img=9 pstate=8 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=57 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=289
+F=57 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=290
+FRAMESTATE t=11681 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=58 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=58 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=58 INV-BLAST obj=836 art=raum room=39 img=10 pstate=9 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=58 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=287
+F=58 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=288
+FRAMESTATE t=11773 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=59 hdperf: hintergrund 2 ms im Schnitt, max 4 ms (30 Bilder)
+F=59 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=59 hdperf: vordergrund 5 ms im Schnitt, max 10 ms, 4619 Vordergrundpixel (30 Bilder)
+F=59 hdperf: vorstufe 0 ms, maskenaufbau 1 ms, zwischenschritt 1 ms (30 Bilder)
+F=59 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=59 INV-BLAST obj=836 art=raum room=39 img=1 pstate=0 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=59 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=285
+F=59 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=286
+F=59 hdperf: objekte+kostueme+schrift 10 ms im Schnitt, max 14 ms (30 Bilder)
+F=59 hdperf: kostuemzugriffe treffer=118 dekode=4 (seit Start)
+F=59 hdperf: celdekode je Cel laden=6.8 (png=4.9 konv=0.5 franse=1.0) loecher=2.1 kopie=0.9 dest=0.8 prune=0.0 ms, 0.20 MPix je Cel, 23.83 ms/MPix Dekode
+F=59 hdperf: step2.5 objekte 0 ms, step2.6 kostueme 6 ms (30 Bilder)
+F=59 hdperf: uebergabe an die grafik 2 ms im Schnitt, max 3 ms (30 Bilder)
+FRAMESTATE t=11850 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=60 FRAME-TIMING: avg=71ms max=245ms FPS=14.1 (30 frames)
+F=60 F=60 JEV EGO: actor=2 x=86 y=285 room=40
+F=60 F=60 JEV INVTICK: count=0 objs=
+F=60 F=60 JEV INPUT: userPut=0 cutsceneDepth=0 leftBtn=0
+F=60 hdperf: vorladung 17 ms im Schnitt, max 180 ms (30 Bilder)
+F=60 hdperf: komposition gesamt 89 ms im Schnitt, max 245 ms (30 Bilder)
+F=60 hdperf: bildzeit 142 ms im Schnitt, max 300 ms (30 Runden, 7.0 FPS, davon warten 51 ms, scummLoop 90 ms)
+F=60 room=40 hdRoom=40 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=60 hdgeom: scale=4 camX=0 camY=180 bg=4800x4800 room=1200x1200 comp=2560x1920 xstart=0 vs=640x1200 pitch=648
+F=60 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=60 step2 invArea: fg=84960/2867200 (3.0%) hdRoom=40 curRoom=40 cleanValid=1 verbDraw=0
+F=60 step2.5 objects: loaded=4 skipped=0 culled=1 randdeckend=0 randhalb=0
+F=60 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=60 INV-BLAST obj=836 art=raum room=39 img=2 pstate=1 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=60 BLAST_DUMP[0] obj=836 mode=0 pos=(32,428) img=2
+F=60 step2.5b blast-inventory: loaded=1 skipped=0
+F=60 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=283
+F=60 costume HIT: actor=2 costume=0244 cel=0 pos=(180,548) surf=312x648 sort=283 scl=255,255 blit=312x648
+F=60 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=284
+F=60 costume HIT: actor=18 costume=0245 cel=0 pos=(184,556) surf=320x464 sort=284 scl=255,255 blit=320x464
+F=60 step2.6 costumes: loaded=2 skipped=78 (noCostume=78 noCel=0 noHdCostume=0 loadFail=0) maskiert=0 saum=2126 randdeckend=0 randhalb=21953 px=182542 rest8=8205 schatten=1
+F=60 hdperf: kostuempfad je Eintrag laden=179 vorbereiten=14 punkte=3021 rest8=212 us
+F=60 hdperf: kostuempfad 122 Eintraege, 11135062 Punkte, 67832 Zeilen, rest8-Flaeche=1336876, gesamt 418 ms, dies Bild Treffer 2 Dekodes 0
+F=60 step2.6b ui-overlay: pixels=0 (optimized: 8-bit scan)
+FRAMESTATE t=12129 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=61 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=61 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=61 INV-BLAST obj=836 art=raum room=39 img=3 pstate=2 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=61 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=281
+F=61 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=282
+FRAMESTATE t=12208 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=62 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=62 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=62 INV-BLAST obj=836 art=raum room=39 img=4 pstate=3 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=62 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=279
+F=62 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=280
+FRAMESTATE t=12287 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=63 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=63 DRAW raumobj obj=188 room=3 state=0 hd=(0,-156) 8bit=(0,-39) sz=128x160 surf=128x160 fl=5
+F=63 VERIFY obj=188(dialog-decrement-icon) src=128x160 exp=128x160 sizeOK=1 isHD=0 colors=85 posOK=0 matches=0/12
+F=63 DRAW raumobj obj=115 room=3 state=0 hd=(0,-156) 8bit=(0,-39) sz=320x160 surf=320x160 fl=2
+F=63 VERIFY obj=115(increment-inventory-arrow) src=320x160 exp=320x160 sizeOK=1 isHD=0 colors=138 posOK=0 matches=0/8
+F=63 DRAW raumobj obj=116 room=3 state=0 hd=(0,-156) 8bit=(0,-39) sz=320x160 surf=320x160 fl=1
+F=63 VERIFY obj=116(decrement-inventory-arrow) src=320x160 exp=320x160 sizeOK=1 isHD=0 colors=139 posOK=0 matches=0/12
+F=63 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=63 INV-BLAST obj=836 art=raum room=39 img=5 pstate=4 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=63 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=277
+F=63 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=278
+FRAMESTATE t=12524 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=64 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=64 DRAW raumobj obj=188 room=3 state=0 hd=(0,-148) 8bit=(0,-37) sz=128x160 surf=128x160 fl=5
+F=64 VERIFY obj=188(dialog-decrement-icon) src=128x160 exp=128x160 sizeOK=1 isHD=0 colors=85 posOK=0 matches=0/9
+F=64 DRAW raumobj obj=115 room=3 state=0 hd=(0,-148) 8bit=(0,-37) sz=320x160 surf=320x160 fl=2
+F=64 VERIFY obj=115(increment-inventory-arrow) src=320x160 exp=320x160 sizeOK=1 isHD=0 colors=138 posOK=0 matches=0/12
+F=64 DRAW raumobj obj=116 room=3 state=0 hd=(0,-148) 8bit=(0,-37) sz=320x160 surf=320x160 fl=1
+F=64 VERIFY obj=116(decrement-inventory-arrow) src=320x160 exp=320x160 sizeOK=1 isHD=0 colors=139 posOK=0 matches=0/7
+F=64 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=64 INV-BLAST obj=836 art=raum room=39 img=6 pstate=5 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=64 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=275
+F=64 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=276
+FRAMESTATE t=12625 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=65 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=65 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=65 INV-BLAST obj=836 art=raum room=39 img=7 pstate=6 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=65 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=273
+F=65 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=274
+FRAMESTATE t=12715 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=66 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=66 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=66 INV-BLAST obj=836 art=raum room=39 img=8 pstate=7 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=66 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=271
+F=66 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=272
+FRAMESTATE t=12925 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=67 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=67 DRAW raumobj obj=189 room=3 state=0 hd=(0,-124) 8bit=(0,-31) sz=128x128 surf=128x128 fl=6
+F=67 VERIFY obj=189(dialog-increment-icon) src=128x128 exp=128x128 sizeOK=1 isHD=0 colors=130 posOK=0 matches=0/13
+F=67 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=67 INV-BLAST obj=836 art=raum room=39 img=9 pstate=8 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=67 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=269
+F=67 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=270
+FRAMESTATE t=13008 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=68 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=68 DRAW raumobj obj=189 room=3 state=0 hd=(0,-116) 8bit=(0,-29) sz=128x128 surf=128x128 fl=6
+F=68 VERIFY obj=189(dialog-increment-icon) src=128x128 exp=128x128 sizeOK=1 isHD=0 colors=130 posOK=0 matches=0/12
+F=68 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=68 INV-BLAST obj=836 art=raum room=39 img=10 pstate=9 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=68 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=267
+F=68 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=268
+FRAMESTATE t=13089 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=69 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=69 CULL obj=836 fl=7 visible=1120 invActive=0
+F=69 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=69 INV-BLAST obj=836 art=raum room=39 img=1 pstate=0 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=69 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=265
+F=69 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=266
+FRAMESTATE t=13296 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=70 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=70 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=70 INV-BLAST obj=836 art=raum room=39 img=2 pstate=1 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=70 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=263
+F=70 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=264
+FRAMESTATE t=13370 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=71 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=71 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=71 INV-BLAST obj=836 art=raum room=39 img=3 pstate=2 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=71 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=261
+F=71 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=262
+FRAMESTATE t=13450 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=72 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=72 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=72 INV-BLAST obj=836 art=raum room=39 img=4 pstate=3 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=72 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=259
+F=72 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=260
+FRAMESTATE t=13685 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=73 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=73 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=73 INV-BLAST obj=836 art=raum room=39 img=5 pstate=4 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=73 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=257
+F=73 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=258
+FRAMESTATE t=13771 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=74 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=74 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=74 INV-BLAST obj=836 art=raum room=39 img=6 pstate=5 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=74 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=255
+F=74 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=256
+FRAMESTATE t=13869 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=75 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=75 CULL obj=105 fl=4 visible=1280 invActive=0
+F=75 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=75 INV-BLAST obj=836 art=raum room=39 img=7 pstate=6 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=75 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=253
+F=75 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=254
+FRAMESTATE t=14095 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=76 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=76 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=76 INV-BLAST obj=836 art=raum room=39 img=8 pstate=7 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=76 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=251
+F=76 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=252
+FRAMESTATE t=14186 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=77 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=77 CULL obj=188 fl=5 visible=384 invActive=0
+F=77 CULL obj=115 fl=2 visible=960 invActive=0
+F=77 CULL obj=116 fl=1 visible=960 invActive=0
+F=77 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=77 INV-BLAST obj=836 art=raum room=39 img=9 pstate=8 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=77 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=249
+F=77 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=250
+FRAMESTATE t=14282 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=78 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=78 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=78 INV-BLAST obj=836 art=raum room=39 img=10 pstate=9 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=78 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=247
+F=78 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=248
+FRAMESTATE t=14528 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=79 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=79 CULL obj=189 fl=6 visible=256 invActive=0
+F=79 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=79 INV-BLAST obj=836 art=raum room=39 img=1 pstate=0 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=79 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=245
+F=79 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=246
+FRAMESTATE t=14614 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=80 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=80 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=80 INV-BLAST obj=836 art=raum room=39 img=2 pstate=1 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=80 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=243
+F=80 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=244
+FRAMESTATE t=14704 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=81 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=81 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=81 INV-BLAST obj=836 art=raum room=39 img=3 pstate=2 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=81 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=241
+F=81 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=242
+FRAMESTATE t=14911 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=82 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=82 DRAW objekt obj=836 hd=(128,1532) 8bit=(32,383) sz=(160x352)
+F=82 INV-BLAST obj=836 art=raum room=39 img=4 pstate=3 mode=0 pos=(32,383) loaded=1 skip=0 sz=(160x352)
+F=82 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,548) 8bit=(45,137) blit=312x648 sort=239
+F=82 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,556) 8bit=(46,139) blit=320x464 sort=240
+FRAMESTATE t=14997 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=83 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=83 DRAW objekt obj=836 hd=(128,1528) 8bit=(32,382) sz=(160x352)
+F=83 INV-BLAST obj=836 art=raum room=39 img=5 pstate=4 mode=0 pos=(32,382) loaded=1 skip=0 sz=(160x352)
+F=83 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,544) 8bit=(45,136) blit=312x648 sort=237
+F=83 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,552) 8bit=(46,138) blit=320x464 sort=238
+FRAMESTATE t=15081 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=84 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=84 DRAW objekt obj=836 hd=(128,1524) 8bit=(32,381) sz=(160x352)
+F=84 INV-BLAST obj=836 art=raum room=39 img=6 pstate=5 mode=0 pos=(32,381) loaded=1 skip=0 sz=(160x352)
+F=84 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,536) 8bit=(45,134) blit=312x648 sort=235
+F=84 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,544) 8bit=(46,136) blit=320x464 sort=236
+FRAMESTATE t=15295 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=85 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=85 DRAW objekt obj=836 hd=(128,1524) 8bit=(32,381) sz=(160x352)
+F=85 INV-BLAST obj=836 art=raum room=39 img=7 pstate=6 mode=0 pos=(32,381) loaded=1 skip=0 sz=(160x352)
+F=85 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,528) 8bit=(45,132) blit=312x648 sort=233
+F=85 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,536) 8bit=(46,134) blit=320x464 sort=234
+FRAMESTATE t=15390 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=86 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=86 DRAW objekt obj=836 hd=(128,1524) 8bit=(32,381) sz=(160x352)
+F=86 INV-BLAST obj=836 art=raum room=39 img=8 pstate=7 mode=0 pos=(32,381) loaded=1 skip=0 sz=(160x352)
+F=86 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,520) 8bit=(45,130) blit=312x648 sort=231
+F=86 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,528) 8bit=(46,132) blit=320x464 sort=232
+FRAMESTATE t=15474 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=87 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=87 DRAW objekt obj=836 hd=(128,1524) 8bit=(32,381) sz=(160x352)
+F=87 INV-BLAST obj=836 art=raum room=39 img=9 pstate=8 mode=0 pos=(32,381) loaded=1 skip=0 sz=(160x352)
+F=87 DRAW kostuem actor=2 costume=0244 cel=0 hd=(180,512) 8bit=(45,128) blit=312x648 sort=229
+F=87 DRAW kostuem actor=18 costume=0245 cel=0 hd=(184,520) 8bit=(46,130) blit=320x464 sort=230

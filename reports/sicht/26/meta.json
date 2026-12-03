@@ -1,0 +1,23 @@
+{
+  "issue": 26,
+  "title": "Schiffskampfkarten: falsches Meer-Rechteck um das Boot, Flagge wandert mit der Kamera",
+  "room": 40,
+  "stand": "fix/lane-a26, cd1a9e53 + Fix (Blast-Position aller FLOBs im Objektpfad, Senkrechte im Raster-Harness)",
+  "findings": [
+    "Die vier im Issue genannten Stellen sind in main bereits mit der Senkrechten versehen: Objekt-y (gfx.cpp:2931), Kostuem-y (gfx.cpp:3729), Meeresrestore (gfx.cpp:3923/4174) und hdShiftCleanBackgroundY (gfx.cpp:1658, Aufruf 2134).",
+    "Verbliebener Fehler: Windsack/FLOBJ 836 (und 832/840/842) steht mit od=(0,0) in der Objektliste. Der Objektpfad kannte nur Inventar 105..274 im Blast-Cache, setzte das Objekt auf Raumzeile 0 und zeichnete es oben links; mit der Kamera wanderte diese zweite Flagge (vorher y=-87..-69, 18 px).",
+    "Fix: superBlastObject cached die Position fuer alle Objekte, der Objektpfad zieht fuer Nicht-Inventar die Kamera-Senkrechte ab. Nachher wird 836 nur noch vom korrekten Blast-Pfad bei fester Bildschirmposition y=383 gezeichnet (0 px Schwankung), keine zweite Flagge.",
+    "Meer: In 30 Bildern mit senkrechter Kamera (y 165..0 bzw. 231..48) stimmen 0 Pixel mit der falschen Kamerazeile ueberein (Toleranz 10), hunderte Millionen mit der richtigen. Das Rechteck aus falschem Ozean tritt im aktuellen Stand nicht mehr auf (bereits durch die frueheren Senkrecht-Fixes und #28 behoben).",
+    "sicht.sh mit zwei unabhaengigen Laeufen erreicht in Raum 40 keine 0.8 (scrollender Raum, verschiedene Kamerafenster/Spielzeit). Ersatz ist kein erfundenes Bild, sondern das HD- und 8-Bit-Dump desselben Engine-Bildes (Frame 26), Korrelation 0.833."
+  ],
+  "questions": [
+    {
+      "text": "Raum 40: Die Flagge steht jetzt fest am linken Rand (y=383) und das Meer zeigt keine falsche Kamerazeile mehr. Reicht das als Sichtfreigabe fuer Issue #26?",
+      "options": [
+        "a) Ja, Flagge und Meer sind so in Ordnung, Issue kann geschlossen werden.",
+        "b) Nein, die Flagge sitzt zwar fest, aber die Position/Groesse stimmt nicht mit dem Original ueberein.",
+        "c) Nein, an anderer Stelle in Raum 40/41/42/43 ist noch ein Meeres- oder Flaggenfehler zu sehen."
+      ]
+    }
+  ]
+}
