@@ -1,0 +1,133 @@
+Using configuration file: /opt/data/worktrees/comi-c/reports/konform/issue21/scummvm_issue21_hd.ini
+Debuglevel (from command line): 1
+Using SDL Video Driver "x11"
+WARNING: Could not initialize SDL joystick: SDL not built with joystick support!
+Using SDL Audio Driver "alsa"
+Output sample rate: 44100 Hz
+Output buffer size: 1024 samples
+Output channels: 2
+WARNING: You are missing a valid 'translations.dat' file. GUI translation will not be available!
+HardwareInput with ID 'JOY_START' not known
+HardwareInput with ID 'JOY_LEFT_STICK_Y-' not known
+HardwareInput with ID 'JOY_LEFT_STICK_Y+' not known
+HardwareInput with ID 'JOY_LEFT_STICK_X-' not known
+HardwareInput with ID 'JOY_LEFT_STICK_X+' not known
+HardwareInput with ID 'JOY_RIGHT_SHOULDER' not known
+CPU extensions:
+SSE2(enabled) AVX2(enabled) NEON(not supported)
+User picked target 'comi' (engine ID 'scumm', game ID 'comi')...
+Using gameid comi, variant , extra 
+  SCUMM version 8, HE version 0
+Using MD5 'fe60d6b5ff51b0553ac59963123b5777'
+Setting 640 x 480 -> 640 x 480 -- 1
+WARNING: generateZipSet: Could not find 'gui-icons.dat'!
+WARNING: Could not find theme 'scummremastered' falling back to builtin!
+HardwareInput with ID 'JOY_A' not known
+HardwareInput with ID 'JOY_B' not known
+HardwareInput with ID 'JOY_LEFT_SHOULDER' not known
+HardwareInput with ID 'JOY_Y' not known
+HardwareInput with ID 'JOY_X' not known
+HardwareInput with ID 'JOY_UP' not known
+HardwareInput with ID 'JOY_DOWN' not known
+HardwareInput with ID 'JOY_LEFT' not known
+HardwareInput with ID 'JOY_RIGHT' not known
+WARNING: ScummEngine: HD path from game-dir sibling: ./hd!
+HDAssetManager: HD path set to ./hd
+WARNING: HDAssetManager: HD mode ENABLED at ./hd!
+WARNING: HDAssetManager: room 25 has two different backgrounds (./hd/backgrounds/0025_banjo.png, ./hd/backgrounds/bg_0025.png); using ./hd/backgrounds/bg_0025.png!
+HDAssetManager: Scanned 94 backgrounds from ./hd/backgrounds
+HdObjectManager: Loaded 560 object mappings from ./hd/object_map.json
+HdCostumeManager: Registered 25302 HD costume frames from ./hd/costumes
+WARNING: hd_trace: HdCostumeManager: 25302 HD costume frames available!
+HdFontManager: Loaded HD font 0: 3584x3584, grid 16x16 cells of 224x224
+HdFontManager: Loaded HD font 1: 3584x3584, grid 16x16 cells of 224x224
+HdFontManager: Loaded HD font 2: 3584x3584, grid 16x16 cells of 224x224
+HdFontManager: Loaded HD font 3: 3584x3584, grid 16x16 cells of 224x224
+HdFontManager: Loaded HD font 4: 3584x3584, grid 16x16 cells of 224x224
+HdFontManager: Loaded 5/5 HD font sheets from ./hd/fonts/
+WARNING: HD mode enabled, scale=4, path=./hd!
+WARNING: HDAssetManager: Converting 24-bit PNG to 32-bit RGBA!
+WARNING: HD: preloaded bg_0000 (2560x1920) scale=4!
+WARNING: HD: init at 2560x1920 fmt=32 bpp err=0!
+Setting 2560 x 1920 -> 2560 x 1920 -- 1
+DEBUG: room number in boot = 0
+DEBUG: sputm-debug = 1
+DEBUG: exit room 1
+DEBUG: exit room 1
+WARNING: HQ-MUSIC: no audio file ./hd/audio/01 The Adventure Continues.wav (cue 1099-M~1.IMX) via mixer path!
+WARNING: HDAssetManager: Converting 24-bit PNG to 32-bit RGBA!
+WARNING: HD: loaded bg for room 87 (2560x1920) scale=4 (room 640x480)!
+Backward seeking in GZipReadStream detected
+WARNING: JEV HARNESS: init v=8 hasKey=0 fd=-1 path=!
+NutRenderer::loadFont('font1.nut') - decodedLength = 79890
+WARNING: OBJQUEUE: 982 object textures queued for lazy loading!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=0 mask=0 pal=1!
+WARNING: CURSORDUMP: da w=80 h=56 bpp=4 pal=0 vis=0!
+WARNING: CURSORBLIT 1 t=3328 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 2 t=3336 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 3 t=3451 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 4 t=3462 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 5 t=3587 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 6 t=3596 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 7 t=3714 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 8 t=3728 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 9 t=3848 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 10 t=3856 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 11 t=3968 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 12 t=3996 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 13 t=4119 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 14 t=4127 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 15 t=4233 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 16 t=4242 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 17 t=4346 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 18 t=4354 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 19 t=4458 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 20 t=4466 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 21 t=4576 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 22 t=4585 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 23 t=4694 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 24 t=4702 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 25 t=4953 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 26 t=4962 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 27 t=5074 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 28 t=5082 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 29 t=5193 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 30 t=5203 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 31 t=5326 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 32 t=5347 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 33 t=5462 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 34 t=5474 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 35 t=5638 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 36 t=5668 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 37 t=5818 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 38 t=5827 w=80 h=56 hash=d44230a2!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: hd_trace: HD_SMUSH_TEST=FG010GP.SAN!
+WARNING: hd_trace: SMUSH-HD-Video fuer FG010GP.SAN: gefunden!
+WARNING: HD video: playing ./hd/videos/FG010GP.mp4 at 2560x1920!
+[vost#0:0/rawvideo @ 0x55fcfdda5a80] Error submitting a packet to the muxer: Broken pipe
+    Last message repeated 1 times
+[out#0/rawvideo @ 0x55fcfdd4e6c0] Error muxing a packet
+[out#0/rawvideo @ 0x55fcfdd4e6c0] Task finished with error code: -32 (Broken pipe)
+[out#0/rawvideo @ 0x55fcfdd4e6c0] Terminating thread with return code -32 (Broken pipe)
+[out#0/rawvideo @ 0x55fcfdd4e6c0] Error writing trailer: Broken pipe
+[out#0/rawvideo @ 0x55fcfdd4e6c0] Error closing file: Broken pipe
+WARNING: hd_trace: SMUSH FG010GP.SAN beendet: angezeigt=3 gelesen=3 quellbilder=30 (speed=12, hdvideo=1)!

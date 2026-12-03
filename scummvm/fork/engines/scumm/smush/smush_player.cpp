@@ -1272,18 +1272,9 @@ void SmushPlayer::play(const char *filename, int32 speed, int32 offset, int32 st
 	if (!hdVorhanden && HdVideoPlayer::videoDirSeen())
 		warning("HD: kein Video fuer %s im Ordner videos/ - 8-Bit-Rueckfall", filename);
 	if (hdVorhanden) {
-		// Build path to MP4 — use hd_path config when available
-		Common::Path mp4Path;
-		if (ConfMan.hasKey("hd_path", "comi")) {
-			mp4Path = hdPathFromString(ConfMan.get("hd_path", "comi"));
-		} else {
-			Common::FSNode gameDataDir(ConfMan.getPath("path"));
-			Common::Path parent = gameDataDir.getPath().getParent();
-			if (parent.empty())
-				parent = Common::Path(".");   // blosser Name ("game") -> Schwesterverzeichnis ist das Arbeitsverzeichnis
-			mp4Path = parent.appendComponent("hd");
-		}
-		mp4Path = mp4Path.join("videos");
+		// Same directory resolution as hasVideo(): active target, then the known
+		// comi domains, then the sibling "hd" directory.
+		Common::Path mp4Path = hdPathFromString(hdResolveVideoDir());
 
 		Common::String baseName = filename;
 		int dotPos = baseName.findLastOf('.');

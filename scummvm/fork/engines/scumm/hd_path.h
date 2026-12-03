@@ -22,6 +22,8 @@
 #ifndef SCUMM_HD_PATH_H
 #define SCUMM_HD_PATH_H
 
+#include "common/config-manager.h"
+#include "common/fs.h"
 #include "common/path.h"
 #include "common/str.h"
 
@@ -89,6 +91,32 @@ static inline Common::String hdPathString(const Common::String &input) {
 /** Join a relative HD path onto an HD base path. */
 static inline Common::Path hdPathJoin(const Common::Path &base, const Common::String &relative) {
 	return base.join(hdPathFromString(relative));
+}
+
+/**
+ * Resolve the directory with the MP4 replacements (…/hd/videos).
+ *
+ * Same order as ScummEngine::init() uses for the other HD paths: the active
+ * target first, then the known comi domains, then the sibling "hd" directory.
+ * Hard-coding one domain made localised targets (for example "comi-es") use a
+ * different directory for videos than for the rest of the HD pack.
+ */
+static inline Common::String hdResolveVideoDir() {
+	Common::String domain = ConfMan.getActiveDomainName();
+	const Common::String candidates[] = {
+		domain, Common::String("comi"), Common::String("comi-de"), Common::String("comi-es")
+	};
+	for (uint i = 0; i < ARRAYSIZE(candidates); i++) {
+		if (candidates[i].empty() || !ConfMan.hasKey("hd_path", candidates[i]))
+			continue;
+		return hdPathFromString(ConfMan.get("hd_path", candidates[i])).join("videos").toString('/');
+	}
+
+	Common::FSNode gameDataDir(ConfMan.getPath("path"));
+	Common::Path parent = gameDataDir.getPath().getParent();
+	if (parent.empty())
+		parent = Common::Path(".");   // blosser Name ("game") -> Schwesterverzeichnis ist das Arbeitsverzeichnis
+	return parent.appendComponent("hd").join("videos").toString('/');
 }
 
 } // End of namespace Scumm
