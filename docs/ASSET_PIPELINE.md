@@ -46,6 +46,13 @@ Consequences:
 ## Configuration keys that matter
 
 - `upscale.model`, `upscale.tile_size`, `upscale.gpu`: upscaler choice, no code change needed.
+- `upscale.backend`: `local` or `kaggle`. Both call the same object upscale in
+  `setup_wizard/alpha_bleed.py`; `local` runs it in a local worker pool, `kaggle` sends the
+  same 1x cels and weights to a Kaggle GPU and downloads the result.
+- `upscale.kaggle.dataset_slug`, `upscale.kaggle.kernel_slug`: `owner/name` refs for the
+  versioned input dataset and the GPU kernel. `upscale.kaggle.accelerator` and
+  `upscale.kaggle.timeout_min` set the GPU shape and the run limit. The token is read from
+  `KAGGLE_KEY` in the environment, never from a file in the repository.
 - `alpha.filter`: how the alpha channel is resized.
 - `alpha.edge`: how the colour under transparent pixels is treated before upscaling. The measured
   best option is `bleed` (fill edge colour outward, alpha untouched), see #43. Default stays what

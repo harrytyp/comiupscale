@@ -5,6 +5,7 @@ Uses strictyaml if available, falls back to pyyaml. The config
 is a living document: missing keys get filled with defaults.
 """
 
+import copy
 import os
 import sys
 from pathlib import Path
@@ -25,6 +26,13 @@ DEFAULT_CONFIG = {
         "scale": 4,
         "gpu": "auto",
         "tile_size": 0,
+        "backend": "local",
+        "kaggle": {
+            "dataset_slug": "",
+            "kernel_slug": "",
+            "accelerator": "NvidiaTeslaT4",
+            "timeout_min": 60,
+        },
     },
     "alpha": {"enabled": True, "filter": "lanczos", "edge": "filter"},
     "assets": {
@@ -44,6 +52,7 @@ DEFAULT_CONFIG = {
 VALID_FILTERS = {"lanczos", "bilinear", "nearest"}
 VALID_EDGES = {"filter", "bleed"}
 VALID_MODES = {"express", "full", "bring-your-own"}
+VALID_BACKENDS = {"local", "kaggle"}
 VALID_MODELS = {
     "realesrgan-x4plus",
     "realesrgan-x4plus-anime",
@@ -64,7 +73,7 @@ def config_path():
 def load() -> dict:
     """Load config.yaml, fill missing keys with defaults."""
     path = config_path()
-    cfg = dict(DEFAULT_CONFIG)  # deep enough for our shallow needs
+    cfg = copy.deepcopy(DEFAULT_CONFIG)
 
     if path.exists() and yaml:
         try:
@@ -94,6 +103,19 @@ def validate(cfg: dict) -> list:
 
     if cfg["mode"] not in VALID_MODES:
         warnings.append(f"Unknown mode '{cfg['mode']}'. Choose from: {', '.join(VALID_MODES)}")
+
+    backend = cfg["upscale"].get("backend", "local")
+    if backend not in VALID_BACKENDS:
+        warnings.append(f"Unknown upscale backend '{backend}'. Choose from: {', '.join(sorted(VALID_BACKENDS))}")
+
+    if backend == "kaggle":
+        kaggle = cfg["upscale"].get("kaggle", {})
+        for key in ("dataset_slug", "kernel_slug"):
+            value = kaggle.get(key, "")
+            if not value or "/" not in value:
+                warnings.append(f"Kaggle backend needs upscale.kaggle.{key} as owner/name")
+        if not os.environ.get("KAGGLE_KEY"):
+            warnings.append("Kaggle backend needs KAGGLE_KEY in the environment")
 
     if cfg["alpha"]["filter"] not in VALID_FILTERS:
         warnings.append(f"Unknown alpha filter '{cfg['alpha']['filter']}'. Choose from: {', '.join(VALID_FILTERS)}")
@@ -135,6 +157,7 @@ def fmt(cfg: dict) -> str:
         lines += [
             f"  Upscale model: {cfg['upscale']['model']}",
             f"  GPU:           {cfg['upscale']['gpu']}",
+            f"  Backend:       {cfg['upscale'].get('backend', 'local')}",
         ]
     lines += [f"  Alpha filter:  {cfg['alpha']['filter']}"]
     lines += [f"  Alpha edge:    {cfg['alpha'].get('edge', 'filter')}"]

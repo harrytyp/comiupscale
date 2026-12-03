@@ -1,3 +1,5 @@
 # Zusaetzlich fuer mode: full (Extrahieren und Upscaling)
 # CPU-Wheel reicht: pip install torch --index-url https://download.pytorch.org/whl/cpu
 torch
+# Nur fuer upscale.backend: kaggle (Dataset- und Kernel-Upload ueber die CLI)
+kaggle

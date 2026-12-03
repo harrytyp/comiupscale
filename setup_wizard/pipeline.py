@@ -221,17 +221,27 @@ def step_alpha_bleed(cfg, progress):
         ui.warn("Alpha bleed skipped — missing 1x objects or 4x alpha reference")
         return False
 
-    from setup_wizard import alpha_bleed
+    from setup_wizard import upscale_backend
+
+    backend, kaggle = upscale_backend.backend_settings(cfg)
+    model_path = os.environ.get("COMI_MODEL_PATH") or upscale_backend.default_model_path()
+    if not os.path.isfile(model_path):
+        ui.warn("Alpha bleed skipped — model weights missing at %s" % model_path)
+        return False
 
     task = progress.add_task("  Alpha bleed + upscale (objects)...", total=100)
 
-    def report(done, total, name):
-        progress.update(task, completed=int(done * 100 / max(total, 1)))
+    def report(done, total=None, name=None):
+        if total is None:
+            progress.update(task, description="  Kaggle: %s" % done)
+        else:
+            progress.update(task, completed=int(done * 100 / max(total, 1)))
 
     ui.info("Filling colour below alpha 0, upscaling RGB, carrying alpha separately...")
-    stats = alpha_bleed.upscale_objects(
-        source, reference, output,
-        alpha_interp="bilinear", workers=2, progress=report)
+    ui.info("Backend: %s" % backend)
+    stats = upscale_backend.upscale_dir(
+        source, output, model_path, workers=2, reference_dir=reference,
+        alpha_interp="bilinear", backend=backend, kaggle=kaggle, progress=report)
     progress.update(task, completed=100)
     ui.success(
         f"Alpha bleed: {stats['written']} written, {stats['skipped']} skipped, "
