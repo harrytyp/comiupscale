@@ -1,0 +1,1565 @@
+FRAMESTATE t=2178 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=0 CURSOR_SET img=257 room=3 idx=1 mouse=(104,56)
+F=0 CURSOR_ITEM obj=257 room=3 img=1 pos=(104,56)
+F=0 CURSOR_SET img=257 room=3 idx=1 mouse=(104,56)
+F=0 CURSOR_ITEM obj=257 room=3 img=1 pos=(104,56)
+F=0 CURSOR_SET img=257 room=3 idx=1 mouse=(104,56)
+F=0 CURSOR_ITEM obj=257 room=3 img=1 pos=(104,56)
+F=0 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=0 room=9 hdRoom=9 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=0 hdgeom: scale=4 camX=0 camY=0 bg=2560x1920 room=640x480 comp=2560x1920 xstart=0 vs=640x480 pitch=648
+F=0 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=0 step2 invArea: fg=243216/2867200 (8.5%) hdRoom=9 curRoom=9 cleanValid=1 verbDraw=0
+F=0 ROOM CHANGE: entering room 9, 200 objects:
+F=0 ROOM OBJ: oi=21 obj=289 fl=0 state=0 pos=(40,232) sz=(224x72) name=
+F=0 ROOM OBJ: oi=20 obj=288 fl=0 state=0 pos=(288,336) sz=(64x72) name=
+F=0 ROOM OBJ: oi=19 obj=279 fl=0 state=1 pos=(216,184) sz=(184x32) name=ramrod-object
+F=0 ROOM OBJ: oi=18 obj=286 fl=0 state=0 pos=(240,48) sz=(224x80) name=
+F=0 ROOM OBJ: oi=17 obj=280 fl=0 state=0 pos=(384,352) sz=(24x24) name=hook-object
+F=0 ROOM OBJ: oi=16 obj=281 fl=0 state=0 pos=(0,0) sz=(8x8) name=
+F=0 ROOM OBJ: oi=15 obj=283 fl=0 state=0 pos=(0,0) sz=(8x8) name=
+F=0 ROOM OBJ: oi=14 obj=275 fl=0 state=1 pos=(432,112) sz=(136x232) name=cannon-treasure-door
+F=0 ROOM OBJ: oi=13 obj=284 fl=0 state=0 pos=(464,200) sz=(24x88) name=cannon-door-keyhole
+F=0 ROOM OBJ: oi=12 obj=285 fl=0 state=0 pos=(320,224) sz=(112x104) name=
+F=0 ROOM OBJ: oi=11 obj=287 fl=0 state=0 pos=(496,288) sz=(80x144) name=
+F=0 ROOM OBJ: oi=10 obj=276 fl=0 state=0 pos=(40,232) sz=(224x72) name=
+F=0 ROOM OBJ: oi=9 obj=282 fl=0 state=0 pos=(0,272) sz=(152x96) name=
+F=0 ROOM OBJ: oi=8 obj=278 fl=0 state=0 pos=(40,184) sz=(88x120) name=
+F=0 ROOM OBJ: oi=7 obj=277 fl=0 state=0 pos=(248,248) sz=(64x136) name=
+F=0 ROOM OBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) name=dialog-increment-icon
+F=0 ROOM OBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) name=dialog-decrement-icon
+F=0 ROOM OBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) name=system-cursor-icon
+F=0 ROOM OBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) name=inventory-bg-object
+F=0 ROOM OBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) name=increment-inventory-arrow
+F=0 ROOM OBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) name=decrement-inventory-arrow
+F=0 JEV EGO: actor=1 x=173 y=318 room=9
+F=0 JEV INV: count=0 objs=137
+F=0 JEV ACT: obj=277 name= pos=(248,248) sz=(64x136) verbs=6,7,8,15,16,17,18 where=1 untouch=0
+F=0 JEV ACT: obj=278 name= pos=(40,184) sz=(88x120) verbs=9 where=1 untouch=0
+F=0 JEV ACT: obj=282 name= pos=(0,272) sz=(152x96) verbs=6,7,8,15,18 where=1 untouch=0
+F=0 JEV ACT: obj=276 name= pos=(40,232) sz=(224x72) verbs=6,7,16 where=1 untouch=0
+F=0 JEV ACT: obj=287 name= pos=(496,288) sz=(80x144) verbs=6,7,8,15,17,18 where=1 untouch=0
+F=0 JEV ACT: obj=285 name= pos=(320,224) sz=(112x104) verbs=6,7,16 where=1 untouch=0
+F=0 JEV ACT: obj=284 name=cannon-door-keyhole pos=(464,200) sz=(24x88) verbs=6,7,8,11,15,16,17,18 where=1 untouch=0
+F=0 JEV ACT: obj=275 name=cannon-treasure-door pos=(432,112) sz=(136x232) verbs=6,7,8,18 where=1 untouch=0
+F=0 JEV ACT: obj=283 name= pos=(0,0) sz=(8x8) verbs=5,6 where=1 untouch=1
+F=0 JEV ACT: obj=281 name= pos=(0,0) sz=(8x8) verbs=5,6,7,8 where=1 untouch=1
+F=0 JEV ACT: obj=280 name=hook-object pos=(384,352) sz=(24x24) verbs=5,6,7,8,16 where=1 untouch=1
+F=0 JEV ACT: obj=286 name= pos=(240,48) sz=(224x80) verbs=6,7,8,15,16,17,18 where=1 untouch=0
+F=0 JEV ACT: obj=279 name=ramrod-object pos=(216,184) sz=(184x32) verbs=5,6,7,8,15 where=1 untouch=0
+F=0 JEV ACT: obj=288 name= pos=(288,336) sz=(64x72) verbs=6,7,8,15,16,18 where=1 untouch=1
+F=0 JEV ACT: obj=289 name= pos=(40,232) sz=(224x72) verbs=6,7,16 where=1 untouch=1
+F=0 WAITCURSOR an frame=0 room=9 t=2271 sz=320x224
+F=0 PREWARM: room 9 — 0 objects, 28 costume frames cached
+F=0 WAITCURSOR aus frame=0 room=9 t=2507 bleibt=0
+F=0 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=0 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=0 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=9
+F=0 CULL obj=189 fl=6 visible=0 invActive=0
+F=0 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=9
+F=0 CULL obj=188 fl=5 visible=0 invActive=0
+F=0 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=9
+F=0 CULL obj=105 fl=4 visible=0 invActive=0
+F=0 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=9
+F=0 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=9
+F=0 CULL obj=115 fl=2 visible=0 invActive=0
+F=0 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=9
+F=0 CULL obj=116 fl=1 visible=0 invActive=0
+F=0 step2.5 objects: loaded=2 skipped=0 culled=6 randdeckend=0 randhalb=0
+F=0 costume HIT: actor=1 costume=0002 cel=34 pos=(640,488) surf=152x260 sort=318 scl=195,195 blit=116x198
+F=0 costume HIT: actor=1 costume=0002 cel=22 pos=(572,664) surf=332x856 sort=318 scl=195,195 blit=253x654
+F=0 costume HIT: actor=12 costume=0026 cel=0 pos=(16,876) surf=1168x644 sort=380 scl=255,255 blit=1168x644
+F=0 costume HIT: actor=2 costume=0025 cel=192 pos=(996,848) surf=232x376 sort=381 scl=255,255 blit=232x376
+F=0 costume HIT: actor=2 costume=0025 cel=5 pos=(924,904) surf=352x644 sort=381 scl=255,255 blit=352x644
+F=0 step2.6 costumes: loaded=5 skipped=77 (noCostume=77 noCel=0 noHdCostume=0 loadFail=0) maskiert=23826 saum=15614 randdeckend=0 randhalb=37229 px=764104 rest8=895 schatten=348
+F=0 hdperf: kostuempfad je Eintrag laden=5861 vorbereiten=17 punkte=7705 rest8=148 us
+F=0 hdperf: kostuempfad 5 Eintraege, 764104 Punkte, 2516 Zeilen, rest8-Flaeche=78578, gesamt 68 ms, dies Bild Treffer 4 Dekodes 1
+F=0 step2.6b ui-overlay: pixels=42 (optimized: 8-bit scan)
+F=0 hdperf: raumeintritt room=9 t0=2004 bg=115 ms davor=104 ms vorladung=225 ms rest=284 ms erstes_bild=728 ms dekodes=5
+FRAMESTATE t=2785 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=1 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=1 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=1 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=1 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=9
+F=1 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=9
+F=1 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=9
+F=1 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=9
+F=1 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=9
+F=1 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=9
+F=1 ACTOR: id=1 costume=0002 cel=34 pos=(173,318) elev=0 xstart=0 scale=(195,195) w=24 top=123 bot=330 room=9 hd=1 rel=(-40,-200) limb0=(-40,-200) nLimb=2 face=1
+F=1 ACTOR: id=2 costume=0025 cel=192 pos=(0,381) elev=381 xstart=0 scale=(255,255) w=24 top=212 bot=387 room=9 hd=1 rel=(231,226) limb0=(231,226) nLimb=2 face=1
+F=1 ACTOR: id=12 costume=0026 cel=0 pos=(0,380) elev=380 xstart=0 scale=(255,255) w=24 top=219 bot=380 room=9 hd=1 rel=(4,219) limb0=(4,219) nLimb=1 face=1
+FRAMESTATE t=2917 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=2 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=2 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=2 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=2 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=9
+F=2 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=9
+F=2 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=9
+F=2 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=9
+F=2 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=9
+F=2 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=9
+FRAMESTATE t=3031 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=3 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=3 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=3 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=3 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=9
+F=3 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=9
+F=3 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=9
+F=3 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=9
+F=3 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=9
+F=3 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=9
+FRAMESTATE t=3141 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=4 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=4 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=4 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=4 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=9
+F=4 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=9
+F=4 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=9
+F=4 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=9
+F=4 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=9
+F=4 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=9
+FRAMESTATE t=3244 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=5 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=5 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=5 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=5 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=9
+F=5 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=9
+F=5 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=9
+F=5 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=9
+F=5 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=9
+F=5 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=9
+FRAMESTATE t=3348 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=6 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=6 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=6 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=6 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=9
+F=6 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=9
+F=6 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=9
+F=6 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=9
+F=6 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=9
+F=6 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=9
+FRAMESTATE t=3456 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=7 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=7 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=7 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=7 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=9
+F=7 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=9
+F=7 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=9
+F=7 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=9
+F=7 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=9
+F=7 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=9
+FRAMESTATE t=3669 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=8 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=8 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=8 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=8 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=9
+F=8 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=9
+F=8 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=9
+F=8 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=9
+F=8 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=9
+F=8 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=9
+FRAMESTATE t=3877 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=9 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=9 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=9 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=9 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=9
+F=9 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=9
+F=9 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=9
+F=9 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=9
+F=9 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=9
+F=9 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=9
+FRAMESTATE t=4014 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=10 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=10 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=10 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=10 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=9
+F=10 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=9
+F=10 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=9
+F=10 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=9
+F=10 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=9
+F=10 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=9
+FRAMESTATE t=4224 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=11 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=11 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=11 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=4330 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=12 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=12 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=12 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=4450 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=13 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=13 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=13 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=4557 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=14 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=14 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=14 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=4709 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=15 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=15 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=15 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=4827 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=16 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=16 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=16 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=4978 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=17 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=17 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=17 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=5133 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=18 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=18 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=18 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=5250 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=19 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=19 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=19 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=5373 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=20 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=20 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=18/20
+F=20 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=5555 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=21 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=21 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=21 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=5690 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=22 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=22 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=22 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=5854 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=23 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=23 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=23 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=5987 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=24 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=24 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=24 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=6181 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=25 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=25 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=25 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=6285 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=26 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=26 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=26 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=6414 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=27 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=27 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=18/20
+F=27 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=6540 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=28 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=28 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=28 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=6707 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=29 hdperf: hintergrund 3 ms im Schnitt, max 12 ms (30 Bilder)
+F=29 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=29 hdperf: vordergrund 3 ms im Schnitt, max 8 ms, 35725 Vordergrundpixel (30 Bilder)
+F=29 hdperf: vorstufe 0 ms, maskenaufbau 1 ms, zwischenschritt 1 ms (30 Bilder)
+F=29 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=29 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=29 hdperf: objekte+kostueme+schrift 81 ms im Schnitt, max 461 ms (30 Bilder)
+F=29 hdperf: kostuemzugriffe treffer=120 dekode=20 (seit Start)
+F=29 hdperf: celdekode je Cel laden=8.6 (png=6.1 konv=0.2 franse=2.0) loecher=2.0 kopie=0.7 dest=0.4 prune=0.0 ms, 0.23 MPix je Cel, 26.61 ms/MPix Dekode
+F=29 hdperf: step2.5 objekte 19 ms, step2.6 kostueme 57 ms (30 Bilder)
+F=29 hdperf: uebergabe an die grafik 2 ms im Schnitt, max 18 ms (30 Bilder)
+FRAMESTATE t=6822 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=30 FRAME-TIMING: avg=95ms max=554ms FPS=10.5 (30 frames)
+F=30 F=30 JEV EGO: actor=1 x=173 y=318 room=9
+F=30 F=30 JEV INVTICK: count=0 objs=137
+F=30 F=30 JEV INPUT: userPut=1 cutsceneDepth=0 leftBtn=0
+F=30 hdperf: vorladung 0 ms im Schnitt, max 2 ms (30 Bilder)
+F=30 hdperf: komposition gesamt 95 ms im Schnitt, max 556 ms (30 Bilder)
+F=30 hdperf: bildzeit 154 ms im Schnitt, max 612 ms (30 Runden, 6.5 FPS, davon warten 57 ms, scummLoop 97 ms)
+F=30 room=9 hdRoom=9 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=30 hdgeom: scale=4 camX=0 camY=0 bg=2560x1920 room=640x480 comp=2560x1920 xstart=0 vs=640x480 pitch=648
+F=30 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=30 step2 invArea: fg=243216/2867200 (8.5%) hdRoom=9 curRoom=9 cleanValid=1 verbDraw=0
+F=30 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=30 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=30 step2.5 objects: loaded=2 skipped=0 culled=6 randdeckend=0 randhalb=0
+F=30 ACTOR: id=1 costume=0002 cel=34 pos=(173,318) elev=0 xstart=0 scale=(195,195) w=24 top=123 bot=330 room=9 hd=1 rel=(-40,-200) limb0=(-40,-200) nLimb=2 face=1
+F=30 ACTOR: id=2 costume=0025 cel=192 pos=(0,381) elev=381 xstart=0 scale=(255,255) w=24 top=212 bot=387 room=9 hd=1 rel=(231,226) limb0=(231,226) nLimb=2 face=1
+F=30 ACTOR: id=12 costume=0026 cel=0 pos=(0,380) elev=380 xstart=0 scale=(255,255) w=24 top=219 bot=380 room=9 hd=1 rel=(4,219) limb0=(4,219) nLimb=1 face=1
+F=30 costume HIT: actor=1 costume=0002 cel=34 pos=(640,488) surf=152x260 sort=318 scl=195,195 blit=116x198
+F=30 costume HIT: actor=1 costume=0002 cel=22 pos=(572,664) surf=332x856 sort=318 scl=195,195 blit=253x654
+F=30 costume HIT: actor=12 costume=0026 cel=0 pos=(16,876) surf=1168x644 sort=380 scl=255,255 blit=1168x644
+F=30 costume HIT: actor=2 costume=0025 cel=192 pos=(996,848) surf=232x376 sort=381 scl=255,255 blit=232x376
+F=30 costume HIT: actor=2 costume=0025 cel=5 pos=(924,904) surf=352x644 sort=381 scl=255,255 blit=352x644
+F=30 step2.6 costumes: loaded=5 skipped=77 (noCostume=77 noCel=0 noHdCostume=0 loadFail=0) maskiert=23826 saum=15614 randdeckend=0 randhalb=37229 px=764104 rest8=895 schatten=348
+F=30 hdperf: kostuempfad je Eintrag laden=1467 vorbereiten=227 punkte=10541 rest8=190 us
+F=30 hdperf: kostuempfad 141 Eintraege, 23016411 Punkte, 72216 Zeilen, rest8-Flaeche=2314907, gesamt 1752 ms, dies Bild Treffer 5 Dekodes 0
+F=30 step2.6b ui-overlay: pixels=42 (optimized: 8-bit scan)
+FRAMESTATE t=6977 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=31 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=31 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=31 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=7081 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=32 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=32 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=32 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=7195 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=33 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=33 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=33 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=7324 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=34 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=34 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=34 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=7432 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=35 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=35 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=35 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=7538 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=36 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=36 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=36 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=7645 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=37 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=37 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=37 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=7762 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=38 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=38 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=38 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=7866 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=39 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=39 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=39 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=7972 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=40 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=40 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=40 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=8196 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=41 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=41 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=41 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=8387 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=42 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=42 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=42 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=8597 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=43 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=43 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=43 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=8706 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=44 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=44 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=44 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=8812 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=45 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=45 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=45 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=8922 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=46 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=46 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=46 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=9023 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=47 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=47 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=47 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=9126 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=48 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=48 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=48 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=9234 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=49 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=49 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=49 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=9346 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=50 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=50 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=50 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=9457 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=51 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=51 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=51 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=9561 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=52 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=52 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=52 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=9667 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=53 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=53 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=53 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=9747 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=54 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=54 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=54 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=9835 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=55 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=55 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=55 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=9941 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=56 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=56 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=56 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=10100 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=57 CURSOR_SET img=257 room=3 idx=1 mouse=(104,56)
+F=57 CURSOR_ITEM obj=257 room=3 img=1 pos=(104,56)
+F=57 CURSOR_SET img=257 room=3 idx=1 mouse=(104,56)
+F=57 CURSOR_ITEM obj=257 room=3 img=1 pos=(104,56)
+F=57 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=57 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=0 userPut=1
+F=57 ROOM CHANGE: entering room 3, 200 objects:
+F=57 ROOM OBJ: oi=176 obj=274 fl=0 state=0 pos=(0,0) sz=(80x56) name=picture-no-face-icon
+F=57 ROOM OBJ: oi=175 obj=273 fl=0 state=0 pos=(0,0) sz=(80x56) name=filled-cup-icon-object
+F=57 ROOM OBJ: oi=174 obj=272 fl=0 state=0 pos=(0,0) sz=(80x56) name=oil-soaked-rope-object
+F=57 ROOM OBJ: oi=173 obj=271 fl=0 state=0 pos=(0,0) sz=(80x56) name=empty-pitcher-icon-object
+F=57 ROOM OBJ: oi=172 obj=270 fl=0 state=0 pos=(0,0) sz=(80x56) name=hair-marangue-snowcone-icon
+F=57 ROOM OBJ: oi=171 obj=269 fl=0 state=0 pos=(0,0) sz=(80x56) name=hair-pepper-snowcone-icon
+F=57 ROOM OBJ: oi=170 obj=268 fl=0 state=0 pos=(0,0) sz=(80x56) name=disgusting-snowcone
+F=57 ROOM OBJ: oi=169 obj=267 fl=0 state=0 pos=(0,0) sz=(80x56) name=pepper-marangue-snowcone-icon
+F=57 ROOM OBJ: oi=168 obj=266 fl=0 state=0 pos=(0,0) sz=(80x56) name=marangue-snowcone-icon-object
+F=57 ROOM OBJ: oi=167 obj=265 fl=0 state=0 pos=(0,0) sz=(80x56) name=hair-snowcone-icon-object
+F=57 ROOM OBJ: oi=166 obj=264 fl=0 state=0 pos=(0,0) sz=(80x56) name=pepper-snowcone-icon-object
+F=57 ROOM OBJ: oi=165 obj=263 fl=0 state=0 pos=(0,0) sz=(80x56) name=plain-snowcone-icon-object
+F=57 ROOM OBJ: oi=164 obj=262 fl=0 state=0 pos=(0,0) sz=(80x56) name=heavy-pie-icon-object
+F=57 ROOM OBJ: oi=163 obj=261 fl=0 state=0 pos=(0,0) sz=(80x56) name=heavy-fake-pie-icon-object
+F=57 ROOM OBJ: oi=162 obj=260 fl=0 state=0 pos=(0,0) sz=(80x56) name=half-eaten-biscuit-icon-object
+F=57 ROOM OBJ: oi=161 obj=257 fl=0 state=0 pos=(0,0) sz=(80x56) name=system-wait-icon
+F=57 ROOM OBJ: oi=160 obj=259 fl=0 state=0 pos=(0,0) sz=(80x56) name=firefly-trapped-icon-object
+F=57 ROOM OBJ: oi=159 obj=258 fl=0 state=0 pos=(0,0) sz=(80x56) name=firefly-dead-icon-object
+F=57 ROOM OBJ: oi=158 obj=256 fl=0 state=0 pos=(0,0) sz=(80x56) name=town-contract-icon-object
+F=57 ROOM OBJ: oi=157 obj=255 fl=0 state=0 pos=(0,0) sz=(80x56) name=big-whoop-brochure-icon-object
+F=57 ROOM OBJ: oi=156 obj=254 fl=0 state=0 pos=(0,0) sz=(80x56) name=little-lechuck-icon
+F=57 ROOM OBJ: oi=155 obj=253 fl=0 state=0 pos=(0,0) sz=(80x56) name=three-wet-towels-icon-object
+F=57 ROOM OBJ: oi=154 obj=252 fl=0 state=0 pos=(0,0) sz=(80x56) name=two-wet-towels-icon-object
+F=57 ROOM OBJ: oi=153 obj=251 fl=0 state=0 pos=(0,0) sz=(80x56) name=one-wet-towel-icon-object
+F=57 ROOM OBJ: oi=152 obj=250 fl=0 state=0 pos=(0,0) sz=(80x56) name=three-dry-towels-icon-object
+F=57 ROOM OBJ: oi=151 obj=249 fl=0 state=0 pos=(0,0) sz=(80x56) name=two-dry-towels-icon-object
+F=57 ROOM OBJ: oi=150 obj=248 fl=0 state=0 pos=(0,0) sz=(80x56) name=one-dry-towel-icon-object
+F=57 ROOM OBJ: oi=149 obj=247 fl=0 state=0 pos=(0,0) sz=(80x56) name=voodoo-flyer-icon-object
+F=57 ROOM OBJ: oi=148 obj=246 fl=0 state=0 pos=(0,0) sz=(80x56) name=prev-page-arrow-icon
+F=57 ROOM OBJ: oi=147 obj=245 fl=0 state=0 pos=(0,0) sz=(80x56) name=next-page-arrow-icon
+F=57 ROOM OBJ: oi=146 obj=244 fl=0 state=0 pos=(0,0) sz=(80x56) name=fake-pie-icon-object
+F=57 ROOM OBJ: oi=145 obj=243 fl=0 state=0 pos=(0,0) sz=(80x56) name=soggy-paper-cone-icon
+F=57 ROOM OBJ: oi=144 obj=242 fl=0 state=0 pos=(0,0) sz=(80x56) name=meringue-pie-icon-object
+F=57 ROOM OBJ: oi=143 obj=241 fl=0 state=0 pos=(0,0) sz=(80x56) name=completed-diamond-ring-icon
+F=57 ROOM OBJ: oi=142 obj=240 fl=0 state=0 pos=(0,0) sz=(80x56) name=half-the-cheese-object-icon
+F=57 ROOM OBJ: oi=141 obj=239 fl=0 state=0 pos=(0,0) sz=(80x56) name=lotion-object-icon
+F=57 ROOM OBJ: oi=140 obj=238 fl=0 state=0 pos=(0,0) sz=(72x56) name=tofu-mask-icon
+F=57 ROOM OBJ: oi=139 obj=237 fl=0 state=0 pos=(0,0) sz=(80x56) name=goodsoup-diamond-icon-object
+F=57 ROOM OBJ: oi=138 obj=236 fl=0 state=0 pos=(0,0) sz=(80x56) name=cheese-icon-object
+F=57 ROOM OBJ: oi=137 obj=235 fl=0 state=0 pos=(0,0) sz=(40x32) name=cheese-pot-icon-object
+F=57 ROOM OBJ: oi=136 obj=234 fl=0 state=0 pos=(0,0) sz=(80x56) name=tofu-icon-object
+F=57 ROOM OBJ: oi=135 obj=233 fl=0 state=0 pos=(0,0) sz=(80x56) name=auger-icon-object
+F=57 ROOM OBJ: oi=134 obj=232 fl=0 state=0 pos=(0,0) sz=(80x56) name=insurance-policy-icon-object
+F=57 ROOM OBJ: oi=133 obj=230 fl=0 state=0 pos=(0,0) sz=(80x56) name=compass-icon-object
+F=57 ROOM OBJ: oi=132 obj=229 fl=0 state=0 pos=(0,0) sz=(80x56) name=pinned-cork-icon-object
+F=57 ROOM OBJ: oi=131 obj=228 fl=0 state=0 pos=(0,0) sz=(80x56) name=cork-icon-object
+F=57 ROOM OBJ: oi=130 obj=227 fl=0 state=0 pos=(0,0) sz=(80x56) name=open-bottle-icon-object
+F=57 ROOM OBJ: oi=129 obj=226 fl=0 state=0 pos=(0,0) sz=(80x56) name=corked-bottle-icon-object
+F=57 ROOM OBJ: oi=128 obj=225 fl=0 state=0 pos=(0,0) sz=(80x56) name=measuring-cup-icon-object
+F=57 ROOM OBJ: oi=127 obj=224 fl=0 state=0 pos=(0,0) sz=(80x56) name=death-certificate-icon-object
+F=57 ROOM OBJ: oi=126 obj=223 fl=0 state=0 pos=(0,0) sz=(80x56) name=magnet-icon-object
+F=57 ROOM OBJ: oi=125 obj=222 fl=0 state=0 pos=(0,0) sz=(80x56) name=open-jar-lid-icon-object
+F=57 ROOM OBJ: oi=124 obj=221 fl=0 state=0 pos=(0,0) sz=(80x56) name=jar-lid-icon-object
+F=57 ROOM OBJ: oi=123 obj=220 fl=0 state=0 pos=(0,0) sz=(80x56) name=mirror-icon-object
+F=57 ROOM OBJ: oi=122 obj=219 fl=0 state=0 pos=(0,0) sz=(80x56) name=firefly-jar-icon-object
+F=57 ROOM OBJ: oi=121 obj=218 fl=0 state=0 pos=(0,0) sz=(80x56) name=watery-jar-icon-object
+F=57 ROOM OBJ: oi=120 obj=217 fl=0 state=0 pos=(0,0) sz=(80x56) name=empty-jar-icon-object
+F=57 ROOM OBJ: oi=119 obj=216 fl=0 state=0 pos=(0,0) sz=(80x56) name=five-deaths-icon-object
+F=57 ROOM OBJ: oi=118 obj=215 fl=0 state=0 pos=(0,0) sz=(80x56) name=four-deaths-icon-object
+F=57 ROOM OBJ: oi=117 obj=214 fl=0 state=0 pos=(0,0) sz=(80x56) name=three-deaths-icon-object
+F=57 ROOM OBJ: oi=116 obj=213 fl=0 state=0 pos=(0,0) sz=(80x56) name=two-deaths-icon-object
+F=57 ROOM OBJ: oi=115 obj=212 fl=0 state=0 pos=(0,0) sz=(80x56) name=one-death-icon-object
+F=57 ROOM OBJ: oi=114 obj=211 fl=0 state=0 pos=(0,0) sz=(80x56) name=weak-hand-icon-object
+F=57 ROOM OBJ: oi=113 obj=210 fl=0 state=0 pos=(0,0) sz=(80x56) name=portrait-face-icon-object
+F=57 ROOM OBJ: oi=112 obj=208 fl=0 state=0 pos=(0,0) sz=(80x56) name=portrait-icon-object
+F=57 ROOM OBJ: oi=111 obj=207 fl=0 state=0 pos=(0,0) sz=(80x56) name=pepper-mill-icon-object
+F=57 ROOM OBJ: oi=110 obj=206 fl=0 state=0 pos=(0,0) sz=(80x56) name=keg-oil-rope-icon-object
+F=57 ROOM OBJ: oi=109 obj=205 fl=0 state=0 pos=(0,0) sz=(80x56) name=hang-rope-icon-object
+F=57 ROOM OBJ: oi=108 obj=204 fl=0 state=0 pos=(0,0) sz=(80x56) name=rum-keg-icon-object
+F=57 ROOM OBJ: oi=107 obj=203 fl=0 state=0 pos=(0,0) sz=(80x56) name=lampoil-icon-object
+F=57 ROOM OBJ: oi=106 obj=202 fl=0 state=0 pos=(0,0) sz=(80x56) name=open-hangover-cure-icon-object
+F=57 ROOM OBJ: oi=105 obj=201 fl=0 state=0 pos=(0,0) sz=(80x56) name=insurance-money-icon-object
+F=57 ROOM OBJ: oi=104 obj=200 fl=0 state=0 pos=(0,0) sz=(80x56) name=business-card-icon-object
+F=57 ROOM OBJ: oi=103 obj=199 fl=0 state=0 pos=(0,0) sz=(80x56) name=candle-icon-object
+F=57 ROOM OBJ: oi=102 obj=198 fl=0 state=0 pos=(0,0) sz=(80x56) name=skull-icon-object
+F=57 ROOM OBJ: oi=101 obj=197 fl=0 state=0 pos=(0,0) sz=(80x56) name=portrait-nail-icon-object
+F=57 ROOM OBJ: oi=100 obj=196 fl=0 state=0 pos=(0,0) sz=(80x56) name=engagement-band-icon-object
+F=57 ROOM OBJ: oi=99 obj=195 fl=0 state=0 pos=(0,0) sz=(80x56) name=coffin-nails-icon-object
+F=57 ROOM OBJ: oi=98 obj=194 fl=0 state=0 pos=(0,0) sz=(80x56) name=crowbar-icon-object
+F=57 ROOM OBJ: oi=97 obj=193 fl=0 state=0 pos=(0,0) sz=(80x56) name=umbrella-icon-object
+F=57 ROOM OBJ: oi=96 obj=192 fl=0 state=0 pos=(0,0) sz=(80x56) name=goodsoup-book-icon-object
+F=57 ROOM OBJ: oi=95 obj=191 fl=0 state=0 pos=(0,0) sz=(80x56) name=chisel-icon-object
+F=57 ROOM OBJ: oi=94 obj=190 fl=0 state=0 pos=(0,0) sz=(80x56) name=recipe-book-icon-object
+F=57 ROOM OBJ: oi=93 obj=189 fl=0 state=0 pos=(0,0) sz=(32x32) name=dialog-increment-icon
+F=57 ROOM OBJ: oi=92 obj=188 fl=0 state=0 pos=(0,0) sz=(32x40) name=dialog-decrement-icon
+F=57 ROOM OBJ: oi=91 obj=187 fl=0 state=0 pos=(0,0) sz=(80x56) name=doggy-treats-icon-object
+F=57 ROOM OBJ: oi=90 obj=186 fl=0 state=0 pos=(0,0) sz=(80x56) name=pew-hair-icon-object
+F=57 ROOM OBJ: oi=89 obj=185 fl=0 state=0 pos=(0,0) sz=(80x56) name=hangover-cure-icon-object
+F=57 ROOM OBJ: oi=88 obj=184 fl=0 state=0 pos=(0,0) sz=(80x56) name=mallet-icon-object
+F=57 ROOM OBJ: oi=87 obj=183 fl=0 state=0 pos=(0,0) sz=(80x56) name=cushion-icon-object
+F=57 ROOM OBJ: oi=86 obj=182 fl=0 state=0 pos=(0,0) sz=(80x56) name=pepper-icon-object
+F=57 ROOM OBJ: oi=85 obj=181 fl=0 state=0 pos=(0,0) sz=(80x56) name=egg-icon-object
+F=57 ROOM OBJ: oi=84 obj=180 fl=0 state=0 pos=(0,0) sz=(80x56) name=grease-icon-object
+F=57 ROOM OBJ: oi=83 obj=179 fl=0 state=0 pos=(0,0) sz=(80x56) name=elaine-map-icon-object
+F=57 ROOM OBJ: oi=82 obj=178 fl=0 state=0 pos=(0,0) sz=(80x56) name=ventriloquism-book-icon-object
+F=57 ROOM OBJ: oi=81 obj=177 fl=0 state=0 pos=(0,0) sz=(80x56) name=magic-wand-icon-object
+F=57 ROOM OBJ: oi=80 obj=176 fl=0 state=0 pos=(0,0) sz=(80x56) name=inventory-pistol-icon-object
+F=57 ROOM OBJ: oi=79 obj=175 fl=0 state=0 pos=(0,0) sz=(80x56) name=glove-icon-object
+F=57 ROOM OBJ: oi=78 obj=174 fl=0 state=0 pos=(0,0) sz=(80x56) name=glowing-ember-icon-object
+F=57 ROOM OBJ: oi=77 obj=173 fl=0 state=0 pos=(0,0) sz=(80x56) name=paste-icon-object
+F=57 ROOM OBJ: oi=76 obj=172 fl=0 state=0 pos=(0,0) sz=(80x56) name=pasted-plug-icon-object
+F=57 ROOM OBJ: oi=75 obj=171 fl=0 state=0 pos=(0,0) sz=(80x56) name=rubber-plug-icon-object
+F=57 ROOM OBJ: oi=74 obj=170 fl=0 state=0 pos=(0,0) sz=(80x56) name=breadknife-icon-object
+F=57 ROOM OBJ: oi=73 obj=169 fl=0 state=0 pos=(0,0) sz=(80x56) name=pie-pan-icon-object
+F=57 ROOM OBJ: oi=72 obj=168 fl=0 state=0 pos=(0,0) sz=(80x56) name=biscuit-cutter-icon-object
+F=57 ROOM OBJ: oi=71 obj=167 fl=0 state=0 pos=(0,0) sz=(80x56) name=tooth-gum-icon-object
+F=57 ROOM OBJ: oi=70 obj=166 fl=0 state=0 pos=(0,0) sz=(80x56) name=stunt-tooth-icon-object
+F=57 ROOM OBJ: oi=69 obj=165 fl=0 state=0 pos=(0,0) sz=(80x56) name=voodoo-pin-icon-object
+F=57 ROOM OBJ: oi=68 obj=164 fl=0 state=0 pos=(0,0) sz=(72x56) name=jawbreaker-icon-object
+F=57 ROOM OBJ: oi=67 obj=163 fl=0 state=0 pos=(0,0) sz=(80x56) name=gold-tooth-icon-object
+F=57 ROOM OBJ: oi=66 obj=162 fl=0 state=0 pos=(0,0) sz=(80x56) name=chewed-gum-icon-object
+F=57 ROOM OBJ: oi=65 obj=161 fl=0 state=0 pos=(0,0) sz=(80x56) name=bubblegum-icon-object
+F=57 ROOM OBJ: oi=64 obj=160 fl=0 state=0 pos=(0,0) sz=(80x56) name=pea-shooter-icon-object
+F=57 ROOM OBJ: oi=63 obj=159 fl=0 state=0 pos=(0,0) sz=(80x56) name=thorn-icon-object
+F=57 ROOM OBJ: oi=62 obj=158 fl=0 state=0 pos=(0,0) sz=(80x56) name=hollow-reed-icon-object
+F=57 ROOM OBJ: oi=61 obj=157 fl=0 state=0 pos=(0,0) sz=(80x56) name=blood-island-map-icon-object
+F=57 ROOM OBJ: oi=60 obj=156 fl=0 state=0 pos=(0,0) sz=(80x56) name=dye-pitcher-icon-object
+F=57 ROOM OBJ: oi=59 obj=155 fl=0 state=0 pos=(0,0) sz=(80x56) name=town-pitcher-icon-object
+F=57 ROOM OBJ: oi=58 obj=154 fl=0 state=0 pos=(0,0) sz=(80x56) name=bottomless-mug-icon-object
+F=57 ROOM OBJ: oi=57 obj=153 fl=0 state=0 pos=(0,0) sz=(80x56) name=brimbeach-mug-icon-object
+F=57 ROOM OBJ: oi=56 obj=151 fl=0 state=0 pos=(0,0) sz=(80x56) name=stuffed-animal-icon-object
+F=57 ROOM OBJ: oi=55 obj=150 fl=0 state=0 pos=(0,0) sz=(80x56) name=yellow-pages-icon-object
+F=57 ROOM OBJ: oi=54 obj=149 fl=0 state=0 pos=(0,0) sz=(80x56) name=secret-plans-icon-object
+F=57 ROOM OBJ: oi=53 obj=148 fl=0 state=0 pos=(0,0) sz=(80x56) name=encyclopedia-icon-object
+F=57 ROOM OBJ: oi=52 obj=147 fl=0 state=0 pos=(0,0) sz=(80x56) name=spare-tire-icon-object
+F=57 ROOM OBJ: oi=51 obj=146 fl=0 state=0 pos=(0,0) sz=(80x56) name=coffee-icon-object
+F=57 ROOM OBJ: oi=50 obj=145 fl=0 state=0 pos=(0,0) sz=(80x56) name=pancakes-icon-object
+F=57 ROOM OBJ: oi=49 obj=144 fl=0 state=0 pos=(0,0) sz=(72x56) name=eggs-icon-object
+F=57 ROOM OBJ: oi=48 obj=143 fl=0 state=0 pos=(0,0) sz=(80x56) name=sausage-icon-object
+F=57 ROOM OBJ: oi=47 obj=142 fl=0 state=0 pos=(0,0) sz=(80x56) name=syrup-of-ipecac-icon-object
+F=57 ROOM OBJ: oi=46 obj=141 fl=0 state=0 pos=(0,0) sz=(80x56) name=syrup-icon-object
+F=57 ROOM OBJ: oi=45 obj=140 fl=0 state=0 pos=(0,0) sz=(80x56) name=vacuum-parts-icon-object
+F=57 ROOM OBJ: oi=44 obj=139 fl=0 state=0 pos=(0,0) sz=(80x56) name=sherpa-icon-object
+F=57 ROOM OBJ: oi=43 obj=138 fl=0 state=0 pos=(0,0) sz=(80x56) name=faberge-egg-icon-object
+F=57 ROOM OBJ: oi=42 obj=137 fl=0 state=0 pos=(0,0) sz=(80x56) name=ipecac-flower-icon-object
+F=57 ROOM OBJ: oi=41 obj=136 fl=0 state=0 pos=(0,0) sz=(80x56) name=anchor-icon
+F=57 ROOM OBJ: oi=40 obj=135 fl=0 state=0 pos=(0,0) sz=(80x56) name=hair-icon
+F=57 ROOM OBJ: oi=39 obj=134 fl=0 state=0 pos=(0,0) sz=(80x56) name=tanning-oil-icon-object
+F=57 ROOM OBJ: oi=38 obj=133 fl=0 state=0 pos=(0,0) sz=(80x56) name=wet-towels-icon-object
+F=57 ROOM OBJ: oi=37 obj=132 fl=0 state=0 pos=(0,0) sz=(80x56) name=maggots-icon-object
+F=57 ROOM OBJ: oi=36 obj=131 fl=0 state=0 pos=(0,0) sz=(80x56) name=club-card-icon-object
+F=57 ROOM OBJ: oi=35 obj=130 fl=0 state=0 pos=(0,0) sz=(80x56) name=maggot-biscuit-icon-object
+F=57 ROOM OBJ: oi=34 obj=129 fl=0 state=0 pos=(0,0) sz=(80x56) name=reservation-slip-icon-object
+F=57 ROOM OBJ: oi=33 obj=128 fl=0 state=0 pos=(0,0) sz=(80x56) name=paperweight-icon-object
+F=57 ROOM OBJ: oi=32 obj=127 fl=0 state=0 pos=(0,0) sz=(80x56) name=scissors-icon-object
+F=57 ROOM OBJ: oi=31 obj=126 fl=0 state=0 pos=(0,0) sz=(80x56) name=lice-icon-object
+F=57 ROOM OBJ: oi=30 obj=152 fl=0 state=0 pos=(0,0) sz=(80x56) name=bullseye-icon
+F=57 ROOM OBJ: oi=29 obj=209 fl=0 state=0 pos=(0,0) sz=(80x56) name=sticky-skeleton-arm-icon-object
+F=57 ROOM OBJ: oi=28 obj=231 fl=0 state=0 pos=(0,0) sz=(80x56) name=pirate-literature-icon-object
+F=57 ROOM OBJ: oi=27 obj=125 fl=0 state=0 pos=(0,0) sz=(80x56) name=cursed-ring-icon-object
+F=57 ROOM OBJ: oi=26 obj=124 fl=0 state=0 pos=(0,0) sz=(80x56) name=nickel-bag-icon-object
+F=57 ROOM OBJ: oi=25 obj=123 fl=0 state=0 pos=(0,0) sz=(80x56) name=gaff-icon-object
+F=57 ROOM OBJ: oi=24 obj=122 fl=0 state=0 pos=(0,0) sz=(80x56) name=ramrod-icon-object
+F=57 ROOM OBJ: oi=23 obj=121 fl=0 state=0 pos=(0,0) sz=(80x56) name=hook-icon-object
+F=57 ROOM OBJ: oi=22 obj=120 fl=0 state=0 pos=(0,0) sz=(80x56) name=two-balloons-icon-object
+F=57 ROOM OBJ: oi=21 obj=119 fl=0 state=0 pos=(0,0) sz=(80x56) name=string-balloon-icon-object
+F=57 ROOM OBJ: oi=20 obj=118 fl=0 state=0 pos=(0,0) sz=(80x56) name=skeleton-arm-icon-object
+F=57 ROOM OBJ: oi=19 obj=117 fl=0 state=0 pos=(0,0) sz=(80x56) name=cutlass-icon-object
+F=57 ROOM OBJ: oi=18 obj=114 fl=0 state=0 pos=(0,0) sz=(640x472) name=inventory-bg-object
+F=57 ROOM OBJ: oi=17 obj=116 fl=0 state=0 pos=(0,0) sz=(80x40) name=decrement-inventory-arrow
+F=57 ROOM OBJ: oi=16 obj=115 fl=0 state=0 pos=(0,0) sz=(80x40) name=increment-inventory-arrow
+F=57 ROOM OBJ: oi=15 obj=111 fl=0 state=0 pos=(0,0) sz=(80x56) name=northeast-arrow-icon
+F=57 ROOM OBJ: oi=14 obj=110 fl=0 state=0 pos=(0,0) sz=(80x56) name=northwest-arrow-icon
+F=57 ROOM OBJ: oi=13 obj=112 fl=0 state=0 pos=(0,0) sz=(80x56) name=southeast-arrow-icon
+F=57 ROOM OBJ: oi=12 obj=113 fl=0 state=0 pos=(0,0) sz=(80x56) name=southwest-arrow-icon
+F=57 ROOM OBJ: oi=11 obj=109 fl=0 state=0 pos=(0,0) sz=(80x56) name=south-arrow-icon
+F=57 ROOM OBJ: oi=10 obj=108 fl=0 state=0 pos=(0,0) sz=(80x56) name=north-arrow-icon
+F=57 ROOM OBJ: oi=9 obj=107 fl=0 state=0 pos=(0,0) sz=(80x56) name=east-arrow-icon
+F=57 ROOM OBJ: oi=8 obj=106 fl=0 state=0 pos=(0,0) sz=(80x56) name=west-arrow-icon
+F=57 ROOM OBJ: oi=7 obj=105 fl=0 state=0 pos=(0,0) sz=(80x56) name=system-cursor-icon
+F=57 ROOM OBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) name=dialog-increment-icon
+F=57 ROOM OBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) name=dialog-decrement-icon
+F=57 ROOM OBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) name=system-cursor-icon
+F=57 ROOM OBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) name=inventory-bg-object
+F=57 ROOM OBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) name=increment-inventory-arrow
+F=57 ROOM OBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) name=decrement-inventory-arrow
+F=57 JEV EGO: actor=1 x=100 y=95 room=3
+F=57 JEV INV: count=0 objs=137
+F=57 JEV INVOBJ: obj=137 pos=(0,0) sz=(80x56) state=0 where=1
+F=57 WAITCURSOR an frame=57 room=3 t=10526 sz=320x224
+F=57 PREWARM: room 3 — 196 objects, 0 costume frames cached
+F=57 WAITCURSOR aus frame=57 room=3 t=10838 bleibt=0
+F=57 hdperf: raumeintritt room=3 t0=10052 bg=0 ms davor=438 ms vorladung=300 ms rest=70 ms erstes_bild=808 ms dekodes=0
+FRAMESTATE t=10950 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=58 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=11073 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=59 hdperf: hintergrund 2 ms im Schnitt, max 5 ms (30 Bilder)
+F=59 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+F=59 hdperf: vordergrund 3 ms im Schnitt, max 6 ms, 0 Vordergrundpixel (30 Bilder)
+F=59 hdperf: vorstufe 0 ms, maskenaufbau 14 ms, zwischenschritt 1 ms (30 Bilder)
+F=59 hdperf: objekte+kostueme+schrift 61 ms im Schnitt, max 335 ms (30 Bilder)
+F=59 hdperf: kostuemzugriffe treffer=247 dekode=20 (seit Start)
+F=59 hdperf: celdekode je Cel laden=8.6 (png=6.1 konv=0.2 franse=2.0) loecher=2.0 kopie=0.7 dest=0.4 prune=0.0 ms, 0.23 MPix je Cel, 26.61 ms/MPix Dekode
+F=59 hdperf: step2.5 objekte 16 ms, step2.6 kostueme 42 ms (30 Bilder)
+F=59 hdperf: uebergabe an die grafik 1 ms im Schnitt, max 4 ms (30 Bilder)
+FRAMESTATE t=11196 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=60 FRAME-TIMING: avg=85ms max=760ms FPS=11.8 (30 frames)
+F=60 F=60 JEV EGO: actor=1 x=100 y=95 room=3
+F=60 F=60 JEV INVTICK: count=0 objs=137
+F=60 F=60 JEV INPUT: userPut=1 cutsceneDepth=0 leftBtn=0
+F=60 F=60 JEV INVOBJ: obj=137 name=ipecac-flower-icon-object pos=(0,0) sz=(80x56) state=0 where=1
+F=60 hdperf: vorladung 0 ms im Schnitt, max 9 ms (30 Bilder)
+F=60 hdperf: komposition gesamt 86 ms im Schnitt, max 760 ms (30 Bilder)
+F=60 hdperf: bildzeit 144 ms im Schnitt, max 861 ms (30 Runden, 6.9 FPS, davon warten 51 ms, scummLoop 92 ms)
+F=60 room=3 hdRoom=3 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=60 hdgeom: scale=4 camX=0 camY=0 bg=2560x1920 room=0x480 comp=2560x1920 xstart=65316 vs=640x480 pitch=648
+F=60 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+F=60 step2 invArea: fg=0/2867200 (0.0%) hdRoom=3 curRoom=3 cleanValid=1 verbDraw=0
+F=60 step2.5 objects: loaded=0 skipped=0 culled=6 randdeckend=0 randhalb=0
+F=60 costume HIT: actor=1 costume=0002 cel=22 pos=(240,-420) surf=332x856 sort=95 scl=255,255 blit=332x436
+F=60 step2.6 costumes: loaded=1 skipped=79 (noCostume=79 noCel=0 noHdCostume=0 loadFail=0) maskiert=0 saum=384 randdeckend=0 randhalb=9252 px=92302 rest8=0 schatten=0
+F=60 hdperf: kostuempfad je Eintrag laden=793 vorbereiten=130 punkte=10342 rest8=176 us
+F=60 hdperf: kostuempfad 261 Eintraege, 42581510 Punkte, 133596 Zeilen, rest8-Flaeche=4273112, gesamt 2986 ms, dies Bild Treffer 2 Dekodes 0
+F=60 step2.6b ui-overlay: pixels=0 (optimized: 8-bit scan)
+FRAMESTATE t=11348 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=61 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=11487 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=62 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=11618 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=63 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=11750 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=64 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=11886 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=65 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=12016 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=66 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=12152 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=67 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=12283 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=68 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=12421 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=69 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=12563 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=70 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=12688 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=71 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=12814 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=72 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=12999 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=73 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=13135 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=74 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=13260 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=75 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=13392 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=76 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=13524 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=77 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=13648 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=78 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=13788 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=79 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=13925 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=80 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=14058 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=81 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=14180 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=82 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=14358 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=83 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=14485 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=84 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=14612 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=85 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=14841 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=86 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=15029 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=87 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=15174 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=88 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=15311 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=89 hdperf: hintergrund 2 ms im Schnitt, max 9 ms (30 Bilder)
+F=89 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+F=89 hdperf: vordergrund 2 ms im Schnitt, max 3 ms, 0 Vordergrundpixel (30 Bilder)
+F=89 hdperf: vorstufe 0 ms, maskenaufbau 1 ms, zwischenschritt 1 ms (30 Bilder)
+F=89 hdperf: objekte+kostueme+schrift 20 ms im Schnitt, max 62 ms (30 Bilder)
+F=89 hdperf: kostuemzugriffe treffer=307 dekode=20 (seit Start)
+F=89 hdperf: celdekode je Cel laden=8.6 (png=6.1 konv=0.2 franse=2.0) loecher=2.0 kopie=0.7 dest=0.4 prune=0.0 ms, 0.23 MPix je Cel, 26.61 ms/MPix Dekode
+F=89 hdperf: step2.5 objekte 0 ms, step2.6 kostueme 19 ms (30 Bilder)
+F=89 hdperf: uebergabe an die grafik 2 ms im Schnitt, max 7 ms (30 Bilder)
+FRAMESTATE t=15521 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=90 FRAME-TIMING: avg=30ms max=76ms FPS=33.3 (30 frames)
+F=90 F=90 JEV EGO: actor=1 x=100 y=95 room=3
+F=90 F=90 JEV INVTICK: count=0 objs=137
+F=90 F=90 JEV INPUT: userPut=1 cutsceneDepth=0 leftBtn=0
+F=90 F=90 JEV INVOBJ: obj=137 name=ipecac-flower-icon-object pos=(0,0) sz=(80x56) state=0 where=1
+F=90 hdperf: vorladung 11 ms im Schnitt, max 66 ms (30 Bilder)
+F=90 hdperf: komposition gesamt 42 ms im Schnitt, max 93 ms (30 Bilder)
+F=90 hdperf: bildzeit 142 ms im Schnitt, max 231 ms (30 Runden, 7.0 FPS, davon warten 46 ms, scummLoop 96 ms)
+F=90 room=3 hdRoom=3 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=90 hdgeom: scale=4 camX=0 camY=0 bg=2560x1920 room=0x480 comp=2560x1920 xstart=65316 vs=640x480 pitch=648
+F=90 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+F=90 step2 invArea: fg=0/2867200 (0.0%) hdRoom=3 curRoom=3 cleanValid=1 verbDraw=0
+F=90 step2.5 objects: loaded=0 skipped=0 culled=6 randdeckend=0 randhalb=0
+F=90 costume HIT: actor=1 costume=0002 cel=22 pos=(240,-420) surf=332x856 sort=95 scl=255,255 blit=332x436
+F=90 step2.6 costumes: loaded=1 skipped=79 (noCostume=79 noCel=0 noHdCostume=0 loadFail=0) maskiert=0 saum=384 randdeckend=0 randhalb=9252 px=92302 rest8=0 schatten=0
+F=90 hdperf: kostuempfad je Eintrag laden=712 vorbereiten=118 punkte=11254 rest8=161 us
+F=90 hdperf: kostuempfad 291 Eintraege, 45350570 Punkte, 146676 Zeilen, rest8-Flaeche=4544522, gesamt 3563 ms, dies Bild Treffer 2 Dekodes 0
+F=90 step2.6b ui-overlay: pixels=0 (optimized: 8-bit scan)
+FRAMESTATE t=15706 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=91 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=15852 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=92 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=16000 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=93 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=16151 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=94 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=16346 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=95 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=16492 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=96 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=16656 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=97 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=16801 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=98 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=16967 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=99 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=17182 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=100 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=17442 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=101 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=17597 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=102 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=17842 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=103 step2info: useClean=1 cleanValid=1 hdRoom=3 curRoom=3 xstart=65316 vorlageAusschnitt=-1 userPut=1
+FRAMESTATE t=18148 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=104 CURSOR_SET img=257 room=3 idx=1 mouse=(104,56)
+F=104 CURSOR_ITEM obj=257 room=3 img=1 pos=(104,56)
+F=104 CURSOR_SET img=257 room=3 idx=1 mouse=(104,56)
+F=104 CURSOR_ITEM obj=257 room=3 img=1 pos=(104,56)
+F=104 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=104 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=104 ROOM CHANGE: entering room 9, 200 objects:
+F=104 ROOM OBJ: oi=21 obj=289 fl=0 state=0 pos=(40,232) sz=(224x72) name=
+F=104 ROOM OBJ: oi=20 obj=288 fl=0 state=0 pos=(288,336) sz=(64x72) name=
+F=104 ROOM OBJ: oi=19 obj=279 fl=0 state=1 pos=(216,184) sz=(184x32) name=ramrod-object
+F=104 ROOM OBJ: oi=18 obj=286 fl=0 state=0 pos=(240,48) sz=(224x80) name=
+F=104 ROOM OBJ: oi=17 obj=280 fl=0 state=0 pos=(384,352) sz=(24x24) name=hook-object
+F=104 ROOM OBJ: oi=16 obj=281 fl=0 state=0 pos=(0,0) sz=(8x8) name=
+F=104 ROOM OBJ: oi=15 obj=283 fl=0 state=0 pos=(0,0) sz=(8x8) name=
+F=104 ROOM OBJ: oi=14 obj=275 fl=0 state=1 pos=(432,112) sz=(136x232) name=cannon-treasure-door
+F=104 ROOM OBJ: oi=13 obj=284 fl=0 state=0 pos=(464,200) sz=(24x88) name=cannon-door-keyhole
+F=104 ROOM OBJ: oi=12 obj=285 fl=0 state=0 pos=(320,224) sz=(112x104) name=
+F=104 ROOM OBJ: oi=11 obj=287 fl=0 state=0 pos=(496,288) sz=(80x144) name=
+F=104 ROOM OBJ: oi=10 obj=276 fl=0 state=0 pos=(40,232) sz=(224x72) name=
+F=104 ROOM OBJ: oi=9 obj=282 fl=0 state=0 pos=(0,272) sz=(152x96) name=
+F=104 ROOM OBJ: oi=8 obj=278 fl=0 state=0 pos=(40,184) sz=(88x120) name=
+F=104 ROOM OBJ: oi=7 obj=277 fl=0 state=0 pos=(248,248) sz=(64x136) name=
+F=104 ROOM OBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) name=dialog-increment-icon
+F=104 ROOM OBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) name=dialog-decrement-icon
+F=104 ROOM OBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) name=system-cursor-icon
+F=104 ROOM OBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) name=inventory-bg-object
+F=104 ROOM OBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) name=increment-inventory-arrow
+F=104 ROOM OBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) name=decrement-inventory-arrow
+F=104 JEV EGO: actor=1 x=173 y=318 room=9
+F=104 JEV INV: count=0 objs=137
+F=104 JEV ACT: obj=277 name= pos=(248,248) sz=(64x136) verbs=6,7,8,15,16,17,18 where=1 untouch=0
+F=104 JEV ACT: obj=278 name= pos=(40,184) sz=(88x120) verbs=9 where=1 untouch=0
+F=104 JEV ACT: obj=282 name= pos=(0,272) sz=(152x96) verbs=6,7,8,15,18 where=1 untouch=0
+F=104 JEV ACT: obj=276 name= pos=(40,232) sz=(224x72) verbs=6,7,16 where=1 untouch=0
+F=104 JEV ACT: obj=287 name= pos=(496,288) sz=(80x144) verbs=6,7,8,15,17,18 where=1 untouch=0
+F=104 JEV ACT: obj=285 name= pos=(320,224) sz=(112x104) verbs=6,7,16 where=1 untouch=0
+F=104 JEV ACT: obj=284 name=cannon-door-keyhole pos=(464,200) sz=(24x88) verbs=6,7,8,11,15,16,17,18 where=1 untouch=0
+F=104 JEV ACT: obj=275 name=cannon-treasure-door pos=(432,112) sz=(136x232) verbs=6,7,8,18 where=1 untouch=0
+F=104 JEV ACT: obj=283 name= pos=(0,0) sz=(8x8) verbs=5,6 where=1 untouch=1
+F=104 JEV ACT: obj=281 name= pos=(0,0) sz=(8x8) verbs=5,6,7,8 where=1 untouch=1
+F=104 JEV ACT: obj=280 name=hook-object pos=(384,352) sz=(24x24) verbs=5,6,7,8,16 where=1 untouch=1
+F=104 JEV ACT: obj=286 name= pos=(240,48) sz=(224x80) verbs=6,7,8,15,16,17,18 where=1 untouch=0
+F=104 JEV ACT: obj=279 name=ramrod-object pos=(216,184) sz=(184x32) verbs=5,6,7,8,15 where=1 untouch=0
+F=104 JEV ACT: obj=288 name= pos=(288,336) sz=(64x72) verbs=6,7,8,15,16,18 where=1 untouch=1
+F=104 JEV ACT: obj=289 name= pos=(40,232) sz=(224x72) verbs=6,7,16 where=1 untouch=1
+F=104 WAITCURSOR an frame=104 room=9 t=18155 sz=320x224
+F=104 WAITCURSOR aus frame=104 room=9 t=18170 bleibt=0
+F=104 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=104 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=104 hdperf: raumeintritt room=9 t0=18001 bg=130 ms davor=19 ms vorladung=3 ms rest=71 ms erstes_bild=223 ms dekodes=0
+FRAMESTATE t=18275 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=105 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=105 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=105 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=18454 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=106 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=106 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=106 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=18584 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=107 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=107 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=107 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=18795 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=108 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=108 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=108 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=18898 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=109 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=109 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=109 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=19103 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=110 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=110 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=110 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=19278 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=111 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=111 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=111 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=19382 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=112 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=112 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=112 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=19620 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=113 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=113 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=113 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=19735 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=114 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=114 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=114 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=19840 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=115 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=115 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=115 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=19948 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=116 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=116 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=116 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=20109 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=117 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=117 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=117 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=20288 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=118 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=118 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=118 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=20459 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=119 hdperf: hintergrund 4 ms im Schnitt, max 11 ms (30 Bilder)
+F=119 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=119 hdperf: vordergrund 4 ms im Schnitt, max 8 ms, 35725 Vordergrundpixel (30 Bilder)
+F=119 hdperf: vorstufe 0 ms, maskenaufbau 1 ms, zwischenschritt 1 ms (30 Bilder)
+F=119 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=119 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=119 hdperf: objekte+kostueme+schrift 53 ms im Schnitt, max 114 ms (30 Bilder)
+F=119 hdperf: kostuemzugriffe treffer=415 dekode=20 (seit Start)
+F=119 hdperf: celdekode je Cel laden=8.6 (png=6.1 konv=0.2 franse=2.0) loecher=2.0 kopie=0.7 dest=0.4 prune=0.0 ms, 0.23 MPix je Cel, 26.61 ms/MPix Dekode
+F=119 hdperf: step2.5 objekte 4 ms, step2.6 kostueme 44 ms (30 Bilder)
+F=119 hdperf: uebergabe an die grafik 2 ms im Schnitt, max 8 ms (30 Bilder)
+FRAMESTATE t=20571 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=120 FRAME-TIMING: avg=68ms max=158ms FPS=14.7 (30 frames)
+F=120 F=120 JEV EGO: actor=1 x=173 y=318 room=9
+F=120 F=120 JEV INVTICK: count=0 objs=137
+F=120 F=120 JEV INPUT: userPut=1 cutsceneDepth=0 leftBtn=0
+F=120 hdperf: vorladung 2 ms im Schnitt, max 22 ms (30 Bilder)
+F=120 hdperf: komposition gesamt 71 ms im Schnitt, max 158 ms (30 Bilder)
+F=120 hdperf: bildzeit 171 ms im Schnitt, max 324 ms (30 Runden, 5.8 FPS, davon warten 61 ms, scummLoop 109 ms)
+F=120 room=9 hdRoom=9 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=120 hdgeom: scale=4 camX=0 camY=0 bg=2560x1920 room=640x480 comp=2560x1920 xstart=0 vs=640x480 pitch=648
+F=120 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=120 step2 invArea: fg=243216/2867200 (8.5%) hdRoom=9 curRoom=9 cleanValid=1 verbDraw=0
+F=120 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=120 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=120 step2.5 objects: loaded=2 skipped=0 culled=6 randdeckend=0 randhalb=0
+F=120 costume HIT: actor=1 costume=0002 cel=34 pos=(640,488) surf=152x260 sort=318 scl=195,195 blit=116x198
+F=120 costume HIT: actor=1 costume=0002 cel=22 pos=(572,664) surf=332x856 sort=318 scl=195,195 blit=253x654
+F=120 costume HIT: actor=12 costume=0026 cel=0 pos=(16,876) surf=1168x644 sort=380 scl=255,255 blit=1168x644
+F=120 costume HIT: actor=2 costume=0025 cel=192 pos=(996,848) surf=232x376 sort=381 scl=255,255 blit=232x376
+F=120 costume HIT: actor=2 costume=0025 cel=5 pos=(924,904) surf=352x644 sort=381 scl=255,255 blit=352x644
+F=120 step2.6 costumes: loaded=5 skipped=77 (noCostume=77 noCel=0 noHdCostume=0 loadFail=0) maskiert=23826 saum=15614 randdeckend=0 randhalb=37229 px=764104 rest8=895 schatten=348
+F=120 hdperf: kostuempfad je Eintrag laden=533 vorbereiten=92 punkte=11887 rest8=168 us
+F=120 hdperf: kostuempfad 389 Eintraege, 59540264 Punkte, 195116 Zeilen, rest8-Flaeche=5997959, gesamt 4933 ms, dies Bild Treffer 5 Dekodes 0
+F=120 step2.6b ui-overlay: pixels=42 (optimized: 8-bit scan)
+FRAMESTATE t=20793 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=121 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=121 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=121 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=20989 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=122 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=122 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=122 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=21256 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=123 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=123 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=123 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=21377 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=124 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=124 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=124 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=21559 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=125 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=125 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=125 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=21709 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=126 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=126 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=126 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=21829 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=127 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=127 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=127 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=21974 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=128 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=128 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=128 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=22097 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=129 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=129 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=129 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=22293 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=130 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=130 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=130 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=22476 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=131 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=131 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=131 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=22597 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=132 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=132 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=132 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=22708 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=133 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=133 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=133 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=22829 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=134 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=134 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=134 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=23011 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=135 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=135 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=135 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=23170 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=136 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=136 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=136 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=23322 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=137 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=137 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=137 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=23444 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=138 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=138 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=138 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=23532 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=139 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=139 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=139 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=23642 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=140 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=140 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=140 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=23805 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=141 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=141 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=141 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=23938 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=142 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=142 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=18/20
+F=142 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=24129 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=143 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=143 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=143 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=24308 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=144 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=144 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=144 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=24422 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=145 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=145 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=145 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=24525 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=146 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=146 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=146 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=24642 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=147 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=147 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=147 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=24746 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=148 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=148 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=148 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=24849 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=149 hdperf: hintergrund 2 ms im Schnitt, max 7 ms (30 Bilder)
+F=149 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=149 hdperf: vordergrund 4 ms im Schnitt, max 14 ms, 35725 Vordergrundpixel (30 Bilder)
+F=149 hdperf: vorstufe 0 ms, maskenaufbau 1 ms, zwischenschritt 2 ms (30 Bilder)
+F=149 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=149 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=149 hdperf: objekte+kostueme+schrift 71 ms im Schnitt, max 157 ms (30 Bilder)
+F=149 hdperf: kostuemzugriffe treffer=551 dekode=20 (seit Start)
+F=149 hdperf: celdekode je Cel laden=8.6 (png=6.1 konv=0.2 franse=2.0) loecher=2.0 kopie=0.7 dest=0.4 prune=0.0 ms, 0.23 MPix je Cel, 26.61 ms/MPix Dekode
+F=149 hdperf: step2.5 objekte 8 ms, step2.6 kostueme 57 ms (30 Bilder)
+F=149 hdperf: uebergabe an die grafik 2 ms im Schnitt, max 8 ms (30 Bilder)
+FRAMESTATE t=24952 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=150 FRAME-TIMING: avg=85ms max=174ms FPS=11.8 (30 frames)
+F=150 F=150 JEV EGO: actor=1 x=173 y=318 room=9
+F=150 F=150 JEV INVTICK: count=0 objs=137
+F=150 F=150 JEV INPUT: userPut=1 cutsceneDepth=0 leftBtn=0
+F=150 hdperf: vorladung 0 ms im Schnitt, max 1 ms (30 Bilder)
+F=150 hdperf: komposition gesamt 86 ms im Schnitt, max 175 ms (30 Bilder)
+F=150 hdperf: bildzeit 146 ms im Schnitt, max 259 ms (30 Runden, 6.8 FPS, davon warten 59 ms, scummLoop 87 ms)
+F=150 room=9 hdRoom=9 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=150 hdgeom: scale=4 camX=0 camY=0 bg=2560x1920 room=640x480 comp=2560x1920 xstart=0 vs=640x480 pitch=648
+F=150 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=150 step2 invArea: fg=243216/2867200 (8.5%) hdRoom=9 curRoom=9 cleanValid=1 verbDraw=0
+F=150 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=150 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=150 step2.5 objects: loaded=2 skipped=0 culled=6 randdeckend=0 randhalb=0
+F=150 costume HIT: actor=1 costume=0002 cel=34 pos=(640,488) surf=152x260 sort=318 scl=195,195 blit=116x198
+F=150 costume HIT: actor=1 costume=0002 cel=22 pos=(572,664) surf=332x856 sort=318 scl=195,195 blit=253x654
+F=150 costume HIT: actor=12 costume=0026 cel=0 pos=(16,876) surf=1168x644 sort=380 scl=255,255 blit=1168x644
+F=150 costume HIT: actor=2 costume=0025 cel=192 pos=(996,848) surf=232x376 sort=381 scl=255,255 blit=232x376
+F=150 costume HIT: actor=2 costume=0025 cel=5 pos=(924,904) surf=352x644 sort=381 scl=255,255 blit=352x644
+F=150 step2.6 costumes: loaded=5 skipped=77 (noCostume=77 noCel=0 noHdCostume=0 loadFail=0) maskiert=23826 saum=15614 randdeckend=0 randhalb=37229 px=764104 rest8=895 schatten=348
+F=150 hdperf: kostuempfad je Eintrag laden=395 vorbereiten=73 punkte=12050 rest8=184 us
+F=150 hdperf: kostuempfad 525 Eintraege, 81792571 Punkte, 264816 Zeilen, rest8-Flaeche=8234288, gesamt 6669 ms, dies Bild Treffer 5 Dekodes 0
+F=150 step2.6b ui-overlay: pixels=42 (optimized: 8-bit scan)
+FRAMESTATE t=25106 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=151 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=151 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=151 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=25223 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=152 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=152 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=152 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=25351 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=153 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=153 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=153 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=25474 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=154 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=154 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=154 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=25623 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=155 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=155 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=155 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=25774 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=156 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=156 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=156 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=25905 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=157 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=157 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=157 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=26039 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=158 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=158 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=158 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=26189 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=159 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=159 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=159 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=26305 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=160 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=160 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=160 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=26479 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=161 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=161 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=161 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=26679 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=162 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=162 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=162 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=26795 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=163 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=163 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=163 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=26917 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=164 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=164 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=164 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=27060 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=165 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=165 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=165 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=27241 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=166 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=166 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=166 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=27400 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=167 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=167 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=167 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=27512 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=168 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=168 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=168 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=27622 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=169 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=169 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=169 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=27738 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=170 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=170 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=170 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=27905 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=171 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=171 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=171 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=28085 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=172 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=172 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=172 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=28249 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=173 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=173 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=173 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=28351 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=174 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=174 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=174 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=28553 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=175 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=175 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=175 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=28738 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=176 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=176 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=176 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=28850 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=177 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=177 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=177 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=28963 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=178 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=178 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=178 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=29098 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=179 hdperf: hintergrund 3 ms im Schnitt, max 11 ms (30 Bilder)
+F=179 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=179 hdperf: vordergrund 3 ms im Schnitt, max 7 ms, 35081 Vordergrundpixel (30 Bilder)
+F=179 hdperf: vorstufe 0 ms, maskenaufbau 0 ms, zwischenschritt 1 ms (30 Bilder)
+F=179 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=179 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=179 hdperf: objekte+kostueme+schrift 66 ms im Schnitt, max 104 ms (30 Bilder)
+F=179 hdperf: kostuemzugriffe treffer=699 dekode=20 (seit Start)
+F=179 hdperf: celdekode je Cel laden=8.6 (png=6.1 konv=0.2 franse=2.0) loecher=2.0 kopie=0.7 dest=0.4 prune=0.0 ms, 0.23 MPix je Cel, 26.61 ms/MPix Dekode
+F=179 hdperf: step2.5 objekte 8 ms, step2.6 kostueme 53 ms (30 Bilder)
+F=179 hdperf: uebergabe an die grafik 2 ms im Schnitt, max 6 ms (30 Bilder)
+FRAMESTATE t=29204 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=180 FRAME-TIMING: avg=80ms max=120ms FPS=12.5 (30 frames)
+F=180 F=180 JEV EGO: actor=1 x=173 y=318 room=9
+F=180 F=180 JEV INVTICK: count=0 objs=137
+F=180 F=180 JEV INPUT: userPut=1 cutsceneDepth=0 leftBtn=0
+F=180 hdperf: vorladung 0 ms im Schnitt, max 1 ms (30 Bilder)
+F=180 hdperf: komposition gesamt 80 ms im Schnitt, max 120 ms (30 Bilder)
+F=180 hdperf: bildzeit 141 ms im Schnitt, max 222 ms (30 Runden, 7.1 FPS, davon warten 59 ms, scummLoop 82 ms)
+F=180 room=9 hdRoom=9 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=180 hdgeom: scale=4 camX=0 camY=0 bg=2560x1920 room=640x480 comp=2560x1920 xstart=0 vs=640x480 pitch=648
+F=180 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=180 step2 invArea: fg=226640/2867200 (7.9%) hdRoom=9 curRoom=9 cleanValid=1 verbDraw=0
+F=180 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=180 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=180 step2.5 objects: loaded=2 skipped=0 culled=6 randdeckend=0 randhalb=0
+F=180 costume HIT: actor=1 costume=0002 cel=34 pos=(640,488) surf=152x260 sort=318 scl=195,195 blit=116x198
+F=180 costume HIT: actor=1 costume=0002 cel=22 pos=(572,664) surf=332x856 sort=318 scl=195,195 blit=253x654
+F=180 costume HIT: actor=12 costume=0026 cel=0 pos=(16,876) surf=1168x644 sort=380 scl=255,255 blit=1168x644
+F=180 costume HIT: actor=2 costume=0025 cel=179 pos=(868,908) surf=404x640 sort=381 scl=255,255 blit=404x640
+F=180 step2.6 costumes: loaded=4 skipped=77 (noCostume=77 noCel=0 noHdCostume=0 loadFail=0) maskiert=23826 saum=15614 randdeckend=0 randhalb=36694 px=764662 rest8=895 schatten=357
+F=180 hdperf: kostuempfad je Eintrag laden=309 vorbereiten=63 punkte=11757 rest8=181 us
+F=180 hdperf: kostuempfad 672 Eintraege, 104726148 Punkte, 340072 Zeilen, rest8-Flaeche=10754598, gesamt 8273 ms, dies Bild Treffer 4 Dekodes 0
+F=180 step2.6b ui-overlay: pixels=41 (optimized: 8-bit scan)
+FRAMESTATE t=29429 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=181 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=181 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=181 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=29547 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=182 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=182 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=182 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=29729 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=183 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=183 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=183 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=29834 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=184 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=184 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=184 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=29988 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=185 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=185 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=185 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=30157 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=186 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=186 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=186 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=30325 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=187 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=187 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=187 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=30433 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=188 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=188 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=188 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=30543 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=189 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=189 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=189 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=30749 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=190 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=190 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=190 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=30984 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=191 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=191 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=191 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=31188 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=192 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=192 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=192 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=31394 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=193 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=193 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=193 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=31593 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=194 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=194 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=194 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=31792 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=195 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=195 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=195 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=31980 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=196 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=196 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=196 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=32085 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=197 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=197 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=197 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=32219 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=198 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=198 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=198 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=32417 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=199 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=199 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=199 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=32645 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=200 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=200 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=200 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=32803 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=201 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=201 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=18/20
+F=201 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=32975 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=202 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=202 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=202 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=33108 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=203 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=203 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=203 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=33258 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=204 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=204 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=18/20
+F=204 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=33422 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=205 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=205 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=205 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=33527 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=206 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=206 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=206 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=33646 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=207 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=207 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=207 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=33778 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=208 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=208 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=208 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=33897 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=209 hdperf: hintergrund 3 ms im Schnitt, max 8 ms (30 Bilder)
+F=209 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=209 hdperf: vordergrund 4 ms im Schnitt, max 13 ms, 35641 Vordergrundpixel (30 Bilder)
+F=209 hdperf: vorstufe 0 ms, maskenaufbau 1 ms, zwischenschritt 4 ms (30 Bilder)
+F=209 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=209 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=209 hdperf: objekte+kostueme+schrift 75 ms im Schnitt, max 107 ms (30 Bilder)
+F=209 hdperf: kostuemzugriffe treffer=837 dekode=20 (seit Start)
+F=209 hdperf: celdekode je Cel laden=8.6 (png=6.1 konv=0.2 franse=2.0) loecher=2.0 kopie=0.7 dest=0.4 prune=0.0 ms, 0.23 MPix je Cel, 26.61 ms/MPix Dekode
+F=209 hdperf: step2.5 objekte 8 ms, step2.6 kostueme 61 ms (30 Bilder)
+F=209 hdperf: uebergabe an die grafik 2 ms im Schnitt, max 7 ms (30 Bilder)
+FRAMESTATE t=34005 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=210 FRAME-TIMING: avg=92ms max=181ms FPS=10.9 (30 frames)
+F=210 F=210 JEV EGO: actor=1 x=173 y=318 room=9
+F=210 F=210 JEV INVTICK: count=0 objs=137
+F=210 F=210 JEV INPUT: userPut=1 cutsceneDepth=0 leftBtn=0
+F=210 hdperf: vorladung 0 ms im Schnitt, max 1 ms (30 Bilder)
+F=210 hdperf: komposition gesamt 93 ms im Schnitt, max 181 ms (30 Bilder)
+F=210 hdperf: bildzeit 160 ms im Schnitt, max 248 ms (30 Runden, 6.2 FPS, davon warten 65 ms, scummLoop 94 ms)
+F=210 JEV OBJSTATE: obj=116 name=decrement-inventory-arrow pos=(0,0) sz=(80x40) where=4 untouch=1
+F=210 JEV OBJSTATE: obj=115 name=increment-inventory-arrow pos=(0,0) sz=(80x40) where=4 untouch=1
+F=210 JEV OBJSTATE: obj=114 name=inventory-bg-object pos=(0,0) sz=(640x472) where=4 untouch=1
+F=210 JEV OBJSTATE: obj=105 name=system-cursor-icon pos=(0,0) sz=(80x56) where=4 untouch=1
+F=210 JEV OBJSTATE: obj=188 name=dialog-decrement-icon pos=(0,0) sz=(32x40) where=4 untouch=1
+F=210 JEV OBJSTATE: obj=189 name=dialog-increment-icon pos=(0,0) sz=(32x32) where=4 untouch=1
+F=210 JEV OBJSTATE: obj=277 name= pos=(248,248) sz=(64x136) where=1 untouch=0
+F=210 JEV OBJSTATE: obj=278 name= pos=(40,184) sz=(88x120) where=1 untouch=0
+F=210 JEV OBJSTATE: obj=282 name= pos=(0,272) sz=(152x96) where=1 untouch=0
+F=210 JEV OBJSTATE: obj=276 name= pos=(40,232) sz=(224x72) where=1 untouch=0
+F=210 JEV OBJSTATE: obj=287 name= pos=(496,288) sz=(80x144) where=1 untouch=0
+F=210 JEV OBJSTATE: obj=285 name= pos=(320,224) sz=(112x104) where=1 untouch=0
+F=210 JEV OBJSTATE: obj=284 name=cannon-door-keyhole pos=(464,200) sz=(24x88) where=1 untouch=0
+F=210 JEV OBJSTATE: obj=275 name=cannon-treasure-door pos=(432,112) sz=(136x232) where=1 untouch=0
+F=210 JEV OBJSTATE: obj=283 name= pos=(0,0) sz=(8x8) where=1 untouch=1
+F=210 JEV OBJSTATE: obj=281 name= pos=(0,0) sz=(8x8) where=1 untouch=1
+F=210 JEV OBJSTATE: obj=280 name=hook-object pos=(384,352) sz=(24x24) where=1 untouch=1
+F=210 JEV OBJSTATE: obj=286 name= pos=(240,48) sz=(224x80) where=1 untouch=0
+F=210 JEV OBJSTATE: obj=279 name=ramrod-object pos=(216,184) sz=(184x32) where=1 untouch=0
+F=210 JEV OBJSTATE: obj=288 name= pos=(288,336) sz=(64x72) where=1 untouch=1
+F=210 JEV OBJSTATE: obj=289 name= pos=(40,232) sz=(224x72) where=1 untouch=1
+F=210 JEV EGO: actor=1 x=173 y=318 room=9
+F=210 room=9 hdRoom=9 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=210 hdgeom: scale=4 camX=0 camY=0 bg=2560x1920 room=640x480 comp=2560x1920 xstart=0 vs=640x480 pitch=648
+F=210 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=210 step2 invArea: fg=243216/2867200 (8.5%) hdRoom=9 curRoom=9 cleanValid=1 verbDraw=0
+F=210 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=210 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=210 step2.5 objects: loaded=2 skipped=0 culled=6 randdeckend=0 randhalb=0
+F=210 costume HIT: actor=1 costume=0002 cel=34 pos=(640,488) surf=152x260 sort=318 scl=195,195 blit=116x198
+F=210 costume HIT: actor=1 costume=0002 cel=22 pos=(572,664) surf=332x856 sort=318 scl=195,195 blit=253x654
+F=210 costume HIT: actor=12 costume=0026 cel=0 pos=(16,876) surf=1168x644 sort=380 scl=255,255 blit=1168x644
+F=210 costume HIT: actor=2 costume=0025 cel=3 pos=(996,848) surf=232x376 sort=381 scl=255,255 blit=232x376
+F=210 costume HIT: actor=2 costume=0025 cel=11 pos=(924,904) surf=352x644 sort=381 scl=255,255 blit=352x644
+F=210 step2.6 costumes: loaded=5 skipped=77 (noCostume=77 noCel=0 noHdCostume=0 loadFail=0) maskiert=23826 saum=15614 randdeckend=0 randhalb=37454 px=763896 rest8=895 schatten=375
+F=210 hdperf: kostuempfad je Eintrag laden=256 vorbereiten=62 punkte=11965 rest8=189 us
+F=210 hdperf: kostuempfad 811 Eintraege, 126964787 Punkte, 411212 Zeilen, rest8-Flaeche=13058529, gesamt 10116 ms, dies Bild Treffer 5 Dekodes 0
+F=210 step2.6b ui-overlay: pixels=42 (optimized: 8-bit scan)
+FRAMESTATE t=34159 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=211 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=211 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=211 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=34302 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=212 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=212 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=212 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=34424 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=213 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=213 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=213 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=34546 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=214 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=214 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=214 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=34655 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=215 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=215 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=215 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=34758 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=216 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=216 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=216 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=34861 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=217 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=217 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=217 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=35061 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=218 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=218 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=218 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=35245 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=219 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=219 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=219 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=35394 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=220 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=220 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=18/20
+F=220 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=35505 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=221 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=221 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=221 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=35671 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=222 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=222 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=222 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=35851 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=223 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=223 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=223 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=36076 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=224 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=224 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=224 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=36205 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=225 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=225 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=225 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=36441 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=226 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=226 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=226 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=36652 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=227 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=227 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=227 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=36759 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=228 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=228 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=228 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=36873 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=229 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=229 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=229 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=36990 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=230 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=230 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=230 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=37129 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=231 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=231 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=231 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=37242 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=232 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=232 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=232 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=37355 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=233 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=233 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=233 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=37468 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=234 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=234 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=234 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=37657 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=235 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=235 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=235 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=37868 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=236 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=236 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=236 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=38074 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=237 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=237 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=237 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=38257 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=238 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=238 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=238 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=38433 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=239 hdperf: hintergrund 3 ms im Schnitt, max 8 ms (30 Bilder)
+F=239 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=239 hdperf: vordergrund 5 ms im Schnitt, max 34 ms, 35725 Vordergrundpixel (30 Bilder)
+F=239 hdperf: vorstufe 0 ms, maskenaufbau 1 ms, zwischenschritt 1 ms (30 Bilder)
+F=239 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=239 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=239 hdperf: objekte+kostueme+schrift 74 ms im Schnitt, max 134 ms (30 Bilder)
+F=239 hdperf: kostuemzugriffe treffer=973 dekode=20 (seit Start)
+F=239 hdperf: celdekode je Cel laden=8.6 (png=6.1 konv=0.2 franse=2.0) loecher=2.0 kopie=0.7 dest=0.4 prune=0.0 ms, 0.23 MPix je Cel, 26.61 ms/MPix Dekode
+F=239 hdperf: step2.5 objekte 9 ms, step2.6 kostueme 59 ms (30 Bilder)
+F=239 hdperf: uebergabe an die grafik 3 ms im Schnitt, max 15 ms (30 Bilder)
+FRAMESTATE t=38538 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=240 FRAME-TIMING: avg=89ms max=179ms FPS=11.2 (30 frames)
+F=240 F=240 JEV EGO: actor=1 x=173 y=318 room=9
+F=240 F=240 JEV INVTICK: count=0 objs=137
+F=240 F=240 JEV INPUT: userPut=1 cutsceneDepth=0 leftBtn=0
+F=240 hdperf: vorladung 0 ms im Schnitt, max 1 ms (30 Bilder)
+F=240 hdperf: komposition gesamt 89 ms im Schnitt, max 179 ms (30 Bilder)
+F=240 hdperf: bildzeit 151 ms im Schnitt, max 243 ms (30 Runden, 6.6 FPS, davon warten 59 ms, scummLoop 91 ms)
+F=240 room=9 hdRoom=9 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=240 hdgeom: scale=4 camX=0 camY=0 bg=2560x1920 room=640x480 comp=2560x1920 xstart=0 vs=640x480 pitch=648
+F=240 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=240 step2 invArea: fg=243216/2867200 (8.5%) hdRoom=9 curRoom=9 cleanValid=1 verbDraw=0
+F=240 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=240 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=240 step2.5 objects: loaded=2 skipped=0 culled=6 randdeckend=0 randhalb=0
+F=240 costume HIT: actor=1 costume=0002 cel=415 pos=(640,488) surf=152x260 sort=318 scl=195,195 blit=116x198
+F=240 costume HIT: actor=1 costume=0002 cel=22 pos=(572,664) surf=332x856 sort=318 scl=195,195 blit=253x654
+F=240 costume HIT: actor=12 costume=0026 cel=0 pos=(16,876) surf=1168x644 sort=380 scl=255,255 blit=1168x644
+F=240 costume HIT: actor=2 costume=0025 cel=192 pos=(996,848) surf=232x376 sort=381 scl=255,255 blit=232x376
+F=240 costume HIT: actor=2 costume=0025 cel=5 pos=(924,904) surf=352x644 sort=381 scl=255,255 blit=352x644
+F=240 step2.6 costumes: loaded=5 skipped=77 (noCostume=77 noCel=0 noHdCostume=0 loadFail=0) maskiert=23826 saum=15614 randdeckend=0 randhalb=37229 px=764104 rest8=895 schatten=348
+F=240 hdperf: kostuempfad je Eintrag laden=219 vorbereiten=74 punkte=12161 rest8=194 us
+F=240 hdperf: kostuempfad 947 Eintraege, 149218727 Punkte, 481524 Zeilen, rest8-Flaeche=15410202, gesamt 11980 ms, dies Bild Treffer 5 Dekodes 0
+F=240 step2.6b ui-overlay: pixels=42 (optimized: 8-bit scan)
+FRAMESTATE t=39021 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=241 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=241 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=241 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=39185 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=242 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=242 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=242 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=39375 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=243 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=243 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=243 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=39512 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=244 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=244 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=244 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=39616 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=245 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=245 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=245 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=39718 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=246 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=246 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=246 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=39821 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=247 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=247 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=247 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=39924 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=248 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=248 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=248 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=40058 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=249 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=249 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=249 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=40229 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=250 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=250 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=250 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=40401 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=251 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=251 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=251 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=40533 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=252 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=252 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=252 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=40705 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=253 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=253 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=253 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=40823 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=254 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=254 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=254 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=40986 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=255 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=255 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=255 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=41125 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=256 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=256 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=256 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=41362 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=257 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=257 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=257 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=41474 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=258 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=258 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=258 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=41578 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=259 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=259 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=259 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=41694 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=260 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=260 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=260 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20

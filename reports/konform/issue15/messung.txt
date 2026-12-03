@@ -1,0 +1,19 @@
+# Issue 15, Messung auf d68ecd9f + Fix (nur gfx.cpp)
+# Sichtpaar geschlossen (sicht.sh 15 9): reports/sicht/15
+basis=h00110.ppm/r00110.ppm
+korrelation=0.859
+abweichung_pixel=179821
+mittlere_differenz=18.97
+
+# Offenes Inventar, eigener Lauf :97, HD_LOAD_SLOT=99 -> Raum 14
+# Befehl:
+#   DISPLAY=:97 JEV_CMD_FIFO=... HD_LOAD_SLOT=99 HD_CAPTURE_ROOM=14 HD_DUMP_SEQ=1 \
+#     HD_CAPTURE_INV=1 HD_CAPTURE_FRAME=1 HD_CAPTURE_STEP=5 HD_DUMP_DIR=... \
+#     HD_FIXED_DELTA=20 HD_EXIT_AFTER_SHOTS=60 build-x11/scummvm ... --boot-param=9 comi
+# Brettflaeche (2560x1888, deckende Pixel) gegen hd/objects/0003_inventory-bg-object_0000.png:
+board_mad_hd=2.04
+board_mad_8bit=85.28
+board_opaque_pixel=1034000 (Kriterium: board 2560x1888 per BOX auf 1280x944, alpha>0, RGB-MAD)
+board_step2.6c_drawn=4137910
+frames_mit_board=18/18 (h00000..h00017, Orchestrator nachgezaehlt)
+costumes_geladen_bei_F60_90_120=5

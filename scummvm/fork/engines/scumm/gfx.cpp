@@ -1920,6 +1920,9 @@ void ScummEngine::renderHDComposite() {
 	const Graphics::Surface *hdInvBoardSurf = nullptr;
 	int hdInvBoardX = 0, hdInvBoardY = 0;
 	bool hdInvBoardDeferred = false;
+	// Issue #15: Inventar in diesem Bild sichtbar? Wird beim Brett (114) gesetzt und
+	// vom Blast-Pfad (2.5b) benutzt, der ausserhalb des Objektblocks liegt.
+	bool hdInventoryActiveThisFrame = false;
 
 	// COMI V8 uses the Verb system (drawVerbBitmap) for inventory rendering.
 	// _hdVerbSurfaceValid is the native "inventory open" signal.
@@ -3025,6 +3028,7 @@ int step2_fgPixels = 0;
 				if (!bootJumpNoUi && _userPut != 0 && od.obj_nr == 114 && od.fl_object_index != 0 &&
 				    visiblePixels > sw * sh / 4) {
 					inventoryActive = true;
+					hdInventoryActiveThisFrame = true;
 					// One-shot dump of ALL objects when inventory first opens
 					{
 						static bool invDumped = false;
@@ -3056,6 +3060,7 @@ int step2_fgPixels = 0;
 						hdInvBoardX = (blastX >= 0) ? (int)hdX : 0;
 						hdInvBoardY = (blastY >= 0) ? (int)hdY : 0;
 						hdInvBoardDeferred = true;
+						hdInventoryActiveThisFrame = true;
 					} else {
 						step25_culled++;
 					}
@@ -3068,6 +3073,15 @@ int step2_fgPixels = 0;
 				if (od.fl_object_index != 0 && sw > 0 && sh > 0) {
 					threshold = MAX(2, sw * sh / 50); // 2% of object area
 				}
+				// Issue #15: Inventarsymbole (117..274) gehoeren nur ins Bild, wenn das
+				// Inventarbrett (114) in diesem Bild wirklich sichtbar ist. Die reine
+				// Pixelzaehlung im Objektbereich kann durch Rauminhalt ueber 33 Prozent
+				// steigen und liess die HD-Symbole dann im Spielbild stehen. Das Brett
+				// wird in Zeichenreihenfolge vor den Symbolen verarbeitet und setzt
+				// inventoryActive; ohne dieses Signal wird jedes Inventarsymbol verworfen.
+				const bool istInventarSymbol = (od.obj_nr >= 117 && od.obj_nr <= 274);
+				if (istInventarSymbol && !inventoryActive)
+					threshold = visiblePixels + 1; // force cull
 				// COMI V8 FLOBJs at position (0,0): these are inventory objects.
 				// The 8-bit engine (Step 2) renders them at correct positions
 				// via script-driven GDI calls. When the inventory is CLOSED,
@@ -3360,6 +3374,14 @@ int step2_fgPixels = 0;
 			//    fielen diese Eintraege am Filter 105..274 heraus und in HD zeichnete sie
 			//    niemand, waehrend die 8-Bit-Ebene sie malte.
 			const bool inventar = (obj_nr >= 105 && obj_nr <= 274);
+			// Issue #15: Ein Inventar-Eintrag in der Blast-Queue darf nur gezeichnet
+			// werden, solange das Inventarbrett sichtbar ist. Vorher hing dieser Pfad
+			// allein am Queue-Inhalt und malte Symbole auch in geschlossene Raumbilder
+			// (kein CULL im gesamten 2.5b-Pfad).
+			if (inventar && !hdInventoryActiveThisFrame) {
+				step25b_skipped++;
+				continue;
+			}
 			int objState;
 			if (inventar) {
 				objState = getState(obj_nr);

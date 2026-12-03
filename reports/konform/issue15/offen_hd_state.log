@@ -1,0 +1,749 @@
+FRAMESTATE t=2170 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=0 CURSOR_SET img=257 room=3 idx=1 mouse=(104,56)
+F=0 CURSOR_ITEM obj=257 room=3 img=1 pos=(104,56)
+F=0 CURSOR_SET img=257 room=3 idx=1 mouse=(104,56)
+F=0 CURSOR_ITEM obj=257 room=3 img=1 pos=(104,56)
+F=0 CURSOR_SET img=257 room=3 idx=1 mouse=(104,56)
+F=0 CURSOR_ITEM obj=257 room=3 img=1 pos=(104,56)
+F=0 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=0 room=9 hdRoom=9 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=0 hdgeom: scale=4 camX=0 camY=0 bg=2560x1920 room=640x480 comp=2560x1920 xstart=0 vs=640x480 pitch=648
+F=0 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=0 step2 invArea: fg=243216/2867200 (8.5%) hdRoom=9 curRoom=9 cleanValid=1 verbDraw=0
+F=0 ROOM CHANGE: entering room 9, 200 objects:
+F=0 ROOM OBJ: oi=21 obj=289 fl=0 state=0 pos=(40,232) sz=(224x72) name=
+F=0 ROOM OBJ: oi=20 obj=288 fl=0 state=0 pos=(288,336) sz=(64x72) name=
+F=0 ROOM OBJ: oi=19 obj=279 fl=0 state=1 pos=(216,184) sz=(184x32) name=ramrod-object
+F=0 ROOM OBJ: oi=18 obj=286 fl=0 state=0 pos=(240,48) sz=(224x80) name=
+F=0 ROOM OBJ: oi=17 obj=280 fl=0 state=0 pos=(384,352) sz=(24x24) name=hook-object
+F=0 ROOM OBJ: oi=16 obj=281 fl=0 state=0 pos=(0,0) sz=(8x8) name=
+F=0 ROOM OBJ: oi=15 obj=283 fl=0 state=0 pos=(0,0) sz=(8x8) name=
+F=0 ROOM OBJ: oi=14 obj=275 fl=0 state=1 pos=(432,112) sz=(136x232) name=cannon-treasure-door
+F=0 ROOM OBJ: oi=13 obj=284 fl=0 state=0 pos=(464,200) sz=(24x88) name=cannon-door-keyhole
+F=0 ROOM OBJ: oi=12 obj=285 fl=0 state=0 pos=(320,224) sz=(112x104) name=
+F=0 ROOM OBJ: oi=11 obj=287 fl=0 state=0 pos=(496,288) sz=(80x144) name=
+F=0 ROOM OBJ: oi=10 obj=276 fl=0 state=0 pos=(40,232) sz=(224x72) name=
+F=0 ROOM OBJ: oi=9 obj=282 fl=0 state=0 pos=(0,272) sz=(152x96) name=
+F=0 ROOM OBJ: oi=8 obj=278 fl=0 state=0 pos=(40,184) sz=(88x120) name=
+F=0 ROOM OBJ: oi=7 obj=277 fl=0 state=0 pos=(248,248) sz=(64x136) name=
+F=0 ROOM OBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) name=dialog-increment-icon
+F=0 ROOM OBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) name=dialog-decrement-icon
+F=0 ROOM OBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) name=system-cursor-icon
+F=0 ROOM OBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) name=inventory-bg-object
+F=0 ROOM OBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) name=increment-inventory-arrow
+F=0 ROOM OBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) name=decrement-inventory-arrow
+F=0 JEV EGO: actor=1 x=173 y=318 room=9
+F=0 JEV INV: count=0 objs=
+F=0 JEV ACT: obj=277 name= pos=(248,248) sz=(64x136) verbs=6,7,8,15,16,17,18 where=1 untouch=0
+F=0 JEV ACT: obj=278 name= pos=(40,184) sz=(88x120) verbs=9 where=1 untouch=0
+F=0 JEV ACT: obj=282 name= pos=(0,272) sz=(152x96) verbs=6,7,8,15,18 where=1 untouch=0
+F=0 JEV ACT: obj=276 name= pos=(40,232) sz=(224x72) verbs=6,7,16 where=1 untouch=0
+F=0 JEV ACT: obj=287 name= pos=(496,288) sz=(80x144) verbs=6,7,8,15,17,18 where=1 untouch=0
+F=0 JEV ACT: obj=285 name= pos=(320,224) sz=(112x104) verbs=6,7,16 where=1 untouch=0
+F=0 JEV ACT: obj=284 name=cannon-door-keyhole pos=(464,200) sz=(24x88) verbs=6,7,8,11,15,16,17,18 where=1 untouch=0
+F=0 JEV ACT: obj=275 name=cannon-treasure-door pos=(432,112) sz=(136x232) verbs=6,7,8,18 where=1 untouch=0
+F=0 JEV ACT: obj=283 name= pos=(0,0) sz=(8x8) verbs=5,6 where=1 untouch=1
+F=0 JEV ACT: obj=281 name= pos=(0,0) sz=(8x8) verbs=5,6,7,8 where=1 untouch=1
+F=0 JEV ACT: obj=280 name=hook-object pos=(384,352) sz=(24x24) verbs=5,6,7,8,16 where=1 untouch=1
+F=0 JEV ACT: obj=286 name= pos=(240,48) sz=(224x80) verbs=6,7,8,15,16,17,18 where=1 untouch=0
+F=0 JEV ACT: obj=279 name=ramrod-object pos=(216,184) sz=(184x32) verbs=5,6,7,8,15 where=1 untouch=0
+F=0 JEV ACT: obj=288 name= pos=(288,336) sz=(64x72) verbs=6,7,8,15,16,18 where=1 untouch=1
+F=0 JEV ACT: obj=289 name= pos=(40,232) sz=(224x72) verbs=6,7,16 where=1 untouch=1
+F=0 WAITCURSOR an frame=0 room=9 t=2266 sz=320x224
+F=0 PREWARM: room 9 — 0 objects, 28 costume frames cached
+F=0 WAITCURSOR aus frame=0 room=9 t=2554 bleibt=0
+F=0 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=0 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=0 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=9
+F=0 CULL obj=189 fl=6 visible=0 invActive=0
+F=0 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=9
+F=0 CULL obj=188 fl=5 visible=0 invActive=0
+F=0 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=9
+F=0 CULL obj=105 fl=4 visible=0 invActive=0
+F=0 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=9
+F=0 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=9
+F=0 CULL obj=115 fl=2 visible=0 invActive=0
+F=0 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=9
+F=0 CULL obj=116 fl=1 visible=0 invActive=0
+F=0 step2.5 objects: loaded=2 skipped=0 culled=6 randdeckend=0 randhalb=0
+F=0 costume HIT: actor=1 costume=0002 cel=34 pos=(640,488) surf=152x260 sort=318 scl=195,195 blit=116x198
+F=0 costume HIT: actor=1 costume=0002 cel=22 pos=(572,664) surf=332x856 sort=318 scl=195,195 blit=253x654
+F=0 costume HIT: actor=12 costume=0026 cel=0 pos=(16,876) surf=1168x644 sort=380 scl=255,255 blit=1168x644
+F=0 costume HIT: actor=2 costume=0025 cel=192 pos=(996,848) surf=232x376 sort=381 scl=255,255 blit=232x376
+F=0 costume HIT: actor=2 costume=0025 cel=5 pos=(924,904) surf=352x644 sort=381 scl=255,255 blit=352x644
+F=0 step2.6 costumes: loaded=5 skipped=77 (noCostume=77 noCel=0 noHdCostume=0 loadFail=0) maskiert=23826 saum=15614 randdeckend=0 randhalb=37229 px=764104 rest8=895 schatten=348
+F=0 hdperf: kostuempfad je Eintrag laden=6132 vorbereiten=18 punkte=8085 rest8=141 us
+F=0 hdperf: kostuempfad 5 Eintraege, 764104 Punkte, 2516 Zeilen, rest8-Flaeche=78578, gesamt 71 ms, dies Bild Treffer 4 Dekodes 1
+F=0 step2.6b ui-overlay: pixels=42 (optimized: 8-bit scan)
+F=0 hdperf: raumeintritt room=9 t0=1991 bg=119 ms davor=106 ms vorladung=277 ms rest=297 ms erstes_bild=799 ms dekodes=5
+FRAMESTATE t=2881 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=1 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=1 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=1 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=1 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=9
+F=1 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=9
+F=1 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=9
+F=1 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=9
+F=1 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=9
+F=1 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=9
+F=1 ACTOR: id=1 costume=0002 cel=34 pos=(173,318) elev=0 xstart=0 scale=(195,195) w=24 top=123 bot=330 room=9 hd=1 rel=(-40,-200) limb0=(-40,-200) nLimb=2 face=1
+F=1 ACTOR: id=2 costume=0025 cel=192 pos=(0,381) elev=381 xstart=0 scale=(255,255) w=24 top=212 bot=387 room=9 hd=1 rel=(231,226) limb0=(231,226) nLimb=2 face=1
+F=1 ACTOR: id=12 costume=0026 cel=0 pos=(0,380) elev=380 xstart=0 scale=(255,255) w=24 top=219 bot=380 room=9 hd=1 rel=(4,219) limb0=(4,219) nLimb=1 face=1
+FRAMESTATE t=2993 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=2 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=2 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=2 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=2 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=9
+F=2 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=9
+F=2 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=9
+F=2 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=9
+F=2 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=9
+F=2 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=9
+FRAMESTATE t=3126 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=3 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=3 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=3 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=3 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=9
+F=3 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=9
+F=3 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=9
+F=3 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=9
+F=3 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=9
+F=3 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=9
+FRAMESTATE t=3236 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=4 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=4 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=4 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=4 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=9
+F=4 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=9
+F=4 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=9
+F=4 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=9
+F=4 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=9
+F=4 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=9
+FRAMESTATE t=3342 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=5 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=5 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=5 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=5 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=9
+F=5 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=9
+F=5 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=9
+F=5 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=9
+F=5 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=9
+F=5 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=9
+FRAMESTATE t=3471 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=6 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=6 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=6 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=6 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=9
+F=6 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=9
+F=6 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=9
+F=6 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=9
+F=6 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=9
+F=6 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=9
+FRAMESTATE t=3591 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=7 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=7 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=7 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=7 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=9
+F=7 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=9
+F=7 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=9
+F=7 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=9
+F=7 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=9
+F=7 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=9
+FRAMESTATE t=3713 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=8 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=8 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=8 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=8 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=9
+F=8 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=9
+F=8 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=9
+F=8 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=9
+F=8 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=9
+F=8 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=9
+FRAMESTATE t=3863 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=9 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=9 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=9 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=9 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=9
+F=9 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=9
+F=9 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=9
+F=9 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=9
+F=9 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=9
+F=9 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=9
+FRAMESTATE t=3967 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=10 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=10 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=10 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+F=10 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=9
+F=10 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=9
+F=10 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=9
+F=10 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=9
+F=10 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=9
+F=10 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=9
+FRAMESTATE t=4168 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=11 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=11 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=11 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=4310 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=12 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=12 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=20/20
+F=12 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=4452 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=13 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=13 VERIFY obj=279(ramrod-object) src=736x128 exp=736x128 sizeOK=1 isHD=0 colors=217 posOK=1 matches=19/20
+F=13 VERIFY obj=275(cannon-treasure-door) src=544x928 exp=544x928 sizeOK=1 isHD=0 colors=45 posOK=1 matches=20/20
+FRAMESTATE t=4584 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=14 JEV SAY: x=320 y=430 color=15 flags=5 charset=1 Kapitel 2: Ein hochkar tiger Fluch
+F=14 step2info: useClean=0 cleanValid=1 hdRoom=9 curRoom=5 xstart=0 vorlageAusschnitt=0 userPut=0
+F=14 ROOM CHANGE: entering room 5, 200 objects:
+F=14 ROOM OBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) name=dialog-increment-icon
+F=14 ROOM OBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) name=dialog-decrement-icon
+F=14 ROOM OBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) name=system-cursor-icon
+F=14 ROOM OBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) name=inventory-bg-object
+F=14 ROOM OBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) name=increment-inventory-arrow
+F=14 ROOM OBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) name=decrement-inventory-arrow
+F=14 JEV EGO: actor=1 x=252 y=370 room=5
+F=14 JEV INV: count=4 objs=100,283,336,343
+F=14 WAITCURSOR an frame=14 room=5 t=4590 sz=320x224
+F=14 WAITCURSOR aus frame=14 room=5 t=4604 bleibt=0
+FRAMESTATE t=4665 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=15 JEV SAY: x=320 y=430 color=15 flags=5 charset=1 Kapitel 2: Ein hochkar tiger Fluch
+F=15 step2info: useClean=0 cleanValid=1 hdRoom=9 curRoom=5 xstart=0 vorlageAusschnitt=0 userPut=0
+FRAMESTATE t=4740 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=16 JEV SAY: x=320 y=430 color=15 flags=5 charset=1 Kapitel 2: Ein hochkar tiger Fluch
+F=16 step2info: useClean=0 cleanValid=1 hdRoom=9 curRoom=5 xstart=0 vorlageAusschnitt=0 userPut=0
+FRAMESTATE t=4848 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=17 JEV SAY: x=320 y=430 color=15 flags=5 charset=1 Kapitel 2: Ein hochkar tiger Fluch
+F=17 step2info: useClean=0 cleanValid=1 hdRoom=9 curRoom=5 xstart=0 vorlageAusschnitt=0 userPut=0
+FRAMESTATE t=4931 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=18 JEV SAY: x=320 y=430 color=15 flags=5 charset=1 Kapitel 2: Ein hochkar tiger Fluch
+F=18 step2info: useClean=0 cleanValid=1 hdRoom=9 curRoom=5 xstart=0 vorlageAusschnitt=0 userPut=0
+FRAMESTATE t=5014 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=19 JEV SAY: x=320 y=430 color=15 flags=5 charset=1 Kapitel 2: Ein hochkar tiger Fluch
+F=19 step2info: useClean=0 cleanValid=1 hdRoom=9 curRoom=5 xstart=0 vorlageAusschnitt=0 userPut=0
+FRAMESTATE t=5098 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=20 JEV SAY: x=320 y=430 color=15 flags=5 charset=1 Kapitel 2: Ein hochkar tiger Fluch
+F=20 step2info: useClean=0 cleanValid=1 hdRoom=9 curRoom=5 xstart=0 vorlageAusschnitt=0 userPut=0
+FRAMESTATE t=5182 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=21 JEV SAY: x=320 y=430 color=15 flags=5 charset=1 Kapitel 2: Ein hochkar tiger Fluch
+F=21 step2info: useClean=0 cleanValid=1 hdRoom=9 curRoom=5 xstart=0 vorlageAusschnitt=0 userPut=0
+FRAMESTATE t=5313 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=22 JEV SAY: x=320 y=430 color=15 flags=5 charset=1 Kapitel 2: Ein hochkar tiger Fluch
+F=22 step2info: useClean=0 cleanValid=1 hdRoom=9 curRoom=5 xstart=0 vorlageAusschnitt=0 userPut=0
+FRAMESTATE t=5375 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=23 JEV SAY: x=320 y=430 color=15 flags=5 charset=1 Kapitel 2: Ein hochkar tiger Fluch
+F=23 step2info: useClean=0 cleanValid=1 hdRoom=9 curRoom=5 xstart=0 vorlageAusschnitt=0 userPut=0
+FRAMESTATE t=5451 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=24 JEV SAY: x=320 y=430 color=15 flags=5 charset=1 Kapitel 2: Ein hochkar tiger Fluch
+F=24 step2info: useClean=0 cleanValid=1 hdRoom=9 curRoom=5 xstart=0 vorlageAusschnitt=0 userPut=0
+FRAMESTATE t=5517 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=25 JEV SAY: x=320 y=430 color=15 flags=5 charset=1 Kapitel 2: Ein hochkar tiger Fluch
+F=25 step2info: useClean=0 cleanValid=1 hdRoom=9 curRoom=5 xstart=0 vorlageAusschnitt=0 userPut=0
+FRAMESTATE t=5607 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=26 JEV SAY: x=320 y=430 color=15 flags=5 charset=1 Kapitel 2: Ein hochkar tiger Fluch
+F=26 step2info: useClean=0 cleanValid=1 hdRoom=9 curRoom=5 xstart=0 vorlageAusschnitt=0 userPut=0
+FRAMESTATE t=5685 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=27 JEV SAY: x=320 y=430 color=15 flags=5 charset=1 Kapitel 2: Ein hochkar tiger Fluch
+F=27 step2info: useClean=0 cleanValid=1 hdRoom=9 curRoom=5 xstart=0 vorlageAusschnitt=0 userPut=0
+FRAMESTATE t=5767 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=28 JEV SAY: x=320 y=430 color=15 flags=5 charset=1 Kapitel 2: Ein hochkar tiger Fluch
+F=28 step2info: useClean=0 cleanValid=1 hdRoom=9 curRoom=5 xstart=0 vorlageAusschnitt=0 userPut=0
+FRAMESTATE t=5852 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=29 JEV SAY: x=320 y=430 color=15 flags=5 charset=1 Kapitel 2: Ein hochkar tiger Fluch
+F=29 hdperf: hintergrund 3 ms im Schnitt, max 12 ms (30 Bilder)
+F=29 step2info: useClean=0 cleanValid=1 hdRoom=9 curRoom=5 xstart=0 vorlageAusschnitt=0 userPut=0
+F=29 hdperf: vordergrund 3 ms im Schnitt, max 11 ms, 0 Vordergrundpixel (30 Bilder)
+F=29 hdperf: vorstufe 0 ms, maskenaufbau 1 ms, zwischenschritt 1 ms (30 Bilder)
+F=29 hdperf: objekte+kostueme+schrift 43 ms im Schnitt, max 525 ms (30 Bilder)
+F=29 hdperf: kostuemzugriffe treffer=69 dekode=5 (seit Start)
+F=29 hdperf: celdekode je Cel laden=8.8 (png=6.4 konv=0.5 franse=1.6) loecher=1.8 kopie=0.8 dest=0.6 prune=0.0 ms, 0.28 MPix je Cel, 23.01 ms/MPix Dekode
+F=29 hdperf: step2.5 objekte 18 ms, step2.6 kostueme 21 ms (30 Bilder)
+F=29 hdperf: uebergabe an die grafik 1 ms im Schnitt, max 3 ms (30 Bilder)
+FRAMESTATE t=5935 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=30 FRAME-TIMING: avg=55ms max=619ms FPS=18.2 (30 frames)
+F=30 F=30 JEV EGO: actor=1 x=252 y=370 room=5
+F=30 F=30 JEV INVTICK: count=4 objs=100,283,336,343
+F=30 F=30 JEV INPUT: userPut=0 cutsceneDepth=1 leftBtn=0
+F=30 hdperf: vorladung 12 ms im Schnitt, max 75 ms (30 Bilder)
+F=30 hdperf: komposition gesamt 68 ms im Schnitt, max 622 ms (30 Bilder)
+F=30 hdperf: bildzeit 125 ms im Schnitt, max 680 ms (30 Runden, 8.0 FPS, davon warten 55 ms, scummLoop 70 ms)
+F=30 JEV SAY: x=320 y=430 color=15 flags=5 charset=1 Kapitel 2: Ein hochkar tiger Fluch
+F=30 room=5 hdRoom=9 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=30 hdgeom: scale=4 camX=0 camY=0 bg=2560x1920 room=640x480 comp=2560x1920 xstart=0 vs=640x480 pitch=648
+F=30 step2info: useClean=0 cleanValid=1 hdRoom=9 curRoom=5 xstart=0 vorlageAusschnitt=0 userPut=0
+F=30 step2 invArea: fg=2867200/2867200 (100.0%) hdRoom=9 curRoom=5 cleanValid=1 verbDraw=0
+F=30 step2.5 objects: loaded=0 skipped=0 culled=6 randdeckend=0 randhalb=0
+F=30 step2.6 costumes: loaded=0 skipped=80 (noCostume=80 noCel=0 noHdCostume=0 loadFail=0) maskiert=0 saum=0 randdeckend=0 randhalb=0 px=0 rest8=0 schatten=0
+F=30 hdperf: kostuempfad je Eintrag laden=439 vorbereiten=165 punkte=8561 rest8=150 us
+F=30 hdperf: kostuempfad 70 Eintraege, 10697456 Punkte, 35224 Zeilen, rest8-Flaeche=1100092, gesamt 652 ms, dies Bild Treffer 0 Dekodes 0
+F=30 step2.6b ui-overlay: pixels=3228 (optimized: 8-bit scan)
+FRAMESTATE t=6019 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=31 JEV SAY: x=320 y=430 color=15 flags=5 charset=1 Kapitel 2: Ein hochkar tiger Fluch
+F=31 step2info: useClean=0 cleanValid=1 hdRoom=9 curRoom=5 xstart=0 vorlageAusschnitt=0 userPut=0
+FRAMESTATE t=6102 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=32 JEV SAY: x=320 y=430 color=15 flags=5 charset=1 Kapitel 2: Ein hochkar tiger Fluch
+F=32 step2info: useClean=0 cleanValid=1 hdRoom=9 curRoom=5 xstart=0 vorlageAusschnitt=0 userPut=0
+FRAMESTATE t=6541 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=33 CURSOR_SET img=257 room=3 idx=1 mouse=(104,56)
+F=33 CURSOR_ITEM obj=257 room=3 img=1 pos=(104,56)
+F=33 CURSOR_SET img=257 room=3 idx=1 mouse=(104,56)
+F=33 CURSOR_ITEM obj=257 room=3 img=1 pos=(104,56)
+F=33 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=33 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=340 vorlageAusschnitt=340 userPut=0
+F=33 ROOM CHANGE: entering room 14, 200 objects:
+F=33 ROOM OBJ: oi=28 obj=395 fl=0 state=0 pos=(232,88) sz=(96x160) name=
+F=33 ROOM OBJ: oi=27 obj=394 fl=0 state=0 pos=(1336,232) sz=(64x32) name=
+F=33 ROOM OBJ: oi=26 obj=377 fl=0 state=0 pos=(544,384) sz=(208x48) name=fortbase-monkey-prints
+F=33 ROOM OBJ: oi=25 obj=392 fl=0 state=0 pos=(1224,112) sz=(56x56) name=
+F=33 ROOM OBJ: oi=24 obj=391 fl=0 state=0 pos=(1264,328) sz=(64x64) name=
+F=33 ROOM OBJ: oi=23 obj=390 fl=0 state=0 pos=(1040,312) sz=(72x64) name=
+F=33 ROOM OBJ: oi=22 obj=389 fl=0 state=0 pos=(360,120) sz=(64x72) name=
+F=33 ROOM OBJ: oi=21 obj=388 fl=0 state=0 pos=(288,56) sz=(64x56) name=
+F=33 ROOM OBJ: oi=20 obj=387 fl=0 state=0 pos=(128,96) sz=(64x56) name=
+F=33 ROOM OBJ: oi=19 obj=382 fl=0 state=0 pos=(1000,320) sz=(48x56) name=
+F=33 ROOM OBJ: oi=18 obj=381 fl=0 state=0 pos=(56,208) sz=(160x152) name=
+F=33 ROOM OBJ: oi=17 obj=378 fl=0 state=0 pos=(1416,0) sz=(88x480) name=
+F=33 ROOM OBJ: oi=16 obj=375 fl=0 state=0 pos=(0,0) sz=(80x480) name=
+F=33 ROOM OBJ: oi=15 obj=393 fl=0 state=0 pos=(1408,128) sz=(48x40) name=
+F=33 ROOM OBJ: oi=14 obj=386 fl=0 state=0 pos=(8,96) sz=(64x64) name=
+F=33 ROOM OBJ: oi=13 obj=379 fl=0 state=0 pos=(464,40) sz=(352x296) name=
+F=33 ROOM OBJ: oi=12 obj=380 fl=0 state=0 pos=(800,232) sz=(104x96) name=
+F=33 ROOM OBJ: oi=11 obj=384 fl=0 state=0 pos=(808,272) sz=(16x24) name=
+F=33 ROOM OBJ: oi=10 obj=376 fl=0 state=1 pos=(584,264) sz=(104x160) name=fortbase-elaine-statue
+F=33 ROOM OBJ: oi=9 obj=383 fl=0 state=0 pos=(512,376) sz=(48x40) name=fortbase-elaine-plaque
+F=33 ROOM OBJ: oi=8 obj=385 fl=0 state=0 pos=(776,368) sz=(56x56) name=glowing-ember-object
+F=33 ROOM OBJ: oi=7 obj=396 fl=0 state=0 pos=(776,368) sz=(56x56) name=big-glowing-ember-object
+F=33 ROOM OBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) name=dialog-increment-icon
+F=33 ROOM OBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) name=dialog-decrement-icon
+F=33 ROOM OBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) name=system-cursor-icon
+F=33 ROOM OBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) name=inventory-bg-object
+F=33 ROOM OBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) name=increment-inventory-arrow
+F=33 ROOM OBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) name=decrement-inventory-arrow
+F=33 JEV EGO: actor=1 x=582 y=434 room=14
+F=33 JEV INV: count=4 objs=100,283,336,343
+F=33 JEV ACT: obj=396 name=big-glowing-ember-object pos=(776,368) sz=(56x56) verbs=5,6,7,8 where=1 untouch=1
+F=33 JEV ACT: obj=385 name=glowing-ember-object pos=(776,368) sz=(56x56) verbs=5,6,7,8 where=1 untouch=0
+F=33 JEV ACT: obj=383 name=fortbase-elaine-plaque pos=(512,376) sz=(48x40) verbs=6 where=1 untouch=1
+F=33 JEV ACT: obj=376 name=fortbase-elaine-statue pos=(584,264) sz=(104x160) verbs=6,7,8 where=1 untouch=0
+F=33 JEV ACT: obj=384 name= pos=(808,272) sz=(16x24) verbs=7 where=1 untouch=0
+F=33 JEV ACT: obj=380 name= pos=(800,232) sz=(104x96) verbs=6 where=1 untouch=0
+F=33 JEV ACT: obj=379 name= pos=(464,40) sz=(352x296) verbs=6 where=1 untouch=0
+F=33 JEV ACT: obj=386 name= pos=(8,96) sz=(64x64) verbs=6,7,8 where=1 untouch=1
+F=33 JEV ACT: obj=393 name= pos=(1408,128) sz=(48x40) verbs=6,7,8 where=1 untouch=1
+F=33 JEV ACT: obj=375 name= pos=(0,0) sz=(80x480) verbs=9 where=1 untouch=0
+F=33 JEV ACT: obj=378 name= pos=(1416,0) sz=(88x480) verbs=9 where=1 untouch=0
+F=33 JEV ACT: obj=381 name= pos=(56,208) sz=(160x152) verbs=6 where=1 untouch=0
+F=33 JEV ACT: obj=382 name= pos=(1000,320) sz=(48x56) verbs=6 where=1 untouch=0
+F=33 JEV ACT: obj=387 name= pos=(128,96) sz=(64x56) verbs=6,7,8 where=1 untouch=1
+F=33 JEV ACT: obj=388 name= pos=(288,56) sz=(64x56) verbs=6,7,8 where=1 untouch=1
+F=33 JEV ACT: obj=389 name= pos=(360,120) sz=(64x72) verbs=6,7,8 where=1 untouch=1
+F=33 JEV ACT: obj=390 name= pos=(1040,312) sz=(72x64) verbs=6,7,8 where=1 untouch=0
+F=33 JEV ACT: obj=391 name= pos=(1264,328) sz=(64x64) verbs=6,7,8 where=1 untouch=1
+F=33 JEV ACT: obj=392 name= pos=(1224,112) sz=(56x56) verbs=6,7,8 where=1 untouch=1
+F=33 JEV ACT: obj=377 name=fortbase-monkey-prints pos=(544,384) sz=(208x48) verbs=6,7,8 where=1 untouch=1
+F=33 JEV ACT: obj=394 name= pos=(1336,232) sz=(64x32) verbs=6 where=1 untouch=0
+F=33 JEV ACT: obj=395 name= pos=(232,88) sz=(96x160) verbs=6 where=1 untouch=0
+F=33 WAITCURSOR an frame=33 room=14 t=6573 sz=320x224
+F=33 PREWARM: room 14 — 0 objects, 31 costume frames cached
+F=33 WAITCURSOR aus frame=33 room=14 t=6807 bleibt=0
+F=33 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=12/13
+F=33 RENDER obj=105 fl=4 visible=3120 invActive=0
+F=33 RENDER obj=115 fl=2 visible=2432 invActive=0
+F=33 RENDER obj=116 fl=1 visible=2432 invActive=0
+F=33 hdperf: raumeintritt room=14 t0=6207 bg=318 ms davor=42 ms vorladung=224 ms rest=117 ms erstes_bild=701 ms dekodes=5
+FRAMESTATE t=7000 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=34 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=340 vorlageAusschnitt=340 userPut=0
+F=34 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=17/17
+FRAMESTATE t=7216 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=35 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=340 vorlageAusschnitt=340 userPut=0
+F=35 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=14/14
+FRAMESTATE t=7374 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=36 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=340 vorlageAusschnitt=340 userPut=0
+F=36 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=16/16
+FRAMESTATE t=7515 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=37 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=340 vorlageAusschnitt=340 userPut=0
+F=37 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=19/19
+FRAMESTATE t=7808 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=38 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=340 vorlageAusschnitt=340 userPut=0
+F=38 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=20/20
+FRAMESTATE t=7971 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=39 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=340 vorlageAusschnitt=340 userPut=0
+F=39 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=18/19
+FRAMESTATE t=8108 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=40 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=340 vorlageAusschnitt=340 userPut=0
+F=40 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=13/14
+FRAMESTATE t=8258 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=41 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=340 vorlageAusschnitt=340 userPut=0
+F=41 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=14/14
+FRAMESTATE t=8446 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=42 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=340 vorlageAusschnitt=340 userPut=0
+F=42 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=15/15
+FRAMESTATE t=8802 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=43 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=340 vorlageAusschnitt=340 userPut=0
+F=43 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=15/15
+FRAMESTATE t=9022 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=44 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=340 vorlageAusschnitt=340 userPut=0
+F=44 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=15/15
+FRAMESTATE t=9277 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=45 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=340 vorlageAusschnitt=340 userPut=0
+F=45 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=12/12
+FRAMESTATE t=9541 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=46 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=340 vorlageAusschnitt=340 userPut=0
+F=46 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=15/16
+FRAMESTATE t=9795 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=47 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=340 vorlageAusschnitt=340 userPut=0
+F=47 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=16/16
+FRAMESTATE t=10084 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=48 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=340 vorlageAusschnitt=340 userPut=0
+F=48 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=11/11
+FRAMESTATE t=10261 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=49 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=339 vorlageAusschnitt=339 userPut=0
+F=49 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=18/18
+FRAMESTATE t=10561 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=50 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=336 vorlageAusschnitt=336 userPut=0
+F=50 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=17/17
+FRAMESTATE t=10727 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=51 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=330 vorlageAusschnitt=330 userPut=0
+F=51 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=14/14
+FRAMESTATE t=10870 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=52 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=322 vorlageAusschnitt=322 userPut=0
+F=52 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=15/15
+FRAMESTATE t=11127 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=53 JEV HARNESS: INVENTORY 1 invScript=0 room=14
+F=53 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=314 vorlageAusschnitt=314 userPut=0
+F=53 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=12/12
+FRAMESTATE t=11272 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=54 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=306 vorlageAusschnitt=306 userPut=0
+F=54 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=13/13
+FRAMESTATE t=11419 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=55 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=298 vorlageAusschnitt=298 userPut=0
+F=55 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=14/15
+FRAMESTATE t=11565 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=56 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=290 vorlageAusschnitt=290 userPut=0
+F=56 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=14/14
+FRAMESTATE t=11706 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=57 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=282 vorlageAusschnitt=282 userPut=0
+F=57 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=13/13
+FRAMESTATE t=11967 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=58 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=274 vorlageAusschnitt=274 userPut=0
+F=58 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=16/16
+FRAMESTATE t=12110 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=59 hdperf: hintergrund 2 ms im Schnitt, max 11 ms (30 Bilder)
+F=59 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=266 vorlageAusschnitt=266 userPut=0
+F=59 hdperf: vordergrund 1 ms im Schnitt, max 5 ms, 739 Vordergrundpixel (30 Bilder)
+F=59 hdperf: vorstufe 0 ms, maskenaufbau 1 ms, zwischenschritt 1 ms (30 Bilder)
+F=59 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=13/13
+F=59 hdperf: objekte+kostueme+schrift 111 ms im Schnitt, max 334 ms (30 Bilder)
+F=59 hdperf: kostuemzugriffe treffer=200 dekode=40 (seit Start)
+F=59 hdperf: celdekode je Cel laden=8.4 (png=6.5 konv=0.3 franse=1.3) loecher=3.4 kopie=1.3 dest=0.7 prune=0.0 ms, 0.26 MPix je Cel, 24.68 ms/MPix Dekode
+F=59 hdperf: step2.5 objekte 10 ms, step2.6 kostueme 87 ms (30 Bilder)
+F=59 hdperf: uebergabe an die grafik 1 ms im Schnitt, max 2 ms (30 Bilder)
+FRAMESTATE t=12254 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=60 FRAME-TIMING: avg=140ms max=367ms FPS=7.1 (30 frames)
+F=60 F=60 JEV EGO: actor=1 x=582 y=434 room=14
+F=60 F=60 JEV INVTICK: count=4 objs=100,283,336,343
+F=60 F=60 JEV INPUT: userPut=0 cutsceneDepth=1 leftBtn=0
+F=60 hdperf: vorladung 2 ms im Schnitt, max 28 ms (30 Bilder)
+F=60 hdperf: komposition gesamt 143 ms im Schnitt, max 367 ms (30 Bilder)
+F=60 hdperf: bildzeit 210 ms im Schnitt, max 768 ms (30 Runden, 4.7 FPS, davon warten 54 ms, scummLoop 156 ms)
+F=60 room=14 hdRoom=14 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=60 hdgeom: scale=4 camX=1048 camY=0 bg=5984x1920 room=1496x480 comp=2560x1920 xstart=262 vs=640x480 pitch=648
+F=60 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=0
+F=60 step2 invArea: fg=0/1693440 (0.0%) hdRoom=14 curRoom=14 cleanValid=1 verbDraw=0
+F=60 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=20/20
+F=60 step2.5 objects: loaded=1 skipped=0 culled=2 randdeckend=0 randhalb=0
+F=60 costume HIT: actor=17 costume=0073 cel=28 pos=(-1048,1324) surf=2560x292 sort=0 scl=255,255 blit=1512x292
+F=60 costume HIT: actor=43 costume=0074 cel=27 pos=(1512,1336) surf=760x236 sort=0 scl=255,255 blit=760x236
+F=60 costume HIT: actor=2 costume=0072 cel=38 pos=(1660,1148) surf=12x12 sort=240 scl=255,255 blit=12x12
+F=60 costume HIT: actor=1 costume=0002 cel=22 pos=(1172,1196) surf=332x856 sort=434 scl=173,173 blit=225x580
+F=60 costume HIT: actor=1 costume=0002 cel=34 pos=(1232,1040) surf=152x260 sort=434 scl=173,173 blit=103x176
+F=60 step2.6 costumes: loaded=5 skipped=75 (noCostume=75 noCel=0 noHdCostume=0 loadFail=0) maskiert=54856 saum=6086 randdeckend=0 randhalb=64246 px=601774 rest8=0 schatten=90
+F=60 hdperf: kostuempfad je Eintrag laden=2258 vorbereiten=67 punkte=13498 rest8=115 us
+F=60 hdperf: kostuempfad 210 Eintraege, 25743697 Punkte, 71395 Zeilen, rest8-Flaeche=1997760, gesamt 3347 ms, dies Bild Treffer 6 Dekodes 0
+F=60 step2.6b ui-overlay: pixels=324 (optimized: 8-bit scan)
+F=60 step2.6c inv-board: deferred=1 pos=(0,0) surf=2560x1888 drawn=4137910
+FRAMESTATE t=12437 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=61 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=61 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=10/10
+FRAMESTATE t=12577 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=62 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=62 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=14/14
+FRAMESTATE t=12835 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=63 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=63 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=17/17
+FRAMESTATE t=12981 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=64 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=64 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=20/20
+FRAMESTATE t=13120 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=65 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=65 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=17/17
+FRAMESTATE t=13267 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=66 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=66 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=13/13
+FRAMESTATE t=13408 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=67 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=67 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=16/16
+FRAMESTATE t=13660 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=68 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=68 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=13/13
+FRAMESTATE t=13798 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=69 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=69 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=14/14
+FRAMESTATE t=13937 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=70 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=70 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=17/17
+FRAMESTATE t=14078 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=71 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=71 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=14/14
+FRAMESTATE t=14218 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=72 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=72 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=13/13
+FRAMESTATE t=14477 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=73 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=73 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=13/14
+FRAMESTATE t=14638 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=74 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=74 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=15/16
+FRAMESTATE t=14787 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=75 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=75 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=20/20
+FRAMESTATE t=14933 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=76 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=76 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=16/16
+FRAMESTATE t=15079 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=77 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=77 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=13/13
+FRAMESTATE t=15342 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=78 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=78 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=13/13
+FRAMESTATE t=15486 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=79 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=79 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=17/17
+FRAMESTATE t=15631 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=80 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=80 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=17/17
+FRAMESTATE t=15776 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=81 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=81 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=14/14
+FRAMESTATE t=15920 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=82 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=82 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=12/13
+FRAMESTATE t=16177 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=83 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=83 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=12/12
+FRAMESTATE t=16324 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=84 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=84 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=11/12
+FRAMESTATE t=16467 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=85 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=85 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=14/14
+FRAMESTATE t=16614 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=86 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=86 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=14/14
+FRAMESTATE t=16756 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=87 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=87 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=16/16
+FRAMESTATE t=17026 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=88 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=88 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=15/15
+FRAMESTATE t=17247 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=89 hdperf: hintergrund 2 ms im Schnitt, max 4 ms (30 Bilder)
+F=89 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=89 hdperf: vordergrund 1 ms im Schnitt, max 3 ms, 24 Vordergrundpixel (30 Bilder)
+F=89 hdperf: vorstufe 0 ms, maskenaufbau 0 ms, zwischenschritt 1 ms (30 Bilder)
+F=89 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=15/15
+F=89 hdperf: objekte+kostueme+schrift 95 ms im Schnitt, max 170 ms (30 Bilder)
+F=89 hdperf: kostuemzugriffe treffer=380 dekode=40 (seit Start)
+F=89 hdperf: celdekode je Cel laden=8.4 (png=6.5 konv=0.3 franse=1.3) loecher=3.4 kopie=1.3 dest=0.7 prune=0.0 ms, 0.26 MPix je Cel, 24.68 ms/MPix Dekode
+F=89 hdperf: step2.5 objekte 2 ms, step2.6 kostueme 77 ms (30 Bilder)
+F=89 hdperf: uebergabe an die grafik 1 ms im Schnitt, max 3 ms (30 Bilder)
+FRAMESTATE t=17386 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=90 FRAME-TIMING: avg=126ms max=227ms FPS=7.9 (30 frames)
+F=90 F=90 JEV EGO: actor=1 x=582 y=434 room=14
+F=90 F=90 JEV INVTICK: count=4 objs=100,283,336,343
+F=90 F=90 JEV INPUT: userPut=1 cutsceneDepth=0 leftBtn=0
+F=90 hdperf: vorladung 0 ms im Schnitt, max 1 ms (30 Bilder)
+F=90 hdperf: komposition gesamt 126 ms im Schnitt, max 227 ms (30 Bilder)
+F=90 hdperf: bildzeit 171 ms im Schnitt, max 271 ms (30 Runden, 5.8 FPS, davon warten 43 ms, scummLoop 127 ms)
+F=90 room=14 hdRoom=14 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=90 hdgeom: scale=4 camX=1048 camY=0 bg=5984x1920 room=1496x480 comp=2560x1920 xstart=262 vs=640x480 pitch=648
+F=90 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=90 step2 invArea: fg=0/1693440 (0.0%) hdRoom=14 curRoom=14 cleanValid=1 verbDraw=0
+F=90 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=17/17
+F=90 step2.5 objects: loaded=1 skipped=0 culled=2 randdeckend=0 randhalb=0
+F=90 costume HIT: actor=17 costume=0073 cel=28 pos=(-1048,1324) surf=2560x292 sort=0 scl=255,255 blit=1512x292
+F=90 costume HIT: actor=43 costume=0074 cel=27 pos=(1512,1336) surf=760x236 sort=0 scl=255,255 blit=760x236
+F=90 costume HIT: actor=2 costume=0072 cel=13 pos=(1460,1332) surf=24x24 sort=240 scl=255,255 blit=24x24
+F=90 costume HIT: actor=1 costume=0002 cel=22 pos=(1172,1196) surf=332x856 sort=434 scl=173,173 blit=225x580
+F=90 costume HIT: actor=1 costume=0002 cel=34 pos=(1232,1040) surf=152x260 sort=434 scl=173,173 blit=103x176
+F=90 step2.6 costumes: loaded=5 skipped=75 (noCostume=75 noCel=0 noHdCostume=0 loadFail=0) maskiert=54856 saum=6086 randdeckend=0 randhalb=64562 px=602126 rest8=0 schatten=90
+F=90 hdperf: kostuempfad je Eintrag laden=1318 vorbereiten=47 punkte=14327 rest8=82 us
+F=90 hdperf: kostuempfad 360 Eintraege, 44107339 Punkte, 110391 Zeilen, rest8-Flaeche=3105214, gesamt 5679 ms, dies Bild Treffer 6 Dekodes 0
+F=90 step2.6b ui-overlay: pixels=324 (optimized: 8-bit scan)
+F=90 step2.6c inv-board: deferred=1 pos=(0,0) surf=2560x1888 drawn=4137910
+FRAMESTATE t=17565 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=91 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=91 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=9/9
+FRAMESTATE t=17713 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=92 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=92 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=9/9
+FRAMESTATE t=17967 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=93 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=93 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=17/17
+FRAMESTATE t=18107 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=94 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=94 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=12/12
+FRAMESTATE t=18247 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=95 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=95 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=13/13
+FRAMESTATE t=18443 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=96 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=96 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=20/20
+FRAMESTATE t=18588 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=97 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=97 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=11/11
+FRAMESTATE t=18868 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=98 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=98 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=15/15
+FRAMESTATE t=19005 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=99 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=99 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=14/14
+FRAMESTATE t=19152 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=100 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=100 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=7/7
+FRAMESTATE t=19294 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=101 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=101 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=13/13
+FRAMESTATE t=19434 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=102 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=102 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=12/12
+FRAMESTATE t=19692 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=103 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=103 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=19/19
+FRAMESTATE t=19843 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=104 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=104 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=18/18
+FRAMESTATE t=19995 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=105 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=105 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=10/10
+FRAMESTATE t=20138 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=106 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=106 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=14/14
+FRAMESTATE t=20283 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=107 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=107 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=15/15
+FRAMESTATE t=20540 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=108 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=108 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=14/14
+FRAMESTATE t=20682 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=109 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=109 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=10/10
+FRAMESTATE t=20825 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=110 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=110 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=11/13
+FRAMESTATE t=20968 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=111 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=111 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=12/13
+FRAMESTATE t=21124 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=112 JEV OBJSTATE: obj=116 name=decrement-inventory-arrow pos=(0,0) sz=(80x40) where=4 untouch=1
+F=112 JEV OBJSTATE: obj=115 name=increment-inventory-arrow pos=(0,0) sz=(80x40) where=4 untouch=1
+F=112 JEV OBJSTATE: obj=114 name=inventory-bg-object pos=(0,0) sz=(640x472) where=4 untouch=1
+F=112 JEV OBJSTATE: obj=105 name=system-cursor-icon pos=(0,0) sz=(80x56) where=4 untouch=1
+F=112 JEV OBJSTATE: obj=188 name=dialog-decrement-icon pos=(0,0) sz=(32x40) where=4 untouch=1
+F=112 JEV OBJSTATE: obj=189 name=dialog-increment-icon pos=(0,0) sz=(32x32) where=4 untouch=1
+F=112 JEV OBJSTATE: obj=396 name=big-glowing-ember-object pos=(776,368) sz=(56x56) where=1 untouch=0
+F=112 JEV OBJSTATE: obj=385 name=glowing-ember-object pos=(776,368) sz=(56x56) where=1 untouch=0
+F=112 JEV OBJSTATE: obj=383 name=fortbase-elaine-plaque pos=(512,376) sz=(48x40) where=1 untouch=1
+F=112 JEV OBJSTATE: obj=376 name=fortbase-elaine-statue pos=(584,264) sz=(104x160) where=1 untouch=0
+F=112 JEV OBJSTATE: obj=384 name= pos=(808,272) sz=(16x24) where=1 untouch=0
+F=112 JEV OBJSTATE: obj=380 name= pos=(800,232) sz=(104x96) where=1 untouch=0
+F=112 JEV OBJSTATE: obj=379 name= pos=(464,40) sz=(352x296) where=1 untouch=0
+F=112 JEV OBJSTATE: obj=386 name= pos=(8,96) sz=(64x64) where=1 untouch=1
+F=112 JEV OBJSTATE: obj=393 name= pos=(1408,128) sz=(48x40) where=1 untouch=1
+F=112 JEV OBJSTATE: obj=375 name= pos=(0,0) sz=(80x480) where=1 untouch=0
+F=112 JEV OBJSTATE: obj=378 name= pos=(1416,0) sz=(88x480) where=1 untouch=0
+F=112 JEV OBJSTATE: obj=381 name= pos=(56,208) sz=(160x152) where=1 untouch=0
+F=112 JEV OBJSTATE: obj=382 name= pos=(1000,320) sz=(48x56) where=1 untouch=0
+F=112 JEV OBJSTATE: obj=387 name= pos=(128,96) sz=(64x56) where=1 untouch=1
+F=112 JEV OBJSTATE: obj=388 name= pos=(288,56) sz=(64x56) where=1 untouch=1
+F=112 JEV OBJSTATE: obj=389 name= pos=(360,120) sz=(64x72) where=1 untouch=1
+F=112 JEV OBJSTATE: obj=390 name= pos=(1040,312) sz=(72x64) where=1 untouch=0
+F=112 JEV OBJSTATE: obj=391 name= pos=(1264,328) sz=(64x64) where=1 untouch=1
+F=112 JEV OBJSTATE: obj=392 name= pos=(1224,112) sz=(56x56) where=1 untouch=1
+F=112 JEV OBJSTATE: obj=377 name=fortbase-monkey-prints pos=(544,384) sz=(208x48) where=1 untouch=1
+F=112 JEV OBJSTATE: obj=394 name= pos=(1336,232) sz=(64x32) where=1 untouch=0
+F=112 JEV OBJSTATE: obj=395 name= pos=(232,88) sz=(96x160) where=1 untouch=0
+F=112 JEV EGO: actor=1 x=582 y=434 room=14
+F=112 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=112 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=19/19
+FRAMESTATE t=21470 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=113 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=113 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=13/13
+FRAMESTATE t=21646 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=114 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=114 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=15/15
+FRAMESTATE t=21807 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=115 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=115 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=16/16
+FRAMESTATE t=21949 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=116 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=116 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=11/11
+FRAMESTATE t=22091 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=117 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=117 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=18/18
+FRAMESTATE t=22352 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=118 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=118 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=12/12
+FRAMESTATE t=22497 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=119 hdperf: hintergrund 2 ms im Schnitt, max 4 ms (30 Bilder)
+F=119 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=119 hdperf: vordergrund 1 ms im Schnitt, max 3 ms, 19 Vordergrundpixel (30 Bilder)
+F=119 hdperf: vorstufe 0 ms, maskenaufbau 0 ms, zwischenschritt 1 ms (30 Bilder)
+F=119 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=14/14
+F=119 hdperf: objekte+kostueme+schrift 96 ms im Schnitt, max 131 ms (30 Bilder)
+F=119 hdperf: kostuemzugriffe treffer=560 dekode=40 (seit Start)
+F=119 hdperf: celdekode je Cel laden=8.4 (png=6.5 konv=0.3 franse=1.3) loecher=3.4 kopie=1.3 dest=0.7 prune=0.0 ms, 0.26 MPix je Cel, 24.68 ms/MPix Dekode
+F=119 hdperf: step2.5 objekte 2 ms, step2.6 kostueme 78 ms (30 Bilder)
+F=119 hdperf: uebergabe an die grafik 2 ms im Schnitt, max 4 ms (30 Bilder)
+FRAMESTATE t=22650 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=120 FRAME-TIMING: avg=129ms max=301ms FPS=7.8 (30 frames)
+F=120 F=120 JEV EGO: actor=1 x=582 y=434 room=14
+F=120 F=120 JEV INVTICK: count=4 objs=100,283,336,343
+F=120 F=120 JEV INPUT: userPut=1 cutsceneDepth=0 leftBtn=0
+F=120 hdperf: vorladung 0 ms im Schnitt, max 1 ms (30 Bilder)
+F=120 hdperf: komposition gesamt 129 ms im Schnitt, max 301 ms (30 Bilder)
+F=120 hdperf: bildzeit 175 ms im Schnitt, max 347 ms (30 Runden, 5.7 FPS, davon warten 45 ms, scummLoop 130 ms)
+F=120 room=14 hdRoom=14 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=120 hdgeom: scale=4 camX=1048 camY=0 bg=5984x1920 room=1496x480 comp=2560x1920 xstart=262 vs=640x480 pitch=648
+F=120 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=120 step2 invArea: fg=0/1693440 (0.0%) hdRoom=14 curRoom=14 cleanValid=1 verbDraw=0
+F=120 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=20/20
+F=120 step2.5 objects: loaded=1 skipped=0 culled=2 randdeckend=0 randhalb=0
+F=120 costume HIT: actor=17 costume=0073 cel=28 pos=(-1048,1324) surf=2560x292 sort=0 scl=255,255 blit=1512x292
+F=120 costume HIT: actor=43 costume=0074 cel=27 pos=(1512,1336) surf=760x236 sort=0 scl=255,255 blit=760x236
+F=120 costume HIT: actor=2 costume=0072 cel=32 pos=(1416,1480) surf=20x12 sort=240 scl=255,255 blit=20x12
+F=120 costume HIT: actor=1 costume=0002 cel=22 pos=(1172,1196) surf=332x856 sort=434 scl=173,173 blit=225x580
+F=120 costume HIT: actor=1 costume=0002 cel=34 pos=(1232,1040) surf=152x260 sort=434 scl=173,173 blit=103x176
+F=120 step2.6 costumes: loaded=5 skipped=75 (noCostume=75 noCel=0 noHdCostume=0 loadFail=0) maskiert=54856 saum=6086 randdeckend=0 randhalb=64391 px=602001 rest8=0 schatten=90
+F=120 hdperf: kostuempfad je Eintrag laden=931 vorbereiten=39 punkte=14705 rest8=68 us
+F=120 hdperf: kostuempfad 510 Eintraege, 62466661 Punkte, 149283 Zeilen, rest8-Flaeche=4211502, gesamt 8029 ms, dies Bild Treffer 6 Dekodes 0
+F=120 step2.6b ui-overlay: pixels=324 (optimized: 8-bit scan)
+F=120 step2.6c inv-board: deferred=1 pos=(0,0) surf=2560x1888 drawn=4137910
+FRAMESTATE t=22828 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=121 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=121 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=15/15
+FRAMESTATE t=22971 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=122 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=122 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=6/6
+FRAMESTATE t=23230 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=123 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=123 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=14/15
+FRAMESTATE t=23378 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=124 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=124 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=13/13
+FRAMESTATE t=23570 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=125 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=125 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=18/18
+FRAMESTATE t=23732 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=126 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=262 vorlageAusschnitt=262 userPut=1
+F=126 VERIFY obj=376(fortbase-elaine-statue) src=416x640 exp=416x640 sizeOK=1 isHD=0 colors=35 posOK=1 matches=18/18
+FRAMESTATE t=23884 mx=104 my=56 userPut=1 inv=0 verb=0x0
