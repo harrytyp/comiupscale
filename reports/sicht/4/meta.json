@@ -1,0 +1,22 @@
+{
+  "issue": 4,
+  "title": "8-Bit-Akteure hinter HD-Assets",
+  "room": 12,
+  "stand": "fix/lane-c4, Basis main d68ecd9f. Sichtpaar aus einem HD_DUMP_SEQ-Lauf (Index 00025), weil sicht.sh 4 12 nur Korrelation 0.018 liefert.",
+  "findings": [
+    "Kandidaten mit HD_TINT_8BIT=1 und HD_DUMP_STEPS=1 gemessen (magenta = Pixel, die noch aus der 8-Bit-Ebene kommen). Anteil nach Schritt 4: Raum 9 102/1228800 (0,008 %, 2x-Dump), Raum 12 2297/4915200 (0,047 %), Raum 44 3879/4915200 (0,079 %), Raum 25 68592/4915200 (1,396 %), Raum 40 im scrollenden Schiffskampf schwankend 3,1-42 % je Kamera-/Vorlagenzustand.",
+    "Raum 25: Mit HD_NO_ACTORS=1 fallen 2_vordergrund und 4_kostueme auf 0 Magenta-Pixel. Damit ist belegt, dass die 68592 Restpunkte aus Akteuren stammen (Objekte waren weiter an). Die Flaeche entspricht dem Banjo-Koerper (akos 0146, Anker hdCX=-1376, also ausserhalb des Fensters); das ist der bereits bekannte #27-Ankerfall, nicht der Maskenpfad #16/#34/#38.",
+    "Raum 9, 12, 44: Rest ist klein und liegt im Akteurskasten. Ein Versuch, den eigenen 8-Bit-Rest im ganzen Akteurskasten aus dem HD-Hintergrund zurueckzuholen, aenderte Raum 44 nur 3879 -> 3847 und Raum 12 2297 -> 2142, aber der Lauf traf einen anderen Frame; keine belastbare Vorher/Nachher-Zahl. Die Aenderung wurde deshalb verworfen.",
+    "Abgrenzung: #16 behandelt aufgenommene Raumobjekte (whereIsObject != WIO_ROOM), #34 Objekt-Alpha/Symlink-Ladepfad, #38 PNG-Kanal-/Formatmetadaten. Keiner dieser Pfade adressiert 8-Bit-Akteure hinter HD-Kostuemen; der Akteurspfad ist gfx.cpp Schritt 2.6 (Kostuem) bzw. 2.6b (UI-Overlay, actorBBoxMask)."
+  ],
+  "questions": [
+    {
+      "text": "Die gemessenen Reste sind in Raum 9/12/44 klein (0,008-0,079 %), in Raum 25 dagegen der Banjo-Aktor mit HD-Anker ausserhalb des Fensters (#27). Soll Issue #4 in diesem Lane als 'durch bestehende Akteurspfade abgedeckt' geschlossen werden, oder zuerst #27 (Banjo-Anker) separat belegt werden?",
+      "options": [
+        "a) Issue #4 als abgedeckt schliessen; die kleinen Reste in 9/12/44 als Kantenrundung dokumentieren und #27 separat weiterfuehren.",
+        "b) Vor dem Schliessen zuerst #27 (Banjo-Anker Raum 25, hdCX=-1376) messen und beheben, weil dort 1,4 % der Flaeche 8-Bit sind.",
+        "c) Einen neuen, breiteren Akteursmasken-Fix bauen, der den 8-Bit-Rest im ganzen Akteurskasten entfernt (im Experiment nur 0,006-0,001 Prozentpunkte Wirkung)."
+      ]
+    }
+  ]
+}
