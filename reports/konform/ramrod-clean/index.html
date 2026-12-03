@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Rohr und Schatztuer: Schluessel vor dem Upscale</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px auto; max-width: 1200px; color: #222; line-height: 1.45; }
+  h1 { font-size: 1.5rem; }
+  h2 { font-size: 1.15rem; margin-top: 2rem; border-bottom: 1px solid #ddd; padding-bottom: .25rem; }
+  table { border-collapse: collapse; margin: .8rem 0 1.2rem; width: 100%; }
+  th, td { border: 1px solid #ccc; padding: .35rem .55rem; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: .5rem 0 1rem; }
+  .pair figure { margin: 0; background: #111; padding: 8px; border-radius: 4px; }
+  .pair img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+  .pair figcaption { color: #eee; font-size: .82rem; text-align: center; padding-top: 6px; }
+  .crop img { image-rendering: pixelated; }
+  code, pre { background: #f3f3f3; border-radius: 3px; }
+  pre { padding: .7rem; overflow-x: auto; font-size: .8rem; }
+  .note { color: #555; font-size: .9rem; }
+  .wide img { max-height: 620px; width: auto; }
+</style>
+</head>
+<body>
+<h1>Rohr und Schatztuer: Schluessel auf dem 1x-Cel fuellen, dann skalieren</h1>
+
+<p class="note">Lane <code>/opt/data/worktrees/comi-c</code>, Branch <code>test/ramrod-clean</code>,
+Basis <code>3d1f8657</code>. Nur die zwei Objekttexturen
+<code>0009_ramrod-object_0000.png</code> und
+<code>0009_cannon-treasure-door_0000.png</code>. Produktionspack <code>hd/</code> gelesen, nicht
+geschrieben. Ergebnis in <code>hd_test_ramrod2/objects/</code>.</p>
+
+<h2>1. Vorgehen</h2>
+<ul>
+  <li>Schluessel je Datei aus dem 1x-Cel: haeufigste Farbe der transparenten Randpunkte.
+      Ergebnis fuer beide Dateien: <code>(107, 199, 27)</code>.</li>
+  <li>Maske: euklidischer RGB-Abstand zur Schluesselfarbe <code>&lt;= 20</code>.
+      Die 1x-Cels enthalten nur die exakte Schluesselfarbe: 1699 Pixel beim Rohr, 5193 an der
+      Tuer. Der kleinste Abstand ausserhalb der Maske ist 76,5 beziehungsweise 88,5.</li>
+  <li>Fuellung vor dem Skalieren, Alpha unveraendert. Dann Bleeding unter Alpha 0 wie in
+      <code>setup_wizard/alpha_bleed.py</code>, danach 4x-Upscale mit
+      <code>RealESRGAN_x4plus_anime_6B</code>.</li>
+  <li>Kein Nachfilter: im 3-px-Ring bleiben weder Schluesselfarbe noch gruene Pixel.</li>
+</ul>
+
+<h2>2. Fuellung: Telea gegen Nachbarfuellung</h2>
+<table>
+  <tr><th>Fuellung</th><th>Rohr, gruen sichtbar</th><th>Rohr, gruener Ring</th><th>Tuer, gruener Ring</th></tr>
+  <tr><td>Telea</td><td>1100</td><td>1</td><td>0</td></tr>
+  <tr><td>Nachbarfuellung</td><td>1089</td><td>0</td><td>0</td></tr>
+</table>
+<p class="note">Beispiel im 4x-Rohr an <code>(238, 119)</code>: Telea
+<code>(183, 204, 109, 255)</code>, Nachbarfuellung <code>(183, 203, 108, 255)</code>. Nur der
+Telea-Wert zaehlt nach <code>G &gt; R + 20</code> und <code>G &gt; B + 40</code> als gruen.
+Fuer duenne Maskenraender beschreibt <code>scripts/upscale_esrgan.py:189-195</code> denselben
+Effekt: <code>cv2.inpaint</code> mittelt die Nachbarschaft und erzeugt einen fremden hellen Saum.
+Deshalb ist das Ergebnis mit Nachbarfuellung gebaut.</p>
+<div class="pair crop">
+  <figure><img src="fill_telea_example.png" alt="Telea"><figcaption>Telea, Rohr 4x, Ausschnitt x=190 y=70 160x100, NEAREST 3x</figcaption></figure>
+  <figure><img src="fill_nearest_example.png" alt="Nachbarfuellung"><figcaption>Nachbarfuellung, gleicher Ausschnitt</figcaption></figure>
+</div>
+
+<h2>3. Textur, ausgeliefert gegen neu auf schwarzem Grund</h2>
+<table>
+  <tr><th>Objekt</th><th>Schluessel gesamt vorher</th><th>nachher</th><th>Schluessel sichtbar vorher</th><th>nachher</th><th>gruen sichtbar vorher</th><th>nachher</th><th>gruen im Ring vorher</th><th>nachher</th></tr>
+  <tr><td>Rohr</td><td>26442</td><td>0</td><td>0</td><td>0</td><td>1848</td><td>1089</td><td>662</td><td>0</td></tr>
+  <tr><td>Schatztuer</td><td>81852</td><td>0</td><td>0</td><td>0</td><td>703</td><td>0</td><td>703</td><td>0</td></tr>
+</table>
+<p class="note">Kein Schluesselpixel mehr, auch nicht unter Alpha 0. Die 1089 sichtbaren gruenen
+Rohr-Pixel liegen nicht im Ring; sie sind Objektfarbe mit Abstand groesser 20 zur
+Schluesselfarbe.</p>
+
+<div class="pair">
+  <figure><img src="tex_ramrod_shipped_full.png" alt="Rohr ausgeliefert"><figcaption>Rohr, ausgeliefertes Pack, schwarzer Grund</figcaption></figure>
+  <figure><img src="tex_ramrod_new_full.png" alt="Rohr neu"><figcaption>Rohr, neues Testpack, schwarzer Grund</figcaption></figure>
+</div>
+<div class="pair crop">
+  <figure><img src="tex_ramrod_shipped_crop.png" alt="Rohr ausgeliefert Zoom"><figcaption>Rohr, Ausschnitt x=200 y=24 160x100, NEAREST 3x</figcaption></figure>
+  <figure><img src="tex_ramrod_new_crop.png" alt="Rohr neu Zoom"><figcaption>Rohr, gleicher Ausschnitt, neues Testpack</figcaption></figure>
+</div>
+
+<div class="pair wide">
+  <figure><img src="tex_door_shipped_full.png" alt="Schatztuer ausgeliefert"><figcaption>Schatztuer, ausgeliefertes Pack, schwarzer Grund</figcaption></figure>
+  <figure><img src="tex_door_new_full.png" alt="Schatztuer neu"><figcaption>Schatztuer, neues Testpack, schwarzer Grund</figcaption></figure>
+</div>
+<div class="pair crop">
+  <figure><img src="tex_door_shipped_crop.png" alt="Schatztuer ausgeliefert Zoom"><figcaption>Tuer, Ausschnitt x=240 y=768 120x160, NEAREST 3x</figcaption></figure>
+  <figure><img src="tex_door_new_crop.png" alt="Schatztuer neu Zoom"><figcaption>Tuer, gleicher Ausschnitt, neues Testpack</figcaption></figure>
+</div>
+
+<h2>4. Spielbild Raum 9, ausgeliefert gegen neu</h2>
+<table>
+  <tr><th>Objekt</th><th>gruen sichtbar vorher</th><th>nachher</th><th>gruen im Ring vorher</th><th>nachher</th><th>Schluessel im Ring vorher</th><th>nachher</th></tr>
+  <tr><td>Rohr</td><td>413</td><td>257</td><td>138</td><td>0</td><td>0</td><td>0</td></tr>
+  <tr><td>Schatztuer</td><td>148</td><td>0</td><td>148</td><td>0</td><td>4</td><td>0</td></tr>
+</table>
+<p class="note">Frame 0, Kamera 0,0, 1280x960. Objektflaeche und 3-px-Ring aus dem projizierten
+Objekt-Alpha. Ziel erreicht: 0 im Ring statt unter 20 in der Textur und unter 10 im Spielbild.
+Die Rohr-Pixel ausserhalb des Rings sind Objektfarbe.</p>
+
+<div class="pair">
+  <figure><img src="game_shipped.png" alt="Raum 9 ausgeliefert"><figcaption>Raum 9, ausgeliefertes Pack, Frame 0, Kamera 0,0</figcaption></figure>
+  <figure><img src="game_new.png" alt="Raum 9 neu"><figcaption>Raum 9, neues Testpack, gleiche Kamera</figcaption></figure>
+</div>
+
+<div class="pair crop">
+  <figure><img src="game_ramrod_shipped_crop.png" alt="Rohr im Spiel ausgeliefert"><figcaption>Rohr im Spiel, ausgeliefert, NEAREST 3x</figcaption></figure>
+  <figure><img src="game_ramrod_new_crop.png" alt="Rohr im Spiel neu"><figcaption>Rohr im Spiel, neues Testpack</figcaption></figure>
+</div>
+<div class="pair crop">
+  <figure><img src="game_door_shipped_crop.png" alt="Tuer im Spiel ausgeliefert"><figcaption>Schatztuer im Spiel, ausgeliefert, NEAREST 2x</figcaption></figure>
+  <figure><img src="game_door_new_crop.png" alt="Tuer im Spiel neu"><figcaption>Schatztuer im Spiel, neues Testpack</figcaption></figure>
+</div>
+
+<h2>5. Ablauf</h2>
+<pre># 1) Schluesselmaske Abstand 20 auf dem 1x-Cel fuellen (Telea oder Nachbarfuellung)
+COMI_MODELS_DIR=/opt/data/local/comi-hd-repo/models \
+  /opt/data/local/comi-hd-repo/.venv-upscale/bin/python \
+  reports/konform/ramrod-clean/rebuild.py \
+  --source /opt/data/cache/scratch/ramrod-clean/src \
+  --out /opt/data/cache/scratch/ramrod-clean/nearest --mode nearest
+
+# 2) Bleeding unter Alpha 0 und 4x-Upscale mit RealESRGAN_x4plus_anime_6B
+from setup_wizard import alpha_bleed
+alpha_bleed.upscale_objects(
+    '/opt/data/cache/scratch/ramrod-clean/nearest',
+    '/opt/data/worktrees/comi-c/hd/objects',
+    '/opt/data/cache/scratch/ramrod-clean/bleed_nearest',
+    alpha_interp='bilinear', workers=1)
+# 2 Dateien, 6867 gefuellte Punkte, 422 Alpha-Punkte verschieden
+
+# 3) Spiel, eigenes Display :96, Testpack als hd-Pfad
+cd /opt/data/cache/scratch/ramrod-clean/test_run
+DISPLAY=:96 HD_DUMP_SEQ=1 HD_DUMP_DIR=../test_seq HD_CAPTURE_ROOM=9 \
+  HD_EXIT_AFTER=160 /opt/data/worktrees/comi-c/scummvm/fork/build-x11/scummvm \
+  --config=/opt/data/local/comi-hd-repo/release/linux/scummvm_video.ini \
+  --path=game --boot-param=9 comi
+# Ausgeliefert: gleicher Lauf in delivered_run mit hd -&gt; /opt/data/worktrees/comi-c/hd</pre>
+
+<p class="note">Messprogramm: <code>reports/konform/ramrod-clean/measure.py</code>, Rohwerte
+<code>reports/konform/ramrod-clean/messung.json</code>, Befund
+<code>reports/konform/ramrod-clean/BEFUND.md</code>. Laeufe:
+<code>delivered.log</code>, <code>test.log</code>.</p>
+</body>
+</html>
