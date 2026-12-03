@@ -25,8 +25,18 @@ jobs:
         run: bash build/install-deps.sh
       - name: Linux bauen
         run: bash build/build-all.sh linux
+      - name: Build-Log sichern (nur bei Fehler)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: make-log-linux
+          path: scummvm/fork/build-linux/make.log
+          if-no-files-found: ignore
       - name: Linux-Binary pruefen
         run: |
+          file build/out/scummvm
+          file build/out/scummvm | grep -q 'ELF'
+          ! file build/out/scummvm | grep -q 'Mach-O'
           ./build/out/scummvm --version
           echo "--- dynamische Abhaengigkeiten (Allowlist):"
           ldd build/out/scummvm
@@ -86,8 +96,19 @@ jobs:
         run: bash build/install-deps.sh
       - name: macOS bauen
         run: bash build/build-all.sh macos
+      - name: Build-Log sichern (nur bei Fehler)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: make-log-macos
+          path: scummvm/fork/build-linux/make.log
+          if-no-files-found: ignore
       - name: macOS-Binary pruefen
-        run: ./build/out/scummvm --version
+        run: |
+          file build/out/scummvm
+          file build/out/scummvm | grep -q 'Mach-O'
+          ! file build/out/scummvm | grep -q 'ELF'
+          ./build/out/scummvm --version
       - name: HD-Textur dekodieren
         run: |
           export HD_CHECK_PNG="$PWD/tests/data/hd_check.png"

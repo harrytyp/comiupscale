@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ============================================================
-# Build ScummVM HD Fork for Linux
-# Output: build/out/scummvm
+# Build ScummVM HD Fork for the current host (Linux or macOS)
+# Output: build/out/scummvm (Linux/macOS) or build/out/scummvm.exe (MSYS2)
 # ============================================================
 set -euo pipefail
 
@@ -11,19 +11,62 @@ source "$SCRIPT_DIR/_common.sh"
 # Ensure output dir
 mkdir -p "$BUILD_DIR/out"
 
+# ── Ziel hart bestimmen ─────────────────────────────────
+# build-all.sh gibt das Ziel explizit mit. Ohne Argument wird es aus dem echten uname-Wert
+# abgeleitet: Darwin ist macOS, Linux ist Linux, MSYS2/MinGW ist Windows. Es gibt keinen
+# stillen Fallback auf Linux mehr.
+if [ -n "${COMI_NATIVE_TARGET:-}" ]; then
+    BUILD_TARGET="$COMI_NATIVE_TARGET"
+else
+    case "$(uname -s)" in
+        Darwin)                 BUILD_TARGET="macos" ;;
+        Linux)                  BUILD_TARGET="linux" ;;
+        MINGW*|MSYS*|CYGWIN*)   BUILD_TARGET="windows" ;;
+        *) err "Unbekanntes Host-System: $(uname -s)"; exit 1 ;;
+    esac
+    case "${MSYSTEM:-}" in MINGW*|MSYS*|UCRT*) BUILD_TARGET="windows" ;; esac
+fi
+
+# Harte Zielpruefung: ein macOS-Ziel auf Linux (oder umgekehrt) darf nie still einen
+# falschen Build erzeugen. Genau diese stille Annahme liess den macOS-Job "Linux" melden.
+case "$BUILD_TARGET" in
+    macos)
+        [ "$(uname -s)" = "Darwin" ] || { err "Ziel 'macos' auf $(uname -s): braucht Darwin."; exit 1; } ;;
+    linux)
+        [ "$(uname -s)" = "Linux" ] || { err "Ziel 'linux' auf $(uname -s): braucht Linux."; exit 1; } ;;
+    windows)
+        [ -n "${MSYSTEM:-}" ] || { err "Ziel 'windows' braucht MSYS2/MinGW (MSYSTEM)."; exit 1; } ;;
+    *)
+        err "Unbekanntes Build-Ziel: $BUILD_TARGET"; exit 1 ;;
+esac
+
+case "$BUILD_TARGET" in
+    macos)   TARGET_LABEL="macOS" ;;
+    linux)   TARGET_LABEL="Linux" ;;
+    windows) TARGET_LABEL="Windows" ;;
+esac
+
 # Check if already built and up to date
-# Unter MSYS2 heisst das Ergebnis scummvm.exe. Ohne diese Unterscheidung liegt das Binary
-# als "scummvm" im out-Verzeichnis, obwohl es eine Windows-exe ist.
-if [ -n "${MSYSTEM:-}" ]; then
+if [ "$BUILD_TARGET" = "windows" ]; then
     SCUMMVM_LINUX="$BUILD_DIR/out/scummvm.exe"
 else
     SCUMMVM_LINUX="$BUILD_DIR/out/scummvm"
 fi
 if [ -f "$SCUMMVM_LINUX" ]; then
-    info "Linux binary already exists at $SCUMMVM_LINUX"
-    info "Remove it to rebuild, or run: make -C $FORK_DIR/build-linux"
+    info "$TARGET_LABEL binary already exists at $SCUMMVM_LINUX"
+    info "Remove it to rebuild, or run: make -C $BUILD_DIR_LINUX"
     exit 0
 fi
+
+# Create build directory in fork
+# MSYS2: im Quellbaum bauen. Out-of-tree schreibt configure einen Makefile, der auf
+# /d/a/.../scummvm/fork/Makefile zeigt, und Windows-make findet diesen Pfad nicht.
+if [ "$BUILD_TARGET" = "windows" ]; then
+    BUILD_DIR_LINUX="$FORK_DIR"
+else
+    BUILD_DIR_LINUX="$FORK_DIR/build-linux"
+fi
+mkdir -p "$BUILD_DIR_LINUX"
 
 # Build or find SDL2
 if [ -f "$SDL2_NATIVE_DIR/bin/sdl2-config" ]; then
@@ -71,7 +114,7 @@ export PKG_CONFIG_PATH="$NATIVE_PREFIX/lib/pkgconfig"
 
 # macOS: Homebrew-SDL2 benutzen. Der lokale SDL2-Bau laesst sich dort nicht durch den
 # Configure-Test von ScummVM bringen ("Checking for SDL... no"), die Brew-Fassung schon.
-if [ "$(uname -s)" = "Darwin" ] && command -v brew >/dev/null 2>&1; then
+if [ "$BUILD_TARGET" = "macos" ] && command -v brew >/dev/null 2>&1; then
     SDL2_NATIVE_DIR="$(brew --prefix sdl2)"
     export CPPFLAGS="-I$SDL2_NATIVE_DIR/include -I$SDL2_NATIVE_DIR/include/SDL2"
     export LDFLAGS="-L$SDL2_NATIVE_DIR/lib"
@@ -80,21 +123,22 @@ if [ "$(uname -s)" = "Darwin" ] && command -v brew >/dev/null 2>&1; then
     info "Using Homebrew SDL2: $SDL2_NATIVE_DIR"
 fi
 
-# Create build directory in fork
-# MSYS2: im Quellbaum bauen. Out-of-tree schreibt configure einen Makefile, der auf
-# /d/a/.../scummvm/fork/Makefile zeigt, und Windows-make findet diesen Pfad nicht.
-if [ -n "${MSYSTEM:-}" ]; then
-    BUILD_DIR_LINUX="$FORK_DIR"
-else
-    BUILD_DIR_LINUX="$FORK_DIR/build-linux"
-fi
-mkdir -p "$BUILD_DIR_LINUX"
-
 cd "$BUILD_DIR_LINUX"
 
-# Only configure if not already configured
-if [ ! -f "config.mk" ]; then
-    info "Configuring ScummVM for Linux..."
+# Welches Ziel steht in einer vorhandenen config.mk? macOS setzt MACOSX = 1, Windows
+# WIN32 = 1, alles andere ist der POSIX/Linux-Zweig.
+configured_target() {
+    if grep -qE "^MACOSX = 1" config.mk 2>/dev/null; then
+        echo "macos"
+    elif grep -qE "^WIN32 = 1" config.mk 2>/dev/null; then
+        echo "windows"
+    else
+        echo "linux"
+    fi
+}
+
+configure_scummvm() {
+    info "Configuring ScummVM for $TARGET_LABEL..."
 # --with-sdl-prefix: ohne diese Angabe findet configure das selbst gebaute SDL2 nicht und
 #   faellt auf "Checking for SDL... no" zurueck. --enable-engine braucht den Bindestrich:
 #   "scumm_7_8" wird stillschweigend ignoriert, dann fehlt genau der Engine-Teil fuer COMI.
@@ -107,7 +151,7 @@ if [ ! -f "config.mk" ]; then
     # selbst gebauten libSDL2.a. Ohne das haengt das Linux-Binary an libSDL2-2.0.so.0 und
     # startet nur, wo das Paket installiert ist. Auf macOS ist es umgekehrt (Brew-SDL2, dynamic).
     STATIC_OPT=""
-    if [ "$(uname -s)" = "Linux" ]; then STATIC_OPT="--enable-static"; fi
+    if [ "$BUILD_TARGET" = "linux" ]; then STATIC_OPT="--enable-static"; fi
     "$FORK_DIR/configure" \
         $STATIC_OPT \
         --opengl-mode=gl \
@@ -127,33 +171,60 @@ if [ ! -f "config.mk" ]; then
         err "Hint: use --enable-engine=scumm,scumm-7-8 (hyphen, not underscore)"
         exit 1
     fi
-    ok "ScummVM configured for Linux"
-else
-    info "Already configured — reusing config.mk"
-    # Verify PNG support (anchored: the commented '# USE_PNG = 1' line
-    # must NOT count as enabled — that silent failure broke Linux builds)
+    # Verify PNG support (anchored: the commented '# USE_PNG = 1' line must NOT count).
     if ! grep -qE "^USE_PNG = 1" config.mk 2>/dev/null; then
-        info "PNG support not enabled — reconfiguring..."
-        rm -f config.mk config.h config.log
-        "$FORK_DIR/configure" \
-            --opengl-mode=gl \
-            --enable-verbose-build \
-            --disable-nasm \
-            --disable-all-engines \
-            --enable-engine=scumm \
-            --enable-engine=scumm_7_8 \
-            --with-png-prefix="$NATIVE_PREFIX" \
-            --with-zlib-prefix="$NATIVE_PREFIX" \
-            2>&1 | tail -5
+        err "PNG support not enabled in config.mk — HD textures would be missing."
+        exit 1
+    fi
+    # Hard target check: configure must have selected the platform we asked for.
+    CFG_TARGET="$(configured_target)"
+    if [ "$CFG_TARGET" != "$BUILD_TARGET" ]; then
+        err "configure erzeugte ein '$CFG_TARGET'-Ziel, erwartet war '$BUILD_TARGET'."
+        err "config.mk: $BUILD_DIR_LINUX/config.mk"
+        exit 1
+    fi
+    ok "ScummVM configured for $TARGET_LABEL"
+}
+
+NEED_CONFIGURE=0
+if [ ! -f "config.mk" ]; then
+    NEED_CONFIGURE=1
+else
+    CFG_TARGET="$(configured_target)"
+    if [ "$CFG_TARGET" != "$BUILD_TARGET" ]; then
+        warn "config.mk ist fuer '$CFG_TARGET', gebaut werden soll '$BUILD_TARGET' — neu konfigurieren."
+        NEED_CONFIGURE=1
+    elif ! grep -qE "^USE_PNG = 1" config.mk 2>/dev/null; then
+        warn "PNG support not enabled in config.mk — reconfiguring."
+        NEED_CONFIGURE=1
     fi
 fi
 
-info "Building ScummVM (Linux)..."
+if [ "$NEED_CONFIGURE" = 1 ]; then
+    rm -f config.mk config.h config.log Makefile
+    configure_scummvm
+else
+    info "Already configured for $TARGET_LABEL — reusing config.mk"
+fi
+
+info "Building ScummVM ($TARGET_LABEL)..."
 # Vollstaendiges Log mitschreiben: "| tail -5" verschluckt bei einem Link-Fehler genau die
 # Zeile mit der Ursache (auf MSYS2 war im CI nichts mehr zu sehen ausser "exit code 2").
+# Bei einem Fehlschlag werden die Zeilen mit error:/Error gezeigt, nicht die letzten 30.
+report_make_errors() {
+    local log="$1"
+    local hits
+    hits="$(grep -nE 'error:|Error|fatal error:|undefined reference|collect2:|ld: ' "$log" || true)"
+    err "make failed — Fehlerzeilen aus $log:"
+    if [ -n "$hits" ]; then
+        printf '%s\n' "$hits" | tail -80
+    else
+        warn "Keine Zeile mit error:/Error gefunden; letzte 40 Zeilen zur Orientierung:"
+        tail -40 "$log"
+    fi
+}
 if ! make -j$(ncores) > "$BUILD_DIR_LINUX/make.log" 2>&1; then
-    err "make failed — last lines of $BUILD_DIR_LINUX/make.log:"
-    tail -40 "$BUILD_DIR_LINUX/make.log"
+    report_make_errors "$BUILD_DIR_LINUX/make.log"
     exit 1
 fi
 tail -5 "$BUILD_DIR_LINUX/make.log"
@@ -178,7 +249,7 @@ if [ "$(ldd scummvm 2>/dev/null | grep -c libSDL2)" -ne 0 ]; then
         warn "Binary links system SDL2, users need the same package installed"
     fi
 fi
-ok "Linux binary built: $(ls -lh scummvm | awk '{print $5}')"
+ok "$TARGET_LABEL binary built: $(ls -lh scummvm | awk '{print $5}')"
 
 # Copy to output. Unter MSYS2 heisst das Ergebnis scummvm.exe, das Skript hat aber bisher
 # immer "scummvm" kopiert — deshalb fand der Strip die Datei nicht.
@@ -190,4 +261,4 @@ cp "$BIN_SRC" "$SCUMMVM_LINUX"
 info "Stripping binary..."
 strip "$SCUMMVM_LINUX" || warn "strip fehlgeschlagen, Binary bleibt ungestrippt"
 
-ok "Linux binary: $SCUMMVM_LINUX ($(du -h "$SCUMMVM_LINUX" | cut -f1))"
+ok "$TARGET_LABEL binary: $SCUMMVM_LINUX ($(du -h "$SCUMMVM_LINUX" | cut -f1))"

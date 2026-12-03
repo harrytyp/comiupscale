@@ -41,29 +41,47 @@ esac
 
 # "native" meint immer das System, auf dem gerade gebaut wird: Linux-Binary auf Linux,
 # macOS-Binary auf macOS, scummvm.exe unter MSYS2. Damit braucht niemand zu wissen,
-# welcher Zielname zu seinem Rechner passt.
-HOST_OS="$(uname -s)"
-case "${MSYSTEM:-}" in MINGW*|MSYS*|UCRT*) HOST_OS="Windows" ;; esac
+# welcher Zielname zu seinem Rechner passt. Die Zuordnung haengt an den echten uname-Werten,
+# nicht an einer Annahme: Darwin ist macOS und nicht Linux.
+case "$(uname -s)" in
+    Darwin)                 HOST_OS="macos" ;;
+    Linux)                  HOST_OS="linux" ;;
+    MINGW*|MSYS*|CYGWIN*)   HOST_OS="windows" ;;
+    *) err "Unbekanntes Host-System: $(uname -s)"; exit 1 ;;
+esac
+case "${MSYSTEM:-}" in MINGW*|MSYS*|UCRT*) HOST_OS="windows" ;; esac
+
 # Wichtig: keine "test && zuweisung"-Ketten. Unter set -e beendet ein fehlgeschlagener
 # Test die ganze Liste und damit das Skript, ohne jede Meldung.
 NATIVE_TARGET=""
-case "$TARGET" in
-    native|all)
-        case "$HOST_OS" in
-            Darwin)  NATIVE_TARGET="macos" ;;
-            Windows) NATIVE_TARGET="windows" ;;
-            *)       NATIVE_TARGET="linux" ;;
-        esac ;;
-    linux) NATIVE_TARGET="linux" ;;
-    macos) NATIVE_TARGET="macos" ;;
-esac
-
-# Windows-Cross nur, wenn wir nicht schon auf Windows sind (dort ist der native Build
-# bereits ein Windows-Binary).
 BUILD_CROSS_WIN=0
-if { [ "$TARGET" = "windows" ] || [ "$TARGET" = "all" ]; } && [ "$HOST_OS" != "Windows" ]; then
-    BUILD_CROSS_WIN=1
-fi
+case "$TARGET" in
+    native)
+        NATIVE_TARGET="$HOST_OS" ;;
+    all)
+        NATIVE_TARGET="$HOST_OS"
+        if [ "$HOST_OS" != "windows" ]; then BUILD_CROSS_WIN=1; fi ;;
+    windows)
+        if [ "$HOST_OS" = "windows" ]; then
+            NATIVE_TARGET="windows"
+        else
+            BUILD_CROSS_WIN=1
+        fi ;;
+    linux)
+        if [ "$HOST_OS" != "linux" ]; then
+            err "Ziel 'linux' braucht einen Linux-Host, dieser Host ist '$HOST_OS'."
+            err "Fuer macOS: bash build/build-all.sh macos (oder 'native')."
+            exit 1
+        fi
+        NATIVE_TARGET="linux" ;;
+    macos)
+        if [ "$HOST_OS" != "macos" ]; then
+            err "Ziel 'macos' braucht einen Darwin-Host, dieser Host ist '$HOST_OS'."
+            err "Fuer Linux: bash build/build-all.sh linux (oder 'native')."
+            exit 1
+        fi
+        NATIVE_TARGET="macos" ;;
+esac
 export NO_DEPS="${NO_DEPS:-0}"
 
 # ── System-Abhaengigkeiten ─────────────────────────────
@@ -115,7 +133,7 @@ ok "All dependencies downloaded"
 # ── Step 2: Build SDL2 for Linux native ────────────────
 if [ -n "${NATIVE_TARGET:-}" ]; then
     echo ""
-    info "=== Step 2/5: Building SDL2 ($NATIVE_TARGET) ==="
+    info "=== Step 2/5: Building SDL2 for $NATIVE_TARGET ==="
     bash "$SCRIPT_DIR/_build-sdl2-native.sh"
 fi
 
@@ -138,7 +156,7 @@ mkdir -p "$BUILD_DIR/out"
 if [ -n "${NATIVE_TARGET:-}" ]; then
     echo ""
     info "=== Step 5/5: Building COMI-HD ($NATIVE_TARGET) ==="
-    bash "$SCRIPT_DIR/_build-scummvm-linux.sh"
+    COMI_NATIVE_TARGET="$NATIVE_TARGET" bash "$SCRIPT_DIR/_build-scummvm-linux.sh"
 
     if [ -f "$BUILD_DIR/out/scummvm" ]; then
         ok "Native binary: $BUILD_DIR/out/scummvm"
