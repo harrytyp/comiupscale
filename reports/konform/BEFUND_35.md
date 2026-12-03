@@ -30,8 +30,9 @@ als abweichend, wenn `|dR|+|dG|+|dB| > 25`.
 nicht sichtbar.** Ohne Mausereignis bleibt der vom Backend gezeichnete
 Cursor-Fingerabdruck 80 Blits lang `d44230a2`; sobald ein Mausereignis kommt, ist
 es `77a0f246` (`run_room9_nomouse.log` / `run_room9_mouse.log`). Die beiden
-80x56-Surfaces enthalten aber dieselbe Pfeilform (Kunst-Bounding-Box
-`x=0..79, y=0..13`). Es aendern sich nur **37 von 4480 Pixeln**, maximal **6
+80x56-Surfaces enthalten aber denselben Cursor-Inhalt (belegte Zeilen
+`y=0..13`, im Komposit als 80x14-Streifen bei 2x sichtbar). Es
+aendern sich nur **37 von 4480 Pixeln**, maximal **6
 je Kanal**, Summe maximal **24**. Bei `>25` sind es **0** abweichende Pixel.
 Der in `gfx.cpp:617-620` erzwungene Neuzeichner greift, der Rest ist ein
 Paletten-Schatten unterhalb der Sichtbarkeitsschwelle.
@@ -40,9 +41,11 @@ Paletten-Schatten unterhalb der Sichtbarkeitsschwelle.
 HD-Objekt-Cursor, nicht den normalen Pfeil.** `gfx.cpp:4612` setzt fuer ein
 HD-Inventar-/Ladeobjekt einen 1x1-Blank. Der normale Cursor wird dagegen in
 `gfx.cpp:4590-4591` ins Komposit gemalt. Messung: `h00000.ppm` und
-`h00000_cur.ppm` sind in **allen 50** Raum-9-Aufnahmen pixelgleich
-(max. Kanaldifferenz **0**), das Komposit enthaelt den Cursor also genau einmal
-und keinen Rest. Ein 1x1-Blank bleibt auch nicht als sichtbarer Rest stehen.
+`h00000_cur.ppm` sind pixelgleich (max. Kanaldifferenz **0**; nur dieses eine
+Paar liegt als Beleg vor). Im Komposit gibt es je Aufnahme genau **eine**
+zusammenhaengende Cursor-Flaeche (h00000: 4240 px bei x=140..299/y=62..89,
+h00020: 4240 px bei x=572..731/y=430..457); eine zweite weisse Komponente, also
+ein Cursor-Rest, existiert nicht. Ein 1x1-Blank bleibt auch nicht als sichtbarer Rest stehen.
 
 **Kandidat 3 – 8-Bit-Surface mit `scale`: nicht belegt.** `CursorMan` erhaelt in
 `cursor.cpp:433-438` das Screenformat (hier 32 Bit); in allen Laeufen steht
@@ -67,8 +70,8 @@ belegt `mx=320 my=240`.
 
 **Zahl der Frames bis zum ersten sauberen Bild:** `0` – schon die erste
 Komposit-Aufnahme `h00000` ist sauber; es gibt keine Aufnahme mit Cursor-Rest.
-**Pixelzahl der Cursor-Reste im Komposit:** `0` bei `>25` (h vs. h_cur in 50/50
-Aufnahmen pixelgleich).
+**Pixelzahl der Cursor-Reste im Komposit:** `0` bei `>25` (h vs. h_cur
+pixelgleich; je Aufnahme genau eine Cursor-Flaeche).
 **Aendert ein Klick den Zustand?** Ja, den Hash fuer 2 Blits; nein, die sichtbare
 Form (max. Kanaldifferenz 6, Summe 24, unter der Schwelle).
 
