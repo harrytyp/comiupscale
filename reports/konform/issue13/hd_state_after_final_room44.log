@@ -1,0 +1,1276 @@
+FRAMESTATE t=2240 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=0 CURSOR_SET img=257 room=3 idx=1 mouse=(104,56)
+F=0 CURSOR_ITEM obj=257 room=3 img=1 pos=(104,56)
+F=0 CURSOR_SET img=257 room=3 idx=1 mouse=(104,56)
+F=0 CURSOR_ITEM obj=257 room=3 img=1 pos=(104,56)
+F=0 CURSOR_SET img=257 room=3 idx=1 mouse=(104,56)
+F=0 CURSOR_ITEM obj=257 room=3 img=1 pos=(104,56)
+F=0 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=0 room=44 hdRoom=44 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=0 hdgeom: scale=4 camX=184 camY=0 bg=3808x1920 room=952x480 comp=2560x1920 xstart=46 vs=640x480 pitch=648
+F=0 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=0 step2 invArea: fg=159632/2661120 (6.0%) hdRoom=44 curRoom=44 cleanValid=1 verbDraw=0
+F=0 ROOM CHANGE: entering room 44, 200 objects:
+F=0 ROOM OBJ: oi=9 obj=850 fl=0 state=0 pos=(512,168) sz=(88x144) name=
+F=0 ROOM OBJ: oi=8 obj=849 fl=0 state=0 pos=(600,168) sz=(352x304) name=
+F=0 ROOM OBJ: oi=7 obj=848 fl=0 state=0 pos=(0,0) sz=(248x503) name=
+F=0 ROOM OBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) name=dialog-increment-icon
+F=0 ROOM OBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) name=dialog-decrement-icon
+F=0 ROOM OBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) name=system-cursor-icon
+F=0 ROOM OBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) name=inventory-bg-object
+F=0 ROOM OBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) name=increment-inventory-arrow
+F=0 ROOM OBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) name=decrement-inventory-arrow
+F=0 JEV EGO: actor=1 x=366 y=300 room=44
+F=0 JEV INV: count=0 objs=
+F=0 JEV ACT: obj=848 name= pos=(0,0) sz=(248x503) verbs=9 where=1 untouch=0
+F=0 JEV ACT: obj=849 name= pos=(600,168) sz=(352x304) verbs=6,7 where=1 untouch=0
+F=0 JEV ACT: obj=850 name= pos=(512,168) sz=(88x144) verbs=6,8 where=1 untouch=0
+F=0 WAITCURSOR an frame=0 room=44 t=2308 sz=320x224
+F=0 PREWARM: room 44 — 0 objects, 28 costume frames cached
+F=0 WAITCURSOR aus frame=0 room=44 t=2599 bleibt=0
+F=0 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=44
+F=0 CULL obj=189 fl=6 visible=928 invActive=0
+F=0 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=44
+F=0 CULL obj=188 fl=5 visible=1120 invActive=0
+F=0 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=44
+F=0 RENDER obj=105 fl=4 visible=2256 invActive=0
+F=0 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=44
+F=0 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=44
+F=0 RENDER obj=115 fl=2 visible=1696 invActive=0
+F=0 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=44
+F=0 RENDER obj=116 fl=1 visible=1696 invActive=0
+F=0 step2.5 objects: loaded=0 skipped=0 culled=3 randdeckend=0 randhalb=0
+F=0 costume HIT: actor=17 costume=0253 cel=0 pos=(-184,532) surf=896x1388 sort=0 scl=255,255 blit=712x1388
+F=0 costume HIT: actor=4 costume=0251 cel=8 pos=(1944,724) surf=204x220 sort=268 scl=255,255 blit=204x220
+F=0 costume HIT: actor=4 costume=0251 cel=11 pos=(1568,896) surf=616x432 sort=268 scl=255,255 blit=616x432
+F=0 costume HIT: actor=1 costume=0002 cel=34 pos=(1224,396) surf=152x260 sort=300 scl=200,200 blit=119x203
+F=0 costume HIT: actor=1 costume=0002 cel=22 pos=(1156,576) surf=332x856 sort=300 scl=200,200 blit=260x671
+F=0 step2.6 costumes: loaded=5 skipped=77 (noCostume=77 noCel=0 noHdCostume=0 loadFail=0) maskiert=70812 saum=17168 randdeckend=0 randhalb=49603 px=839921 rest8=917 schatten=7380
+F=0 hdperf: kostuempfad je Eintrag laden=8440 vorbereiten=16 punkte=14178 rest8=177 us
+F=0 hdperf: kostuempfad 5 Eintraege, 839921 Punkte, 2914 Zeilen, rest8-Flaeche=93653, gesamt 114 ms, dies Bild Treffer 4 Dekodes 1
+F=0 step2.6b ui-overlay: pixels=137 (optimized: 8-bit scan) zeit 1 ms im Schnitt, max 1 ms (1 Bilder)
+F=0 hdperf: raumeintritt room=44 t0=1966 bg=219 ms davor=77 ms vorladung=282 ms rest=317 ms erstes_bild=895 ms dekodes=5
+FRAMESTATE t=2917 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=1 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=1 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=44
+F=1 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=44
+F=1 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=44
+F=1 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=44
+F=1 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=44
+F=1 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=44
+F=1 ACTOR: id=1 costume=0002 cel=34 pos=(366,300) elev=0 xstart=46 scale=(200,200) w=24 top=100 bot=312 room=44 hd=1 rel=(-40,-200) limb0=(-40,-200) nLimb=2 face=1
+F=1 ACTOR: id=4 costume=0251 cel=8 pos=(552,268) elev=0 xstart=46 scale=(255,255) w=24 top=181 bot=332 room=44 hd=1 rel=(-114,-44) limb0=(-114,-44) nLimb=2 face=1
+F=1 ACTOR: id=17 costume=0253 cel=1 pos=(0,0) elev=0 xstart=46 scale=(255,255) w=24 top=133 bot=480 room=44 hd=1 rel=(0,133) limb0=(0,133) nLimb=1 face=1
+FRAMESTATE t=3099 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=2 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=2 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=44
+F=2 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=44
+F=2 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=44
+F=2 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=44
+F=2 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=44
+F=2 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=44
+FRAMESTATE t=3228 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=3 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=3 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=44
+F=3 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=44
+F=3 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=44
+F=3 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=44
+F=3 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=44
+F=3 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=44
+FRAMESTATE t=3353 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=4 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=4 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=44
+F=4 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=44
+F=4 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=44
+F=4 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=44
+F=4 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=44
+F=4 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=44
+FRAMESTATE t=3481 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=5 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=5 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=44
+F=5 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=44
+F=5 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=44
+F=5 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=44
+F=5 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=44
+F=5 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=44
+FRAMESTATE t=3611 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=6 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=6 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=44
+F=6 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=44
+F=6 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=44
+F=6 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=44
+F=6 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=44
+F=6 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=44
+FRAMESTATE t=3740 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=7 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=7 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=44
+F=7 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=44
+F=7 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=44
+F=7 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=44
+F=7 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=44
+F=7 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=44
+FRAMESTATE t=3868 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=8 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=8 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=44
+F=8 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=44
+F=8 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=44
+F=8 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=44
+F=8 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=44
+F=8 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=44
+FRAMESTATE t=3997 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=9 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=9 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=44
+F=9 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=44
+F=9 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=44
+F=9 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=44
+F=9 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=44
+F=9 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=44
+FRAMESTATE t=4163 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=10 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=10 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=44
+F=10 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=44
+F=10 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=44
+F=10 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=44
+F=10 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=44
+F=10 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=44
+FRAMESTATE t=4333 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=11 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=4511 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=12 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=4679 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=13 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=4864 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=14 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=5050 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=15 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=5250 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=16 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=5480 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=17 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=5651 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=18 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=5869 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=19 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=6046 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=20 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=6284 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=21 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=6516 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=22 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=6709 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=23 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=6880 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=24 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=7039 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=25 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=7203 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=26 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=7391 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=27 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=7556 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=28 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=7771 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=29 hdperf: hintergrund 3 ms im Schnitt, max 12 ms (30 Bilder)
+F=29 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=29 hdperf: vordergrund 3 ms im Schnitt, max 12 ms, 11798 Vordergrundpixel (30 Bilder)
+F=29 hdperf: vorstufe 0 ms, maskenaufbau 0 ms, zwischenschritt 1 ms (30 Bilder)
+F=29 hdperf: objekte+kostueme+schrift 130 ms im Schnitt, max 556 ms (30 Bilder)
+F=29 hdperf: kostuemzugriffe treffer=128 dekode=26 (seit Start)
+F=29 hdperf: celdekode je Cel laden=23.2 (png=17.8 konv=1.0 franse=3.6) loecher=12.3 kopie=4.0 dest=3.3 prune=0.0 ms, 1.08 MPix je Cel, 16.57 ms/MPix Dekode
+F=29 hdperf: step2.5 objekte 14 ms, step2.6 kostueme 113 ms (30 Bilder)
+F=29 hdperf: uebergabe an die grafik 1 ms im Schnitt, max 2 ms (30 Bilder)
+FRAMESTATE t=7972 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=30 FRAME-TIMING: avg=141ms max=621ms FPS=7.1 (30 frames)
+F=30 F=30 JEV EGO: actor=1 x=366 y=300 room=44
+F=30 F=30 JEV INVTICK: count=0 objs=
+F=30 F=30 JEV INPUT: userPut=1 cutsceneDepth=0 leftBtn=0
+F=30 hdperf: vorladung 0 ms im Schnitt, max 2 ms (30 Bilder)
+F=30 hdperf: komposition gesamt 142 ms im Schnitt, max 624 ms (30 Bilder)
+F=30 hdperf: bildzeit 190 ms im Schnitt, max 676 ms (30 Runden, 5.3 FPS, davon warten 46 ms, scummLoop 143 ms)
+F=30 room=44 hdRoom=44 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=30 hdgeom: scale=4 camX=184 camY=0 bg=3808x1920 room=952x480 comp=2560x1920 xstart=46 vs=640x480 pitch=648
+F=30 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=30 step2 invArea: fg=159632/2661120 (6.0%) hdRoom=44 curRoom=44 cleanValid=1 verbDraw=0
+F=30 step2.5 objects: loaded=0 skipped=0 culled=3 randdeckend=0 randhalb=0
+F=30 ACTOR: id=1 costume=0002 cel=34 pos=(366,300) elev=0 xstart=46 scale=(200,200) w=24 top=100 bot=312 room=44 hd=1 rel=(-40,-200) limb0=(-40,-200) nLimb=2 face=1
+F=30 ACTOR: id=4 costume=0251 cel=8 pos=(552,268) elev=0 xstart=46 scale=(255,255) w=24 top=181 bot=332 room=44 hd=1 rel=(-114,-44) limb0=(-114,-44) nLimb=2 face=1
+F=30 ACTOR: id=17 costume=0253 cel=0 pos=(0,0) elev=0 xstart=46 scale=(255,255) w=24 top=133 bot=480 room=44 hd=1 rel=(0,133) limb0=(0,133) nLimb=1 face=1
+F=30 costume HIT: actor=17 costume=0253 cel=0 pos=(-184,532) surf=896x1388 sort=0 scl=255,255 blit=712x1388
+F=30 costume HIT: actor=4 costume=0251 cel=8 pos=(1944,724) surf=204x220 sort=268 scl=255,255 blit=204x220
+F=30 costume HIT: actor=4 costume=0251 cel=11 pos=(1568,896) surf=616x432 sort=268 scl=255,255 blit=616x432
+F=30 costume HIT: actor=1 costume=0002 cel=34 pos=(1224,396) surf=152x260 sort=300 scl=200,200 blit=119x203
+F=30 costume HIT: actor=1 costume=0002 cel=22 pos=(1156,576) surf=332x856 sort=300 scl=200,200 blit=260x671
+F=30 step2.6 costumes: loaded=5 skipped=77 (noCostume=77 noCel=0 noHdCostume=0 loadFail=0) maskiert=70812 saum=17168 randdeckend=0 randhalb=49603 px=839921 rest8=917 schatten=7380
+F=30 hdperf: kostuempfad je Eintrag laden=6999 vorbereiten=15 punkte=15391 rest8=208 us
+F=30 hdperf: kostuempfad 155 Eintraege, 25626221 Punkte, 90310 Zeilen, rest8-Flaeche=2902175, gesamt 3505 ms, dies Bild Treffer 5 Dekodes 0
+F=30 step2.6b ui-overlay: pixels=137 (optimized: 8-bit scan) zeit 1 ms im Schnitt, max 3 ms (30 Bilder)
+FRAMESTATE t=8207 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=31 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=8356 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=32 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=8483 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=33 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=8607 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=34 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=8731 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=35 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=8856 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=36 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=8980 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=37 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=9101 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=38 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=9225 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=39 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=9348 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=40 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=9473 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=41 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=9596 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=42 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=9719 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=43 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=9843 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=44 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=9966 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=45 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=10087 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=46 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=10211 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=47 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=10336 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=48 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=10481 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=49 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=10607 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=50 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=10731 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=51 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=10856 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=52 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=10979 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=53 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=11102 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=54 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=11230 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=55 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=11351 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=56 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=11475 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=57 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=11597 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=58 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=11719 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=59 hdperf: hintergrund 2 ms im Schnitt, max 4 ms (30 Bilder)
+F=59 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=59 hdperf: vordergrund 2 ms im Schnitt, max 11 ms, 11798 Vordergrundpixel (30 Bilder)
+F=59 hdperf: vorstufe 0 ms, maskenaufbau 0 ms, zwischenschritt 2 ms (30 Bilder)
+F=59 hdperf: objekte+kostueme+schrift 74 ms im Schnitt, max 96 ms (30 Bilder)
+F=59 hdperf: kostuemzugriffe treffer=278 dekode=26 (seit Start)
+F=59 hdperf: celdekode je Cel laden=23.2 (png=17.8 konv=1.0 franse=3.6) loecher=12.3 kopie=4.0 dest=3.3 prune=0.0 ms, 1.08 MPix je Cel, 16.57 ms/MPix Dekode
+F=59 hdperf: step2.5 objekte 0 ms, step2.6 kostueme 72 ms (30 Bilder)
+F=59 hdperf: uebergabe an die grafik 1 ms im Schnitt, max 2 ms (30 Bilder)
+FRAMESTATE t=11847 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=60 FRAME-TIMING: avg=85ms max=188ms FPS=11.8 (30 frames)
+F=60 F=60 JEV EGO: actor=1 x=366 y=300 room=44
+F=60 F=60 JEV INVTICK: count=0 objs=
+F=60 F=60 JEV INPUT: userPut=1 cutsceneDepth=0 leftBtn=0
+F=60 hdperf: vorladung 0 ms im Schnitt, max 2 ms (30 Bilder)
+F=60 hdperf: komposition gesamt 85 ms im Schnitt, max 189 ms (30 Bilder)
+F=60 hdperf: bildzeit 130 ms im Schnitt, max 269 ms (30 Runden, 7.7 FPS, davon warten 43 ms, scummLoop 86 ms)
+F=60 room=44 hdRoom=44 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=60 hdgeom: scale=4 camX=184 camY=0 bg=3808x1920 room=952x480 comp=2560x1920 xstart=46 vs=640x480 pitch=648
+F=60 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=60 step2 invArea: fg=159632/2661120 (6.0%) hdRoom=44 curRoom=44 cleanValid=1 verbDraw=0
+F=60 step2.5 objects: loaded=0 skipped=0 culled=3 randdeckend=0 randhalb=0
+F=60 costume HIT: actor=17 costume=0253 cel=0 pos=(-184,532) surf=896x1388 sort=0 scl=255,255 blit=712x1388
+F=60 costume HIT: actor=4 costume=0251 cel=8 pos=(1944,724) surf=204x220 sort=268 scl=255,255 blit=204x220
+F=60 costume HIT: actor=4 costume=0251 cel=11 pos=(1568,896) surf=616x432 sort=268 scl=255,255 blit=616x432
+F=60 costume HIT: actor=1 costume=0002 cel=34 pos=(1224,396) surf=152x260 sort=300 scl=200,200 blit=119x203
+F=60 costume HIT: actor=1 costume=0002 cel=22 pos=(1156,576) surf=332x856 sort=300 scl=200,200 blit=260x671
+F=60 step2.6 costumes: loaded=5 skipped=77 (noCostume=77 noCel=0 noHdCostume=0 loadFail=0) maskiert=70812 saum=17168 randdeckend=0 randhalb=49603 px=839921 rest8=917 schatten=7380
+F=60 hdperf: kostuempfad je Eintrag laden=3557 vorbereiten=14 punkte=14779 rest8=196 us
+F=60 hdperf: kostuempfad 305 Eintraege, 50412521 Punkte, 177706 Zeilen, rest8-Flaeche=5710697, gesamt 5657 ms, dies Bild Treffer 5 Dekodes 0
+F=60 step2.6b ui-overlay: pixels=137 (optimized: 8-bit scan) zeit 1 ms im Schnitt, max 2 ms (30 Bilder)
+FRAMESTATE t=12017 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=61 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=12143 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=62 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=12291 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=63 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=12416 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=64 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=12540 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=65 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=12667 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=66 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=12791 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=67 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=12915 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=68 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=13048 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=69 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=13176 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=70 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=13304 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=71 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=13429 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=72 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=13555 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=73 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=13683 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=74 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=13807 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=75 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=13929 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=76 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=14052 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=77 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=14176 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=78 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=14302 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=79 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=14426 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=80 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=14550 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=81 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=14674 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=82 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=14798 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=83 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=14922 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=84 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=15043 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=85 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=15162 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=86 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=15282 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=87 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=15404 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=88 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=15527 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=89 hdperf: hintergrund 2 ms im Schnitt, max 3 ms (30 Bilder)
+F=89 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=89 hdperf: vordergrund 2 ms im Schnitt, max 3 ms, 11798 Vordergrundpixel (30 Bilder)
+F=89 hdperf: vorstufe 0 ms, maskenaufbau 0 ms, zwischenschritt 1 ms (30 Bilder)
+F=89 hdperf: objekte+kostueme+schrift 73 ms im Schnitt, max 90 ms (30 Bilder)
+F=89 hdperf: kostuemzugriffe treffer=428 dekode=26 (seit Start)
+F=89 hdperf: celdekode je Cel laden=23.2 (png=17.8 konv=1.0 franse=3.6) loecher=12.3 kopie=4.0 dest=3.3 prune=0.0 ms, 1.08 MPix je Cel, 16.57 ms/MPix Dekode
+F=89 hdperf: step2.5 objekte 0 ms, step2.6 kostueme 71 ms (30 Bilder)
+F=89 hdperf: uebergabe an die grafik 1 ms im Schnitt, max 2 ms (30 Bilder)
+FRAMESTATE t=15660 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=90 FRAME-TIMING: avg=82ms max=128ms FPS=12.2 (30 frames)
+F=90 F=90 JEV EGO: actor=1 x=366 y=300 room=44
+F=90 F=90 JEV INVTICK: count=0 objs=
+F=90 F=90 JEV INPUT: userPut=1 cutsceneDepth=0 leftBtn=0
+F=90 hdperf: vorladung 0 ms im Schnitt, max 1 ms (30 Bilder)
+F=90 hdperf: komposition gesamt 83 ms im Schnitt, max 128 ms (30 Bilder)
+F=90 hdperf: bildzeit 126 ms im Schnitt, max 172 ms (30 Runden, 7.9 FPS, davon warten 42 ms, scummLoop 84 ms)
+F=90 room=44 hdRoom=44 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=90 hdgeom: scale=4 camX=184 camY=0 bg=3808x1920 room=952x480 comp=2560x1920 xstart=46 vs=640x480 pitch=648
+F=90 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=90 step2 invArea: fg=159632/2661120 (6.0%) hdRoom=44 curRoom=44 cleanValid=1 verbDraw=0
+F=90 step2.5 objects: loaded=0 skipped=0 culled=3 randdeckend=0 randhalb=0
+F=90 costume HIT: actor=17 costume=0253 cel=0 pos=(-184,532) surf=896x1388 sort=0 scl=255,255 blit=712x1388
+F=90 costume HIT: actor=4 costume=0251 cel=8 pos=(1944,724) surf=204x220 sort=268 scl=255,255 blit=204x220
+F=90 costume HIT: actor=4 costume=0251 cel=11 pos=(1568,896) surf=616x432 sort=268 scl=255,255 blit=616x432
+F=90 costume HIT: actor=1 costume=0002 cel=415 pos=(1224,396) surf=152x260 sort=300 scl=200,200 blit=119x203
+F=90 costume HIT: actor=1 costume=0002 cel=22 pos=(1156,576) surf=332x856 sort=300 scl=200,200 blit=260x671
+F=90 step2.6 costumes: loaded=5 skipped=77 (noCostume=77 noCel=0 noHdCostume=0 loadFail=0) maskiert=70812 saum=17168 randdeckend=0 randhalb=49603 px=839921 rest8=917 schatten=7380
+F=90 hdperf: kostuempfad je Eintrag laden=2385 vorbereiten=14 punkte=14574 rest8=195 us
+F=90 hdperf: kostuempfad 455 Eintraege, 75198821 Punkte, 265102 Zeilen, rest8-Flaeche=8519219, gesamt 7812 ms, dies Bild Treffer 5 Dekodes 0
+F=90 step2.6b ui-overlay: pixels=137 (optimized: 8-bit scan) zeit 1 ms im Schnitt, max 2 ms (30 Bilder)
+FRAMESTATE t=15836 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=91 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=15962 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=92 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=16087 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=93 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=16211 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=94 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=16335 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=95 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=16461 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=96 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=16584 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=97 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=16708 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=98 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=16831 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=99 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=16953 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=100 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=17074 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=101 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=17195 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=102 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=17318 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=103 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=17441 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=104 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=17563 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=105 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=17685 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=106 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=17808 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=107 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=17931 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=108 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=18054 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=109 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=18176 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=110 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=18302 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=111 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=18425 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=112 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=18549 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=113 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=18672 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=114 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=18792 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=115 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=18914 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=116 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=19033 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=117 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=19154 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=118 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=19277 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=119 hdperf: hintergrund 2 ms im Schnitt, max 3 ms (30 Bilder)
+F=119 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=119 hdperf: vordergrund 2 ms im Schnitt, max 3 ms, 11678 Vordergrundpixel (30 Bilder)
+F=119 hdperf: vorstufe 0 ms, maskenaufbau 0 ms, zwischenschritt 1 ms (30 Bilder)
+F=119 hdperf: objekte+kostueme+schrift 72 ms im Schnitt, max 78 ms (30 Bilder)
+F=119 hdperf: kostuemzugriffe treffer=555 dekode=26 (seit Start)
+F=119 hdperf: celdekode je Cel laden=23.2 (png=17.8 konv=1.0 franse=3.6) loecher=12.3 kopie=4.0 dest=3.3 prune=0.0 ms, 1.08 MPix je Cel, 16.57 ms/MPix Dekode
+F=119 hdperf: step2.5 objekte 0 ms, step2.6 kostueme 70 ms (30 Bilder)
+F=119 hdperf: uebergabe an die grafik 1 ms im Schnitt, max 2 ms (30 Bilder)
+FRAMESTATE t=19404 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=120 FRAME-TIMING: avg=81ms max=133ms FPS=12.3 (30 frames)
+F=120 F=120 JEV EGO: actor=1 x=366 y=300 room=44
+F=120 F=120 JEV INVTICK: count=0 objs=
+F=120 F=120 JEV INPUT: userPut=1 cutsceneDepth=0 leftBtn=0
+F=120 hdperf: vorladung 0 ms im Schnitt, max 1 ms (30 Bilder)
+F=120 hdperf: komposition gesamt 81 ms im Schnitt, max 134 ms (30 Bilder)
+F=120 hdperf: bildzeit 124 ms im Schnitt, max 183 ms (30 Runden, 8.0 FPS, davon warten 42 ms, scummLoop 82 ms)
+F=120 room=44 hdRoom=44 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=120 hdgeom: scale=4 camX=184 camY=0 bg=3808x1920 room=952x480 comp=2560x1920 xstart=46 vs=640x480 pitch=648
+F=120 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=120 step2 invArea: fg=159008/2661120 (6.0%) hdRoom=44 curRoom=44 cleanValid=1 verbDraw=0
+F=120 step2.5 objects: loaded=0 skipped=0 culled=3 randdeckend=0 randhalb=0
+F=120 costume HIT: actor=17 costume=0253 cel=0 pos=(-184,532) surf=896x1388 sort=0 scl=255,255 blit=712x1388
+F=120 costume HIT: actor=4 costume=0251 cel=6 pos=(1568,720) surf=612x608 sort=268 scl=255,255 blit=612x608
+F=120 costume HIT: actor=1 costume=0002 cel=22 pos=(1156,576) surf=332x856 sort=300 scl=200,200 blit=260x671
+F=120 costume HIT: actor=1 costume=0002 cel=34 pos=(1224,396) surf=152x260 sort=300 scl=200,200 blit=119x203
+F=120 step2.6 costumes: loaded=4 skipped=77 (noCostume=77 noCel=0 noHdCostume=0 loadFail=0) maskiert=69942 saum=16803 randdeckend=0 randhalb=49384 px=832878 rest8=163 schatten=7376
+F=120 hdperf: kostuempfad je Eintrag laden=1868 vorbereiten=14 punkte=14999 rest8=198 us
+F=120 hdperf: kostuempfad 581 Eintraege, 99689739 Punkte, 350702 Zeilen, rest8-Flaeche=11399725, gesamt 9924 ms, dies Bild Treffer 4 Dekodes 0
+F=120 step2.6b ui-overlay: pixels=143 (optimized: 8-bit scan) zeit 1 ms im Schnitt, max 2 ms (30 Bilder)
+FRAMESTATE t=19574 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=121 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=19700 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=122 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=19826 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=123 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=19949 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=124 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=20072 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=125 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=20198 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=126 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=20322 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=127 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=20447 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=128 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=20569 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=129 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=20694 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=130 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=20819 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=131 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=20941 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=132 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=21062 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=133 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=21185 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=134 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=21308 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=135 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=21432 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=136 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=21555 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=137 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=21679 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=138 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=21805 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=139 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=21929 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=140 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=22052 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=141 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=22175 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=142 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=22302 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=143 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=22429 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=144 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=22548 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=145 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=22666 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=146 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=22789 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=147 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=22917 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=148 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=23041 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=149 hdperf: hintergrund 2 ms im Schnitt, max 3 ms (30 Bilder)
+F=149 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=149 hdperf: vordergrund 2 ms im Schnitt, max 3 ms, 11243 Vordergrundpixel (30 Bilder)
+F=149 hdperf: vorstufe 0 ms, maskenaufbau 0 ms, zwischenschritt 1 ms (30 Bilder)
+F=149 hdperf: objekte+kostueme+schrift 72 ms im Schnitt, max 75 ms (30 Bilder)
+F=149 hdperf: kostuemzugriffe treffer=675 dekode=26 (seit Start)
+F=149 hdperf: celdekode je Cel laden=23.2 (png=17.8 konv=1.0 franse=3.6) loecher=12.3 kopie=4.0 dest=3.3 prune=0.0 ms, 1.08 MPix je Cel, 16.57 ms/MPix Dekode
+F=149 hdperf: step2.5 objekte 0 ms, step2.6 kostueme 70 ms (30 Bilder)
+F=149 hdperf: uebergabe an die grafik 1 ms im Schnitt, max 2 ms (30 Bilder)
+FRAMESTATE t=23165 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=150 FRAME-TIMING: avg=81ms max=127ms FPS=12.3 (30 frames)
+F=150 F=150 JEV EGO: actor=1 x=366 y=300 room=44
+F=150 F=150 JEV INVTICK: count=0 objs=
+F=150 F=150 JEV INPUT: userPut=1 cutsceneDepth=0 leftBtn=0
+F=150 hdperf: vorladung 0 ms im Schnitt, max 1 ms (30 Bilder)
+F=150 hdperf: komposition gesamt 82 ms im Schnitt, max 127 ms (30 Bilder)
+F=150 hdperf: bildzeit 125 ms im Schnitt, max 172 ms (30 Runden, 8.0 FPS, davon warten 42 ms, scummLoop 83 ms)
+F=150 room=44 hdRoom=44 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=150 hdgeom: scale=4 camX=184 camY=0 bg=3808x1920 room=952x480 comp=2560x1920 xstart=46 vs=640x480 pitch=648
+F=150 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=150 step2 invArea: fg=151952/2661120 (5.7%) hdRoom=44 curRoom=44 cleanValid=1 verbDraw=0
+F=150 step2.5 objects: loaded=0 skipped=0 culled=3 randdeckend=0 randhalb=0
+F=150 costume HIT: actor=17 costume=0253 cel=0 pos=(-184,532) surf=896x1388 sort=0 scl=255,255 blit=712x1388
+F=150 costume HIT: actor=4 costume=0251 cel=111 pos=(1568,724) surf=620x604 sort=268 scl=255,255 blit=620x604
+F=150 costume HIT: actor=1 costume=0002 cel=22 pos=(1156,576) surf=332x856 sort=300 scl=200,200 blit=260x671
+F=150 costume HIT: actor=1 costume=0002 cel=34 pos=(1224,396) surf=152x260 sort=300 scl=200,200 blit=119x203
+F=150 step2.6 costumes: loaded=4 skipped=77 (noCostume=77 noCel=0 noHdCostume=0 loadFail=0) maskiert=70950 saum=16345 randdeckend=0 randhalb=48457 px=824746 rest8=164 schatten=7384
+F=150 hdperf: kostuempfad je Eintrag laden=1548 vorbereiten=15 punkte=15425 rest8=201 us
+F=150 hdperf: kostuempfad 701 Eintraege, 124154740 Punkte, 436026 Zeilen, rest8-Flaeche=14301623, gesamt 12051 ms, dies Bild Treffer 4 Dekodes 0
+F=150 step2.6b ui-overlay: pixels=140 (optimized: 8-bit scan) zeit 1 ms im Schnitt, max 2 ms (30 Bilder)
+FRAMESTATE t=23335 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=151 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=23461 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=152 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=23596 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=153 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=23719 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=154 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=23843 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=155 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=23969 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=156 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=24091 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=157 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=24214 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=158 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=24338 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=159 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=24461 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=160 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=24588 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=161 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=24710 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=162 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=24833 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=163 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=24956 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=164 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=25080 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=165 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=25204 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=166 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=25333 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=167 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=25458 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=168 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=25585 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=169 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=25709 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=170 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=25844 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=171 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=25968 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=172 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=26091 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=173 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=26214 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=174 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=26335 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=175 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=26455 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=176 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=26574 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=177 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=26694 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=178 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=26817 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=179 hdperf: hintergrund 2 ms im Schnitt, max 3 ms (30 Bilder)
+F=179 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=179 hdperf: vordergrund 2 ms im Schnitt, max 3 ms, 11798 Vordergrundpixel (30 Bilder)
+F=179 hdperf: vorstufe 0 ms, maskenaufbau 0 ms, zwischenschritt 1 ms (30 Bilder)
+F=179 hdperf: objekte+kostueme+schrift 73 ms im Schnitt, max 82 ms (30 Bilder)
+F=179 hdperf: kostuemzugriffe treffer=818 dekode=26 (seit Start)
+F=179 hdperf: celdekode je Cel laden=23.2 (png=17.8 konv=1.0 franse=3.6) loecher=12.3 kopie=4.0 dest=3.3 prune=0.0 ms, 1.08 MPix je Cel, 16.57 ms/MPix Dekode
+F=179 hdperf: step2.5 objekte 0 ms, step2.6 kostueme 71 ms (30 Bilder)
+F=179 hdperf: uebergabe an die grafik 1 ms im Schnitt, max 2 ms (30 Bilder)
+FRAMESTATE t=26941 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=180 FRAME-TIMING: avg=82ms max=128ms FPS=12.2 (30 frames)
+F=180 F=180 JEV EGO: actor=1 x=366 y=300 room=44
+F=180 F=180 JEV INVTICK: count=0 objs=
+F=180 F=180 JEV INPUT: userPut=1 cutsceneDepth=0 leftBtn=0
+F=180 hdperf: vorladung 0 ms im Schnitt, max 1 ms (30 Bilder)
+F=180 hdperf: komposition gesamt 82 ms im Schnitt, max 128 ms (30 Bilder)
+F=180 hdperf: bildzeit 125 ms im Schnitt, max 171 ms (30 Runden, 7.9 FPS, davon warten 41 ms, scummLoop 83 ms)
+F=180 room=44 hdRoom=44 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=180 hdgeom: scale=4 camX=184 camY=0 bg=3808x1920 room=952x480 comp=2560x1920 xstart=46 vs=640x480 pitch=648
+F=180 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=180 step2 invArea: fg=159632/2661120 (6.0%) hdRoom=44 curRoom=44 cleanValid=1 verbDraw=0
+F=180 step2.5 objects: loaded=0 skipped=0 culled=3 randdeckend=0 randhalb=0
+F=180 costume HIT: actor=17 costume=0253 cel=0 pos=(-184,532) surf=896x1388 sort=0 scl=255,255 blit=712x1388
+F=180 costume HIT: actor=4 costume=0251 cel=8 pos=(1944,724) surf=204x220 sort=268 scl=255,255 blit=204x220
+F=180 costume HIT: actor=4 costume=0251 cel=11 pos=(1568,896) surf=616x432 sort=268 scl=255,255 blit=616x432
+F=180 costume HIT: actor=1 costume=0002 cel=34 pos=(1224,396) surf=152x260 sort=300 scl=200,200 blit=119x203
+F=180 costume HIT: actor=1 costume=0002 cel=22 pos=(1156,576) surf=332x856 sort=300 scl=200,200 blit=260x671
+F=180 step2.6 costumes: loaded=5 skipped=77 (noCostume=77 noCel=0 noHdCostume=0 loadFail=0) maskiert=70812 saum=17168 randdeckend=0 randhalb=49603 px=839921 rest8=917 schatten=7380
+F=180 hdperf: kostuempfad je Eintrag laden=1285 vorbereiten=15 punkte=15291 rest8=205 us
+F=180 hdperf: kostuempfad 845 Eintraege, 148890153 Punkte, 523162 Zeilen, rest8-Flaeche=17134577, gesamt 14193 ms, dies Bild Treffer 5 Dekodes 0
+F=180 step2.6b ui-overlay: pixels=137 (optimized: 8-bit scan) zeit 1 ms im Schnitt, max 2 ms (30 Bilder)
+FRAMESTATE t=27109 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=181 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=27235 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=182 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=27360 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=183 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=27484 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=184 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=27608 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=185 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=27734 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=186 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=27858 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=187 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=27982 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=188 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=28104 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=189 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=28227 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=190 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=28351 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=191 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=28473 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=192 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=28596 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=193 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=28719 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=194 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=28842 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=195 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=28964 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=196 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=29086 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=197 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=29210 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=198 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=29334 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=199 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=29458 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=200 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=29585 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=201 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=29713 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=202 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=29837 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=203 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=29961 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=204 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=30080 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=205 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=30199 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=206 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=30318 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=207 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=30439 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=208 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=30561 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=209 hdperf: hintergrund 2 ms im Schnitt, max 3 ms (30 Bilder)
+F=209 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=209 hdperf: vordergrund 2 ms im Schnitt, max 3 ms, 11798 Vordergrundpixel (30 Bilder)
+F=209 hdperf: vorstufe 0 ms, maskenaufbau 0 ms, zwischenschritt 1 ms (30 Bilder)
+F=209 hdperf: objekte+kostueme+schrift 72 ms im Schnitt, max 77 ms (30 Bilder)
+F=209 hdperf: kostuemzugriffe treffer=968 dekode=26 (seit Start)
+F=209 hdperf: celdekode je Cel laden=23.2 (png=17.8 konv=1.0 franse=3.6) loecher=12.3 kopie=4.0 dest=3.3 prune=0.0 ms, 1.08 MPix je Cel, 16.57 ms/MPix Dekode
+F=209 hdperf: step2.5 objekte 0 ms, step2.6 kostueme 70 ms (30 Bilder)
+F=209 hdperf: uebergabe an die grafik 1 ms im Schnitt, max 2 ms (30 Bilder)
+FRAMESTATE t=30685 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=210 FRAME-TIMING: avg=81ms max=126ms FPS=12.3 (30 frames)
+F=210 F=210 JEV EGO: actor=1 x=366 y=300 room=44
+F=210 F=210 JEV INVTICK: count=0 objs=
+F=210 F=210 JEV INPUT: userPut=1 cutsceneDepth=0 leftBtn=0
+F=210 hdperf: vorladung 0 ms im Schnitt, max 1 ms (30 Bilder)
+F=210 hdperf: komposition gesamt 81 ms im Schnitt, max 126 ms (30 Bilder)
+F=210 hdperf: bildzeit 124 ms im Schnitt, max 169 ms (30 Runden, 8.0 FPS, davon warten 41 ms, scummLoop 82 ms)
+F=210 room=44 hdRoom=44 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=210 hdgeom: scale=4 camX=184 camY=0 bg=3808x1920 room=952x480 comp=2560x1920 xstart=46 vs=640x480 pitch=648
+F=210 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=210 step2 invArea: fg=159632/2661120 (6.0%) hdRoom=44 curRoom=44 cleanValid=1 verbDraw=0
+F=210 step2.5 objects: loaded=0 skipped=0 culled=3 randdeckend=0 randhalb=0
+F=210 costume HIT: actor=17 costume=0253 cel=0 pos=(-184,532) surf=896x1388 sort=0 scl=255,255 blit=712x1388
+F=210 costume HIT: actor=4 costume=0251 cel=8 pos=(1944,724) surf=204x220 sort=268 scl=255,255 blit=204x220
+F=210 costume HIT: actor=4 costume=0251 cel=11 pos=(1568,896) surf=616x432 sort=268 scl=255,255 blit=616x432
+F=210 costume HIT: actor=1 costume=0002 cel=34 pos=(1224,396) surf=152x260 sort=300 scl=200,200 blit=119x203
+F=210 costume HIT: actor=1 costume=0002 cel=22 pos=(1156,576) surf=332x856 sort=300 scl=200,200 blit=260x671
+F=210 step2.6 costumes: loaded=5 skipped=77 (noCostume=77 noCel=0 noHdCostume=0 loadFail=0) maskiert=70812 saum=17168 randdeckend=0 randhalb=49603 px=839921 rest8=917 schatten=7380
+F=210 hdperf: kostuempfad je Eintrag laden=1091 vorbereiten=14 punkte=15087 rest8=202 us
+F=210 hdperf: kostuempfad 995 Eintraege, 173676453 Punkte, 610558 Zeilen, rest8-Flaeche=19943099, gesamt 16314 ms, dies Bild Treffer 5 Dekodes 0
+F=210 step2.6b ui-overlay: pixels=137 (optimized: 8-bit scan) zeit 1 ms im Schnitt, max 2 ms (30 Bilder)
+FRAMESTATE t=30855 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=211 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=30983 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=212 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=31109 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=213 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=31265 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=214 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=31420 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=215 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=31555 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=216 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=31678 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=217 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=31802 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=218 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=31925 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=219 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=32047 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=220 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=32169 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=221 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=32292 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=222 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=32416 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=223 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=32539 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=224 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=32662 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=225 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=32786 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=226 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=32932 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=227 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=33059 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=228 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=33185 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=229 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=33311 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=230 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=33441 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=231 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=33569 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=232 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=33692 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=233 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=33817 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=234 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=33938 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=235 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=34055 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=236 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=34174 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=237 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=34295 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=238 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=34418 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=239 hdperf: hintergrund 2 ms im Schnitt, max 3 ms (30 Bilder)
+F=239 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=239 hdperf: vordergrund 2 ms im Schnitt, max 3 ms, 11798 Vordergrundpixel (30 Bilder)
+F=239 hdperf: vorstufe 0 ms, maskenaufbau 0 ms, zwischenschritt 1 ms (30 Bilder)
+F=239 hdperf: objekte+kostueme+schrift 75 ms im Schnitt, max 95 ms (30 Bilder)
+F=239 hdperf: kostuemzugriffe treffer=1118 dekode=26 (seit Start)
+F=239 hdperf: celdekode je Cel laden=23.2 (png=17.8 konv=1.0 franse=3.6) loecher=12.3 kopie=4.0 dest=3.3 prune=0.0 ms, 1.08 MPix je Cel, 16.57 ms/MPix Dekode
+F=239 hdperf: step2.5 objekte 0 ms, step2.6 kostueme 73 ms (30 Bilder)
+F=239 hdperf: uebergabe an die grafik 1 ms im Schnitt, max 4 ms (30 Bilder)
+FRAMESTATE t=34542 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=240 FRAME-TIMING: avg=84ms max=127ms FPS=11.9 (30 frames)
+F=240 F=240 JEV EGO: actor=1 x=366 y=300 room=44
+F=240 F=240 JEV INVTICK: count=0 objs=
+F=240 F=240 JEV INPUT: userPut=1 cutsceneDepth=0 leftBtn=0
+F=240 hdperf: vorladung 0 ms im Schnitt, max 1 ms (30 Bilder)
+F=240 hdperf: komposition gesamt 84 ms im Schnitt, max 127 ms (30 Bilder)
+F=240 hdperf: bildzeit 128 ms im Schnitt, max 171 ms (30 Runden, 7.8 FPS, davon warten 42 ms, scummLoop 85 ms)
+F=240 room=44 hdRoom=44 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=240 hdgeom: scale=4 camX=184 camY=0 bg=3808x1920 room=952x480 comp=2560x1920 xstart=46 vs=640x480 pitch=648
+F=240 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=240 step2 invArea: fg=159632/2661120 (6.0%) hdRoom=44 curRoom=44 cleanValid=1 verbDraw=0
+F=240 step2.5 objects: loaded=0 skipped=0 culled=3 randdeckend=0 randhalb=0
+F=240 costume HIT: actor=17 costume=0253 cel=0 pos=(-184,532) surf=896x1388 sort=0 scl=255,255 blit=712x1388
+F=240 costume HIT: actor=4 costume=0251 cel=8 pos=(1944,724) surf=204x220 sort=268 scl=255,255 blit=204x220
+F=240 costume HIT: actor=4 costume=0251 cel=11 pos=(1568,896) surf=616x432 sort=268 scl=255,255 blit=616x432
+F=240 costume HIT: actor=1 costume=0002 cel=34 pos=(1224,396) surf=152x260 sort=300 scl=200,200 blit=119x203
+F=240 costume HIT: actor=1 costume=0002 cel=22 pos=(1156,576) surf=332x856 sort=300 scl=200,200 blit=260x671
+F=240 step2.6 costumes: loaded=5 skipped=77 (noCostume=77 noCel=0 noHdCostume=0 loadFail=0) maskiert=70812 saum=17168 randdeckend=0 randhalb=49603 px=839921 rest8=917 schatten=7380
+F=240 hdperf: kostuempfad je Eintrag laden=948 vorbereiten=14 punkte=14995 rest8=204 us
+F=240 hdperf: kostuempfad 1145 Eintraege, 198462753 Punkte, 697954 Zeilen, rest8-Flaeche=22751621, gesamt 18507 ms, dies Bild Treffer 5 Dekodes 0
+F=240 step2.6b ui-overlay: pixels=137 (optimized: 8-bit scan) zeit 1 ms im Schnitt, max 2 ms (30 Bilder)
+FRAMESTATE t=34712 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=241 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=34837 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=242 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=34962 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=243 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=35084 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=244 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=35208 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=245 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=35350 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=246 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=35482 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=247 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=35606 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=248 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=35729 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=249 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=35852 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=250 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=35976 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=251 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=36100 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=252 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=36225 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=253 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=36348 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=254 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=36474 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=255 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=36597 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=256 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=36720 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=257 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=36844 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=258 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=36968 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=259 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=37092 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=260 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=37216 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=261 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=37339 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=262 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=37463 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=263 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=37587 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=264 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=37706 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=265 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=37826 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=266 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=37945 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=267 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=38064 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=268 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=38185 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=269 hdperf: hintergrund 2 ms im Schnitt, max 3 ms (30 Bilder)
+F=269 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=269 hdperf: vordergrund 2 ms im Schnitt, max 3 ms, 11261 Vordergrundpixel (30 Bilder)
+F=269 hdperf: vorstufe 0 ms, maskenaufbau 0 ms, zwischenschritt 1 ms (30 Bilder)
+F=269 hdperf: objekte+kostueme+schrift 72 ms im Schnitt, max 81 ms (30 Bilder)
+F=269 hdperf: kostuemzugriffe treffer=1259 dekode=26 (seit Start)
+F=269 hdperf: celdekode je Cel laden=23.2 (png=17.8 konv=1.0 franse=3.6) loecher=12.3 kopie=4.0 dest=3.3 prune=0.0 ms, 1.08 MPix je Cel, 16.57 ms/MPix Dekode
+F=269 hdperf: step2.5 objekte 0 ms, step2.6 kostueme 70 ms (30 Bilder)
+F=269 hdperf: uebergabe an die grafik 1 ms im Schnitt, max 2 ms (30 Bilder)
+FRAMESTATE t=38309 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=270 FRAME-TIMING: avg=81ms max=127ms FPS=12.3 (30 frames)
+F=270 F=270 JEV EGO: actor=1 x=366 y=300 room=44
+F=270 F=270 JEV INVTICK: count=0 objs=
+F=270 F=270 JEV INPUT: userPut=1 cutsceneDepth=0 leftBtn=0
+F=270 hdperf: vorladung 0 ms im Schnitt, max 1 ms (30 Bilder)
+F=270 hdperf: komposition gesamt 81 ms im Schnitt, max 128 ms (30 Bilder)
+F=270 hdperf: bildzeit 125 ms im Schnitt, max 171 ms (30 Runden, 8.0 FPS, davon warten 42 ms, scummLoop 82 ms)
+F=270 room=44 hdRoom=44 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=270 hdgeom: scale=4 camX=184 camY=0 bg=3808x1920 room=952x480 comp=2560x1920 xstart=46 vs=640x480 pitch=648
+F=270 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=270 step2 invArea: fg=151040/2661120 (5.7%) hdRoom=44 curRoom=44 cleanValid=1 verbDraw=0
+F=270 step2.5 objects: loaded=0 skipped=0 culled=3 randdeckend=0 randhalb=0
+F=270 costume HIT: actor=17 costume=0253 cel=0 pos=(-184,532) surf=896x1388 sort=0 scl=255,255 blit=712x1388
+F=270 costume HIT: actor=4 costume=0251 cel=19 pos=(1568,844) surf=636x484 sort=268 scl=255,255 blit=636x484
+F=270 costume HIT: actor=1 costume=0002 cel=22 pos=(1156,576) surf=332x856 sort=300 scl=200,200 blit=260x671
+F=270 costume HIT: actor=1 costume=0002 cel=34 pos=(1224,396) surf=152x260 sort=300 scl=200,200 blit=119x203
+F=270 step2.6 costumes: loaded=4 skipped=77 (noCostume=77 noCel=0 noHdCostume=0 loadFail=0) maskiert=70442 saum=16482 randdeckend=0 randhalb=47947 px=822065 rest8=163 schatten=7383
+F=270 hdperf: kostuempfad je Eintrag laden=845 vorbereiten=14 punkte=14990 rest8=202 us
+F=270 hdperf: kostuempfad 1285 Eintraege, 223110205 Punkte, 784422 Zeilen, rest8-Flaeche=25585241, gesamt 20628 ms, dies Bild Treffer 4 Dekodes 0
+F=270 step2.6b ui-overlay: pixels=141 (optimized: 8-bit scan) zeit 1 ms im Schnitt, max 2 ms (30 Bilder)
+FRAMESTATE t=38480 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=271 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=38605 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=272 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=38730 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=273 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=38853 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=274 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=38976 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=275 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=39100 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=276 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=39224 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=277 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=39347 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=278 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=39470 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=279 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=39594 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=280 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=39717 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=281 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=39839 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=282 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=39963 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=283 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=40084 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=284 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=40207 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=285 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=40330 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=286 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=40455 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=287 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=40579 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=288 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=40706 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=289 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=40831 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=290 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=40955 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=291 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=41077 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=292 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=41203 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=293 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=41337 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=294 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=41459 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=295 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=41579 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=296 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=41698 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=297 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=41822 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=298 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=41948 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=299 hdperf: hintergrund 2 ms im Schnitt, max 3 ms (30 Bilder)
+F=299 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=299 hdperf: vordergrund 2 ms im Schnitt, max 3 ms, 11742 Vordergrundpixel (30 Bilder)
+F=299 hdperf: vorstufe 0 ms, maskenaufbau 0 ms, zwischenschritt 1 ms (30 Bilder)
+F=299 hdperf: objekte+kostueme+schrift 73 ms im Schnitt, max 80 ms (30 Bilder)
+F=299 hdperf: kostuemzugriffe treffer=1379 dekode=26 (seit Start)
+F=299 hdperf: celdekode je Cel laden=23.2 (png=17.8 konv=1.0 franse=3.6) loecher=12.3 kopie=4.0 dest=3.3 prune=0.0 ms, 1.08 MPix je Cel, 16.57 ms/MPix Dekode
+F=299 hdperf: step2.5 objekte 0 ms, step2.6 kostueme 71 ms (30 Bilder)
+F=299 hdperf: uebergabe an die grafik 1 ms im Schnitt, max 3 ms (30 Bilder)
+FRAMESTATE t=42071 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=300 FRAME-TIMING: avg=82ms max=128ms FPS=12.2 (30 frames)
+F=300 F=300 JEV EGO: actor=1 x=366 y=300 room=44
+F=300 F=300 JEV INVTICK: count=0 objs=
+F=300 F=300 JEV INPUT: userPut=1 cutsceneDepth=0 leftBtn=0
+F=300 hdperf: vorladung 0 ms im Schnitt, max 1 ms (30 Bilder)
+F=300 hdperf: komposition gesamt 82 ms im Schnitt, max 128 ms (30 Bilder)
+F=300 hdperf: bildzeit 125 ms im Schnitt, max 171 ms (30 Runden, 8.0 FPS, davon warten 42 ms, scummLoop 83 ms)
+F=300 room=44 hdRoom=44 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=300 hdgeom: scale=4 camX=184 camY=0 bg=3808x1920 room=952x480 comp=2560x1920 xstart=46 vs=640x480 pitch=648
+F=300 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=300 step2 invArea: fg=157712/2661120 (5.9%) hdRoom=44 curRoom=44 cleanValid=1 verbDraw=0
+F=300 step2.5 objects: loaded=0 skipped=0 culled=3 randdeckend=0 randhalb=0
+F=300 costume HIT: actor=17 costume=0253 cel=0 pos=(-184,532) surf=896x1388 sort=0 scl=255,255 blit=712x1388
+F=300 costume HIT: actor=4 costume=0251 cel=27 pos=(1568,720) surf=612x608 sort=268 scl=255,255 blit=612x608
+F=300 costume HIT: actor=1 costume=0002 cel=22 pos=(1156,576) surf=332x856 sort=300 scl=200,200 blit=260x671
+F=300 costume HIT: actor=1 costume=0002 cel=34 pos=(1224,396) surf=152x260 sort=300 scl=200,200 blit=119x203
+F=300 step2.6 costumes: loaded=4 skipped=77 (noCostume=77 noCel=0 noHdCostume=0 loadFail=0) maskiert=69946 saum=16775 randdeckend=0 randhalb=49259 px=830305 rest8=163 schatten=7376
+F=300 hdperf: kostuempfad je Eintrag laden=773 vorbereiten=15 punkte=15205 rest8=204 us
+F=300 hdperf: kostuempfad 1405 Eintraege, 247617830 Punkte, 870246 Zeilen, rest8-Flaeche=28501753, gesamt 22759 ms, dies Bild Treffer 4 Dekodes 0
+F=300 step2.6b ui-overlay: pixels=141 (optimized: 8-bit scan) zeit 1 ms im Schnitt, max 2 ms (30 Bilder)
+FRAMESTATE t=42240 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=301 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=42395 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=302 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=42522 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=303 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=42645 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=304 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=42771 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=305 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=42896 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=306 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=43019 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=307 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=43142 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=308 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=43265 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=309 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=43388 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=310 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=43512 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=311 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=43637 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=312 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=43768 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=313 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=43896 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=314 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=44021 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=315 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=44159 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=316 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=44286 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=317 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=44411 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=318 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=44535 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=319 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=44658 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=320 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=44783 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=321 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=44906 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=322 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=45030 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=323 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=45155 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=324 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=45272 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=325 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=45391 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=326 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=45509 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=327 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=45627 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=328 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=45768 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=329 hdperf: hintergrund 2 ms im Schnitt, max 3 ms (30 Bilder)
+F=329 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=329 hdperf: vordergrund 2 ms im Schnitt, max 3 ms, 11508 Vordergrundpixel (30 Bilder)
+F=329 hdperf: vorstufe 0 ms, maskenaufbau 0 ms, zwischenschritt 1 ms (30 Bilder)
+F=329 hdperf: objekte+kostueme+schrift 74 ms im Schnitt, max 103 ms (30 Bilder)
+F=329 hdperf: kostuemzugriffe treffer=1508 dekode=26 (seit Start)
+F=329 hdperf: celdekode je Cel laden=23.2 (png=17.8 konv=1.0 franse=3.6) loecher=12.3 kopie=4.0 dest=3.3 prune=0.0 ms, 1.08 MPix je Cel, 16.57 ms/MPix Dekode
+F=329 hdperf: step2.5 objekte 0 ms, step2.6 kostueme 72 ms (30 Bilder)
+F=329 hdperf: uebergabe an die grafik 1 ms im Schnitt, max 3 ms (30 Bilder)
+FRAMESTATE t=45901 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=330 FRAME-TIMING: avg=83ms max=126ms FPS=12.0 (30 frames)
+F=330 F=330 JEV EGO: actor=1 x=366 y=300 room=44
+F=330 F=330 JEV INVTICK: count=0 objs=
+F=330 F=330 JEV INPUT: userPut=1 cutsceneDepth=0 leftBtn=0
+F=330 hdperf: vorladung 0 ms im Schnitt, max 1 ms (30 Bilder)
+F=330 hdperf: komposition gesamt 83 ms im Schnitt, max 127 ms (30 Bilder)
+F=330 hdperf: bildzeit 127 ms im Schnitt, max 170 ms (30 Runden, 7.8 FPS, davon warten 42 ms, scummLoop 84 ms)
+F=330 room=44 hdRoom=44 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=330 hdgeom: scale=4 camX=184 camY=0 bg=3808x1920 room=952x480 comp=2560x1920 xstart=46 vs=640x480 pitch=648
+F=330 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=330 step2 invArea: fg=155824/2661120 (5.9%) hdRoom=44 curRoom=44 cleanValid=1 verbDraw=0
+F=330 step2.5 objects: loaded=0 skipped=0 culled=3 randdeckend=0 randhalb=0
+F=330 costume HIT: actor=17 costume=0253 cel=0 pos=(-184,532) surf=896x1388 sort=0 scl=255,255 blit=712x1388
+F=330 costume HIT: actor=4 costume=0251 cel=8 pos=(1944,724) surf=204x220 sort=268 scl=255,255 blit=204x220
+F=330 costume HIT: actor=4 costume=0251 cel=11 pos=(1568,896) surf=616x432 sort=268 scl=255,255 blit=616x432
+F=330 costume HIT: actor=1 costume=0002 cel=103 pos=(1252,396) surf=160x248 sort=300 scl=200,200 blit=125x194
+F=330 costume HIT: actor=1 costume=0002 cel=407 pos=(1128,588) surf=368x848 sort=300 scl=200,200 blit=288x665
+F=330 step2.6 costumes: loaded=5 skipped=77 (noCostume=77 noCel=0 noHdCostume=0 loadFail=0) maskiert=70166 saum=15400 randdeckend=0 randhalb=49144 px=829159 rest8=173 schatten=6954
+F=330 hdperf: kostuempfad je Eintrag laden=708 vorbereiten=15 punkte=15306 rest8=206 us
+F=330 hdperf: kostuempfad 1535 Eintraege, 272078239 Punkte, 955909 Zeilen, rest8-Flaeche=31373971, gesamt 24923 ms, dies Bild Treffer 5 Dekodes 0
+F=330 step2.6b ui-overlay: pixels=110 (optimized: 8-bit scan) zeit 1 ms im Schnitt, max 2 ms (30 Bilder)
+FRAMESTATE t=46069 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=331 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=46192 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=332 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=46321 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=333 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=46448 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=334 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=46570 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=335 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=46694 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=336 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=46816 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=337 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=46939 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=338 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=47058 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=339 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=47178 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=340 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=47299 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=341 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=47421 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=342 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=47542 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=343 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=47663 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=344 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=47784 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=345 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=47906 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=346 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=48027 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=347 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=48149 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=348 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=48273 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=349 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=48396 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=350 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=48519 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=351 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=48641 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=352 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=48763 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=353 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=48885 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=354 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=49003 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=355 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=49119 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=356 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=49235 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=357 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=49353 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=358 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=49474 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=359 hdperf: hintergrund 2 ms im Schnitt, max 3 ms (30 Bilder)
+F=359 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=359 hdperf: vordergrund 2 ms im Schnitt, max 3 ms, 11427 Vordergrundpixel (30 Bilder)
+F=359 hdperf: vorstufe 0 ms, maskenaufbau 0 ms, zwischenschritt 1 ms (30 Bilder)
+F=359 hdperf: objekte+kostueme+schrift 70 ms im Schnitt, max 75 ms (30 Bilder)
+F=359 hdperf: kostuemzugriffe treffer=1658 dekode=26 (seit Start)
+F=359 hdperf: celdekode je Cel laden=23.2 (png=17.8 konv=1.0 franse=3.6) loecher=12.3 kopie=4.0 dest=3.3 prune=0.0 ms, 1.08 MPix je Cel, 16.57 ms/MPix Dekode
+F=359 hdperf: step2.5 objekte 0 ms, step2.6 kostueme 68 ms (30 Bilder)
+F=359 hdperf: uebergabe an die grafik 1 ms im Schnitt, max 2 ms (30 Bilder)
+FRAMESTATE t=49596 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=360 FRAME-TIMING: avg=79ms max=125ms FPS=12.7 (30 frames)
+F=360 F=360 JEV EGO: actor=1 x=366 y=300 room=44
+F=360 F=360 JEV INVTICK: count=0 objs=
+F=360 F=360 JEV INPUT: userPut=1 cutsceneDepth=0 leftBtn=0
+F=360 hdperf: vorladung 0 ms im Schnitt, max 1 ms (30 Bilder)
+F=360 hdperf: komposition gesamt 80 ms im Schnitt, max 125 ms (30 Bilder)
+F=360 hdperf: bildzeit 123 ms im Schnitt, max 168 ms (30 Runden, 8.1 FPS, davon warten 42 ms, scummLoop 81 ms)
+F=360 room=44 hdRoom=44 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=360 hdgeom: scale=4 camX=184 camY=0 bg=3808x1920 room=952x480 comp=2560x1920 xstart=46 vs=640x480 pitch=648
+F=360 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=360 step2 invArea: fg=154528/2661120 (5.8%) hdRoom=44 curRoom=44 cleanValid=1 verbDraw=0
+F=360 step2.5 objects: loaded=0 skipped=0 culled=3 randdeckend=0 randhalb=0
+F=360 costume HIT: actor=17 costume=0253 cel=0 pos=(-184,532) surf=896x1388 sort=0 scl=255,255 blit=712x1388
+F=360 costume HIT: actor=4 costume=0251 cel=8 pos=(1944,724) surf=204x220 sort=268 scl=255,255 blit=204x220
+F=360 costume HIT: actor=4 costume=0251 cel=11 pos=(1568,896) surf=616x432 sort=268 scl=255,255 blit=616x432
+F=360 costume HIT: actor=1 costume=0002 cel=52 pos=(1252,396) surf=160x248 sort=300 scl=200,200 blit=125x194
+F=360 costume HIT: actor=1 costume=0002 cel=31 pos=(1168,588) surf=328x848 sort=300 scl=200,200 blit=257x665
+F=360 step2.6 costumes: loaded=5 skipped=77 (noCostume=77 noCel=0 noHdCostume=0 loadFail=0) maskiert=70159 saum=15399 randdeckend=0 randhalb=48395 px=826288 rest8=165 schatten=6914
+F=360 hdperf: kostuempfad je Eintrag laden=645 vorbereiten=15 punkte=15152 rest8=204 us
+F=360 hdperf: kostuempfad 1685 Eintraege, 296526812 Punkte, 1042855 Zeilen, rest8-Flaeche=34209906, gesamt 26988 ms, dies Bild Treffer 5 Dekodes 0
+F=360 step2.6b ui-overlay: pixels=118 (optimized: 8-bit scan) zeit 1 ms im Schnitt, max 2 ms (30 Bilder)
+FRAMESTATE t=49764 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=361 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=49888 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=362 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=50012 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=363 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=50139 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=364 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=50294 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=365 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=50454 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=366 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=50610 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=367 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=50732 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=368 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=50853 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=369 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=50977 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=370 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=51098 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=371 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=51217 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=372 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=51337 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=373 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=51460 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=374 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=51583 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=375 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=51707 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=376 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=51828 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=377 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=51950 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=378 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=52071 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=379 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=52191 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=380 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=52313 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=381 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=52437 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=382 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=52562 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=383 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=52684 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=384 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=52801 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=385 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=52921 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=386 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=53040 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=387 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=53161 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=388 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=53283 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=389 hdperf: hintergrund 2 ms im Schnitt, max 3 ms (30 Bilder)
+F=389 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=389 hdperf: vordergrund 2 ms im Schnitt, max 4 ms, 11427 Vordergrundpixel (30 Bilder)
+F=389 hdperf: vorstufe 0 ms, maskenaufbau 0 ms, zwischenschritt 1 ms (30 Bilder)
+F=389 hdperf: objekte+kostueme+schrift 72 ms im Schnitt, max 94 ms (30 Bilder)
+F=389 hdperf: kostuemzugriffe treffer=1808 dekode=26 (seit Start)
+F=389 hdperf: celdekode je Cel laden=23.2 (png=17.8 konv=1.0 franse=3.6) loecher=12.3 kopie=4.0 dest=3.3 prune=0.0 ms, 1.08 MPix je Cel, 16.57 ms/MPix Dekode
+F=389 hdperf: step2.5 objekte 0 ms, step2.6 kostueme 70 ms (30 Bilder)
+F=389 hdperf: uebergabe an die grafik 1 ms im Schnitt, max 3 ms (30 Bilder)
+FRAMESTATE t=53405 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=390 FRAME-TIMING: avg=81ms max=125ms FPS=12.3 (30 frames)
+F=390 F=390 JEV EGO: actor=1 x=366 y=300 room=44
+F=390 F=390 JEV INVTICK: count=0 objs=
+F=390 F=390 JEV INPUT: userPut=1 cutsceneDepth=0 leftBtn=0
+F=390 hdperf: vorladung 0 ms im Schnitt, max 1 ms (30 Bilder)
+F=390 hdperf: komposition gesamt 82 ms im Schnitt, max 125 ms (30 Bilder)
+F=390 hdperf: bildzeit 126 ms im Schnitt, max 167 ms (30 Runden, 7.9 FPS, davon warten 43 ms, scummLoop 83 ms)
+F=390 room=44 hdRoom=44 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=390 hdgeom: scale=4 camX=184 camY=0 bg=3808x1920 room=952x480 comp=2560x1920 xstart=46 vs=640x480 pitch=648
+F=390 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+F=390 step2 invArea: fg=154528/2661120 (5.8%) hdRoom=44 curRoom=44 cleanValid=1 verbDraw=0
+F=390 step2.5 objects: loaded=0 skipped=0 culled=3 randdeckend=0 randhalb=0
+F=390 costume HIT: actor=17 costume=0253 cel=0 pos=(-184,532) surf=896x1388 sort=0 scl=255,255 blit=712x1388
+F=390 costume HIT: actor=4 costume=0251 cel=8 pos=(1944,724) surf=204x220 sort=268 scl=255,255 blit=204x220
+F=390 costume HIT: actor=4 costume=0251 cel=11 pos=(1568,896) surf=616x432 sort=268 scl=255,255 blit=616x432
+F=390 costume HIT: actor=1 costume=0002 cel=52 pos=(1252,396) surf=160x248 sort=300 scl=200,200 blit=125x194
+F=390 costume HIT: actor=1 costume=0002 cel=31 pos=(1168,588) surf=328x848 sort=300 scl=200,200 blit=257x665
+F=390 step2.6 costumes: loaded=5 skipped=77 (noCostume=77 noCel=0 noHdCostume=0 loadFail=0) maskiert=70159 saum=15399 randdeckend=0 randhalb=48395 px=826288 rest8=165 schatten=6914
+F=390 hdperf: kostuempfad je Eintrag laden=592 vorbereiten=15 punkte=15054 rest8=202 us
+F=390 hdperf: kostuempfad 1835 Eintraege, 320904122 Punkte, 1129801 Zeilen, rest8-Flaeche=37017618, gesamt 29111 ms, dies Bild Treffer 5 Dekodes 0
+F=390 step2.6b ui-overlay: pixels=118 (optimized: 8-bit scan) zeit 1 ms im Schnitt, max 2 ms (30 Bilder)
+FRAMESTATE t=53575 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=391 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=53698 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=392 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=53822 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=393 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=53943 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=394 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=54064 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=395 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=54187 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=396 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=54309 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=397 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=54430 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=398 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
+FRAMESTATE t=54550 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=399 step2info: useClean=1 cleanValid=1 hdRoom=44 curRoom=44 xstart=46 vorlageAusschnitt=46 userPut=1
