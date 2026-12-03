@@ -68,7 +68,7 @@ noch neben einem fremden Prozess und ist oben separat dokumentiert):
 
 | Groesse, F=30..390 | Vorher (`run_baseline_final`) | Nachher (`run_after_final`) |
 |---|---|---|
-| Step 2.6b, Mittel der 30er-Batches | 2,07 ms | 1,00 ms |
+| Step 2.6b, Mittel der 30er-Batches | 2,00 ms | 1,00 ms |
 | Step 2.6b, Median der 30er-Batches | 2 ms | 1 ms |
 | Step 2.6b, groesster Batch-Maximalwert | 15 ms | 3 ms |
 | Komposition gesamt, Mittel | 91,5 ms | 86,8 ms |
