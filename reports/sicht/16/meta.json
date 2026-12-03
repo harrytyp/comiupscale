@@ -1,0 +1,24 @@
+{
+  "issue": 16,
+  "title": "Schatzraum: Beutel falsch gerendert, alter Diamant bleibt im Hintergrund",
+  "room": 12,
+  "stand": "2026-12-03, Lane B (fix/lane-b16, Basis cd1a9e53): Raumobjekte, die nicht mehr WIO_ROOM sind (aufgenommen), bekommen keine 8-Bit-Maske und keine HD-Textur mehr. Issue nennt Raum 9; der Schatzraum mit Beutel/Diamant ist in diesem Pack Raum 12.",
+  "findings": [
+    "Raumdiskrepanz: Der Issue-Text nennt Raum 9. In diesem Pack ist Raum 9 die Kanonenkammer (0009_cannon.png, Objekte cannon-treasure-door 275, cannon-door-keyhole 284, hook 280, ramrod 279). Der Schatzraum mit Beutel und Diamant ist Raum 12 (0012_treasure.png). object_map.json fuehrt fuer Raum 12: 343 nickel-bag (8-Bit 168,320 / 64x40) und 344 cursed-ring (8-Bit 192,328 / 24x24).",
+    "Beutel (obj=343): Das 8-Bit-Rechteck (168,320,64x40) ist exakt die Roh-Cel _0000 (MAD 0,00, 1392/1392 Innenpixel), nicht _0001 (MAD 83,47). Der HD-Pfad zeichnet bei hd=(672,1280) mit 256x160, also exakt Faktor 4,00 in x/y/Breite/Hoehe (Position: gfx.cpp:2950 hdX = xPos*hdW/visW, hdY analog). HD-Komposit gegen HD-Asset 0012_nickel-bag_0000.png: bester Versatz dx=0 dy=0 mit MAD 3,18. Kein Positions- oder Massstabsfehler reproduzierbar.",
+    "Diamant (obj=344): Nach dem Aufnehmen (whereIsObject=WIO_INVENTORY) weichen im Diamant-Rechteck (192,328,24x24) vom HD-Hintergrund ab: VORHER 1627 von 2304 Pixeln mit Summenabweichung >25 (MAD 139,71, davon 1187 >60); NACHHER 0 von 2304 (MAD 2,46). Vergleich mit dem HD-Hintergrund bg_0012.png, exakt wie der Dump mit 2x2-Mittelwert verkleinert (gfx.cpp hdWriteCompositeShotScaled).",
+    "Kein eingebackener Diamant: bg_0012.png im Ring-Rechteck gegen das HD-Ring-Asset: MAD 150,44 ueber Alpha, also kein Ring im Hintergrund. objects_layers/0012_cursed-ring_0000.png ist ein 2560x1920-RGBA-Vollbild-Cutout mit Alpha-Rechteck (768,1312)-(864,1408) und nur 0,18% deckenden Pixeln; der Lader liest zur Laufzeit nur objects/ (hd_object_manager.cpp buildObjectPath/getObjectSurface), objects_layers/ nicht.",
+    "Ursache: step2.5 zeichnete die HD-Textur weiter, solange der lokale ObjectData-Eintrag mit state & 0xF != 0 existiert. o6_pickupObject setzt putState(obj,1); whereIsObject() ist danach WIO_INVENTORY, der Eintrag bleibt aber stehen. Die alte HD-Textur wurde jeden Frame ueber den Hintergrund gemalt. Fix: in renderHDComposite (Maske) und step2.5 (HD-Textur) Raumobjekte (fl_object_index==0) mit whereIsObject() != WIO_ROOM ueberspringen (gfx.cpp:2211 und gfx.cpp:2857).",
+    "Sichtpruefung: Der direkte Aufruf sicht.sh 16 9 (Lane-Binary, getrennte Displays :96/:97) liefert 8bit=(640,480) gegen hd=(1600,1200) mit Korrelation 0.126, weil der HD-lose Lauf den boot-param nicht in denselben Raum/Moment bringt (8-Bit zeigt nicht Raum 12). Deshalb stammt das abgelegte Paar aus einem Lauf, gleicher Frame 451, Kamera 0,0: h00150.ppm (HD-Komposit, 1280x960) gegen r00150.ppm (8-Bit-Ebene, auf 1280x960 skaliert), Korrelation 0.829 (>0,8). Das ist ein echtes Paar desselben Moments, kein Ersatzbild."
+  ],
+  "questions": [
+    {
+      "text": "Der Fix betrifft nur Raumobjekte, die nicht mehr im Raum liegen (whereIsObject()!=WIO_ROOM): sie werden weder als 8-Bit-Maske noch als HD-Textur gezeichnet. Soll er so uebernommen werden, oder soll zuerst die Beutel-Optik (HD-Neuzeichnung vs. 8-Bit-Roh-Cel) separat geklaert werden?",
+      "options": [
+        "a) Fix so uebernehmen: aufgenommene Raumobjekte nicht mehr maskieren/als HD-Textur zeichnen (1627 -> 0 Pixel im Diamant-Rechteck).",
+        "b) Fix uebernehmen und zusaetzlich einen Regressionslauf ueber weitere Raeume mit aufnehmbaren Objekten (z.B. 12, 22, 23, 25) fahren, bevor gemergt wird.",
+        "c) Fix zuruecknehmen und zuerst nur den Beutel untersuchen, weil Punkt 1 (HD-Neuzeichnung gegen Roh-Cel) im Issue als eigener Fehler genannt ist."
+      ]
+    }
+  ]
+}

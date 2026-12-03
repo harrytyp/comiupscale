@@ -2204,6 +2204,12 @@ void ScummEngine::renderHDComposite() {
 			// (Rechteck unten aus x_pos/y_pos und Groesse)
 			if (mod.obj_nr == 0)
 				continue;
+			// Ein Raumobjekt, das nicht mehr im Raum liegt (z.B. ins Inventar aufgenommen),
+			// darf keine 8-Bit-Maske mehr bekommen. Sonst zwingt die Maske den alten
+			// Objektkasten als 8-Bit-Vordergrund ueber das HD-Bild (Issue #16: der
+			// Diamant bleibt nach dem Aufnehmen stehen).
+			if (mod.fl_object_index == 0 && whereIsObject(mod.obj_nr) != WIO_ROOM)
+				continue;
 			// HD_TRACE_MISSING=1: jeden Kandidaten nennen. Ohne diese Zeile war nicht zu
 			// sehen, warum ein Objekt ohne HD-Bild keine Maske bekommt (Raum 70: die
 			// blasse Figur steht im 8-Bit-Bild, aber in keiner HD-Stufe).
@@ -2842,6 +2848,19 @@ int step2_fgPixels = 0;
 			// Non-FLOBJ state=0: skip (8-bit engine never draws them)
 			if (od.fl_object_index == 0 && (od.state & 0xF) == 0)
 				continue;
+			// Ein Raumobjekt, das nicht mehr im Raum liegt (z.B. ins Inventar aufgenommen),
+			// darf auch als HD-Textur nicht mehr an seiner alten Stelle erscheinen. Der
+			// Zustand allein reicht nicht: COMI setzt beim Aufnehmen putState(obj, 1), die
+			// Kachel bleibt also sichtbar, obwohl das Objekt im Inventar liegt. Vorher
+			// zeichnete der HD-Pfad den Diamanten aus Raum 12 nach dem Aufnehmen weiter
+			// (Issue #16).
+			if (od.fl_object_index == 0 && whereIsObject(od.obj_nr) != WIO_ROOM) {
+				step25_skipped++;
+				if (getenv("HD_TRACE_DRAW"))
+					hdPrintf("SKIP raumobj obj=%d grund=nicht_im_raum where=%d room=%d",
+					         od.obj_nr, whereIsObject(od.obj_nr), _currentRoom);
+				continue;
+			}
 
 			int objRoom = _currentRoom;
 			int objState = getState(od.obj_nr);
