@@ -1,0 +1,25 @@
+{
+  "issue": 8,
+  "title": "Shadows are solid instead of transparent",
+  "room": 44,
+  "stand": "fix/lane-b8 auf origin/main d68ecd9f (bfb6a792 + #35), Build 2026-12-03 13:xx UTC, HD-Pack /opt/data/local/comi-hd-repo; Issue 29 (d6f3039b) ist Vorfahr von HEAD",
+  "findings": [
+    "Herkunft des Paares: NICHT aus den zwei getrennten sicht.sh-Laeufen. sicht.sh lief wie vorgeschrieben (:99 HD, :98 8 Bit), lieferte aber wegen fremder Fenster nur Korrelation 0.082 (8bit 640x480 / hd 1600x1200). Das abgelegte Paar stammt deshalb aus EINEM HD_DUMP_SEQ-Lauf auf eigenem Display :95: h00010.ppm (HD-Komposit) und r00010.ppm (8-Bit-Vorlage desselben Frames), Kamera sdX=46/sdTop=0. Nach Beschnitt des HD-Bildes auf das 8-Bit-Fenster (594x480 Achtbitpunkte, 1188x960 HD-Pixel) ist die Korrelation 0.911 (>0,8).",
+    "Der Schatten unter Guybrush ist in Raum 44 ein Kostuemschatten (Actor _shadowMode == 3), kein Blast-Objekt. Im 8-Bit-Cel sind die Schattenpunkte Palettenindizes < 8; base-costume.cpp:348-369 ersetzt sie durch _shadowTable[(stufe<<8) + Hintergrundindex], also eine abgedunkelte Fassung des Bodens. Deshalb ist der Originalschatten weich.",
+    "HD-Zeichenweg: Der Alpha-0-Zweig des Kostuempfads erkennt genau diese Punkte ueber die Schattenpalette und schreibt statt des 8-Bit-Brauns den HD-Hintergrund mit demselben Helligkeitsverhaeltnis (gfx.cpp:4090-4145, gemergt als #29/d6f3039b). Blast-Schatten (mode 3) werden im HD-Objektpfad ausgelassen (gfx.cpp:3369) und bleiben der weiche 8-Bit-Blit; kein HD-Objekt mit deckendem Alpha.",
+    "Messung Raum 44, 12 Frames (0..11) identisch, Fenster x 590..662 / y 568..622 (HD-Komposit h*.ppm), Bezugsflaeche direkt unter dem Schatten y 624..679, HD-Boden ohne Akteur aus hd/backgrounds/0044_armsdlr.png: Schattenpixel 4088, davon 2339 um >20 Luma dunkler als der Boden; Mittel/MAD im Schattenbereich 139,17 / 33,04. Helligkeitsverhaeltnis Schatten/Boden: HD HEAD 0,789, 8-Bit-Original 0,787. Ein deckender Schatten laege nahe 0; hier ist er genauso weich wie die 8-Bit-Vorlage.",
+    "A/B mit HD_NO_SHADOWBLEND=1 (altes Verhalten vor #29), gleiche 12 Frames: Verhaeltnis 0,826, auf den vom Fix betroffenen 1108 Pixeln 0,869 gegen 0,732 mit Fix; der Boden scheint mit Fix also deutlich durch. Ausserhalb des Schattenfensters aendern die 12 Frames 12765 Punkte (andere Figuren/Objekte), im Fenster sind es 1108 Punkte je Frame.",
+    "Reproduktion: bash /opt/data/projects/comi-hd/autopilot/build-lane.sh /opt/data/worktrees/comi-b/scummvm/fork/build-x11; Lauf auf :95 mit HD_CAPTURE_ROOM=44 HD_DUMP_SEQ=1 HD_CAPTURE_FRAME=1 HD_CAPTURE_STEP=10 HD_FIXED_DELTA=20 HD_EXIT_AFTER=120; Messung: /opt/data/local/comi-hd-repo/venv/bin/python reports/konform/issue8/mess_schatten.py.",
+    "Ergebnis: Das gemeldete deckende Schwarz ist auf HEAD nicht reproduzierbar; der Schatten ist bereits transparent/alpha-gebend (Verhaeltnis 0,789 gegen 0,787 der 8-Bit-Vorlage). Kein erzwungener Codefix; der Zustand ist durch #29 erklaert und messbar. Zoom: schatten_zoom.png (8-Bit | HD vor #29-Fix | HEAD)."
+  ],
+  "questions": [
+    {
+      "text": "Der Guybrush-Schatten in Raum 44 ist auf HEAD schon weich (Verhaeltnis 0,789, 8-Bit 0,787), nicht deckend. Soll Issue #8 damit als bereits durch #29 behoben geschlossen werden, oder liegt dein deckender Schatten in einem anderen Raum/Objekt?",
+      "options": [
+        "a) Als behoben durch #29 schliessen; das deckende Bild stammt aus v1.0.2 vor dem Fix.",
+        "b) Offen lassen, weil der deckende Schatten in einem anderen Raum auftritt; ich nenne Raum und Stelle (z. B. ein Schatten-Objekt mode 3).",
+        "c) Zusaetzlich eine generelle Pruefung aller blastShadowObject-Raeume (mode 3) bauen, bevor geschlossen wird."
+      ]
+    }
+  ]
+}
