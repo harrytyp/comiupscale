@@ -1,0 +1,38 @@
+Issue #16 / Schatzraum (HD-Raum 12, nicht Raum 9)
+===================================================
+
+Hintergrund: hd/backgrounds/bg_0012.png = 0012_treasure.png (byte-gleich)
+
+Punkt 1: Beutel (obj=343 nickel-bag, 8-Bit 64x40)
+-------------------------------------------------
+  8-Bit-Rechteck vs Roh-Cel _0000 (Innenmaske 1392 px): MAD 0.00, exakt 1392/1392
+  8-Bit-Rechteck vs Roh-Cel _0001 (Innenmaske 1392 px): MAD 83.47, exakt 66/1392
+  => 8-Bit-Beutel ist exakt Roh-Cel _0000 an Position (168,320), 64x40.
+
+  HD-Komposit vs HD-Asset _0000 (2x, Maske 6536 px): MAD 3.18, exakt 334/6536
+  Bester Versatz HD-Asset gegen HD-Komposit: MAD 3.18 bei dx=0 dy=0 (2x-Dump-Pixel); (0,0) ist das Minimum.
+  Log: 8bit=(168,320) sz=64x40, hd=(672,1280) sz=256x160
+  Faktor x=4.00 y=4.00 w=4.00 h=4.00 (Position setzt gfx.cpp:2950 hdX = xPos*hdW/visW, hdY analog).
+  => Beutel ist in Lage und Massstab exakt 4x; kein Positions-/Skalierungsfehler.
+
+Punkt 2: Diamant (obj=344 cursed-ring, 8-Bit 24x24)
+--------------------------------------------------
+  Nach dem Aufnehmen, HD-Komposit gegen HD-Hintergrund im Diamant-Rechteck:
+  VORHER (ohne Fix): MAD 139.71, >25: 1627/2304 px, >60: 1187/2304 px, exakt: 0
+  NACHHER (mit Fix): MAD 2.46, >25: 0/2304 px, >60: 0/2304 px, exakt: 12
+
+  HD-Hintergrund enthaelt den Diamanten NICHT: bg_0012 im Ring-Rechteck vs
+    HD-Ring-Asset: MAD 150.44 ueber Alpha (nach Fix: MAD 2.46 gegen bg).
+    objects_layers/0012_cursed-ring_0000.png: 2560x1920 RGBA,
+    Alpha-Rechteck (768,1312)-(864,1408) = HD-Ring-Rechteck; deckend nur 0.18% -> Vollbild-Cutout, kein eingebackener Hintergrund.
+    Der Lader benutzt nur objects/ (getObjectSurface -> buildObjectPath);
+    objects_layers/ wird zur Laufzeit nicht geladen (hd_object_manager.cpp:66, getObjectSurface).
+
+Ursache: step2.5 zeichnet das HD-Objekt weiter, solange der lokale Objekt-
+eintrag mit state & 0xF != 0 existiert. o6_pickupObject setzt putState(obj,1),
+whereIsObject() ist dann WIO_INVENTORY, aber der Eintrag bleibt. Die alte
+HD-Textur wurde daher jeden Frame neu ueber den Hintergrund gemalt.
+
+Fix: In renderHDComposite (Maske) und step2.5 (HD-Textur) Raumobjekte mit
+fl_object_index==0 und whereIsObject()!=WIO_ROOM ueberspringen (gfx.cpp:2211,
+gfx.cpp:2857). Gemessen: 1627 -> 0 Pixel >25 im Diamant-Rechteck.
