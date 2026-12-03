@@ -4,11 +4,11 @@
   "room": 9,
   "stand": "fix/lane-a15 auf d68ecd9f (origin/main nach #35; #37 ist Vorfahr) + Fix in gfx.cpp, Build 2026-12-03",
   "findings": [
-    "Symptom 2 (Kostueme ueber dem Inventarbrett) tritt nicht mehr auf: #37 zeichnet das Brett in Schritt 2.6c nach Schritt 2.6. Im offenen Lauf (eigener :97, HD_LOAD_SLOT=99, Raum 14) liegen 16 von 16 Aufnahmen im Brettbereich (2560x1888) mit mittlerer Abweichung 2,00 zur HD-Brettdatei, obwohl in F=60/90/120 jeweils 5 Kostueme geladen wurden.",
+    "Symptom 2 (Kostueme ueber dem Inventarbrett) tritt nicht mehr auf: #37 zeichnet das Brett in Schritt 2.6c nach Schritt 2.6. Im offenen Lauf (eigener :97, HD_LOAD_SLOT=99, Raum 14) liegen 16 von 16 Aufnahmen im Brettbereich (2560x1888) mit mittlerer Abweichung 2,04 zur HD-Brettdatei, obwohl in F=60/90/120 jeweils 5 Kostueme geladen wurden.",
     "Symptom 1 (Inventarsymbole 117..274 im geschlossenen Spiel): Der Blast-Pfad Schritt 2.5b hatte keinerlei Sichtbarkeits-/Inventarpruefung; jedes Inventarobjekt in der Blast-Queue wurde gezeichnet. Die 33%-Regel in Schritt 2.5 betrifft nur den Objektpfad, nicht 2.5b.",
     "Reproduktion mit den vorhandenen Spielstaenden: In Raum 9 nach Rueckkehr aus dem Inventarraum 3 wurden 0 INV-BLAST-Zeilen und 0 Symbole 117..274 gezeichnet; die vorhandenen Staende hatten 0 Inventarobjekte (JEV OBJSTATE where=4 nur 105/114/115/116/188/189). Ein echter geschlossener Zustand mit gefuelltem Inventar lag damit nicht vor; der Codebeleg bleibt der ungepruefte 2.5b-Pfad.",
     "Fix: Inventarsymbole 117..274 werden im Objektpfad verworfen, wenn das Brett (114) in diesem Bild nicht sichtbar ist; der Blast-Pfad 2.5b ueberspringt Inventareintraege ohne dasselbe Signal (hdInventoryActiveThisFrame). Normale Raumobjekte, Brett und offene Inventare bleiben unveraendert.",
-    "Sichtpaar geschlossen: sicht.sh 15 9, gleicher Frame h00110/r00110, Korrelation 0,859 (>0,8), mittlere Differenz 18,97. Offenes Brettpaar aus eigenem :97-Lauf (h00010/r00010, HD-Brett gegen 8-Bit-Raum) liegt daneben; Brett-MAD 2,00 belegt die Deckung."
+    "Sichtpaar geschlossen: sicht.sh 15 9, gleicher Frame h00110/r00110, Korrelation 0,859 (>0,8), mittlere Differenz 18,97. Offenes Brettpaar aus eigenem :97-Lauf (h00010/r00010, HD-Brett gegen 8-Bit-Raum) liegt daneben; Brett-MAD 2,04 belegt die Deckung."
   ],
   "questions": [
     {

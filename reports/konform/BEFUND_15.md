@@ -35,7 +35,7 @@ Gemessen mit dem eigenen Binary `scummvm/fork/build-x11/scummvm` auf Display `:9
   -> `reports/sicht/15`, gleicher Frame `h00110/r00110`, Korrelation **0,859** (> 0,8),
   mittlere Differenz **18,97**, Abweichung 179821 Pixel >25.
 - Offen: eigener Lauf auf `:97`, `HD_LOAD_SLOT=99` (Raum 14), `HD_CAPTURE_ROOM=14`,
-  `HD_CAPTURE_INV=1`, `HD_DUMP_SEQ=1`, Frame-Paar `h00010/r00010`; Brett-MAD **2,00**.
+  `HD_CAPTURE_INV=1`, `HD_DUMP_SEQ=1`, Frame-Paar `h00010/r00010`; Brett-MAD **2,04**.
   Herkunft steht in `reports/sicht/15/meta.json`; das Paar liegt als
   `reports/konform/issue15/offen_hd_h00010.ppm` / `offen_8bit_r00010.ppm` daneben.
   Die Korrelation des offenen Paares ist absichtlich niedrig, weil im HD-Bild das Brett
