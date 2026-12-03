@@ -52,6 +52,12 @@ Vergleich mit dem bereits dokumentierten Stand `d68ecd9f` (BEFUND_8, `run_head`,
 Frame 10): HD-Schatten ebenfalls `(168,8 / 137,2 / 71,8)`, Verhaeltnis 0,783. Kein
 Unterschied zu `e988e02d`.
 
+Der BEFUND_8 nannte fuer denselben Frame 0,789. Dort ist der Nenner der
+HD-Hintergrund unter dem Schattenfenster (Luma 176,3), hier der Bodenstreifen
+y 624..679 aus dem Dump (Luma 177,7): 139,2 / 176,3 = 0,789 gegen
+139,2 / 177,7 = 0,783. Beide Zahlen beschreiben denselben Schatten mit
+verschiedenem Bezug.
+
 ## 3. Warum keine Code-Regression im Schattenpfad
 
 - `git diff 9efcbb4f e988e02d -- scummvm/fork/engines/scumm/gfx.cpp` enthaelt
