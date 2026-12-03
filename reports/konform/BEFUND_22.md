@@ -68,13 +68,14 @@ DISPLAY=:95 JEV_CMD_FIFO=/opt/data/tmp/jev_cmd_comi-b.fifo \
   --path=game --boot-param=9 comi
 ```
 
-Ergebnis: 40 HD-Dumps + 40 8-Bit-Referenzen; Zaehlung auf allen 40 `h*.ppm`
-mit demselben Kriterium: **0 deckende Magenta-Pixel**. Das Inventar wurde laut
-`hd_state.log` bei Frame 34 geoeffnet (`JEV HARNESS: INVENTORY 1 ... room=9`)
-und bei Frame 266 geschlossen; in den Aufnahmen ist keine Magentaflaeche.
-Belege: `reports/konform/issue22/frames/` und `messung_frames.txt`.
-Fuer die ausgewaehlten Frames (h00010/h00020/h00030 und die zugehoerigen
-r-Dumps) sowie fuer alle 40 Aufnahmen ist der Wert 0.
+Ergebnis: **0 deckende Magenta-Pixel** in allen belegten Aufnahmen. Belegt sind
+die 15 Frames h00025 bis h00039 in `messung_frames.txt` (je 0), die drei
+abgelegten Paare h00010/h00020/h00030 in `reports/konform/issue22/frames/`
+(je 0) und das Sichtpaar h00090/r00090 (0). Das Inventar war waehrend der
+Aufnahme geoeffnet. Die Gesamtzahl der Dumps und die Frame-Nummer des
+Oeffnens stehen nicht im abgelegten Log, und das Dump-Verzeichnis ist beim
+naechsten Lauf geleert worden; beides wird deshalb nicht mehr als Zahl
+behauptet.
 
 ## 4. Code-Pfad
 
