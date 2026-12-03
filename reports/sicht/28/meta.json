@@ -2,12 +2,15 @@
   "issue": 28,
   "title": "Water textures flicker",
   "room": 40,
-  "stand": "2026-12-03, Lane B: Referenz nur nach echter Hintergrundstreifen-Zeichnung erneuern",
+  "stand": "2026-12-03, Lane B: Referenz nur nach echter Hintergrundstreifen-Zeichnung erneuern; Beleg auf 20-Frame-CSV und deterministische Kamerafahrt korrigiert",
   "findings": [
-    "Raum 44 (statische Kamera): 134 8-Bit-Frames verglichen, Wasser links x=0..79, y=240..479 aendert 285..634 Punkte je Bildpaar mit 10er-Periode; das Wasser ist Akteur-Kostuem 0253 mit 30 HD-Cels, das Komposit trifft die Cels 0,3,6,...,27. Kein Flackern.",
-    "Raum 34 (statische Kamera): 89 8-Bit-Frames, Wasser x=0..64, y=143..479 aendert 347..785 Punkte je Bildpaar mit 10er-Periode; die Aenderung ist Palettenzyklus, der Vordergrundtest meldet dort nach Bild 0 null Punkte. Kein Flackern.",
+    "Raum 44 (statische Kamera): frames_room44.csv hat 20 aufeinanderfolgende 8-Bit-Frames (frame 0..19), Wasser links x=0..79, y=240..479, Aenderung 311..708 Punkte je Bildpaar; das Muster wiederholt sich innerhalb dieser 20 Zeilen nach 10 Frames (md5 0=10 ... 9=19). Die frueher genannten 134 Bildpaare und 285..634 Punkte sind in keiner abgelegten Datei belegt. Der zweite Lauf frames_room44_step1.csv (20 Frames) liegt bei 175..296 Punkten. Kein Flackern.",
+    "Raum 34 (statische Kamera): frames_room34.csv hat 20 aufeinanderfolgende 8-Bit-Frames, Wasser x=0..64, y=143..479, Aenderung 347..785 Punkte je Bildpaar mit 10er-Muster innerhalb der 20 Zeilen; die Aenderung ist Palettenzyklus, der Vordergrundtest meldet dort nichts. Eine 30-Kompositionen-Periode ist aus dieser Datei nicht ableitbar und wird nicht behauptet. Kein Flackern.",
     "Ursache der Flacker-Signatur in kamerabewegten Wasserraeumen: redrawBGAreas laeuft bei reiner Kamerabewegung ohne Streifenzeichnung, rief aber hdRefreshCleanBackground unbedingt auf. Gemessen mit HD_TRACE_ANIM vor dem Fix: Raum 41 60 Aufrufe, 51 davon ohne STRIP, dabei 3.499.197 neu aufgenommene Punkte (max 85.594 je Aufruf); Raum 40 52 ohne STRIP, 1.941.854 Punkte (max 51.947).",
     "Nach dem Fix: Raum 41 60 Aufrufe, 0 mit reason=bg ohne STRIP (3 Aufnahmen: 2 nach Streifen, 1 Selbstheilung nach Szenenwechsel); Raum 40 60 Aufrufe, 0 mit reason=bg ohne STRIP (9 Aufnahmen, alle nach Streifen). Die Vorlage wird also nicht mehr mit Figuren/Animationen des vorherigen Bildes ueberschrieben.",
+    "Wasser-Vordergrund A/B in Raum 40, deterministische Kamerafahrt (HD_PAN_MS=20, HD_FIXED_DELTA=20, HD_TRACE_FG=0,280,640,200, 90 Frames, identischer Kamerastand je Frame): Fix 90 BGAREAS / 18 REFRESH / 0 ohne STRIP; HD_REFRESH_ALWAYS=1 90 BGAREAS / 90 REFRESH / 72 ohne STRIP mit 3.926.517 changed (max 111.058). Frames 45..49: Fix 1.388/1.417/1.441/1.466/1.462 Wasserpunkte gegen 5.231/4.941/4.701/4.391/4.129, also im Mittel 1.435 gegen 4.679 (rund 69 Prozent weniger). Streifenbild: reports/sicht/28/folge_40.png.",
+    "Kontrolle mit stehender Kamera (HD_CAM_FREEZE, sdX=sdTop=0): Fix und HD_REFRESH_ALWAYS=1 liefern beide bgareas=1, strip=1, refresh=1. Der Fehlerpfad braucht Kamerabewegung ohne Streifenzeichnung; ein eingefrorenes Bild kann den A/B-Unterschied daher nicht zeigen.",
+    "Sichtpaar: zwei getrennte sicht.sh-Laeufe treffen den Moment nicht (korrelation=0.385, unsicher). Das abgelegte Paar stammt deshalb aus einem Lauf (HD_DUMP_SEQ: h*.ppm und r*.ppm desselben Frames 10, stehende Kamera) und hat korrelation=0.858 (>0.8).",
     "A/B-Schalter HD_REFRESH_ALWAYS=1 stellt das alte Verhalten wieder her; ohne ihn gilt der Fix. Rauchprobe Raeume 25,40,41,43,44,67: rc=0, HD aktiv, kein Absturz."
   ],
   "questions": [

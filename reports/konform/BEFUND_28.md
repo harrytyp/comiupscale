@@ -35,8 +35,9 @@ DISPLAY=:99 JEV_CMD_FIFO=/opt/data/tmp/jev_cmd_comi-b.fifo \
   --path=game --boot-param=44 comi
 ```
 
-40 Bildpaare, davon **20 aufeinanderfolgende 8-Bit-Frames** im Wasserfenster
-`x=0..79, y=240..479` verglichen (`measure_water.py`, `frames_room44_step1.csv`):
+Der Lauf endet nach 40 Bildern; ausgewertet sind die **ersten 20 aufeinanderfolgenden
+8-Bit-Frames** im Wasserfenster `x=0..79, y=240..479` (`measure_water.py`,
+`frames_room44_step1.csv`, 20 Datenzeilen frame 0..19):
 
 ```
 Aenderung je Bildpaar (Summe RGB > 25): 175 .. 296 Punkte
@@ -44,26 +45,35 @@ Abweichung gegen Bild 0:                234 .. 1413 Punkte
 Muster: jedes Bild ein eigener Stand (20/20)
 ```
 
-Ein zweiter Lauf mit dem Standardtakt (jede 3. Komposition, 134 Bildpaare) zeigt im selben
-Fenster eine **10er-Periode der Aufnahmen = 30 Kompositionen**. Das passt zum
-Akteur-Kostuem 0253, das in Raum 44 mit 30 Cels laeuft (Log:
-`DRAW kostuem actor=17 costume=0253 cel=0..29`). Die HD-Cels
-`LFLF_0044_AKOS_0253_aframe_0..29.png` sind vollstaendig; das Komposit trifft im
-Wasserfenster die Cels 0,3,6,...,27. **Kein Flackern** in diesem Raum.
+Ein zweiter Lauf mit Standardtakt wurde ebenfalls mit **20 aufeinanderfolgenden
+8-Bit-Frames** ausgewertet (`frames_room44.csv`, 20 Datenzeilen, kein 134-Zeilen-Lauf):
+
+```
+Aenderung je Bildpaar: 311 .. 708 Punkte
+Abweichung gegen Bild 0: 0 .. 1328 Punkte
+```
+
+Innerhalb dieser 20 Zeilen wiederholt sich das Muster nach 10 Frames: der md5 des
+Wasserfensters ist fuer Frame 0 und 10 gleich, ebenso 1/11 bis 9/19. Eine **10er-Periode
+ist damit aus 20 Zeilen belegt**. Die frueher genannte Gleichsetzung mit 30 Kompositionen
+laesst sich aus den abgelegten Dateien nicht nachrechnen und wird hier nicht mehr
+behauptet. **Kein Flackern** in diesem Raum.
 
 ### Raum 34 (statische Kamera, Wasser links)
 
-Aufruf wie oben mit `--boot-param=34`, `HD_EXIT_AFTER=100`. 89 Bildpaare, Fenster
-`x=0..64, y=143..479` (`frames_room34.csv`):
+Aufruf wie oben mit `--boot-param=34`, `HD_EXIT_AFTER=100`. Die abgelegte
+`frames_room34.csv` hat **20 aufeinanderfolgende 8-Bit-Frames** (frame 0..19), Fenster
+`x=0..64, y=143..479`:
 
 ```
 Aenderung je Bildpaar: 347 .. 785 Punkte
-10er-Periode der Aufnahmen = 30 Kompositionen
-Vordergrundtest in diesem Fenster: Bild 0 = 378 Punkte, danach 0
+Muster nach 10 Frames in den 20 Zeilen (md5 0=10 ... 9=19)
 ```
 
-Die Aenderung ist Palettenzyklus; die Indizes bleiben gleich, deshalb meldet der
-Vordergrundtest dort nichts. Auch hier kein Flackern.
+Auch hier ist die 10er-Periode nur aus den 20 Zeilen ableitbar; eine
+30-Kompositionen-Periode ist aus dieser Datei nicht belegt. Die Aenderung ist
+Palettenzyklus; die Indizes bleiben gleich, deshalb meldet der Vordergrundtest dort
+nichts. Kein Flackern.
 
 ## 2. Ursache im Code (gemessen, nicht vermutet)
 
@@ -122,6 +132,42 @@ hinzu. Keine `reason=bg`-Aufnahme mehr aus einem ungezeichneten Bild. Weitere Di
 `HD_TRACE_FG=x,y,w,h` zaehlt je Bild Vordergrund- und Vorlagenabweichungen in einem
 8-Bit-Fenster.
 
+### 3a. Wasser-Vordergrundpunkte je Frame (A/B, Raum 40)
+
+Fuer eine Zahl, die der Melder nachrechnen kann, wurde die Kamera in beiden Laeufen
+deterministisch gefahren (`HD_SCROLL_TEST=1 HD_CAM_FREEZE=1 HD_PAN_MS=20
+HD_FIXED_DELTA=20`, `HD_TRACE_FG=0,280,640,200`, 90 Frames, `HD_DUMP_SEQ=1`,
+`HD_CAPTURE_FRAME=1 HD_CAPTURE_STEP=1`). Die Kamera steht in beiden Laeufen an jedem
+Frame-Index auf derselben Stelle (`cam.txt`, 0 Abweichungen bei 90 Frames). Gemessen wird
+die Zahl der als 8-Bit-Vordergrund gemalten Punkte im Wasserfenster `x=0..639, y=280..479`.
+
+| Lauf | BGAREAS | STRIP | REFRESH | davon ohne STRIP | changed ohne STRIP (Summe / max) |
+|---|---:|---:|---:|---:|---:|
+| Fix | 90 | 18 | 18 | **0** | **0 / 0** |
+| `HD_REFRESH_ALWAYS=1` | 90 | 18 | 90 | **72** | **3.926.517 / 111.058** |
+
+Fuenf aufeinanderfolgende Frames 45..49 (identischer Kamerastand in beiden Laeufen,
+`ab_room40_fg.csv`):
+
+| Frame | Kamera (sdX, sdTop) | Fix fg | `HD_REFRESH_ALWAYS=1` fg |
+|---:|---|---:|---:|
+| 45 | (0, 40) | 1.388 | 5.231 |
+| 46 | (0, 44) | 1.417 | 4.941 |
+| 47 | (0, 48) | 1.441 | 4.701 |
+| 48 | (0, 52) | 1.466 | 4.391 |
+| 49 | (0, 56) | 1.462 | 4.129 |
+
+Mittel: Fix **1.435** Punkte, alter Pfad **4.679** Punkte, also rund **69 Prozent weniger**
+Wasser-Vordergrund im selben Kamerastand. Die Folge steht als Streifenbild in
+`reports/sicht/28/folge_40.png` (links Fix, rechts alter Pfad, Zeile = Frame).
+
+Kontrolle mit stehender Kamera: `HD_SCROLL_TEST=1 HD_CAM_FREEZE=1` (Kamera fest auf
+sdX=sdTop=0) liefert mit Fix **und** mit `HD_REFRESH_ALWAYS=1` jeweils
+`bgareas=1 strip=1 refresh=1`; es gibt dort also keinen A/B-Unterschied. Das ist kein
+Widerspruch: der Fehlerpfad wird nur bei Kamerabewegung ohne Streifenzeichnung betreten
+(bei 4 Pixeln je Bild ist `diff/8 = 0`). Deshalb ist die belastbare Folge eine
+deterministische Kamerafahrt und kein eingefrorenes Einzelbild.
+
 A/B nachrechnen:
 
 ```
@@ -131,6 +177,16 @@ HD_TRACE_ANIM=1 HD_REFRESH_ALWAYS=1 HD_EXIT_AFTER=60 HD_FIXED_DELTA=20 \
 # nachher (Fix)
 HD_TRACE_ANIM=1 HD_EXIT_AFTER=60 HD_FIXED_DELTA=20 HD_CAPTURE_ROOM=41 ... --boot-param=41 comi
 /opt/data/local/comi-hd-repo/venv/bin/python reports/konform/issue28/measure_refresh.py hd_anim.log
+
+# Wasser-Vordergrund A/B (Raum 40), je Lauf einmal mit und ohne HD_REFRESH_ALWAYS=1:
+DISPLAY=:99 JEV_CMD_FIFO=$FIFO HD_CAPTURE_ROOM=40 HD_DUMP_SEQ=1 \
+  HD_CAPTURE_FRAME=1 HD_CAPTURE_STEP=1 HD_EXIT_AFTER=90 HD_FIXED_DELTA=20 \
+  HD_TRACE_ANIM=1 HD_TRACE_FG=0,280,640,200 HD_SCROLL_TEST=1 HD_CAM_FREEZE=1 \
+  HD_PAN_MS=20 [HD_REFRESH_ALWAYS=1] ... --boot-param=40 comi
+# danach die Dumps aus hd_seq/ fortschieben und die beiden Laeufe vergleichen:
+/opt/data/local/comi-hd-repo/venv/bin/python reports/konform/issue28/measure_refresh.py hd_anim.log
+/opt/data/local/comi-hd-repo/venv/bin/python reports/konform/issue28/measure_fg_ab.py \
+  reports/konform/issue28/pan_room40_fix reports/konform/issue28/pan_room40_always 45 49
 ```
 
 Rauchprobe nach dem Fix: Raeume 25, 40, 41, 43, 44, 67 mit `HD_EXIT_AFTER=50`, alle
@@ -138,19 +194,29 @@ Rauchprobe nach dem Fix: Raeume 25, 40, 41, 43, 44, 67 mit `HD_EXIT_AFTER=50`, a
 
 ## 4. Sichtpruefung
 
-Erzeugt mit dem Sicht-Werkzeug (aktuelle Signatur `<issue> <raum> <sekunden> <maus>`),
-HD-Binary der Lane ueber `SICHT_BIN`:
+Raum 40 ist die Schiffskampf-Szene mit bewegtem Wasser. Zwei getrennte Laeufe treffen den
+Moment nicht: `sicht.sh` mit eingefrorener Kamera (`HD_SCROLL_TEST=1 HD_CAM_FREEZE=1
+HD_SCROLL_HOLD=100000`, 12 s) ergab `korrelation=0.385` (`ausrichtung.txt: unsicher`),
+weil der 8-Bit- und der HD-Lauf unterschiedlich schnell spielen und das Schiff daher
+woanders steht. Das getrennte Paar ist verworfen; die Messung liegt in
+`reports/konform/issue28/sicht_getrennt_messung.txt`.
+
+Stattdessen stammt das Sichtpaar aus **einem** Lauf: `HD_DUMP_SEQ=1` schreibt je Frame
+das HD-Komposit (`h*.ppm`) und die 8-Bit-Referenz (`r*.ppm`) desselben Moments. Frame 10
+eines Laufs mit stehender Kamera (`HD_SCROLL_TEST=1 HD_CAM_FREEZE=1 HD_SCROLL_HOLD=100000
+HD_SCROLL_STEP=8`, sdX=sdTop=0) ergibt:
 
 ```
-SICHT_BIN=/opt/data/worktrees/comi-b/scummvm/fork/build-x11/scummvm \
-  bash /opt/data/projects/comi-hd/autopilot/sicht.sh 28 40 14 350,90
+reports/sicht/28/messung.txt
+8bit=(640, 480) hd=(1280, 960)
+korrelation=0.858
+abweichung_pixel=34900
 ```
 
-Dateien: `reports/sicht/28/8bit.png`, `hd.png`, `diff.png`, `meta.json`, `index.html`.
-Raum 40 ist die Schiffskampf-Szene mit bewegtem Wasser; die Korrelation der beiden
-Einzelbilder ist niedrig (`ausrichtung.txt`: unsicher), weil 8-Bit- und HD-Lauf nicht
-denselben Moment treffen und das Schiff faehrt. Die Bilder sind trotzdem als Sichtpaar
-abgelegt; die belastbaren Vorher/Nachher-Zahlen stehen in Abschnitt 2/3.
+`ausrichtung.txt` steht damit auf `sicher` (> 0,8). Dateien: `reports/sicht/28/8bit.png`,
+`hd.png`, `diff.png`, `folge_40.png`, `meta.json`, `index.html`; die Rohpaare liegen in
+`reports/konform/issue28/sicht_paar_room40/`. Fuer das Flackern ist das Einzelpaar nicht
+der Beleg, sondern die Folge in Abschnitt 3a.
 
 ## 5. Grenzen
 
@@ -170,14 +236,24 @@ abgelegt; die belastbaren Vorher/Nachher-Zahlen stehen in Abschnitt 2/3.
 ```
 reports/konform/issue28/measure_water.py             Frame-Vergleich Wasserfenster
 reports/konform/issue28/measure_refresh.py           REFRESH/STRIP-Auswertung
-reports/konform/issue28/frames_room44_step1.csv      20 aufeinanderfolgende Frames Raum 44
-reports/konform/issue28/frames_room44.csv            134 Frames, 10er-Periode
-reports/konform/issue28/frames_room34.csv            89 Frames, 10er-Periode
+reports/konform/issue28/frames_room44_step1.csv      20 Frames Raum 44 (175..296 Punkte)
+reports/konform/issue28/frames_room44.csv            20 Frames Raum 44 (311..708, 10er-Muster)
+reports/konform/issue28/frames_room34.csv            20 Frames Raum 34 (347..785, 10er-Muster)
 reports/konform/issue28/water_aenderung_raum44*.png  Aenderungsbilder
 reports/konform/issue28/vorher_room40_anim.log       HD_TRACE_ANIM vor dem Fix
 reports/konform/issue28/nachher_room40_anim.log      HD_TRACE_ANIM nach dem Fix
 reports/konform/issue28/vorher_room41_anim.log       dito Raum 41
 reports/konform/issue28/nachher_room41_anim.log       dito Raum 41 (finaler Build)
 reports/konform/issue28/refresh_room*.txt            Zusammenfassungen
-reports/sicht/28/                                    8bit.png, hd.png, diff.png, meta.json, index.html
+reports/konform/issue28/pan_room40_fix/              A/B Kamerafahrt, Fix (anim/cam/fg_region)
+reports/konform/issue28/pan_room40_always/           A/B Kamerafahrt, HD_REFRESH_ALWAYS
+reports/konform/issue28/frozen_room40_fix/           Kontrolle stehende Kamera, Fix
+reports/konform/issue28/frozen_room40_always/        Kontrolle stehende Kamera, alter Pfad
+reports/konform/issue28/ab_room40_fg.csv             Frames 45..49 Fix/Alter Pfad
+reports/konform/issue28/fg_room40_pan.csv            alle 90 Frames mit Wasser-fg
+reports/konform/issue28/folge_room40/                5 Frames beider Laeufe (HD als PNG, r*.ppm)
+reports/konform/issue28/sicht_paar_room40/           r*.ppm und h*.png desselben Frames
+reports/konform/issue28/sicht_getrennt_messung.txt   getrennte Laeufe: Korrelation 0.385
+reports/sicht/28/                                    8bit.png, hd.png, diff.png, folge_40.png,
+                                                     meta.json, index.html
 ```
