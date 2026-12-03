@@ -26,9 +26,12 @@ upscale:
 # lanczos:  Best quality, slower
 # bilinear: Good quality, faster
 # nearest:  No anti-aliasing, fastest (jagged edges)
+# edge:     filter = existing mask fixup (default)
+#           bleed  = fill colour below alpha 0 before upscale, alpha separate
 alpha:
   enabled: true
   filter: "lanczos"
+  edge: "filter"
 
 # ── Pre-upscaled downloads ───────────────────────────
 # If mode is "express", these URLs are used to download assets.

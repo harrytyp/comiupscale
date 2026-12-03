@@ -26,7 +26,7 @@ DEFAULT_CONFIG = {
         "gpu": "auto",
         "tile_size": 0,
     },
-    "alpha": {"enabled": True, "filter": "lanczos"},
+    "alpha": {"enabled": True, "filter": "lanczos", "edge": "filter"},
     "assets": {
         "pre_upscaled_url": "",
         "pre_upscaled_checksum": "",
@@ -42,6 +42,7 @@ DEFAULT_CONFIG = {
 }
 
 VALID_FILTERS = {"lanczos", "bilinear", "nearest"}
+VALID_EDGES = {"filter", "bleed"}
 VALID_MODES = {"express", "full", "bring-your-own"}
 VALID_MODELS = {
     "realesrgan-x4plus",
@@ -97,6 +98,9 @@ def validate(cfg: dict) -> list:
     if cfg["alpha"]["filter"] not in VALID_FILTERS:
         warnings.append(f"Unknown alpha filter '{cfg['alpha']['filter']}'. Choose from: {', '.join(VALID_FILTERS)}")
 
+    if cfg["alpha"].get("edge", "filter") not in VALID_EDGES:
+        warnings.append(f"Unknown alpha edge '{cfg['alpha']['edge']}'. Choose from: {', '.join(VALID_EDGES)}")
+
     if cfg["upscale"]["enabled"] and cfg["mode"] == "full":
         if cfg["upscale"]["model"] not in VALID_MODELS:
             warnings.append(f"Unknown upscale model '{cfg['upscale']['model']}' — make sure it exists in the models directory")
@@ -133,6 +137,7 @@ def fmt(cfg: dict) -> str:
             f"  GPU:           {cfg['upscale']['gpu']}",
         ]
     lines += [f"  Alpha filter:  {cfg['alpha']['filter']}"]
+    lines += [f"  Alpha edge:    {cfg['alpha'].get('edge', 'filter')}"]
     if cfg["mode"] == "express":
         lines += [f"  Asset source:  {cfg['assets']['pre_upscaled_url'] or '(not set)'}"]
     return "\n".join(lines)
