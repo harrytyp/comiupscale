@@ -1231,8 +1231,12 @@ void ScummEngine_v8::o8_kernelSetFunctions() {
 	case 119:	// superBlastObject
 		enqueueObject(args[1], args[2], args[3], args[4], args[5], args[6], args[7], args[8], 0);
 		// Cache blast position for HD rendering — overrides FLOBJ (0,0) position.
-		// obj_nr 105-274 covers all inventory/cursor objects. Shadow (mode 3) is excluded.
-		if (args[1] >= 105 && args[1] <= 274)
+		// Nicht nur Inventar (105-274): auch die Windsaecke der Schiffskampfkarten
+		// (z. B. 832/836/842) stehen als FLOBJ auf (0,0) und werden ueber die
+		// Blast-Queue gezeichnet. Ohne ihren Eintrag setzte der Objektpfad sie auf
+		// Raumzeile 0; die Flagge erschien oben links und wanderte mit der Kamera.
+		// Shadow (mode 3) ist ausgenommen. y bleibt Raumzeile (wie enqueueObject).
+		if (args[1] > 0)
 			_inventoryHDPositions[args[1]] = Common::Point(args[2], args[3] + _screenTop);
 		break;
 
