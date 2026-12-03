@@ -125,6 +125,15 @@ bool HdFontManager::loadFontSheet(int fontSlot) {
 	return true;
 }
 
+bool HdFontManager::isEnabled() const {
+	// Diagnose-Schalter: mit hdfontoff=true in der Spielsektion bleibt die
+	// 8-Bit-Schrift stehen, damit sich Position und Groesse der HD-Glyphen
+	// gegen das Original messen lassen (Issue #36, Abnahme).
+	if (ConfMan.getBool("hdfontoff"))
+		return false;
+	return _enabled;
+}
+
 bool HdFontManager::init(const Common::String &hdPath) {
 	_hdPath = hdPathString(hdPath);
 	if (_hdPath.empty())

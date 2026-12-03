@@ -68,7 +68,7 @@ public:
 	int getCharHeight(int fontSlot, int chr) const;
 
 	/** Returns true if HD font mode is active. */
-	bool isEnabled() const { return _enabled; }
+	bool isEnabled() const;
 
 	/** Returns the font scale factor (4 for COMI). */
 	int getScale() const { return _scale; }
