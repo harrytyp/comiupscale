@@ -4354,6 +4354,9 @@ int step2_fgPixels = 0;
 	// For each dirty 8-bit pixel, fill the corresponding 4x4 HD block.
 	// This is 16x fewer outer loop iterations + pre-computed palette lookup.
 	if (_hdCleanBackground.getPixels() && _hdCleanValid && hdAlphaMask) {
+		uint32 hd26bT0 = g_system->getMillis();
+		static uint32 hd26bSum = 0, hd26bMax = 0;
+		static int hd26bN = 0;
 		int step26b_count = 0;
 
 		// Pre-compute palette lookup table (8-bit index → 32-bit RGBA)
@@ -4405,6 +4408,13 @@ int step2_fgPixels = 0;
 			if (dy_end > hdH) dy_end = hdH;
 
 			const uint8 *srcRow = (const uint8 *)vs->getBasePtr(sdX, sy + sdTop);
+			const uint8 *cleanRow = (const uint8 *)_hdCleanBackground.getBasePtr(0, sy);
+			// Schnellpfad: ganze Zeile unveraendert gegenueber der sauberen Vorlage.
+			// Bei Gleichheit wuerde die Schleife unten fuer kein Pixel schreiben
+			// (auch nicht bei ungueltigen Reinpositions, dort wird ebenfalls nur
+			// uebersprungen). Nur abweichende Zeilen werden pixelweise geprueft.
+			if (memcmp(srcRow, cleanRow, visX) == 0)
+				continue;
 			for (int sx = 0; sx < visX; sx++) {
 				int mpos = sy * visW + sx;
 
@@ -4416,7 +4426,7 @@ int step2_fgPixels = 0;
 				uint8 curPix = srcRow[sx];
 
 				// Check if pixel differs from clean background
-				uint8 cleanPix = *(const uint8 *)_hdCleanBackground.getBasePtr(sx, sy);
+				uint8 cleanPix = cleanRow[sx];
 				if (curPix == cleanPix)
 					continue;
 
@@ -4450,8 +4460,13 @@ int step2_fgPixels = 0;
 			}
 		}
 
-		if (_hdFrameCount % 30 == 0)
-			hdPrintf("step2.6b ui-overlay: pixels=%d (optimized: 8-bit scan)", step26b_count);
+		uint32 hd26bDt = g_system->getMillis() - hd26bT0;
+		hd26bSum += hd26bDt; hd26bN++;
+		if (hd26bDt > hd26bMax) hd26bMax = hd26bDt;
+		if (_hdFrameCount % 30 == 0) {
+			hdPrintf("step2.6b ui-overlay: pixels=%d (optimized: 8-bit scan) zeit %u ms im Schnitt, max %u ms (%d Bilder)", step26b_count, hd26bSum / hd26bN, hd26bMax, hd26bN);
+			hd26bSum = 0; hd26bMax = 0; hd26bN = 0;
+		}
 	}
 	// Issue #37: Inventarbrett als HD-Ebene nach Raumobjekten, Kostuemen und
 	// 8-Bit-UI. Damit liegt es deckend ueber dem Raum (auch in Sprunglaeufen,
