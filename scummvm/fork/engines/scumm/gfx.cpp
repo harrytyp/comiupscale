@@ -1907,9 +1907,18 @@ void ScummEngine::renderHDComposite() {
 	// sdLeft (in Raum 44 die 46). Jede 8-Bit-Zeile wird deshalb ab sdLeft gelesen, sonst
 	// klebt die 8-Bit-Ebene eine Kamerabreite neben dem HD-Hintergrund ein und der
 	// Vordergrundvergleich stellt zwei verschiedene Raumstellen gegeneinander.
-	// visX begrenzt die Schleifen auf die Spalten, die im Puffer wirklich stehen.
+	//
+	// Die Breite bleibt die volle Bildschirmbreite. Der Virt-Screen ist ein Ringpuffer:
+	// drawStripToScreen liest Zeile y ebenfalls ab Pufferspalte xstart und ueber die
+	// Zeilengrenze hinaus (die 8 Extrazeilen in initVirtScreen sind genau dieser Ueberlauf).
+	// Ein Deckel auf vs->w - sdX liest dagegen nur den Rest bis zum Pufferrand. In Raum 25
+	// (xstart 344) waren das 296 statt 640 Spalten: links stand die 8-Bit-Buehne, rechts
+	// reiner HD-Hintergrund, und das Banjo wurde an der Naht zerschnitten (#27). Gemessen
+	// vor dem Fix: fg=45,6 Prozent, cw=296x480; h-Dump links 296 Spalten = 8-Bit-Vorlage,
+	// rechts 344 Spalten = HD-Hintergrund (MAD 6,96 gegen bg_0025, 127,95 gegen die
+	// falsche 0025_banjo.png). Nach dem Fix werden alle 640 Spalten geprueft (fg=49,0).
 	const int sdX = sdLeft;
-	const int visX = MIN(visW, MAX(0, (int)vs->w - sdX));
+	const int visX = visW;
 
 	if (_hdFrameCount % 30 == 0)
 		hdPrintf("hdgeom: scale=%d camX=%d camY=%d bg=%dx%d room=%dx%d comp=%dx%d xstart=%d vs=%dx%d pitch=%d",
@@ -3627,8 +3636,15 @@ int step2_fgPixels = 0;
 			int64 hdCX = (int64)(drawX + limbDrawX * sclX / 255) * hdW / MAX(1, visW);
 			int64 hdCY = (int64)(drawY + entries[ei].drawY * sclY / 255) * hdH / MAX(1, visH);
 
-			// Skip if the actor hasn't been positioned yet (origin = loading state)
-			if (hdCX <= 0 && hdCY <= 0) {
+			// Nur den echten Ladezustand (Anker exakt 0,0) verwerfen. Vorher stand hier
+			// <= 0 fuer beide Achsen; damit fiel jedes Kostuem weg, dessen linker Rand
+			// links vom Bildschirm liegt und dessen Oberkante genau auf 0 sitzt. In Raum 25
+			// ist das die Banjo-Figur (actor 5, akos 0146): Anker hdCX=-1376, hdCY=0. Sie
+			// wurde geladen, aber nie gezeichnet (Trace: kein DRAW kostuem fuer 0146),
+			// waehrend das HD-Bild 1184x1920 sichtbar gewesen waere. Der Banjo-Koerper
+			// fehlte dadurch im HD-Bild (#27). Das spaetere Clipping unten verwirft
+			// ohnehin alles, was ganz ausserhalb liegt.
+			if (hdCX == 0 && hdCY == 0) {
 				if (hdCostumeOwn) hdCostumeScratch.free();
 				continue;
 			}

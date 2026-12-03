@@ -1,0 +1,9 @@
+sicht.sh 27 25 8 (und 3/20) wurde ausgefuehrt. Die beiden Laeufe zeigen zwar
+denselben Raum, aber nicht denselben Moment: der HD-Lauf ist deutlich langsamer,
+dadurch stand die Kamera im HD-Lauf bei x~101, im 8-Bit-Lauf bei x=344
+(Korrelation 0.012 bzw. -0.000, ausrichtung.txt = unsicher).
+Das committete Paar 8bit.png/hd.png/diff.png ist deshalb auf Kamera x=344
+ausgerichtet: 8-Bit aus dem 8bit.raw.png des sicht-Laufs (crop 640x480),
+HD aus dem reproduzierbaren Dump-Lauf (after2_dumps/h00000.ppm, HD_FIXED_DELTA=20).
+Nur die Figurenphase kann um ein paar Frames abweichen; Hintergrund, Kamera und
+Banjo-Koerper sind dieselbe Stelle.
