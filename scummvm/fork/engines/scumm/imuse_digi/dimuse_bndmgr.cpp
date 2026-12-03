@@ -28,6 +28,7 @@
 #include "scumm/imuse_digi/dimuse_codecs.h"
 #include "scumm/imuse_digi/dimuse_extmusic_table.h"
 #include "scumm/hd_asset_manager.h"
+#include "scumm/hd_path.h"
 #include "common/debug.h"
 
 namespace Scumm {
@@ -188,7 +189,7 @@ void BundleMgr::openExternal(const char *name) {
 		warning("HQ-MUSIC: no HD path, skipping %s", name);
 		return;
 	}
-	Common::Path wavPath(Common::String(hdPath) + "/audio/" + ostBase + ".wav", Common::Path::kNativeSeparator);
+	Common::Path wavPath = hdPathFromString(hdPath).join("audio").appendComponent(Common::String(ostBase) + ".wav");
 	Common::FSNode wavNode(wavPath);
 	if (!wavNode.exists() || wavNode.isDirectory()) {
 		warning("HQ-MUSIC: no audio file %s (for cue %s)", wavPath.toString().c_str(), name);

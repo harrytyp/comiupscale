@@ -40,6 +40,7 @@
 #include "scumm/scumm_v7.h"
 #include "scumm/usage_bits.h"
 #include "scumm/hd_asset_manager.h"
+#include "scumm/hd_path.h"
 #include "scumm/hd_costume_manager.h"
 #include "scumm/hd_font_manager.h"
 #include "scumm/hd_object_manager.h"
@@ -4967,7 +4968,7 @@ void ScummEngine::hdDebugDump() {
 	// Write dumps to <project>/logs/ (resolve from hd_path up to project root)
 	Common::String dumpDir;
 	if (_hdAssetManager->isEnabled()) {
-		Common::FSNode hdNode(Common::Path(hdNativePath(_hdAssetManager->getHDPath()), Common::Path::kNativeSeparator));
+		Common::FSNode hdNode(hdPathFromString(_hdAssetManager->getHDPath()));
 		// Use Common::Path for safe string-based directory traversal instead of
 		// FSNode::getParent(), which can assert on empty paths at Windows UNC
 		// share roots (e.g. \\server\share). On such paths, getParent().getParent()
@@ -4987,7 +4988,7 @@ void ScummEngine::hdDebugDump() {
 		dumpDir = ".";
 	}
 	// Ensure logs/ directory exists
-	Common::FSNode logDir(Common::Path(hdNativePath(dumpDir), Common::Path::kNativeSeparator));
+	Common::FSNode logDir(hdPathFromString(dumpDir));
 	if (!logDir.exists())
 		logDir.createDirectory();
 
@@ -5174,7 +5175,7 @@ void ScummEngine::hdDumpSDComposite() {
     char path[256];
     Common::String dumpDir;
     if (_hdAssetManager->isEnabled()) {
-        Common::FSNode hdNode(Common::Path(hdNativePath(_hdAssetManager->getHDPath()), Common::Path::kNativeSeparator));
+        Common::FSNode hdNode(hdPathFromString(_hdAssetManager->getHDPath()));
         // Use Common::Path for safe string-based directory traversal instead of
         // FSNode::getParent(), which can assert on empty paths at Windows UNC
         // share roots (e.g. \\server\share). On such paths, getParent().getParent()

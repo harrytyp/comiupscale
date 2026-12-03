@@ -22,6 +22,7 @@
 #define FORBIDDEN_SYMBOL_ALLOW_ALL
 
 #include "scumm/hd_batch_decode.h"
+#include "scumm/hd_path.h"
 #include "scumm/hd_object_manager.h"
 #include "scumm/hd_fringe.h"
 #include "scumm/hd_costume_manager.h"
@@ -56,19 +57,17 @@ HdObjectManager::~HdObjectManager() {
 }
 
 Common::String HdObjectManager::buildObjectPath(int room, const Common::String &name, int state) const {
-	Common::String path = _hdPath;
-	path += Common::String::format("/objects/%04d_%s_%04d.png", room, name.c_str(), state);
-	return path;
+	Common::String filename = Common::String::format("%04d_%s_%04d.png", room, name.c_str(), state);
+	return hdPathFromString(_hdPath).join("objects").appendComponent(filename).toString('/');
 }
 
 Common::String HdObjectManager::buildLayerPath(int room, const Common::String &name, int state) const {
-	Common::String path = _hdPath;
-	path += Common::String::format("/objects_layers/%04d_%s_%04d.png", room, name.c_str(), state);
-	return path;
+	Common::String filename = Common::String::format("%04d_%s_%04d.png", room, name.c_str(), state);
+	return hdPathFromString(_hdPath).join("objects_layers").appendComponent(filename).toString('/');
 }
 
 bool HdObjectManager::loadPNG(const Common::String &path, Graphics::Surface &surf) {
-	Common::FSNode fileNode(Common::Path(path, Common::Path::kNativeSeparator));
+	Common::FSNode fileNode(hdPathFromString(path));
 	if (!fileNode.exists()) {
 		HD_TRACE(path, false);
 		return false;
@@ -126,25 +125,23 @@ bool HdObjectManager::loadPNG(const Common::String &path, Graphics::Surface &sur
 }
 
 bool HdObjectManager::init(const Common::String &hdPath) {
-	_hdPath = hdPath;
-	if (!_hdPath.empty() && (_hdPath.lastChar() == '/' || _hdPath.lastChar() == '\\'))
-		_hdPath.deleteLastChar();
+	_hdPath = hdPathString(hdPath);
 
 	// Build path to mapping file
-	Common::String mapPath = _hdPath + "/object_map.json";
-	Common::FSNode mapNode(Common::Path(mapPath, Common::Path::kNativeSeparator));
+	Common::Path mapPath = hdPathFromString(_hdPath).appendComponent("object_map.json");
+	Common::FSNode mapNode(mapPath);
 	if (!mapNode.exists()) {
-		HD_TRACE(mapPath, false);
-		warning("HdObjectManager: object_map.json not found at %s — HD objects disabled", mapPath.c_str());
+		HD_TRACE(mapPath.toString('/'), false);
+		warning("HdObjectManager: object_map.json not found at %s — HD objects disabled", mapPath.toString('/').c_str());
 		_enabled = false;
 		return false;
 	}
-	HD_TRACE(mapPath, true);
+	HD_TRACE(mapPath.toString('/'), true);
 
 	// Read the mapping file
 	Common::SeekableReadStream *stream = mapNode.createReadStream();
 	if (!stream) {
-		warning("HdObjectManager: Failed to open %s", mapPath.c_str());
+		warning("HdObjectManager: Failed to open %s", mapPath.toString('/').c_str());
 		_enabled = false;
 		return false;
 	}
@@ -213,7 +210,7 @@ bool HdObjectManager::init(const Common::String &hdPath) {
 
 	delete root;
 	_enabled = true;
-	debug(1, "HdObjectManager: Loaded %d object mappings from %s", _objectMap.size(), mapPath.c_str());
+	debug(1, "HdObjectManager: Loaded %d object mappings from %s", _objectMap.size(), mapPath.toString('/').c_str());
 	return true;
 }
 

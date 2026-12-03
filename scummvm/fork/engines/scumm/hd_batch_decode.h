@@ -17,6 +17,8 @@
 #include "common/str.h"
 #include "graphics/surface.h"
 
+#include "scumm/hd_path.h"
+
 // SDL.h must be includable even in files where ScummVM's forbidden.h
 // is active — mirror the gfx.cpp approach: define the escape hatch
 // permanently (the only includers are the HD managers, which don't
@@ -35,7 +37,7 @@ struct HdDecodeJob {
 };
 
 static bool hdDecodeOne(const Common::String &path, Graphics::Surface &surf) {
-	Common::FSNode fileNode(Common::Path(path, Common::Path::kNativeSeparator));
+	Common::FSNode fileNode(hdPathFromString(path));
 	if (!fileNode.exists())
 		return false;
 	Common::SeekableReadStream *stream = fileNode.createReadStream();

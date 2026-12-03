@@ -32,6 +32,7 @@
 #endif
 
 #include "scumm/hd_video_player.h"
+#include "scumm/hd_path.h"
 #include "common/config-manager.h"
 #include "common/debug.h"
 #include "common/fs.h"
@@ -98,26 +99,20 @@ bool HdVideoPlayer::hasVideo(const Common::String &sanFilename) {
 	}
 
 	// Build path from hd_path config, with fallback to sibling directory
-	Common::FSNode hdDir;
+	Common::Path hdPath;
 	if (ConfMan.hasKey("hd_path", "comi")) {
-		hdDir = Common::FSNode(Common::Path(ConfMan.get("hd_path", "comi"), Common::Path::kNativeSeparator));
+		hdPath = hdPathFromString(ConfMan.get("hd_path", "comi"));
 	} else {
 		// Sibling path: if game is in /path/to/game/, hd is in /path/to/hd/
 		Common::FSNode gameDataDir(ConfMan.getPath("path"));
-		Common::String gp = gameDataDir.getPath().toString(Common::Path::kNativeSeparator);
-		for (uint i = 0; i < gp.size(); ++i)
-			if (gp[i] == '\\') gp[i] = '/';
-		while (!gp.empty() && (gp.lastChar() == '/' || gp.lastChar() == '\\'))
-			gp.deleteLastChar();
-		Common::String::size_type pos = gp.rfind('/');
-		if (pos != Common::String::npos)
-			gp.erase(pos);
-		else
-			gp = ".";   // blosser Name ("game") -> Schwesterverzeichnis ist das Arbeitsverzeichnis
-		Common::String hdPath = gp + "/hd";
-		hdDir = Common::FSNode(Common::Path(hdPath, Common::Path::kNativeSeparator));
+		Common::Path gamePath = gameDataDir.getPath();
+		Common::Path parent = gamePath.getParent();
+		if (parent.empty())
+			parent = Common::Path(".");   // blosser Name ("game") -> Arbeitsverzeichnis
+		hdPath = parent.appendComponent("hd");
 	}
 
+	Common::FSNode hdDir(hdPath);
 	Common::FSNode videoDir = hdDir.getChild("videos");
 	s_videoDirSeen = videoDir.exists();
 	if (!videoDir.exists()) {
@@ -140,7 +135,7 @@ bool HdVideoPlayer::hasVideo(const Common::String &sanFilename) {
 	if (mp4File.exists()) { HD_TRACE(mp4File.getPath().toString(), true); return true; }
 
 	// None found — log the last tried path
-	Common::String lastTry = videoDir.getPath().toString() + "/" + baseName + ".mp4";
+	Common::String lastTry = videoDir.getPath().appendComponent(baseName + ".mp4").toString('/');
 	HD_TRACE(lastTry, false);
 	return false;
 }
@@ -151,7 +146,7 @@ bool HdVideoPlayer::open(const Common::String &mp4Path, int width, int height) {
 	_width = width;
 	_height = height;
 
-	Common::FSNode mp4Node(Common::Path(mp4Path, Common::Path::kNativeSeparator));
+	Common::FSNode mp4Node(hdPathFromString(mp4Path));
 	HD_TRACE(mp4Path, mp4Node.exists());
 
 	// Resolve ffmpeg binary path

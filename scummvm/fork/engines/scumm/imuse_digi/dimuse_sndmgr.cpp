@@ -33,6 +33,7 @@
 #include "scumm/resource.h"
 #include "scumm/scumm.h"
 #include "scumm/hd_asset_manager.h"
+#include "scumm/hd_path.h"
 #include "scumm/imuse_digi/dimuse_bndmgr.h"
 #include "scumm/imuse_digi/dimuse_codecs.h"
 #include "scumm/imuse_digi/dimuse_extmusic_table.h"
@@ -321,7 +322,7 @@ void ImuseDigiSndMgr::tryPlayExternalMusic(SoundDesc *sound, const char *soundNa
 	Common::String hdPath = _vm->_hdAssetManager ? _vm->_hdAssetManager->getHDPath() : "";
 	if (hdPath.empty())
 		return;
-	Common::Path wavPath(Common::String(hdPath) + "/audio/" + ostBase + ".wav", Common::Path::kNativeSeparator);
+	Common::Path wavPath = hdPathFromString(hdPath).join("audio").appendComponent(Common::String(ostBase) + ".wav");
 
 	// Open the WAV via FSNode (resolves CWD-relative hd path, like
 	// HDAssetManager; Common::File would search the game path instead).

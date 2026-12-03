@@ -59,6 +59,7 @@
 #include "scumm/file.h"
 #include "scumm/file_nes.h"
 #include "scumm/hd_asset_manager.h"
+#include "scumm/hd_path.h"
 #include "scumm/hd_object_manager.h"
 #include "scumm/hd_costume_manager.h"
 #include "scumm/hd_font_manager.h"
@@ -1014,7 +1015,7 @@ Common::Error ScummEngine::init() {
 	auto tryDomain = [&](const Common::String &d) -> bool {
 		if (d.empty() || !ConfMan.hasKey("hd_path", d))
 			return false;
-		hdPath = ConfMan.get("hd_path", d);
+		hdPath = hdPathString(ConfMan.get("hd_path", d));
 		warning("ScummEngine: HD path from config domain '%s': %s", d.c_str(), hdPath.c_str());
 		return true;
 	};
@@ -1022,22 +1023,10 @@ Common::Error ScummEngine::init() {
 	if (!tryDomain(domain) && !tryDomain("comi") && !tryDomain("comi-de")) {
 		// Compute HD as sibling directory of game data
 		// e.g. game = "/path/to/game/" → hd = "/path/to/hd/"
-		Common::String gp = gameDataDir.getPath().toString(Common::Path::kNativeSeparator);
-		// Normalise separators to forward slash
-		for (uint i = 0; i < gp.size(); ++i)
-			if (gp[i] == '\\') gp[i] = '/';
-		// Strip trailing separator
-		while (!gp.empty() && (gp.lastChar() == '/' || gp.lastChar() == '\\'))
-			gp.deleteLastChar();
-		// Go up one directory (strip last component). If the game dir is a
-		// bare name (no slash, e.g. "game"), the sibling is the CWD.
-		Common::String::size_type pos = gp.rfind('/');
-		if (pos != Common::String::npos)
-			gp.erase(pos);
-		else
-			gp = ".";   // bare name → sibling is current directory
-		// Append hd
-		hdPath = gp + "/hd";
+		Common::Path parent = gameDataDir.getPath().getParent();
+		if (parent.empty())
+			parent = Common::Path(".");   // bare name → sibling is current directory
+		hdPath = parent.appendComponent("hd").toString('/');
 		warning("ScummEngine: HD path from game-dir sibling: %s", hdPath.c_str());
 	}
 	_hdAssetManager->setHDPath(hdPath);

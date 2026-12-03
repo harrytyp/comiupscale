@@ -40,6 +40,7 @@
 #include "scumm/smush/codec37.h"
 #include "scumm/smush/codec47.h"
 #include "scumm/smush/smush_font.h"
+#include "scumm/hd_path.h"
 #include "scumm/hd_video_player.h"
 #include "scumm/smush/smush_player.h"
 
@@ -1272,26 +1273,17 @@ void SmushPlayer::play(const char *filename, int32 speed, int32 offset, int32 st
 		warning("HD: kein Video fuer %s im Ordner videos/ - 8-Bit-Rueckfall", filename);
 	if (hdVorhanden) {
 		// Build path to MP4 — use hd_path config when available
-		Common::String mp4Path;
+		Common::Path mp4Path;
 		if (ConfMan.hasKey("hd_path", "comi")) {
-			mp4Path = ConfMan.get("hd_path", "comi");
+			mp4Path = hdPathFromString(ConfMan.get("hd_path", "comi"));
 		} else {
 			Common::FSNode gameDataDir(ConfMan.getPath("path"));
-			Common::String gp = gameDataDir.getPath().toString(Common::Path::kNativeSeparator);
-			for (uint i = 0; i < gp.size(); ++i)
-				if (gp[i] == '\\') gp[i] = '/';
-			while (!gp.empty() && (gp.lastChar() == '/' || gp.lastChar() == '\\'))
-				gp.deleteLastChar();
-			Common::String::size_type pos = gp.rfind('/');
-			if (pos != Common::String::npos)
-				gp.erase(pos);
-			else
-				gp = ".";   // blosser Name ("game") -> Schwesterverzeichnis ist das Arbeitsverzeichnis
-			mp4Path = gp + "/hd";
+			Common::Path parent = gameDataDir.getPath().getParent();
+			if (parent.empty())
+				parent = Common::Path(".");   // blosser Name ("game") -> Schwesterverzeichnis ist das Arbeitsverzeichnis
+			mp4Path = parent.appendComponent("hd");
 		}
-		if (mp4Path.lastChar() != '/' && mp4Path.lastChar() != '\\')
-			mp4Path += '/';
-		mp4Path += "videos/";
+		mp4Path = mp4Path.join("videos");
 
 		Common::String baseName = filename;
 		int dotPos = baseName.findLastOf('.');
@@ -1304,20 +1296,20 @@ void SmushPlayer::play(const char *filename, int32 speed, int32 offset, int32 st
 
 		// Try exact case first, then uppercase (for archive.org videos)
 		Common::String mp4Filename = baseName + ".mp4";
-		Common::FSNode mp4File(Common::Path(mp4Path + mp4Filename, Common::Path::kNativeSeparator));
+		Common::FSNode mp4File(mp4Path.appendComponent(mp4Filename));
 		if (!mp4File.exists()) {
 			Common::String upper = baseName;
 			upper.toUppercase();
 			mp4Filename = upper + ".mp4";
 		}
-		mp4Path += mp4Filename;
-		if (_hdVideo->open(mp4Path, 2880, 2160)) {
-			warning("HD video: playing %s at %dx%d", mp4Path.c_str(),
+		Common::Path fullMp4Path = mp4Path.appendComponent(mp4Filename);
+		if (_hdVideo->open(fullMp4Path.toString('/'), 2880, 2160)) {
+			warning("HD video: playing %s at %dx%d", fullMp4Path.toString('/').c_str(),
 				_hdVideo->getWidth(), _hdVideo->getHeight());
 			_hdVideoActive = true;
 			_hdFrameBuffer = (byte *)malloc(_hdVideo->getFrameSize());
 		} else {
-			warning("HD: Video %s laesst sich nicht starten (ffmpeg im PATH?), 8-Bit-Rueckfall", mp4Path.c_str());
+			warning("HD: Video %s laesst sich nicht starten (ffmpeg im PATH?), 8-Bit-Rueckfall", fullMp4Path.toString('/').c_str());
 			delete _hdVideo;
 			_hdVideo = nullptr;
 		}

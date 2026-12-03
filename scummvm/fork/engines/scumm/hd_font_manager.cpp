@@ -20,6 +20,7 @@
  */
 
 #include "scumm/hd_font_manager.h"
+#include "scumm/hd_path.h"
 #include "scumm/scumm.h"
 #include "common/config-manager.h"
 #include "common/debug.h"
@@ -78,26 +79,26 @@ bool HdFontManager::loadFontSheet(int fontSlot) {
 	if (_fonts[fontSlot].loaded)
 		return true;
 
-	Common::String path = _hdPath;
-	path += Common::String::format("/fonts/FONT%d.NUT_chars.png", fontSlot);
+	Common::String filename = Common::String::format("FONT%d.NUT_chars.png", fontSlot);
+	Common::Path path = hdPathFromString(_hdPath).join("fonts").appendComponent(filename);
 
-	Common::FSNode fileNode(Common::Path(path, Common::Path::kNativeSeparator));
+	Common::FSNode fileNode(path);
 	if (!fileNode.exists()) {
-		HD_TRACE(path, false);
-		debug(2, "HdFontManager: Font sheet not found: %s", path.c_str());
+		HD_TRACE(path.toString('/'), false);
+		debug(2, "HdFontManager: Font sheet not found: %s", path.toString('/').c_str());
 		return false;
 	}
-	HD_TRACE(path, true);
+	HD_TRACE(path.toString('/'), true);
 
 	Common::SeekableReadStream *stream = fileNode.createReadStream();
 	if (!stream) {
-		debug(2, "HdFontManager: Failed to open %s", path.c_str());
+		debug(2, "HdFontManager: Failed to open %s", path.toString('/').c_str());
 		return false;
 	}
 
 	Image::PNGDecoder png;
 	if (!png.loadStream(*stream)) {
-		debug(2, "HdFontManager: Failed to decode PNG: %s", path.c_str());
+		debug(2, "HdFontManager: Failed to decode PNG: %s", path.toString('/').c_str());
 		delete stream;
 		return false;
 	}
@@ -125,12 +126,9 @@ bool HdFontManager::loadFontSheet(int fontSlot) {
 }
 
 bool HdFontManager::init(const Common::String &hdPath) {
-	_hdPath = hdPath;
+	_hdPath = hdPathString(hdPath);
 	if (_hdPath.empty())
 		return false;
-
-	if (_hdPath.lastChar() == '/' || _hdPath.lastChar() == '\\')
-		_hdPath.deleteLastChar();
 
 	// Try to load at least one font sheet
 	int loadedCount = 0;

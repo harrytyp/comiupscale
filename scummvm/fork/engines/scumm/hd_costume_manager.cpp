@@ -22,7 +22,7 @@
 #define FORBIDDEN_SYMBOL_ALLOW_ALL
 
 #include "scumm/hd_batch_decode.h"
-#include "scumm/hd_asset_manager.h"
+#include "scumm/hd_path.h"
 #include "scumm/hd_costume_manager.h"
 #include "scumm/hd_fringe.h"
 #include "scumm/scumm.h"
@@ -68,11 +68,10 @@ HdCostumeManager::~HdCostumeManager() {
 }
 
 Common::String HdCostumeManager::buildCostumePath(int akosId, int akosSub, int frame) const {
-	Common::String path = _hdPath;
 	// Parameters: akosId=AKOS number, akosSub=LFLF owner
 	// Filename format: LFLF_XXXX_AKOS_XXXX_aframe_X.png → LFLF_{lflf}_AKOS_{akos}_{frame}.png
-	path += Common::String::format("/costumes/LFLF_%04d_AKOS_%04d_aframe_%d.png", akosSub, akosId, frame);
-	return path;
+	Common::String filename = Common::String::format("LFLF_%04d_AKOS_%04d_aframe_%d.png", akosSub, akosId, frame);
+	return hdPathFromString(_hdPath).join("costumes").appendComponent(filename).toString('/');
 }
 
 // Zaehler fuer die Perf-Messung (Backlog 11): wie oft ein Kostuembild aus dem
@@ -116,7 +115,7 @@ struct HdCelLoadDetail {
 // Bild laden und aufbereiten: PNG-Dekode, Umwandlung in RGBA8888, Randfarben-Heuristik,
 // Fransen. Reine Funktion auf einer lokalen Flaeche - dafuer im Vorlade-Thread benutzbar.
 static bool hdCelLoadImage(const Common::String &path, Graphics::Surface &surf, HdCelLoadDetail *detail) {
-	Common::FSNode fileNode(Common::Path(hdNativePath(path), Common::Path::kNativeSeparator));
+	Common::FSNode fileNode(hdPathFromString(path));
 	if (!fileNode.exists()) {
 		if (detail)
 			HD_TRACE(path, false);
@@ -292,18 +291,14 @@ void HdCostumeManager::hdCostumeStats(int &treffer, int &dekode) {
 }
 
 bool HdCostumeManager::init(const Common::String &hdPath) {
-	_hdPath = hdPath;
+	_hdPath = hdPathString(hdPath);
 	if (_hdPath.empty())
 		return false;
 
-	// Trim trailing separator
-	if (_hdPath.lastChar() == '/' || _hdPath.lastChar() == '\\')
-		_hdPath.deleteLastChar();
-
-	Common::String costumesDir = _hdPath + "/costumes";
-	Common::FSNode dirNode(Common::Path(hdNativePath(costumesDir), Common::Path::kNativeSeparator));
+	Common::Path costumesDir = hdPathFromString(_hdPath).join("costumes");
+	Common::FSNode dirNode(costumesDir);
 	if (!dirNode.exists() || !dirNode.isDirectory()) {
-		debug(1, "HdCostumeManager: costumes directory not found at %s, HD costumes disabled", costumesDir.c_str());
+		debug(1, "HdCostumeManager: costumes directory not found at %s, HD costumes disabled", costumesDir.toString('/').c_str());
 		_enabled = false;
 		return false;
 	}
@@ -348,7 +343,7 @@ bool HdCostumeManager::init(const Common::String &hdPath) {
 	}
 
 	_enabled = (count > 0);
-	debug(1, "HdCostumeManager: Registered %d HD costume frames from %s", count, costumesDir.c_str());
+	debug(1, "HdCostumeManager: Registered %d HD costume frames from %s", count, costumesDir.toString('/').c_str());
 	if (_enabled)
 		warning("hd_trace: HdCostumeManager: %d HD costume frames available", count);
 	return _enabled;

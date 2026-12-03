@@ -20,6 +20,7 @@
  */
 
 #include "scumm/hd_asset_manager.h"
+#include "scumm/hd_path.h"
 #include "scumm/scumm.h"
 #include "common/config-manager.h"
 #include "common/debug.h"
@@ -44,15 +45,14 @@ HDAssetManager::~HDAssetManager() {
 }
 
 void HDAssetManager::setHDPath(const Common::String &path) {
-	_hdPath = path;
-	// Trim trailing slash
-	if (!_hdPath.empty() && (_hdPath.lastChar() == '/' || _hdPath.lastChar() == '\\'))
-		_hdPath.deleteLastChar();
+	// Store the path in canonical form (only '/') so every later join keeps
+	// a single separator, regardless of what the user put in the config.
+	_hdPath = hdPathString(path);
 
 	debug(1, "HDAssetManager: HD path set to %s", _hdPath.c_str());
 
 	// Check if HD directory exists
-	Common::FSNode dir(Common::Path(hdNativePath(_hdPath), Common::Path::kNativeSeparator));
+	Common::FSNode dir(hdPathFromString(_hdPath));
 	if (!dir.exists() || !dir.isDirectory()) {
 		debug(1, "HDAssetManager: HD directory not found, HD mode disabled");
 		_hdPath.clear();
@@ -67,10 +67,10 @@ void HDAssetManager::setHDPath(const Common::String &path) {
 void HDAssetManager::scanBackgrounds() {
 	_bgFiles.clear();
 
-	Common::String bgDirPath = _hdPath + "/backgrounds";
-	Common::FSNode bgDir(Common::Path(hdNativePath(bgDirPath), Common::Path::kNativeSeparator));
+	Common::Path bgDirPath = hdPathFromString(_hdPath).join("backgrounds");
+	Common::FSNode bgDir(bgDirPath);
 	if (!bgDir.exists() || !bgDir.isDirectory()) {
-		debug(1, "HDAssetManager: No backgrounds/ subdirectory at %s", bgDirPath.c_str());
+		debug(1, "HDAssetManager: No backgrounds/ subdirectory at %s", bgDirPath.toString('/').c_str());
 		return;
 	}
 
@@ -89,13 +89,12 @@ void HDAssetManager::scanBackgrounds() {
 		// Extract room number from "ROOMNAME_..." or "bg_ROOM_..." pattern
 		int room = 0;
 		if (sscanf(name.c_str(), "%d", &room) == 1 || sscanf(name.c_str(), "bg_%d", &room) == 1) {
-			Common::String fullPath = bgDirPath + "/" + name;
-			_bgFiles[room] = fullPath;
+			_bgFiles[room] = bgDirPath.join(name).toString('/');
 			count++;
 		}
 	}
 
-	debug(1, "HDAssetManager: Scanned %d backgrounds from %s", count, bgDirPath.c_str());
+	debug(1, "HDAssetManager: Scanned %d backgrounds from %s", count, bgDirPath.toString('/').c_str());
 }
 
 bool HDAssetManager::hasBackground(int room) const {
@@ -115,7 +114,7 @@ bool HDAssetManager::loadBackground(int room, Graphics::Surface &surf) {
 	}
 
 	Common::String bgPath = _bgFiles[room];
-	Common::FSNode fileNode(Common::Path(hdNativePath(bgPath), Common::Path::kNativeSeparator));
+	Common::FSNode fileNode(hdPathFromString(bgPath));
 	if (!fileNode.exists()) {
 		HD_TRACE(bgPath, false);
 		return false;
