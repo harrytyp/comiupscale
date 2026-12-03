@@ -52,6 +52,12 @@ Consequences:
   the shipped pack used until the candidate pack is verified on all 982 object textures.
 - `scummvm.source`: build the fork or download a binary.
 
+## Requirements
+
+`requirements.txt` covers the base (numpy, pillow, typer, rich, pyfiglet, opencv). Mode `full` also
+needs the upscaler stack in `requirements-full.txt` (torch) and the model weights under `models/`.
+Mode `express` does not need either.
+
 ## What is still open
 
 Videos and music have no generation step; they are placed, not built. Whoever wants
