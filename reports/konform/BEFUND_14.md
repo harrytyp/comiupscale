@@ -1,16 +1,16 @@
 # Befund Issue #14 — Erster Asset-Auftritt ruckelt
 
-Status: Baseline gemessen (Raum 10). Fix folgt.
+Status: Baseline gemessen, Fix gebaut und A/B nachgemessen. Fix bleibt.
 
 ## Aufbau der Messung
 
-- `HDAssetManager::loadBackground`: loggt `hdperf: lade hintergrund room=… ms=… w=… h=… cache=kalt`.
-- `HdObjectManager::loadObject` / `getObjectSurface`: loggt `hdperf: lade objekt obj=… room=… state=… ms=… call=<Aufrufstelle> cache=kalt`.
-- `HdCostumeManager::loadCostume`: loggt `hdperf: lade kostuem akos=… frame=… ms=… call=<Aufrufstelle> cache=kalt`.
-- Frame-Zeit: `hdperf: bildzeit … max … ms …` (Fenster zu 30 Runden) plus `FRAME-TIMING: avg=… max=…`.
-- Raum-Eintritt: `hdperf: raumeintritt room=… bg=… davor=… vorladung=… rest=… erstes_bild=…`.
-- Die `hdperf`-Zeilen gehen ueber `hdPrintf` in `hd_state.log` im Arbeitsverzeichnis; die
-  normalen Engine-Ausgaben in die umgeleitete Logdatei.
+- `HDAssetManager::loadBackground`: `hdperf: lade hintergrund room=… ms=… cache=kalt`.
+- `HdObjectManager::loadObject` / `getObjectSurface`: `hdperf: lade objekt obj=… ms=… call=<Aufrufstelle> cache=kalt`.
+- `HdCostumeManager::loadCostume`: `hdperf: lade kostuem akos=… frame=… ms=… call=<Aufrufstelle> cache=kalt`.
+- Frame-Zeit: `hdperf: bildzeit … max … ms` und `FRAME-TIMING: avg=… max=…` (je 30 Runden).
+- Raumeintritt: `hdperf: raumeintritt room=… bg=… davor=… vorladung=… rest=… erstes_bild=…`.
+- `hdperf` geht ueber `hdPrintf` nach `hd_state.log` im Arbeitsverzeichnis; die uebrigen
+  Engine-Ausgaben in die umgeleitete Logdatei.
 
 ## Baseline Raum 10 (Kanonen-Szene, Skelett-Boote)
 
@@ -22,16 +22,15 @@ Rohdaten: `reports/konform/issue14/baseline_room10.log` (stdout) und
 
 ```
 F=0 hdperf: raumeintritt room=10 t0=1998 bg=92 ms davor=109 ms vorladung=708 ms rest=382 ms erstes_bild=1291 ms dekodes=13
+F=0 PREWARM: room 10 — 0 objects, 71 costume frames cached
 ```
 
 - Hintergrund Raum 10 kalt: `F=0 hdperf: lade hintergrund room=10 ms=92`.
-- Objekt `inventory-bg-object` kalt im Renderpfad: `F=0 … obj=114 room=3 state=0 ms=136 … call=render-raumobj`.
-- Vorladen beim Eintritt: 13 protokollierte Cels, Summe 162 ms; zusaetzlich stiller
-  Bereichsvorlauf (naechste 8 Bilder je Figur), Gesamtblock 708 ms.
+- Objekt `inventory-bg-object` kalt im Renderpfad:
+  `F=0 … obj=114 room=3 state=0 ms=136 … call=render-raumobj`.
+- Vorladen beim Eintritt: 13 protokollierte Cels (162 ms) plus stiller 8-Bild-Vorlauf.
 
 ### Erster kalter Asset-Auftritt im Renderpfad
-
-Der erste Bildaufbau nach dem Eintritt (Frame 1) dekodiert zwei Kostuem-Cels kalt:
 
 ```
 F=1 hdperf: lade kostuem akos=45 frame=5 ms=83 w=0 h=0 call=render cache=kalt
@@ -39,29 +38,16 @@ F=1 hdperf: lade kostuem akos=44 frame=16 ms=0 w=0 h=0 call=render cache=kalt
 F=1 hdperf: lade kostuem akos=35 frame=4 ms=36 w=0 h=0 call=render cache=kalt
 ```
 
-Kaltlast dieses Frames: **119 ms** (83 + 36 + 0).
-
-Die Animation laeuft danach weiter in neue, nicht vorgeladene Cels:
-
-```
-F=2  akos=35 frame=3 ms=37
-F=3  akos=35 frame=2 ms=37
-F=4  akos=35 frame=1 ms=36
-F=5  akos=35 frame=0 ms=36
-F=10 akos=45 frame=15 ms=76
-F=11 akos=45 frame=16 ms=77
-F=12 akos=45 frame=17 ms=81
-F=13 akos=45 frame=18 ms=112
-F=15 akos=45 frame=20 ms=123
-```
+Kaltlast von Frame 1: **119 ms** (83 + 36 + 0). Die Animation laeuft danach weiter in
+neue, nicht vorgeladene Cels (F=2..5 `akos=35 frame=3,2,1,0` je 36–37 ms; F=10..15
+`akos=45 frame=15..20` je 73–123 ms).
 
 Summe aller kalten Ladevorgaenge im Renderpfad F=1..F=29: **1818 ms in 59 Aufrufen**.
 
 ### Frame-Zeit: betroffener Frame gegen ruhige Frames
 
-`hdperf: bildzeit`/`FRAME-TIMING` fassen jeweils 30 Runden zusammen; der Maximalwert des
-ersten Fensters ist der betroffene Eintritts-/Erstbild-Frame, die spaeteren Fenster sind
-der eingeschwungene Zustand.
+Die `bildzeit`/`FRAME-TIMING`-Zeilen fassen 30 Runden zusammen; der Maximalwert des ersten
+Fensters ist der Eintritts-/Erstbild-Frame, die spaeteren Fenster sind steady state.
 
 | Fenster | bildzeit avg | bildzeit max | FRAME-TIMING avg | FRAME-TIMING max |
 |---|---:|---:|---:|---:|
@@ -80,31 +66,99 @@ der eingeschwungene Zustand.
 | F=390 | 292 ms | 394 ms | 247 ms | 349 ms |
 
 Der Eintrittsframe liegt mit 1184–1199 ms rund **3,3×** ueber dem steady-state-Maximum
-(325–428 ms). Der Grossteil davon ist der blockierende Raumeintritt (1291 ms erstes Bild);
-der Renderpfad-Nachlauf F=1..F=29 traegt weitere 1818 ms ueber die ersten 29 Bilder.
-
-### Zweiter Auftritt (warm)
-
-Wird nach dem Fix aus demselben Lauf nachgezogen (Raum 10 erneut betreten, Cache warm).
+(325–428 ms).
 
 ## Fix
 
-TBD
+Richtung: **Vorladen beim Raumeintritt** (nicht Dekode aus dem Renderpfad herausziehen).
+
+In `renderHDComposite` (Raum-Eintritts-Prewarm, `scummvm/fork/engines/scumm/gfx.cpp`) wurde
+der Vorlauf je sichtbarer Figur von `maxCel+1 … maxCel+8` auf ein Fenster
+`maxCel-8 … maxCel+48` erweitert. Der Satz laeuft ueber das bereits vorhandene,
+mehrfaedige `HdCostumeManager::preloadCostumeRange`/`hdPreloadCels` (4 Threads) und ist
+gedeckelt. Damit liegen die Cels der ersten Animationsrunde schon vor Frame 1 im Cache.
+
+Fuer die A/B-Messung laesst `HD_PF_ROOM_WINDOW=0` den alten 8-Bild-Vorlauf wieder aktiv;
+ohne die Variable gilt das neue Fenster (+48).
+
+Begruendung aus der Baseline: Frame 1 dekodiert `akos=45 frame=5` (83 ms) und
+`akos=35 frame=4` (36 ms) kalt. Beide liegen ausserhalb des alten 8-Bild-Fensters:
+`akos=45` springt von Cel 6 auf 5 (rueckwaerts), `akos=35` von 5 auf 4 (rueckwaerts).
 
 ## Vorher/Nachher
 
-TBD
+A/B mit **derselben Binärdatei** direkt hintereinander (die Maschine war waehrend der
+Messung durch andere Lanes stark belastet; deshalb der gleiche-Binary-A/B statt
+Zeitvergleich mit dem alten Baseline-Lauf):
+
+| Messgroesse | Vorher (`HD_PF_ROOM_WINDOW=0`) | Nachher (+48) |
+|---|---:|---:|
+| Kalte Renderlast Frame 1 | **142 ms** (102 + 40 + 0) | **0 ms** |
+| Kalte Renderlast F=1..29 | **3244 ms / 64 Aufrufe** | **223 ms / 26 Aufrufe** |
+| Kostuem-Dekodes seit Start (Ende) | **77** | **39** |
+| bildzeit steady mean (F=60..390) | 423 ms | 403 ms |
+| bildzeit steady max mean (F=60..390) | 746 ms | 736 ms |
+| Eintritt `vorladung` | 882 ms | 3179 ms |
+| Eintritt `erstes_bild` | 1575 ms | 4265 ms |
+| PREWARM-Cels | 71 | 277 |
+
+- Der betroffene Frame (F=1) verliert seine komplette kalte Dekodelast (142 → 0 ms).
+- Die steady-state-Zeit wird nicht schlechter (im verrauschten A/B sogar leicht besser).
+- **Preis:** der blockierende Raumeintritt wird laenger (708 ms Baseline-Vorlauf bzw.
+  882 ms im A/B gegen 3179 ms mit +48). Das ist der bewusste Tausch: die Dekodezeit wandert
+  vom ersten sichtbaren Frame in den ohnehin blockierenden Eintritt mit Sanduhr.
+  Wer den Eintritt kuerzer will, kann `HD_PF_ROOM_WINDOW` kleiner setzen (dann bleiben
+  spaetere Animationsbilder kalt); der Default ist bewusst auf die erste Runde ausgelegt.
+
+### Zweiter Auftritt (warm)
+
+Beide Laeufe zeigen denselben Effekt im selben Lauf: nach der ersten Runde ist der
+Dekodezaehler eingefroren, waehrend die Treffer weiter steigen.
+
+```
+vorher: F=29 treffer=777  dekode=77   …   F=389 treffer=8818 dekode=77
+nachher: F=29 treffer=773 dekode=39   …   F=389 treffer=8858 dekode=39
+```
+
+D.h. die 360 folgenden Bilder mit zusammen ~8000 Kostuem-Zugriffen kosten **0 Dekodes
+(0 ms)**. Konkret: `akos=45 frame=5` ist im Vorher-Lauf bei F=1 mit 102 ms kalt geladen;
+im Nachher-Lauf erzeugt derselbe Frame keine `lade`-Zeile mehr, weil ihn der Eintritts-
+Prewarm bereits im Cache hat (warm, ~0 ms).
 
 ## Nachrechnen
 
 ```
 cd /opt/data/local/comi-hd-repo
-# Raumeintritt und Bildzeiten
-grep -nE "hdperf: raumeintritt|hdperf: bildzeit|FRAME-TIMING" reports/konform/issue14/baseline_room10.hd_state.log
-# Erster kalter Renderpfad-Frame (F=1)
-grep -E "^F=1 .*hdperf: lade (kostuem|objekt)" reports/konform/issue14/baseline_room10.hd_state.log
-# Summe der kalten Renderpfad-Ladungen F=1..F=29
-grep -E "hdperf: lade (kostuem|objekt)" reports/konform/issue14/baseline_room10.hd_state.log \
+
+# Baseline: Raumeintritt und Bildzeiten
+grep -nE "hdperf: raumeintritt|hdperf: bildzeit|FRAME-TIMING" \
+  reports/konform/issue14/baseline_room10.hd_state.log
+
+# Baseline: erster kalter Renderpfad-Frame (F=1)
+grep -E "^F=1 .*hdperf: lade (kostuem|objekt)" \
+  reports/konform/issue14/baseline_room10.hd_state.log
+
+# Kalte Renderlast F=1..29 (Vorher/Nachher austauschen)
+grep -E "hdperf: lade (kostuem|objekt)" \
+  reports/konform/issue14/ab_vorher_room10.hd_state.log \
   | sed -E 's/^F=([0-9]+).*ms=([0-9]+).*call=([a-zA-Z-]+).*/\1 \2 \3/' \
   | awk '$1>=1 && $1<30 && $3!="prewarm-raum" {s+=$2;n++} END{printf "n=%d sum_ms=%d\n",n,s}'
+
+# Steady-state-Mittel F=60..390 (Vorher/Nachher austauschen)
+grep "hdperf: bildzeit" reports/konform/issue14/ab_vorher_room10.hd_state.log \
+  | grep -vE "F=(30|390)" \
+  | sed -E 's/.*bildzeit ([0-9]+) ms.*max ([0-9]+) ms.*/\1 \2/' \
+  | awk '{s+=$1;m+=$2;n++} END{printf "avg_mean=%.0f max_mean=%.0f n=%d\n",s/n,m/n,n}'
+
+# Warm-Nachweis
+grep "kostuemzugriffe" reports/konform/issue14/ab_nachher_room10.hd_state.log | head -1
+grep "kostuemzugriffe" reports/konform/issue14/ab_nachher_room10.hd_state.log | tail -1
 ```
+
+Logdateien:
+
+- `reports/konform/issue14/baseline_room10.log`, `baseline_room10.hd_state.log` — Baseline (alter Stand).
+- `reports/konform/issue14/ab_vorher_room10.{log,hd_state.log}` — A/B vorher (`HD_PF_ROOM_WINDOW=0`).
+- `reports/konform/issue14/ab_nachher_room10.{log,hd_state.log}` — A/B nachher (Default +48).
+- `reports/konform/issue14/after_room10.{log,hd_state.log}` — erster Nachher-Lauf (Default +48).
+- `reports/konform/issue14/hd_state_vorlauf_20261203.log` — vorgefundener Zustand vor der Messung.

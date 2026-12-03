@@ -2750,7 +2750,24 @@ int step2_fgPixels = 0;
 						         a->_costume, n, (int)((hdUsNow() - pfT0) / 1000), pfEntryAsync);
 						prewarmCostumes += n;
 					} else {
-						prewarmCostumes += _hdCostumeManager->preloadCostumeRange(a->_costume, maxCel + 1, maxCel + 8);
+						// Issue #14: statt nur der naechsten 8 Bilder den ganzen
+						// Animationsausschnitt um das aktuelle Cel vorbereiten (8 zurueck,
+						// 48 voraus, gedeckelt). Der Satz laeuft mehrfaeddig ueber
+						// hdPreloadCels; damit dekodiert die erste Animationsrunde nicht
+						// mehr im Renderpfad. Vorher ruckelte Raum 10 bei F=1 mit 119 ms
+						// kalter Cels (akos=45 frame=5 83 ms, akos=35 frame=4 36 ms),
+						// weil diese Bilder knapp ausserhalb des 8-Bild-Vorlaufs lagen.
+						// HD_PF_ROOM_WINDOW=0 stellt fuer die A/B-Messung den alten
+						// 8-Bild-Vorlauf wieder her.
+						const char *pwEnv = getenv("HD_PF_ROOM_WINDOW");
+						const int pwVoraus = pwEnv ? atoi(pwEnv) : 48;
+						if (pwVoraus <= 0) {
+							prewarmCostumes += _hdCostumeManager->preloadCostumeRange(a->_costume, maxCel + 1, maxCel + 8);
+						} else {
+							const int pwFrom = MAX(0, maxCel - 8);
+							const int pwTo = maxCel + pwVoraus;
+							prewarmCostumes += _hdCostumeManager->preloadCostumeRange(a->_costume, pwFrom, pwTo);
+						}
 					}
 				}
 			}
