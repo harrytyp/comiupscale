@@ -46,6 +46,32 @@ case "$BUILD_TARGET" in
     windows) TARGET_LABEL="Windows" ;;
 esac
 
+# macOS-Toolchain: Apple clang (17 und auch LLVM 19) deutet
+#   Common::FSNode a(Common::Path(namedFiles[it->_key]));
+# in engines/scumm/hd_asset_manager.cpp als Funktionsdeklaration (Most Vexing Parse) und
+# bricht mit "member reference base type ... is not a structure or union" ab. Der Quellcode
+# in engines/ darf in diesem Auftrag nicht geaendert werden. Die macOS-Runner bringen
+# Homebrew-GCC mit, das die Zeile als Variable akzeptiert. Deshalb hier bewusst GCC waehlen
+# und bei fehlendem GCC klar abbrechen, statt wieder still mit clang zu scheitern.
+if [ "$BUILD_TARGET" = "macos" ]; then
+    MAC_GCC=""
+    for cand in gcc-15 gcc-14 gcc-13; do
+        version="${cand#gcc-}"
+        if command -v "$cand" >/dev/null 2>&1 && command -v "g++-$version" >/dev/null 2>&1; then
+            MAC_GCC="$cand"
+            break
+        fi
+    done
+    if [ -z "$MAC_GCC" ]; then
+        err "Kein Homebrew-GCC (gcc-13/14/15) gefunden."
+        err "Apple clang scheitert an engines/scumm/hd_asset_manager.cpp:114 (Most Vexing Parse)."
+        exit 1
+    fi
+    export CC="$MAC_GCC"
+    export CXX="g++-${MAC_GCC#gcc-}"
+    info "macOS-Toolchain: $CC / $CXX (Apple clang lehnt hd_asset_manager.cpp:114 ab)"
+fi
+
 # Check if already built and up to date
 if [ "$BUILD_TARGET" = "windows" ]; then
     SCUMMVM_LINUX="$BUILD_DIR/out/scummvm.exe"
@@ -201,7 +227,13 @@ else
 fi
 
 if [ "$NEED_CONFIGURE" = 1 ]; then
-    rm -f config.mk config.h config.log Makefile
+    # Unter MSYS2 wird im Quellbaum gebaut; dort ist Makefile die eingecheckte Datei und
+    # darf nicht geloescht werden. Nur out-of-tree (Linux/macOS) erzeugt configure sie neu.
+    if [ "$BUILD_TARGET" = "windows" ]; then
+        rm -f config.mk config.h config.log
+    else
+        rm -f config.mk config.h config.log Makefile
+    fi
     configure_scummvm
 else
     info "Already configured for $TARGET_LABEL — reusing config.mk"

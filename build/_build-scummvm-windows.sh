@@ -145,9 +145,20 @@ MAKE_WINDRES=()
 if [ "$(uname -s)" = "Darwin" ]; then
     MAKE_WINDRES=("WINDRES=$LLVM_TOOLCHAIN/x86_64-w64-mingw32-windres --preprocessor=$LLVM_TOOLCHAIN/x86_64-w64-mingw32-gcc --preprocessor-arg=-E")
 fi
+report_make_errors() {
+    local log="$1"
+    local hits
+    hits="$(grep -nE 'error:|Error|fatal error:|undefined reference|collect2:|ld: ' "$log" || true)"
+    err "make failed — Fehlerzeilen aus $log:"
+    if [ -n "$hits" ]; then
+        printf '%s\n' "$hits" | tail -80
+    else
+        warn "Keine Zeile mit error:/Error gefunden; letzte 40 Zeilen zur Orientierung:"
+        tail -40 "$log"
+    fi
+}
 if ! make -j$(ncores) "${MAKE_WINDRES[@]}" > "$FORK_DIR/build-windows/make.log" 2>&1; then
-    err "make failed — last lines of build-windows/make.log:"
-    tail -40 "$FORK_DIR/build-windows/make.log"
+    report_make_errors "$FORK_DIR/build-windows/make.log"
     exit 1
 fi
 tail -5 "$FORK_DIR/build-windows/make.log"
