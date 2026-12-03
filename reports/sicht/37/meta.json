@@ -1,0 +1,25 @@
+{
+  "issue": 37,
+  "title": "Inventar wird mit sichtbarem Fehler gezeichnet, solange es offen ist",
+  "room": 9,
+  "stand": "fix/lane-a, Build 2026-12-03 09:53 UTC, Produktionspack scummvm/fork/hd",
+  "findings": [
+    "Raumwahl aus dem Screenshot in #32: Der sichtbare Streifen unter dem Inventarbrett ist Raum 9 (bg_0009, mittlere Abweichung 5,48 gegen den naechstbesten Raum 16,97). Das Inventarbrett selbst entspricht in diesem Screenshot bereits der HD-Datei 0003_inventory-bg-object_0000.png (Median-Abweichung 2,0).",
+    "Kandidat 1 belegt: Wird das Inventarbrett sichtbar, ohne dass die bisherige Erkennung inventoryActive greift (Sprungraeume 25/77/82), verwarf Schritt 2.5 die HD-Textur (Raum 25: CULL obj=114 visible=224576 invActive=0; Raum 77: visible=298816 invActive=0). Sichtbar war das Brett nur als 8-Bit-Ebene aus Schritt 2.6b (Raum 25: ui-overlay pixels=67928).",
+    "Messung vor dem Fix, Raum 25, Stufendump 4_kostueme: Brettflaeche gegen HD-Textur mittlere Abweichung 111,3, Median 121,0, 92,1 % der deckenden Brettpunkte ueber 40.",
+    "Kandidat 2 fuer den gemeldeten Screenshot nicht belegt: Kein HD-Raumobjekt aus Raum 9 liegt deckend ueber dem Brett. Beste Treffer: Hook 0,542 (am oberen Rand), Ramrod-Objekt 0,503, Kanonentuergriff 0,294; das Inventarsymbol Ramrod erreicht dagegen 0,910 an seiner regulaeren Position.",
+    "Fix: Objekt 114 wird in Schritt 2.5 nicht mehr frueh gezeichnet, sondern als HD-Textur gemerkt, wenn mehr als ein Viertel seiner Flaeche im 8-Bit-Bild sichtbar ist. Neuer Schritt 2.6c komponiert sie nach Raumobjekten, Kostuemen und 8-Bit-UI (vor Schrift und Inventarsymbolen) deckend bei (0,0).",
+    "Messung nach dem Fix, Raum 25: step2.6c inv-board pos=(0,0) surf=2560x1888 drawn=4137910; Stufendump 4_kostueme jetzt 0,0 mittlere Abweichung/Median 0,0 gegen die HD-Textur. Sauberer Endframe h00000: 1,8 mittlere Abweichung, Median 0,2.",
+    "Die automatische Sichtpruefung meldet eine niedrige Korrelation (0,144), weil der 8-Bit-Lauf 640x480 und der HD-Lauf 1600x1200 ohne Fenstermanager unterschiedlich skaliert; die Einzelbilder zeigen denselben Raum 9. Die belastbaren Vorher/Nachher-Zahlen stammen aus den Stufendumps, nicht aus dieser Korrelation."
+  ],
+  "questions": [
+    {
+      "text": "Ist der Fehler mit dem HD-Inventarbrett, das jetzt nach Raum und UI deckend oben liegt, behoben – oder zeigt dein Screenshot aus #32 einen anderen Zustand (z. B. einzelne 8-Bit-Symbole)?",
+      "options": [
+        "a) Ja, das HD-Brett soll immer spaet ueber Raum und UI liegen; Fix so behalten.",
+        "b) Nein, im Screenshot sind einzelne Inventarsymbole/8-Bit-Reste das Problem; dort weiter messen.",
+        "c) Nur den Sprunglauf-Sonderfall beheben, das normale Inventar aber unveraendert lassen."
+      ]
+    }
+  ]
+}
