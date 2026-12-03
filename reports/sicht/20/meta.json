@@ -1,0 +1,24 @@
+{
+  "issue": 20,
+  "title": "Erster Scrollraum (Strand) rendert alles zu gross",
+  "room": 33,
+  "stand": "fix/lane-c20 auf cd1a9e53: bg/room = 4800/1200 = 4, HD-Komposit 2560x1920; Fehler nicht reproduzierbar",
+  "findings": [
+    "Raum 33 (danjrbch, Danger Beach) ist der scrollende Strand: Quellflaeche 1200x480, HD-Hintergrund 0033_danjrbch.png 4800x1920 = exakt 4x.",
+    "Der Lader meldet 'HD: loaded bg for room 33 (4800x1920) scale=4 (room 1200x480)' und hdgeom 'scale=4 bg=4800x1920 room=1200x480 comp=2560x1920 xstart=0'. Die erwartete HD-Breite (1200*4=4800) ist identisch mit der benutzten; das Komposit ist 640*4=2560, nicht 8x/16x.",
+    "Die alte Formel vor a969258c ('_hdScale = bg.w / _screenWidth') ergab fuer Raum 33 4800/640 = 7 und erzeugte das im Issue beschriebene 'zu gross'. Aktuell steht an room.cpp:403 bg/room.",
+    "Gleicher Frame, gleiche Kamera (room33_ist Frame 00002): HD-Komposit 1280x960 gegen 8-Bit 640x480, Korrelation 0.903, MAD 5.07, Abweichung>25 = 8.20 %.",
+    "Gegenprobe Raum 44 (armsdlr, Strand mit Kanone, 952x480): scale=4, bg=3808x1920, Paar-Korrelation 0.873, MAD 14.89. Auch dort kein doppelter Massstab.",
+    "Ein Code-Fix ist nicht noetig; die Ursache wurde bereits in a969258c behoben."
+  ],
+  "questions": [
+    {
+      "text": "Raum 33/44 rendern auf cd1a9e53 mit Massstab 4 (4800/1200 bzw. 3808/952) und Korrelation 0.90/0.87 zur 8-Bit-Vorlage. Soll Issue #20 damit als bereits behoben geschlossen werden?",
+      "options": [
+        "Ja, als behoben schliessen: Massstab 4 ist belegt, die alte bg/screen-Formel ist ersetzt.",
+        "Nein, vorher noch einen echten Spielverlauf vom Intro bis zum Strand aufnehmen (nicht nur HD_JUMP_ROOM), um den Raumeintritt im Kontext zu bestaetigen.",
+        "Nein, zuerst Raum 33 und 44 zusaetzlich mit bewegter Kamera (mehrere xstart-Werte) messen, nicht nur am Raumeintritt."
+      ]
+    }
+  ]
+}
