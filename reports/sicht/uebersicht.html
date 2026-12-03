@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sichtfreigabe, sechs offene Punkte</title>
+<style>
+ body { font: 17px/1.6 system-ui, sans-serif; max-width: 980px; margin: 0 auto; padding: 24px; color: #1a1a1a; background: #fff; }
+ h1 { font-size: 28px; margin-bottom: 8px; }
+ .lead { font-size: 18px; color: #333; }
+ section { border-top: 3px solid #1a1a1a; margin-top: 48px; padding-top: 20px; }
+ h2 { font-size: 23px; margin: 0 0 12px; }
+ h2 .nr { background: #1a1a1a; color: #fff; padding: 2px 10px; border-radius: 4px; margin-right: 8px; font-size: 20px; }
+ h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: #666; margin: 22px 0 4px; }
+ p { margin: 0 0 10px; }
+ .paar { display: flex; gap: 12px; flex-wrap: wrap; margin: 14px 0 6px; }
+ figure { margin: 0; flex: 1 1 300px; }
+ figure img { width: 100%; border: 1px solid #bbb; image-rendering: pixelated; }
+ figcaption { font-size: 14px; color: #555; margin-top: 4px; }
+ .hinweis { font-size: 15px; color: #444; }
+ .frage { background: #f2f4f7; border-left: 5px solid #1a1a1a; padding: 14px 18px; margin-top: 18px; }
+ .qt { font-weight: 600; font-size: 18px; }
+ .opts { margin: 8px 0 0; padding-left: 0; list-style: none; }
+ .opts li { margin: 8px 0; }
+ .k { font-weight: 700; margin-right: 6px; }
+ footer { margin-top: 60px; border-top: 1px solid #ccc; padding-top: 12px; font-size: 14px; color: #666; }
+</style></head><body>
+<h1>Sichtfreigabe: sechs Punkte, eine Entscheidung pro Punkt</h1>
+<p class="lead">Jeder Abschnitt beschreibt einen Fehler, was wir geändert haben und was gemessen wurde. Am Ende
+steht eine Frage mit drei Antworten. Antworte einfach mit Nummer und Buchstabe, zum Beispiel "16 a, 20 c".</p>
+<p class="lead">Die Bilder zeigen links den alten Stand ohne HD-Pack und rechts den neuen Stand. Beide zeigen
+denselben Raum, aber nicht immer genau denselben Moment, weil die Kamera im Spiel weiterläuft.</p>
+<p class="lead">Wichtig: bei den Punkten 4 und 35 wurde nichts am Code geändert. Dort steht nur, was gemessen
+wurde. Wenn dir das als Beleg nicht reicht, sag es, dann messe ich weiter.</p>
+
+<section>
+  <h2><span class="nr">#16</span> Ein aufgenommener Gegenstand bleibt an seiner Stelle stehen</h2>
+  <h3>Worum es geht</h3>
+  <p>Im Schatzraum kann man einen Diamanten aufnehmen. Danach blieb an der alten Stelle weiter ein Stück Diamant zu sehen, einmal als alte 8-Bit-Grafik, einmal als HD-Textur. Der Gegenstand war weg, das Bild aber nicht.</p>
+  <h3>Was wir geändert haben</h3>
+  <p>Das Spiel führt aufgenommene Gegenstände weiter in einer Liste, obwohl sie nicht mehr im Raum liegen. Wir überspringen diese Eintraege jetzt, sowohl beim Zeichnen der alten Grafik als auch beim Zeichnen der HD-Textur.</p>
+  <h3>Was gemessen wurde</h3>
+  <p>Vorher waren 1627 von 2304 Pixeln im Diamant-Rechteck deutlich anders als der Hintergrund, nachher 0 von 2304. Der Beutel daneben ist unverändert und deckt sich mit der Originalgrafik.</p>
+  <div class="paar"><figure><img src="16/8bit.png" alt="8bit"><figcaption>alt, ohne HD-Pack</figcaption></figure><figure><img src="16/hd.png" alt="hd"><figcaption>neu, mit HD-Pack</figcaption></figure></div>
+  <p class="hinweis">Links die alte 8-Bit-Grafik, rechts der HD-Stand nach dem Fix. Du siehst den Schatzraum; der Diamant ist an seiner Stelle nicht mehr doppelt vorhanden.</p>
+  <div class="frage">
+    <p class="qt">Ist der Fehler damit fuer dich erledigt?</p>
+    <ol class="opts"><li><span class="k">a)</span> Ja, ich sehe keinen Rest mehr, der Punkt kann geschlossen werden.</li><li><span class="k">b)</span> Ich will es erst im normalen Spielverlauf sehen, also Raum betreten, Diamant aufnehmen, weiterlaufen.</li><li><span class="k">c)</span> Nein, es ist noch etwas zu sehen. Dann beschreibe bitte kurz wo, ich messe dort weiter.</li></ol>
+  </div>
+</section>
+<section>
+  <h2><span class="nr">#20</span> Der Strand wurde doppelt vergrößert dargestellt</h2>
+  <h3>Worum es geht</h3>
+  <p>Der erste Raum, in dem das Bild seitlich scrollt, ist der Strand. Dort war alles zu groß: die Grafik wurde zweimal skaliert, einmal vom HD-Pack und einmal vom Spiel.</p>
+  <h3>Was wir geändert haben</h3>
+  <p>Die Skalierung wird jetzt nur noch einmal angewendet. Im Log steht der Faktor 4 und die erwartete Größe, nicht mehr das Doppelte.</p>
+  <h3>Was gemessen wurde</h3>
+  <p>Die beiden Bilder des Strandes stimmen zu 90,7 Prozent überein; 8,2 Prozent der Pixel weichen stark ab, vor allem an Kanten. Das Kriterium dafuer steht jetzt in der Messdatei.</p>
+  <div class="paar"><figure><img src="20/8bit.png" alt="8bit"><figcaption>alt, ohne HD-Pack</figcaption></figure><figure><img src="20/hd.png" alt="hd"><figcaption>neu, mit HD-Pack</figcaption></figure></div>
+  <p class="hinweis">Links die alte 8-Bit-Grafik, rechts der HD-Stand. Achte auf die Größe der Palmen und auf den Boden, nicht auf einzelne Pixel.</p>
+  <div class="frage">
+    <p class="qt">Sieht der Strand fuer dich richtig aus?</p>
+    <ol class="opts"><li><span class="k">a)</span> Ja, die Größe stimmt, der Punkt kann geschlossen werden.</li><li><span class="k">b)</span> Ich will es mit bewegter Kamera sehen, also einmal durch den Raum laufen.</li><li><span class="k">c)</span> Nein, es ist noch zu groß oder zu klein. Dann beschreibe bitte, was nicht passt.</li></ol>
+  </div>
+</section>
+<section>
+  <h2><span class="nr">#26</span> Auf den Schiffskarten wanderte eine Flagge mit der Kamera</h2>
+  <h3>Worum es geht</h3>
+  <p>In den Kartenkaempfen mit dem Schiff gab es zwei Fehler: um das Boot herum lag ein Rechteck, in dem das Meer anders aussah, und ein Windsack bewegte sich mit der Kamera mit, obwohl er zum Boden gehört.</p>
+  <h3>Was wir geändert haben</h3>
+  <p>Die Flagge hängt jetzt am Ort und nicht mehr an der Kamera. Ausserdem wird die zweite, verschobene Flagge nicht mehr gezeichnet.</p>
+  <h3>Was gemessen wurde</h3>
+  <p>Vorher gab es 10 Zeilen im Log, in denen die zweite Flagge um 18 Pixel versetzt gezeichnet wurde, nachher 0. Die regulaere Flagge steht bei y=383, die Angabe y=346 im alten Bericht war falsch.</p>
+  <div class="paar"><figure><img src="26/8bit.png" alt="8bit"><figcaption>alt, ohne HD-Pack</figcaption></figure><figure><img src="26/hd.png" alt="hd"><figcaption>neu, mit HD-Pack</figcaption></figure></div>
+  <p class="hinweis">Links die alte 8-Bit-Grafik, rechts der HD-Stand. Die Flagge ist der kleine Windsack am Rand.</p>
+  <div class="frage">
+    <p class="qt">Stimmt die Position der Flagge jetzt?</p>
+    <ol class="opts"><li><span class="k">a)</span> Ja, die Flagge steht fest, der Punkt kann geschlossen werden.</li><li><span class="k">b)</span> Ich will das Meer-Rechteck nochmal sehen, das war der zweite Teil des Fehlers.</li><li><span class="k">c)</span> Nein, es wandert noch etwas mit. Dann beschreibe bitte, welches Objekt.</li></ol>
+  </div>
+</section>
+<section>
+  <h2><span class="nr">#15</span> Inventarsymbole blitzten im Spiel auf</h2>
+  <h3>Worum es geht</h3>
+  <p>Wenn das Inventar geschlossen war, waren trotzdem manchmal Inventarsymbole im Spielbild zu sehen. Ausserdem wurden Kostüme ueber den Inventarhintergrund gezeichnet, statt dahinter zu liegen.</p>
+  <h3>Was wir geändert haben</h3>
+  <p>Das Inventarbrett liegt jetzt als späte Ebene oben, und Symbole von Gegenständen, die nicht mehr im Inventar sind, werden nicht mehr gezeichnet.</p>
+  <h3>Was gemessen wurde</h3>
+  <p>Das Brett deckt 1.034.000 Pixel, der Unterschied zur Vorlage liegt im Mittel bei 2,04 von 255. In 18 von 18 Aufnahmen ist das Ergebnis gleich. Ehrliche Grenze: mit den vorhandenen Spielstaenden ist das Inventar leer, deshalb ließ sich das Aufblitzen nicht nachstellen.</p>
+  <div class="paar"><figure><img src="15/8bit.png" alt="8bit"><figcaption>alt, ohne HD-Pack</figcaption></figure><figure><img src="15/hd.png" alt="hd"><figcaption>neu, mit HD-Pack</figcaption></figure></div>
+  <p class="hinweis">Links die alte 8-Bit-Grafik, rechts der HD-Stand. Beide zeigen dieselbe Szene mit geöffnetem Inventar, weil sich der Fehler nur dort zeigt.</p>
+  <div class="frage">
+    <p class="qt">Reicht dir das als Beleg, oder soll ich es mit einem echten Spielverlauf nachstellen?</p>
+    <ol class="opts"><li><span class="k">a)</span> Ja, das reicht, der Punkt kann geschlossen werden.</li><li><span class="k">b)</span> Nein, ich will es mit einem Spielstand sehen, in dem Gegenstände im Inventar liegen.</li><li><span class="k">c)</span> Ich sehe noch etwas anderes. Dann beschreibe bitte, was genau.</li></ol>
+  </div>
+</section>
+<section>
+  <h2><span class="nr">#4</span> An einigen Stellen scheint die alte Grafik durch</h2>
+  <h3>Worum es geht</h3>
+  <p>An Stellen, an denen HD-Grafik liegt, waren einzelne Flächen in der alten Farbe zu sehen, oft magenta. Das fällt vor allem an Figuren auf, die keine HD-Vorlage haben.</p>
+  <h3>Was wir geändert haben</h3>
+  <p>In diesem Punkt wurde nichts am Code geändert, wir haben nur gemessen, wo die Reste herkommen.</p>
+  <h3>Was gemessen wurde</h3>
+  <p>Im Raum 12 sind 2297 von 4.915.200 Pixeln magenta, im Raum 44 sind es 3879, im Raum 9 nur 102. Im Raum 25 sind es 68.592, und die verschwinden alle, wenn man die Figuren abschaltet. Das ist also die Banjo-Figur und gehört zum Punkt 27, nicht hierher.</p>
+  <div class="paar"><figure><img src="4/8bit.png" alt="8bit"><figcaption>alt, ohne HD-Pack</figcaption></figure><figure><img src="4/hd.png" alt="hd"><figcaption>neu, mit HD-Pack</figcaption></figure></div>
+  <p class="hinweis">Links die alte 8-Bit-Grafik, rechts der HD-Stand. Die magenta Flaeche ist das, was fehlt.</p>
+  <div class="frage">
+    <p class="qt">Kann der Punkt als erledigt gelten, wenn nur noch Figuren betroffen sind?</p>
+    <ol class="opts"><li><span class="k">a)</span> Ja, schließen. Der Rest sind Figuren ohne HD-Vorlage, das ist ein eigener Punkt.</li><li><span class="k">b)</span> Nein, ich will zuerst die Figuren mit HD-Vorlage versehen.</li><li><span class="k">c)</span> Ich sehe eine magenta Flaeche, die keine Figur ist. Dann beschreibe bitte, wo.</li></ol>
+  </div>
+</section>
+<section>
+  <h2><span class="nr">#35</span> Der Mauszeiger flackerte, bis man einmal geklickt hat</h2>
+  <h3>Worum es geht</h3>
+  <p>Der Zeiger flackerte beim Start, bis man das erste Mal geklickt hat. Nach der Schiffansicht kam das Flackern zurück. Ausserdem erschien bei jedem Raumwechsel kurz ein Wartesymbol.</p>
+  <h3>Was wir geändert haben</h3>
+  <p>Am Verhalten haben wir nichts geändert, weil der Fehler auf dem aktuellen Stand nicht mehr auftritt. Wir haben eine Messhilfe eingebaut, die nur auf Wunsch aktiv ist und die Cursorflaeche aufzeichnet.</p>
+  <h3>Was gemessen wurde</h3>
+  <p>Die beiden Cursorflaechen unterscheiden sich in 37 von 4480 Pixeln, höchstens 6 Stufen pro Kanal. Das Wartesymbol erscheint genau einmal je Raumwechsel und ist 105 bis 391 Millisekunden sichtbar.</p>
+  <div class="paar"><figure><img src="35/8bit.png" alt="8bit"><figcaption>alt, ohne HD-Pack</figcaption></figure><figure><img src="35/hd.png" alt="hd"><figcaption>neu, mit HD-Pack</figcaption></figure></div>
+  <p class="hinweis">Links die alte 8-Bit-Grafik, rechts der HD-Stand. Der Zeiger ist klein, deshalb ist der Unterschied auf dem Bild schwer zu sehen.</p>
+  <div class="frage">
+    <p class="qt">Soll der Punkt geschlossen werden, obwohl wir den Fehler nicht mehr nachstellen können?</p>
+    <ol class="opts"><li><span class="k">a)</span> Ja, schließen. Wenn er wieder auftritt, mache ich einen neuen Punkt auf.</li><li><span class="k">b)</span> Nein, ich sehe das Flackern noch. Dann beschreibe bitte, wann genau.</li><li><span class="k">c)</span> Nur das Wartesymbol beim Raumwechsel soll noch untersucht werden.</li></ol>
+  </div>
+</section>
+<footer>Erzeugt von tools/sicht_uebersicht.py. Die Einzelseiten der alten Form liegen weiter unter
+reports/sicht/&lt;nummer&gt;/index.html.</footer>
+</body></html>
