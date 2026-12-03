@@ -111,8 +111,12 @@ void HDAssetManager::scanBackgrounds() {
 	for (Common::HashMap<int, Common::String>::iterator it = bgPrefixedFiles.begin();
 	     it != bgPrefixedFiles.end(); ++it) {
 		if (namedFiles.contains(it->_key)) {
-			Common::FSNode a(Common::Path(namedFiles[it->_key]));
-			Common::FSNode b(Common::Path(it->_value));
+			// Zwei Zeilen statt Inline-Konstruktion: clang parst "FSNode a(Path(x))"
+			// als Funktionsdeklaration (most vexing parse) und bricht dann bei a.exists().
+			const Common::Path pfadA(namedFiles[it->_key]);
+			const Common::Path pfadB(it->_value);
+			Common::FSNode a(pfadA);
+			Common::FSNode b(pfadB);
 			Common::SeekableReadStream *sa = a.exists() ? a.createReadStream() : nullptr;
 			Common::SeekableReadStream *sb = b.exists() ? b.createReadStream() : nullptr;
 			const bool differ = sa && sb && sa->size() != sb->size();
