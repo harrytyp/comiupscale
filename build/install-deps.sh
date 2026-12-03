@@ -89,12 +89,22 @@ if [ "$DRY" = 1 ]; then
   exit 0
 fi
 
-# sudo gibt es nicht ueberall: MSYS2 hat keins, und brew als root ist verboten. Also nur
+# sudo gibt es nicht ueberall: MSYS2 hat keine, und brew als root ist verboten. Also nur
 # voranstellen, wenn sudo existiert UND wir nicht schon root sind. brew laeuft nie mit sudo.
 SUDO=""
 if [ "$pm" != "brew" ] && [ "$(id -u)" != "0" ] && command -v sudo >/dev/null 2>&1; then
   SUDO="sudo"
 fi
+
+# Der Paketindex im Runner-Image ist aelter als der Spiegel. Ohne update zeigt apt auf
+# eine Version, die dort schon ersetzt wurde, und bricht mit "404 Not Found" ab (genau das
+# passierte auf ubuntu-22.04 mit libasound2-dev). Die Ausgabe bleibt sichtbar, damit ein
+# kuenftiger Ausfall des Spiegels im Log steht statt still zu verschwinden.
+if [ "$pm" = "apt" ]; then
+  echo "[INFO]  ${SUDO:+$SUDO }apt-get update"
+  ${SUDO:+$SUDO }apt-get update
+fi
+
 echo "[INFO]  ${SUDO:+$SUDO }$cmd"
 ${SUDO:+$SUDO }$cmd
 echo "[OK]    Abhaengigkeiten installiert. Jetzt: bash build/build-all.sh linux"
