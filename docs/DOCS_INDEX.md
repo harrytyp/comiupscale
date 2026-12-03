@@ -19,8 +19,11 @@ Each entry includes:
 
 Documents describing system architecture, engine modifications, and design decisions.
 
+**Binding rendering rules:** `docs/RENDER-RULES.md` — the rules the HD layer must follow, each with the file and line that enforce it. Check it before changing anything in the per-object or shadow path.
+
 | # | File | Purpose | Cross-links | Status |
 |---|------|---------|-------------|--------|
+| 0 | `docs/RENDER-RULES.md` | Rendering rules that are enforced in code (objects outside the room, shadow as darkening). | → `gfx.cpp` | **Active** |
 | 1 | `README.md` | **Project overview** — features, prerequisites, installation (Windows/Linux), HD comparison, changelog, acknowledgments, legal/disclaimer. Entry point for end users. | → `docs/STRUCTURE.md` → `docs/BUILD.md` | **Active** |
 | 2 | `docs/STRUCTURE.md` | **Repo structure & architecture** — one-repo layout, tracked vs untracked content, per-workstation build steps, patch regeneration. Describes the full `scummvm/fork/` tree with HD managers. | → `docs/REPO_STRUCTURE.md` → `README.md` | **Active** |
 | 3 | `docs/FORK_PLAN.md` | **ScummVM HD fork technical plan** — detailed architecture of `HDAssetManager`, coordinate scaling strategy (×4 via `_hdScale`), files to modify in `engines/scumm/`, `hd_manifest.json` format, build setup (MSYS2/MinGW), testing workflow, milestones, Happy-Ferret reference. | → `docs/HD_MANIFEST_SPEC.md` → `docs/BUILD.md` → `docs/TECHNICAL_REPORT.md` | **Active** |
