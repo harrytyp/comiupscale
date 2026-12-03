@@ -1915,7 +1915,7 @@ void ScummEngine::renderHDComposite() {
 	// (xstart 344) waren das 296 statt 640 Spalten: links stand die 8-Bit-Buehne, rechts
 	// reiner HD-Hintergrund, und das Banjo wurde an der Naht zerschnitten (#27). Gemessen
 	// vor dem Fix: fg=45,6 Prozent, cw=296x480; h-Dump links 296 Spalten = 8-Bit-Vorlage,
-	// rechts 344 Spalten = HD-Hintergrund (MAD 6,96 gegen bg_0025, 127,95 gegen die
+	// rechts 344 Spalten = HD-Hintergrund (MAD 6,96 gegen bg_0025, 150,58 gegen die
 	// falsche 0025_banjo.png). Nach dem Fix werden alle 640 Spalten geprueft (fg=49,0).
 	const int sdX = sdLeft;
 	const int visX = visW;
