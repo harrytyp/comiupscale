@@ -193,3 +193,29 @@ PY
 - #7 getrennt pruefen: das `#ifndef NDEBUG`-Gate ist in diesem Build wirkungslos
   (kein `NDEBUG`), der Block laeuft in Raeumen mit gezeichneten Raumobjekten
   mit. In Raum 44 wird er nicht erreicht, daher hier nicht gemessen.
+
+## 8. Gegenprobe des Orchestrators auf frisch gebautem e55d491b
+
+Die Messungen oben liefen mit dem Binary, das um 15:27 gebaut wurde, also aus
+dem Stand vor dem Merge von #13 (`5e13970c`). Der Branch-Stand war schon
+`e55d491b`, das Binary aber nicht. Nachtrag: `flock build.lock make -j1` im
+Build-Verzeichnis von Lane A nach dem Merge liefert `RC=0`, Binary-Zeitstempel
+16:05, danach ein Lauf Raum 44 mit 400 Bildern ohne Dumps (`RC=0`,
+400 `CURSORBLIT`, 13 `FRAME-TIMING`-Meldungen).
+
+| Groesse, 30-Bilder-Batches | Abschnitt 2 (Binary 15:27) | Gegenprobe (Binary 16:05, e55d491b) |
+|---|---:|---:|
+| Bildzeit, Mittel / Median | 91,77 / 87 ms | 88,69 / 85 ms |
+| Bildzeit steady state F>=60, Mittel | 87,25 ms | 84,75 ms |
+| Schritt 1 Hintergrund, Mittel | 2,08 ms | 2,08 ms |
+| Schritt 2 Vordergrund, Mittel | 2,08 ms | 2,00 ms |
+| Objekte+Kostueme+Schrift, Mittel | 82,69 ms | 79,85 ms |
+| Uebergabe an die Grafik (Schritt 3), Mittel | 1,00 ms | 1,00 ms |
+| step2.6 Kostueme, Mittel | nicht getrennt | 75,00 ms |
+| FPS im letzten Batch (F=390) | nicht notiert | 12,0 (83 ms) |
+
+Die drei tragenden Aussagen bleiben damit auf dem gemergten Stand gueltig:
+Schritt 3 kostet 1 ms, also hoechstens 0,65 ms Einsparung fuer #4; Schritt 1
+kostet 2 ms, nicht die 800 ms aus dem alten Issue-Text; die Bildzeit haengt an
+Schritt 2.6 (Kostueme, 75 ms von 85 ms). Die Abweichung nach unten ist
+Messtreuung plus der #13-Zeilenvergleich.
