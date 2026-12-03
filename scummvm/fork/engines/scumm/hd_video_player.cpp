@@ -53,7 +53,9 @@ namespace Scumm {
 // ── Tracing helper ────────────────────────────────────
 #define HD_TRACE(path, exists) \
 	do { \
-		if (ConfMan.getBool("hd_trace", "comi")) \
+		Common::String _traceDomain = ConfMan.getActiveDomainName(); \
+		if (!_traceDomain.empty() && ConfMan.hasKey("hd_trace", _traceDomain) && \
+		    ConfMan.getBool("hd_trace", _traceDomain)) \
 			warning("hd_trace: %s %s", (exists) ? "OK" : "MISS", (path).c_str()); \
 	} while (0)
 
@@ -98,22 +100,7 @@ bool HdVideoPlayer::hasVideo(const Common::String &sanFilename) {
 		}
 	}
 
-	// Build path from hd_path config, with fallback to sibling directory
-	Common::Path hdPath;
-	if (ConfMan.hasKey("hd_path", "comi")) {
-		hdPath = hdPathFromString(ConfMan.get("hd_path", "comi"));
-	} else {
-		// Sibling path: if game is in /path/to/game/, hd is in /path/to/hd/
-		Common::FSNode gameDataDir(ConfMan.getPath("path"));
-		Common::Path gamePath = gameDataDir.getPath();
-		Common::Path parent = gamePath.getParent();
-		if (parent.empty())
-			parent = Common::Path(".");   // blosser Name ("game") -> Arbeitsverzeichnis
-		hdPath = parent.appendComponent("hd");
-	}
-
-	Common::FSNode hdDir(hdPath);
-	Common::FSNode videoDir = hdDir.getChild("videos");
+	Common::FSNode videoDir(hdPathFromString(hdResolveVideoDir()));
 	s_videoDirSeen = videoDir.exists();
 	if (!videoDir.exists()) {
 		// Videos directory not present — no HD video
