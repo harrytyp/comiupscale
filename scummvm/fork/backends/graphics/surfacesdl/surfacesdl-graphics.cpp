@@ -2578,6 +2578,19 @@ void SurfaceSdlGraphicsManager::drawMouse() {
 	warning("CURSORBLIT %d t=%u w=%u h=%u hash=%08x", ++hdCursorBlits, g_system->getMillis(),
 	        _mouseCurState.w, _mouseCurState.h, hdCursorHash);
 
+	// Diagnose: das tatsaechlich gezeichnete Cursorbild je neuem Fingerabdruck ablegen,
+	// damit sich "falsches Bild bis zum naechsten Mausereignis" (Issue #35) am Inhalt
+	// belegen laesst statt nur am Hash. Nur mit HD_CURSOR_BLIT_DUMP=<verzeichnis>.
+	if (const char *blitDir = SDL_getenv("HD_CURSOR_BLIT_DUMP")) {
+		static uint32 lastDumpHash = 0;
+		if (hdCursorHash != lastDumpHash) {
+			lastDumpHash = hdCursorHash;
+			char bpath[512];
+			snprintf(bpath, sizeof(bpath), "%s/cursor_%06d_%08x.bmp", blitDir, hdCursorBlits, hdCursorHash);
+			SDL_SaveBMP(_mouseSurface, bpath);
+		}
+	}
+
 	SDL_Rect dst;
 
 	// We draw the pre-scaled cursor image, so now we need to adjust for

@@ -1,0 +1,26 @@
+{
+  "issue": 35,
+  "title": "Cursor-Glitch bis zum ersten Klick, wieder nach der Rueckkehr vom Schiff",
+  "room": 9,
+  "stand": "fix/lane-c35 auf origin/main ab24336a, Build 2026-12-03 13:09 UTC, HD-Pack /opt/data/local/comi-hd-repo",
+  "findings": [
+    "Herkunft des Paares: NICHT aus zwei getrennten Screenshot-Laeufen. Der :99-Lauf von sicht.sh lieferte wegen fremder Fenster Korrelation 0.114 (8bit 640x480 / hd 1600x1200). Ein eigener Screenshot-Lauf auf :96 lieferte 0.123, weil der HD-Lauf durch die langsamere Komposition zu einem anderen Spielzeitpunkt stand. Das abgelegte Paar stammt deshalb aus EINEM HD_DUMP_SEQ-Lauf auf Display :96: h00020.ppm (HD-Komposit mit Cursor) und r00020.ppm (8-Bit-Referenz desselben Frames). Korrelation 0.872, also >0,8.",
+    "Cursorposition deterministisch: HD_MOUSE_AT=1280,960 setzt die Maus auf die virtuelle Position (320,240); FRAMESTATE im hd_state.log belegt mx=320 my=240 fuer alle 50 Aufnahmen. Im HD-Komposit liegt der Cursor damit bei (1280,960), im halbierten ppm-Dump bei (640,480).",
+    "Kandidat 1 (Textur erst beim naechsten Event): Mechanismus vorhanden, aber ohne sichtbare Wirkung. Ohne Mausereignis bleibt der Backend-Cursor-Hash 80 Blits lang d44230a2; nach einem Mausereignis ist es 77a0f246. Der Inhalt beider 80x56-Surfaces ist derselbe Cursor-Inhalt (belegte Zeilen y=0..13, im Komposit als 80x14-Streifen bei 2x sichtbar); nur 37 von 4480 Pixeln aendern sich, maximal 6 je Kanal, Summe max. 24 und damit UNTER dem Kriterium >25. Bei diesem Kriterium sind es 0 Pixel Unterschied.",
+    "Kandidat 2 (transparente Flaeche statt Verstecken): Zeile gfx.cpp:4612 ersetzt den Cursor fuer ein HD-Inventarobjekt durch ein 1x1-Blank. Das betrifft nur den Inventar-/Ladecursor, nicht den normalen Pfeil. Der normale Cursor wird dagegen in gfx.cpp:4590-4591 direkt ins HD-Komposit gemalt und zusaetzlich vom Backend gezeichnet. Messung: h00000.ppm und h00000_cur.ppm sind pixelgleich (max. Kanaldifferenz 0; nur dieses eine Paar liegt als Beleg vor). Im Komposit gibt es je Aufnahme genau eine zusammenhaengende Cursor-Flaeche (h00000: 4240 px bei x=140..299/y=62..89, h00020: 4240 px bei x=572..731/y=430..457), also keinen Cursor-Rest.",
+    "Kandidat 3 (8-Bit-Surface mit scale skaliert): Nicht belegt. CursorMan bekommt in cursor.cpp:433-438 das Screenformat (32 Bit); die HD-Zeichnung skaliert in gfx.cpp:1384-1385 mit k=_hdScale=4, der Backend-Cursor in surfacesdl-graphics.cpp:2369-2382 mit _videoMode.scaleFactor=4. In allen Aufnahmen ist CURSORDATA w=80 h=56 bpp=4, kein 8-Bit-Format.",
+    "Rueckkehr zum Schiff/Raum 9: Lauf boot-param=9, dann FIFO room 35, dann room 9. Bei beiden Raumwechseln erscheint genau EIN Blit des 320x224-Wartesymbols (t=5250 bzw. t=13176), danach sofort wieder der normale 80x56-Cursor. Sichtbar bleibt das Wartesymbol zwischen Warteblitt und naechstem Normalblitt 391 ms (Raum 35) bzw. 105 ms (Raum 9). Kein CURSOR_HD, kein CURSOR_HD_DROP, kein 320x224-Cursor ausser diesem einen Ladeblitt.",
+    "Raum 87 (Schwierigkeitsauswahl, Start): 9 Aufnahmen, Cursor 16x16 mit vier wechselnden Hashes (animierter Auswahlzeiger). Kein grosses HD-Objekt als Cursor, kein Cursor-Rest im Komposit.",
+    "Klick-Zustand: Im Raum-9-Lauf aendert der Klick (JEV LEFT_CLICK 320 240) den Cursor-Hash fuer 2 Blits von 77a0f246 auf d44230a2 und zurueck. Das ist derselbe Sub-Schwellen-Farbunterschied wie oben (max. Summe 24), keine sichtbare Formaenderung."
+  ],
+  "questions": [
+    {
+      "text": "Der Linux-Build zeigt in beiden gemeldeten Momenten (Start und Rueckkehr nach Raum 9) nur den einen Ladeblitt des 320x224-Wartesymbols und sonst den unveraenderten 80x56-Pfeil. Welche Beobachtung auf deinem Windows-Rechner sollen wir als Naechstes festnageln?",
+      "options": [
+        "a) Der Cursor hat bis zum ersten Klick die falschen Farben/einen hellen Rand, die Form stimmt. Dann die Cursor-Palette beim Raumwechsel sofort nachziehen.",
+        "b) Nach der Rueckkehr bleibt die grosse Sanduhr (320x224) laenger als einen Frame stehen. Dann das Wartesymbol an die tatsaechliche Ladedauer koppeln.",
+        "c) Der Cursor ist bis zum Klick ein ganz anderes Bild (Streifen/Punkte). Dann einen Screenshot mit sichtbarem Cursor vor dem Klick schicken."
+      ]
+    }
+  ]
+}
