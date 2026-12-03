@@ -26,7 +26,8 @@ DEFAULT_CONFIG = {
         "gpu": "auto",
         "tile_size": 0,
     },
-    "alpha": {"enabled": True, "filter": "lanczos", "edge": "filter"},
+    "alpha": {"enabled": True, "filter": "lanczos", "edge": "filter",
+              "keyfill": True, "key_distance": 20},
     "assets": {
         "pre_upscaled_url": "",
         "pre_upscaled_checksum": "",
@@ -138,6 +139,9 @@ def fmt(cfg: dict) -> str:
         ]
     lines += [f"  Alpha filter:  {cfg['alpha']['filter']}"]
     lines += [f"  Alpha edge:    {cfg['alpha'].get('edge', 'filter')}"]
+    if cfg["alpha"].get("edge", "filter") == "bleed":
+        lines += [f"  Alpha keyfill: {cfg['alpha'].get('keyfill', True)}"]
+        lines += [f"  Key distance:  {cfg['alpha'].get('key_distance', 20)}"]
     if cfg["mode"] == "express":
         lines += [f"  Asset source:  {cfg['assets']['pre_upscaled_url'] or '(not set)'}"]
     return "\n".join(lines)

@@ -201,7 +201,7 @@ def step_alpha(cfg, progress):
 
 
 def step_alpha_bleed(cfg, progress):
-    """Fill colour below transparent object pixels before the upscale (alpha.edge)."""
+    """Fill the 1x key mask, bleed colour below alpha 0, then upscale (alpha.edge)."""
     if not cfg["alpha"].get("enabled", True):
         ui.info("Alpha fixup disabled — skipping alpha bleed")
         return False
@@ -212,31 +212,41 @@ def step_alpha_bleed(cfg, progress):
         ui.info(f"{cfg['mode']} mode — skipping alpha bleed")
         return False
 
-    source = _p("assets", "extracted", "COMI", "IMAGES", "objects")
-    reference = _p("hd", "objects")
-    if not os.path.isdir(reference):
-        reference = _p("game", "hd", "objects")
-    output = _p("assets", "upscaled", "objects_bleed")
-    if not os.path.isdir(source) or not os.path.isdir(reference):
-        ui.warn("Alpha bleed skipped — missing 1x objects or 4x alpha reference")
-        return False
-
     from setup_wizard import alpha_bleed
 
-    task = progress.add_task("  Alpha bleed + upscale (objects)...", total=100)
+    keyfill = bool(cfg["alpha"].get("keyfill", True))
+    key_distance = int(cfg["alpha"].get("key_distance", 20))
+    groups = [
+        ("objects", "objects_bleed"),
+        ("objects_layers", "objects_layers_bleed"),
+    ]
+    did_work = False
+    for src_name, out_name in groups:
+        source = _p("assets", "extracted", "COMI", "IMAGES", src_name)
+        reference = _p("hd", src_name)
+        if not os.path.isdir(reference):
+            reference = _p("game", "hd", src_name)
+        output = _p("assets", "upscaled", out_name)
+        if not os.path.isdir(source) or not os.path.isdir(reference):
+            ui.warn(f"Alpha bleed skipped for {src_name} — missing 1x source or 4x alpha reference")
+            continue
 
-    def report(done, total, name):
-        progress.update(task, completed=int(done * 100 / max(total, 1)))
+        task = progress.add_task(f"  Keyfill + bleed + upscale ({src_name})...", total=100)
 
-    ui.info("Filling colour below alpha 0, upscaling RGB, carrying alpha separately...")
-    stats = alpha_bleed.upscale_objects(
-        source, reference, output,
-        alpha_interp="bilinear", workers=2, progress=report)
-    progress.update(task, completed=100)
-    ui.success(
-        f"Alpha bleed: {stats['written']} written, {stats['skipped']} skipped, "
-        f"{stats['alpha_diff']} alpha pixels differ")
-    return True
+        def report(done, total, name, task=task):
+            progress.update(task, completed=int(done * 100 / max(total, 1)))
+
+        ui.info(f"{src_name}: filling key mask and colour below alpha 0, then upscaling...")
+        stats = alpha_bleed.upscale_objects(
+            source, reference, output,
+            alpha_interp="bilinear", workers=2, progress=report,
+            keyfill=keyfill, key_distance=key_distance)
+        progress.update(task, completed=100)
+        ui.success(
+            f"{src_name}: {stats['written']} written, {stats['skipped']} skipped, "
+            f"{stats['alpha_diff']} alpha pixels differ")
+        did_work = True
+    return did_work
 
 
 def step_deploy(cfg, progress):
@@ -260,15 +270,19 @@ def step_deploy(cfg, progress):
                 ui.success(f"{label} deployed")
 
     if cfg["alpha"].get("edge", "filter") == "bleed":
-        bleed_src = _p("assets", "upscaled", "objects_bleed")
-        bleed_dst = _p("game", "hd", "objects")
-        if os.path.isdir(bleed_src):
-            os.makedirs(bleed_dst, exist_ok=True)
-            for f in os.listdir(bleed_src):
-                if f.endswith(".png"):
-                    shutil.copy2(os.path.join(bleed_src, f),
-                                 os.path.join(bleed_dst, f))
-            ui.success("Bleed objects deployed")
+        for src_name, dst_name in [
+            ("objects_bleed", "objects"),
+            ("objects_layers_bleed", "objects_layers"),
+        ]:
+            bleed_src = _p("assets", "upscaled", src_name)
+            bleed_dst = _p("game", "hd", dst_name)
+            if os.path.isdir(bleed_src):
+                os.makedirs(bleed_dst, exist_ok=True)
+                for f in os.listdir(bleed_src):
+                    if f.endswith(".png"):
+                        shutil.copy2(os.path.join(bleed_src, f),
+                                     os.path.join(bleed_dst, f))
+                ui.success(f"Bleed {dst_name} deployed")
 
     # Also copy backgrounds if they exist at root level
     hd_root = _p("game", "hd")

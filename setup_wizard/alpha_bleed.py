@@ -19,7 +19,44 @@ import time
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
 _SOURCE = _REFERENCE = _OUTPUT = _ALPHA_MODE = None
+_KEYFILL = True
+_KEY_DISTANCE = 20
 _ESRGAN = None
+
+
+def key_colour(rgb, alpha=None):
+    """Dominant green key colour on the cel border, or None if there is none."""
+    import numpy as np
+
+    border = np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]])
+    if alpha is not None:
+        aborder = np.concatenate([alpha[0], alpha[-1], alpha[:, 0], alpha[:, -1]])
+        if (aborder < 128).any():
+            border = border[aborder < 128]
+    if border.size == 0:
+        return None
+    uniq, counts = np.unique(border, axis=0, return_counts=True)
+    key = uniq[int(counts.argmax())].astype(int)
+    r, g, b = key
+    if g <= r + 40 or g <= b + 40:
+        return None
+    return key
+
+
+def clean_key_mask(rgb, alpha, distance):
+    """Fill the 1x key colour below transparency with the nearest border colour.
+
+    ``alpha`` is the 1x alpha basis. Only pixels within ``distance`` of the green
+    border key colour are replaced. This happens before scaling so the upscaler
+    cannot mix key colour into the visible edge.
+    """
+    import numpy as np
+
+    key = key_colour(rgb, alpha)
+    if key is None:
+        return rgb.copy()
+    d = np.sqrt(((rgb.astype(int) - key) ** 2).sum(2))
+    return flood_fill_border(rgb, d <= distance)
 
 
 def flood_fill_border(rgb, holes):
@@ -64,10 +101,12 @@ def _load_esrgan():
     return upscale_esrgan
 
 
-def _init_worker(source, reference, output, alpha_mode):
-    global _SOURCE, _REFERENCE, _OUTPUT, _ALPHA_MODE, _ESRGAN
+def _init_worker(source, reference, output, alpha_mode, keyfill=True,
+                 key_distance=20):
+    global _SOURCE, _REFERENCE, _OUTPUT, _ALPHA_MODE, _KEYFILL, _KEY_DISTANCE, _ESRGAN
     _SOURCE, _REFERENCE, _OUTPUT, _ALPHA_MODE = (
         source, reference, output, alpha_mode)
+    _KEYFILL, _KEY_DISTANCE = bool(keyfill), int(key_distance)
     _ESRGAN = _load_esrgan()
     try:
         import torch
@@ -95,6 +134,8 @@ def _process_one(name):
     src_alpha = cv2.resize(ref[:, :, 3], (w, h), interpolation=down)
     holes = src_alpha < 128
 
+    if _KEYFILL:
+        rgb = clean_key_mask(rgb, src_alpha, _KEY_DISTANCE)
     filled = flood_fill_border(rgb, holes)
     # upscale_bgr erwartet BGR und gibt RGB zurueck (siehe model_forward), deshalb hier
     # nur der eine Weg RGB->BGR und kein Rueckweg.
@@ -106,11 +147,14 @@ def _process_one(name):
 
 
 def upscale_objects(source, reference_hd, output, alpha_interp="bilinear",
-                    workers=2, limit=0, progress=None):
+                    workers=2, limit=0, progress=None, keyfill=True,
+                    key_distance=20):
     """Bleed 1x object cels and write the 4x RGBA result to ``output``.
 
-    ``reference_hd`` supplies the shipped 4x alpha basis. ``progress`` is an
-    optional callable ``(done, total, name)``. Returns a stats dictionary.
+    With ``keyfill`` the green key colour is filled on the 1x cel before the
+    alpha bleed and the upscale. ``reference_hd`` supplies the shipped 4x alpha
+    basis. ``progress`` is an optional callable ``(done, total, name)``.
+    Returns a stats dictionary.
     """
     names = sorted(n for n in os.listdir(source) if n.endswith(".png"))
     if limit:
@@ -123,7 +167,8 @@ def upscale_objects(source, reference_hd, output, alpha_interp="bilinear",
         import multiprocessing as mp
 
         with mp.Pool(workers, initializer=_init_worker,
-                     initargs=(source, reference_hd, output, alpha_interp)) as pool:
+                     initargs=(source, reference_hd, output, alpha_interp,
+                               keyfill, key_distance)) as pool:
             results = pool.imap_unordered(_process_one, names, chunksize=1)
             for i, (name, status, adiff, nfill) in enumerate(results, 1):
                 if status == "ok":
@@ -135,7 +180,8 @@ def upscale_objects(source, reference_hd, output, alpha_interp="bilinear",
                 if progress:
                     progress(i, len(names), name)
     else:
-        _init_worker(source, reference_hd, output, alpha_interp)
+        _init_worker(source, reference_hd, output, alpha_interp, keyfill,
+                     key_distance)
         for i, name in enumerate(names, 1):
             name, status, adiff, nfill = _process_one(name)
             if status == "ok":
