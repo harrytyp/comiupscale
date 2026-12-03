@@ -1,9 +1,14 @@
-sicht.sh 27 25 8 (und 3/20) wurde ausgefuehrt. Die beiden Laeufe zeigen zwar
-denselben Raum, aber nicht denselben Moment: der HD-Lauf ist deutlich langsamer,
-dadurch stand die Kamera im HD-Lauf bei x~101, im 8-Bit-Lauf bei x=344
-(Korrelation 0.012 bzw. -0.000, ausrichtung.txt = unsicher).
-Das committete Paar 8bit.png/hd.png/diff.png ist deshalb auf Kamera x=344
-ausgerichtet: 8-Bit aus dem 8bit.raw.png des sicht-Laufs (crop 640x480),
-HD aus dem reproduzierbaren Dump-Lauf (after2_dumps/h00000.ppm, HD_FIXED_DELTA=20).
-Nur die Figurenphase kann um ein paar Frames abweichen; Hintergrund, Kamera und
-Banjo-Koerper sind dieselbe Stelle.
+sicht.sh 27 25 30 wurde mit SICHT_BIN=/opt/data/worktrees/comi-c/scummvm/fork/build-x11/scummvm
+ausgefuehrt (vorher DISPLAY=:99 per xdpyinfo geprueft, kein anderes scummvm). Ergebnis:
+8bit=(640,480), hd=(1600,1200), Korrelation -0.000, Abweichung 1866569 Pixel (97,2%) ->
+ausrichtung.txt=unsicher. Der HD-Lauf traf nicht denselben Moment; das ist kein
+verwertbares sicht.sh-Paar.
+
+Das committete Paar 8bit.png/hd.png/diff.png ist deshalb ein Ersatzpaar, beide Bilder
+1280x960 auf Kamera x=344:
+- 8bit.png aus dem sicht-Lauf (8bit.raw.png, Crop 640x480, auf 1280x960 skaliert),
+- hd.png aus dem reproduzierbaren Dump reports/konform/issue27/after2_dumps/h00000.ppm
+  (Lane-Build, HD_FIXED_DELTA=20, Kamera x=344).
+diff_pixel=1009923 (82,2%). Nur die Figurenphase kann abweichen; Hintergrund, Kamera
+und Banjo-Koerper sind dieselbe Stelle. Die Zahlen des verworfenen sicht.sh-Paars
+stehen nicht in messung.txt/meta.json, dort beschreibt alles das committete Ersatzpaar.

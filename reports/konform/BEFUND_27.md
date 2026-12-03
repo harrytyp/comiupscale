@@ -2,20 +2,26 @@
 
 **Ergebnis:** Die Szene besteht aus dem HD-Hintergrund `bg_0025.png` und den
 Akteurs-Kostuemen **0146** (Koerper), **0147** (Saiten), **0148** und **0149**
-(Hals/Teile). Raum 25 hat **keine** Banjo-Raumobjekte. Zwei belegte Code-Fehler
-verhinderten die Montage:
+(Hals/Teile). Raum 25 hat **keine** Banjo-Raumobjekte. Ein belegter Code-Fehler
+verhinderte die Montage; ein zweiter im alten Commit behaupteter Fehler war
+falsch:
 
 1. Der HD-Koerper **AKOS 0146** wurde nie gezeichnet. Die Pruefung
    `if (hdCX <= 0 && hdCY <= 0)` verwarf den sichtbaren Akteur, weil sein Anker
    `hdCX=-1376, hdCY=0` ist (0 ist ebenfalls `<= 0`).
-2. Schritt 2 composite den 8-Bit-Vordergrund nur bis `vs->w - sdX`. Bei
-   `xstart=344` waren das **296 statt 640** Spalten; rechts blieb reiner
-   HD-Hintergrund stehen.
+2. Ein zweiter, im alten Commit behaupteter Fehler war **falsch**: Schritt 2
+   deckt bei `xstart=344` mit `visX = MIN(visW, vs->w - sdX)` nur die linken
+   **296 von 640** Spalten ab, aber die Ausweitung auf die volle Breite
+   (`visX = visW`) liest in das Pitch-Polster bzw. die Folgezeile. Ein
+   Ringindex rettet das nicht, weil die Vergleichsvorlage keine gewrappte
+   Haelfte enthaelt. Der Deckel bleibt; die rechte Fensterhaelfte wird in
+   8 Bit nicht verglichen (Abschnitt 3 und 6.2).
 
-Beides ist in `scummvm/fork/engines/scumm/gfx.cpp` behoben. Der weisse Hals ist
-dagegen **keine** Maske und kein 8-Bit-Rest, sondern die HD-Textur 0149, die ein
-treues Upscale des Roh-Cels ist. Der Hintergrund ist richtig; `0025_banjo.png`
-ist Raum 60. Es wurde kein Asset getauscht.
+Die **echte** Code-Aenderung ist der Kostuem-Guard in
+`scummvm/fork/engines/scumm/gfx.cpp`. Der weisse Hals ist dagegen **keine**
+Maske und kein 8-Bit-Rest, sondern die HD-Textur 0149, die ein treues Upscale
+des Roh-Cels ist. Der Hintergrund ist richtig; `0025_banjo.png` ist Raum 60. Es
+wurde kein Asset getauscht.
 
 ## 1. Reproduktion
 
@@ -26,24 +32,23 @@ bash /opt/data/projects/comi-hd/autopilot/build-lane.sh \
   /opt/data/worktrees/comi-c/scummvm/fork/build-x11
 ```
 
-Aufnahme (vor und nach dem Fix identisch, nur der Build unterscheidet sich):
+Aufnahme mit dem finalen Lane-Build (die `after2_dumps` im Commit-Zweig wurden
+so neu erzeugt):
 
 ```
-FIFO=/opt/data/tmp/jev_cmd_comi-c.fifo
-rm -f $FIFO && mkfifo $FIFO
 cd /opt/data/worktrees/comi-c/run
-DISPLAY=:99 JEV_CMD_FIFO=$FIFO \
+DISPLAY=:99 \
   HD_CAPTURE_ROOM=25 HD_DUMP_SEQ=1 HD_EXIT_AFTER=400 HD_EXIT_AFTER_SHOTS=14 \
-  HD_DUMP_DIR=<ziel> HD_DUMP_STEPS=1 HD_DUMP_CLEAN=1 HD_DUMP_BG=1 \
-  HD_FIXED_DELTA=20 \
+  HD_DUMP_DIR=/opt/data/worktrees/comi-c/reports/konform/issue27/after2_dumps \
+  HD_DUMP_STEPS=1 HD_DUMP_CLEAN=1 HD_DUMP_BG=1 HD_FIXED_DELTA=20 \
   /opt/data/worktrees/comi-c/scummvm/fork/build-x11/scummvm \
   --config=/opt/data/local/comi-hd-repo/release/linux/scummvm_video.ini \
   --path=game --boot-param=25 comi
 ```
 
-Beide Laeufe liefern dieselben 14 Bilder (frames.txt: 1, 4, 7, ... 40; t=20..800).
-Kamera in allen Bildern `xstart=344, y=0`, `camX=1376`, `camY=0`,
-`bg=5120x1920`, `room=1280x480`, `comp=2560x1920`.
+Der Lauf liefert 14 Bilder (frames.txt: 1, 4, 7, ... 40; t=20..800). Kamera in
+allen Bildern `xstart=344, y=0`, `camX=1376`, `camY=0`, `bg=5120x1920`,
+`room=1280x480`, `comp=2560x1920`.
 
 Messung (venv mit Pillow/numpy):
 
@@ -51,6 +56,9 @@ Messung (venv mit Pillow/numpy):
 /opt/data/local/comi-hd-repo/venv/bin/python \
   reports/konform/issue27/measure_issue27.py
 ```
+
+Den visX-Vergleich (Raum 25 und 44, je HEAD/A/B mit `HD_TINT_8BIT`) zeigt
+`reports/konform/issue27/visx_check/results.txt`.
 
 ## 2. Kandidat 1 – Objekte: ausgeschlossen
 
@@ -79,32 +87,52 @@ costume HIT: actor=3  costume=0147 cel=1 pos=(-1100,1384) surf=2284x200 ...
 costume HIT: actor=21 costume=0148 cel=0 pos=(-96,960) surf=1472x1484 ...
 ```
 
-## 3. Kandidat 2 – Kamera: vertikal 0 px, horizontal 296/640
+## 3. Kandidat 2 – Kamera: vertikal 0 px, horizontal Deckel bleibt
 
 Vertikal: `hdgeom: scale=4 camX=1376 camY=0 ... room=1280x480`. Raumhoehe
 (480) = Bildschirmhoehe (480), also **0 px** vertikaler Versatz; der
 Schiffsdefekt tritt in Raum 25 vertikal nicht auf.
 
-Horizontal war der Vordergrunddeckel messbar falsch:
+Horizontal deckt der Deckel `visX = MIN(visW, vs->w - sdX)` bei `xstart=344`
+nur die linken 296 Spalten ab:
 
 ```
-vorher  cam.txt: 00000 344 0 640 480 fg=45.6 ... cw=296x480
-nachher cam.txt: 00000 344 0 640 480 fg=49.0 ... cw=296x480
+vorher/nachher cam.txt: 00000 344 0 640 480 fg=45.6 ... cw=296x480
 ```
 
-`cw` ist nur die Fensterbreite der Heilungspruefung und bleibt 296; die
-tatsaechlich composite Spaltenzahl ist jetzt 640. Der h-Dump zeigt die alte
-Grenze bei Bildschirmspalte 296:
+`cw` ist nur die Fensterbreite der Heilungspruefung; der Vordergrundvergleich
+laeuft ueber 296 Spalten. Der h-Dump zeigt die Grenze bei Bildschirmspalte 296:
 
-| Fenster | vorher gegen bg_0025 | vorher gegen 0025_banjo | nachher gegen bg_0025 |
+| Fenster | vorher gegen bg_0025 | vorher gegen 0025_banjo | nachher (Deckel) gegen bg_0025 |
 |---|---|---|---|
 | links 0..295 | MAD 95,21 (>10: 79,7 %) | 101,66 | 57,60 |
-| rechts 296..639 | MAD **6,96** (>10: 6,9 %) | **150,58** | **7,03** |
+| rechts 296..639 | MAD **6,96** (>10: 6,9 %) | **150,58** | **6,96** |
 
-Links stand also die 8-Bit-Buehne (mit Banjo), rechts reiner HD-Hintergrund.
-Nach dem Fix werden alle 640 Spalten gegen die Vorlage geprueft; der
-Vordergrundanteil steigt von 45,6 auf 49,0 %. Bei sonst gleichem Stand aendern
-sich 1.385 h-Pixel; der grosse Unterschied kommt vom zweiten Fix (0146).
+Eine Ausweitung auf die volle Breite wurde mit `HD_TINT_8BIT` in Raum 25
+(`xstart=344`) und Raum 44 (`xstart=46`) vorher/nachher gemessen. Belege:
+`reports/konform/issue27/visx_check/results.txt` und die dortigen `*.png`,
+`*_cam.txt`. Weder der alte Commit noch ein Ringindex sind eine Verbesserung:
+
+| Raum | Variante | fg % | Magenta 8-Bit (links/rechts) | Spalten |
+|---|---|---|---|---|
+| 25 | HEAD `visX=visW` (linear) | 49,0 | 21970 / **0** | 0..591 |
+| 25 | A `(sdX+sx)%w` | 87,2 | 21970 / **115430** | 0..1279 |
+| 25 | A `(sdX+sx)%pitch` | 82,9 | 21970 / **102300** | 0..1279 |
+| 25 | B Deckel `vs->w - sdX` | 45,6 | 21970 / 0 | 0..591 |
+| 44 | HEAD `visX=visW` (linear) | 3,9 | 9 / **214** | 32..1083 |
+| 44 | A `(sdX+sx)%w` | 10,1 | 9 / **19462** | 32..1279 |
+| 44 | A `(sdX+sx)%pitch` | 7,3 | 9 / **10742** | 32..1279 |
+| 44 | B Deckel `vs->w - sdX` | 3,9 | 9 / 214 | 32..1083 |
+
+Der lineare `visX=visW`-Weg liest ab `sdX+sx >= vs->w` das Polster und ab
+`pitch` die Folgezeile (8-Byte-Polster, keine Extrazeilen). Der Ringindex
+vergleicht die rechte Haelfte gegen eine Vorlage, die ab `sdX` nur bis `vs->w`
+kopiert wird und keine gewrappte Haelfte hat; deshalb wird fast die ganze
+rechte Haelfte als Vordergrund gemalt (Magenta in Spalte 1279). Nur der Deckel
+ist belegt: rechts bleibt der HD-Hintergrund (MAD 6,96), links die 8-Bit-Buehne
+(fg 45,6 %). Der Banjo-Koerper liegt mit seiner sichtbaren Flaeche
+(1184x1920 HD = 296x480 8 Bit) vollstaendig in den linken 296 Spalten und wird
+ueber das HD-Kostuem gezeichnet.
 
 ## 4. Kandidat 3 – Hintergrund: richtig, ausgeschlossen
 
@@ -155,30 +183,34 @@ y=284..404` ist ebenfalls kein Maske-Rest: er liegt im Guybrush-Kostuem
 Teilflaeche ist `1184x1920`. Neu wird nur der echte Ladezustand `(0,0)`
 verworfen; das spaetere Clipping erledigt alles ausserhalb des Bildes.
 
-### 6.2 8-Bit-Vordergrund nur bis zum Pufferrand
+### 6.2 8-Bit-Vordergrund bleibt auf die linke Fensterhaelfte begrenzt
 
-`gfx.cpp:1921`: `visX = MIN(visW, vs->w - sdX)` las bei `xstart=344` nur
-296 der 640 sichtbaren Spalten. Der Virt-Screen ist ein Ringpuffer; die
-Engine selbst liest in `drawStripToScreen` ab `xstart` ueber die Zeilengrenze
-hinaus (die 8 Extrazeilen in `initVirtScreen` sind dieser Ueberlauf). Jetzt ist
-`visX = visW` (volle Bildschirmbreite). Die Vergleichsvorlage ist bereits
-640 Spalten breit (`HD CLEAN ... gueltig=307200 von 307200`).
+`gfx.cpp` (berechnet `sdX`/`visX` kurz vor Schritt 1): Der Deckel
+`visX = MIN(visW, vs->w - sdX)` bleibt. Der alte Zusatz `visX = visW` wurde
+verworfen. `drawStripToScreen` kappt `width` auf `vs->w - x` und liest nicht
+ueber das Zeilenende; die 8 Extrabytes aus `initVirtScreen` liegen im `pitch`
+(Spaltenpolster fuer das weiche Scrollen), nicht als Extrazeilen. Ab
+`sdX + sx >= pitch` liest ein lineares `visRow[sx]` die Folgezeile. Ein
+Ringindex hilft nicht, solange die Vergleichsvorlage keine gewrappte Haelfte
+hat (Abschnitt 3). Damit wird die rechte Fensterhaelfte in Raum 25/44 in 8 Bit
+nicht verglichen, dort bleibt der HD-Hintergrund.
 
 ## 7. Messung vorher/nachher
 
-Aus `measure_issue27.py`:
+Aus `measure_issue27.py` (Build und `after2_dumps` mit dem finalen Stand):
 
 ```
-Kamera/vorher: fg=45.6 %   Kamera/nachher: fg=49.0 %
+Kamera/vorher = nachher: fg=45.6 %
 Hintergrund:   bg_0025 gegen Extraktion MAD  20.95
                0025_banjo gegen Extraktion MAD 149.92
 h-Dump rechts (296..639) vorher gegen bg_0025 MAD   6.96
+h-Dump rechts (296..639) nachher gegen bg_0025 MAD   6.96
 h-Dump rechts (296..639) vorher gegen 0025_banjo MAD 150.58
 
 Banjo-Koerper 0146, sichtbare HD-Flaeche:
   vorher : MAD 121.05
   nachher: MAD  22.95   (355.504 h-Pixel)
-Vorher/Nachher gesamt: 269.646 h-Pixel (>10) geaendert
+Vorher/Nachher gesamt: 268.261 h-Pixel (>10) geaendert
 
 step2.6 vorher : loaded=9  px=1.072.122  kein DRAW kostuem fuer 0146
 step2.6 nachher: loaded=10 px=2.635.509  DRAW kostuem actor=5 costume=0146
@@ -187,24 +219,38 @@ step2.6 nachher: loaded=10 px=2.635.509  DRAW kostuem actor=5 costume=0146
 
 Der Koerper wird nach dem Fix also aus der richtigen HD-Textur gezeichnet; die
 verbleibende Abweichung von 22,95 kommt aus Figuren-/Kantenmischung, nicht aus
-einer fehlenden Flaeche.
+einer fehlenden Flaeche. Die 268.261 geaenderten h-Pixel stammen aus dem
+Kostuem 0146 (vorher nicht gezeichnet), nicht aus der zurueckgenommenen
+`visX`-Aenderung.
 
 ## 8. Sichtpruefung
 
-`sicht.sh 27 25` wurde ausgefuehrt. Die beiden Laeufe des Skripts zeigen wegen
-der unterschiedlichen HD-Rechenlast nicht denselben Moment (Kamera im HD-Lauf
-x~101, im 8-Bit-Lauf x=344; Korrelation 0,012 bzw. -0,000, `ausrichtung.txt` =
-unsicher). Deshalb ist das committete Paar `reports/sicht/27/{8bit,hd,diff}.png`
-auf Kamera x=344 normalisiert: 8-Bit aus `8bit.raw.png` des sicht-Laufs
-(Crop 640x480), HD aus dem reproduzierbaren Dump `after2_dumps/h00000.ppm`
-(`HD_FIXED_DELTA=20`). Der Hintergrund, die Kamera und der Banjo-Koerper sind
-dieselbe Stelle; nur die Figurenphase kann um wenige Frames abweichen. Die
-Abweichung des Skriptpaars steht in `reports/sicht/27/sicht_sh_note.txt`.
+Ausgefuehrt mit dem Lane-Build (vorher `DISPLAY=:99 xdpyinfo` und
+`pgrep -a scummvm`, kein fremdes Fenster):
+
+```
+SICHT_BIN=/opt/data/worktrees/comi-c/scummvm/fork/build-x11/scummvm \
+  bash /opt/data/projects/comi-hd/autopilot/sicht.sh 27 25 30
+```
+
+Ergebnis: `8bit=(640,480) hd=(1600,1200), korrelation=-0.000`, 1.866.569
+abweichende Pixel (97,2 %), `ausrichtung.txt=unsicher`. Der HD-Lauf traf trotz
+`WAIT=30` nicht denselben Moment; das ist kein verwertbares sicht.sh-Paar.
+Deshalb ist das committete Paar `reports/sicht/27/{8bit,hd,diff}.png` ein
+Ersatzpaar, beide Bilder **1280x960** auf Kamera **x=344**: 8-Bit aus dem
+sicht-Lauf (`8bit.raw.png`, Crop 640x480, auf 1280x960 skaliert), HD aus dem
+reproduzierbaren Dump `reports/konform/issue27/after2_dumps/h00000.ppm`
+(Lane-Build, `HD_FIXED_DELTA=20`, Kamera x=344). `messung.txt` nennt
+`diff_pixel=1009923` (82,2 %) und passt zu genau diesen Bildern. Nur die
+Figurenphase kann um wenige Frames abweichen; Hintergrund, Kamera und
+Banjo-Koerper sind dieselbe Stelle. Details in
+`reports/sicht/27/sicht_sh_note.txt`.
 
 ## 9. Dateien
 
 ```
-Aenderung        scummvm/fork/engines/scumm/gfx.cpp (visX, Kostuem-Guard)
+Aenderung        scummvm/fork/engines/scumm/gfx.cpp (Kostuem-Guard; visX
+                 bleibt vs->w - sdX)
 Messung          reports/konform/issue27/measure_issue27.py
                  reports/konform/issue27/measure_issue27.txt
 Logs/Belege      reports/konform/issue27/
@@ -217,7 +263,10 @@ Bilder           reports/konform/issue27/
   extract_0025_bg.png, hd_bg_0025.png, wrong_0025_banjo.png
   rawcel_0146_aframe_1.png, rawcel_0147_aframe_2.png,
   rawcel_0148_aframe_0.png, rawcel_0149_aframe_0.png
-Sicht            reports/sicht/27/{8bit,hd,diff}.png, meta.json, index.html
+visX-Beleg       reports/konform/issue27/visx_check/
+  results.txt, base/a/p/b je Raum 25 und 44 (*.png, *_cam.txt)
+Sicht            reports/sicht/27/{8bit,hd,diff}.png, messung.txt,
+                 meta.json, sicht_sh_note.txt, index.html
 ```
 
 ## 10. Grenzen
@@ -226,6 +275,7 @@ Sicht            reports/sicht/27/{8bit,hd,diff}.png, meta.json, index.html
   koennen gegenueber dem HD-Dump eine andere Animationsphase zeigen.
 - Der Fix zeichnet das HD-Kostuem 0146 so, wie es im Pack liegt. Die Textur ist
   gegen das Roh-Cel geprueft (MAD 7,55), aber nicht neu upscaled.
-- Die horizontale Ringpuffer-Breite ist fuer alle scrollenden Raeume aktiv. In
-  Raum 25 aendert sie bei gleichem Stand nur 1.385 h-Pixel; eine eigene
-  Regressionsmessung ueber alle Raeume war nicht Teil dieses Auftrags.
+- Die rechte Fensterhaelfte wird in 8 Bit nicht verglichen. Das ist bewusst:
+  eine Ringpuffer-Lesung ohne gewrappte Vergleichsvorlage malt sie fast
+  vollstaendig als Vordergrund (Abschnitt 3). Eine Regressionsmessung ueber
+  alle scrollenden Raeume war nicht Teil dieses Auftrags.

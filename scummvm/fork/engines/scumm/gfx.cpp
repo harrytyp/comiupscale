@@ -1908,17 +1908,22 @@ void ScummEngine::renderHDComposite() {
 	// klebt die 8-Bit-Ebene eine Kamerabreite neben dem HD-Hintergrund ein und der
 	// Vordergrundvergleich stellt zwei verschiedene Raumstellen gegeneinander.
 	//
-	// Die Breite bleibt die volle Bildschirmbreite. Der Virt-Screen ist ein Ringpuffer:
-	// drawStripToScreen liest Zeile y ebenfalls ab Pufferspalte xstart und ueber die
-	// Zeilengrenze hinaus (die 8 Extrazeilen in initVirtScreen sind genau dieser Ueberlauf).
-	// Ein Deckel auf vs->w - sdX liest dagegen nur den Rest bis zum Pufferrand. In Raum 25
-	// (xstart 344) waren das 296 statt 640 Spalten: links stand die 8-Bit-Buehne, rechts
-	// reiner HD-Hintergrund, und das Banjo wurde an der Naht zerschnitten (#27). Gemessen
-	// vor dem Fix: fg=45,6 Prozent, cw=296x480; h-Dump links 296 Spalten = 8-Bit-Vorlage,
-	// rechts 344 Spalten = HD-Hintergrund (MAD 6,96 gegen bg_0025, 150,58 gegen die
-	// falsche 0025_banjo.png). Nach dem Fix werden alle 640 Spalten geprueft (fg=49,0).
+	// Achtung, Zeilengrenze: drawStripToScreen kappt width auf vs->w - x und liest
+	// nicht ueber das Zeilenende. Die 8 Extrabytes aus initVirtScreen liegen im pitch
+	// (Spaltenpolster fuer das weiche Scrollen), nicht als Extrazeilen. Ein lineares
+	// visRow[sx] ab sdX wuerde deshalb ab sdX+sx >= vs->w das Polster und ab dem
+	// pitch die naechste Bildzeile lesen; die 8-Bit-Maske waere um eine Bildzeile
+	// versetzt. Ein Ringindex (sdX+sx) % vs->w loest das hier nicht: die saubere
+	// Vergleichsvorlage enthaelt nur die Fensterspalten ab sdX und keine gewrappte
+	// Haelfte, der Ringindex stellt die rechte Fensterhaelfte also gegen ungueltige
+	// Vorlagenpixel und malt fast das ganze Bild als Vordergrund (gemessen Raum 25:
+	// fg 87,2 statt 45,6 Prozent, Raum 44: 10,1 statt 3,9). Deshalb bleibt der Deckel
+	// auf vs->w - sdX: die rechte, im Puffer gewrappte Fensterhaelfte wird in 8 Bit
+	// nicht verglichen, dort bleibt der HD-Hintergrund stehen. Der Banjo-Koerper
+	// (AKOS 0146) liegt mit seiner sichtbaren Flaeche vollstaendig in den linken
+	// 296 Spalten und wird ueber das HD-Kostuem gezeichnet.
 	const int sdX = sdLeft;
-	const int visX = visW;
+	const int visX = MIN(visW, MAX(0, (int)vs->w - sdX));
 
 	if (_hdFrameCount % 30 == 0)
 		hdPrintf("hdgeom: scale=%d camX=%d camY=%d bg=%dx%d room=%dx%d comp=%dx%d xstart=%d vs=%dx%d pitch=%d",
@@ -2214,8 +2219,8 @@ int step2_fgPixels = 0;
 			int hdY0 = hdYStart[sy], hdY1 = hdYStart[sy + 1];
 			if (hdY1 <= hdY0) continue;
 			// Die 8-Bit-Ebene steht in Pufferspalten (Pufferspalte 0 = Raumspalte 0), das
-			// sichtbare Fenster beginnt bei sdX: Zeile ab sdX lesen, dann ist Spalte sx
-			// dieselbe Raumstelle wie in der Vorlage und im HD-Hintergrund.
+			// sichtbare Fenster beginnt bei sdX. visX ist auf vs->w - sdX begrenzt, damit
+			// die Zeile nicht in Polster oder Folgezeile laeuft (siehe oben).
 			const uint8 *visRow = (const uint8 *)vs->getBasePtr(sdX, sy + sdTop);
 			const uint8 *cleanRow = (const uint8 *)_hdCleanBackground.getPixels()
 				? (const uint8 *)_hdCleanBackground.getBasePtr(0, sy) : nullptr;
