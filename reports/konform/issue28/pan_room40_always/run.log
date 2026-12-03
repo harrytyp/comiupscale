@@ -1,0 +1,298 @@
+Using configuration file: /opt/data/local/comi-hd-repo/release/linux/scummvm_video.ini
+WARNING: Could not initialize SDL joystick: SDL not built with joystick support!
+WARNING: You are missing a valid 'translations.dat' file. GUI translation will not be available!
+WARNING: generateZipSet: Could not find 'gui-icons.dat'!
+WARNING: ScummEngine: HD path from game-dir sibling: ./hd!
+WARNING: HDAssetManager: HD mode ENABLED at ./hd!
+WARNING: HDAssetManager: room 25 has two different backgrounds (./hd/backgrounds/0025_banjo.png, ./hd/backgrounds/bg_0025.png); using ./hd/backgrounds/bg_0025.png!
+WARNING: hd_trace: HdCostumeManager: 25302 HD costume frames available!
+WARNING: HdFontManager: Font 0 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: ./hd/fonts/FONT0.NUT_chars.png!
+WARNING: HdFontManager: Font 1 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: ./hd/fonts/FONT1.NUT_chars.png!
+WARNING: HdFontManager: Font 2 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: ./hd/fonts/FONT2.NUT_chars.png!
+WARNING: HdFontManager: Font 3 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: ./hd/fonts/FONT3.NUT_chars.png!
+WARNING: HdFontManager: Font 4 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: ./hd/fonts/FONT4.NUT_chars.png!
+WARNING: HD mode enabled, scale=4, path=./hd!
+WARNING: HDAssetManager: Converting 24-bit PNG to 32-bit RGBA!
+WARNING: HD: preloaded bg_0000 (2560x1920) scale=4!
+WARNING: HD: init at 2560x1920 fmt=32 bpp err=0!
+WARNING: hd_trace: setCameraAt(475,512) ignoriert (HD_CAM_FREEZE)!
+WARNING: HQ-MUSIC: no audio file ./hd/audio/43 Unleash the Cannons.wav (cue 1320-S~1.IMX) via mixer path!
+WARNING: HD: loaded bg for room 40 (4800x4800) scale=4 (room 1200x1200)!
+WARNING: JEV HARNESS: init v=8 hasKey=0 fd=9 path=/opt/data/tmp/jev_cmd_comi-b.fifo!
+WARNING: hd_trace: setCameraAt(476,509) ignoriert (HD_CAM_FREEZE)!
+WARNING: OBJQUEUE: 982 object textures queued for lazy loading!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=0 mask=0 pal=1!
+WARNING: CURSORDUMP: da w=80 h=56 bpp=4 pal=0 vis=0!
+WARNING: CURSORBLIT 1 t=5370 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(477,506) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 2 t=5589 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(478,503) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 3 t=5968 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(479,500) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 4 t=6432 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(480,497) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 5 t=6743 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(481,494) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 6 t=7000 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(482,491) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 7 t=7196 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(483,488) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 8 t=7445 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(484,485) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 9 t=7733 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(485,482) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 10 t=7929 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(486,479) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 11 t=8113 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(487,476) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 12 t=8301 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(488,473) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 13 t=8550 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(489,470) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 14 t=8733 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(490,467) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 15 t=8922 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(491,464) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 16 t=9111 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(492,461) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 17 t=9291 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(493,458) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 18 t=9471 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(494,455) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 19 t=9646 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(495,452) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 20 t=9822 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(496,449) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 21 t=10000 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(497,446) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 22 t=10200 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(498,443) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 23 t=10396 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(499,440) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 24 t=10572 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(500,437) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 25 t=10747 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(501,434) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 26 t=10924 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(502,431) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 27 t=11099 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(503,428) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 28 t=11275 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(504,425) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 29 t=11452 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(505,422) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: HD DEBUG: frame=30 bg=4800x4800 screen=640x480 comp=2560x1920 autoshots=0!
+WARNING: CURSORBLIT 30 t=11681 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(506,419) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORDUMP: da w=80 h=56 bpp=4 pal=0 vis=1!
+WARNING: CURSORBLIT 31 t=11906 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(507,416) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 32 t=12080 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(508,413) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 33 t=12255 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(509,410) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 34 t=12431 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(510,407) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 35 t=12606 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(511,404) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 36 t=12780 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(512,401) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 37 t=12955 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(513,398) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 38 t=13129 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(514,395) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 39 t=13305 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(515,392) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 40 t=13481 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(516,389) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 41 t=13654 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(517,386) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 42 t=13847 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(518,383) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 43 t=14028 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(519,380) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 44 t=14205 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(520,377) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 45 t=14468 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(521,374) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 46 t=14672 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(522,371) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 47 t=14924 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(523,368) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 48 t=15191 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(524,365) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 49 t=15375 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(525,362) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 50 t=15552 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(526,359) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 51 t=15726 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(527,356) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 52 t=15901 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(528,353) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 53 t=16075 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(529,350) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 54 t=16251 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(530,347) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 55 t=16427 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(531,344) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 56 t=16613 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(532,341) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 57 t=16804 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(533,338) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 58 t=16977 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(534,335) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 59 t=17153 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(535,332) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 60 t=17327 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(536,329) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORDUMP: da w=80 h=56 bpp=4 pal=0 vis=1!
+WARNING: CURSORBLIT 61 t=17552 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(537,326) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 62 t=17726 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(538,323) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 63 t=17900 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(539,320) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 64 t=18074 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(540,317) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 65 t=18254 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(541,314) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 66 t=18435 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(542,311) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 67 t=18615 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(543,308) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 68 t=18796 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(544,305) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 69 t=18978 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(545,302) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 70 t=19159 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(546,299) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 71 t=19341 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(547,296) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 72 t=19519 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(548,293) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 73 t=19699 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(549,290) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 74 t=19877 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(550,287) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 75 t=20057 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(551,284) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 76 t=20232 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(552,281) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 77 t=20418 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(553,278) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 78 t=20600 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(554,275) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 79 t=20780 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(555,272) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 80 t=20959 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(556,269) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 81 t=21132 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(557,266) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 82 t=21310 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(558,263) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 83 t=21492 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(559,260) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 84 t=21681 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(560,257) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 85 t=21864 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(561,254) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 86 t=22039 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(562,251) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 87 t=22212 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(563,248) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 88 t=22386 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(564,245) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 89 t=22563 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: setCameraAt(565,242) ignoriert (HD_CAM_FREEZE)!
+WARNING: CURSORDATA w=80 h=56 bpp=4 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 90 t=22736 w=80 h=56 hash=d44230a2!
+WARNING: hd_trace: HD_EXIT_AFTER=90 erreicht, Spiel wird beendet!
+User picked target 'comi' (engine ID 'scumm', game ID 'comi')...
