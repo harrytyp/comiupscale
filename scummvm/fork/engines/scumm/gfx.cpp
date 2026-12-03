@@ -3308,6 +3308,10 @@ int step2_fgPixels = 0;
 	// Besuchte HD-Bildpunkte und aus dem 8-Bit-Rest zurueckgeholte Punkte. Ohne diese
 	// Zahl ist eine Beschleunigung nur eine Behauptung (Backlog 11).
 	int step26_px = 0, step26_rest8 = 0;
+	// Schattenpunkte, die aus der 8-Bit-Ebene als Abdunklung des HD-Bildes uebernommen
+	// wurden (Issue 29). Getrennt gezaehlt, damit der Anteil des Schattens an den
+	// durchsichtigen Kostuemstellen messbar ist.
+	int step26_shadow = 0;
 	int step26_noCostume = 0, step26_noCel = 0, step26_noHdCostume = 0, step26_loadFail = 0;
 	// Feinaufteilung des Kostuempfads je Eintrag (Backlog 11, Schritt 3): erst damit ist
 	// "10 ms je Eintrag" belegt statt vermutet. Summen seit Start, Ausgabe alle 30 Bilder.
@@ -3581,6 +3585,12 @@ int step2_fgPixels = 0;
 			// Fensteranfangs.
 			const int drawX = actorPos.x - sdLeft;
 			const int drawY = actorPos.y - a->getElevation() - sdTop;
+			// Ein Bodenschatten liegt unter den Fuessen, nicht im ganzen Kostuemkasten.
+			// Nur dort darf ein durchsichtiger HD-Punkt als Schatten gedeutet werden;
+			// sonst wuerden grosse transparente Flaechen (Segel, Hand) zufaellig
+			// abgedunkelt. 16 Achtbitpunkte ueber der Fusslinie decken den Ansatz
+			// des Schattens ab (Raum 44: Schatten beginnt 8 Punkte ueber den Fuessen).
+			const int shadowMinY = (drawY - 16) * hdH / MAX(1, visH);
 			// Apply facing direction: in 8-bit, paintCelByleRLECommon negates
 			// xMoveCur when !_drawActorToRight, then compData.x += xMoveCur.
 			// This means: facing right → screenX = actorX + xMoveCur
@@ -3737,7 +3747,7 @@ int step2_fgPixels = 0;
 			// Quelldatei Alpha 0 hat. Das ist die Gegenprobe zur Frage, ob der
 			// Alpha-Kanal ueberhaupt ausgewertet wird.
 			const bool alphaSpy = getenv("HD_ALPHA_SPY") != nullptr;
-			int spyA0 = 0, spyA0Bg = 0, spyA0Keep = 0, spyA0Hd = 0, spyOpak = 0, spyHalb = 0;
+			int spyA0 = 0, spyA0Bg = 0, spyA0Keep = 0, spyA0Hd = 0, spyA0Shadow = 0, spyOpak = 0, spyHalb = 0;
 			const uint64 s26T2 = hdUsNow();
 			s26PrepUs += s26T2 - s26T1;
 			for (int oy = 0; oy < blitH; oy++) {
@@ -3882,11 +3892,15 @@ int step2_fgPixels = 0;
 								// Raum 89: die Hand ist ein 1296x1164 grosses HD-Kostuem, die
 								// Figur steckt in der 8-Bit-Ebene darunter.
 								bool foregroundBelow = false;
+								bool havePair = false;
+								byte curP = 0, cleanP = 0;
 								const int sx8 = x8Lauf;
 								if (zeile8Ok && (size_t)zeile8Basis + (size_t)sx8 < (size_t)_hdCleanValidSize &&
 								    cleanValidRow[sx8]) {
-									const byte curP = src8Row[sdX + sx8];
-									foregroundBelow = (curP != cleanRowBasis[sx8]);
+									curP = src8Row[sdX + sx8];
+									cleanP = cleanRowBasis[sx8];
+									foregroundBelow = (curP != cleanP);
+									havePair = true;
 								}
 								// Der eigene 8-Bit-Rest ist kein "Inhalt darunter": das HD-Kostuem
 								// ist die Fassung derselben Figur, nur ein paar Bildpunkte
@@ -3899,7 +3913,63 @@ int step2_fgPixels = 0;
 									step26_ring++;
 									foregroundBelow = false;
 								}
-								if (!foregroundBelow) {
+								// Issue 29: Der Schatten einer Figur steckt im 8-Bit-Cel als
+								// Palettenindex < 8. Der 8-Bit-Zeichner ersetzt ihn durch
+								// _shadowPalette[(stufe << 8) + Hintergrundindex], also durch
+								// eine abgedunkelte Fassung des Untergrunds (base-costume.cpp,
+								// _shadowMode == 3). Deshalb ist der Schatten im Original
+								// durchscheinend: die Textur darunter bleibt sichtbar.
+								// Die HD-Textur enthaelt dagegen einen festen Braunwert aus der
+								// Extraktion. Statt diesen Braunwert zu zeigen oder den Schatten
+								// ganz zu entfernen, wird der gemessene Grad der Abdunklung auf
+								// den HD-Hintergrund angewendet. Damit bleibt der Schatten
+								// transparent und traegt keine eigene Farbe.
+								bool shadowApplied = false;
+								if (!getenv("HD_NO_SHADOWBLEND") && havePair && _shadowPalette &&
+								    maskY >= shadowMinY && curP != cleanP &&
+								    (besitzer == (byte)ai || besitzer == (byte)255)) {
+									int shadowLevel = -1;
+									for (int lvl = 0; lvl < NUM_SHADOW_PALETTE; lvl++) {
+										if (_shadowPalette[(lvl << 8) + cleanP] == curP) {
+											shadowLevel = lvl;
+											break;
+										}
+									}
+									if (shadowLevel >= 0) {
+										const byte *sc = _currentPalette + curP * 3;
+										const byte *cc = _currentPalette + cleanP * 3;
+										const int sl = 3 * sc[0] + 6 * sc[1] + sc[2];
+										const int cl = 3 * cc[0] + 6 * cc[1] + cc[2];
+										int sa = (cl > 0 && sl < cl) ? (cl - sl) * 255 / cl : 0;
+										if (sa > 0) {
+											if (sa > 255)
+												sa = 255;
+											// Nicht den schon in der Komposition stehenden 8-Bit-
+											// Schatten weiter abdunkeln, sondern den HD-Hintergrund
+											// mit demselben Grad verdunkeln. Damit ist die
+											// Textur des HD-Bodens durch den Schatten sichtbar
+											// und es bleibt kein Palettenbraun stehen.
+											const int bgRX = MIN(maskX + camX, bgBreite - 1);
+											const byte *bgPix = bgZeile + (size_t)bgRX * bgBpp;
+											const uint32 k = 255 - sa;
+											const uint8 dr = bgPix[0];
+											const uint8 dg = bgPix[1];
+											const uint8 db = bgPix[2];
+											dstRow[ox] = ((dr * k) / 255)
+											           | (((dg * k) / 255) << 8)
+											           | (((db * k) / 255) << 16)
+											           | (0xFFu << 24);
+											if (!keineMaske)
+												maskDst[ox] = 1;
+											spyA0Shadow++;
+											step26_shadow++;
+											shadowApplied = true;
+										}
+									}
+								}
+								if (shadowApplied) {
+									// Schon als transparente Abdunklung gezeichnet.
+								} else if (!foregroundBelow) {
 									// Nothing behind → restore HD background
 									// Senkrecht gehoert der Kameraversatz ebenfalls dazu. Ohne ihn
 									// wird der Ozean aus einer ganz anderen Zeile zurueckgeholt und
@@ -3992,9 +4062,9 @@ int step2_fgPixels = 0;
 				static int spyZeilen = 0;
 				if (spyA0 > 0 && spyZeilen < 400) {
 					spyZeilen++;
-					hdPrintf("ALPHASPY ai=%d akos=%d cel=%d schatten=%d blit=%dx%d@%d,%d a0=%d a0bg=%d a0keep8=%d a0hd=%d opak=%d halb=%d",
+					hdPrintf("ALPHASPY ai=%d akos=%d cel=%d schatten=%d blit=%dx%d@%d,%d a0=%d a0bg=%d a0keep8=%d a0hd=%d a0schatten=%d opak=%d halb=%d",
 					         ai, (int)a->_costume, cel, (int)a->_shadowMode, blitW, blitH, blitX, blitY,
-					         spyA0, spyA0Bg, spyA0Keep, spyA0Hd, spyOpak, spyHalb);
+					         spyA0, spyA0Bg, spyA0Keep, spyA0Hd, spyA0Shadow, spyOpak, spyHalb);
 				}
 			}
 
@@ -4013,7 +4083,7 @@ int step2_fgPixels = 0;
 			if (hdCostumeOwn) hdCostumeScratch.free();
 		}
 		if (_hdFrameCount % 30 == 0)
-			hdPrintf("step2.6 costumes: loaded=%d skipped=%d (noCostume=%d noCel=%d noHdCostume=%d loadFail=%d) maskiert=%d saum=%d randdeckend=%d randhalb=%d px=%d rest8=%d", step26_loaded, step26_skipped, step26_noCostume, step26_noCel, step26_noHdCostume, step26_loadFail, step26_clipped, step26_ring, step26_randOpak, step26_randHalb, step26_px, step26_rest8);
+			hdPrintf("step2.6 costumes: loaded=%d skipped=%d (noCostume=%d noCel=%d noHdCostume=%d loadFail=%d) maskiert=%d saum=%d randdeckend=%d randhalb=%d px=%d rest8=%d schatten=%d", step26_loaded, step26_skipped, step26_noCostume, step26_noCel, step26_noHdCostume, step26_loadFail, step26_clipped, step26_ring, step26_randOpak, step26_randHalb, step26_px, step26_rest8, step26_shadow);
 
 		// ── HD Debug Overlay ──────────────────────────────────────
 		// Visualizes costume entry positioning on screen.
@@ -4629,6 +4699,11 @@ int step2_fgPixels = 0;
 			hdCapMs = 1;
 	}
 	if (getenv("HD_DUMP_SEQ") && (hdCapInv || !_hdInventoryOpen) && _hdCaptureArmed) {
+		// Zielordner fuer die Bildfolge. HD_DUMP_DIR ist in docs/DEBUG-FEATURES.md
+		// dokumentiert; ohne die Variable bleibt der bisherige globale Pfad.
+		const char *hdSeqDir = getenv("HD_DUMP_DIR");
+		if (!hdSeqDir || !*hdSeqDir)
+			hdSeqDir = "/opt/data/projects/comi-hd/work/dumps/hd_seq";
 		static int hdSeqNo = 0, hdSeqTick = 0;
 		bool nimm;
 		if (hdCapTime && _hdCaptureArmTime >= 0) {
@@ -4668,16 +4743,16 @@ int step2_fgPixels = 0;
 			nimm = _hdCurrentRoom == _currentRoom && hdSeqTick++ % 3 == 0;
 		}
 		if (nimm && hdSeqNo < 200) {
-			char spath[128], rpath[128];
-			snprintf(spath, sizeof(spath), "/opt/data/projects/comi-hd/work/dumps/hd_seq/h%05d.ppm", hdSeqNo);
-			snprintf(rpath, sizeof(rpath), "/opt/data/projects/comi-hd/work/dumps/hd_seq/r%05d.ppm", hdSeqNo);
+			char spath[512], rpath[512];
+			snprintf(spath, sizeof(spath), "%s/h%05d.ppm", hdSeqDir, hdSeqNo);
+			snprintf(rpath, sizeof(rpath), "%s/r%05d.ppm", hdSeqDir, hdSeqNo);
 			const bool geschrieben = hdWriteCompositeShotScaled(&_hdComposite, spath, 2);
 			if (getenv("HD_DUMP_CURSOR")) {
 				Graphics::Surface mitCursor;
 				mitCursor.copyFrom(_hdComposite);
 				hdDrawCursorInto(&mitCursor, 4, _mouse.x, _mouse.y);
-				char cpath[160];
-				snprintf(cpath, sizeof(cpath), "/opt/data/projects/comi-hd/work/dumps/hd_seq/h%05d_cur.ppm", hdSeqNo);
+				char cpath[512];
+				snprintf(cpath, sizeof(cpath), "%s/h%05d_cur.ppm", hdSeqDir, hdSeqNo);
 				hdWriteCompositeShotScaled(&mitCursor, cpath, 2);
 				mitCursor.free();
 			}
@@ -4701,7 +4776,9 @@ int step2_fgPixels = 0;
 			// Bildes reparieren. Ohne diese Zeile ist der Bezug zwischen Bild und Raumstelle
 			// unbekannt und jeder Patch waere geraten.
 			{
-				FILE *cf = fopen("/opt/data/projects/comi-hd/work/dumps/hd_seq/cam.txt", hdSeqNo == 0 ? "w" : "a");
+				char cpath2[512];
+				snprintf(cpath2, sizeof(cpath2), "%s/cam.txt", hdSeqDir);
+				FILE *cf = fopen(cpath2, hdSeqNo == 0 ? "w" : "a");
 				if (cf) {
 					// Aktivkennzeichen je Aufnahme (fg=, clean=): Anteil der 8-Bit-Vordergrundpixel
 					// an der Komposition. Steht er bei 100 Prozent, besteht das Bild nur aus der
@@ -4722,7 +4799,9 @@ int step2_fgPixels = 0;
 			// Bildnummer mitschreiben: nur damit laesst sich pruefen, ob zwei Laeufe wirklich
 			// dieselbe Spielzeit aufgenommen haben (Frame-Takt ab Raumeintritt).
 			{
-				FILE *ff = fopen("/opt/data/projects/comi-hd/work/dumps/hd_seq/frames.txt", hdSeqNo == 0 ? "w" : "a");
+				char fpath[512];
+				snprintf(fpath, sizeof(fpath), "%s/frames.txt", hdSeqDir);
+				FILE *ff = fopen(fpath, hdSeqNo == 0 ? "w" : "a");
 				if (ff) {
 					fprintf(ff, "%05d frame=%d arm=%d t=%d\n", hdSeqNo, (int)_hdFrameCount, _hdCaptureArmFrame, _hdGameMs - _hdCaptureArmTime);
 					fclose(ff);

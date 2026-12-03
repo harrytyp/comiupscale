@@ -1,0 +1,25 @@
+{
+  "issue": 29,
+  "title": "Schatten unter Figuren sind braun statt transparent",
+  "room": 44,
+  "stand": "fix/lane-c: Schatten-Palette wird als transparente Abdunklung auf den HD-Hintergrund angewendet",
+  "findings": [
+    "Raum 44 (Strand mit Kanone), Guybrush steht statisch auf x=366,y=300. Im 8-Bit-Original ist sein Schatten im Schattenfenster (x 295..331, y 284..311) dunkler Boden, nicht eine braune Flaeche: 62 verschiedene Farben, Mittel (167,140,74), Boden darueber (202,174,92).",
+    "Der Schatten ist ein Kostuem-Schatten, kein Blast-Objekt: die Akteure tragen _shadowMode=3, im ganzen Lauf gibt es keinen BLAST_DUMP mit mode=3. In base-costume.cpp wird fuer Palettenindizes < 8 der Hintergrundindex ueber _shadowTable[(stufe<<8)+dst] abgedunkelt; daher ist der Schatten im Original durchscheinend.",
+    "Die HD-Kostuem-PNGs enthalten die Schattenflaeche als festen Braunwert (153,52,3) aus der Extraktion. Fuer Guybrush ist dieser Bereich im Pack bereits auf Alpha 0 gesetzt (357 Frames, u. a. 0 und 22).",
+    "Ohne Fix bleibt an diesen Alpha-0-Stellen der 8-Bit-Schatten stehen: Log ai=1 akos=2 cel=22 a0=29620 a0keep8=5600 a0schatten=0. Mit Fix: a0keep8=605, a0schatten=7375; der Rest sind keine Schattenpunkte.",
+    "Der Fix erkennt den Schatten exakt ueber _shadowPalette[(stufe<<8)+sauberer Hintergrund] == aktueller 8-Bit-Index und dunkelt den HD-Hintergrund mit demselben Helligkeitsverhaeltnis ab. Nur der untere Kostuemrand nahe der Fusslinie wird geprueft (16 Achtbitpunkte Toleranz).",
+    "Messung mit festen Frames (HD_FIXED_DELTA=20, Frame 20..100): Unterschied ausschliesslich im Schattenfenster x 590..663, y 568..623 (Aufnahme-Koordinaten), 1530 Pixel. Luma vorher 146,7, nachher 129,5; 8-Bit-Vorlage 150,7. Der 8-Bit-Puffer bleibt punktgleich.",
+    "Sichtpruefung (sicht.sh 29 44 350,90, 14 s): Schattenfenster im HD-Bild Mittel (185,150,76), Luma 152; 8-Bit-Original (181,150,75), Luma 151. Vor dem Fix war dieselbe Stelle heller (199,161,82), Luma 163."
+  ],
+  "questions": [
+    {
+      "text": "Raum 44, Schatten unter Guybrush: Der Fix zeichnet den Schatten jetzt als transparente Abdunklung des HD-Bodens (HD-Luma 152, Original 151). Soll dieser Weg uebernommen werden?",
+      "options": [
+        "Ja, transparente Abdunklung des HD-Hintergrunds behalten (aktueller Fix).",
+        "Nein, Schatten ganz weglassen und nur den HD-Boden zeigen (Verhalten vor diesem Fix).",
+        "Nein, den braeunlichen 8-Bit-Schatten wie im alten Stand sichtbar stehen lassen."
+      ]
+    }
+  ]
+}
