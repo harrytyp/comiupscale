@@ -371,7 +371,7 @@ bool HdObjectManager::loadObject(int obj_nr, int room, int state, Graphics::Surf
 		dest.copyFrom(surf);
 		surf.free();
 		if (_vm)
-			_vm->hdPrintf("hdperf: lade objekt obj=%d room=%d state=%d ms=%llu w=%d h=%d call=loadObject cache=kalt",
+			_vm->hdPerfLogf("hdperf: lade objekt obj=%d room=%d state=%d ms=%llu w=%d h=%d call=loadObject cache=kalt",
 			              obj_nr, room, state, (unsigned long long)((hdOmUsNow() - hdOmT0) / 1000), dest.w, dest.h);
 		return true;
 	}
@@ -431,7 +431,7 @@ bool HdObjectManager::loadObject(int obj_nr, int room, int state, Graphics::Surf
 
 		if (_vm) {
 			const Graphics::Surface &s = _textureCache[objPath].surface;
-			_vm->hdPrintf("hdperf: lade objekt obj=%d room=%d state=%d ms=%llu w=%d h=%d call=%s cache=kalt",
+			_vm->hdPerfLogf("hdperf: lade objekt obj=%d room=%d state=%d ms=%llu w=%d h=%d call=%s cache=kalt",
 			              obj_nr, room, state, (unsigned long long)((hdOmUsNow() - hdOmT0) / 1000), s.w, s.h,
 			              caller ? caller : "intern");
 		}

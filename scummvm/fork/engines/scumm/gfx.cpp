@@ -5263,6 +5263,15 @@ void ScummEngine::hdPrintf(const char* fmt, ...) {
 	}
 }
 
+void ScummEngine::hdPerfLogf(const char* fmt, ...) {
+	char buf[512];
+	va_list args;
+	va_start(args, fmt);
+	vsnprintf(buf, sizeof(buf), fmt, args);
+	va_end(args);
+	hdPrintf("%s", buf);
+}
+
 void ScummEngine::hdDebugDump() {
 	return; // DISABLED: was writing ~60MB per frame — no-op to stop I/O
 	Common::DumpFile df;

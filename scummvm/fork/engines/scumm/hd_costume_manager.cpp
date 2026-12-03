@@ -1040,7 +1040,7 @@ bool HdCostumeManager::loadCostume(int akosId, int frame, Graphics::Surface &des
 		pruneCache();
 		s_usPrune += hdCmUsNow() - tPrune;
 		if (_vm)
-			_vm->hdPrintf("hdperf: lade kostuem akos=%d frame=%d ms=%llu w=%d h=%d call=%s cache=kalt",
+			_vm->hdPerfLogf("hdperf: lade kostuem akos=%d frame=%d ms=%llu w=%d h=%d call=%s cache=kalt",
 			              akosId, loadFrame, (unsigned long long)((hdCmUsNow() - hdCmT0) / 1000),
 			              surf.w, surf.h, caller ? caller : "intern");
 		return true;

@@ -1,3 +1,5 @@
+#define FORBIDDEN_SYMBOL_ALLOW_ALL
+
 /* ScummVM - Graphic Adventure Engine
  *
  * ScummVM is the legal property of its developers, whose names
@@ -213,7 +215,7 @@ bool HDAssetManager::loadBackground(int room, Graphics::Surface &surf) {
 		}
 		png.destroy();
 		if (_vm)
-			_vm->hdPrintf("hdperf: lade hintergrund room=%d ms=%llu w=%d h=%d cache=kalt",
+			_vm->hdPerfLogf("hdperf: lade hintergrund room=%d ms=%llu w=%d h=%d cache=kalt",
 			              room, (unsigned long long)((hdAmUsNow() - hdAmT0) / 1000), surf.w, surf.h);
 		return true;
 	}

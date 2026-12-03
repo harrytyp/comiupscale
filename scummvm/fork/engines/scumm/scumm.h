@@ -1556,6 +1556,10 @@ protected:
 public:
 	bool isLightOn() const;
 
+	/** Issue #14: oeffentlicher Zugang fuer die Asset-Manager, damit Ladezeiten
+	 *  mit Frame-Nummer in derselben Spur landen wie die Bildzeit. */
+	void hdPerfLogf(const char* fmt, ...);
+
 	virtual int getCurrentLights() const;
 
 protected:
