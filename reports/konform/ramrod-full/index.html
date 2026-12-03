@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Rohr und Schatztuer: Bleeding plus Schluesselfarbe</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px auto; max-width: 1200px; color: #222; line-height: 1.45; }
+  h1 { font-size: 1.5rem; }
+  h2 { font-size: 1.15rem; margin-top: 2rem; border-bottom: 1px solid #ddd; padding-bottom: .25rem; }
+  table { border-collapse: collapse; margin: .8rem 0 1.2rem; width: 100%; }
+  th, td { border: 1px solid #ccc; padding: .35rem .55rem; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: .5rem 0 1rem; }
+  .pair figure { margin: 0; background: #111; padding: 8px; border-radius: 4px; }
+  .pair img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+  .pair figcaption { color: #eee; font-size: .82rem; text-align: center; padding-top: 6px; }
+  .crop img { image-rendering: pixelated; }
+  code, pre { background: #f3f3f3; border-radius: 3px; }
+  pre { padding: .7rem; overflow-x: auto; font-size: .8rem; }
+  .note { color: #555; font-size: .9rem; }
+  .wide img { max-height: 620px; width: auto; }
+</style>
+</head>
+<body>
+<h1>Rohr und Schatztuer einmal komplett: Bleeding plus Schluesselfarbe</h1>
+
+<p class="note">Lane <code>/opt/data/worktrees/comi-c</code>, Branch <code>test/ramrod-full</code>,
+Basis <code>f52ac8f7</code>. Nur die zwei Objekttexturen
+<code>0009_ramrod-object_0000.png</code> und
+<code>0009_cannon-treasure-door_0000.png</code>. Produktionspack <code>hd/</code> gelesen, nicht
+geschrieben. Testtexturen liegen in <code>hd_test_ramrod/objects/</code>.</p>
+
+<h2>Messkriterien</h2>
+<ul>
+  <li>Schluessel je Datei aus dem 1x-Cel: haeufigste Farbe der transparenten Randpunkte, nur bei
+      gesaettigtem Gruen. Ergebnis fuer beide Dateien: (107, 199, 27).</li>
+  <li><b>Schluesselpixel</b>: euklidischer RGB-Abstand zur Schluesselfarbe &lt;= 20.</li>
+  <li><b>Gruene Pixel</b>: G &gt; R + 20 und G &gt; B + 40. Dieses weitere Mass misst den sichtbaren
+      Saum im Spielbild, weil der Upscaler und die Komposition die Farbe verschieben.</li>
+  <li><b>Randring</b>: sichtbare Pixel (Alpha &gt;= 32) mit hoechstens 3 px Abstand zur harten
+      Alphakante.</li>
+  <li><b>Spielbild</b>: Frame 0 aus Raum 9, Kamera 0,0, 1280x960. Objekt-Rechteck aus den
+      ROOM-OBJ-Positionen (Rohr 216,184 / 184x32; Tuer 432,112 / 136x232), auf das Komposit
+      verdoppelt. Zahlen innerhalb der projizierten Objekt-Alpha und im projizierten
+      Randring.</li>
+</ul>
+
+<h2>1. 1x-Cel, Ausgangsbefund</h2>
+<table>
+  <tr><th>Datei</th><th>Schluesselpixel 1x</th><th>Pixel gesamt</th><th>davon sichtbar (Alpha &gt;= 128)</th></tr>
+  <tr><td>0009_ramrod-object</td><td>1699</td><td>5888</td><td>12</td></tr>
+  <tr><td>0009_cannon-treasure-door</td><td>5193</td><td>31552</td><td>17</td></tr>
+</table>
+<p class="note">Die 1699 und 5193 sind der genannte Ausgangswert. Nur 12 beziehungsweise 17 dieser
+Punkte liegen auf sichtbarem Alpha, alle direkt an der Alphakante. Der Rest ist Hintergrund unter
+Alpha 0.</p>
+
+<h2>2. Textur, ausgeliefert gegen neu auf schwarzem Grund</h2>
+<table>
+  <tr><th>Objekt</th><th>Schluesselpixel gesamt vorher</th><th>nachher</th><th>Schluesselpixel sichtbar vorher</th><th>nachher</th><th>gruene Pixel sichtbar vorher</th><th>nachher</th><th>gruene Pixel im 3-px-Ring vorher</th><th>nachher</th></tr>
+  <tr><td>Rohr</td><td>26442</td><td>32</td><td>0</td><td>0</td><td>1848</td><td>1528</td><td>662</td><td>200</td></tr>
+  <tr><td>Schatztuer</td><td>81852</td><td>7816</td><td>0</td><td>0</td><td>703</td><td>192</td><td>703</td><td>191</td></tr>
+</table>
+<p class="note">Schluesselpixel gesamt zaehlt auch transparente Punkte. Dass nachher noch 32 und
+7816 stehen, sind transparente Flaechen weiter als 3 px von der Kante, die der Ringfilter
+absichtlich nicht anfasst. Sichtbar bleibt kein Schluesselpixel. Die verbleibenden gruenen Pixel
+sind echte Objektfarbe, kein Schluesselspill.</p>
+
+<div class="pair">
+  <figure><img src="tex_ramrod_delivered_full.png" alt="Rohr ausgeliefert"><figcaption>Rohr, ausgeliefertes Pack, schwarzer Grund</figcaption></figure>
+  <figure><img src="tex_ramrod_new_full.png" alt="Rohr neu"><figcaption>Rohr, neues Testpack, schwarzer Grund</figcaption></figure>
+</div>
+<div class="pair crop">
+  <figure><img src="tex_ramrod_delivered_crop.png" alt="Rohr ausgeliefert Zoom"><figcaption>Rohr, Ausschnitt x=200 y=16 160x100, NEAREST 3x</figcaption></figure>
+  <figure><img src="tex_ramrod_new_crop.png" alt="Rohr neu Zoom"><figcaption>Rohr, gleicher Ausschnitt, neues Testpack</figcaption></figure>
+</div>
+
+<div class="pair wide">
+  <figure><img src="tex_door_delivered_full.png" alt="Schatztuer ausgeliefert"><figcaption>Schatztuer, ausgeliefertes Pack, schwarzer Grund</figcaption></figure>
+  <figure><img src="tex_door_new_full.png" alt="Schatztuer neu"><figcaption>Schatztuer, neues Testpack, schwarzer Grund</figcaption></figure>
+</div>
+<div class="pair crop">
+  <figure><img src="tex_door_delivered_crop.png" alt="Schatztuer ausgeliefert Zoom"><figcaption>Tuer, Ausschnitt x=8 y=152 120x160, NEAREST 3x</figcaption></figure>
+  <figure><img src="tex_door_new_crop.png" alt="Schatztuer neu Zoom"><figcaption>Tuer, gleicher Ausschnitt, neues Testpack</figcaption></figure>
+</div>
+
+<h2>3. Spielbild Raum 9, ausgeliefert gegen neu</h2>
+<table>
+  <tr><th>Objekt</th><th>gruene Pixel im Objekt vorher</th><th>nachher</th><th>gruene Pixel im 3-px-Ring vorher</th><th>nachher</th><th>Schluesselpixel im Ring vorher</th><th>nachher</th><th>gruene Pixel im Objekt-Rechteck vorher</th><th>nachher</th></tr>
+  <tr><td>Rohr</td><td>413</td><td>309</td><td>138</td><td>48</td><td>0</td><td>1</td><td>454</td><td>321</td></tr>
+  <tr><td>Schatztuer</td><td>148</td><td>49</td><td>148</td><td>49</td><td>4</td><td>0</td><td>270</td><td>79</td></tr>
+</table>
+<p class="note">Das Objekt-Rechteck enthaelt Hintergrund. Die projizierte Objekt-Alpha und der
+projizierte Randring zaehlen nur die Objektflaeche. Der eine Schluesselpixel beim Rohr nachher
+entsteht in der Komposition aus einer Mischfarbe, in der Textur selbst ist kein sichtbarer
+Schluesselpixel mehr.</p>
+
+<div class="pair">
+  <figure><img src="game_delivered.png" alt="Raum 9 ausgeliefert"><figcaption>Raum 9, ausgeliefertes Pack, Frame 0, Kamera 0,0</figcaption></figure>
+  <figure><img src="game_new.png" alt="Raum 9 neu"><figcaption>Raum 9, neues Testpack, Frame 0, gleiche Kamera</figcaption></figure>
+</div>
+
+<div class="pair crop">
+  <figure><img src="game_ramrod_delivered_crop.png" alt="Rohr im Spiel ausgeliefert"><figcaption>Rohr im Spiel, ausgeliefert, NEAREST 3x</figcaption></figure>
+  <figure><img src="game_ramrod_new_crop.png" alt="Rohr im Spiel neu"><figcaption>Rohr im Spiel, neues Testpack</figcaption></figure>
+</div>
+<div class="pair crop">
+  <figure><img src="game_door_delivered_crop.png" alt="Tuer im Spiel ausgeliefert"><figcaption>Schatztuer im Spiel, ausgeliefert, NEAREST 2x</figcaption></figure>
+  <figure><img src="game_door_new_crop.png" alt="Tuer im Spiel neu"><figcaption>Schatztuer im Spiel, neues Testpack</figcaption></figure>
+</div>
+
+<h2>4. Ablauf</h2>
+<pre># 1) Bleeding und 4x-Upscale, Modell RealESRGAN_x4plus_anime_6B
+COMI_MODELS_DIR=/opt/data/local/comi-hd-repo/models \
+  /opt/data/local/comi-hd-repo/.venv-upscale/bin/python - &lt;&lt;'PY'
+from setup_wizard import alpha_bleed
+alpha_bleed.upscale_objects(
+    '/opt/data/cache/scratch/ramrod-full/src',
+    '/opt/data/worktrees/comi-c/hd/objects',
+    '/opt/data/cache/scratch/ramrod-full/bleed',
+    alpha_interp='bilinear', workers=1)
+PY
+# Ergebnis: 2 Dateien, 6867 gefuellte Punkte, 422 Alpha-Punkte verschieden
+
+# 2) Schluesselfarbe im 3-px-Ring entfernen (Schluessel aus dem 1x-Cel)
+/opt/data/local/comi-hd-repo/.venv-upscale/bin/python \
+  reports/konform/ramrod-full/remove_key.py \
+  /opt/data/projects/comi-hd/work/extract-full/objects/0009_ramrod-object_0000.png \
+  /opt/data/cache/scratch/ramrod-full/bleed/0009_ramrod-object_0000.png \
+  hd_test_ramrod/objects/0009_ramrod-object_0000.png
+# Rohr: 1 transparent gesetzt, 8 sichtbare Punkte auf Nachbarfarbe
+# Tuer: 44 transparent gesetzt, 6 sichtbare Punkte auf Nachbarfarbe
+
+# 3) Spiel, eigenes Display :96, Testpack als hd-Pfad
+cd /opt/data/cache/scratch/ramrod-full/test_run
+DISPLAY=:96 HD_DUMP_SEQ=1 HD_DUMP_DIR=../test_seq HD_CAPTURE_ROOM=9 \
+  HD_EXIT_AFTER=160 /opt/data/worktrees/comi-c/scummvm/fork/build-x11/scummvm \
+  --config=/opt/data/local/comi-hd-repo/release/linux/scummvm_video.ini \
+  --path=game --boot-param=9 comi
+# Ausgeliefert: gleicher Lauf in ../delivered_run mit hd -&gt; /opt/data/worktrees/comi-c/hd</pre>
+
+<p class="note">Messprogramm: <code>reports/konform/ramrod-full/remove_key.py</code> fuer den
+Filter. Rohwerte: <code>reports/konform/ramrod-full/messung.json</code>. Laeufe:
+<code>delivered.log</code>, <code>test.log</code>.</p>
+</body>
+</html>
