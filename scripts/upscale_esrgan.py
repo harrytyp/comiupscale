@@ -104,7 +104,15 @@ for old, new in {'conv_trunk': 'conv_body', 'trunk_conv': 'conv_body',
     state = {k.replace(old, new, 1) if old in k else k: v for k, v in state.items()}
 model.load_state_dict(state, strict=True)
 model.eval()
-print(f"Model loaded! {sum(p.numel() for p in model.parameters())/1e6:.1f}M params")
+_requested = os.environ.get("COMI_UPSCALE_DEVICE", "auto")
+if _requested == "cpu":
+    DEVICE = torch.device("cpu")
+elif torch.cuda.is_available():
+    DEVICE = torch.device("cuda")
+else:
+    DEVICE = torch.device("cpu")
+model.to(DEVICE)
+print(f"Model loaded! {sum(p.numel() for p in model.parameters())/1e6:.1f}M params on {DEVICE}")
 
 
 def chaikin_smooth(pts, iterations=3):
@@ -221,9 +229,10 @@ def model_forward(bgr):
     """
     rgb = bgr[:, :, ::-1].copy()
     t = torch.from_numpy(rgb.astype(np.float32) / 255.0).permute(2, 0, 1).unsqueeze(0)
+    t = t.to(DEVICE)
     with torch.no_grad():
         out = model(t).squeeze(0).clamp(0, 1)
-    return (out.numpy().transpose(1, 2, 0) * 255)
+    return (out.cpu().numpy().transpose(1, 2, 0) * 255)
 
 
 def upscale_bgr(bgr, tile=256, overlap=32):

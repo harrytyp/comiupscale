@@ -20,6 +20,12 @@ upscale:
   scale: 4
   gpu: "auto"                        # auto | 0 | 1 | 0,1 (for multi-gpu)
   tile_size: 0                       # 0=auto, >32 for VRAM-limited GPUs
+  backend: "local"                   # local | kaggle
+  kaggle:
+    dataset_slug: ""                 # owner/name of the input dataset
+    kernel_slug: ""                  # owner/name of the GPU kernel
+    accelerator: "NvidiaTeslaT4"     # Kaggle GPU shape
+    timeout_min: 60                  # kernel run time limit
 
 # ── Alpha mask filter ────────────────────────────────
 # Controls anti-aliasing on sprite transparency edges.

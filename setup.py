@@ -84,6 +84,13 @@ def wizard_mode(cfg):
         model = ui.ask("Model", default=cfg.get("upscale", {}).get("model", "realesrgan-x4plus-anime"))
         cfg.setdefault("upscale", {})["model"] = model
 
+        ui.section("Upscale Backend")
+        ui.info("local runs on this machine, kaggle runs the same upscale on a Kaggle GPU.")
+        backend = ui.ask("Backend", default=cfg.get("upscale", {}).get("backend", "local"))
+        if backend not in {"local", "kaggle"}:
+            backend = "local"
+        cfg.setdefault("upscale", {})["backend"] = backend
+
     # ── Summary ──
     ui.section("Configuration")
     ui.info(config.fmt(cfg))
@@ -112,6 +119,8 @@ def main():
                     help="Alpha edge mode: existing filter or pre-upscale bleed")
     ap.add_argument("--model", help="RealESRGAN model name")
     ap.add_argument("--gpu", default="auto", help="GPU device ID")
+    ap.add_argument("--backend", choices=["local", "kaggle"],
+                    help="Where the object upscale runs")
     ap.add_argument("--version", action="store_true", help="Show version")
     args = ap.parse_args()
 
@@ -136,6 +145,8 @@ def main():
         cfg["upscale"]["model"] = args.model
     if args.gpu:
         cfg["upscale"]["gpu"] = args.gpu
+    if args.backend:
+        cfg["upscale"]["backend"] = args.backend
 
     # ── Interactive wizard (if no --mode) ──
     if not args.mode:
