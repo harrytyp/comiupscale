@@ -42,7 +42,8 @@ F=48 DRAW raumobj obj=836 ... hd=(0,-276) 8bit=(0,-69)
 ```
 
 Das sind **18 px Schwankung** der zweiten Flagge (x=0 statt x=32). Der korrekte
-Blast-Pfad zeichnete dieselbe Flagge parallel fest bei `8bit=(32,346)`.
+Blast-Pfad zeichnete dieselbe Flagge parallel fest bei `8bit=(32,383)` (82x 383,
+4x 381, 1x 382; Frame 0 mit 216 ist die Kamera-Initialisierung).
 In der normalen Raumfolge (Eintritt ueber Raum 87) wurde die falsche Kopie
 durch den Sichtbarkeitstest meist verworfen; im `--boot-param=40`-Lauf nicht.
 
@@ -67,7 +68,7 @@ durch den Sichtbarkeitstest meist verworfen; im `--boot-param=40`-Lauf nicht.
 |---|---|---|
 | zweite HD-Flagge im Objektpfad | y = -87 .. -69 (8 Bit) | nicht mehr gezeichnet |
 | Schwankung der Flaggenposition | **18 px** | **0 px** |
-| Flagge im korrekten Blast-Pfad | y = 346 konstant | y = 383 konstant |
+| Flagge im korrekten Blast-Pfad | y = 381..383, Frame 0: 216 | y = 383 ab Frame 1, Frame 0: 150 |
 | x-Position | 0 (falsch) | 32 (wie 8 Bit) |
 
 ### Meer
@@ -102,7 +103,7 @@ daneben liegen. HTML: `reports/sicht/26/index.html`.
 - Build: `bash /opt/data/projects/comi-hd/autopilot/build-lane.sh .../build-x11`
   (rc=0, `LINK scummvm`).
 - Flaggenzahl aus `hd_state.log`: `DRAW raumobj obj=836` vorher 10 Zeilen von
-  y=-87 bis -69, nachher 0 Zeilen; `DRAW objekt obj=836` in beiden Laeufen
-  y=346/383 konstant.
+  y=-87 bis -69, nachher 0 Zeilen; `DRAW objekt obj=836` nachher 78x
+  y=383 (vorher 82x 383 / 4x 381 / 1x 382, Frame 0 216 bzw. 150).
 - Meerzahl aus `cam.txt` + `h*.ppm` + `hd/backgrounds/0040_shipcom1.png`
   (Skript in der Laufbeschreibung): Treffer falsche Zeile = 0.
