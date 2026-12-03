@@ -1,0 +1,25 @@
+{
+  "issue": 22,
+  "title": "Magenta (SCUMM-Maske 255) als Bildinhalt in Objekt-/Layer-Texturen",
+  "room": 9,
+  "stand": "fix/lane-b22 auf origin/main 000c6f06, HD-Pack /opt/data/local/comi-hd-repo/hd (comi-hd-final/hd) und geladener Pfad release/linux/game/hd, Sichtpaar mit Build scummvm/fork/build-x11 vom 2026-12-03",
+  "findings": [
+    "Messung im ausgelieferten Pack mit scripts/count_opaque_magenta.py (Kriterium r>200, b>150, g<60, Alpha>128): comi-hd-final/hd/objects 982 Dateien, 6726 deckende Magenta-Pixel, alle in 0001_logo-logo-object_0000.png; comi-hd-final/hd/objects_layers 234 Dateien, 37890, alle im selben Logo. release/linux/game/hd/objects 982 Dateien, 35453, nur Logo; objects_layers 234 Dateien, 37890, nur Logo. Alle uebrigen 981 Objekt- und 233 Layerdateien: 0.",
+    "Die im Issue genannte Restzahl 912 ist im aktuellen Pack nicht mehr vorhanden: die 366 0003_*-Texturen haben in comi-hd-final/hd und release/linux/game/hd jeweils 0 deckende Magenta-Pixel (366 Dateien, deckendes Magenta 0, inkl. Teilalpha 0). Die 912 war der Stand direkt nach dem v1.0.5-Lauf.",
+    "Das verbleibende Logo-Magenta ist Kunst, keine Maske: mask_index() aus scripts/mask_index.py liefert fuer objects/0001_logo-logo-object_0000.png aus comi-original-assets.zip None (kein Magenta-Palettenindex am Bildrand). Die 0003-Quellen werden erkannt: anchor-icon und system-cursor-icon Index 255 Randanteil 1.00, inventory-bg-object Index 255 Randanteil 0.76.",
+    "Repro im Spiel auf :95: Raum 9, Inventar waehrend der Aufnahme geoeffnet. 0 deckende Magenta-Pixel in allen belegten Aufnahmen: h00025 bis h00039 (messung_frames.txt, je 0), die drei abgelegten Paare h00010/h00020/h00030 (je 0) und das Sichtpaar h00090/r00090 (0). Die Dump-Gesamtzahl und die Frame-Nummer des Oeffnens stehen nicht im abgelegten Log und werden nicht behauptet. Belege: reports/konform/issue22/frames/ und messung_frames.txt.",
+    "Code-Pfad: gfx.cpp:3243-3257 behandelt Alpha korrekt (oa==255 deckend, oa>0 geblendet, oa==0 laesst das Ziel stehen). hd_object_manager.cpp:100-110 wuerde nur ein 3-Kanal-PNG mit Alpha=0xFF deckend laden; alle 982 Objekt- und 234 Layer-PNGs sind bereits RGBA, der Zweig greift nicht. hd_object_manager.cpp:118-121 aendert nur Saum/Alpha-Loecher. Kein Renderer-Fix noetig.",
+    "Herkunft des Sichtpaares: eigener sicht.sh-Lauf (:99) auf Raum 9, Paar h00090.ppm/r00090.ppm desselben Frames, Korrelation 0.859 (>0.8), mittlere Differenz 18.97, ausrichtung.txt=sicher. Im abgelegten hd.png (1280x960) und 8bit_nativ.png (640x480) ebenfalls 0 deckende Magenta-Pixel.",
+    "Keine Aenderung am Produktionspack und kein Asset-Kandidatenpack noetig; reine Mess- und Pruefartefakte plus das neue Zaehlskript scripts/count_opaque_magenta.py."
+  ],
+  "questions": [
+    {
+      "text": "Im ausgelieferten Pack ist ausser dem Logo kein deckendes Magenta in Objekt-/Layer-Texturen mehr messbar (0 in 981 Objekt- und 233 Layerdateien, 366 0003-Dateien ebenfalls 0). Soll Issue #22 damit als auf Texturebene behoben geschlossen werden?",
+      "options": [
+        "Ja, als behoben schliessen; das frueher sichtbare Magenta stammt aus einem Pack vor v1.0.5 und ist im aktuellen Stand weg.",
+        "Nein, offen lassen; ich liefere einen Screenshot mit sichtbarem Magenta und Raum/Objekt, dann messen wir genau diese Stelle.",
+        "Nur das Logo-Magenta pruefen: falls es im Spiel als Fehler auffaellt, braucht das Logo eine Ausnahme statt der Maskenregel."
+      ]
+    }
+  ]
+}
