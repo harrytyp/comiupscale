@@ -34,7 +34,15 @@
 #include "common/memstream.h"
 #include "image/png.h"
 
+#include <chrono>
+
 namespace Scumm {
+
+// Issue #14: Dauer eines einzelnen Ladevorgangs (PNG-Dekode + Nacharbeit + Cache).
+static inline uint64 hdOmUsNow() {
+	return (uint64)std::chrono::duration_cast<std::chrono::microseconds>(
+	       std::chrono::steady_clock::now().time_since_epoch()).count();
+}
 
 // ── Tracing helper ────────────────────────────────────
 #define HD_TRACE(path, exists) \
@@ -238,6 +246,7 @@ bool HdObjectManager::hasObject(int obj_nr, int room, int state) const {
 }
 
 bool HdObjectManager::loadObject(int obj_nr, int room, int state, Graphics::Surface &dest) {
+	const uint64 hdOmT0 = hdOmUsNow();
 	if (!_enabled)
 		return false;
 
@@ -361,10 +370,14 @@ bool HdObjectManager::loadObject(int obj_nr, int room, int state, Graphics::Surf
 
 		dest.copyFrom(surf);
 		surf.free();
+		if (_vm)
+			_vm->hdPrintf("hdperf: lade objekt obj=%d room=%d state=%d ms=%llu w=%d h=%d call=loadObject cache=kalt",
+			              obj_nr, room, state, (unsigned long long)((hdOmUsNow() - hdOmT0) / 1000), dest.w, dest.h);
 		return true;
 	}
 
-	const Graphics::Surface *HdObjectManager::getObjectSurface(int obj_nr, int room, int state) {
+	const Graphics::Surface *HdObjectManager::getObjectSurface(int obj_nr, int room, int state, const char *caller) {
+		const uint64 hdOmT0 = hdOmUsNow();
 		if (!_enabled)
 			return nullptr;
 
@@ -416,6 +429,12 @@ bool HdObjectManager::loadObject(int obj_nr, int room, int state, Graphics::Surf
 		entry.lastUsed = ++_lruCounter;
 		_textureCache[objPath] = entry;
 
+		if (_vm) {
+			const Graphics::Surface &s = _textureCache[objPath].surface;
+			_vm->hdPrintf("hdperf: lade objekt obj=%d room=%d state=%d ms=%llu w=%d h=%d call=%s cache=kalt",
+			              obj_nr, room, state, (unsigned long long)((hdOmUsNow() - hdOmT0) / 1000), s.w, s.h,
+			              caller ? caller : "intern");
+		}
 		return &_textureCache[objPath].surface;
 	}
 

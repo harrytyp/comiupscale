@@ -60,7 +60,7 @@ public:
 		/** Get const pointer to cached HD object surface (avoids copyFrom overhead).
 		 *  Returns nullptr if the object is not available. The returned surface
 		 *  is owned by the cache — do NOT free or modify it. */
-		const Graphics::Surface *getObjectSurface(int obj_nr, int room, int state);
+		const Graphics::Surface *getObjectSurface(int obj_nr, int room, int state, const char *caller = nullptr);
 
 		/** Check if an HD version exists for a given obj_nr/room/state. */
 	bool hasObject(int obj_nr, int room, int state) const;

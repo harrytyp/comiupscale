@@ -2723,7 +2723,7 @@ int step2_fgPixels = 0;
 							continue;
 						maxCel = MAX(maxCel, cel);
 						if (!_hdCostumeManager->isFrameCached(a->_costume, cel)) {
-							_hdCostumeManager->loadCostume(a->_costume, cel, tmpSurf);
+							_hdCostumeManager->loadCostume(a->_costume, cel, tmpSurf, nullptr, nullptr, nullptr, nullptr, "prewarm-raum");
 							tmpSurf.free();
 							prewarmCostumes++;
 						}
@@ -2904,7 +2904,7 @@ int step2_fgPixels = 0;
 					}
 			}
 
-			const Graphics::Surface *hdObjSurfPtr = _hdObjectManager->getObjectSurface(od.obj_nr, objRoom, objState);
+			const Graphics::Surface *hdObjSurfPtr = _hdObjectManager->getObjectSurface(od.obj_nr, objRoom, objState, "render-raumobj");
 			if (!hdObjSurfPtr) {
 				hdPrintf("MISS obj=%d(%s) room=%d state=%d fl=%d — loadObject failed",
 					od.obj_nr, _hdObjectManager->getObjectName(od.obj_nr).c_str(),
@@ -3405,7 +3405,7 @@ int step2_fgPixels = 0;
 				step25b_skipped++;
 				continue;
 			}
-			const Graphics::Surface *hdObjSurfPtr = _hdObjectManager->getObjectSurface(obj_nr, objRoom, objState);
+			const Graphics::Surface *hdObjSurfPtr = _hdObjectManager->getObjectSurface(obj_nr, objRoom, objState, "render-blast");
 			if (!hdObjSurfPtr) {
 				step25b_skipped++;
 				continue;
@@ -3687,7 +3687,7 @@ int step2_fgPixels = 0;
 			const uint64 s26T0 = hdUsNow();
 			const int s26PxVorher = step26_px;
 			const bool s26Geladen = _hdCostumeManager->loadCostume(a->_costume, cel, hdCostumeScratch, &hdCostumeSurfPtr,
-			                                    &rowFirst, &rowLast, &spanRows);
+			                                    &rowFirst, &rowLast, &spanRows, "render");
 			s26LoadUs += hdUsNow() - s26T0;
 			const uint64 s26T1 = hdUsNow();
 			if (!s26Geladen) {
@@ -5195,7 +5195,7 @@ int step2_fgPixels = 0;
 							pfBudget = false;
 							break;
 						}
-						_hdCostumeManager->loadCostume(a->_costume, cel, tmpSurf);
+						_hdCostumeManager->loadCostume(a->_costume, cel, tmpSurf, nullptr, nullptr, nullptr, nullptr, "prefetch");
 						tmpSurf.free();
 						if (_system->getMillis() - pfStart >= pfSliceMs) {
 							pfBudget = false;
