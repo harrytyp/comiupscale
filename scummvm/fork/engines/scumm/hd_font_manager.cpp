@@ -110,6 +110,30 @@ bool HdFontManager::loadFontSheet(int fontSlot) {
 		return false;
 	}
 
+	// Issue #36: Auerst alte Font-Sheets aus der Vor-#17-Pipeline sind
+	// vollstaendig deckend (Alpha ueberall 255) und tragen statt der Glyphen
+	// nur schwarze Platzhalter auf blau/magenta Hintergrund. drawChar wuerde
+	// daraus die ganze Zelle malen -> gefuellte Rechtecke. Solche Sheets
+	// werden verworfen; der 8-Bit-Font bleibt dann sichtbar (hasFont false).
+	bool hasTransparency = false;
+	if (pngSurf->format.bytesPerPixel == 4) {
+		for (int y = 0; y < pngSurf->h && !hasTransparency; y++) {
+			const uint32 *row = (const uint32 *)pngSurf->getBasePtr(0, y);
+			for (int x = 0; x < pngSurf->w; x++) {
+				if (((row[x] >> pngSurf->format.aShift) & 0xFF) < 128) {
+					hasTransparency = true;
+					break;
+				}
+			}
+		}
+	}
+	if (!hasTransparency) {
+		warning("HdFontManager: Font %d ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: %s",
+			fontSlot, path.toString('/').c_str());
+		png.destroy();
+		return false;
+	}
+
 	_fonts[fontSlot].surface.copyFrom(*pngSurf);
 	_fonts[fontSlot].loaded = true;
 	png.destroy();
