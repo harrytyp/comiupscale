@@ -1,0 +1,24 @@
+{
+  "issue": 24,
+  "title": "Objekt-Layer-Texturen tragen ihre Maske durch NUTcracker-Index 39",
+  "room": 9,
+  "stand": "fix/lane-c24 auf 12b92568: Ist-Zustand des ausgelieferten Packs gemessen; alle 234 Layer RGBA, keine mehr voll deckend. Sichtpaar aus einem HD_DUMP_SEQ-Lauf auf :99 (h00108/r00108), Korrelation 0.858.",
+  "findings": [
+    "Alle 234 Dateien in hd/objects_layers sind RGBA; 0 Dateien sind vollstaendig deckend (alle Pixel alpha=255). Insgesamt 1.511.362.560 Pixel, davon 26.378.676 deckend (1,75 %) und 1.484.983.884 transparent (98,25 %). Median deckend 0,326 %, Maximum 86,02 %.",
+    "Gegenprobe gegen hd/objects ueber die enge Alpha-Boundingbox: 225 vergleichbare Dateien, 220 exakt (XOR=0); Median 0,000 %, Worst Case 10,390 % (0001_logo-logo-object_0000.png). Die drei im Issue genannten Dateien 0009_cannon-door-keyhole, 0022_clring-a-gb-banjo-object und 0072_morts-lantern sind exakt 0,000 %.",
+    "Die 5 Restdateien erklaeren sich aus neueren Geschwister-Objekten im ausgelieferten Pack: deren Objekt-Alpha weicht von dem Stand ab, gegen den die Layer gebaut wurden (0087_easyhard-choice_0000/0001, 0087_foreign-placard, 0001_logo-disclaimer, 0001_logo-logo-object). Kandidatenpack hd/objects_layers_candidate24 korrigiert nur diese 5 per aktueller Objekt-Alpha und hardlinkt die uebrigen 229; danach 225/225 exakt, Median und Worst Case 0,000 %.",
+    "Skript-Pfad passt zu den Messwerten: mask_index.py:40-69 nimmt Index 39 ueber extra_indices an und verlangt Randberuehrung; fix_mask_alpha.py:144-165 bestimmt das Objektrechteck aus der Nicht-39-Flaeche (Index 39 als Canvas-Maske), :155-164 uebernimmt Alpha der Geschwister-Objekttextur, :197-198 fuellt den 4-px-Rand geometrisch.",
+    "Engine laedt zur Laufzeit keine Layer: hd_object_manager.cpp:263 nutzt buildObjectPath (hd/objects), buildLayerPath (:64-67, hd/objects_layers) wird nirgends aufgerufen; Kommentar :260-262 begruendet das. Im Spiel ist daher kein Sichtfehler aus den Layer-Dateien erwartbar.",
+    "Sichtpruefung Raum 9 (0009_cannon-door-keyhole, Canvas-Palette (63,63,27)): Paar h00108/r00108, Korrelation 0.858, mittlere Differenz 18.68, 173871 Pixel >25. Das ist der normale HD-vs-8-Bit-Abstand, kein Layer-Fehler."
+  ],
+  "questions": [
+    {
+      "text": "Der Ist-Zustand ist belegt: keine Layer-Datei ist mehr voll deckend, 220/225 vergleichbare Dateien stimmen exakt mit dem Geschwister-Objekt, 5 weichen ab (Worst Case 10,39 %, u. a. Menue-Logos und zwei Raum-87-Objekte). Ein Kandidatenpack mit aktualisierter Alpha fuer genau diese 5 Dateien liegt bereit. Wie soll weiter verfahren werden?",
+      "options": [
+        "Ja, das Kandidatenpack hd/objects_layers_candidate24 in das Produktionspack uebernehmen (225/225 exakt).",
+        "Nein, Produktionspack unveraendert lassen und die 5 Abweichungen nur dokumentieren, weil die Layer zur Laufzeit nicht geladen werden.",
+        "Nein, zuerst die 5 Dateien mit einer eigenen Sichtaufnahme der betroffenen Logos/Raum-87-Objekte pruefen, bevor Assets getauscht werden."
+      ]
+    }
+  ]
+}
