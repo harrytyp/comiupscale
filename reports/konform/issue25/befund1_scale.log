@@ -1,0 +1,28 @@
+Issue #25 Befund 1 - Beleg aus dem vorhandenen Lauf (fix/lane-a25, 2026-12-03 14:18-14:22)
+Quelle: reports/konform/issue25/room<R>/stdout.log und hd_state.log
+Kriterium: scale=4, room=1200x1200, comp=2560x1920 in jeder hdgeom-Zeile; BG-Datei 4800x4800.
+
+=== Raum 40 ===
+stdout.log: WARNING: HD: loaded bg for room 40 (4800x4800) scale=4 (room 1200x1200)!
+hd_state.log erste Zeile: F=0 hdgeom: scale=4 camX=768 camY=1148 bg=4800x4800 room=1200x1200 comp=2560x1920 xstart=192 vs=640x1200 pitch=648
+hd_state.log letzte Zeile: F=390 hdgeom: scale=4 camX=1088 camY=0 bg=4800x4800 room=1200x1200 comp=2560x1920 xstart=272 vs=640x1200 pitch=648
+hdgeom-Zeilen: 14, abweichend: 0
+
+=== Raum 41 ===
+stdout.log: WARNING: HD: loaded bg for room 41 (4800x4800) scale=4 (room 1200x1200)!
+hd_state.log erste Zeile: F=0 hdgeom: scale=4 camX=0 camY=664 bg=4800x4800 room=1200x1200 comp=2560x1920 xstart=0 vs=640x1200 pitch=648
+hd_state.log letzte Zeile: F=390 hdgeom: scale=4 camX=0 camY=0 bg=4800x4800 room=1200x1200 comp=2560x1920 xstart=0 vs=640x1200 pitch=648
+hdgeom-Zeilen: 14, abweichend: 0
+
+=== Raum 42 ===
+stdout.log: WARNING: HD: loaded bg for room 42 (4800x4800) scale=4 (room 1200x1200)!
+hd_state.log erste Zeile: F=0 hdgeom: scale=4 camX=1064 camY=1116 bg=4800x4800 room=1200x1200 comp=2560x1920 xstart=266 vs=640x1200 pitch=648
+hd_state.log letzte Zeile: F=390 hdgeom: scale=4 camX=1956 camY=0 bg=4800x4800 room=1200x1200 comp=2560x1920 xstart=489 vs=640x1200 pitch=648
+hdgeom-Zeilen: 14, abweichend: 0
+
+=== Raum 43 ===
+stdout.log: WARNING: HD: loaded bg for room 43 (4800x4800) scale=4 (room 1200x1200)!
+hd_state.log erste Zeile: F=0 hdgeom: scale=4 camX=228 camY=476 bg=4800x4800 room=1200x1200 comp=2560x1920 xstart=57 vs=640x1200 pitch=648
+hd_state.log letzte Zeile: F=390 hdgeom: scale=4 camX=0 camY=0 bg=4800x4800 room=1200x1200 comp=2560x1920 xstart=0 vs=640x1200 pitch=648
+hdgeom-Zeilen: 14, abweichend: 0
+

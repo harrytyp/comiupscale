@@ -1,0 +1,21 @@
+Raum | RMHD (Header) | BG dekodiert | OFFS-Groesse | erster Offset | Streifen | Streifen*8
+-----+---------------+--------------+--------------+---------------+----------+-----------
+  40 |  1200x1200  |  1200x1200  |          608 |           608 |      150 |      1200
+  41 |  1200x1200  |  1200x1200  |          608 |           608 |      150 |      1200
+  42 |  1200x1200  |  1200x1200  |          608 |           608 |      150 |      1200
+  43 |  1200x1200  |  1200x1200  |          608 |           608 |      150 |      1200
+
+Quellgrafik (Extrakte) und HD-Dateien (Produktionspack hd):
+Raum | Quellgrafik (7 Extrakte) | HD-Datei | HD / Quelle
+-----+--------------------------+----------+------------
+  40 | (1200, 1200)             | (4800, 4800) | (4.0, 4.0)
+  41 | (1200, 1200)             | (4800, 4800) | (4.0, 4.0)
+  42 | (1200, 1200)             | (4800, 4800) | (4.0, 4.0)
+  43 | (1200, 1200)             | (4800, 4800) | (4.0, 4.0)
+
+Pruefung: HD-Breite == 4 * Quellbreite und Headerbreite == Quellbreite == Streifen*8
+Raum 40: OK
+Raum 41: OK
+Raum 42: OK
+Raum 43: OK
+Gesamt: OK
