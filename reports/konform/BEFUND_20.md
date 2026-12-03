@@ -56,9 +56,14 @@ aus demselben Lauf (`room33_ist`, Frame 00002):
 ```
 8bit = 640x480      HD-Komposit = 1280x960 (Engine-Dump = Komposit/2)
 Korrelation        = 0.903
-MAD (0..255)       = 5.07
-Abweichung > 25    = 100762 Pixel (8.20 %)
+MAD (0..255)       = 5.07   (Mittel ueber die drei Kanaele)
+Abweichung > 25    = 100762 Pixel (8.20 %, Summe der drei Kanaldifferenzen)
 ```
+
+Nachtrag des Orchestrators (selbst nachgerechnet an den abgelegten PNGs): MAD 5.07 und
+8.20 % reproduzieren genau, wenn "> 25" auf die Summe der drei Kanaldifferenzen geht;
+pro Kanal gemittelt sind es 2,65 %. `reports/sicht/20/8bit.png` liegt als
+LANCZOS-Upscale in 1280x960 vor, nicht in 640x480.
 
 Damit liegt die Korrelation ueber 0,8; der Massstab ist 4,0 (Komposit 2560x1920 fuer
 einen 640x480-Bildschirm). Ein doppelt angewendeter Massstab (8 oder 16) wuerde das

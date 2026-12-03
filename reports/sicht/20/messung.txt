@@ -1,4 +1,4 @@
-8bit=640x480 hd=1280x960
+8bit=1280x960 (aus 640x480 LANCZOS-hochskaliert) hd=1280x960
 korrelation=0.903
-abweichung_pixel=100762 (8.20 %)
-MAD=5.07
+abweichung_pixel=100762 (8.20 %, Kriterium: Summe der drei Kanaldifferenzen > 25)
+MAD=5.07 (Mittel ueber die drei Kanaele)
