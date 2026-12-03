@@ -1795,7 +1795,7 @@ void ScummEngine::renderHDComposite() {
 		if (hdStateFile) {
 			fprintf(hdStateFile, "FRAMESTATE t=%u mx=%d my=%d userPut=%d inv=%d verb=%dx%d\n",
 			        g_system->getMillis(),
-			        _mouse.x, _mouse.y, (int)_userPut, _hdVerbSurface.w > 0 ? 1 : 0,
+			        _mouse.x, _mouse.y, (int)_userPut, _hdInventoryOpen ? 1 : 0,
 			        _hdVerbSurface.w, _hdVerbSurface.h);
 			fflush(hdStateFile);
 		}
