@@ -201,7 +201,7 @@ def step_alpha(cfg, progress):
 
 
 def step_alpha_bleed(cfg, progress):
-    """Fill colour below transparent object pixels before the upscale (alpha.edge)."""
+    """Fill the 1x key mask, bleed colour below alpha 0, then upscale (alpha.edge)."""
     if not cfg["alpha"].get("enabled", True):
         ui.info("Alpha fixup disabled — skipping alpha bleed")
         return False
@@ -212,41 +212,53 @@ def step_alpha_bleed(cfg, progress):
         ui.info(f"{cfg['mode']} mode — skipping alpha bleed")
         return False
 
-    source = _p("assets", "extracted", "COMI", "IMAGES", "objects")
-    reference = _p("hd", "objects")
-    if not os.path.isdir(reference):
-        reference = _p("game", "hd", "objects")
-    output = _p("assets", "upscaled", "objects_bleed")
-    if not os.path.isdir(source) or not os.path.isdir(reference):
-        ui.warn("Alpha bleed skipped — missing 1x objects or 4x alpha reference")
-        return False
-
     from setup_wizard import upscale_backend
 
     backend, kaggle = upscale_backend.backend_settings(cfg)
     model_path = os.environ.get("COMI_MODEL_PATH") or upscale_backend.default_model_path()
     if not os.path.isfile(model_path):
-        ui.warn("Alpha bleed skipped — model weights missing at %s" % model_path)
+        ui.warn("Alpha bleed skipped - model weights missing at %s" % model_path)
         return False
 
-    task = progress.add_task("  Alpha bleed + upscale (objects)...", total=100)
+    keyfill = bool(cfg["alpha"].get("keyfill", True))
+    key_distance = int(cfg["alpha"].get("key_distance", 20))
+    if keyfill and backend != "local":
+        ui.warn("Keyfill runs in the local backend only - %s uses the plain bleed" % backend)
+    groups = [
+        ("objects", "objects_bleed"),
+        ("objects_layers", "objects_layers_bleed"),
+    ]
+    did_work = False
+    for src_name, out_name in groups:
+        source = _p("assets", "extracted", "COMI", "IMAGES", src_name)
+        reference = _p("hd", src_name)
+        if not os.path.isdir(reference):
+            reference = _p("game", "hd", src_name)
+        output = _p("assets", "upscaled", out_name)
+        if not os.path.isdir(source) or not os.path.isdir(reference):
+            ui.warn("Alpha bleed skipped for %s - missing 1x source or 4x alpha reference" % src_name)
+            continue
 
-    def report(done, total=None, name=None):
-        if total is None:
-            progress.update(task, description="  Kaggle: %s" % done)
-        else:
-            progress.update(task, completed=int(done * 100 / max(total, 1)))
+        task = progress.add_task("  Keyfill + bleed + upscale (%s)..." % src_name, total=100)
 
-    ui.info("Filling colour below alpha 0, upscaling RGB, carrying alpha separately...")
-    ui.info("Backend: %s" % backend)
-    stats = upscale_backend.upscale_dir(
-        source, output, model_path, workers=2, reference_dir=reference,
-        alpha_interp="bilinear", backend=backend, kaggle=kaggle, progress=report)
-    progress.update(task, completed=100)
-    ui.success(
-        f"Alpha bleed: {stats['written']} written, {stats['skipped']} skipped, "
-        f"{stats['alpha_diff']} alpha pixels differ")
-    return True
+        def report(done, total=None, name=None, task=task):
+            if total is None:
+                progress.update(task, description="  Kaggle: %s" % done)
+            else:
+                progress.update(task, completed=int(done * 100 / max(total, 1)))
+
+        ui.info("%s: filling key mask and colour below alpha 0, then upscaling..." % src_name)
+        ui.info("Backend: %s" % backend)
+        stats = upscale_backend.upscale_dir(
+            source, output, model_path, workers=2, reference_dir=reference,
+            alpha_interp="bilinear", backend=backend, kaggle=kaggle, progress=report,
+            keyfill=keyfill, key_distance=key_distance)
+        progress.update(task, completed=100)
+        ui.success(
+            "%s: %s written, %s skipped, %s alpha pixels differ"
+            % (src_name, stats["written"], stats["skipped"], stats["alpha_diff"]))
+        did_work = True
+    return did_work
 
 
 def step_deploy(cfg, progress):
@@ -270,15 +282,19 @@ def step_deploy(cfg, progress):
                 ui.success(f"{label} deployed")
 
     if cfg["alpha"].get("edge", "filter") == "bleed":
-        bleed_src = _p("assets", "upscaled", "objects_bleed")
-        bleed_dst = _p("game", "hd", "objects")
-        if os.path.isdir(bleed_src):
-            os.makedirs(bleed_dst, exist_ok=True)
-            for f in os.listdir(bleed_src):
-                if f.endswith(".png"):
-                    shutil.copy2(os.path.join(bleed_src, f),
-                                 os.path.join(bleed_dst, f))
-            ui.success("Bleed objects deployed")
+        for src_name, dst_name in [
+            ("objects_bleed", "objects"),
+            ("objects_layers_bleed", "objects_layers"),
+        ]:
+            bleed_src = _p("assets", "upscaled", src_name)
+            bleed_dst = _p("game", "hd", dst_name)
+            if os.path.isdir(bleed_src):
+                os.makedirs(bleed_dst, exist_ok=True)
+                for f in os.listdir(bleed_src):
+                    if f.endswith(".png"):
+                        shutil.copy2(os.path.join(bleed_src, f),
+                                     os.path.join(bleed_dst, f))
+                ui.success(f"Bleed {dst_name} deployed")
 
     # Also copy backgrounds if they exist at root level
     hd_root = _p("game", "hd")

@@ -57,6 +57,8 @@ Consequences:
 - `alpha.edge`: how the colour under transparent pixels is treated before upscaling. The measured
   best option is `bleed` (fill edge colour outward, alpha untouched), see #43. Default stays what
   the shipped pack used until the candidate pack is verified on all 982 object textures.
+  With `bleed`, `alpha.keyfill` (default true) also fills the green key colour on the 1x cel
+  first, and `alpha.key_distance` (default 20) sets the RGB distance that counts as key.
 - `scummvm.source`: build the fork or download a binary.
 
 ## Requirements

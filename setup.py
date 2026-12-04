@@ -74,6 +74,19 @@ def wizard_mode(cfg):
         edge = "filter"
     cfg.setdefault("alpha", {})["edge"] = edge
 
+    ui.info("Keyfill fills the green key colour on the 1x cel before upscaling (bleed only).")
+    keyfill = ui.confirm("Fill key mask before upscale?",
+                         default=cfg.get("alpha", {}).get("keyfill", True))
+    cfg.setdefault("alpha", {})["keyfill"] = keyfill
+
+    ui.info("Key distance is the RGB distance from the key colour that still counts as key.")
+    dist_raw = ui.ask("Key distance", default=cfg.get("alpha", {}).get("key_distance", 20))
+    try:
+        key_distance = max(0, int(dist_raw))
+    except (TypeError, ValueError):
+        key_distance = 20
+    cfg.setdefault("alpha", {})["key_distance"] = key_distance
+
     # ── Upscale model ──
     if mode == "full":
         ui.section("Upscale Model")

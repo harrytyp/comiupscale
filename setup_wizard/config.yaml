@@ -34,10 +34,14 @@ upscale:
 # nearest:  No anti-aliasing, fastest (jagged edges)
 # edge:     filter = existing mask fixup (default)
 #           bleed  = fill colour below alpha 0 before upscale, alpha separate
+# keyfill:  true = fill the green key colour on the 1x cel before the upscale
+# key_distance: RGB distance to the key colour that counts as key (default 20)
 alpha:
   enabled: true
   filter: "lanczos"
   edge: "filter"
+  keyfill: true
+  key_distance: 20
 
 # ── Pre-upscaled downloads ───────────────────────────
 # If mode is "express", these URLs are used to download assets.
