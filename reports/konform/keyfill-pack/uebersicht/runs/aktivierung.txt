@@ -1,0 +1,7 @@
+readlink hd: /opt/data/local/comi-hd-repo/comi-hd-final/hd
+readlink -f hd: /opt/data/local/comi-hd-repo/scummvm/fork/hd
+md5 hd/objects/0069_guybrushs-animation-coffin_0003.png: a0ba42835021acf1a56f8ffb9f9c3ad7
+md5 hd_candidate44/objects/0069_guybrushs-animation-coffin_0003.png: 83f4ed7d6831c70e3bb8bfbf36db9abf
+nach Wechsel readlink hd: hd_candidate44
+nach Wechsel readlink -f hd: /opt/data/local/comi-hd-repo/hd_candidate44
+nach Wechsel md5 hd/objects/0069_guybrushs-animation-coffin_0003.png: 83f4ed7d6831c70e3bb8bfbf36db9abf
