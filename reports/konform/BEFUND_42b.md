@@ -108,7 +108,7 @@ durchgehend `fg=3.0 clean=1 heal=4 mask=0`).
 - `reports/konform/issue42b/run_before.log`, `run_after.log`,
   `run_room92_steps.log`
 
-Commit: `fix/lane-b42c` HEAD (Hash via `git log -1 --format=%H`); Messdatensatz:
+Commit: `dc7663d2` auf `fix/lane-b42c` (Sachstand; dieser BEFUND-Nachtrag ist der direkte Folgcommit); Messdatensatz:
 `before/h00000.ppm`, `after/h00000.ppm`, `before/r00000.ppm`; offener Rest:
 keiner fuer die Ursache dieses Blocks (Cursor-Overlay), Objekt-/Maskenfehler in
 der Region ausgeschlossen.
