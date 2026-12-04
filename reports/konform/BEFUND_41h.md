@@ -68,8 +68,10 @@ Kostuem 0070 wird in 38 Frames auf dem Schirm gezeichnet (Frames 2..39);
 ## 4. Verschwundene Pixel je Paar (gleiche Kamera)
 
 "Huhn-Flaeche, in N Huhn und in N+1 Hintergrund": **HD max = 0, Summe = 0;
-8-Bit max = 0, Summe = 0** ueber alle 38 gleiche-Kamera-Paare. Es gibt also
-keinen Hennausfall zwischen zwei Frames gleicher Kamera.
+8-Bit max = 0, Summe = 0** in allen **37** gleiche-Kamera-Paaren, deren
+Frame N ein Huhn hat. Das Paar `00->01` (Frames 1->2) hat in Frame 1 noch
+keinen Huhn-Zeichenaufruf und daher keinen Huhn-Anteil. Es gibt also keinen
+Hennausfall zwischen zwei Frames gleicher Kamera.
 
 Ganzbild (jeder Vordergrund, nicht nur das Huhn), Pixel in N Vordergrund und
 in N+1 Hintergrund:
@@ -124,8 +126,9 @@ Das Huhn selbst hat in der HD-Box 0 verschwundene Pixel.
 
 ## Befund
 
-**Kein Ausfall in Hennengroesse** zwischen Frames gleicher Kamera. Ueber alle
-38 gleiche-Kamera-Paare: Huhn-Flaeche verschwunden HD **0** / 8-Bit **0**;
+**Kein Ausfall in Hennengroesse** zwischen Frames gleicher Kamera. In allen
+37 gleiche-Kamera-Paaren mit Huhn in Frame N: Huhn-Flaeche verschwunden
+HD **0** / 8-Bit **0**;
 groesster Ganzbild-Verlust HD 4330 Pixel (Paar 1->2, ueber die ganze Breite,
 keine Huhnform), danach 1511 (Paar 36->37, links der Huhn-Box). Ein
 zeitweises Verschwinden des Huhns oder eines huhngrossen Bildteils ist in
