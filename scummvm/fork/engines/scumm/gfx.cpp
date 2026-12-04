@@ -4060,6 +4060,24 @@ int step2_fgPixels = 0;
 							continue;
 						}
 					}
+					// Issue 8: Der Kostuemschatten (_shadowMode == 3) liegt in der
+					// HD-Textur als deckender Braunwert (140..205 / 30..80 / <=15).
+					// Im Zielpuffer steht an dieser Stelle bereits der weiche
+					// 8-Bit-Schatten. Diesen Braunwert nicht noch einmal schreiben
+					// oder abdunkeln, sondern stehen lassen und die Alpha-Maske
+					// setzen, damit der spaetere rest8-Durchlauf ihn nicht durch
+					// HD-Hintergrund ersetzt.
+					if (alpha == 255 && a->_shadowMode == 3 && maskY >= shadowMinY) {
+						const uint8 sr = pix & 0xFF;
+						const uint8 sg = (pix >> 8) & 0xFF;
+						const uint8 sb = (pix >> 16) & 0xFF;
+						if (sr >= 140 && sr <= 205 && sg >= 30 && sg <= 80 && sb <= 15) {
+							if (!keineMaske)
+								hdAlphaMask[maskY * hdW + maskX] = 1;
+							step26_shadow++;
+							continue;
+						}
+					}
 					if (alpha == 255) {
 						// Voll deckender HD-Punkt: Komposit ueberschreiben.
 						// Frueher stand hier >= 128, damit gingen alle Randpunkte mit

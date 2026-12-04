@@ -126,3 +126,88 @@ durch #29 (`d6f3039b`) behoben. Die konkrete Frage mit drei Optionen steht in
 - `reports/konform/issue8/run_head_old/` – repr. Frame 10 (HD_NO_SHADOWBLEND=1) + Log
 - `reports/konform/issue8/{hd,8bit,diff,schatten_zoom}.png` – Sichtbelege
 - Vollstaendige 12-Frame-Rohbilder: `/opt/data/projects/comi-hd/work/dumps/hd_seq.laneB8_issue8_20261203/` (verschoben, nicht geloescht)
+
+---
+
+# Runde 5 – HD-Schatten genau einmal anwenden
+
+**Ergebnis Raum 28:** Auf `origin/main` (`6299a2ac`) ist der Mode-3-Kostuemschatten
+unter Guybrush als deckender Braunwert im HD-Bild (Luma 76,5; Verhaeltnis zum
+8-Bit-Boden **0,410**). Der Fix ueberspringt genau diesen Braunwert, setzt die
+Alpha-Maske und laesst den bereits im Zielpuffer stehenden 8-Bit-Schatten stehen.
+Danach: Luma **163,1**, Verhaeltnis **0,875** (Ziel 0,89 +- 0,03), also im Band.
+Kontrollflaeche 435000 Punkte: **0 Aenderungen**, gleicher SHA256.
+
+## 1. Baseline auf `origin/main`
+
+Frischer Lauf auf dem Lane-Binärbaum (`6299a2ac`), Raum 28, `HD_CAPTURE_ROOM=28
+HD_DUMP_SEQ=1 HD_EXIT_AFTER=140`, Dumps in `reports/konform/issue8/run28_r5_before/`.
+
+```
+/opt/data/local/comi-hd-repo/venv/bin/python reports/konform/issue8/mess_schatten_r5.py
+```
+
+```
+Raum 28: feste Familienmaske aus Vorher-Frame, n=1976
+  8-Bit-Schatten an den Familienpixeln 166.3 Luma
+  8-Bit-Boden (Runde-4-Referenz)       186.4 Luma  8bit-Schatten/Boden 0.892
+  Frame 0: Vorher 76.5 (0.410)  Nachher 163.1 (0.875)
+  Frame 46: Vorher 76.5 (0.410)  Nachher 163.1 (0.875)
+Kontrollflaeche 435000 px: geaendert 0, sha256 vorher 83b8abf5f6c40b5d nachher 83b8abf5f6c40b5d
+Gesamt geaendert 5234 von 1228800; Schattenfamilie vorher 4910 nachher 158
+```
+
+Fenster wie Runde 3/4: HD `x 969..1055, y 650..726` (Skala 2), 1976 Familienpixel,
+8-Bit-Schatten `x 484..527, y 325..362`, 8-Bit-Boden `x 484..527, y 323..361`
+(Runde-4-Referenz, Luma 186,4). Die feste Maske stammt aus dem Vorher-Frame; beide
+Frames (0 und 46) sind punktgleich.
+
+## 2. Fix
+
+Nur `scummvm/fork/engines/scumm/gfx.cpp`, im Alpha-255-Zweig des Kostuempfads
+(vor dem Schreiben `dstRow[ox] = pix`): Fuer `_shadowMode == 3` und die gemessene
+Braunfamilie (`R 140..205, G 30..80, B <= 15`) wird der HD-Braunpunkt nicht
+geschrieben. Stattdessen wird `hdAlphaMask = 1` gesetzt und der Punkt per
+`continue` uebersprungen. Damit bleibt der 8-Bit-Schatten im Zielpuffer stehen
+und wird weder ein zweites Mal abgedunkelt noch vom spaeteren `rest8`-Durchlauf
+durch HD-Hintergrund ersetzt. Runde 2/3 hatten den Punkt noch mit Alpha 140
+schwarz geblendet; das war der Faktor 2,5 zu dunkel (`c0f3abb1`, nicht in main).
+
+## 3. Nachher-Messung und Abnahme
+
+Lauf mit demselben Befehl wie Baseline, Dumps in
+`reports/konform/issue8/run28_r5_after/`.
+
+| Kriterium | Soll | Ist |
+|---|---|---|
+| Raum 28 Luma(Schatten)/Luma(8-Bit-Boden) | 0,89 +- 0,03 | **0,875** (163,1 / 186,4) |
+| Kontrollflaeche 435000 px | 0 Aenderungen | **0** (SHA256 `83b8abf5f6c40b5d` vor == nach) |
+| Raum 40 Wasser | unveraendert | **unklar** (siehe 4) |
+
+Zusatz: 5234 von 1228800 Pixeln aendern sich, alle in der Schattenfamilie
+(4910 -> 158 Brauntreffer). Die 1976 Familienpixel bleiben an derselben Stelle.
+
+## 4. Raum 40 Wasser: nicht sauber A/B messbar
+
+Zwei getrennte Laeufe (Vorher-Binary und Fix-Binary, je `HD_CAPTURE_ROOM=40
+HD_DUMP_SEQ=1 HD_CAPTURE_INV=1 HD_EXIT_AFTER=220`) erreichen unterschiedliche
+Szenenstaende: Kamera `cw=468x480` im Vorher-Lauf gegen `cw=640x480` im
+Nachher-Lauf, dazu animiertes Wasser zwischen den Prozessen. Ein pixelweiser
+Vergleich ergibt 165267 geaenderte Punkte und ist damit **kein Beleg** fuer oder
+gegen einen Fix-Effekt. Messbar ist nur: die Braunfamilie in Raum 40 hat vorher
+und nachher je **130** Punkte; der Codezweig greift ausschliesslich bei
+`_shadowMode == 3`. Das Kriterium "Wasser unveraendert" bleibt in dieser Runde
+**offen/unklar**, nicht abgenommen. Fuer einen belastbaren A/B muesste derselbe
+Frame deterministisch (gleicher Szenenstand) aus beiden Binaerstaenden kommen.
+
+## 5. Nachrechnen
+
+```
+cd /opt/data/worktrees/comi-b
+/opt/data/local/comi-hd-repo/venv/bin/python reports/konform/issue8/mess_schatten_r5.py
+```
+
+Skriptpfad: `reports/konform/issue8/mess_schatten_r5.py` (skriptrelativ, direkt
+erneut startbar). Belege: `reports/konform/issue8/run28_r5_before/` und
+`run28_r5_after/` (Frames 0 und 46 sowie `cam.txt`/`frames.txt`/`run.log`),
+`run40_r5_before/` und `run40_r5_after_inv/` (Frame 0).
