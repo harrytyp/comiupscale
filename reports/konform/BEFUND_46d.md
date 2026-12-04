@@ -53,11 +53,18 @@ Fensterprobe aus `BEFUND_46b.md`: R130,4/G85,8/B49,2). Die 8-Bit-Referenz ist di
 Raumflaeche (R108,4/G112,1/B90,2). Das sind zwei verschiedene sichtbare Bilder,
 kein Kamera-/Momentschiefstand.
 
+Provenienz/Nachpruefung: die Originaldumps des Paares liegen unter
+`reports/konform/issue46d/archive/hd_seq_run1_used/{h00007,r00007}.ppm`
+(Mittel R108,2/G112,0/B90,1 fuer `r00007`), die Lauf-Ausgaben des zweiten
+Versuchs unter `hd_seq_run2/`. Die Zahlen oben sind auch ohne die PPM direkt aus
+den committeten `reports/sicht/46/8bit.png` und `hd.png` nachgerechnet: Mittelwerte
+identisch, Korrelation auf dem L-Kanal 0,0019.
+
 ## 4. Warum das Inventar nicht zubekommen war
 
-- `inv close` ueber den FIFO: `hd_state.log:846`
+- `inv close` ueber den FIFO (`run_invclose/hd_state.log:846`):
   `JEV HARNESS: INVENTORY 0 invScript=0 room=25`, aber die Aufnahme-Trace bleibt
-  `inv=1` (`run.log:524/645 ... shots=0`), Lauf endet `rc=1` ohne Paar.
+  `inv=1` (`run_invclose/run.log:524/645 ... shots=0`), Lauf endet `rc=1` ohne Paar.
 - `HD_LOAD_SLOT=0` + `HD_JUMP_ROOM=25` + `HD_HIDE_UI=1`: ebenfalls
   `run.log:291 capture room=25 ... inv=1 capInv=0 shots=0`, `rc=1`.
   `_userPut=0` schaltet das Brett nicht ab, weil es aus dem geladenen Zustand
