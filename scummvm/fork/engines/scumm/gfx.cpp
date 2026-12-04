@@ -4986,13 +4986,19 @@ int step2_fgPixels = 0;
 				hdWriteCompositeShotScaled(&_hdComposite, path, 2);
 				// Dieselbe Stelle im Original ablegen. Eigenes Verzeichnis, sonst zieht die
 				// Montage die Referenzbilder mit ins Video (ihr Suchmuster ist *_raumN_*).
-				int refW = MIN(_screenWidth, (int)vs->w - (int)vs->xstart);
-				int refH = MIN(_screenHeight, (int)vs->h);
+				// Die Vorlage muss dasselbe Fenster lesen wie die Komposition (sdLeft/sdTop),
+				// nicht (0,0): in hohen Raeumen ist Zeile 0 die Raumkante, nicht der
+				// Fensteranfang, und die Vorlage stand still, waehrend die Kamera fuhr.
+				const int refLeft = hdWindowLeft();
+				const int refTop = ((int)_roomHeight > _screenHeight)
+				                   ? CLIP((int)_screenTop, 0, (int)_roomHeight - (int)_screenHeight) : 0;
+				int refW = MIN(_screenWidth, (int)vs->w - refLeft);
+				int refH = MIN(_screenHeight, (int)vs->h - refTop);
 				if (refW > 0 && refH > 0) {
 					char rpath[128];
 					snprintf(rpath, sizeof(rpath), "/opt/data/projects/comi-hd/work/dumps/hd_refscan/r%03d_raum%d_cam%d.ppm",
 					         shotNo, _currentRoom, (int)camera._cur.x);
-					hdDumpReference(rpath, (const byte *)vs->getBasePtr(0, 0),
+					hdDumpReference(rpath, (const byte *)vs->getBasePtr(refLeft, refTop),
 					                vs->pitch, refW, refH, _currentPalette);
 				}
 			}
