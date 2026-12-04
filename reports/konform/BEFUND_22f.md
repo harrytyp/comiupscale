@@ -67,8 +67,10 @@ Kriterium wie im Auftrag: `R>200, B>200, G<100`. Zusaetzlich die weite Fassung
 
 Alle 18 Raum-9-Paare des Figurenlaufs (Seq 0 bis 17, Frames 65 bis 116) haben in HD
 und 8 Bit je 0 strenge und 0 weite Magenta-Pixel. Magenta tritt erst nach dem
-Verlassen von Raum 9 auf: in Raum 83 zeigt jeder Frame ab Seq 57 (Frame 236) rund
-239 strenge und 12.898 weite Pixel, in Raum 85 rund 238 strenge und 12.706 weite.
+Verlassen von Raum 9 auf: in Raum 83 tragen 26 der 38 Frames 238-239 strenge und
+12.700-12.900 weite Pixel, 12 Frames (Seq 65 bis 80) fallen auf 99-165 strenge und
+9.500-11.300 weite. In Raum 85 traegt nur der erste Frame (Seq 94) 238 strenge und
+12.706 weite, die 24 folgenden je 0.
 Ueber den ganzen Lauf sind es 7183 strenge und 441.597 weite Pixel, davon 6945
 strenge in Raum 83 und 238 in Raum 85; die 8-Bit-Bilder dieser beiden Raeume haben
 je 0 strenge Pixel. Das ist nicht Raum 9. In den vier Raum-9-Objekten des

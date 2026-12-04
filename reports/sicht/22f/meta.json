@@ -7,7 +7,7 @@
     "Figurenpaar: 120 Paare, verwendet h00010/r00010 (F=95), sechs costume-HIT-Zeilen im Zustandslog, also Figuren im Bild. Figurenfreies Gegenpaar h00180/r00180, Korrelation 0.942, mittlere Differenz 15.42, Ausrichtung sicher.",
     "Kein globaler Farbfilter: Hintergrund HD/8-Bit je Kanal 0.999 / 0.983 / 0.949. Die Figur ist nur auf der Haut heller, R 1.056, G 1.310, B 1.707, also heller und weniger gesaettigt statt roeter; Kleidung 1.041 / 1.036 / 1.127. Ich habe die Masken und Mittelwerte aus den committeten PPMs nachgerechnet, 26.791 Figurpixel, davon 4.800 Haut, und alle Verhaeltnisse stimmen auf die vierte Stelle.",
     "Kein Magenta in Raum 9: alle 18 Figurenpaare und das figurenfreie Paar haben in HD und 8 Bit je 0 strenge (R>200, B>200, G<100) und 0 weite (R>150, B>150, G<100) Magenta-Pixel. Beide committeten PPMs habe ich selbst nachgezaehlt, 0 und 0.",
-    "Magenta sitzt in den Raeumen 83 und 85: ab Seq 57 (Frame 236) rund 239 strenge und 12.898 weite Pixel je Frame in Raum 83, rund 238 und 12.706 in Raum 85. Ueber den Lauf 7183 strenge und 441.597 weite; die 8-Bit-Bilder derselben Frames haben 0 strenge Pixel. Die strenge Fassung ist damit ein HD-Effekt, nicht im Original.",
+    "Magenta sitzt in den Raeumen 83 und 85, nicht in Raum 9: in Raum 83 tragen 26 der 38 Frames 238-239 strenge und 12.700-12.900 weite Pixel, 12 Frames (Seq 65 bis 80) fallen auf 99 bis 165 strenge und 9.500 bis 11.300 weite. In Raum 85 traegt nur der erste Frame (Seq 94) 238 strenge und 12.706 weite, die 24 folgenden je 0. Ueber den Lauf 7183 strenge und 441.597 weite Pixel; die 8-Bit-Bilder derselben Frames haben 0 strenge Pixel. Die strenge Fassung ist damit ein HD-Effekt, nicht im Original.",
     "Die vier Raum-9-Objekte aus hd_candidate44 haben kein R-Verhaeltnis ueber 1.01 gegen die 1x-Vorlage; eine rote Kanalverschiebung kommt aus diesen Assets nicht. Eine Farbverschiebung an den Figuren ist mit diesen Objektassets nicht erklaerbar, weil hd_candidate44 keine Kostueme enthaelt.",
     "Grenze: das vom Nutzer gesehene Magenta in Raum 9 ist mit diesem Lauf nicht reproduziert. Ob es an einer anderen Stelle, einem anderen Build oder einem anderen Spielzustand haengt, ist nicht gemessen."
   ],
@@ -19,6 +19,14 @@
         "Auf deinen Screenshot warten: du schickst Bild plus Raum und Szene, in der das Magenta in Raum 9 sichtbar ist, und ich messe genau diese Stelle.",
         "Als nicht reproduzierbar archivieren und #22 geschlossen lassen, bis das Magenta wieder im Spiel auffaellt."
       ]
+    }
+  ],
+  "paare": [
+    {
+      "caption": "Raum 9 mit Figuren, Frame 95 (h00010/r00010)",
+      "8bit": "raum9_figuren_8bit.png",
+      "hd": "raum9_figuren_hd.png",
+      "diff": "raum9_figuren_diff.png"
     }
   ]
 }
