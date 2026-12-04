@@ -1833,6 +1833,8 @@ void ScummEngine::renderHDComposite() {
 		return;
 	}
 
+	_hdInventoryOpen = false;
+
 	// Bis zum Aufnahmezeitpunkt nur 8-Bit zeichnen (HD_OFF_UNTIL=<jiffies>). Die
 	// HD-Komposition kostet je Bild das Vielfache der 8-Bit-Ausgabe; ohne sie laeuft die
 	// Spielzeit im selben Wall-Clock-Takt viel weiter. Der Spielzustand aendert sich nicht,
@@ -5040,6 +5042,19 @@ int step2_fgPixels = 0;
 		hdCapMs = getenv("HD_CAPTURE_MS") ? atoi(getenv("HD_CAPTURE_MS")) : 45;
 		if (hdCapMs < 1)
 			hdCapMs = 1;
+	}
+	if (getenv("HD_TRACE_ARM") && getenv("HD_DUMP_SEQ")) {
+		static int hdArmTrace = 0, hdArmLast = -1;
+		const int hdArmState = (_hdCaptureArmed ? 1 : 0) * 16
+		                     + (_hdInventoryOpen ? 1 : 0) * 8
+		                     + (hdCapInv ? 4 : 0)
+		                     + (_hdCurrentRoom == _currentRoom ? 2 : 0)
+		                     + (_hdComposite.w > 0 && _hdComposite.h > 0 ? 1 : 0);
+		if (hdArmState != hdArmLast || hdArmTrace++ % 60 == 0)
+			warning("hd_trace-arm: capture room=%d armed=%d inv=%d capInv=%d hdCur=%d comp=%dx%d shots=%d",
+			        _currentRoom, _hdCaptureArmed ? 1 : 0, _hdInventoryOpen ? 1 : 0, hdCapInv,
+			        _hdCurrentRoom, _hdComposite.w, _hdComposite.h, (int)_hdSeqWritten);
+		hdArmLast = hdArmState;
 	}
 	if (getenv("HD_DUMP_SEQ") && (hdCapInv || !_hdInventoryOpen) && _hdCaptureArmed) {
 		// Zielordner fuer die Bildfolge. HD_DUMP_DIR ist in docs/DEBUG-FEATURES.md
