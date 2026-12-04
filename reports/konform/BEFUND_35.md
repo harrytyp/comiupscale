@@ -1,135 +1,176 @@
-# BEFUND 35 – Cursor-Glitch bis zum ersten Klick / nach Rueckkehr vom Schiff
+# BEFUND 35 - Cursor-Glitch: vier Symbole aus einer 80x56-Surface
 
-**Ergebnis:** Auf dem Linux-Build (origin/main `ab24336a`, HD-Pack im
-`/opt/data/local/comi-hd-repo`) ist der gemeldete Cursor-Glitch **nicht
-reproduzierbar**. Der Cursor behaelt in den ersten Bildern und nach der
-Rueckkehr nach Raum 9 seine Form. Der einzige messbare Zustandswechsel ist ein
-Farbunterschied von 37 Pixeln mit maximal 6 Stufen je Kanal (Summe max. 24),
-also unter dem Messkriterium "Summe der drei Kanaldifferenzen > 25". Kein
-erzwungener Fix.
+**Ergebnis (Stand 2026-12-04): reproduziert auf dem Linux-Build.** Der Zustand
+vor dem ersten Klick zeigt nicht einen Cursor, sondern eine 80 Pixel breite
+Cursor-Surface mit vier kleinen Symbolen in einer weissen 80x14-Zeile. Genau das
+ist auf `cursor-glitch-report.jpg` und `cursor-glitch-zoom.png` zu sehen. Die
+Surface wird in voller Breite gezeichnet.
 
-Gemessen mit demselben Kriterium wie in den anderen Befunden: ein Pixel zaehlt
-als abweichend, wenn `|dR|+|dG|+|dB| > 25`.
+Damit ist der Satz aus dem ersten Befund "auf dem Linux-Build nicht
+reproduzierbar" widerlegt. Die dortige Messung hatte einen spaeteren Frame nach
+dem Mausereignis betrachtet und den 80x14-Streifen als eine Pfeilform gedeutet.
+Der Zustand davor, `h00000` ohne Klick, zeigt die vier Zellen.
 
-## 1. Cursor-Pfad im Fork (Zeilen)
+Ein Fix wurde nicht eingebaut. Die Messung belegt die Ursache (Vollbreiten-Blit
+einer mehrzelligen Surface), aber nicht, welche Zelle oder welches HD-Asset
+stattdessen gezeichnet werden soll. Diese Stelle bleibt ausdruecklich offen.
 
-| Aufgabe | Datei:Zeile | Code |
-|---|---|---|
-| Cursor ins HD-Komposit zeichnen (normaler Pfeil) | `engines/scumm/gfx.cpp:4590-4591` | `if (_hdCursorObject == 0 && _hdComposite.getPixels()) hdDrawCursorInto(&_hdComposite, _hdScale, _mouse.x, _mouse.y);` |
-| Cursor-Zeichner, Skalierung um `k` | `engines/scumm/gfx.cpp:1372-1423` | `hdDrawCursorInto(surf,k,mx,my)`; `ox=(mx-hsx)*k`, `oy=(my-hsy)*k` (1384-1385), Pixelblock `k*k` (1410-1419) |
-| Cursor verstecken/blanken fuer HD-Objekt | `engines/scumm/gfx.cpp:4611-4612` | `CursorMan.replaceCursor(blank,1,1,0,0,0,true); // blank cursor instead of hiding` |
-| Cursor nach HD-Neuaufbau neu zeichnen lassen | `engines/scumm/gfx.cpp:615-620` | `CursorMan.showMouse(false); CursorMan.showMouse(true);` (abschaltbar mit `HD_CURSOR_FIX_OFF`) |
-| Engine setzt Cursor im Screenformat (32 Bit) | `engines/scumm/cursor.cpp:433-438` | `Graphics::PixelFormat format = _system->getScreenFormat(); CursorMan.replaceCursor(...,&format);` |
-| Backend skaliert Cursor mit `scaleFactor` | `backends/graphics/surfacesdl/surfacesdl-graphics.cpp:2369-2382` | `cursorScale=_videoMode.scaleFactor; rW=w*cursorScale; rH=h*cursorScale;` |
-| Wartesymbol beim Raumeintritt | `engines/scumm/gfx.cpp:2669-2680` | `CursorMan.replaceCursor(*waitSurf, waitSurf->w/2, waitSurf->h/2, 0, true); _system->updateScreen();` |
-| Sichtbarkeit jeden Frame | `engines/scumm/scumm.cpp:4187` | `CursorMan.showMouse(_cursor.state > 0);` |
+## 1. Deterministischer Zustand vor dem ersten Klick
 
-## 2. Die drei Kandidaten, der Reihe nach
-
-**Kandidat 1 – Textur erst beim naechsten Ereignis: Mechanismus vorhanden, aber
-nicht sichtbar.** Ohne Mausereignis bleibt der vom Backend gezeichnete
-Cursor-Fingerabdruck 80 Blits lang `d44230a2`; sobald ein Mausereignis kommt, ist
-es `77a0f246` (`run_room9_nomouse.log` / `run_room9_mouse.log`). Die beiden
-80x56-Surfaces enthalten aber denselben Cursor-Inhalt (belegte Zeilen
-`y=0..13`, im Komposit als 80x14-Streifen bei 2x sichtbar). Es
-aendern sich nur **37 von 4480 Pixeln**, maximal **6
-je Kanal**, Summe maximal **24**. Bei `>25` sind es **0** abweichende Pixel.
-Der in `gfx.cpp:617-620` erzwungene Neuzeichner greift, der Rest ist ein
-Paletten-Schatten unterhalb der Sichtbarkeitsschwelle.
-
-**Kandidat 2 – transparente Flaeche statt Verstecken: trifft nur den
-HD-Objekt-Cursor, nicht den normalen Pfeil.** `gfx.cpp:4612` setzt fuer ein
-HD-Inventar-/Ladeobjekt einen 1x1-Blank. Der normale Cursor wird dagegen in
-`gfx.cpp:4590-4591` ins Komposit gemalt. Messung: `h00000.ppm` und
-`h00000_cur.ppm` sind pixelgleich (max. Kanaldifferenz **0**; nur dieses eine
-Paar liegt als Beleg vor). Im Komposit gibt es je Aufnahme genau **eine**
-zusammenhaengende Cursor-Flaeche (h00000: 4240 px bei x=140..299/y=62..89,
-h00020: 4240 px bei x=572..731/y=430..457); eine zweite weisse Komponente, also
-ein Cursor-Rest, existiert nicht. Ein 1x1-Blank bleibt auch nicht als sichtbarer Rest stehen.
-
-**Kandidat 3 – 8-Bit-Surface mit `scale`: nicht belegt.** `CursorMan` erhaelt in
-`cursor.cpp:433-438` das Screenformat (hier 32 Bit); in allen Laeufen steht
-`CURSORDATA w=80 h=56 bpp=4`. Die HD-Zeichnung skaliert in `gfx.cpp:1384-1385`
-mit `k=_hdScale=4`, der Backend-Cursor in `surfacesdl-graphics.cpp:2375` mit
-`_videoMode.scaleFactor=4`. Kein 8-Bit-Format in den ersten Bildern.
-
-## 3. Reproduktionsversuche und Zahlen
-
-Alle Laeufe auf eigenem Display `:96`, Cursor ueber `HD_MOUSE_AT=1280,960`
-deterministisch auf virtuell `(320,240)`; `FRAMESTATE` in `run/hd_state.log`
-belegt `mx=320 my=240`.
-
-| Lauf | Aufruf (Kurzform) | Cursor-Befund |
-|---|---|---|
-| Raum 9 Start | `--boot-param=9`, 50 Aufnahmen | erster Dump `h00000` schon sauber; Cursor bei ppm `(640,480)`; 150 Blits `77a0f246`, 3 Blits `d44230a2` (Start/Klick) |
-| Raum 9 ohne Mausereignis | gleiches, ohne `HD_MOUSE_AT` | 80/80 Blits `d44230a2`; Surfaceinhalt identisch zur Ereignis-Variante bis auf 37 Pixel / max. 6 Stufen |
-| Raum 9 mit Mausereignis | `HD_MOUSE_AT` | 1 Blit `d44230a2`, danach 80 Blits `77a0f246` |
-| Start Raum 87 | `--boot-param=87`, 9 Aufnahmen | Cursor 16x16, vier animierte Hashes, kein grosses HD-Objekt als Cursor |
-| Rueckkehr Schiff -> 9 | `--boot-param=9`, FIFO `room 35`, dann `room 9` | je Raumwechsel genau **1** Blit 320x224-Wartesymbol (`t=5250`, `t=13176`), danach 80x56; Wartezeit 391 ms bzw. 105 ms |
-| Klick | FIFO `click 320 240` | Hash 2 Blits `d44230a2` statt `77a0f246`, danach zurueck; Inhalt wie oben max. Summe 24 |
-
-**Zahl der Frames bis zum ersten sauberen Bild:** `0` – schon die erste
-Komposit-Aufnahme `h00000` ist sauber; es gibt keine Aufnahme mit Cursor-Rest.
-**Pixelzahl der Cursor-Reste im Komposit:** `0` bei `>25` (h vs. h_cur
-pixelgleich; je Aufnahme genau eine Cursor-Flaeche).
-**Aendert ein Klick den Zustand?** Ja, den Hash fuer 2 Blits; nein, die sichtbare
-Form (max. Kanaldifferenz 6, Summe 24, unter der Schwelle).
-
-Der Vergleich der beiden Cursor-Surfaces:
-`report/konform/issue35/cursor_before_event.png` und `cursor_after_event.png`;
-die Auszaehlung steht in Abschnitt 2.
-
-## 4. Sichtpruefung Raum 9
-
-`sicht.sh` auf `:99` ergab **Korrelation 0.114** (8bit 640x480 / hd 1600x1200);
-fremde Fenster von Lane A/B. Eigener Screenshot-Lauf auf `:96` ergab **0.123**,
-weil der HD-Lauf wegen der langsameren Komposition zu einem anderen
-Spielzeitpunkt stand. Deshalb wurde das Paar aus **einem** HD_DUMP_SEQ-Lauf
-genommen: `h00020.ppm` (HD mit Cursor) gegen `r00020.ppm` (8-Bit-Referenz
-desselben Frames), hochskaliert auf 1280x960. **Korrelation 0.872** (>0,8).
-Herkunft steht in `reports/sicht/35/meta.json`.
-
-Die 8-Bit-Referenz aus dem Engine-Puffer enthaelt den Hardware-Cursor nicht;
-der Cursor ist im HD-Komposit an der bekannten Stelle `(320,240)` sichtbar.
-Deshalb steht in der Frage ausdruecklich, welche Windows-Beobachtung als
-Naechstes zu belegen ist.
-
-## 5. Diagnose-Ergaenzung (deterministische Cursor-Aufnahme)
-
-`HD_CURSOR_BLIT_DUMP=<dir>` legt in
-`backends/graphics/surfacesdl/surfacesdl-graphics.cpp` (nach dem CURSORBLIT-Log)
-das tatsaechlich gezeichnete Cursor-Surface je neuem Hash als BMP ab. Damit
-laesst sich der Cursorinhalt belegen, nicht nur seine Position. Ohne die
-Variable aendert sich nichts.
-
-## 6. Dateien
-
-- `reports/konform/issue35/run_room9_click.log`
-- `reports/konform/issue35/run_room9_nomouse.log`
-- `reports/konform/issue35/run_room9_mouse.log`
-- `reports/konform/issue35/run_room9_fixoff.log`
-- `reports/konform/issue35/run_return_ship.log`
-- `reports/konform/issue35/cursor_before_event.png`
-- `reports/konform/issue35/cursor_after_event.png`
-- `reports/konform/issue35/cursor_nomouse.png`
-- `reports/konform/issue35/composite_cursor_h00000.png`
-- `reports/konform/issue35/composite_cursor_h00000_cur.png`
-- `reports/konform/issue35/composite_cursor_h00020.png`
-- `reports/konform/issue35/reference_8bit_r00020.png`
-- `reports/sicht/35/` (`hd.png`, `8bit.png`, `diff.png`, `messung.txt`, `meta.json`, `index.html`)
-
-## 7. Nachrechnen
+Eigener Xvfb `:96`, Produktionspack unveraendert (`hd` zeigt auf
+`/opt/data/local/comi-hd-repo/comi-hd-final/hd`), kein Klick. Die Maus wird erst
+nach der ersten Aufnahme gesetzt, deshalb steht der Cursor in `h00000` noch an
+der Startposition:
 
 ```
-# Cursor-Hashes und Wartesymbol
-grep -o 'w=[0-9]* h=[0-9]* hash=[0-9a-f]*' reports/konform/issue35/run_room9_click.log | sort | uniq -c
-grep -E 'CURSORBLIT.*w=320 h=224' reports/konform/issue35/run_return_ship.log
-
-# 37 Pixel / max. 6 je Kanal / Summe 24:
-/opt/data/local/comi-hd-repo/venv/bin/python - <<'PY'
-from PIL import Image; import numpy as np
-a=np.asarray(Image.open('reports/konform/issue35/cursor_before_event.png')).astype(int)
-b=np.asarray(Image.open('reports/konform/issue35/cursor_after_event.png')).astype(int)
-d=np.abs(a-b); print((d.sum(2)>0).sum(), [int(d[...,i].max()) for i in range(4)], int(d.sum(2).max()))
-PY
+cd /opt/data/worktrees/comi-c/run
+DISPLAY=:96 JEV_CMD_FIFO=/opt/data/tmp/jev_cmd_comi-c.fifo \
+  HD_CAPTURE_ROOM=9 HD_DUMP_SEQ=1 HD_MOUSE_AT=1280,960 \
+  HD_CURSOR_BLIT_DUMP=/opt/data/worktrees/comi-c/reports/konform/issue35/blit_noclick \
+  HD_EXIT_AFTER_SHOTS=3 \
+  /opt/data/worktrees/comi-c/scummvm/fork/build-x11/scummvm \
+  --config=/opt/data/local/comi-hd-repo/release/linux/scummvm_video.ini \
+  --path=game --boot-param=9 comi
 ```
+
+Ergebnis: `rc=0`, drei HD-Aufnahmen. `h00000` ist die erste Aufnahme vor dem
+ersten Klick. Erst danach steht `FRAMESTATE mx=320 my=240`; in `h00000` gilt
+noch die Spielstartposition `mx=104 my=56`. Das ist der Zustand, den George22x
+als Glitch beim Start meldet.
+
+Belege im Lane-Verzeichnis:
+
+- `reports/konform/issue35/h00000_fresh_noclick.png` (volle Aufnahme)
+- `reports/konform/issue35/h00000_cursor_band_zoom.png` (Weissband 5x)
+- `reports/konform/issue35/h00000_cursor_crop_zoom.png` (linke obere Ecke)
+- `reports/konform/issue35/run_fresh_noclick.log` (CURSORBLIT/CURSORDATA)
+- `reports/konform/issue35/run_fresh_noclick.cursor_trace.log` (FRAMESTATE,
+  WAITCURSOR, CURSOR_SET der ersten Frames)
+
+## 2. Messung der Cursor-Surface
+
+Die Surface wurde mit dem vorhandenen `HD_CURSOR_BLIT_DUMP` als BMP je neuem
+Hash abgelegt: `cursor_000001_d44230a2.bmp` und `cursor_000002_77a0f246.bmp`.
+Beide sind identisch aufgebaut, nur der Farb-/Alpha-Schatten unterscheidet sich.
+
+| Merkmal | Wert |
+|---|---|
+| Breite | 80 Pixel |
+| Hoehe | 56 Pixel |
+| Format | RGBA, 32 Bit, 4 Byte pro Pixel |
+| deckende Pixel | 1098 |
+| Bounding-Box der deckenden Pixel | x=0..79, y=0..13 |
+| Inhalt | eine weisse Zeile 80x14 mit vier dunklen Symbolen |
+| Zellen | 4, Zellbreite 20 Pixel, Zellinhalt jeweils etwa 20x14 |
+| Symbolpositionen (BMP) | x=7..11, 27..31, 47..51, 67..71; y=4..8 |
+| wird in voller Breite gezeichnet | ja |
+
+Das Makro `measure_cursor35.py` gibt genau diese Zahlen aus
+(`messung_cursor35.txt`):
+
+```
+cursor_000001_d44230a2.bmp size=80x56 mode=RGBA bytes_per_pixel=4 opaque=1098 bbox=(0, 79, 0, 13) components=1
+cursor_000002_77a0f246.bmp size=80x56 mode=RGBA bytes_per_pixel=4 opaque=1098 bbox=(0, 79, 0, 13) components=1
+```
+
+Im Komposit `h00000` liegt das Weissband bei x=140..299, y=62..89. Die Aufnahme
+ist gegenueber dem HD-Komposit halbiert (1280x960 statt 2560x1920), also sind das
+nativ 80x14 Pixel, die volle Surface-Breite. Darin liegen vier dunkle
+Komponenten mit 40 Pixeln Abstand im Dump, also 20 Pixel Abstand nativ:
+
+```
+h00000 band (140, 300, 62, 90) white_frac=0.946
+h00000 dark components: [(234,241,70,77,48), (274,281,70,77,40),
+                         (154,161,72,79,40), (194,201,72,79,44)]
+```
+
+Das sind die vier Symbole aus dem Screenshot. Ein einzelner Cursor waere eine
+Zelle breit; gezeichnet werden 80 Pixel, also alle vier.
+
+## 3. Zeichnstelle im Code
+
+| Aufgabe | Datei:Zeile | Befund |
+|---|---|---|
+| Cursor ins HD-Komposit | `engines/scumm/gfx.cpp:4666-4667` | ruft `hdDrawCursorInto(&_hdComposite, _hdScale, _mouse.x, _mouse.y)` |
+| Cursor-Zeichner, volle Breite | `engines/scumm/gfx.cpp:1384-1392` | `ox=(mx-hsx)*k`, `oy=(my-hsy)*k`; Schleifen `y<ch`, `x<cw` malen die ganze Surface, keine Zellauswahl |
+| Engine setzt Cursor-Surface | `engines/scumm/cursor.cpp:557-582` | `CursorMan.replaceCursor(cursor, width, height, ...)` mit `width=_cursor.width`, `height=_cursor.height` |
+| Backend blittet volle Breite | `backends/graphics/surfacesdl/surfacesdl-graphics.cpp:2360-2379` | `w=_mouseCurState.w`, `rW=w*cursorScale`; die ganze Surface wird skaliert und geblittet |
+| HD-Wartesymbol 320x224 | `engines/scumm/gfx.cpp:2672-2678` | nur fuer Objekt 257, ersetzt die Surface durch `system-wait-icon` |
+| HD-Cursor-Filter | `engines/scumm/cursor.cpp:804-812` | nur `img==257` oder Inventarobjekte werden HD-Cursor; Objekt 105 faellt bewusst heraus |
+
+Der Cursor-Trace der ersten Frames zeigt die Reihenfolge:
+
+```
+F=0 WAITCURSOR an frame=0 room=9 t=2305 sz=320x224
+F=0 WAITCURSOR aus frame=0 room=9 t=2846 bleibt=0
+FRAMESTATE t=3241 mx=320 my=240 ...
+F=1 CURSOR_SET img=105 room=3 idx=2 mouse=(320,240)
+```
+
+Vor dem ersten Klick setzt das Spiel also das Wartesymbol 257, danach den
+Systemcursor 105. Beim Start ist das Wartesymbol laut `run_fresh_noclick.log`
+aber nicht die 320x224-HD-Fassung, sondern die 80x56-Surface aus dem
+8-Bit-Pfad: `CURSORDATA w=80 h=56 bpp=4`, `CURSORBLIT 1 ... w=80 h=56`.
+Objekt 105 wird wegen des Filters in `cursor.cpp:804` nicht durch das HD-Asset
+ersetzt. Deshalb erreicht die 80x56-Surface den Systemcursor und wird dort
+vollbreit gezeichnet.
+
+## 4. Ursache und offene Stelle
+
+**Belegte Ursache:** Die sichtbare Cursor-Surface ist eine 80x56-Surface mit vier
+horizontalen Zellen zu je 20 Pixeln. Sowohl der HD-Zeichner
+(`gfx.cpp:1386-1392`) als auch der SDL-Cursor (`surfacesdl-graphics.cpp:2360-2379`)
+arbeiten mit der vollen Breite 80. Es gibt in diesem Pfad keine Auswahl einer
+einzelnen Zelle. Damit erscheinen alle vier Symbole nebeneinander, genau wie im
+Screenshot.
+
+**Nicht belegt und deshalb kein Fix:** Welche der vier Zellen die richtige ist
+oder ob stattdessen das HD-Asset 105 gezeichnet werden soll, folgt aus dieser
+Messung nicht. Das HD-Asset `hd/objects/0003_system-cursor-icon_0000.png` ist
+320x224 und wird vom Code wegen des Kommentars in `cursor.cpp:797-803` bewusst
+nicht verwendet; ob es inzwischen brauchbar ist und welcher Hotspot gilt, wurde
+hier nicht gemessen. `hd/` wurde nicht angefasst.
+
+## 5. Verhaeltnis zum ersten Befund
+
+Der erste Befund bleibt in seinen Einzelmessungen gueltig (37 Pixel Differenz,
+maximal 6 Stufen je Kanal, Summe 24 zwischen den beiden Hashes). Seine Deutung
+war falsch:
+
+- `h00000` ist nicht sauber. Im Zustand vor dem ersten Mausereignis enthaelt es
+  das 80x14-Weissband mit vier Symbolen.
+- Der Inhalt ist keine einzelne Pfeilform, sondern vier Zellen einer
+  Sprite-Zeile.
+- Die Aussage "nicht reproduzierbar" gilt nur fuer die spaeteren Frames nach
+  dem Mausereignis, nicht fuer den Startzustand aus dem Screenshot.
+
+## 6. Reproduktion und Nachrechnen
+
+```
+/opt/data/local/comi-hd-repo/venv/bin/python reports/konform/issue35/measure_cursor35.py
+
+grep -E 'CURSORDATA|CURSORBLIT' reports/konform/issue35/run_fresh_noclick.log | head
+grep -E 'FRAMESTATE|CURSOR_SET|WAITCURSOR' reports/konform/issue35/run_fresh_noclick.cursor_trace.log
+```
+
+Packstand vor und nach dem Lauf, ohne Umhaengen:
+`readlink hd` = `/opt/data/local/comi-hd-repo/comi-hd-final/hd`, drei md5
+unveraendert:
+
+```
+a0ba42835021acf1a56f8ffb9f9c3ad7  hd/objects/0069_guybrushs-animation-coffin_0003.png
+1dc45664c68ead9db08e997a04f8129f  hd/objects/0082_snow-dia-fuse_0000.png
+666db76fd045b725850b335479009d68  hd/objects/0015_town-flyer_0001.png
+```
+
+## 7. Dateien
+
+- `reports/konform/issue35/cursor_000001_d44230a2.bmp`
+- `reports/konform/issue35/cursor_000002_77a0f246.bmp`
+- `reports/konform/issue35/h00000_fresh_noclick.png`
+- `reports/konform/issue35/h00000_cursor_band_zoom.png`
+- `reports/konform/issue35/h00000_cursor_crop_zoom.png`
+- `reports/konform/issue35/run_fresh_noclick.log`
+- `reports/konform/issue35/run_fresh_noclick.cursor_trace.log`
+- `reports/konform/issue35/measure_cursor35.py`
+- `reports/konform/issue35/messung_cursor35.txt`
