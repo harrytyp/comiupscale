@@ -1,0 +1,91 @@
+F=0 hdperf: lade hintergrund room=16 ms=121 w=2560 h=1920 cache=kalt
+F=0 CURSOR_SET img=105 room=3 idx=2 mouse=(104,56)
+F=0 JEV SAY: x=320 y=440 color=19 flags=5 charset=1 Beilagenkarte
+F=0 room=16 hdRoom=16 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=0 hdgeom: scale=4 camX=0 camY=0 bg=2560x1920 room=640x480 comp=2560x1920 xstart=0 vs=640x480 pitch=648
+F=0 hdperf: lade objekt obj=468 room=16 state=0 ms=7 w=416 h=448 call=intern cache=kalt
+F=0 hdperf: lade objekt obj=440 room=16 state=0 ms=3 w=320 h=480 call=intern cache=kalt
+F=0 hdperf: lade objekt obj=466 room=16 state=0 ms=0 w=128 h=96 call=intern cache=kalt
+F=0 hdperf: lade objekt obj=441 room=16 state=0 ms=2 w=288 h=192 call=intern cache=kalt
+F=0 hdperf: lade objekt obj=452 room=16 state=0 ms=1 w=224 h=128 call=intern cache=kalt
+F=0 hdperf: lade objekt obj=451 room=16 state=0 ms=1 w=160 h=128 call=intern cache=kalt
+F=0 hdperf: lade objekt obj=448 room=16 state=0 ms=0 w=64 h=96 call=intern cache=kalt
+F=0 hdperf: lade objekt obj=442 room=16 state=0 ms=0 w=160 h=96 call=intern cache=kalt
+F=0 hdperf: lade objekt obj=444 room=16 state=0 ms=0 w=128 h=96 call=intern cache=kalt
+F=0 step2info: useClean=1 cleanValid=1 hdRoom=16 curRoom=16 xstart=0 vorlageAusschnitt=0 userPut=1
+F=0 step2 invArea: fg=166592/2867200 (5.8%) hdRoom=16 curRoom=16 cleanValid=1 verbDraw=0
+F=0 ROOM CHANGE: entering room 16, 200 objects:
+F=0 ROOM OBJ: oi=35 obj=468 fl=0 state=0 pos=(352,248) sz=(104x112) name=chkn-int-bucket
+F=0 ROOM OBJ: oi=34 obj=440 fl=0 state=0 pos=(440,168) sz=(80x120) name=chicken-int-town-door
+F=0 ROOM OBJ: oi=33 obj=466 fl=0 state=0 pos=(480,376) sz=(32x24) name=chkn-int-fandango-button
+F=0 ROOM OBJ: oi=32 obj=465 fl=0 state=0 pos=(448,288) sz=(72x24) name=
+F=0 ROOM OBJ: oi=31 obj=464 fl=0 state=0 pos=(504,88) sz=(104x48) name=
+F=0 ROOM OBJ: oi=30 obj=463 fl=0 state=0 pos=(352,112) sz=(80x40) name=
+F=0 ROOM OBJ: oi=29 obj=462 fl=0 state=0 pos=(400,232) sz=(48x80) name=
+F=0 ROOM OBJ: oi=28 obj=461 fl=0 state=0 pos=(264,232) sz=(72x40) name=
+F=0 ROOM OBJ: oi=27 obj=460 fl=0 state=0 pos=(112,176) sz=(48x104) name=
+F=0 ROOM OBJ: oi=26 obj=459 fl=0 state=0 pos=(96,56) sz=(40x72) name=
+F=0 ROOM OBJ: oi=25 obj=458 fl=0 state=0 pos=(48,56) sz=(40x72) name=
+F=0 ROOM OBJ: oi=24 obj=457 fl=0 state=0 pos=(8,40) sz=(40x80) name=
+F=0 ROOM OBJ: oi=23 obj=455 fl=0 state=0 pos=(264,88) sz=(64x144) name=
+F=0 ROOM OBJ: oi=22 obj=441 fl=0 state=0 pos=(424,336) sz=(72x48) name=gross-chicken-object
+F=0 ROOM OBJ: oi=21 obj=456 fl=0 state=0 pos=(480,328) sz=(120x56) name=
+F=0 ROOM OBJ: oi=20 obj=453 fl=0 state=0 pos=(496,256) sz=(104x128) name=
+F=0 ROOM OBJ: oi=19 obj=452 fl=0 state=1 pos=(72,296) sz=(56x32) name=pie-pan-object
+F=0 ROOM OBJ: oi=18 obj=451 fl=0 state=1 pos=(120,272) sz=(40x32) name=biscuit-cutter-object
+F=0 ROOM OBJ: oi=17 obj=450 fl=0 state=0 pos=(0,0) sz=(8x8) name=
+F=0 ROOM OBJ: oi=16 obj=449 fl=0 state=0 pos=(432,40) sz=(48x72) name=
+F=0 ROOM OBJ: oi=15 obj=448 fl=0 state=0 pos=(200,328) sz=(16x24) name=stunt-tooth-object
+F=0 ROOM OBJ: oi=14 obj=443 fl=0 state=0 pos=(584,216) sz=(56x104) name=
+F=0 ROOM OBJ: oi=13 obj=446 fl=0 state=0 pos=(336,216) sz=(64x120) name=
+F=0 ROOM OBJ: oi=12 obj=445 fl=0 state=0 pos=(0,0) sz=(8x8) name=
+F=0 ROOM OBJ: oi=11 obj=454 fl=0 state=0 pos=(552,288) sz=(16x56) name=
+F=0 ROOM OBJ: oi=10 obj=447 fl=0 state=0 pos=(368,216) sz=(48x48) name=
+F=0 ROOM OBJ: oi=9 obj=442 fl=0 state=0 pos=(448,352) sz=(40x24) name=club-card-object
+F=0 ROOM OBJ: oi=8 obj=444 fl=0 state=1 pos=(584,216) sz=(32x24) name=maggot-biscuit-object
+F=0 ROOM OBJ: oi=7 obj=467 fl=0 state=0 pos=(296,216) sz=(64x120) name=
+F=0 ROOM OBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) name=dialog-increment-icon
+F=0 ROOM OBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) name=dialog-decrement-icon
+F=0 ROOM OBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) name=system-cursor-icon
+F=0 ROOM OBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) name=inventory-bg-object
+F=0 ROOM OBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) name=increment-inventory-arrow
+F=0 ROOM OBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) name=decrement-inventory-arrow
+F=0 JEV EGO: actor=1 x=196 y=334 room=16
+F=0 JEV INV: count=0 objs=
+F=0 JEV ACT: obj=467 name= pos=(296,216) sz=(64x120) verbs=6,8 where=1 untouch=1
+F=0 JEV ACT: obj=444 name=maggot-biscuit-object pos=(584,216) sz=(32x24) verbs=5,6,7,8 where=1 untouch=0
+F=0 JEV ACT: obj=442 name=club-card-object pos=(448,352) sz=(40x24) verbs=5,6,7 where=1 untouch=1
+F=0 JEV ACT: obj=447 name= pos=(368,216) sz=(48x48) verbs=7,8 where=1 untouch=1
+F=0 JEV ACT: obj=454 name= pos=(552,288) sz=(16x56) verbs=5,6,7 where=1 untouch=1
+F=0 JEV ACT: obj=445 name= pos=(0,0) sz=(8x8) verbs=5,6,8 where=1 untouch=1
+F=0 JEV ACT: obj=446 name= pos=(336,216) sz=(64x120) verbs=6,8 where=1 untouch=0
+F=0 JEV ACT: obj=443 name= pos=(584,216) sz=(56x104) verbs=6,7,8 where=1 untouch=0
+F=0 JEV ACT: obj=448 name=stunt-tooth-object pos=(200,328) sz=(16x24) verbs=5,6,7,8 where=1 untouch=1
+F=0 JEV ACT: obj=449 name= pos=(432,40) sz=(48x72) verbs=6,7 where=1 untouch=0
+F=0 JEV ACT: obj=450 name= pos=(0,0) sz=(8x8) verbs=6,8 where=1 untouch=1
+F=0 JEV ACT: obj=451 name=biscuit-cutter-object pos=(120,272) sz=(40x32) verbs=5,6,7,11 where=1 untouch=0
+F=0 JEV ACT: obj=452 name=pie-pan-object pos=(72,296) sz=(56x32) verbs=5,6,7 where=1 untouch=0
+F=0 JEV ACT: obj=453 name= pos=(496,256) sz=(104x128) verbs=6,7,8 where=1 untouch=0
+F=0 JEV ACT: obj=456 name= pos=(480,328) sz=(120x56) verbs=6,7,8 where=1 untouch=1
+F=0 JEV ACT: obj=441 name=gross-chicken-object pos=(424,336) sz=(72x48) verbs=6,7,8 where=1 untouch=0
+F=0 JEV ACT: obj=455 name= pos=(264,88) sz=(64x144) verbs=6,7,8 where=1 untouch=0
+F=0 JEV ACT: obj=457 name= pos=(8,40) sz=(40x80) verbs=6,7,8 where=1 untouch=0
+F=0 JEV ACT: obj=458 name= pos=(48,56) sz=(40x72) verbs=6,7,8 where=1 untouch=0
+F=0 JEV ACT: obj=459 name= pos=(96,56) sz=(40x72) verbs=6,7,8 where=1 untouch=0
+F=0 JEV ACT: obj=460 name= pos=(112,176) sz=(48x104) verbs=6,7,8 where=1 untouch=0
+F=0 JEV ACT: obj=461 name= pos=(264,232) sz=(72x40) verbs=6,7 where=1 untouch=0
+F=0 JEV ACT: obj=462 name= pos=(400,232) sz=(48x80) verbs=6,7,8 where=1 untouch=0
+F=0 JEV ACT: obj=463 name= pos=(352,112) sz=(80x40) verbs=6,7,8 where=1 untouch=0
+F=0 JEV ACT: obj=464 name= pos=(504,88) sz=(104x48) verbs=6,7,8 where=1 untouch=0
+F=0 JEV ACT: obj=465 name= pos=(448,288) sz=(72x24) verbs=6,7 where=1 untouch=0
+F=0 JEV ACT: obj=466 name=chkn-int-fandango-button pos=(480,376) sz=(32x24) verbs=6,7 where=1 untouch=1
+F=0 JEV ACT: obj=440 name=chicken-int-town-door pos=(440,168) sz=(80x120) verbs=9 where=1 untouch=0
+F=0 hdperf: lade objekt obj=257 room=3 state=0 ms=1 w=320 h=224 call=intern cache=kalt
+F=0 WAITCURSOR an frame=0 room=16 t=2190 sz=320x224
+F=0 hdperf: lade kostuem akos=2 frame=22 ms=10 w=0 h=0 call=prewarm-raum cache=kalt
+F=0 hdperf: lade kostuem akos=2 frame=34 ms=1 w=0 h=0 call=prewarm-raum cache=kalt
+F=0 hdperf: lade kostuem akos=87 frame=2 ms=7 w=0 h=0 call=prewarm-raum cache=kalt
+F=0 hdperf: lade kostuem akos=87 frame=4 ms=4 w=0 h=0 call=prewarm-raum cache=kalt
+F=0 hdperf: lade kostuem akos=87 frame=252 ms=0 w=0 h=0 call=prewarm-raum cache=kalt
+F=0 hdperf: lade kostuem akos=89 frame=2 ms=6 w=0 h=0 call=prewarm-raum cache=kalt
+F=0 PREWARM: room 16 — 1 objects, 120 costume frames cached
