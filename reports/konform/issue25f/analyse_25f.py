@@ -10,12 +10,15 @@ zweite HD-Pixel und macht dx 0 und 1 fast gleich; BOX ist die flaechentreue
 2:1-Verkleinerung. Dieselbe Rechnung laeuft zusaetzlich in HD-Aufloesung, damit
 die Zahlen direkt gegen den FFT-Best-Shift aus harness/ab_scroll.py stehen.
 Ausgegeben werden SAD-Werte fuer dx = -3..3, dy = 0, je Bildnummer auch die
-Einzelwerte dx = 0, 1, 2. Zusaetzlich dieselbe Rechnung in HD-Aufloesung, damit
-die Zahlen direkt gegen den FFT-Best-Shift aus harness/ab_scroll.py stehen.
+Einzelwerte dx = 0, 1, 2. Die Verschiebung rechnet ohne np.roll nur auf dem
+gueltigen Ueberlappungsbereich, damit keine Randspalte auf die andere Seite
+laeuft. Zusaetzlich dieselbe Rechnung in HD-Aufloesung, damit die Zahlen direkt
+gegen den FFT-Best-Shift aus harness/ab_scroll.py stehen.
 
 Aufruf: python3 reports/konform/issue25f/analyse_25f.py
 """
 import glob
+import hashlib
 import os
 import re
 import sys
@@ -50,10 +53,18 @@ def down(n, path):
 
 
 def sad(scan, ref, dx, box):
-    """SAD in RGB-Punkten, Scan um dx nach rechts gerollt, Ausschnitt box=(x0,y0,x1,y1)."""
-    a = np.roll(scan, dx, axis=1)
+    """SAD in RGB-Punkten, Scan um dx nach rechts verschoben, nur gueltiger Ueberlapp.
+
+    Kein np.roll: dx > 0 vergleicht ref[:, :-dx] mit scan[:, dx:], dx < 0
+    vergleicht ref[:, -dx:] mit scan[:, :dx]. Der Ausschnitt box=(x0,y0,x1,y1)
+    wird auf den gueltigen x-Bereich beschnitten, damit keine Randspalte auf
+    die andere Seite laeuft.
+    """
     x0, y0, x1, y1 = box
-    return float(np.abs(a[y0:y1, x0:x1] - ref[y0:y1, x0:x1]).mean())
+    w = scan.shape[1]
+    vx0 = max(x0, max(0, -dx))
+    vx1 = min(x1, min(w, w - dx))
+    return float(np.abs(ref[y0:y1, vx0:vx1] - scan[y0:y1, vx0 + dx:vx1 + dx]).mean())
 
 
 def table(scan, ref, box, shifts=range(-3, 4)):
@@ -92,6 +103,8 @@ REGIONS = [
 
 def main():
     rows = []
+    md5 = hashlib.md5(open(os.path.join(REF, "r074_raum79_cam320.ppm"), "rb").read()).hexdigest()
+    print("md5 r074: %s" % md5)
     print("== 640x480, Scan per BOX/2, SAD (RGB-Mittel), dy = 0 ==")
     print("bild dx-3 dx-2 dx-1 dx0 dx1 dx2 dx3 best")
     for n, rp, sp in pairs():
@@ -108,23 +121,59 @@ def main():
         ref = load(rp)
         hd = load(sp)
         ref_up = np.asarray(Image.fromarray(ref.astype(np.uint8)).resize((1280, 960), Image.NEAREST), dtype=np.int16)
-        vals = {}
-        for d in range(-3, 4):
-            a = np.roll(hd, d, axis=1)
-            vals[d] = float(np.abs(a[4:-4, 4:-4] - ref_up[4:-4, 4:-4]).mean())
+        box = (6, 6, 1274, 954)
+        vals = {d: sad(hd, ref_up, d, box) for d in range(-3, 4)}
         best = min(vals, key=vals.get)
         peaks, fdx, fdy, q = fft_peak(ref_up, hd)
         print("%3d %.4f %.4f %.4f %+d | %+d,%+d %.2f | %.5g %.5g %.5g"
               % (n, vals[0], vals[1], vals[2], best, fdx, fdy, q, peaks[0], peaks[1], peaks[2]))
 
     print()
-    print("== Bereiche, 640x480, SAD dx0/dx1/dx2 und Minimum ==")
+    print("== Bereiche, 640x480, SAD dx -2..2 und Minimum ==")
     for name, box in REGIONS:
         print("-- %s, box %s" % (name, box))
         for n, ref, scan in rows:
             vals, best = table(scan, ref, box)
-            print("  %3d dx0 %.4f dx1 %.4f dx2 %.4f best %+d (%.4f)"
-                  % (n, vals[0], vals[1], vals[2], best, vals[best]))
+            print("  %3d " % n + " ".join("dx%+d %.4f" % (d, vals[d]) for d in range(-2, 3))
+                  + " best %+d (%.4f)" % (best, vals[best]))
+
+    print()
+    print("== Randspalte x = 639 (Scan aus HD x 1278..1279, x1279 ist schwarz) ==")
+    print("bild spalte639_dx0 | voll dx-1 dx0 min | ohne x639 dx-1 dx0 min")
+    for n, ref, scan in rows:
+        col = float(np.abs(ref[:, 639] - scan[:, 639]).mean())
+        full = {d: sad(scan, ref, d, (0, 0, 640, 480)) for d in (-1, 0)}
+        cut = {d: sad(scan, ref, d, (0, 0, 639, 480)) for d in (-1, 0)}
+        print("%3d %13.4f | %.4f %.4f %+d | %.4f %.4f %+d"
+              % (n, col, full[-1], full[0], min(full, key=full.get),
+                 cut[-1], cut[0], min(cut, key=cut.get)))
+
+    print()
+    print("== Zerlegung: Mittel ueber alle 15 Bilder, SAD dx-1 minus SAD dx0 ==")
+    bands = [
+        ("oben 0..40", (0, 0, 640, 40)),
+        ("unten 441..479", (0, 441, 640, 480)),
+        ("links x 0..40", (0, 0, 40, 480)),
+        ("rechts x 601..638", (601, 0, 639, 480)),
+        ("rechts x 630..638", (630, 0, 639, 480)),
+        ("nur Spalte x 639", (639, 0, 640, 480)),
+        ("alles ohne x 639", (0, 0, 639, 480)),
+    ]
+    for name, box in bands:
+        deltas = [sad(sc, rf, -1, box) - sad(sc, rf, 0, box) for n, rf, sc in rows]
+        print("  %-20s %+.4f  (min %+.4f, max %+.4f)"
+              % (name, float(np.mean(deltas)), min(deltas), max(deltas)))
+    r74 = next(ref for n, ref, scan in rows if n == 74)
+    s74 = next(scan for n, ref, scan in rows if n == 74)
+    print("  Bild 74 Spalten x 630..638 dx0: %.4f, Spalte x 639 dx0: %.4f"
+          % (float(np.abs(r74[:, 630:639] - s74[:, 630:639]).mean()),
+             float(np.abs(r74[:, 639] - s74[:, 639]).mean())))
+    print("  Bild 74 Spalte x 639 Mittel ref %.1f/%.1f/%.1f scan %.1f/%.1f/%.1f"
+          % (tuple(r74[:, 639].mean(axis=0)) + tuple(s74[:, 639].mean(axis=0))))
+    r66 = next(ref for n, ref, scan in rows if n == 66)
+    s66 = next(scan for n, ref, scan in rows if n == 66)
+    print("  Bild 66 dx-1 minus dx0 volle Flaeche: %+.4f"
+          % (sad(s66, r66, -1, (0, 0, 640, 480)) - sad(s66, r66, 0, (0, 0, 640, 480))))
 
     print()
     print("== Differenz 71 gegen 74 und senkrechte Ausrichtung ==")
