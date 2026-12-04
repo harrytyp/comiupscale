@@ -1,0 +1,30 @@
+Bildpaar 1230x960, Pixel gesamt 1180800
+mittlere Abweichung pro Kanal 3.916
+mittlere Abweichung RGB-Summe 11.749
+Pixel RGB-Summe>25 31846 = 2.70%
+Pixel RGB-Summe>40 26963 = 2.28%
+
+-- Bereiche --
+oben rechts x>=922,y<480: Box=(922,0)-(1229,479) 308x480 Flaeche=147840px (12.52%) MADsum=6.75 max=12 >40=0.00%
+ganz rechts x>=760,y<500: Box=(760,0)-(1229,499) 470x500 Flaeche=235000px (19.90%) MADsum=6.78 max=16 >40=0.00%
+
+-- Differenz-Zusammenhaenge RGB-Summe>40, min 200px --
+  area= 17920 box=(140,62)-(299,173) 160x112
+  area=  2872 box=(562,470)-(713,593) 152x124
+  area=  1208 box=(603,273)-(699,369) 97x97
+  area=   988 box=(564,308)-(640,469) 77x162
+  area=   822 box=(640,337)-(721,481) 82x145
+  area=   762 box=(167,673)-(218,716) 52x44
+  area=   216 box=(129,633)-(134,695) 6x63
+
+-- Vordergrund gegen Hintergrund (RGB-Summe>60) --
+  HD Vordergrundflaechen (min 1000px):
+    area= 32182 box=(562,274)-(719,593) 158x320
+    area= 17920 box=(140,62)-(299,173) 160x112
+    area=  4981 box=(138,650)-(249,731) 112x82
+  HD oben rechts Vordergrundpixel = 0 von 147840 = 0.00%
+  8bit Vordergrundflaechen (min 250px):
+    area= 32044 box=(562,274)-(720,593) 159x320
+    area=  4958 box=(138,650)-(249,731) 112x82
+    area=   318 box=(130,634)-(133,713) 4x80
+  8bit oben rechts Vordergrundpixel = 0 von 147840 = 0.00%
