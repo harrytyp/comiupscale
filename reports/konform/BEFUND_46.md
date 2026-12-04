@@ -33,12 +33,13 @@ Messverfahren ist damit fuer den Sprungframe abgesichert; es fehlt nur der Norma
 
 ```
 ROOM 25 tags: RMHD CYCL PALS IMAG BOXD BOXM SCAL
+LFLF 25 tags: ROOM RMSC SCRP SCRP SCRP SCRP SCRP SOUN... AKOS...
 SCRP: 5 Skripte, IDs 213, 214, 215, 216, 217
 OBIM: 0 (keine Raumobjekte, also auch keine Tuer)
 ```
 
-Raum 25 hat nur Hintergrund (`IMAG`), Walk-Boxen (`BOXD/BOXM`) und Skripte. Es gibt **kein
-OBIM-Objekt** in Raum 25. Die Skripte setzen die Banjo-Akteure und rufen am Ende
+Raum 25 hat Hintergrund (`IMAG`), Walk-Boxen (`BOXD/BOXM`), Skripte und am LFLF die
+Banjo-Kostueme (`AKOS`). Es gibt **kein OBIM-Objekt** in Raum 25. Die Skripte setzen die Banjo-Akteure und rufen am Ende
 `o6_loadRoom` (`loadRoom 22`) auf; die Szene wird also von aussen per Skript betreten und
 wieder verlassen. Ein begehbarer Uebergang von Raum 22/23/24 nach 25 ist im Raum selbst
 nicht vorhanden.
