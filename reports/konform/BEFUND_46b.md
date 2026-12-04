@@ -63,6 +63,10 @@ B -0,208. Das Fenster zeigt nicht die Raum-25-Szene. Im Log ist das Inventar off
 (`ROOM OBJ ... inventory-bg-object`); der braune, ueber die Laufzeit identische
 Bildschirminhalt passt dazu.
 
+Der Anker aus #27 ist in diesem Lauf nicht messbar: ohne h/r-Paar gibt es keine
+Bildflaeche, an der er geprueft werden koennte. Belegt ist nur der HD-Kostuenzugriff
+0146 mit Flaeche 2560x1920 und Blit 1184x1920 (Tabelle oben).
+
 ## 4. Laufen die Raumskripte im Normalweg?
 
 Im Log gibt es nach dem Laden **keine** Raum-25-Dialogzeile und **keinen** Wechsel nach
