@@ -43,3 +43,19 @@ Kostuemanker gegen die Kompositionsbreite `hdW=2560`, obwohl der HD-Hintergrund 
 diesem Raum `bg=5984` breit ist (`hdgeom`-Zeile in `hd_state.log`); die Henne bei
 `hdCX=5064` liegt damit im Raum, aber ausserhalb von `hdW`, `blitW` wird negativ und
 der Aufruf landet im off-screen-Zweig.
+
+## Nachtrag Orchestrator: Grenze dieser Aussage
+
+Der Vergleich "8-Bit zeichnet 240/240, HD 0/240" zaehlt Zeichenaufrufe, nicht sichtbare
+Pixel. Im selben Lauf stand die Kamera auf Fenster x=0..640 (`hdgeom camX=0`), die Hennen
+aber auf Raum-x 1065 und 1248. Beide Ebenen zeichnen sie also ausserhalb des sichtbaren
+Fensters; das 8-Bit-Bild zeigt an diesen Stellen ebenfalls keine Henne. Damit belegt dieser
+Lauf **keine sichtbare Abweichung** und keine Doppelzeichnung, sondern:
+
+- HD ruft wie 8-Bit genau 2 Hennen je Bild auf, an zwei festen Ankern, ohne Vervielfachung.
+- Der `blitW`-Schnitt gegen `hdW` (2 560 = Fensterbreite) ist der Grund, warum HD den Aufruf
+  als off-screen verwirft, sobald der Anker ausserhalb des Fensters liegt. Ob das falsch ist,
+  haengt davon ab, ob HD das ganze 5 984 Pixel breite Raumbild komponieren soll oder nur das
+  Fenster; das ist in diesem Lauf nicht entschieden.
+- Fuer die gemeldete falsche Platzierung oder Anzahl braucht es eine Aufnahme mit den Hennen
+  im Bild (Spielstand oder Kamerafahrt nach rechts), sonst ist das Motiv nicht messbar.
