@@ -1,24 +1,27 @@
 {
   "issue": 8,
-  "title": "Shadows are solid instead of transparent",
-  "room": 44,
-  "stand": "fix/lane-b8 auf origin/main d68ecd9f (bfb6a792 + #35), Build 2026-12-03 13:xx UTC, HD-Pack /opt/data/local/comi-hd-repo; Issue 29 (d6f3039b) ist Vorfahr von HEAD",
+  "title": "Shadows are solid instead of transparent (Runde 5, Raum 28)",
+  "room": 28,
+  "stand": "main c9f72327 (merge #8 aus fix/lane-b8c, Commit 6679f353), Build 2026-12-04 08:59Z in /opt/data/local/comi-hd-repo/scummvm/fork/build-x11, HD-Pack /opt/data/local/comi-hd-repo",
   "findings": [
-    "Herkunft des Paares: NICHT aus den zwei getrennten sicht.sh-Laeufen. sicht.sh lief wie vorgeschrieben (:99 HD, :98 8 Bit), lieferte aber wegen fremder Fenster nur Korrelation 0.082 (8bit 640x480 / hd 1600x1200). Das abgelegte Paar stammt deshalb aus EINEM HD_DUMP_SEQ-Lauf auf eigenem Display :95: h00010.ppm (HD-Komposit) und r00010.ppm (8-Bit-Vorlage desselben Frames), Kamera sdX=46/sdTop=0. Nach Beschnitt des HD-Bildes auf das 8-Bit-Fenster (594x480 Achtbitpunkte, 1188x960 HD-Pixel) ist die Korrelation 0.911 (>0,8).",
-    "Der Schatten unter Guybrush ist in Raum 44 ein Kostuemschatten (Actor _shadowMode == 3), kein Blast-Objekt. Im 8-Bit-Cel sind die Schattenpunkte Palettenindizes < 8; base-costume.cpp:348-369 ersetzt sie durch _shadowTable[(stufe<<8) + Hintergrundindex], also eine abgedunkelte Fassung des Bodens. Deshalb ist der Originalschatten weich.",
-    "HD-Zeichenweg: Der Alpha-0-Zweig des Kostuempfads erkennt genau diese Punkte ueber die Schattenpalette und schreibt statt des 8-Bit-Brauns den HD-Hintergrund mit demselben Helligkeitsverhaeltnis (gfx.cpp:4090-4145, gemergt als #29/d6f3039b). Blast-Schatten (mode 3) werden im HD-Objektpfad ausgelassen (gfx.cpp:3369) und bleiben der weiche 8-Bit-Blit; kein HD-Objekt mit deckendem Alpha.",
-    "Messung Raum 44, 12 Frames (0..11) identisch, Fenster x 590..662 / y 568..622 (HD-Komposit h*.ppm), Bezugsflaeche direkt unter dem Schatten y 624..679, HD-Boden ohne Akteur aus hd/backgrounds/0044_armsdlr.png: Schattenpixel 4088, davon 2339 um >20 Luma dunkler als der Boden; Mittel/MAD im Schattenbereich 139,17 / 33,04. Helligkeitsverhaeltnis Schatten/Boden: HD HEAD 0,789, 8-Bit-Original 0,787. Ein deckender Schatten laege nahe 0; hier ist er genauso weich wie die 8-Bit-Vorlage.",
-    "A/B mit HD_NO_SHADOWBLEND=1 (altes Verhalten vor #29), gleiche 12 Frames: Verhaeltnis 0,826, auf den vom Fix betroffenen 1108 Pixeln 0,869 gegen 0,732 mit Fix; der Boden scheint mit Fix also deutlich durch. Ausserhalb des Schattenfensters aendern die 12 Frames 12765 Punkte (andere Figuren/Objekte), im Fenster sind es 1108 Punkte je Frame.",
-    "Reproduktion: bash /opt/data/projects/comi-hd/autopilot/build-lane.sh /opt/data/worktrees/comi-b/scummvm/fork/build-x11; Lauf auf :95 mit HD_CAPTURE_ROOM=44 HD_DUMP_SEQ=1 HD_CAPTURE_FRAME=1 HD_CAPTURE_STEP=10 HD_FIXED_DELTA=20 HD_EXIT_AFTER=120; Messung: /opt/data/local/comi-hd-repo/venv/bin/python reports/konform/issue8/mess_schatten.py.",
-    "Ergebnis: Das gemeldete deckende Schwarz ist auf HEAD nicht reproduzierbar; der Schatten ist bereits transparent/alpha-gebend (Verhaeltnis 0,789 gegen 0,787 der 8-Bit-Vorlage). Kein erzwungener Codefix; der Zustand ist durch #29 erklaert und messbar. Zoom: schatten_zoom.png (8-Bit | HD vor #29-Fix | HEAD)."
+    "Herkunft des Paares: EIN Lauf, EIN Frame. 8bit.png = r00000.ppm (8-Bit-Vorlage) 2x NEAREST, hd.png = h00000.ppm (HD-Komposit) desselben Frames aus reports/konform/issue8/run28_r5_after/dumps, Raum 28, camX=0 camY=0 cw=640x480. sicht.sh lief zusaetzlich wie vorgeschrieben und lieferte sein bestes Paar aus Frame 370 mit Korrelation 0.951; dort ist die Braunfamilie nach dem Fix aber weg (25 statt 1976 Punkte), darum traegt die Schattenaussage Frame 0.",
+    "Fix: gfx.cpp:4070. Im Alpha-255-Zweig des Kostuempfads wird bei _shadowMode == 3 und der gemessenen Braunfamilie (R 140..205, G 30..80, B <= 15) der deckende HD-Braunpunkt uebersprungen, die Alpha-Maske gesetzt und der bereits im Zielpuffer stehende 8-Bit-Schatten stehen gelassen. Kein zweites Abdunkeln, kein Ersetzen durch HD-Hintergrund im rest8-Durchlauf.",
+    "Zahlen Raum 28, feste Familienmaske aus dem Vorher-Frame, 1976 Pixel, 8-Bit-Boden Luma 186,4: vorher Schatten 76,5 (Verhaeltnis 0,410), nachher 163,1 (0,875). Soll war 0,89 +- 0,03. Die 8-Bit-Vorlage selbst liegt bei 166,3 (0,892).",
+    "Im Sichtpaar selbst nachgemessen (Fenster x 969..1055, y 650..726): HD 163,0 gegen 8-Bit 166,2, Verhaeltnis 0,98. Anteil Punkte unter Luma 40 im Fenster: HD 7,8 %, 8-Bit 5,8 %; eine deckende schwarze Flaeche ist keine mehr.",
+    "Kontrollflaeche 435000 px: 0 Aenderungen, SHA256 83b8abf5f6c40b5d vor == nach. Insgesamt aendern sich 5234 von 1228800 Punkten, davon 4910 in der Schattenfamilie (4910 -> 158 Brauntreffer).",
+    "Raum 40 Wasser: NICHT abgenommen. Zwei A/B-Versuche trafen unterschiedliche Szenenstaende (cw 640 gegen 514/468). Belastbar ist nur: die Braunfamilie in Raum 40 hat vorher und nachher je 130 Punkte, und der Codezweig greift ausschliesslich bei _shadowMode == 3.",
+    "Offenes Risiko: die Braunerkennung ist ein Farbbereich, kein Maskenflag. In Raum 28 aendert sich ausserhalb der Schattenfamilie fast nichts; braune Kostuemflaechen in anderen Raeumen wurden nicht geprueft.",
+    "Reproduktion: /opt/data/local/comi-hd-repo/venv/bin/python reports/konform/issue8/mess_schatten_r5.py (Raum 28 und Raum 40), Bilder: reports/konform/issue8/make_sicht8.py, Bau: bash /opt/data/projects/comi-hd/autopilot/build-lane.sh /opt/data/worktrees/comi-b/scummvm/fork/build-x11.",
+    "[Runde 4, Raum 44, weiterhin gueltig] Der Schatten unter Guybrush ist ein Kostuemschatten (Actor _shadowMode == 3), kein Blast-Objekt; im 8-Bit-Cel ersetzen Palettenindizes < 8 den Boden durch _shadowTable (base-costume.cpp:348-369). Auf d68ecd9f war der Schatten bereits weich: 0,789 HD gegen 0,787 der 8-Bit-Vorlage, A/B mit HD_NO_SHADOWBLEND=1 auf den 1108 Fixpixeln 0,869 gegen 0,732. Das deckende Schwarz aus v1.0.2 war auf HEAD nicht reproduzierbar.",
+    "[Runde 4, Reproduktion] bash build-lane.sh /opt/data/worktrees/comi-b/scummvm/fork/build-x11; Lauf auf :95, HD_CAPTURE_ROOM=44 HD_DUMP_SEQ=1 HD_CAPTURE_FRAME=1 HD_CAPTURE_STEP=10 HD_FIXED_DELTA=20 HD_EXIT_AFTER=120; Messung reports/konform/issue8/mess_schatten.py."
   ],
   "questions": [
     {
-      "text": "Der Guybrush-Schatten in Raum 44 ist auf HEAD schon weich (Verhaeltnis 0,789, 8-Bit 0,787), nicht deckend. Soll Issue #8 damit als bereits durch #29 behoben geschlossen werden, oder liegt dein deckender Schatten in einem anderen Raum/Objekt?",
+      "text": "Der Kostuemschatten unter Guybrush in Raum 28 liegt jetzt bei 163,0 gegen 166,2 der 8-Bit-Vorlage, also so weich wie das Original. Reicht dir das als Beleg, oder soll vor dem Schliessen noch etwas geprueft werden?",
       "options": [
-        "a) Als behoben durch #29 schliessen; das deckende Bild stammt aus v1.0.2 vor dem Fix.",
-        "b) Offen lassen, weil der deckende Schatten in einem anderen Raum auftritt; ich nenne Raum und Stelle (z. B. ein Schatten-Objekt mode 3).",
-        "c) Zusaetzlich eine generelle Pruefung aller blastShadowObject-Raeume (mode 3) bauen, bevor geschlossen wird."
+        "a) Passt so, Issue #8 nach deiner Sicht schliessen.",
+        "b) Erst braune Kostueme in weiteren Raeumen pruefen (Raum und Stelle nennen), weil die Braunerkennung ein Farbbereich ist.",
+        "c) Erst Raum 40 Wasser mit gleichem Szenenstand sauber A/B messen."
       ]
     }
   ]
