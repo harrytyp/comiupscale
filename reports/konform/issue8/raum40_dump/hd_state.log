@@ -1,0 +1,265 @@
+FRAMESTATE t=2448 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=0 hdperf: lade hintergrund room=0 ms=74 w=2560 h=1920 cache=kalt
+F=0 CURSOR_SET img=257 room=3 idx=1 mouse=(104,56)
+F=0 CURSOR_ITEM obj=257 room=3 img=1 pos=(104,56)
+F=0 CURSOR_SET img=257 room=3 idx=1 mouse=(104,56)
+F=0 CURSOR_ITEM obj=257 room=3 img=1 pos=(104,56)
+F=0 CURSOR_SET img=257 room=3 idx=1 mouse=(104,56)
+F=0 CURSOR_ITEM obj=257 room=3 img=1 pos=(104,56)
+F=0 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=0 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)
+F=0 hdperf: lade hintergrund room=40 ms=398 w=4800 h=4800 cache=kalt
+F=0 room=40 hdRoom=40 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=0 hdgeom: scale=4 camX=0 camY=608 bg=4800x4800 room=1200x1200 comp=2560x1920 xstart=0 vs=640x1200 pitch=648
+F=0 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=0 step2 invArea: fg=122032/2867200 (4.3%) hdRoom=40 curRoom=40 cleanValid=1 verbDraw=0
+F=0 ROOM CHANGE: entering room 40, 200 objects:
+F=0 ROOM OBJ: oi=7 obj=828 fl=7 state=0 pos=(0,0) sz=(40x96) name=windsock-n
+F=0 ROOM OBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) name=dialog-increment-icon
+F=0 ROOM OBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) name=dialog-decrement-icon
+F=0 ROOM OBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) name=system-cursor-icon
+F=0 ROOM OBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) name=inventory-bg-object
+F=0 ROOM OBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) name=increment-inventory-arrow
+F=0 ROOM OBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) name=decrement-inventory-arrow
+F=0 JEV EGO: actor=2 x=208 y=387 room=40
+F=0 JEV INV: count=0 objs=
+F=0 hdperf: lade objekt obj=257 room=3 state=0 ms=2 w=320 h=224 call=intern cache=kalt
+F=0 WAITCURSOR an frame=0 room=40 t=2519 sz=320x224
+F=0 PREWARM: room 40 — 0 objects, 32 costume frames cached
+F=0 WAITCURSOR aus frame=0 room=40 t=2678 bleibt=0
+F=0 step2.5 FLOBJ: oi=7 obj=828 fl=7 state=0 pos=(0,0) sz=(40x96) room=40
+F=0 hdperf: lade objekt obj=828 room=39 state=0 ms=2 w=160 h=384 call=render-raumobj cache=kalt
+F=0 CULL obj=828 fl=7 visible=240 invActive=0
+F=0 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=40
+F=0 hdperf: lade objekt obj=189 room=3 state=0 ms=0 w=128 h=128 call=render-raumobj cache=kalt
+F=0 CULL obj=189 fl=6 visible=1024 invActive=0
+F=0 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=40
+F=0 hdperf: lade objekt obj=188 room=3 state=0 ms=0 w=128 h=160 call=render-raumobj cache=kalt
+F=0 CULL obj=188 fl=5 visible=1280 invActive=0
+F=0 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=40
+F=0 hdperf: lade objekt obj=105 room=3 state=0 ms=2 w=320 h=224 call=render-raumobj cache=kalt
+F=0 RENDER obj=105 fl=4 visible=4480 invActive=0
+F=0 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=40
+F=0 hdperf: lade objekt obj=114 room=3 state=0 ms=141 w=2560 h=1888 call=render-raumobj cache=kalt
+F=0 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=40
+F=0 hdperf: lade objekt obj=115 room=3 state=0 ms=4 w=320 h=160 call=render-raumobj cache=kalt
+F=0 RENDER obj=115 fl=2 visible=3200 invActive=0
+F=0 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=40
+F=0 hdperf: lade objekt obj=116 room=3 state=0 ms=2 w=320 h=160 call=render-raumobj cache=kalt
+F=0 RENDER obj=116 fl=1 visible=3200 invActive=0
+F=0 step2.5 objects: loaded=3 skipped=0 culled=3 randdeckend=0 randhalb=0
+F=0 hdperf: lade objekt obj=828 room=39 state=1 ms=2 w=160 h=384 call=render-blast cache=kalt
+F=0 DRAW objekt obj=828 hd=(192,752) 8bit=(48,188) sz=(160x384)
+F=0 INV-BLAST obj=828 art=raum room=39 img=2 pstate=1 mode=0 pos=(48,188) loaded=1 skip=0 sz=(160x384)
+F=0 BLAST_DUMP[0] obj=828 mode=0 pos=(48,340) img=2
+F=0 step2.5b blast-inventory: loaded=1 skipped=0
+F=0 DRAW kostuem actor=2 costume=0244 cel=0 hd=(668,536) 8bit=(167,134) blit=312x648 sort=387
+F=0 costume HIT: actor=2 costume=0244 cel=0 pos=(668,536) surf=312x648 sort=387 scl=255,255 blit=312x648
+F=0 DRAW kostuem actor=18 costume=0245 cel=0 hd=(672,544) 8bit=(168,136) blit=320x464 sort=388
+F=0 costume HIT: actor=18 costume=0245 cel=0 pos=(672,544) surf=320x464 sort=388 scl=255,255 blit=320x464
+F=0 step2.6 costumes: loaded=2 skipped=78 (noCostume=78 noCel=0 noHdCostume=0 loadFail=0) maskiert=0 saum=2126 randdeckend=0 randhalb=21953 px=182542 rest8=11526 schatten=16989
+F=0 hdperf: kostuempfad je Eintrag laden=1 vorbereiten=16 punkte=2943 rest8=162 us
+F=0 hdperf: kostuempfad 2 Eintraege, 182542 Punkte, 1112 Zeilen, rest8-Flaeche=21916, gesamt 6 ms, dies Bild Treffer 2 Dekodes 0
+F=0 step2.6b ui-overlay: pixels=0 (optimized: 8-bit scan) zeit 1 ms im Schnitt, max 1 ms (1 Bilder)
+F=0 step2.6c inv-board: deferred=1 pos=(0,0) surf=2560x1888 drawn=4137910
+F=0 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+F=0 hdperf: raumeintritt room=40 t0=1986 bg=399 ms davor=79 ms vorladung=150 ms rest=242 ms erstes_bild=870 ms dekodes=0
+FRAMESTATE t=2900 mx=104 my=56 userPut=0 inv=1 verb=0x0
+F=1 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=1 step2.5 FLOBJ: oi=7 obj=828 fl=7 state=0 pos=(0,0) sz=(40x96) room=40
+F=1 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=40
+F=1 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=40
+F=1 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=40
+F=1 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=40
+F=1 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=40
+F=1 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=40
+F=1 hdperf: lade objekt obj=828 room=39 state=2 ms=2 w=160 h=384 call=render-blast cache=kalt
+F=1 DRAW objekt obj=828 hd=(192,1380) 8bit=(48,345) sz=(160x384)
+F=1 INV-BLAST obj=828 art=raum room=39 img=3 pstate=2 mode=0 pos=(48,345) loaded=1 skip=0 sz=(160x384)
+F=1 ACTOR: id=2 costume=0244 cel=0 pos=(208,382) elev=0 xstart=0 scale=(255,255) w=24 top=281 bot=443 room=40 hd=1 rel=(-41,-101) limb0=(-41,-101) nLimb=1 face=1
+F=1 ACTOR: id=18 costume=0245 cel=0 pos=(208,383) elev=0 xstart=0 scale=(255,255) w=24 top=283 bot=399 room=40 hd=1 rel=(-40,-100) limb0=(-40,-100) nLimb=1 face=1
+F=1 DRAW kostuem actor=2 costume=0244 cel=0 hd=(668,536) 8bit=(167,134) blit=312x648 sort=382
+F=1 DRAW kostuem actor=18 costume=0245 cel=0 hd=(672,544) 8bit=(168,136) blit=320x464 sort=383
+F=1 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=2980 mx=104 my=56 userPut=0 inv=1 verb=0x0
+F=2 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=2 step2.5 FLOBJ: oi=7 obj=828 fl=7 state=0 pos=(0,0) sz=(40x96) room=40
+F=2 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=40
+F=2 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=40
+F=2 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=40
+F=2 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=40
+F=2 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=40
+F=2 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=40
+F=2 hdperf: lade objekt obj=828 room=39 state=3 ms=1 w=160 h=384 call=render-blast cache=kalt
+F=2 DRAW objekt obj=828 hd=(192,1380) 8bit=(48,345) sz=(160x384)
+F=2 INV-BLAST obj=828 art=raum room=39 img=4 pstate=3 mode=0 pos=(48,345) loaded=1 skip=0 sz=(160x384)
+F=2 DRAW kostuem actor=2 costume=0244 cel=0 hd=(668,536) 8bit=(167,134) blit=312x648 sort=377
+F=2 DRAW kostuem actor=18 costume=0245 cel=0 hd=(672,544) 8bit=(168,136) blit=320x464 sort=378
+F=2 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=3059 mx=104 my=56 userPut=0 inv=1 verb=0x0
+F=3 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=3 step2.5 FLOBJ: oi=7 obj=828 fl=7 state=0 pos=(0,0) sz=(40x96) room=40
+F=3 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=40
+F=3 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=40
+F=3 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=40
+F=3 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=40
+F=3 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=40
+F=3 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=40
+F=3 hdperf: lade objekt obj=828 room=39 state=4 ms=1 w=160 h=384 call=render-blast cache=kalt
+F=3 DRAW objekt obj=828 hd=(192,1380) 8bit=(48,345) sz=(160x384)
+F=3 INV-BLAST obj=828 art=raum room=39 img=5 pstate=4 mode=0 pos=(48,345) loaded=1 skip=0 sz=(160x384)
+F=3 DRAW kostuem actor=2 costume=0244 cel=0 hd=(668,536) 8bit=(167,134) blit=312x648 sort=372
+F=3 DRAW kostuem actor=18 costume=0245 cel=0 hd=(672,544) 8bit=(168,136) blit=320x464 sort=373
+F=3 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=3139 mx=104 my=56 userPut=0 inv=1 verb=0x0
+F=4 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=4 step2.5 FLOBJ: oi=7 obj=828 fl=7 state=0 pos=(0,0) sz=(40x96) room=40
+F=4 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=40
+F=4 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=40
+F=4 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=40
+F=4 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=40
+F=4 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=40
+F=4 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=40
+F=4 hdperf: lade objekt obj=828 room=39 state=5 ms=1 w=160 h=384 call=render-blast cache=kalt
+F=4 DRAW objekt obj=828 hd=(192,1380) 8bit=(48,345) sz=(160x384)
+F=4 INV-BLAST obj=828 art=raum room=39 img=6 pstate=5 mode=0 pos=(48,345) loaded=1 skip=0 sz=(160x384)
+F=4 DRAW kostuem actor=2 costume=0244 cel=0 hd=(668,536) 8bit=(167,134) blit=312x648 sort=367
+F=4 DRAW kostuem actor=18 costume=0245 cel=0 hd=(672,544) 8bit=(168,136) blit=320x464 sort=368
+F=4 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=3231 mx=104 my=56 userPut=0 inv=1 verb=0x0
+F=5 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=5 step2.5 FLOBJ: oi=7 obj=828 fl=7 state=0 pos=(0,0) sz=(40x96) room=40
+F=5 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=40
+F=5 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=40
+F=5 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=40
+F=5 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=40
+F=5 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=40
+F=5 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=40
+F=5 hdperf: lade objekt obj=828 room=39 state=6 ms=1 w=160 h=384 call=render-blast cache=kalt
+F=5 DRAW objekt obj=828 hd=(192,1380) 8bit=(48,345) sz=(160x384)
+F=5 INV-BLAST obj=828 art=raum room=39 img=7 pstate=6 mode=0 pos=(48,345) loaded=1 skip=0 sz=(160x384)
+F=5 DRAW kostuem actor=2 costume=0244 cel=0 hd=(668,536) 8bit=(167,134) blit=312x648 sort=362
+F=5 DRAW kostuem actor=18 costume=0245 cel=0 hd=(672,544) 8bit=(168,136) blit=320x464 sort=363
+F=5 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=3321 mx=104 my=56 userPut=0 inv=1 verb=0x0
+F=6 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=6 step2.5 FLOBJ: oi=7 obj=828 fl=7 state=0 pos=(0,0) sz=(40x96) room=40
+F=6 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=40
+F=6 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=40
+F=6 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=40
+F=6 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=40
+F=6 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=40
+F=6 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=40
+F=6 hdperf: lade objekt obj=828 room=39 state=7 ms=1 w=160 h=384 call=render-blast cache=kalt
+F=6 DRAW objekt obj=828 hd=(192,1380) 8bit=(48,345) sz=(160x384)
+F=6 INV-BLAST obj=828 art=raum room=39 img=8 pstate=7 mode=0 pos=(48,345) loaded=1 skip=0 sz=(160x384)
+F=6 DRAW kostuem actor=2 costume=0244 cel=0 hd=(668,536) 8bit=(167,134) blit=312x648 sort=357
+F=6 DRAW kostuem actor=18 costume=0245 cel=0 hd=(672,544) 8bit=(168,136) blit=320x464 sort=358
+F=6 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=3412 mx=104 my=56 userPut=0 inv=1 verb=0x0
+F=7 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=7 step2.5 FLOBJ: oi=7 obj=828 fl=7 state=0 pos=(0,0) sz=(40x96) room=40
+F=7 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=40
+F=7 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=40
+F=7 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=40
+F=7 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=40
+F=7 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=40
+F=7 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=40
+F=7 hdperf: lade objekt obj=828 room=39 state=8 ms=1 w=160 h=384 call=render-blast cache=kalt
+F=7 DRAW objekt obj=828 hd=(192,1380) 8bit=(48,345) sz=(160x384)
+F=7 INV-BLAST obj=828 art=raum room=39 img=9 pstate=8 mode=0 pos=(48,345) loaded=1 skip=0 sz=(160x384)
+F=7 DRAW kostuem actor=2 costume=0244 cel=0 hd=(668,536) 8bit=(167,134) blit=312x648 sort=352
+F=7 DRAW kostuem actor=18 costume=0245 cel=0 hd=(672,544) 8bit=(168,136) blit=320x464 sort=353
+F=7 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=3489 mx=104 my=56 userPut=0 inv=1 verb=0x0
+F=8 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=8 step2.5 FLOBJ: oi=7 obj=828 fl=7 state=0 pos=(0,0) sz=(40x96) room=40
+F=8 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=40
+F=8 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=40
+F=8 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=40
+F=8 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=40
+F=8 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=40
+F=8 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=40
+F=8 hdperf: lade objekt obj=828 room=39 state=9 ms=1 w=160 h=384 call=render-blast cache=kalt
+F=8 DRAW objekt obj=828 hd=(192,1380) 8bit=(48,345) sz=(160x384)
+F=8 INV-BLAST obj=828 art=raum room=39 img=10 pstate=9 mode=0 pos=(48,345) loaded=1 skip=0 sz=(160x384)
+F=8 DRAW kostuem actor=2 costume=0244 cel=0 hd=(668,536) 8bit=(167,134) blit=312x648 sort=347
+F=8 DRAW kostuem actor=18 costume=0245 cel=0 hd=(672,544) 8bit=(168,136) blit=320x464 sort=348
+F=8 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=3571 mx=104 my=56 userPut=0 inv=1 verb=0x0
+F=9 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=9 step2.5 FLOBJ: oi=7 obj=828 fl=7 state=0 pos=(0,0) sz=(40x96) room=40
+F=9 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=40
+F=9 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=40
+F=9 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=40
+F=9 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=40
+F=9 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=40
+F=9 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=40
+F=9 DRAW objekt obj=828 hd=(192,1380) 8bit=(48,345) sz=(160x384)
+F=9 INV-BLAST obj=828 art=raum room=39 img=1 pstate=0 mode=0 pos=(48,345) loaded=1 skip=0 sz=(160x384)
+F=9 DRAW kostuem actor=2 costume=0244 cel=0 hd=(668,536) 8bit=(167,134) blit=312x648 sort=342
+F=9 DRAW kostuem actor=18 costume=0245 cel=0 hd=(672,544) 8bit=(168,136) blit=320x464 sort=343
+F=9 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=3651 mx=104 my=56 userPut=0 inv=1 verb=0x0
+F=10 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=10 step2.5 FLOBJ: oi=7 obj=828 fl=7 state=0 pos=(0,0) sz=(40x96) room=40
+F=10 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=40
+F=10 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=40
+F=10 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=40
+F=10 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=40
+F=10 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=40
+F=10 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=40
+F=10 DRAW objekt obj=828 hd=(192,1380) 8bit=(48,345) sz=(160x384)
+F=10 INV-BLAST obj=828 art=raum room=39 img=2 pstate=1 mode=0 pos=(48,345) loaded=1 skip=0 sz=(160x384)
+F=10 DRAW kostuem actor=2 costume=0244 cel=0 hd=(668,536) 8bit=(167,134) blit=312x648 sort=337
+F=10 DRAW kostuem actor=18 costume=0245 cel=0 hd=(672,544) 8bit=(168,136) blit=320x464 sort=338
+F=10 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=3851 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=11 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=11 DRAW objekt obj=828 hd=(192,1380) 8bit=(48,345) sz=(160x384)
+F=11 INV-BLAST obj=828 art=raum room=39 img=3 pstate=2 mode=0 pos=(48,345) loaded=1 skip=0 sz=(160x384)
+F=11 DRAW kostuem actor=2 costume=0244 cel=0 hd=(668,536) 8bit=(167,134) blit=312x648 sort=332
+F=11 DRAW kostuem actor=18 costume=0245 cel=0 hd=(672,544) 8bit=(168,136) blit=320x464 sort=333
+F=11 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=4049 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=12 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=12 DRAW objekt obj=828 hd=(192,1380) 8bit=(48,345) sz=(160x384)
+F=12 INV-BLAST obj=828 art=raum room=39 img=4 pstate=3 mode=0 pos=(48,345) loaded=1 skip=0 sz=(160x384)
+F=12 DRAW kostuem actor=2 costume=0244 cel=0 hd=(668,536) 8bit=(167,134) blit=312x648 sort=327
+F=12 DRAW kostuem actor=18 costume=0245 cel=0 hd=(672,544) 8bit=(168,136) blit=320x464 sort=328
+F=12 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=4263 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=13 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=13 DRAW objekt obj=828 hd=(192,1380) 8bit=(48,345) sz=(160x384)
+F=13 INV-BLAST obj=828 art=raum room=39 img=5 pstate=4 mode=0 pos=(48,345) loaded=1 skip=0 sz=(160x384)
+F=13 DRAW kostuem actor=2 costume=0244 cel=0 hd=(668,536) 8bit=(167,134) blit=312x648 sort=322
+F=13 DRAW kostuem actor=18 costume=0245 cel=0 hd=(672,544) 8bit=(168,136) blit=320x464 sort=323
+F=13 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=4507 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=14 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=14 DRAW objekt obj=828 hd=(192,1380) 8bit=(48,345) sz=(160x384)
+F=14 INV-BLAST obj=828 art=raum room=39 img=6 pstate=5 mode=0 pos=(48,345) loaded=1 skip=0 sz=(160x384)
+F=14 DRAW kostuem actor=2 costume=0244 cel=0 hd=(668,536) 8bit=(167,134) blit=312x648 sort=317
+F=14 DRAW kostuem actor=18 costume=0245 cel=0 hd=(672,544) 8bit=(168,136) blit=320x464 sort=318
+F=14 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=4713 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=15 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=15 DRAW objekt obj=828 hd=(192,1380) 8bit=(48,345) sz=(160x384)
+F=15 INV-BLAST obj=828 art=raum room=39 img=7 pstate=6 mode=0 pos=(48,345) loaded=1 skip=0 sz=(160x384)
+F=15 DRAW kostuem actor=2 costume=0244 cel=0 hd=(668,536) 8bit=(167,134) blit=312x648 sort=312
+F=15 DRAW kostuem actor=18 costume=0245 cel=0 hd=(672,544) 8bit=(168,136) blit=320x464 sort=313
+F=15 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=4902 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=16 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=16 DRAW objekt obj=828 hd=(192,1380) 8bit=(48,345) sz=(160x384)
+F=16 INV-BLAST obj=828 art=raum room=39 img=8 pstate=7 mode=0 pos=(48,345) loaded=1 skip=0 sz=(160x384)
+F=16 DRAW kostuem actor=2 costume=0244 cel=0 hd=(668,536) 8bit=(167,134) blit=312x648 sort=307
+F=16 DRAW kostuem actor=18 costume=0245 cel=0 hd=(672,544) 8bit=(168,136) blit=320x464 sort=308
+F=16 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=5094 mx=104 my=56 userPut=0 inv=0 verb=0x0
+F=17 step2info: useClean=1 cleanValid=1 hdRoom=40 curRoom=40 xstart=0 vorlageAusschnitt=0 userPut=0
+F=17 DRAW objekt obj=828 hd=(192,1380) 8bit=(48,345) sz=(160x384)
+F=17 INV-BLAST obj=828 art=raum room=39 img=9 pstate=8 mode=0 pos=(48,345) loaded=1 skip=0 sz=(160x384)
+F=17 DRAW kostuem actor=2 costume=0244 cel=0 hd=(668,536) 8bit=(167,134) blit=312x648 sort=302
+F=17 DRAW kostuem actor=18 costume=0245 cel=0 hd=(672,544) 8bit=(168,136) blit=320x464 sort=303
+F=17 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
