@@ -1,0 +1,23 @@
+== Normalweg-Lauf (HD_DUMP_SEQ, run/hd_state.log) ==
+Raum25-Zeilen room=25 hdRoom=87: 5
+EGO room=25 Frames: F=45..F=180 (7 Messpunkte)
+hdRoom-Werte in Raum25: 87
+Vordergrundanteil fg in Raum25: 100.0 Prozent
+Kostuem-0146-Treffer: 5
+  erster: F=60 costume HIT: actor=5 costume=0146 cel=1 pos=(-1376,0) surf=2560x1920 sort=230 scl=255,255 blit=1184x1920
+  letzter: F=180 costume HIT: actor=5 costume=0146 cel=1 pos=(-1376,0) surf=2560x1920 sort=230 scl=255,255 blit=1184x1920
+
+== Laengerer Kontrolllauf (run_autoshots, 320 Frames) ==
+EGO room=25 Frames: F=14..F=300 (11 Messpunkte)
+Kostuem-0146-Treffer: 10, letzter: F=300 costume HIT: actor=5 costume=0146 cel=1 pos=(-1376,0) surf=2560x1920 sort=230 scl=255,255 blit=1184x1920
+Vordergrundanteil fg in Raum25: 100.0 Prozent
+
+== Ersatzlauf mit vorhandenem HD_AUTO_SHOTS-Pfad ==
+Raum 87 cam 320: 15 Paare
+Paare mit Raum 25: 0
+Kontrolle s000_raum87_cam320.ppm/r000_raum87_cam320.ppm: Korrelation 0.969, Abweichung>25 187709/1228800 (15.28%)
+
+== Sichtprobe normaler Ladevorgang (Fenster 640x480, screens/full_s1.png) ==
+room25-8bit.png: Korrelation R -0.010 G -0.196 B -0.229; Mittel R 130.4 G 85.8 B 49.2
+room25-hd.png: Korrelation R -0.005 G -0.166 B -0.208; Mittel R 130.4 G 85.8 B 49.2
+Sichtprobe-Mittel R 130.4 G 85.8 B 49.2
