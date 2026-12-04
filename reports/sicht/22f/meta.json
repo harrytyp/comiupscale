@@ -1,0 +1,24 @@
+{
+  "issue": "22f",
+  "title": "Magenta und roter Farbstich in Raum 9: Nachmessung ohne Befund",
+  "room": 9,
+  "stand": "fix/lane-c22 auf origin/main 1b11a7e7, Build vom 2026-12-04 16:52, Sichtpaar aus Raum 9 (einmal ohne Figuren per --boot-param, einmal ueber Slot 5 mit Figuren). Kein Fix, kein Eingriff in hd/.",
+  "findings": [
+    "Figurenpaar: 120 Paare, verwendet h00010/r00010 (F=95), sechs costume-HIT-Zeilen im Zustandslog, also Figuren im Bild. Figurenfreies Gegenpaar h00180/r00180, Korrelation 0.942, mittlere Differenz 15.42, Ausrichtung sicher.",
+    "Kein globaler Farbfilter: Hintergrund HD/8-Bit je Kanal 0.999 / 0.983 / 0.949. Die Figur ist nur auf der Haut heller, R 1.056, G 1.310, B 1.707, also heller und weniger gesaettigt statt roeter; Kleidung 1.041 / 1.036 / 1.127. Ich habe die Masken und Mittelwerte aus den committeten PPMs nachgerechnet, 26.791 Figurpixel, davon 4.800 Haut, und alle Verhaeltnisse stimmen auf die vierte Stelle.",
+    "Kein Magenta in Raum 9: alle 18 Figurenpaare und das figurenfreie Paar haben in HD und 8 Bit je 0 strenge (R>200, B>200, G<100) und 0 weite (R>150, B>150, G<100) Magenta-Pixel. Beide committeten PPMs habe ich selbst nachgezaehlt, 0 und 0.",
+    "Magenta sitzt in den Raeumen 83 und 85: ab Seq 57 (Frame 236) rund 239 strenge und 12.898 weite Pixel je Frame in Raum 83, rund 238 und 12.706 in Raum 85. Ueber den Lauf 7183 strenge und 441.597 weite; die 8-Bit-Bilder derselben Frames haben 0 strenge Pixel. Die strenge Fassung ist damit ein HD-Effekt, nicht im Original.",
+    "Die vier Raum-9-Objekte aus hd_candidate44 haben kein R-Verhaeltnis ueber 1.01 gegen die 1x-Vorlage; eine rote Kanalverschiebung kommt aus diesen Assets nicht. Eine Farbverschiebung an den Figuren ist mit diesen Objektassets nicht erklaerbar, weil hd_candidate44 keine Kostueme enthaelt.",
+    "Grenze: das vom Nutzer gesehene Magenta in Raum 9 ist mit diesem Lauf nicht reproduziert. Ob es an einer anderen Stelle, einem anderen Build oder einem anderen Spielzustand haengt, ist nicht gemessen."
+  ],
+  "questions": [
+    {
+      "text": "In Raum 9 messe ich weder Magenta noch einen roten Filter, die strengen Magenta-Pixel sitzen in den Raeumen 83 und 85. Wie soll ich weitermachen?",
+      "options": [
+        "Raum 83 und 85 angehen: den HD-Effekt dort lokalisieren (welches Objekt oder welche Maske die 239 Pixel je Frame zeichnet) und erst danach einen Fix bauen.",
+        "Auf deinen Screenshot warten: du schickst Bild plus Raum und Szene, in der das Magenta in Raum 9 sichtbar ist, und ich messe genau diese Stelle.",
+        "Als nicht reproduzierbar archivieren und #22 geschlossen lassen, bis das Magenta wieder im Spiel auffaellt."
+      ]
+    }
+  ]
+}
