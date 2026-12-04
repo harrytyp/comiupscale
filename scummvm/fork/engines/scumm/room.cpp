@@ -311,6 +311,10 @@ void ScummEngine::startScene(int room, Actor *a, int objectNr) {
 			_system->setFeatureState(OSystem::kFeatureVirtualKeyboard, true);
 	}
 
+	loadHdBackgroundForRoom(room);
+}
+
+void ScummEngine::loadHdBackgroundForRoom(int room) {
 	// Try to load the HD background for this room
 	// Only free the old background if we're about to load a new one.
 	// Otherwise keep it (e.g. overlay menus that share the prev room's bg).

@@ -853,6 +853,12 @@ bool ScummEngine::loadState(int slot, bool compat, Common::String &filename) {
 	// Load the static room data
 	setupRoomSubBlocks();
 
+	// Der normale Raumwechsel laedt seine HD-Ebene in startScene; der
+	// Spielstand-Restore setzt _currentRoom aber ohne startScene. Deshalb hier
+	// denselben HD-Hook nachziehen, nachdem _roomWidth/_roomHeight bekannt sind.
+	if (_currentRoom != 0)
+		loadHdBackgroundForRoom(_currentRoom);
+
 	if (_game.version < 7) {
 		camera._last.x = camera._cur.x;
 	}
