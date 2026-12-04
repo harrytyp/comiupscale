@@ -1,9 +1,11 @@
 # Issue #25, Befund 3: Raeume 79 und 82 nach dem Vorlagen-Fix
 
-Lauf `comi-c_20261204-170954` (Lane C, Binary aus main `4df1429e`). Der Lauf hat die
+Lauf `comi-c_20261204-170954` (Lane C, Binary gebaut 16:52:26 aus dem Stand von
+`76a0404f`; der Merge `4df1429e` bringt danach keinen Code mehr). Der Lauf hat die
 Messung vollstaendig erzeugt, danach hat der Wrapper ihn mit rc=143 beendet, ohne
-Commit. Diese Datei holt den Befund nach; Zahlen sind vom Orchestrator am 2026-12-04
-erneut selbst gerechnet, nicht aus dem Lauf uebernommen.
+Commit. Diese Datei holt den Befund nach. Die Zeilen in `messung_79_82.csv` stammen
+aus dem Lauf; der Orchestrator hat sie am 2026-12-04 mit `issue25b/measure_y.py` auf
+den committeten Dumps unabhaengig nachgerechnet und zeilengleiche Werte erhalten.
 
 ## Aufbau
 
