@@ -48,12 +48,17 @@ def colour_is_mask_like(colour, tolerance=MASK_COLOUR_TOLERANCE):
     return any(max(abs(int(colour[i]) - c[i]) for i in range(3)) <= tolerance for c in MASK_COLOURS)
 
 
-def room_mask_index(images, vote_min_share=MASK_VOTE_MIN_SHARE):
+def room_mask_index(images, vote_min_share=MASK_VOTE_MIN_SHARE, palette=None):
     """(Index, Stimmen, Gesamtzahl). Ohne klare Mehrheit (None, ...), dann wird nichts geschrieben.
 
     Geschrieben wird nur, wenn sowohl die Mehrheit der Objektbilder den Eintrag am Rand traegt als
     auch seine Palettenfarbe einer gemessenen Maskenfarbe entspricht. Im Zweifel passiert nichts:
     eine falsch gesetzte Maske schneidet Grafik weg, das ist der teurere Fehler.
+
+    `palette` ist die Raum-Palette. Die von read_objects gelieferten P-Bilder tragen sie noch
+    nicht, deshalb wurde die Farbpruefung sonst gegen eine Ersatzpalette ausgefuehrt und die
+    Maske nie als tRNS geschrieben (Raum 3: 365 von 366 Bildern stimmen fuer Index 255, die
+    Farbpruefung verwarf den Treffer).
     """
     votes = {}
     for im in images:
@@ -65,7 +70,10 @@ def room_mask_index(images, vote_min_share=MASK_VOTE_MIN_SHARE):
     idx, count = max(votes.items(), key=lambda kv: kv[1])
     if count < max(2, vote_min_share * len(images)):
         return None, count, len(images)
-    palette = images[0].getpalette() if images and images[0].mode == "P" else None
+    if palette is None:
+        palette = images[0].getpalette() if images and images[0].mode == "P" else None
+    else:
+        palette = list(palette)
     colour = tuple(int(v) for v in palette[idx * 3:idx * 3 + 3]) if palette and len(palette) >= idx * 3 + 3 else None
     if not colour_is_mask_like(colour):
         return None, count, len(images)

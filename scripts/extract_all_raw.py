@@ -85,7 +85,7 @@ def extract_all(game_path, outdir):
 
             # Objects + Layers
             room_objects = list(read_objects(header, room, 8))
-            mask_idx, mask_votes, mask_total = room_mask_index([o[2] for o in room_objects])
+            mask_idx, mask_votes, mask_total = room_mask_index([o[2] for o in room_objects], palette=palette)
             mask_manifest[str(room_id)] = {"index": mask_idx, "votes": mask_votes, "objects": mask_total}
             print(f"  Room {room_id}: mask index {mask_idx} ({mask_votes}/{mask_total} objects agree)")
             for obj_path, name, im, obj_x, obj_y in room_objects:
