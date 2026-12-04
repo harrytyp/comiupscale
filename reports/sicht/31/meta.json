@@ -1,0 +1,24 @@
+{
+  "issue": 31,
+  "title": "Schiffskampf Raum 40: HD und 8-Bit zeigen dieselbe eine Schiffflaeche, kein zweites Sprite oben rechts",
+  "room": 40,
+  "stand": "fix/lane-c31sicht3, Build 2026-12-04 19:09 UTC, Produktionspack scummvm/fork/hd, Raum 40 (0040_shipcom1)",
+  "findings": [
+    "Sichtpaar aus einem Lauf: sicht.sh 31 40 lieferte 59 h- und 59 r-Dumps; gewaehltes Paar h00000/r00000, Korrelation 0,863, mittlere Differenz 11,75, ausrichtung.txt = sicher. Raum 40 ist laut Log 0040_shipcom1 (Schiffskampf 1).",
+    "Mittlere Abweichung 8-Bit gegen HD ueber 1.180.800 Pixel: 3,92 pro Kanal (RGB-Summe 11,75); Flaeche mit RGB-Summe>40: 26.963 Pixel = 2,28 % des Bildes.",
+    "Oben rechts (Box x=922..1229, y=0..479, 147.840 Pixel): maximale Differenz 12, kein Pixel ueber 40 (0,00 %). Die Vordergrundmaske gegen den Hintergrund findet dort in HD und 8-Bit je 0 Pixel. Ein zweites, kleineres Sprite oben rechts liegt damit in keinem der beiden Bilder.",
+    "Groesster Differenzzusammenhang ist der Mauszeiger: Box (140,62)-(299,173), 160x112 Pixel, 17.920 Pixel = 1,52 % des Bildes, RGB-Summe>40 auf 100 % der Box; er steht nur im HD-Bild, in der 8-Bit-Referenz liegt dort Hintergrund. Das ist kein Spiel-Sprite.",
+    "Schiff: genau eine grosse Vordergrundflaeche in beiden Bildern. HD area=32.182 Pixel, Box (562,274)-(719,593), 158x320; 8-Bit area=32.044 Pixel, Box (562,274)-(720,593), 159x320. Gleiche Position und Groesse, keine zweite Schiffflaeche an anderer Stelle.",
+    "Eine zweite kleinere Vordergrundflaeche (112x82 Pixel, Box (138,650)-(249,731)) liegt in HD (4.981 Pixel) und 8-Bit (4.958 Pixel) an identischer Stelle; auch sie ist nicht doppelt. Restdifferenzen innerhalb der Schiffbox (MAD 24,11, 15,54 % ueber 40) sind Kanten-/Upscale-Unterschiede, keine zusaetzliche Zeichnung."
+  ],
+  "questions": [
+    {
+      "text": "Der saubere Raum-40-Lauf (shipcom1) zeigt HD und 8-Bit mit genau einer Schiffflaeche an gleicher Stelle; das einzige HD-only-Objekt ist der Mauszeiger. Soll der Schiffsteil von #31 damit als belegt geschlossen werden, oder meinst du einen anderen Kampfraum bzw. eine spaetere Phase?",
+      "options": [
+        "a) Ja, Schiffsteil in Raum 40 ist belegt; #31 fuer die Schiffe schliessen und Banjo/Raum 25 separat weiterverfolgen.",
+        "b) Nein, mein Screenshot ist ein anderer Kampfraum (z. B. 41/42/43); dort ein sauberes Paar nachziehen.",
+        "c) Nein, die Dopplung tritt erst in einer spaeteren Phase des Kampfes auf; mehrere Frames/Zeitpunkte pruefen."
+      ]
+    }
+  ]
+}
