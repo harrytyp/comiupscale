@@ -128,3 +128,17 @@ PNGs abgelegt und kann in ein Kandidatenpack kopiert werden.
 - Die Benennung "Pirat" stammt aus dem Issue. Aus den Assets ist nur der Index belegbar:
   Actor 10 sitzt am Tisch neben dem `gross-chicken-object`; Actor 2 (0087) ist nicht
   niedrig aufgeloest.
+
+## 6. Nachtrag der Orchestrierung (2026-12-04)
+
+- Nachgezaehlt mit derselben Maskenregel (`g-r>60`, `g-b>60`, `g>110`): 2264 und 1943 opake
+  Gruen-Pixel, Bbox `(230,151)-(287,191)` und `(123,51)-(287,191)`. Kandidat: 0 opake
+  Gruen-Pixel, Alpha-0-Flaeche 2361 und 1977. Die Zahlen aus `messung_gruen.csv` stimmen.
+- Praezisierung zu Abschnitt 3: exakt `(107,199,27)` kommt im HD-Objekt kein einziges Mal
+  vor. Die Flaeche ist ein Cluster um `(109,201,22)`; `(107,199,27)` ist der Palettenwert
+  der 1x-Quelle. Die Formulierung "Key-Farbe (107,199,27)" ist damit zu eng.
+- Sichtpaar Raum 16 (200 Paare, bestes `h00003/r00003`, Korrelation 0.947): der Pirat ist
+  sichtbar und grob, das gruene Rechteck nicht im Bild, weil Objekt 441 unter
+  `--boot-param=16` nicht gezeichnet wird.
+- Die 40,1 % aus `messung_pirat.csv` wurden nicht neu gerechnet (kein 8-Bit-Cel-Decoder in
+  diesem Lauf). Geprueft sind Datei, Groesse (404x480, 134458 Byte) und Logzeile.

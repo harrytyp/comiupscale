@@ -1,0 +1,27 @@
+{
+  "issue": 44,
+  "title": "The pirate in the restaurant isn't entirely in HD",
+  "room": 16,
+  "stand": "2026-12-04, Lane B: Ursache belegt (Actor 10 / Kostuem 0089; Key-Gruen in Objekt 441), Kandidatengrafik gerechnet, Produktionspack unveraendert. Sichtpaar aus Raum 16 zeigt den Piraten, das gruene Rechteck nicht.",
+  "findings": [
+    "Pirat: Actor 10, Kostuem 0089, Cel 2, HD-Position (1988,1020), Surface 404x480 (hd_state_room16_aktoren.log, Zeile 3). Datei hd/costumes/LFLF_0016_AKOS_0089_aframe_2.png existiert, 404x480, 134458 Byte - selbst geprueft.",
+    "Die Zahl 40,1 % (Anteil Pixel, die hoechstens 2 RGB-Stufen von der 8-Bit-Referenz abweichen) stammt aus messung_pirat.csv. Ich habe Datei, Groesse und Logzeile nachgeprueft, die Pixelmessung selbst nicht neu gerechnet (kein 8-Bit-Cel-Decoder in diesem Lauf). Das Sichtbild bestaetigt den Befund qualitativ: Kopf und Hut des sitzenden Piraten sind deutlich grober als die Umgebung, die Gesichtsflaeche ist fast strukturlos.",
+    "Gruenes Rechteck, eigener Nachzaehllauf auf den Produktionsdateien hd/objects/0016_gross-chicken-object_0000.png und _0001.png: 2264 bzw. 1943 opake Gruen-Pixel, Bbox (230,151)-(287,191) bzw. (123,51)-(287,191). Das sind exakt die Zahlen aus messung_gruen.csv.",
+    "Praezisierung zum Bericht: exakt (107,199,27) kommt im HD-Objekt kein einziges Mal vor. Die Flaeche ist ein Gruen-Cluster um (109,201,22); (107,199,27) ist der Palettenindex 5 der 1x-Quelle. Gezaehlt wurde mit der Maskenregel g-r>60, g-b>60, g>110 (dieselbe Regel wie fix44_gruen.py).",
+    "Kandidat reports/konform/issue44/candidate_objects/: beide Dateien haben 0 opake Gruen-Pixel, Alpha-0-Flaeche 2361 bzw. 1977 - selbst nachgezaehlt. Das Produktionspack hd/ wurde nicht angefasst.",
+    "Sichtpaar: 200 Frame-Paare, bestes Paar h00003/r00003, Korrelation 0.947, mittlere Differenz 30.24 -> Ausrichtung sicher.",
+    "Das gruene Rechteck ist im Sichtpaar NICHT zu sehen. An der erwarteten Stelle (Dump-Koordinaten 963..992, 747..768) liegt keine gruene Flaeche; im ganzen Bild finden sich nur 26 gruenliche Pixel an anderer Stelle. Ursache ist bekannt: Objekt 441 wird unter --boot-param=16 nicht gezeichnet. Der Pirat dagegen ist im Bild und sichtbar niedrig aufgeloest.",
+    "Damit belegt das Sichtpaar den Piraten-Fehler im laufenden Spiel, nicht das gruene Rechteck. Ein In-Game-A/B der Kandidatengrafik ist noch nicht gefahren.",
+    "Fuer beide Teile fehlt echte HD-Art: Kostuem 0089 Cel 2 ist eine 4x-Vergroesserung, der Gruen-Fix ist eine Alpha-Korrektur der vorhandenen Textur, keine neue Zeichnung."
+  ],
+  "questions": [
+    {
+      "text": "Der Pirat hat belegbar keine echte HD-Zeichnung (Datei 0089 Cel 2 ist eine 8-Bit-Vergroesserung), das gruene Rechteck ist eine opake Key-Farbe in Objekt 441, fuer die ein gemessener Kandidatenfix bereitliegt. Wie soll ich weitermachen?",
+      "options": [
+        "a) Kandidatenfix fuers gruene Rechteck ins Produktionspack uebernehmen und im normalen Spiel (ohne --boot-param=16) gegenpruefen; Pirat bleibt offen, bis echte HD-Art vorliegt.",
+        "b) Nichts ins Produktionspack tauschen. Erst echte HD-Neuzeichnung fuer Kostuem 0089 Cel 2 besorgen oder erzeugen, dann beide Aenderungen zusammen einbauen und erneut sichten.",
+        "c) Messung und Kandidat als Beleg archivieren, Issue ruhen lassen, bis du selbst Artwork lieferst oder das Motiv erneut im Spiel auffaellt."
+      ]
+    }
+  ]
+}
