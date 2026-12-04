@@ -1217,6 +1217,7 @@ protected:
 	int	getScriptSlot();
 
 	void startScene(int room, Actor *a, int b);
+	void loadHdBackgroundForRoom(int room);
 	bool startManiac();
 
 public:
