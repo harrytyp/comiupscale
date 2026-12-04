@@ -66,9 +66,12 @@ Kriterium wie im Auftrag: `R>200, B>200, G<100`. Zusaetzlich die weite Fassung
 | Raum 9 mit Figuren, 8-Bit (`r00010`) | 0 | 0 |
 
 Alle 18 Raum-9-Paare des Figurenlaufs (Seq 0 bis 17, Frames 65 bis 116) haben in HD
-und 8 Bit je 0 strenge und 0 weite Magenta-Pixel. Die 239 strengen / 12.898 weiten
-Magenta-Pixel des Laufs treten erst nach dem Verlassen von Raum 9 in Raum 83 auf
-(Seq 57 bis 76). Das ist nicht Raum 9. In den vier Raum-9-Objekten des
+und 8 Bit je 0 strenge und 0 weite Magenta-Pixel. Magenta tritt erst nach dem
+Verlassen von Raum 9 auf: in Raum 83 zeigt jeder Frame ab Seq 57 (Frame 236) rund
+239 strenge und 12.898 weite Pixel, in Raum 85 rund 238 strenge und 12.706 weite.
+Ueber den ganzen Lauf sind es 7183 strenge und 441.597 weite Pixel, davon 6945
+strenge in Raum 83 und 238 in Raum 85; die 8-Bit-Bilder dieser beiden Raeume haben
+je 0 strenge Pixel. Das ist nicht Raum 9. In den vier Raum-9-Objekten des
 ausgelieferten Packs und von `hd_candidate44` ist ebenfalls je 0 deckendes Magenta
 (`0009_cannon-door-keyhole`, `0009_cannon-treasure-door`, `0009_hook-object`,
 `0009_ramrod-object`). Im gemessenen Raum-9-Bild ist das vom Nutzer genannte
@@ -100,8 +103,8 @@ Ein globaler Farbfilter oder eine Kanalverschiebung ueber dem Bild ist nicht bel
 Der Hintergrund liegt bei 0.999 / 0.983 / 0.949, die Figur weicht nur in G und B
 nach oben ab (Haut 1.056 / 1.310 / 1.707), also heller statt roeter. Die
 Raum-9-Objekte aus `hd_candidate44` tragen keine Rotverschiebung. Restliches
-Magenta ist in Raum 9 nicht messbar; die gefundenen Magenta-Pixel gehoeren zu Raum
-83. Kein Fix in diesem Lauf.
+Magenta ist in Raum 9 nicht messbar; die gefundenen Magenta-Pixel gehoeren zu den
+Raeumen 83 und 85. Kein Fix in diesem Lauf.
 
 ## Belege
 
