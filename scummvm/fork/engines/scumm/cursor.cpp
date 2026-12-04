@@ -792,16 +792,19 @@ void ScummEngine_v7::setCursorFromImg(uint img, uint room, uint imgindex) {
 							// JEV/DIAG: log every cursor image the game sets, so the verb coin (which is a
 							// cursor image too) can be identified and checked against the HD assets.
 							hdPrintf("CURSOR_SET img=%d room=%d idx=%d mouse=(%d,%d)", img, room, imgindex, _mouse.x, _mouse.y);
-							// NOTE: the verb coin is a cursor image too (obj 105, room 3), but its HD
-							// asset is broken: it holds the magenta mask instead of the coin art
-							// (mean RGB ~185,43,161; 3 gold pixels). Routing the coin through this
-							// path therefore painted a purple shape over the cursor. Once the asset is
-							// regenerated from the SD coin image, extend the range to img >= 105.
+							// Issue #35b: obj 105 (system-cursor-icon, Raum 3) ist der normale
+							// Systemcursor. Sein HD-Asset 0003_system-cursor-icon_0000/0001.png ist
+							// inzwischen brauchbar: die Magenta-Maske ist Alpha (deckende Hand
+							// bbox x=108..171, y=64..139 in 320x224; /4 = SD-Hand x=27..42,
+							// y=16..34), kein Purple mehr. Ohne diesen Zweig fiel obj 105 auf die
+							// 80x56-SD-Surface zurueck, die vier 20px-Zellen mit fremden Glyphen
+							// enthaelt und in voller Breite gezeichnet wurde (der Streifen aus #35).
 							// Zwei Arten von Objekten ersetzen den Cursor: Inventargegenstaende, die der
 							// Spieler aufgenommen hat, und das Ladesymbol (257, system-wait-icon), das
 							// das Original waehrend des Nachladens zeigt, etwa vor und nach einem
-							// Raumwechsel. Alles andere ist kein Cursor und wird nicht gezeichnet.
-							bool istCursor = (img == 257);
+							// Raumwechsel. Dazu kommt der Systemcursor 105. Alles andere ist kein
+							// Cursor und wird nicht gezeichnet.
+							bool istCursor = (img == 105 || img == 257);
 							for (int inv = 0; !istCursor && inv < getInventoryCount(0); ++inv) {
 								if (findInventory(0, inv) == (int)img)
 									istCursor = true;
