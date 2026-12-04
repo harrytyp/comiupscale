@@ -1,0 +1,26 @@
+{
+  "issue": 41,
+  "title": "Temporary disappearance of parts of the image (chicken, Guybrush's yellow hair)",
+  "room": 14,
+  "stand": "2026-12-04, Lane C: Kandidatenpack gemessen und gegengeprueft; Sichtpaar aus Raum 14, aber die Hennen waren im ganzen Aufnahmefenster ausserhalb des Bildes",
+  "findings": [
+    "Kandidatenpack gegen Produktionspack, 44 PNGs (LFLF 14/AKOS 68, 14/AKOS 70, 1/AKOS 2): Loecher im Roh-Cel 155798 -> 0, geaenderte Pixel 186548, hinzugefuegt 155798, davon begruendet 155798 (Roh-Cel deckend, luma>=100), unbegruendet 0. Zahlen aus messung_kandidaten.csv selbst summiert und unabhaengig am Vollbild nachgezaehlt: Alpha-0-Flaeche 5005844 -> 2572720 Pixel (CSV zaehlt dieselbe Flaeche im Roh-Cel-Massstab: 316593 -> 160795); alle 44 Dateien aendern sich.",
+    "Nicht im Bericht, hier nachgemessen: 324588 Vollbild-Pixel verlieren Alpha, aber ausschliesslich aus dem Bereich 1..6 (Kantenglaettung), kein Pixel von 255 auf 0. Der Satz 'kein entferntes Alpha' gilt also fuer den Roh-Cel-Test, fuer die HD-Kante ist er zu absolut.",
+    "Restrisiko bestaetigt: 30750 der 186548 geaenderten Roh-Pixel waren vorher teiltransparent (1..254) und werden auf 255 gesetzt. Das ist mehr als Lochfuellen und begradigt Kanten.",
+    "Raum belegt: Engine-Log des Aufnahme laufs meldet 'HD: loaded bg for room 14 (5984x1920) scale=4 (room 1496x480)'; zusaetzlich Homographie der Melder-Screenshots gegen bg_0014.png (230 bzw. 2020 Inlier, Skala 0.999/1.001).",
+    "Sichtpaar: 169 Frame-Paare, bestes Paar h00078/r00078, Korrelation 0.920 (Schwelle 0.75 -> sicher). ABER: im gesamten 25-Sekunden-Fenster waren die Hennen-Kostueme nicht im Bild. Der Trace meldet 505 Zeichnungen von Kostuem 0070, alle 'off-screen' bei pos=4368,1200 (Spielkoordinate x=1092); die Kamera stand auf Fenster x=0..640. Grund: --boot-param setzt Guybrush an den Raumeingang links, die Hennen stehen im rechten Raumteil.",
+    "Zwei Versuche, die Kamera per HD_SCROLL_TEST (mit und ohne HD_SCROLL_HOLD) nach rechts zu fahren, brachten kein einziges Kostuem ins Bild (0 on-screen-Zeilen, im zweiten Lauf 35 Frame-Paare). Das Sichtpaar zeigt also den richtigen Raum, aber nicht das Motiv.",
+    "Zeitliche Messung auf den 169 Frame-Paaren (Aktivitaet gegen den zeitlichen Median): hoechstens 133 Pixel je Frame bewegen sich im 8-Bit-Bild, fehlen aber im HD-Bild; im Median 7 von 1839 aktiven Pixeln. Ein Ausfall in Groesse einer Henne (mehrere tausend Pixel) ist in diesem Fenster nicht messbar.",
+    "Folge: die 155798 fehlenden Deckungspixel im Kostuem sind belegt, das im Issue beschriebene temporaere Verschwinden ist mit diesem Sichtpaar NICHT reproduziert. Produktionspack unveraendert, Kandidatenpack liegt nur unter reports/konform/issue41/kandidatenpack/."
+  ],
+  "questions": [
+    {
+      "text": "Die Kostuemtexturen der Hennen haben 155798 undichte Pixel, das gemeldete kurzfristige Verschwinden ist in Raum 14 aber nicht reproduziert, weil die Hennen im Aufnahmefenster ausserhalb des Bildes waren. Wie soll ich weiter vorgehen?",
+      "options": [
+        "a) Kandidatenpack ins Produktionspack uebernehmen, dann erneut sichten, diesmal mit Guybrush im rechten Raumteil, damit die Hennen im Bild sind.",
+        "b) Nichts tauschen, zuerst einen Lauf bauen, der die Hennen wirklich im Bild hat (Kamerafahrt oder Spielstand rechts), und dort A/B mit dem Kandidatenpack fahren.",
+        "c) Messung als Beleg ablegen und Issue ruhen lassen, bis das Symptom im Spiel erneut auftritt und mit Frame-Dump belegt ist."
+      ]
+    }
+  ]
+}
