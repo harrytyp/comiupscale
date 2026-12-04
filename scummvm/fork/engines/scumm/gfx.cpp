@@ -1833,6 +1833,8 @@ void ScummEngine::renderHDComposite() {
 		return;
 	}
 
+	_hdInventoryOpen = false;
+
 	// Bis zum Aufnahmezeitpunkt nur 8-Bit zeichnen (HD_OFF_UNTIL=<jiffies>). Die
 	// HD-Komposition kostet je Bild das Vielfache der 8-Bit-Ausgabe; ohne sie laeuft die
 	// Spielzeit im selben Wall-Clock-Takt viel weiter. Der Spielzustand aendert sich nicht,
