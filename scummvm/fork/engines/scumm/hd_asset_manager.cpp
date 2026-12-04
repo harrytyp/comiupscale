@@ -97,9 +97,11 @@ void HDAssetManager::scanBackgrounds() {
 	// Raum 25 stand dadurch "0025_banjo.png" (versehentlich der Hotel-Hof aus
 	// Raum 60) vor der richtigen "bg_0025.png"; im Bild erschien die Figur
 	// dadurch ein zweites Mal klein oben rechts (#31). "bg_<raum>.png" ist die
-	// kanonische Raumbild-Fassung und gewinnt deshalb immer. Sind beide Dateien
-	// verschieden gross, wird das gemeldet, damit ein kuenftiger Konflikt nicht
-	// still wieder zu einem falschen Hintergrund fuehrt.
+	// kanonische Raumbild-Fassung und gewinnt deshalb immer. Unterscheiden sich
+	// beide Dateien in Groesse oder Inhalt, wird das gemeldet, damit ein
+	// kuenftiger Konflikt nicht still wieder zu einem falschen Hintergrund fuehrt.
+	// Gleiche Groesse allein genuegt nicht: eine neu gepackte Fassung kann
+	// dieselbe Kompression und damit dieselbe Dateigroesse haben.
 	Common::HashMap<int, Common::String> namedFiles;
 	Common::HashMap<int, Common::String> bgPrefixedFiles;
 	for (Common::FSList::iterator it = files.begin(); it != files.end(); ++it) {
@@ -130,7 +132,34 @@ void HDAssetManager::scanBackgrounds() {
 			Common::FSNode b(pfadB);
 			Common::SeekableReadStream *sa = a.exists() ? a.createReadStream() : nullptr;
 			Common::SeekableReadStream *sb = b.exists() ? b.createReadStream() : nullptr;
-			const bool differ = sa && sb && sa->size() != sb->size();
+			bool differ = false;
+			if (sa && sb) {
+				if (sa->size() != sb->size()) {
+					differ = true;
+				} else {
+					// Gleiche Groesse heisst nicht gleiches Bild: Byte fuer Byte
+					// vergleichen, blockweise, damit grosse Hintergruende nicht
+					// einzeln durch das Lesen laufen.
+					static const uint32 kBufSize = 65536;
+					byte bufA[kBufSize];
+					byte bufB[kBufSize];
+					int64 remaining = sa->size();
+					while (remaining > 0 && !differ) {
+						const uint32 chunk = remaining > (int64)kBufSize ? kBufSize : (uint32)remaining;
+						if (sa->read(bufA, chunk) != chunk || sb->read(bufB, chunk) != chunk) {
+							differ = true;
+							break;
+						}
+						for (uint32 i = 0; i < chunk; ++i) {
+							if (bufA[i] != bufB[i]) {
+								differ = true;
+								break;
+							}
+						}
+						remaining -= chunk;
+					}
+				}
+			}
 			delete sa;
 			delete sb;
 			if (differ)
