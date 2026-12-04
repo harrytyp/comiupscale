@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kandidatenpack 44: Textur und Spiel</title>
+<style>
+ body { font: 17px/1.55 system-ui, sans-serif; max-width: 1180px; margin: 0 auto; padding: 24px; color: #e8eaed; background: #0d0f12; }
+ h1 { font-size: 29px; margin: 0 0 8px; }
+ h2 { font-size: 23px; margin: 0 0 8px; }
+ h3 { font-size: 16px; color: #9aa3ad; margin: 22px 0 6px; text-transform: uppercase; letter-spacing: .06em; }
+ p { margin: 0 0 10px; color: #d4d8de; }
+ code { background: #1b1f26; padding: 1px 5px; border-radius: 3px; }
+ .lead { color: #b9c0c9; }
+ .warn { border-left: 5px solid #d6a43b; background: #1b1a13; padding: 10px 14px; margin: 14px 0; }
+ section { border-top: 3px solid #3a404a; margin-top: 44px; padding-top: 20px; }
+ .kopf { color: #9aa3ad; font-size: 15px; }
+ .paar { display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-start; margin: 10px 0 4px; background: #000; padding: 10px; border: 1px solid #2a2f37; }
+ figure { margin: 0; flex: 1 1 340px; min-width: 0; }
+ figure img { display: block; width: 100%; height: auto; border: 1px solid #343a44; image-rendering: pixelated; background: #000; }
+ figcaption { font-size: 14px; color: #b6bdc7; margin-top: 6px; }
+ .zeile { font-size: 14px; color: #8f98a3; margin: 2px 0 18px; }
+ .zahl { color: #f0f3f6; }
+ table { border-collapse: collapse; width: 100%; font-size: 14px; }
+ th, td { border-bottom: 1px solid #2a2f37; padding: 5px 8px; text-align: left; vertical-align: top; }
+ th { color: #9aa3ad; }
+ details { background: #14171c; border: 1px solid #2a2f37; padding: 12px 14px; }
+ summary { cursor: pointer; color: #e8eaed; font-weight: 600; }
+ footer { margin-top: 50px; border-top: 1px solid #2a2f37; padding-top: 12px; color: #9aa3ad; font-size: 14px; }
+</style></head><body>
+<h1>Kandidatenpack 44: Textur und Spiel</h1>
+<p class="lead">Sechs Objekte aus <code>hd_candidate44</code>. Je Objekt oben die Textur auf schwarzem Grund,
+unten dieselbe Stelle im Spiel. Links jeweils das ausgelieferte Pack, rechts der Kandidat.</p>
+<p class="kopf">Spielbilder: Frame <code>h00000</code> aus einem Lauf pro Raum, feste Kamera
+<code>camX=0 camY=0</code>, Display <code>:96</code>. Texturen: gleicher Ausschnitt und gleicher Massstab
+für beide Packs, keine Verkleinerung unter 300 px.</p>
+<h2 style="margin-top:30px">Beleg vor dem Spielbetrieb</h2>
+<table><tr><th>Prüfung</th><th>Wert</th></tr>
+<tr><td><code>readlink hd</code> vor dem Wechsel</td><td><code>/opt/data/local/comi-hd-repo/comi-hd-final/hd</code></td></tr>
+<tr><td><code>readlink -f hd</code> vor dem Wechsel</td><td><code>/opt/data/local/comi-hd-repo/scummvm/fork/hd</code></td></tr>
+<tr><td>md5 <code>0069_guybrushs-animation-coffin_0003.png</code> ausgeliefert</td><td><code>a0ba42835021acf1a56f8ffb9f9c3ad7</code></td></tr>
+<tr><td>md5 dieselbe Datei im Kandidatenpack</td><td><code>83f4ed7d6831c70e3bb8bfbf36db9abf</code></td></tr>
+<tr><td><code>readlink hd</code> nach dem Wechsel</td><td><code>hd_candidate44</code></td></tr>
+<tr><td>md5 <code>hd/objects/0069_guybrushs-animation-coffin_0003.png</code> nach dem Wechsel</td><td><code>83f4ed7d6831c70e3bb8bfbf36db9abf</code></td></tr>
+</table>
+<div class="warn">Das Kandidatenpack enthält nur <code>objects</code> und <code>objects_layers</code>.
+Für den Spielbetrieb lagen die übrigen Einträge (Hintergründe, Kostüme, Fonts, <code>object_map.json</code>,
+<code>hd.json</code>) als Symlinks auf das ausgelieferte Pack daneben. Objektdateien und Alpha-Ebenen kamen
+ausschließlich aus dem Kandidatenpack. Nach dem Test wurden die Symlinks entfernt und <code>hd</code> exakt
+zurückgesetzt.</div>
+<table><tr><th>Datei</th><th>md5 nach Rückbau</th><th>Ausgangsstand</th></tr>
+<tr><td><code>0069_guybrushs-animation-coffin_0003.png</code></td><td><code>a0ba42835021acf1a56f8ffb9f9c3ad7</code></td><td>gleich</td></tr>
+<tr><td><code>0082_snow-dia-fuse_0000.png</code></td><td><code>1dc45664c68ead9db08e997a04f8129f</code></td><td>gleich</td></tr>
+<tr><td><code>0015_town-flyer_0001.png</code></td><td><code>666db76fd045b725850b335479009d68</code></td><td>gleich</td></tr>
+</table>
+<p class="kopf"><code>readlink hd</code> nach Rückbau: <code>/opt/data/local/comi-hd-repo/comi-hd-final/hd</code>,
+<code>readlink -f hd</code>: <code>/opt/data/local/comi-hd-repo/scummvm/fork/hd</code>.</p>
+<section><h2>0069_guybrushs-animation-coffin_0003.png</h2>
+<p class="kopf">Raum 69, Objekt <code>guybrushs-animation-coffin</code>, Position 384,360 256x120. Schlüsselfarbe [107, 199, 27]. Textur 1024x480 px bei 1x. Spielausschnitt 536x264 px bei 2x.</p>
+<h3>Textur, ausgeliefertes Pack gegen Kandidat</h3>
+<div class="paar">
+<figure><img src="uebersicht/images/0069_guybrushs-animation-coffin_0003_textur_ausgeliefert.png" alt="Textur ausgeliefert"><figcaption>ausgeliefert, schwarzer Grund<br>deckende Pixel <span class="zahl">487008</span>, Schlüsselfarbe &lt;=20 <span class="zahl">55.21%</span> (268897 px), exakt 89 px</figcaption></figure>
+<figure><img src="uebersicht/images/0069_guybrushs-animation-coffin_0003_textur_kandidat.png" alt="Textur Kandidat"><figcaption>Kandidat 44, gleicher Ausschnitt<br>deckende Pixel <span class="zahl">486999</span>, Schlüsselfarbe &lt;=20 <span class="zahl">0.00%</span> (0 px), exakt 0 px</figcaption></figure>
+</div>
+<p class="zeile">Farbabstand der deckenden Pixel: <span class="zahl">95,9600</span> (Mittel über 486999 deckende Pixel in beiden Bildern). Anteil weite Grünregel in der Textur: <span class="zahl">58.91%</span> -> <span class="zahl">2.77%</span>.</p>
+<h3>Spielbild, ausgeliefertes Pack gegen Kandidat</h3>
+<div class="paar">
+<figure><img src="uebersicht/images/0069_guybrushs-animation-coffin_0003_spiel_ausgeliefert.png" alt="Spiel ausgeliefert"><figcaption>ausgeliefertes Pack, Frame h00000<br>
+grüne Pixel im Umfeld <span class="zahl">3912</span>, Objektausschnitt 744,696 bis 1280,960</figcaption></figure>
+<figure><img src="uebersicht/images/0069_guybrushs-animation-coffin_0003_spiel_kandidat.png" alt="Spiel Kandidat"><figcaption>Kandidat 44, gleiche Kamera, gleicher Frame<br>
+grüne Pixel im Umfeld <span class="zahl">3912</span>, geänderte Pixel im Ausschnitt <span class="zahl">12296</span></figcaption></figure>
+</div>
+</section>
+<section><h2>0082_snow-dia-fuse_0000.png</h2>
+<p class="kopf">Raum 82, Objekt <code>snow-dia-fuse</code>, Position 520,448 24x240. Schlüsselfarbe [107, 199, 27]. Textur 384x3840 px bei 4x. Spielausschnitt 96x88 px bei 4x.</p>
+<h3>Textur, ausgeliefertes Pack gegen Kandidat</h3>
+<div class="paar">
+<figure><img src="uebersicht/images/0082_snow-dia-fuse_0000_textur_ausgeliefert.png" alt="Textur ausgeliefert"><figcaption>ausgeliefert, schwarzer Grund<br>deckende Pixel <span class="zahl">88992</span>, Schlüsselfarbe &lt;=20 <span class="zahl">32.58%</span> (28996 px), exakt 0 px</figcaption></figure>
+<figure><img src="uebersicht/images/0082_snow-dia-fuse_0000_textur_kandidat.png" alt="Textur Kandidat"><figcaption>Kandidat 44, gleicher Ausschnitt<br>deckende Pixel <span class="zahl">88983</span>, Schlüsselfarbe &lt;=20 <span class="zahl">0.00%</span> (0 px), exakt 0 px</figcaption></figure>
+</div>
+<p class="zeile">Farbabstand der deckenden Pixel: <span class="zahl">78,9078</span> (Mittel über 88983 deckende Pixel in beiden Bildern). Anteil weite Grünregel in der Textur: <span class="zahl">35.12%</span> -> <span class="zahl">0.00%</span>.</p>
+<h3>Spielbild, ausgeliefertes Pack gegen Kandidat</h3>
+<div class="paar">
+<figure><img src="uebersicht/images/0082_snow-dia-fuse_0000_spiel_ausgeliefert.png" alt="Spiel ausgeliefert"><figcaption>ausgeliefertes Pack, Frame h00000<br>
+grüne Pixel im Umfeld <span class="zahl">0</span>, Objektausschnitt 1016,872 bis 1112,960</figcaption></figure>
+<figure><img src="uebersicht/images/0082_snow-dia-fuse_0000_spiel_kandidat.png" alt="Spiel Kandidat"><figcaption>Kandidat 44, gleiche Kamera, gleicher Frame<br>
+grüne Pixel im Umfeld <span class="zahl">0</span>, geänderte Pixel im Ausschnitt <span class="zahl">0</span></figcaption></figure>
+</div>
+<p class="zeile">Hinweis: Der Raum ist 640x997 groß, der Dump zeigt den sichtbaren 640x480-Ausschnitt bei <code>camY=0</code>. Vom Objekt ist nur der obere Teil im Bild; im Ausschnitt wurde kein Unterschied gemessen.</p>
+</section>
+<section><h2>0015_town-flyer_0001.png</h2>
+<p class="kopf">Raum 15, Objekt <code>town-flyer</code>, Position 1168,240 48x72. Schlüsselfarbe [107, 199, 27]. Textur 318x342 px bei 6x. Spielausschnitt 1280x960 px bei 1x.</p>
+<h3>Textur, ausgeliefertes Pack gegen Kandidat</h3>
+<div class="paar">
+<figure><img src="uebersicht/images/0015_town-flyer_0001_textur_ausgeliefert.png" alt="Textur ausgeliefert"><figcaption>ausgeliefert, schwarzer Grund<br>deckende Pixel <span class="zahl">1140</span>, Schlüsselfarbe &lt;=20 <span class="zahl">0.00%</span> (0 px), exakt 0 px</figcaption></figure>
+<figure><img src="uebersicht/images/0015_town-flyer_0001_textur_kandidat.png" alt="Textur Kandidat"><figcaption>Kandidat 44, gleicher Ausschnitt<br>deckende Pixel <span class="zahl">1125</span>, Schlüsselfarbe &lt;=20 <span class="zahl">0.00%</span> (0 px), exakt 0 px</figcaption></figure>
+</div>
+<p class="zeile">Farbabstand der deckenden Pixel: <span class="zahl">74,4656</span> (Mittel über 1125 deckende Pixel in beiden Bildern). Anteil weite Grünregel in der Textur: <span class="zahl">12.72%</span> -> <span class="zahl">0.00%</span>.</p>
+<h3>Spielbild, ausgeliefertes Pack gegen Kandidat</h3>
+<div class="warn">Das Objekt liegt bei <code>pos=(1168, 240, 48, 72)</code> außerhalb des sichtbaren 640 px breiten Ausschnitts bei <code>camX=0</code>. Es war in den vorhandenen Raumläufen nicht auffindbar. Gezeigt wird die volle Kamera, nicht ein Objektausschnitt.</div>
+<div class="paar">
+<figure><img src="uebersicht/images/0015_town-flyer_0001_spiel_ausgeliefert.png" alt="Spiel ausgeliefert"><figcaption>ausgeliefertes Pack, Frame h00000<br>
+Objekt nicht im Ausschnitt, grüne Pixel im Vollbild <span class="zahl">53837</span></figcaption></figure>
+<figure><img src="uebersicht/images/0015_town-flyer_0001_spiel_kandidat.png" alt="Spiel Kandidat"><figcaption>Kandidat 44, gleiche Kamera, gleicher Frame<br>
+Objekt nicht im Ausschnitt, grüne Pixel im Vollbild <span class="zahl">53837</span></figcaption></figure>
+</div>
+<p class="zeile">Hinweis: Für dieses Objekt existiert eine Ebene in <code>objects_layers</code>. Sie ist im Kandidatenpack byte-gleich mit dem ausgelieferten Pack. Deshalb kann das Spielbild trotz geänderter Objektdatei unverändert sein.</p>
+</section>
+<section><h2>0022_clring-a-guybrush-caber_0000.png</h2>
+<p class="kopf">Raum 22, Objekt <code>clring-a-guybrush-caber</code>, Position 472,368 248x48. Schlüsselfarbe [127, 191, 27]. Textur 1984x384 px bei 2x. Spielausschnitt 360x144 px bei 3x.</p>
+<h3>Textur, ausgeliefertes Pack gegen Kandidat</h3>
+<div class="paar">
+<figure><img src="uebersicht/images/0022_clring-a-guybrush-caber_0000_textur_ausgeliefert.png" alt="Textur ausgeliefert"><figcaption>ausgeliefert, schwarzer Grund<br>deckende Pixel <span class="zahl">160612</span>, Schlüsselfarbe &lt;=20 <span class="zahl">7.89%</span> (12673 px), exakt 0 px</figcaption></figure>
+<figure><img src="uebersicht/images/0022_clring-a-guybrush-caber_0000_textur_kandidat.png" alt="Textur Kandidat"><figcaption>Kandidat 44, gleicher Ausschnitt<br>deckende Pixel <span class="zahl">161066</span>, Schlüsselfarbe &lt;=20 <span class="zahl">0.80%</span> (1295 px), exakt 0 px</figcaption></figure>
+</div>
+<p class="zeile">Farbabstand der deckenden Pixel: <span class="zahl">7,5538</span> (Mittel über 160612 deckende Pixel in beiden Bildern). Anteil weite Grünregel in der Textur: <span class="zahl">42.03%</span> -> <span class="zahl">41.90%</span>.</p>
+<h3>Spielbild, ausgeliefertes Pack gegen Kandidat</h3>
+<div class="paar">
+<figure><img src="uebersicht/images/0022_clring-a-guybrush-caber_0000_spiel_ausgeliefert.png" alt="Spiel ausgeliefert"><figcaption>ausgeliefertes Pack, Frame h00000<br>
+grüne Pixel im Umfeld <span class="zahl">45629</span>, Objektausschnitt 920,712 bis 1280,856</figcaption></figure>
+<figure><img src="uebersicht/images/0022_clring-a-guybrush-caber_0000_spiel_kandidat.png" alt="Spiel Kandidat"><figcaption>Kandidat 44, gleiche Kamera, gleicher Frame<br>
+grüne Pixel im Umfeld <span class="zahl">45629</span>, geänderte Pixel im Ausschnitt <span class="zahl">0</span></figcaption></figure>
+</div>
+<p class="zeile">Hinweis: Für dieses Objekt existiert eine Ebene in <code>objects_layers</code>. Sie ist im Kandidatenpack byte-gleich mit dem ausgelieferten Pack. Deshalb kann das Spielbild trotz geänderter Objektdatei unverändert sein.</p>
+</section>
+<section><h2>0020_spotlight-north-2_0000.png</h2>
+<p class="kopf">Raum 20, Objekt <code>spotlight-north-2</code>, Position 448,0 64x96. Schlüsselfarbe [107, 199, 27]. Textur 512x768 px bei 2x. Spielausschnitt 176x216 px bei 2x.</p>
+<h3>Textur, ausgeliefertes Pack gegen Kandidat</h3>
+<div class="paar">
+<figure><img src="uebersicht/images/0020_spotlight-north-2_0000_textur_ausgeliefert.png" alt="Textur ausgeliefert"><figcaption>ausgeliefert, schwarzer Grund<br>deckende Pixel <span class="zahl">98159</span>, Schlüsselfarbe &lt;=20 <span class="zahl">26.63%</span> (26135 px), exakt 0 px</figcaption></figure>
+<figure><img src="uebersicht/images/0020_spotlight-north-2_0000_textur_kandidat.png" alt="Textur Kandidat"><figcaption>Kandidat 44, gleicher Ausschnitt<br>deckende Pixel <span class="zahl">98205</span>, Schlüsselfarbe &lt;=20 <span class="zahl">0.00%</span> (0 px), exakt 0 px</figcaption></figure>
+</div>
+<p class="zeile">Farbabstand der deckenden Pixel: <span class="zahl">69,2372</span> (Mittel über 98159 deckende Pixel in beiden Bildern). Anteil weite Grünregel in der Textur: <span class="zahl">31.93%</span> -> <span class="zahl">0.00%</span>.</p>
+<h3>Spielbild, ausgeliefertes Pack gegen Kandidat</h3>
+<div class="paar">
+<figure><img src="uebersicht/images/0020_spotlight-north-2_0000_spiel_ausgeliefert.png" alt="Spiel ausgeliefert"><figcaption>ausgeliefertes Pack, Frame h00000<br>
+grüne Pixel im Umfeld <span class="zahl">8646</span>, Objektausschnitt 872,0 bis 1048,216</figcaption></figure>
+<figure><img src="uebersicht/images/0020_spotlight-north-2_0000_spiel_kandidat.png" alt="Spiel Kandidat"><figcaption>Kandidat 44, gleiche Kamera, gleicher Frame<br>
+grüne Pixel im Umfeld <span class="zahl">762</span>, geänderte Pixel im Ausschnitt <span class="zahl">17125</span></figcaption></figure>
+</div>
+<p class="zeile">Hinweis: Für dieses Objekt existiert eine Ebene in <code>objects_layers</code>. Sie ist im Kandidatenpack byte-gleich mit dem ausgelieferten Pack. Deshalb kann das Spielbild trotz geänderter Objektdatei unverändert sein.</p>
+</section>
+<section><h2>0021_barber-int-chair-handle_0000.png</h2>
+<p class="kopf">Raum 21, Objekt <code>barber-int-chair-handle</code>, Position 320,376 72x48. Schlüsselfarbe [107, 199, 27]. Textur 513x387 px bei 3x. Spielausschnitt 192x144 px bei 3x.</p>
+<h3>Textur, ausgeliefertes Pack gegen Kandidat</h3>
+<div class="paar">
+<figure><img src="uebersicht/images/0021_barber-int-chair-handle_0000_textur_ausgeliefert.png" alt="Textur ausgeliefert"><figcaption>ausgeliefert, schwarzer Grund<br>deckende Pixel <span class="zahl">4474</span>, Schlüsselfarbe &lt;=20 <span class="zahl">0.00%</span> (0 px), exakt 0 px</figcaption></figure>
+<figure><img src="uebersicht/images/0021_barber-int-chair-handle_0000_textur_kandidat.png" alt="Textur Kandidat"><figcaption>Kandidat 44, gleicher Ausschnitt<br>deckende Pixel <span class="zahl">4477</span>, Schlüsselfarbe &lt;=20 <span class="zahl">0.00%</span> (0 px), exakt 0 px</figcaption></figure>
+</div>
+<p class="zeile">Farbabstand der deckenden Pixel: <span class="zahl">65,7476</span> (Mittel über 4474 deckende Pixel in beiden Bildern). Anteil weite Grünregel in der Textur: <span class="zahl">8.61%</span> -> <span class="zahl">0.00%</span>.</p>
+<h3>Spielbild, ausgeliefertes Pack gegen Kandidat</h3>
+<div class="paar">
+<figure><img src="uebersicht/images/0021_barber-int-chair-handle_0000_spiel_ausgeliefert.png" alt="Spiel ausgeliefert"><figcaption>ausgeliefertes Pack, Frame h00000<br>
+grüne Pixel im Umfeld <span class="zahl">95</span>, Objektausschnitt 616,728 bis 808,872</figcaption></figure>
+<figure><img src="uebersicht/images/0021_barber-int-chair-handle_0000_spiel_kandidat.png" alt="Spiel Kandidat"><figcaption>Kandidat 44, gleiche Kamera, gleicher Frame<br>
+grüne Pixel im Umfeld <span class="zahl">0</span>, geänderte Pixel im Ausschnitt <span class="zahl">1131</span></figcaption></figure>
+</div>
+<p class="zeile">Hinweis: Für dieses Objekt existiert eine Ebene in <code>objects_layers</code>. Sie ist im Kandidatenpack byte-gleich mit dem ausgelieferten Pack. Deshalb kann das Spielbild trotz geänderter Objektdatei unverändert sein.</p>
+</section>
+<section><h2>Was noch offen ist</h2>
+<p>Im Kandidatenpack haben <span class="zahl">70</span> Objektdateien einen mittleren Farbabstand der deckenden Pixel über 15. Die vier größten sind die hier gezeigten Sarg-, Zündschnur-, Flugblatt- und Spotlicht-Dateien. Vollständige Liste aus <code>farbe_ueber_15.csv</code>:</p>
+<details><summary>70 Dateien mit Farbabstand über 15 anzeigen</summary><table><tr><th>Datei</th><th>Farbabstand</th></tr>
+<tr><td><code>0069_guybrushs-animation-coffin_0003.png</code></td><td>95,9600</td></tr>
+<tr><td><code>0082_snow-dia-fuse_0000.png</code></td><td>78,9078</td></tr>
+<tr><td><code>0015_town-flyer_0001.png</code></td><td>74,4656</td></tr>
+<tr><td><code>0020_spotlight-north-2_0000.png</code></td><td>69,2372</td></tr>
+<tr><td><code>0021_barber-int-chair-handle_0000.png</code></td><td>65,7476</td></tr>
+<tr><td><code>0060_hotel-ex-column-anim-obj_0000.png</code></td><td>61,2186</td></tr>
+<tr><td><code>0021_barber-int-paperweight_0000.png</code></td><td>52,6541</td></tr>
+<tr><td><code>0018_offstage-wand_0000.png</code></td><td>49,8362</td></tr>
+<tr><td><code>0015_town-contract_0000.png</code></td><td>47,9926</td></tr>
+<tr><td><code>0035_lc-deck-banana-anim-obj-3_0000.png</code></td><td>44,3504</td></tr>
+<tr><td><code>0086_fake-pie-anim-object_0000.png</code></td><td>41,5620</td></tr>
+<tr><td><code>0069_stans-crypt-animation-coffin_0000.png</code></td><td>40,8368</td></tr>
+<tr><td><code>0015_town-offstage-door_0000.png</code></td><td>39,9301</td></tr>
+<tr><td><code>0020_spotlight-northeast-button_0000.png</code></td><td>39,4839</td></tr>
+<tr><td><code>0035_lc-deck-banana-anim-obj-2_0000.png</code></td><td>38,9740</td></tr>
+<tr><td><code>0035_lc-deck-banana-anim-obj-1_0000.png</code></td><td>38,7338</td></tr>
+<tr><td><code>0021_barber-int-scissors-2_0000.png</code></td><td>38,6150</td></tr>
+<tr><td><code>0010_fort-wall-29_0000.png</code></td><td>36,8719</td></tr>
+<tr><td><code>0058_firefly-jar_0000.png</code></td><td>36,2589</td></tr>
+<tr><td><code>0022_left-gun-gone_0000.png</code></td><td>35,0882</td></tr>
+<tr><td><code>0022_middle-gun-gone_0000.png</code></td><td>34,9270</td></tr>
+<tr><td><code>0020_spotlight-southwest-button_0000.png</code></td><td>33,9787</td></tr>
+<tr><td><code>0015_town-flyer_0000.png</code></td><td>33,1627</td></tr>
+<tr><td><code>0065_bed-animation-object_0000.png</code></td><td>32,1747</td></tr>
+<tr><td><code>0020_spotlight-northwest-button_0000.png</code></td><td>32,0269</td></tr>
+<tr><td><code>0010_fort-wall-36_0000.png</code></td><td>31,9008</td></tr>
+<tr><td><code>0022_clring-a-gb-banjo-object_0000.png</code></td><td>28,5564</td></tr>
+<tr><td><code>0021_barber-int-scissors_0000.png</code></td><td>28,2210</td></tr>
+<tr><td><code>0052_cannon-1-animation-object-1_0000.png</code></td><td>27,7848</td></tr>
+<tr><td><code>0020_spotlight-south-button_0000.png</code></td><td>26,3777</td></tr>
+<tr><td><code>0067_cemetery-stans-crypt-door_0000.png</code></td><td>26,2133</td></tr>
+<tr><td><code>0016_chkn-int-fandango-button_0000.png</code></td><td>25,9140</td></tr>
+<tr><td><code>0075_eggbeach-rubber-tree-anim-object_0000.png</code></td><td>24,8968</td></tr>
+<tr><td><code>0016_club-card-object_0000.png</code></td><td>24,8844</td></tr>
+<tr><td><code>0001_logo-logo-object_0000.png</code></td><td>24,8297</td></tr>
+<tr><td><code>0020_spotlight-southeast-button_0000.png</code></td><td>24,4338</td></tr>
+<tr><td><code>0015_bottomless-mug-object_0000.png</code></td><td>23,8913</td></tr>
+<tr><td><code>0015_replacement-mug-object_0000.png</code></td><td>23,8913</td></tr>
+<tr><td><code>0061_hotel-bar-portrait_0000.png</code></td><td>23,6811</td></tr>
+<tr><td><code>0015_town-door-1b_0000.png</code></td><td>23,5812</td></tr>
+<tr><td><code>0056_volcano-fruit-men_0001.png</code></td><td>23,3723</td></tr>
+<tr><td><code>0015_town-barber-int-door_0000.png</code></td><td>23,2170</td></tr>
+<tr><td><code>0014_fortbase-elaine-statue_0000.png</code></td><td>22,5716</td></tr>
+<tr><td><code>0010_fort-wall-32_0000.png</code></td><td>21,7814</td></tr>
+<tr><td><code>0010_fort-wall-4_0000.png</code></td><td>21,4196</td></tr>
+<tr><td><code>0015_town-nature-trail-sign_0000.png</code></td><td>20,5286</td></tr>
+<tr><td><code>0001_logo-disclaimer_0000.png</code></td><td>20,3728</td></tr>
+<tr><td><code>0018_offstage-ventriloquism-book_0000.png</code></td><td>19,8164</td></tr>
+<tr><td><code>0023_clearing-b-sawhorse_0002.png</code></td><td>19,2887</td></tr>
+<tr><td><code>0010_fort-wall-38_0000.png</code></td><td>18,9647</td></tr>
+<tr><td><code>0032_quicksand-thorn-plaque_0000.png</code></td><td>18,8911</td></tr>
+<tr><td><code>0021_brbr-chair-handle-top_0000.png</code></td><td>18,6223</td></tr>
+<tr><td><code>0020_spotlight-north-button_0000.png</code></td><td>18,6076</td></tr>
+<tr><td><code>0015_town-warning-sign_0000.png</code></td><td>18,6072</td></tr>
+<tr><td><code>0018_glove-object_0000.png</code></td><td>18,0738</td></tr>
+<tr><td><code>0020_spotlight-master-lever_0000.png</code></td><td>17,9819</td></tr>
+<tr><td><code>0074_lighthouse-lantern_0001.png</code></td><td>17,6009</td></tr>
+<tr><td><code>0016_biscuit-cutter-object_0000.png</code></td><td>17,4047</td></tr>
+<tr><td><code>0022_right-gun-gone_0000.png</code></td><td>17,3143</td></tr>
+<tr><td><code>0015_town-pitcher-object_0000.png</code></td><td>17,2558</td></tr>
+<tr><td><code>0020_spotlight-anim-cannonball_0000.png</code></td><td>16,8528</td></tr>
+<tr><td><code>0010_fort-wall-11_0000.png</code></td><td>16,8446</td></tr>
+<tr><td><code>0018_offstage-pocket_0000.png</code></td><td>16,4955</td></tr>
+<tr><td><code>0010_fort-wall-26_0000.png</code></td><td>16,4596</td></tr>
+<tr><td><code>0015_flower-on-ground_0000.png</code></td><td>16,2897</td></tr>
+<tr><td><code>0052_cannon-2-animation-object-2_0000.png</code></td><td>16,1373</td></tr>
+<tr><td><code>0061_hotelbar-neon_0000.png</code></td><td>15,5859</td></tr>
+<tr><td><code>0022_clring-a-stairway-door_0000.png</code></td><td>15,4655</td></tr>
+<tr><td><code>0010_fort-wall-21_0000.png</code></td><td>15,4573</td></tr>
+<tr><td><code>0060_hotel-ex-pot-object_0000.png</code></td><td>15,0920</td></tr>
+</table></details>
+<p class="kopf">Gemessen mit <code>reports/konform/keyfill-pack/measure.py</code>; Rohwerte in <code>messung.json</code>. Die Spielbilder zeigen, dass die Änderung nicht in jedem Raum sichtbar wird: teils liegt das Objekt außerhalb der Kamera, teils ist die Objektebene im Kandidatenpack unverändert.</p></section>
+<footer>Erzeugt von <code>reports/konform/keyfill-pack/uebersicht/build_page.py</code>. Bilder und Rohdaten liegen neben dieser Seite unter <code>uebersicht/</code>.</footer>
+</body></html>
