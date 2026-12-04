@@ -1,0 +1,25 @@
+{
+  "issue": 46,
+  "title": "Raum 25: Sichtpaar aus dem Ladepfad ist kein gueltiges Szenenpaar (Inventar offen)",
+  "room": 25,
+  "stand": "fix/lane-b46d auf 3f13ff5b, Lauf 2026-12-04, Build /opt/data/local/comi-hd-repo/scummvm/fork/build-x11 (46c-Stand)",
+  "findings": [
+    "Erster Versuch ueber das vorhandene Skript: bash /opt/data/projects/comi-hd/autopilot/sicht.sh 46 25 40 -> rc=124 h=0 r=0 (Timeout, keine Dumps).",
+    "Der belegte Ladepfad erreicht Raum 25: reports/konform/issue46d/run_captureinv/run.log:134 LOAD slot=0 -> No error, run.log:139 HD: loaded bg for room 25 (5120x1920), hd_state.log:816 room=25 hdRoom=25, hd_state.log:819 fg=944064/1326080 (71.2%).",
+    "HD_CAPTURE_INV=1 schreibt 49 h/r-Paare, aber alle mit offenem Inventar: run.log:161/282/403 capture room=25 armed=1 inv=1 capInv=1 hdCur=25. Das Gate aus 46c ist damit umgangen, nicht geloest.",
+    "Das Paar h00007.ppm/r00007.ppm desselben Index ist nicht dasselbe sichtbare Bild: Korrelation 0.002, mittlere RGB-Differenz 77.198, Anteil Pixel >40 = 0.9430 (nachrechnen: /opt/data/local/comi-hd-repo/venv/bin/python reports/sicht/46/messung.py).",
+    "Der HD-Komposit ist das Inventarbrett (hd_mittel_rgb=121.9/76.1/45.9, passend zu BEFUND_46b R130.4/G85.8/B49.2), die 8-Bit-Referenz ist die Raumflaeche dahinter (8bit_mittel_rgb=108.4/112.1/90.2). messung.txt nennt beide Werte.",
+    "Inventar per FIFO schliessen hilft nicht: hd_state.log:846 JEV HARNESS: INVENTORY 0 invScript=0 room=25, aber run.log:524/645 capture ... inv=1 capInv=0 ... shots=0; der Lauf endet rc=1 ohne Paar.",
+    "Auch HD_LOAD_SLOT=0 mit HD_JUMP_ROOM=25 und HD_HIDE_UI=1 laesst inv=1 stehen: run_load_jump_hideui/run.log:291 capture room=25 ... inv=1 capInv=0 shots=0, rc=1."
+  ],
+  "questions": [
+    {
+      "text": "Wie soll #46 weitergehen, nachdem der Ladepfad zwar Raum 25 erreicht, aber wegen des offenen Inventars kein gueltiges Sichtpaar liefert?",
+      "options": [
+        "a) Eigenes Issue: Inventar nach dem Slot-0-Load wirklich schliessen (Engine-Zustand, nicht nur INVENTORY 0), dann Sichtpaar erneut aufnehmen.",
+        "b) Sichtpaar ueber den Sprungpfad (HD_JUMP_ROOM=25 mit UI aus) erzeugen und ausdruecklich als Sprung-Ersatzbeleg kennzeichnen.",
+        "c) Raum 25 ohne Sichtpaar lassen; #46 bleibt offen, bis der Inventar-Gate geloest ist."
+      ]
+    }
+  ]
+}
