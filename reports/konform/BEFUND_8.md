@@ -194,7 +194,11 @@ HD_DUMP_SEQ=1 HD_CAPTURE_INV=1 HD_EXIT_AFTER=220`) erreichen unterschiedliche
 Szenenstaende: Kamera `cw=468x480` im Vorher-Lauf gegen `cw=640x480` im
 Nachher-Lauf, dazu animiertes Wasser zwischen den Prozessen. Ein pixelweiser
 Vergleich ergibt 165267 geaenderte Punkte und ist damit **kein Beleg** fuer oder
-gegen einen Fix-Effekt. Messbar ist nur: die Braunfamilie in Raum 40 hat vorher
+gegen einen Fix-Effekt. Ein zweiter Versuch mit `HD_CAPTURE_FRAME=1
+HD_CAPTURE_STEP=40 HD_FIXED_DELTA=20` (Dumps `run40_r5b_before/`,
+`run40_r5b_after/`) ergab erneut verschiedene Staende (`cw=640x480` gegen
+`514x480`, offenbar offenes Inventar im Nachher-Lauf), also weiterhin nicht
+A/B-faehig. Messbar ist nur: die Braunfamilie in Raum 40 hat vorher
 und nachher je **130** Punkte; der Codezweig greift ausschliesslich bei
 `_shadowMode == 3`. Das Kriterium "Wasser unveraendert" bleibt in dieser Runde
 **offen/unklar**, nicht abgenommen. Fuer einen belastbaren A/B muesste derselbe
