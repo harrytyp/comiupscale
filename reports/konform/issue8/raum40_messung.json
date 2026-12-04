@@ -1,0 +1,158 @@
+{
+  "run": "raum40_dump frame 0, volle 8-Bit-Referenz",
+  "sdX": 0,
+  "ref_width_px": 640,
+  "hd_width_compared_ppm": 1280,
+  "brown_100_39_23": {
+    "label": "braun (100/39/23 +-Toleranz)",
+    "n": 1178,
+    "mean_rgb": [
+      85.8,
+      45.3,
+      27.9
+    ],
+    "bbox_ppm": [
+      336,
+      270,
+      487,
+      585
+    ],
+    "bbox_room": [
+      168.0,
+      135.0,
+      243.5,
+      292.5
+    ]
+  },
+  "broad_brown": {
+    "label": "braun breit (R70..140, R>G+20, R>B+20)",
+    "n": 2237,
+    "mean_rgb": [
+      114.1,
+      74.5,
+      38.9
+    ],
+    "bbox_ppm": [
+      336,
+      271,
+      487,
+      585
+    ],
+    "bbox_room": [
+      168.0,
+      135.5,
+      243.5,
+      292.5
+    ]
+  },
+  "brown_over_water8": {
+    "label": "braun auf 8-Bit-Wasser",
+    "n": 44,
+    "mean_rgb": [
+      95.4,
+      46.0,
+      36.1
+    ],
+    "bbox_ppm": [
+      346,
+      282,
+      486,
+      582
+    ],
+    "bbox_room": [
+      173.0,
+      141.0,
+      243.0,
+      291.0
+    ]
+  },
+  "broad_brown_over_water8": {
+    "label": "breit braun auf 8-Bit-Wasser",
+    "n": 90,
+    "mean_rgb": [
+      107.6,
+      53.8,
+      43.6
+    ],
+    "bbox_ppm": [
+      337,
+      282,
+      484,
+      585
+    ],
+    "bbox_room": [
+      168.5,
+      141.0,
+      242.0,
+      292.5
+    ]
+  },
+  "shadow_family_fix": {
+    "label": "Schattenfamilie des Fixes (140..205/30..80/<=15)",
+    "n": 142,
+    "mean_rgb": [
+      170.4,
+      44.6,
+      8.7
+    ],
+    "bbox_ppm": [
+      336,
+      375,
+      487,
+      584
+    ],
+    "bbox_room": [
+      168.0,
+      187.5,
+      243.5,
+      292.0
+    ]
+  },
+  "water8_shadow_px": 0,
+  "water8_median_luma": 46.1,
+  "costume_draw_bbox_room": {
+    "244": [
+      167.0,
+      134.0,
+      245.0,
+      296.0
+    ],
+    "245": [
+      168.0,
+      136.0,
+      248.0,
+      252.0
+    ]
+  },
+  "step26_shadow_frame0": 16989,
+  "a0schatten_frame0": {
+    "244": 0,
+    "245": 0
+  },
+  "brown_filter_hits_frame0": 16989,
+  "costume_opak_halb_frame0": {
+    "244": {
+      "opak": 47249,
+      "halb": 13407
+    },
+    "245": {
+      "opak": 85385,
+      "halb": 8546
+    }
+  },
+  "spy_run_sdX": 252,
+  "spy_costume_draws": {
+    "244": [
+      1116,
+      536,
+      1428,
+      1184
+    ],
+    "245": [
+      1120,
+      544,
+      1440,
+      1008
+    ]
+  }
+}
