@@ -333,11 +333,24 @@ void ScummEngine::startScene(int room, Actor *a, int objectNr) {
 		_hdEntryStartMs = g_system->getMillis();
 	}
 	if (_hdAssetManager->isEnabled()) {
+		const bool hdTraceArm = getenv("HD_TRACE_ARM") != nullptr;
+		const char *hdTraceZielStr = getenv("HD_CAPTURE_ROOM");
+		if (!hdTraceZielStr)
+			hdTraceZielStr = getenv("HD_JUMP_ROOM");
+		const int hdTraceZiel = hdTraceZielStr ? atoi(hdTraceZielStr) : -1;
+		if (hdTraceArm)
+			warning("hd_trace-arm: enter room=%d hasBg=%d ziel=%d armed=%d inv=%d hdCur=%d",
+			        room, _hdAssetManager->hasBackground(room) ? 1 : 0, hdTraceZiel,
+			        _hdCaptureArmed ? 1 : 0, _hdInventoryOpen ? 1 : 0, _hdCurrentRoom);
 		if (_hdAssetManager->hasBackground(room)) {
 			_hdBackgroundSurface.free();
 			if (_hdAssetManager->loadBackground(room, _hdBackgroundSurface)) {
 				_hdEntryBgMs = g_system->getMillis() - _hdEntryStartMs;
 				_hdCurrentRoom = room;
+				if (hdTraceArm)
+					warning("hd_trace-arm: loaded room=%d ziel=%d match=%d armed=%d inv=%d hdCur=%d",
+					        room, hdTraceZiel, (hdTraceZiel <= 0 || room == hdTraceZiel) ? 1 : 0,
+					        _hdCaptureArmed ? 1 : 0, _hdInventoryOpen ? 1 : 0, _hdCurrentRoom);
 				// Aufzeichnung scharfschalten, sobald ein Raum mit HD-Hintergrund geladen
 				// ist. Vorher haing das am Sprung allein; in Raeumen, die nicht ueber
 				// HD_JUMP_ROOM erreichbar sind (25, 42, 43, 86), entstanden dadurch gar
@@ -367,6 +380,10 @@ void ScummEngine::startScene(int room, Actor *a, int objectNr) {
 							_hdCaptureArmTime = _hdGameMs;
 					}
 				}
+				if (hdTraceArm)
+					warning("hd_trace-arm: after-arm room=%d ziel=%d armed=%d armFrame=%d inv=%d hdCur=%d",
+					        room, hdTraceZiel, _hdCaptureArmed ? 1 : 0, (int)_hdCaptureArmFrame,
+					        _hdInventoryOpen ? 1 : 0, _hdCurrentRoom);
 				// Nach dem Laden neu zeichnen lassen: das Spiel zeichnet ein Vollbild-Objekt
 				// (den Raumhintergrund) unter Umstaenden, bevor der HD-Hintergrund bereit
 				// ist. Dann greift die Regel "Vollbild-Objekt nicht ueber HD zeichnen"
