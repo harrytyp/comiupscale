@@ -1,0 +1,26 @@
+{
+  "issue": 42,
+  "title": "Graphical glitches in the game menu",
+  "room": 92,
+  "stand": "2026-12-04, Lanes B und Orchestrator: die beiden Issue-Screenshots sind das spieleigene Save/Load-Menue in Raum 92 (nicht ScummVM-GUI). Das Sichtpaar aus Raum 92 zeigt an derselben Stelle einen schwarzen HD-Block, den 8-Bit und das gelieferte HD-Asset nicht haben. Kein Fix angewandt.",
+  "findings": [
+    "Oberflaeche: shot1 gegen Raum-92-8-Bit-Frame NCC 0.8457, gegen HD-Asset 0092_saveload 0.7757. Raum 87 Hauptmenue 0.2648, Inventar-Dump -0.0932. Ich habe die NCC-Tabelle selbst nachgerechnet (Graustufen, 640x480, Bikubik), alle sieben Werte stimmen auf die vierte Stelle.",
+    "Shot2 ist derselbe Raum, aber ein anderer Zustand: bester Wert 0.3115 gegen 0092_saveload, alle anderen Kandidaten unter 0.17. Welche Seite oder welcher Dialog, ist nicht belegt.",
+    "Vorher-Beleg aus dem Lane-Lauf: 67 Frame-Paare, cam.txt durchgehend fg=3.0 clean=1 heal=4 mask=0. r00000 gegen h00000 (HD ist 1280x960, fuer den Vergleich auf 640x480 bikubisch verkleinert): NCC 0.9155, mittlere Differenz 5.99 Graustufen, 5955 Pixel ueber 40. Selbst nachgerechnet, Zahlen stimmen.",
+    "Groesste Abweichung: Region x=70 y=31 w=80 h=57 mit 4439 Pixeln ueber 60. Darin ist das HD-Bild zu 74.3 Prozent dunkel (unter 40), das 8-Bit-Bild zu 3.1 Prozent. Zweite Region x=248 y=468 w=55 h=11 mit 224 Pixeln.",
+    "Frischer Sichtlauf (sicht.sh 42 92, 200 Frame-Paare, bestes Paar h00000/r00000, Korrelation 0.909, mittlere Differenz 20.26, Ausrichtung sicher) reproduziert den Block unabhaengig: in derselben Region ist das 8-Bit-Bild zu 2.7 Prozent dunkel, der HD-Komposit zu 74.7 Prozent.",
+    "Das gelieferte Hintergrund-Asset hd/backgrounds/0092_saveload.png (2560x1920) ist an dieser Stelle hell: 2.7 Prozent dunkel, Mittelwert 153.6. Der schwarze Block kommt also nicht aus dem Hintergrundbild, sondern aus der Komposit- oder Objektschicht darueber.",
+    "Die Screenshots von Kolja zeigen den Block nicht (dort 3.2 bzw. 2.5 Prozent dunkel). Sie stammen damit aus einem anderen Build oder Zustand als der aktuelle Lane-Build. Das ist kein Widerspruch zum Befund, aber auch kein Nachweis, dass der Block der gemeldete Fehler ist.",
+    "Kein Fix: welche Objekt- oder Maskenschicht die Region deckt, ist nicht gemessen. Ein Fix waere geraten."
+  ],
+  "questions": [
+    {
+      "text": "Der schwarze Block in Raum 92 sitzt ueber einem hellen HD-Hintergrund, das Hintergrund-Asset selbst ist in Ordnung. Wie soll ich weitermachen?",
+      "options": [
+        "Naechsten Lauf auf die HD-Objektschicht ansetzen: mit Debug-Ausgabe klaeren, welches Objekt oder welche Maske x=70 y=31 w=80 h=57 deckt, und erst danach einen Fix bauen.",
+        "Zuerst klaeren, aus welchem Build die beiden Screenshots stammen und shot2 exakt zuordnen; erst wenn der Block dort auftaucht, weiterarbeiten.",
+        "Befund als bekanntes Raum-92-Problem archivieren und Issue ruhen lassen, bis du das Menue selbst nochmal im Spiel siehst."
+      ]
+    }
+  ]
+}
