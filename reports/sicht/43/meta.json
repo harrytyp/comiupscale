@@ -1,0 +1,24 @@
+{
+  "issue": 43,
+  "title": "HD pack: key colour on the 1x cel before bleed and upscale (candidate 44)",
+  "room": 60,
+  "stand": "feature/keyfill-pipeline gemergt als 5ef6ea71; hd.png ist der Kandidatenpack hd_candidate44, hd_shipped.png der ausgelieferte Pack",
+  "findings": [
+    "Raum 60 (Hoteleingang), erster Frame des Laufs: 8bit.png gegen hd.png Korrelation 0.886, 156630 Pixel ueber Schwelle 25. Genau dieselben Werte liefert der Lauf mit dem ausgelieferten Pack, denn Frame 0 ist in beiden Paketen pixelgleich.",
+    "Ueber alle 200 Aufnahmen des Laufs unterscheiden sich nur 18 Frames, hoechstens 2312 Pixel je Frame, zusammen 11815 Pixel. Die Aenderung im Kandidatenpack ist in diesem Raum also praktisch unsichtbar.",
+    "Der groesste gemessene Farbabstand liegt bei 0060_hotel-ex-column-anim-obj (Mittel 61,2): dort sind 480572 deckende Pixel reines Schluesselgruen (vorher Mittel 107,198,23, also Abstand 3 zur Schluesselfarbe) und werden zu Nachbarfarben (Mittel 18,37,33). Vorher/Nachher-Crops liegen als vergleich_*.png in reports/konform/keyfill-pack/.",
+    "Die drei groessten Aenderungen liegen alle auf grossen gruenlastigen Objekten (Hotel-Saeule 480572 Pixel, Sarg 327920, Bett 396583); 85 bis 99 Prozent davon waren vorher Schluesselgruen. Das ist entweder Altlast im ausgelieferten Pack oder ein sichtbarer Verlust von Naturgruen, das entscheidet der Blick auf die Crops.",
+    "Schluesselring exakt: 1 Pixel vorher, 0 nachher ueber alle 1216 Dateien. Abstand <= 20: 45428 auf 161 bei den Objekten, 200 auf 0 bei den Ebenen. Die 161 Restpixel liegen in 14 Dateien, 132 davon in 0022_clring-a-guybrush-caber (Naturgruen, kein Maskentreffer).",
+    "Alpha weicht in 956 Objektdateien in 176120 Pixeln ab: 70556 deckende Pixel werden transparent, 105564 werden deckend. Die Ebenen sind bis auf 0013_plndrboat unveraendert (991 Alpha-Pixel)."
+  ],
+  "questions": [
+    {
+      "text": "Kandidatenpack 44 (Schluesselmaske vor Bleed und Upscale) liegt als release/hd_assets_1.0.6-keyfill.zip bereit. Der Ring ist sauber, aber 70 Objektdateien haben einen mittleren Farbabstand ueber 15, weil grosse Schluesselgruenflaechen Nachbarfarben bekommen. Wie soll es weitergehen?",
+      "options": [
+        "Kandidatenpack 44 als 1.0.6 veroeffentlichen, die 70 Dateien mit Farbabstand ueber 15 vorher einzeln ansehen.",
+        "Nur den Code (keyfill im Bleed-Pfad) behalten, Pack verwerfen und den Schwellwert beziehungsweise die Maskenfuellung auf reine Randnaehe begrenzen.",
+        "Nichts uebernehmen, Issue schliessen: der gruene Saum ist im Spiel nicht sichtbar genug fuer den Aufwand."
+      ]
+    }
+  ]
+}
