@@ -110,7 +110,7 @@ def _init_worker(source, reference, output, alpha_mode, keyfill=True,
     _ESRGAN = _load_esrgan()
     try:
         import torch
-        torch.set_num_threads(1)
+        torch.set_num_threads(int(os.environ.get("COMI_TORCH_THREADS", "1")))
     except Exception:
         pass
 
