@@ -1,9 +1,16 @@
 {
   "issue": 8,
-  "title": "Shadows are solid instead of transparent (Runde 5, Raum 28)",
-  "room": 28,
-  "stand": "main c9f72327 (merge #8 aus fix/lane-b8c, Commit 6679f353), Build 2026-12-04 08:59Z in /opt/data/local/comi-hd-repo/scummvm/fork/build-x11, HD-Pack /opt/data/local/comi-hd-repo",
+  "title": "Shadows are solid instead of transparent (Runde 5 Raum 28 + Raum 40 Rumpf)",
+  "room": 40,
+  "stand": "main 05615d48 (merge #8-Raum-40-Bericht, Commit 65318f27), Build 2026-12-04 22:34Z, /opt/data/worktrees/comi-orch/scummvm/fork/build-x11",
   "findings": [
+    "[Runde 6, Raum 40, neu] Die braunen Flaechen in Raum 40 (Mittel 85,8/45,3/27,9) sind der Schiffsrumpf, gezeichnet von Kostuem 0244 (Akteur 2) und 0245 (Akteur 18), nicht die Schattenfamilie des Fixes. Selbst nachgezaehlt am Frame-0-Dump mit voller 640-px-Referenz: 1178 Pixel der engen Familie (100/39/23 +-40/25/25), Raum-BBox 168..243,5 / 135..292,5, vollstaendig in der DRAW-BBox von 0244 (167..245 / 134..296).",
+    "Die frueheren 35.000..60.000 Brauntoene auf Wasser waren ein Messfehler: der alte Vergleichslauf hatte sdX=172 und nur eine 468 px breite 8-Bit-Referenz, rechts davon ist die Referenz undefiniert. Mit voller Referenz bleiben 90 breite Brauntoene auf 8-Bit-Wasser (4,0 % der 2237 breiten Brauntoene), der Rest liegt auf 8-Bit-Braun/Dunkel oder sonstigem Inhalt.",
+    "Der Braunfilter des Fixes trifft in Raum 40 trotzdem 16.989 Pixel je Bild (step2.6 schatten, a0schatten 0), aber in der helleren Familie 140..205 / 30..80 / <=15. Im fertigen Bild bleiben davon 142 Pixel (Mittel 170,4/44,6/8,7). Rumpfbraun 100/39/23 wird ueber alpha == 255 opak geschrieben (0244: 47.249, 0245: 85.385 deckende Punkte) und vom Filter nicht angefasst.",
+    "Eigene Gegenrechnung aller Kernzahlen aus den committeten PPMs mit eigenem Skript: 1178 / 2237 / 90 / 142 Pixel, Wasser-Luma-Median 46,14, 0 Wasserpixel dunkler als Median-15, opak 47.249 / 85.385, a0schatten 0 / 0, step26 16.989, DRAW-Zeilen 0244 hd=(668,536) und 0245 hd=(672,544). Alle Zahlen des Berichts deckungsgleich.",
+    "Primaerbild dieser Seite ist das Paar aus EINEM Lauf, Frame 0, Raum 40, sdX=0, volle Referenz (hd 1280x960 aus h00000.ppm, 8bit 1280x960 aus r00000.ppm 2x NEAREST). Zweites Paar: sicht.sh 8 40, bestes Paar h00012/r00012, Korrelation 0,977, mittlere Differenz 8,08.",
+    "Primaerpaar selbst nachgerechnet: Korrelation 0,9937, mittlere Differenz 7,26 (Summe der drei Kanaele), 11.358 von 1.228.800 Pixeln ueber 25 (0,92 %). Im sicht.sh-Paar (Frame 12) liegen 1165 braune Pixel und 128 Filterpixel, Mittel 85,6/45,6/27,9, also dieselbe Familie wie in Frame 0.",
+    "Grenze: der Fix greift nur bei _shadowMode == 3 (gfx.cpp:4070). Ob die 142 Filterpixel auf dem Rumpf in Bewegung auffallen, ist nicht gemessen; die Rumpffarbe selbst ist nicht betroffen.",
     "Herkunft des Paares: EIN Lauf, EIN Frame. 8bit.png = r00000.ppm (8-Bit-Vorlage) 2x NEAREST, hd.png = h00000.ppm (HD-Komposit) desselben Frames aus reports/konform/issue8/run28_r5_after/dumps, Raum 28, camX=0 camY=0 cw=640x480. sicht.sh lief zusaetzlich wie vorgeschrieben und lieferte sein bestes Paar aus Frame 370 mit Korrelation 0.951; dort ist die Braunfamilie nach dem Fix aber weg (25 statt 1976 Punkte), darum traegt die Schattenaussage Frame 0.",
     "Fix: gfx.cpp:4070. Im Alpha-255-Zweig des Kostuempfads wird bei _shadowMode == 3 und der gemessenen Braunfamilie (R 140..205, G 30..80, B <= 15) der deckende HD-Braunpunkt uebersprungen, die Alpha-Maske gesetzt und der bereits im Zielpuffer stehende 8-Bit-Schatten stehen gelassen. Kein zweites Abdunkeln, kein Ersetzen durch HD-Hintergrund im rest8-Durchlauf.",
     "Zahlen Raum 28, feste Familienmaske aus dem Vorher-Frame, 1976 Pixel, 8-Bit-Boden Luma 186,4: vorher Schatten 76,5 (Verhaeltnis 0,410), nachher 163,1 (0,875). Soll war 0,89 +- 0,03. Die 8-Bit-Vorlage selbst liegt bei 166,3 (0,892).",
@@ -17,12 +24,26 @@
   ],
   "questions": [
     {
-      "text": "Der Kostuemschatten unter Guybrush in Raum 28 liegt jetzt bei 163,0 gegen 166,2 der 8-Bit-Vorlage, also so weich wie das Original. Reicht dir das als Beleg, oder soll vor dem Schliessen noch etwas geprueft werden?",
+      "text": "Die braunen Flaechen in Raum 40 sind der Schiffsrumpf (Kostuem 0244/0245), kein Schattenfehler; die alten 35.000..60.000 Pixel kamen aus einer abgeschnittenen Referenz. Wie soll ich damit umgehen?",
       "options": [
-        "a) Passt so, Issue #8 nach deiner Sicht schliessen.",
-        "b) Erst braune Kostueme in weiteren Raeumen pruefen (Raum und Stelle nennen), weil die Braunerkennung ein Farbbereich ist.",
-        "c) Erst Raum 40 Wasser mit gleichem Szenenstand sauber A/B messen."
+        "a) Rumpf ist Spielinhalt, #8 bleibt geschlossen, keine weitere Arbeit.",
+        "b) Die 142 Filterpixel auf dem Rumpf nachmessen (Fix an/aus, gleicher Frame), bevor #8 endgueltig zu ist.",
+        "c) #8 wieder aufmachen und die Rumpfschattierung als eigenes Problem behandeln."
       ]
+    }
+  ],
+  "paare": [
+    {
+      "caption": "sicht.sh-Paar Raum 40, Frame 12 (Korrelation 0,977)",
+      "8bit": "raum40_sicht_8bit.png",
+      "hd": "raum40_sicht_hd.png",
+      "diff": "raum40_sicht_diff.png"
+    },
+    {
+      "caption": "Schattenfix Raum 28, Frame 0 (Runde 5, Korrelation 0,951)",
+      "8bit": "raum28_8bit.png",
+      "hd": "raum28_hd.png",
+      "diff": "raum28_diff.png"
     }
   ]
 }
