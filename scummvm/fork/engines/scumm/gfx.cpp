@@ -1381,8 +1381,12 @@ static void hdDrawCursorInto(Graphics::Surface *surf, int k, int mx, int my) {
 	{ static int hit = 0; if (++hit % 30 == 1) warning("CURSORDUMP: da w=%d h=%d bpp=%d pal=%d vis=%d", cw, ch, bpp, pal ? 1 : 0, (int)CursorMan.isVisible()); }
 	if (!px || !cw || !ch)
 		return;
+	if (getenv("HD_SUPPRESS_CURSOR"))
+		return;
 	const int ox = (mx - hsx) * k;
 	const int oy = (my - hsy) * k;
+	const bool traceCur = getenv("HD_TRACE_CURSOR") != nullptr;
+	long traceN = 0, traceSum = 0, traceDark = 0;
 	for (int y = 0; y < ch; ++y) {
 		for (int x = 0; x < cw; ++x) {
 			uint32 col = 0;
@@ -1407,6 +1411,12 @@ static void hdDrawCursorInto(Graphics::Surface *surf, int k, int mx, int my) {
 			}
 			if (skip)
 				continue;
+			if (traceCur) {
+				const int l = ((col & 0xFF) * 77 + ((col >> 8) & 0xFF) * 150 + ((col >> 16) & 0xFF) * 29) >> 8;
+				traceSum += l; traceN++;
+				if (l < 40)
+					traceDark++;
+			}
 			for (int dy = 0; dy < k; ++dy) {
 				const int ty = oy + y * k + dy;
 				if (ty < 0 || ty >= surf->h)
@@ -1419,6 +1429,13 @@ static void hdDrawCursorInto(Graphics::Surface *surf, int k, int mx, int my) {
 				}
 			}
 		}
+	}
+	if (traceCur) {
+		static int traceCnt = 0;
+		if (++traceCnt % 30 == 1)
+			warning("CURSORTRACE mx=%d my=%d hs=(%d,%d) ox=%d oy=%d cw=%d ch=%d k=%d n=%ld mean=%ld dunkel=%ld bpp=%d",
+			        mx, my, hsx, hsy, ox, oy, cw, ch, k, traceN,
+			        traceN ? traceSum / traceN : -1L, traceN ? traceDark * 100 / traceN : -1L, bpp);
 	}
 }
 
@@ -3266,6 +3283,32 @@ int step2_fgPixels = 0;
 				         od.obj_nr, objRoom, objState, (int)hdX, (int)hdY, xPos, yPos,
 				         hdObjW, hdObjH, (int)hdObjSurfPtr->w, (int)hdObjSurfPtr->h,
 				         od.fl_object_index);
+			if (getenv("HD_TRACE_OBJ") && ox1 > 280 && ox0 < 600 && oy1 > 124 && oy0 < 352) {
+				long n = 0, sum = 0, dark = 0;
+				for (int my = oy0; my < oy1; my++) {
+					uint32 *srcRow = (uint32 *)hdObjSurfPtr->getBasePtr(0, my - (int)hdY);
+					for (int mx = ox0; mx < ox1; mx++) {
+						uint32 pix = srcRow[mx - (int)hdX];
+						if (((pix >> 24) & 0xFF) == 0)
+							continue;
+						const int l = ((pix & 0xFF) * 77 + ((pix >> 8) & 0xFF) * 150 + ((pix >> 16) & 0xFF) * 29) >> 8;
+						sum += l; n++;
+						if (l < 40)
+							dark++;
+					}
+				}
+				hdPrintf("OBJTRACE pfad=raum obj=%d room=%d state=%d rect=(%d,%d,%d,%d) surf=(%dx%d) n=%ld mean=%ld dunkel=%ld",
+				         od.obj_nr, objRoom, objState, (int)hdX, (int)hdY, hdObjW, hdObjH,
+				         (int)hdObjSurfPtr->w, (int)hdObjSurfPtr->h, n,
+				         n ? sum / n : -1L, n ? dark * 100 / n : -1L);
+			}
+			{
+				const char *sup = getenv("HD_SUPPRESS_OBJ");
+				if (sup && *sup && atoi(sup) == od.obj_nr) {
+					hdPrintf("OBJSUPPRESS pfad=raum obj=%d room=%d state=%d", od.obj_nr, objRoom, objState);
+					continue;
+				}
+			}
 			for (int my = oy0; my < oy1; my++) {
 				uint32 *srcRow = (uint32 *)hdObjSurfPtr->getBasePtr(0, my - (int)hdY);
 				uint32 *dstRow = (uint32 *)_hdComposite.getBasePtr(0, my);
@@ -3455,6 +3498,32 @@ int step2_fgPixels = 0;
 			const int ox0 = MAX<int>(0, (int)hdX), ox1 = MIN<int>((int)hdW, (int)hdX + hdObjW);
 			if (oy0 >= oy1 || ox0 >= ox1)
 				continue;
+			if (getenv("HD_TRACE_OBJ") && ox1 > 280 && ox0 < 600 && oy1 > 124 && oy0 < 352) {
+				long n = 0, sum = 0, dark = 0;
+				for (int my = oy0; my < oy1; my++) {
+					uint32 *srcRow = (uint32 *)hdObjSurfPtr->getBasePtr(ox0 - (int)hdX, my - (int)hdY);
+					for (int mx = ox0; mx < ox1; mx++) {
+						uint32 pix = srcRow[mx - ox0];
+						if (((pix >> 24) & 0xFF) == 0)
+							continue;
+						const int l = ((pix & 0xFF) * 77 + ((pix >> 8) & 0xFF) * 150 + ((pix >> 16) & 0xFF) * 29) >> 8;
+						sum += l; n++;
+						if (l < 40)
+							dark++;
+					}
+				}
+				hdPrintf("OBJTRACE pfad=blast obj=%d room=%d state=%d art=%s rect=(%d,%d,%d,%d) surf=(%dx%d) n=%ld mean=%ld dunkel=%ld",
+				         obj_nr, objRoom, objState, inventar ? "inv" : "raum", (int)hdX, (int)hdY, hdObjW, hdObjH,
+				         (int)hdObjSurfPtr->w, (int)hdObjSurfPtr->h, n,
+				         n ? sum / n : -1L, n ? dark * 100 / n : -1L);
+			}
+			{
+				const char *sup = getenv("HD_SUPPRESS_OBJ");
+				if (sup && *sup && atoi(sup) == obj_nr) {
+					hdPrintf("OBJSUPPRESS pfad=blast obj=%d room=%d state=%d", obj_nr, objRoom, objState);
+					continue;
+				}
+			}
 			for (int my = oy0; my < oy1; my++) {
 				uint32 *srcRow = (uint32 *)hdObjSurfPtr->getBasePtr(ox0 - (int)hdX, my - (int)hdY);
 				uint32 *dstRow = (uint32 *)_hdComposite.getBasePtr(0, my);
