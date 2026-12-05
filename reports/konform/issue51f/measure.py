@@ -64,10 +64,10 @@ for line in open(LOG, errors="replace"):
     if m:
         hit[int(m.group(1))] = tuple(int(m.group(i)) for i in range(2, 7))
 
-# --- Schaerfe / Referenz ---
-ref = draw.get(1)
+# --- Schaerfe / Referenz (Inhaltsframe 0) ---
+ref = draw.get(0)
 if ref is None:
-    sys.exit("kein DRAW fuer F=1")
+    sys.exit("kein DRAW fuer F=0")
 refx, refy = ref[1], ref[2]
 
 def measure(img, x0, y0, x1, y1):
@@ -86,15 +86,16 @@ rows = []
 clipped = []
 mismatch = []
 for d in dump_idx:
-    F = dumpF[d]
+    F = dumpF[d]          # frames.txt-Spalte: 1-basierte Dump-Nummer (d+1)
+    Fc = d                # Inhaltsframe: Dump d zeigt Log-F=d (siehe BEFUND)
     p = os.path.join(DUMPS, "h%05d.ppm" % d)
     img = np.asarray(Image.open(p).convert("RGB"))
-    if F not in draw:
-        mismatch.append((d, F, "kein DRAW"))
+    if Fc not in draw:
+        mismatch.append((d, Fc, "kein DRAW"))
         cel = px = py = bw = bh = None
         lf = wf = lm = wm = float("nan")
     else:
-        cel, px, py, bw, bh = draw[F]
+        cel, px, py, bw, bh = draw[Fc]
         lf, wf, _ = measure(img, RX0, RY0, RX1, RY1)
         # pos/blit im Log sind 2560x1920-Koordinaten, die Dumps 1280x960.
         # Delta daher halbieren, damit die Flaeche in Dump-Pixeln mitwandert.
@@ -132,7 +133,7 @@ summary = {
     "draw_F_max": max(draw) if draw else None,
     "duplicate_draw_F": len(draw) != len([1 for l in open(LOG) if "DRAW kostuem actor=17" in l]),
     "missing_draw_for_dumps": mismatch,
-    "ref_F1": ref,
+    "ref_content_F0": ref,
     "clipped_moving_regions": len(clipped),
     "clipped_first": clipped[:5],
     "csv_data_rows": len(rows),
