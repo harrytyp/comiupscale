@@ -97,8 +97,8 @@ Allokationsfrage ist davon unabhaengig.
 Kette (Engine, Fork = Upstream in diesem Bereich):
 
 1. **Allokation** nur in `ScummEngine::resetScumm`
-   (`engines/scumm/scumm.cpp:2012`): alte Actors `delete` (`:2085`), dann
-   `new Actor_v7(...)` (`:2095`) und `_actors[i]->initActor(-1)` (`:2109`).
+   (`engines/scumm/scumm.cpp:2012`): alte Actors `delete` (`:2087`), dann
+   `new Actor_v7(...)` (`:2104`) und `_actors[i]->initActor(-1)` (`:2109`).
    Das erklaert die beiden `mode=-1`-Bloecke (t=2553 Engine-Start, t=4779
    Savegame-Laden, jeweils **vor** dem ersten `F=14`).
 2. **Skript 88** ruft `o8_actorOps` (`engines/scumm/script_v8.cpp:780`,
@@ -149,7 +149,7 @@ weicht damit **nicht** vom Original-8-Bit-Pfad ab (beide 3796 Zeilen).
 (`script_v8.cpp:826-827`, `Actor::initActor(0)`) und `SO_COSTUME`
 (`script_v8.cpp:795-796`) die bereits existierenden Actor-Slots neu fest und
 holt 29/30 per `putActor` (`script_v6.cpp:1596`/`actor.cpp:1769`) nach Raum 14;
-eine Neuanlage (`initActor(-1)`/`resetScumm`, `scumm.cpp:2095/2109`) findet
+eine Neuanlage (`initActor(-1)`/`resetScumm`, `scumm.cpp:2104/2109`) findet
 dort nicht statt. Der Original-8-Bit-Pfad zeichnet im selben Log dieselbe
 Menge wie der HD-Pfad, also keine Abweichung.
 
