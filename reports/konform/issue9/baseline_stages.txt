@@ -1,0 +1,26 @@
+DATEI reports/konform/issue9/run_baseline_nodump/hd_state.log
+FRAME-TIMING avg mean=59.00 min=54 max=87 n=13
+komposition gesamt mean=59.31 n=13
+  hintergrund  mean=2.08 n=13
+  vordergrund  mean=2.92 n=13
+  vor          mean=0.00 n=13
+  maske        mean=0.08 n=13
+  mid          mean=1.00 n=13
+  o25          mean=6.85 n=13
+  o26          mean=39.69 n=13
+  obj          mean=49.15 n=13
+  uebergabe    mean=1.00 n=13
+SUMME_STUFEN=56.23 (step1+fg+vor+maske+mid+obj+present)
+DATEI reports/konform/issue9/run_baseline/hd_state.log
+FRAME-TIMING avg mean=105.08 min=99 max=144 n=13
+komposition gesamt mean=105.38 n=13
+  hintergrund  mean=2.00 n=13
+  vordergrund  mean=3.08 n=13
+  vor          mean=0.00 n=13
+  maske        mean=0.15 n=13
+  mid          mean=1.00 n=13
+  o25          mean=6.85 n=13
+  o26          mean=41.77 n=13
+  obj          mean=51.23 n=13
+  uebergabe    mean=1.08 n=13
+SUMME_STUFEN=58.54 (step1+fg+vor+maske+mid+obj+present)
