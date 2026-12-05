@@ -1791,6 +1791,27 @@ static void hdSkipReasonf(const char *fmt, ...) {
 	hdSkipReason(buf);
 }
 
+// Issue #47e: dieselbe, eng begrenzte Actor-Spur fuer den HD-Zeichenweg.
+// Nur die Fenster F=14..40 und F=95..130, nur Akteure 18..30, nur mit HD_TRACE_ACTORS=1.
+static bool hdTraceActorWindow(ScummEngine *vm) {
+	if (!getenv("HD_TRACE_ACTORS"))
+		return false;
+	const int f = vm->_hdFrameCount;
+	return (f >= 14 && f <= 40) || (f >= 95 && f <= 359);
+}
+
+// renderHDComposite ist zwar Member, aber der Aufruf steht in verschachtelten
+// Schleifen; direkt schreiben haelt das Zeilenformat identisch zum 8-Bit-Pfad.
+static void hdTraceActorHCWrite(ScummEngine *vm, const Actor *a, const char *skip) {
+	FILE *f = fopen("hd_state.log", "a");
+	if (!f)
+		return;
+	fprintf(f, "DRAWHC f=%d i=%d room=%d vis=%d costume=%04d skip=%s\n",
+	        vm->_hdFrameCount, (int)a->_number, (int)a->_room,
+	        a->_visible ? 1 : 0, (int)a->_costume, skip);
+	fclose(f);
+}
+
 int ScummEngine::hdPackState(int objState) const {
 	if (objState < 0)
 		return 0;
@@ -3668,6 +3689,7 @@ int step2_fgPixels = 0;
 
 		for (int ai = 0; ai < _numActors && numEntries < 256; ai++) {
 			Actor *a = _actors[ai];
+			const int aiEntriesBefore = numEntries;
 			if (getenv("HD_SPY") && a) {
 				// Welche Akteure erreichen den Sammelschritt, und mit welchen Daten? Ohne diese
 				// Zeile war nicht zu sehen, warum ein Akteur mit vorhandenem HD-Kostuem keinen
@@ -3681,6 +3703,8 @@ int step2_fgPixels = 0;
 				}
 			}
 			if (!a || a->_costume == 0 || !a->_visible) {
+				if (a && hdTraceActorWindow(this) && a->_number >= 18 && a->_number <= 30)
+					hdTraceActorHCWrite(this, a, a->_costume == 0 ? "no_costume" : "invisible");
 				step26_noCostume++;
 				step26_skipped++;
 				continue;
@@ -3762,6 +3786,17 @@ int step2_fgPixels = 0;
 				if (_hdCostumeManager->hasCostumeId(a->_costume))
 					hdActorDrawn[ai & 0xFF] = 2;
 			}
+			if (hdTraceActorWindow(this) && a->_number >= 18 && a->_number <= 30 &&
+			    numEntries == aiEntriesBefore) {
+				const char *skip;
+				if (a->_hdNumLimbs == 0)
+					skip = "no_redraw";
+				else if (_hdCostumeManager && !_hdCostumeManager->hasCostumeId(a->_costume))
+					skip = "no_costume";
+				else
+					skip = "other";
+				hdTraceActorHCWrite(this, a, skip);
+			}
 		}
 
 		// Bubble sort by sortKey (same as original engine — stable, works for <100 objects)
@@ -3822,6 +3857,9 @@ int step2_fgPixels = 0;
 						fclose(lf);
 					}
 				}
+				if (hdTraceActorWindow(this) && a->_number >= 18 && a->_number <= 30 &&
+				    hdActorDrawn[ai & 0xFF] != 1)
+					hdTraceActorHCWrite(this, a, "no_costume");
 				continue;
 			}
 			// Bei einem Treffer im Cache zeigt hdCostumeSurfPtr direkt auf die
@@ -3946,6 +3984,9 @@ int step2_fgPixels = 0;
 			// fehlte dadurch im HD-Bild (#27). Das spaetere Clipping unten verwirft
 			// ohnehin alles, was ganz ausserhalb liegt.
 			if (hdCX == 0 && hdCY == 0) {
+				if (hdTraceActorWindow(this) && a->_number >= 18 && a->_number <= 30 &&
+				    hdActorDrawn[ai & 0xFF] != 1)
+					hdTraceActorHCWrite(this, a, "offscreen");
 				if (hdCostumeOwn) hdCostumeScratch.free();
 				continue;
 			}
@@ -3968,12 +4009,18 @@ int step2_fgPixels = 0;
 				warning("hd_trace: costume %04d frame %d off-screen (pos=%d,%d surf=%dx%d blit=%dx%d)",
 					a->_costume, a->_frame, (int)hdCX, (int)hdCY,
 					hdCostumeSurf.w, hdCostumeSurf.h, blitW, blitH);
+				if (hdTraceActorWindow(this) && a->_number >= 18 && a->_number <= 30 &&
+				    hdActorDrawn[ai & 0xFF] != 1)
+					hdTraceActorHCWrite(this, a, "offscreen");
 				if (hdCostumeOwn) hdCostumeScratch.free();
 				continue;
 			}
 
 			step26_loaded++;
+			const bool hdTraceFirstDraw = (hdActorDrawn[ai & 0xFF] != 1);
 			hdActorDrawn[ai & 0xFF] = 1;
+			if (hdTraceFirstDraw && hdTraceActorWindow(this) && a->_number >= 18 && a->_number <= 30)
+				hdTraceActorHCWrite(this, a, "-");
 			if (getenv("HD_TRACE_DRAW"))
 				hdPrintf("DRAW kostuem actor=%d costume=%04d cel=%d hd=(%d,%d) 8bit=(%d,%d) blit=%dx%d sort=%d",
 				         ai, a->_costume, cel, (int)hdCX, (int)hdCY, (int)(hdCX / scale), (int)(hdCY / scale),

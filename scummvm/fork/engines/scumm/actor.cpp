@@ -45,6 +45,31 @@ namespace Scumm {
 
 byte Actor::kInvalidBox = 0;
 
+// Issue #47e: dieselbe, eng begrenzte Actor-Spur fuer den 8-Bit-Zeichenweg.
+// Nur die Fenster F=14..40 und F=95..130, nur Akteure 18..30, nur mit HD_TRACE_ACTORS=1.
+static bool hdTraceActorWindow(ScummEngine *vm) {
+	if (!getenv("HD_TRACE_ACTORS"))
+		return false;
+	const int f = vm->_hdFrameCount;
+	return (f >= 14 && f <= 40) || (f >= 95 && f <= 359);
+}
+
+static bool hdTraceActorNumber(const Actor *a) {
+	return a && a->_number >= 18 && a->_number <= 30;
+}
+
+// Actor ist kein ScummEngine-Member; hdPrintf ist protected. Daher direkt schreiben,
+// wie es die vorhandene SETCOSTUME-Spur tut.
+static void hdTraceActor8Write(ScummEngine *vm, const Actor *a, const char *skip) {
+	FILE *f = fopen("hd_state.log", "a");
+	if (!f)
+		return;
+	fprintf(f, "DRAW8 f=%d i=%d room=%d vis=%d costume=%04d skip=%s\n",
+	        vm->_hdFrameCount, (int)a->_number, (int)a->_room,
+	        a->_visible ? 1 : 0, (int)a->_costume, skip);
+	fclose(f);
+}
+
 static const byte v0ActorDemoTalk[25] = {
 	0x00,
 	0x06, // Syd
@@ -2334,10 +2359,15 @@ void ScummEngine::processActors() {
 
 	// Make a list of all actors in this room
 	for (int i = 1; i < _numActors; i++) {
-		if (_game.version == 8 && _actors[i]->_layer < 0)
+		if (_game.version == 8 && _actors[i]->_layer < 0) {
+			if (hdTraceActorWindow(this) && hdTraceActorNumber(_actors[i]))
+				hdTraceActor8Write(this, _actors[i], "other");
 			continue;
+		}
 		if (_actors[i]->isInCurrentRoom()) {
 			_sortedActors[numactors++] = _actors[i];
+		} else if (hdTraceActorWindow(this) && hdTraceActorNumber(_actors[i])) {
+			hdTraceActor8Write(this, _actors[i], "not_in_room");
 		}
 	}
 	if (!numactors) {
@@ -2478,6 +2508,8 @@ void ScummEngine::processActors() {
 					}
 				}
 			}
+		} else if (hdTraceActorWindow(this) && hdTraceActorNumber(a)) {
+			hdTraceActor8Write(this, a, "no_costume");
 		}
 	}
 }
@@ -2550,8 +2582,11 @@ void Actor::drawActorCostume(bool hitTestMode) {
 		return;
 
 	if (!hitTestMode) {
-		if (!_needRedraw)
+		if (!_needRedraw) {
+			if (hdTraceActorWindow(_vm) && hdTraceActorNumber(this))
+				hdTraceActor8Write(_vm, this, "no_redraw");
 			return;
+		}
 
 		_needRedraw = false;
 	}
@@ -2573,6 +2608,9 @@ void Actor::drawActorCostume(bool hitTestMode) {
 		// Record the vertical extent of the drawn actor
 		_top = bcr->_drawTop;
 		_bottom = bcr->_drawBottom;
+
+		if (hdTraceActorWindow(_vm) && hdTraceActorNumber(this))
+			hdTraceActor8Write(_vm, this, (_top == 0x7fffffff) ? "offscreen" : "-");
 	}
 }
 
