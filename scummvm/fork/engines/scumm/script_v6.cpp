@@ -1076,6 +1076,9 @@ void ScummEngine_v6::o6_startScript() {
 	getStackList(args, ARRAYSIZE(args));
 	script = pop();
 	flags = pop();
+	if (getenv("HD_TRACE_INVOPEN"))
+		hdPrintf("INVOPEN startScript script=%d flags=%d arg0=%d arg1=%d curslot=%d room=%d frame=%d",
+			script, flags, args[0], args[1], _currentScript, _currentRoom, _hdFrameCount);
 
 	// WORKAROUND: In DOTT, when Jefferson builds the fire, `startScript(1,106,[91,5])`
 	// is called, which randomly changes the state of the fire object between 1 and 5,
