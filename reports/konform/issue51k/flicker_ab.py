@@ -76,6 +76,38 @@ def stats(vals):
     }
 
 
+
+def selection_blocks():
+    """Blockmittel der zeitlichen |Delta|-Karte zur Wahl der Rechtecke."""
+    prev = None
+    sad = None
+    n = 0
+    for p in paths('h'):
+        a = np.asarray(Image.open(p).convert('RGB'), dtype=np.float32)
+        if sad is None:
+            sad = np.zeros(a.shape[:2], np.float64)
+        if prev is not None:
+            sad += np.abs(a - prev).mean(axis=2)
+            n += 1
+        prev = a
+    sad /= n
+    bs = 16
+    H, W = sad.shape
+    bh, bw = H // bs, W // bs
+    b = sad[:bh * bs, :bw * bs].reshape(bh, bs, bw, bs).mean(axis=(1, 3))
+    out = ['Blockmittel der zeitlichen |Delta|-Karte (16x16), Nebelfenster ausgespart:']
+    for name, (x0, x1, y0, y1) in (('rechts', (1050, 1280, 620, 960)),
+                                   ('unten_links', (0, 400, 760, 960))):
+        vals = []
+        for y in range(y0 // bs, min(y1 // bs, bh)):
+            for x in range(x0 // bs, min(x1 // bs, bw)):
+                vals.append((float(b[y, x]), y * bs, x * bs))
+        vals.sort(reverse=True)
+        out.append('  [%s] Top-Bloecke (y,x,mad): %s' % (
+            name, '; '.join('(%d,%d,%.2f)' % (y, x, v) for v, y, x in vals[:5])))
+    return out
+
+
 def build_nebel():
     """VORHER = r-Bild (8-Bit) 2x hoch, NACHHER = h-Bild; 4x NEAREST gesamt."""
     # gleicher Engine-Frame F=5 (Cel 67) in beiden Serien, dump-Index 4
@@ -123,6 +155,7 @@ def main():
     lines = ['Issue #51k Flicker-Messung Raum 13 (h=1280x960, r=640x480)',
              'Serie je Rechteck: RGB-Mittel (R+G+B)/3 pro Frame, 120 Frames.',
              'Cel-Spalte = actor=17 costume=0063 aus run/hd_state.log.', '']
+    lines += selection_blocks() + ['']
     summary_rows = []
     frame_rows = []
     for k in REGIONS:

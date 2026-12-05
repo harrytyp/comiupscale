@@ -2,6 +2,10 @@ Issue #51k Flicker-Messung Raum 13 (h=1280x960, r=640x480)
 Serie je Rechteck: RGB-Mittel (R+G+B)/3 pro Frame, 120 Frames.
 Cel-Spalte = actor=17 costume=0063 aus run/hd_state.log.
 
+Blockmittel der zeitlichen |Delta|-Karte (16x16), Nebelfenster ausgespart:
+  [rechts] Top-Bloecke (y,x,mad): (752,1152,6.29); (768,1184,6.16); (624,1200,5.90); (752,1168,5.72); (752,1136,5.60)
+  [unten_links] Top-Bloecke (y,x,mad): (912,224,5.82); (912,160,5.35); (912,208,5.25); (928,160,4.97); (928,144,3.89)
+
 [h] rechts = (1100,650)-(1240,790)
   mean=124.6667 std=1.4674 mean|d|=0.8938 min=123.1458 max=127.3926
   Top-5 Spruenge:

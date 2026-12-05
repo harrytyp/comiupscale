@@ -97,8 +97,9 @@ Top-5-Spruenge, jeweils Dump-Index -> Engine-Frame, mit dem Cel-Stand von
   67/57 ist an dieser Stelle nicht unter den Top-Spruengen. Auch hier sind es
   ausschliesslich `0063`-Wechsel, kein anderes Objekt aendert sich.
 - **Offene Spur:** Keine. Die Objektzuordnung ist ueber die DRAW-Zeilen
-  eindeutig; die Rechtecke liegen vollstaendig im von `0063` ueberlagerten
-  Bereich.
+  eindeutig: die gemessenen Aenderungen stammen ausschliesslich aus dem
+  wechselnden `0063`-Cel; ein Alpha-Mapping Cel-Pixel -> Bildschirm wurde dafuer
+  nicht benoetigt.
 
 ## 4. Sichtbild
 
