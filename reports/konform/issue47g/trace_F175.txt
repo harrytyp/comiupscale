@@ -1,0 +1,47 @@
+# Auszug #47g - Frame F=175 (Raum 14, Wiedereintritt, ROOM9_F=82 ROOM14_F=112)
+# Quelle: reports/konform/issue47g/run_spy/hd_state.log (Lauf mit HD_SPY=1)
+
+## DRAW8 (8-Bit-Pfad)
+DRAW8 f=175 i=24 room=14 vis=1 costume=0067 skip=-
+DRAW8 f=175 i=26 room=14 vis=1 costume=0068 skip=-
+DRAW8 f=175 i=19 room=14 vis=1 costume=0067 skip=-
+DRAW8 f=175 i=25 room=14 vis=1 costume=0068 skip=offscreen
+DRAW8 f=175 i=27 room=14 vis=1 costume=0067 skip=-
+DRAW8 f=175 i=22 room=14 vis=1 costume=0069 skip=offscreen
+DRAW8 f=175 i=21 room=14 vis=1 costume=0067 skip=-
+DRAW8 f=175 i=23 room=14 vis=1 costume=0068 skip=offscreen
+DRAW8 f=175 i=20 room=14 vis=1 costume=0069 skip=offscreen
+DRAW8 f=175 i=30 room=14 vis=1 costume=0070 skip=-
+DRAW8 f=175 i=28 room=14 vis=1 costume=0068 skip=-
+DRAW8 f=175 i=18 room=14 vis=1 costume=0070 skip=offscreen
+DRAW8 f=175 i=29 room=14 vis=1 costume=0068 skip=offscreen
+
+## DRAWHC (HD-Pfad)
+DRAWHC f=175 i=24 room=14 vis=1 costume=0067 skip=-
+DRAWHC f=175 i=26 room=14 vis=1 costume=0068 skip=-
+DRAWHC f=175 i=19 room=14 vis=1 costume=0067 skip=-
+DRAWHC f=175 i=25 room=14 vis=1 costume=0068 skip=offscreen
+DRAWHC f=175 i=27 room=14 vis=1 costume=0067 skip=-
+DRAWHC f=175 i=21 room=14 vis=1 costume=0067 skip=-
+DRAWHC f=175 i=22 room=14 vis=1 costume=0069 skip=offscreen
+DRAWHC f=175 i=22 room=14 vis=1 costume=0069 skip=offscreen
+DRAWHC f=175 i=23 room=14 vis=1 costume=0068 skip=offscreen
+DRAWHC f=175 i=20 room=14 vis=1 costume=0069 skip=offscreen
+DRAWHC f=175 i=30 room=14 vis=1 costume=0070 skip=-
+DRAWHC f=175 i=28 room=14 vis=1 costume=0068 skip=-
+DRAWHC f=175 i=18 room=14 vis=1 costume=0070 skip=offscreen
+DRAWHC f=175 i=29 room=14 vis=1 costume=0068 skip=offscreen
+
+## DRAW kostuem (HD-Pfad mit cel und Box)
+F=175 DRAW kostuem actor=17 costume=0073 cel=3 hd=(-732,1324) 8bit=(-183,331) blit=1828x288 sort=0
+F=175 DRAW kostuem actor=43 costume=0074 cel=2 hd=(1828,1336) 8bit=(457,334) blit=732x236 sort=0
+F=175 DRAW kostuem actor=24 costume=0067 cel=6 hd=(1692,276) 8bit=(423,69) blit=33x36 sort=77
+F=175 DRAW kostuem actor=24 costume=0067 cel=2 hd=(1692,280) 8bit=(423,70) blit=33x35 sort=77
+F=175 DRAW kostuem actor=26 costume=0068 cel=0 hd=(636,228) 8bit=(159,57) blit=234x208 sort=108
+F=175 DRAW kostuem actor=19 costume=0067 cel=2 hd=(1876,444) 8bit=(469,111) blit=50x53 sort=123
+F=175 DRAW kostuem actor=27 costume=0067 cel=6 hd=(2152,588) 8bit=(538,147) blit=41x45 sort=157
+F=175 DRAW kostuem actor=21 costume=0067 cel=6 hd=(2008,596) 8bit=(502,149) blit=41x45 sort=158
+F=175 DRAW kostuem actor=30 costume=0070 cel=6 hd=(936,476) 8bit=(234,119) blit=302x271 sort=186
+F=175 DRAW kostuem actor=28 costume=0068 cel=10 hd=(2276,1208) 8bit=(569,302) blit=83x69 sort=319
+F=175 DRAW kostuem actor=1 costume=0002 cel=58 hd=(1208,1044) 8bit=(302,261) blit=114x170 sort=432
+F=175 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1168,1208) 8bit=(292,302) blit=218x565 sort=432
