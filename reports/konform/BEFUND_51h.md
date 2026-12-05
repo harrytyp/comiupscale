@@ -18,6 +18,24 @@ innerhalb ±2, Mittelwert Dump−Cel = −0,41). Der Hintergrund unter dem Cel i
 **+25,3 Luma heller als das 8-Bit-Original** – das ist genau die Groesse des
 beobachteten Sprungs.
 
+## 0b. Die drei Ergebniszahlen an der Sprungstelle (BEFUND_51f/g-Fenster)
+
+Fenster `(608,455)–(736,591)` im 1280x960-Dump – die Flaeche, in der die +25/27
+Luma gemessen wurden. „Cel-Inhalt“ = Asset-Luma auf den dort deckenden Pixeln.
+
+| Fall | HD-Fenster-Mittel | Cel-Inhalt-Mittel | Differenz Fenster−Cel | Hintergrund | alpha>0 |
+|---|---:|---:|---:|---:|---:|
+| Cel 67 | **119,329** | **160,285** | **−40,956** | 93,833 | 83,7 % |
+| Cel 57 | **120,881** | **156,306** | **−35,425** | 93,833 | 84,7 % |
+| Cel 19 (Kontrolle) | 93,833 | – (Cel liegt nicht auf der Flaeche) | – | 93,833 | 0 % |
+
+Der Dump folgt dem Cel-Inhalt auf den deckenden Pixeln exakt (`MAD 0,37`,
+`Dump−Cel +0,38`, `0` Ausreisser >25); der Hintergrund ist mit 93,8 Luma **dunkel**.
+Damit ist das Fenster hell, weil der **Exportinhalt** dort deckt und hell ist
+(160,3 Luma), nicht weil ein heller Hintergrund durchscheint. Das ganze
+Blit-Rechteck (Abschnitt 2) ist dagegen zu ~90 % transparent und deshalb
+hintergrunddominiert – das ist die Erklärung fuer den scheinbaren Widerspruch.
+
 ## 1. Messaufbau
 
 Zielrechteck je Cel aus der DRAW-Zeile (`hd=(x,y)`, `blit=BxH`):
