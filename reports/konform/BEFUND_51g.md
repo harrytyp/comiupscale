@@ -9,6 +9,7 @@ Reproduktion:
 ```
 python3 reports/konform/issue51g/eightbit.py     # -> eightbit.csv, eightbit.json
 python3 reports/konform/issue51g/cel_sequence.py # -> cel_sequence.json
+python3 reports/konform/issue51g/per_cel.py      # -> per_cel.json (HD- vs 8-Bit je Cel)
 ```
 
 ## 1. 8-Bit-Gegenprobe (entscheidend)
@@ -54,8 +55,9 @@ HD-Spruenge (frames.csv-`F`; Log-F ist jeweils `F-1`):
 Ueber alle 21 HD-Spruenge: 8-Bit-|Δ| min 0,0000 / Median 0,0539 / max 0,2846
 (`eightbit.json:per_jump`). Das 8-Bit springt an keiner Stelle auch nur annaehernd
 so wie HD (Faktor 0,002–0,09). Beispiel F=7: HD-Luma faellt 119,33 → 93,83, das
-8-Bit bleibt 94,61 → 94,67. **Die 48er-Periode ist auch im 8-Bit exakt:** die
-Luma-Werte von F=4…12 wiederholen sich identisch bei F=52…60 und F=196…200.
+8-Bit bleibt 94,61 → 94,67. **Die 48er-Periode ist auch im 8-Bit exakt:**
+`r_luma(F) == r_luma(F+48)` fuer alle pruefbaren F, **0 Brueche**; z. B. F=4…8 =
+94,3596/94,4537/94,6147/94,6686/94,8240 identisch bei F=52…56 und F=196…200.
 
 **Befund:** Der Cel-Wechsel ist im 8-Bit-Original unsichtbar (|Δ| ≤ 0,28 gegen
 HD 25,50/26,79). Die sichtbaren Spruenge sind **reine HD-Ebene**, nicht
@@ -99,3 +101,60 @@ das ist die **Log-F-Nummer** des Zielbildes. In der hier verwendeten `frames.csv
 traegt die Spalte `F` wegen `F=dump+1` die Nummer **7/10, 55/58, 103/106, 151/154,
 199**. Gemeint ist derselbe Uebergang (Log-F 6 = Cel 19). Die 5×`67→19` und
 4×`19→57` stimmen; die Label-Differenz ist nur die 1-basierte frames.txt-Nummer.
+
+## 3. Anfrage-Seite (statisch, nur gelesen)
+
+Der Cel-Index kommt **direkt aus dem AKOS-Kostuem-Code des Spiels**, nicht aus einem
+separaten HD-Zaehler:
+
+- `akos.cpp:394` (Einzel-Limb) und `akos.cpp:458` (DrawMany/Sub-Cel) schreiben
+  `_hdLimbCel[limb] = (code & AKC_CelMask)` bzw. `= subCel` aus dem AKOS-Programm,
+  waehrend genau dieser Cel in die 8-Bit-Flaeche gemalt wird. Das ist die
+  Spiel-Cel-Nummer.
+- `gfx.cpp:3928` liest `firstCel = a->_hdLimbCel[0]`, `gfx.cpp:3953`
+  `int cel = a->_hdLimbCel[li]`, und `gfx.cpp:4054` ruft damit
+  `_hdCostumeManager->loadCostume(a->_costume, cel, ...)`. Die DRAW-Zeile
+  (`gfx.cpp:4234`) gibt genau dieses `cel` aus — die 400 Log-Zeilen sind also die
+  angefragten Spiel-Cels.
+- Der Dateiname ist 1:1 dieselbe Zahl: `hd_costume_manager.cpp:73`
+  `..._aframe_%d.png` mit `frame`; die Registrierung parst `frame` aus dem Namen
+  (`:323–327`); `hasCostume` sucht zuerst `key.frame = frame` direkt (`:368–376`)
+  und wuerfelt **nur** modulo, wenn die exakte Nummer fehlt (`:384–390`).
+
+**Nummerierung ist vollstaendig und direkt.** Der HD-Pack hat **84** Assets
+`LFLF_0013_AKOS_0063_aframe_0.png … _83.png` (0…83). Das Spiel fragt in den 400
+Frames maximal **cel 83** an; alle 46 vorkommenden Cels liegen in 0…83. Damit greift
+der Direktpfad, **kein** Modulo-Wrap. aframe-Nummer = Spiel-Cel-Nummer, ohne
+Versatz. Das Spiel fragt Cel 19 wirklich an (DRAW-Zeile `cel=19`), Cel 19 ist also
+kein Artefakt der HD-Zuordnung.
+
+*Nicht gemessen:* die tatsaechliche Cel-Gesamtzahl von Kostuem 0063 in den
+Original-Spieldaten wurde nicht dekodiert. Belegt ist nur: Spiel fragt bis Cel 83
+an, HD-Pack hat genau die 84 Dateien 0…83.
+
+## 4. Urteil und Fix-Ort
+
+**Cel 19 ist Originalinhalt** (der AKOS-Code fragt ihn an, aframe==Cel, keine
+Nummerierungs-Luecke), aber **der sichtbare Luma-Sprung ist ein HD-Fehler**: das
+8-Bit-Original bleibt an allen 21 HD-Sprungframes ruhig (|Δ| ≤ 0,28, Median 0,05),
+waehrend HD um 25,50/26,79 springt. Da Cel-Auswahl (Spiel-Cel) und Nummerierung
+(aframe==Cel, 84=0…83) belegt korrekt sind, liegt der Fehler im **Export**: die
+grossen Frames (67, 57 und praktisch alle Cels ausser 19) sind im HD-Bild
+systematisch **+18,99…+29,46 Luma heller** als das 8-Bit-Original
+(`per_cel.json`, `per_cel.py`); nur Cel 19 trifft das Original (HD−8Bit = −0,82).
+Die grossen Assets `aframe_57` (2528x1396) und
+`aframe_67` (2516x1288) sind zu ~91 % alpha-0 und in diesen transparenten Pixeln
+zu 99,99 % weiss (opaque Mittel ~184/202/200) — der aus BEFUND_51 bekannte
+Weiss-Saum der Exporte. Nicht Cel 19 „einschieben“, sondern den **Export der
+grossen Cels 67/57** (transparente Pixel ohne Weiss, Inhalt wie im 8-Bit) korrigieren.
+Keine Engine-Aenderung, kein Asset-Tausch in diesem Lauf.
+
+## 5. Abweichungen / Grenzen
+
+- Keine Engine gestartet, kein Build; alles aus den 200 `h`/`r`-Dumps und
+  `run/hd_state.log`.
+- `frames.csv`-`F` ist gegenueber der Log-F-Nummer um +1 verschoben (siehe Abschnitt 2);
+  die 8-Bit-Messung ist exakt auf diese frames.csv-Kanten bezogen.
+- Die 8-Bit-Aussage ist eine Flaeche (64x69 px), kein Vollbildvergleich; sie ist aber
+  genau die Flaeche, in der HD springt.
+
