@@ -163,6 +163,16 @@ void ActorHE::initActor(int mode) {
 
 void Actor::initActor(int mode) {
 
+	if (getenv("HD_TRACE_ACTORS")) {
+		FILE *hdAktF = fopen("hd_state.log", "a");
+		if (hdAktF) {
+			fprintf(hdAktF, "INITACTOR i=%d mode=%d old=%04d room=%d t=%u\n",
+			        (int)_number, mode, (int)_costume, (int)_room,
+			        g_system->getMillis());
+			fclose(hdAktF);
+		}
+	}
+
 	if (mode == -1) {
 		_top = _bottom = 0;
 		_needRedraw = false;
@@ -3682,6 +3692,16 @@ void ActorHE::setActorCostume(int c) {
 
 void Actor::setActorCostume(int c) {
 	int i;
+
+	if (getenv("HD_TRACE_ACTORS")) {
+		FILE *hdAktF = fopen("hd_state.log", "a");
+		if (hdAktF) {
+			fprintf(hdAktF, "SETCOSTUME i=%d old=%04d new=%04d room=%d visible=%d t=%u\n",
+			        (int)_number, (int)_costume, c, (int)_room, _visible ? 1 : 0,
+			        g_system->getMillis());
+			fclose(hdAktF);
+		}
+	}
 
 	_costumeNeedsInit = true;
 

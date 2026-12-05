@@ -1,0 +1,67 @@
+# issue47c trace excerpt 2026-12-05 09:41:16Z - source runB2/hd_state.log
+# return: room 9 -> room 14 at ~t=21832-21841 (frame 90->91)
+# BEFORE the re-entry (F=14, first stay in room 14): actors 18..28 already carry 0067..0070, visible=1
+----- first stay F=14 (lines 1605-1615) -----
+F=14 ACTORS i=18 num=80 costume=0069 room=14 number=18 visible=1 dup=1
+F=14 ACTORS i=19 num=80 costume=0067 room=14 number=19 visible=1 dup=1
+F=14 ACTORS i=20 num=80 costume=0069 room=14 number=20 visible=1 dup=1
+F=14 ACTORS i=21 num=80 costume=0068 room=14 number=21 visible=1 dup=1
+F=14 ACTORS i=22 num=80 costume=0068 room=14 number=22 visible=1 dup=1
+F=14 ACTORS i=23 num=80 costume=0067 room=14 number=23 visible=1 dup=1
+F=14 ACTORS i=24 num=80 costume=0070 room=14 number=24 visible=1 dup=0
+F=14 ACTORS i=25 num=80 costume=0067 room=14 number=25 visible=1 dup=1
+F=14 ACTORS i=26 num=80 costume=0067 room=14 number=26 visible=1 dup=1
+F=14 ACTORS i=27 num=80 costume=0067 room=14 number=27 visible=1 dup=1
+F=14 ACTORS i=28 num=80 costume=0067 room=14 number=28 visible=1 dup=1
+----- re-entry SETCOSTUME block (lines 9074-9103) -----
+INITACTOR i=17 mode=0 old=0073 room=14 t=21832
+SETCOSTUME i=17 old=0073 new=0073 room=14 visible=1 t=21833
+INITACTOR i=43 mode=0 old=0074 room=14 t=21833
+SETCOSTUME i=43 old=0074 new=0074 room=14 visible=1 t=21833
+INITACTOR i=18 mode=0 old=0069 room=14 t=21835
+SETCOSTUME i=18 old=0069 new=0069 room=14 visible=1 t=21835
+INITACTOR i=19 mode=0 old=0067 room=14 t=21835
+SETCOSTUME i=19 old=0067 new=0068 room=14 visible=1 t=21836
+INITACTOR i=20 mode=0 old=0069 room=14 t=21836
+SETCOSTUME i=20 old=0069 new=0068 room=14 visible=1 t=21838
+INITACTOR i=21 mode=0 old=0068 room=14 t=21838
+SETCOSTUME i=21 old=0068 new=0068 room=14 visible=1 t=21838
+INITACTOR i=22 mode=0 old=0068 room=14 t=21838
+SETCOSTUME i=22 old=0068 new=0067 room=14 visible=1 t=21838
+INITACTOR i=23 mode=0 old=0067 room=14 t=21838
+SETCOSTUME i=23 old=0067 new=0067 room=14 visible=1 t=21838
+INITACTOR i=24 mode=0 old=0070 room=14 t=21838
+SETCOSTUME i=24 old=0070 new=0068 room=14 visible=1 t=21838
+INITACTOR i=25 mode=0 old=0067 room=14 t=21838
+SETCOSTUME i=25 old=0067 new=0069 room=14 visible=1 t=21838
+INITACTOR i=26 mode=0 old=0067 room=14 t=21839
+SETCOSTUME i=26 old=0067 new=0067 room=14 visible=1 t=21839
+INITACTOR i=27 mode=0 old=0067 room=14 t=21839
+SETCOSTUME i=27 old=0067 new=0070 room=14 visible=1 t=21839
+INITACTOR i=28 mode=0 old=0067 room=14 t=21839
+SETCOSTUME i=28 old=0067 new=0067 room=14 visible=1 t=21839
+INITACTOR i=29 mode=0 old=0013 room=10 t=21839
+SETCOSTUME i=29 old=0013 new=0069 room=10 visible=0 t=21840
+INITACTOR i=30 mode=0 old=0000 room=15 t=21841
+SETCOSTUME i=30 old=0000 new=0067 room=15 visible=0 t=21841
+----- frame after re-entry F=91 (lines 9126-9145) -----
+F=91 ACTORS i=12 num=80 costume=0026 room=9 number=12 visible=0 dup=0
+F=91 ACTORS i=13 num=80 costume=0116 room=21 number=13 visible=0 dup=0
+F=91 ACTORS i=14 num=80 costume=0062 room=0 number=14 visible=0 dup=0
+F=91 ACTORS i=15 num=80 costume=0043 room=0 number=15 visible=0 dup=0
+F=91 ACTORS i=16 num=80 costume=0000 room=0 number=16 visible=0 dup=0
+F=91 ACTORS i=17 num=80 costume=0073 room=14 number=17 visible=1 dup=0
+F=91 ACTORS i=18 num=80 costume=0069 room=14 number=18 visible=1 dup=1
+F=91 ACTORS i=19 num=80 costume=0068 room=14 number=19 visible=1 dup=1
+F=91 ACTORS i=20 num=80 costume=0068 room=14 number=20 visible=1 dup=1
+F=91 ACTORS i=21 num=80 costume=0068 room=14 number=21 visible=1 dup=1
+F=91 ACTORS i=22 num=80 costume=0067 room=14 number=22 visible=1 dup=1
+F=91 ACTORS i=23 num=80 costume=0067 room=14 number=23 visible=1 dup=1
+F=91 ACTORS i=24 num=80 costume=0068 room=14 number=24 visible=1 dup=1
+F=91 ACTORS i=25 num=80 costume=0069 room=14 number=25 visible=1 dup=1
+F=91 ACTORS i=26 num=80 costume=0067 room=14 number=26 visible=1 dup=1
+F=91 ACTORS i=27 num=80 costume=0070 room=14 number=27 visible=1 dup=0
+F=91 ACTORS i=28 num=80 costume=0067 room=14 number=28 visible=1 dup=1
+F=91 ACTORS i=29 num=80 costume=0069 room=14 number=29 visible=1 dup=1
+F=91 ACTORS i=30 num=80 costume=0067 room=14 number=30 visible=1 dup=1
+F=91 ACTORS i=31 num=80 costume=0442 room=0 number=31 visible=0 dup=0
