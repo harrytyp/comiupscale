@@ -3339,6 +3339,10 @@ int step2_fgPixels = 0;
 				// bleibt es wie bisher unsichtbar. Der 8-Bit-Anteil (Schritt 2.6b)
 				// wird spaeter vollstaendig vom HD-Brett ueberdeckt.
 				if (od.obj_nr == 114 && od.fl_object_index != 0) {
+					if (getenv("HD_TRACE_INVBOARD"))
+						hdPrintf("INVBOARD obj114 vis=%d sw=%d sh=%d need=%d invActive=%d invOpen=%d room=%d userPut=%d frame=%d",
+						         visiblePixels, sw, sh, sw * sh / 4, inventoryActive ? 1 : 0,
+						         _hdInventoryOpen ? 1 : 0, _currentRoom, _userPut, (int)_hdFrameCount);
 					if (sw > 0 && sh > 0 && visiblePixels > sw * sh / 4) {
 						hdInvBoardSurf = hdObjSurfPtr;
 						// Das Inventarbrett steht in Bildschirmkoordinaten. Der
@@ -4872,6 +4876,10 @@ int step2_fgPixels = 0;
 	// in denen die 8-Bit-Erkennung das Brett als geschlossen ansah) und kann
 	// nicht mehr von einem spaeter gezeichneten HD-Raumobjekt uebermalt werden.
 	if (hdInvBoardDeferred && hdInvBoardSurf) {
+		if (getenv("HD_TRACE_INVBOARD"))
+			hdPrintf("INVBOARD overlay deferred=1 surf=%dx%d pos=(%d,%d) room=%d frame=%d",
+			         (int)hdInvBoardSurf->w, (int)hdInvBoardSurf->h, hdInvBoardX, hdInvBoardY,
+			         _currentRoom, (int)_hdFrameCount);
 		const int bw = MIN<int>((int)hdInvBoardSurf->w, (int)hdW - hdInvBoardX);
 		const int bh = MIN<int>((int)hdInvBoardSurf->h, (int)hdH - hdInvBoardY);
 		const int bx0 = MAX<int>(0, hdInvBoardX), by0 = MAX<int>(0, hdInvBoardY);
