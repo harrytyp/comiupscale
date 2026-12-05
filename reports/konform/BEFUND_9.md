@@ -41,7 +41,8 @@ Mittel ueber die 13 Messfenster (je 30 Frames). Rohdaten:
 | Step 2.5 – HD-Objekte | 6,85 ms | 11,6 % |
 | **Step 2.6 – HD-Kostueme/Alpha-Blend** | **39,69 ms** | **66,9 %** |
 | Present (`copyRectToScreen`) | 1,00 ms | 1,7 % |
-| Summe der Stufen | 56,23 ms | 94,8 % |
+| Summe der aufgezaehlten Stufen | 53,62 ms | 90,4 % |
+| `objekte+kostueme+schrift` (Elternwert von 2.5+2.6) | 49,15 ms | 82,9 % |
 | `komposition gesamt` | 59,31 ms | 100 % |
 | `FRAME-TIMING avg` | 59,00 ms (17,0 fps) | – |
 
