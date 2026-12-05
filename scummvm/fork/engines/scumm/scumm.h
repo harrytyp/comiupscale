@@ -640,6 +640,9 @@ public:
 	int _hdObjDrawCap = 0;
 	uint32 _hdObjDrawNr = 0;
 	int _hdCurrentRoom = -1;
+	// loadState hat den Raum ohne startScene gesetzt; der naechste HD-Kompositionslauf
+	// muss deshalb den Raumwechselblock ausfuehren, auch wenn _currentRoom gleich bleibt.
+	bool _hdForceRoomRefresh = false;
 	int _hdFrameCount = 0;
 	// Raumeintritt aufteilen (Aufgabe 11, Schritt 16): bisher war nur die Wanduhr je Raum
 	// bekannt (Median 0,70 s weniger durch zlib-ng), nicht wohin die Zeit geht. _hdEntryStartMs
