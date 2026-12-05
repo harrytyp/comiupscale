@@ -859,6 +859,15 @@ bool ScummEngine::loadState(int slot, bool compat, Common::String &filename) {
 	if (_currentRoom != 0)
 		loadHdBackgroundForRoom(_currentRoom);
 
+	// startScene setzt _fullRedraw und baut damit alle Hintergrundstreifen samt
+	// Objektmasken neu auf. Der Restore tat das nicht und uebernahm die Masken des
+	// vorherigen Bildes (z.B. des Buchraums 92). _hdForceRoomRefresh loest zusaetzlich
+	// den HD-Raumwechselblock in renderHDComposite aus: Objekt-Zeichenstempel
+	// zuruecksetzen und Objekt-/AKOS-Kostuemebenen neu vorladen. Der Block hing bisher
+	// nur an einem geaenderten Raum, beim Laden in denselben Raum lief er nie.
+	_fullRedraw = true;
+	_hdForceRoomRefresh = true;
+
 	if (_game.version < 7) {
 		camera._last.x = camera._cur.x;
 	}

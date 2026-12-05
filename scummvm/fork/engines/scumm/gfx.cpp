@@ -2861,8 +2861,9 @@ int step2_fgPixels = 0;
 	if (_hdObjectManager && _hdObjectManager->isEnabled()) {
 		// Room-change debug: print all objects with their states
 		static int prevRoom = -1;
-		if (_currentRoom != prevRoom) {
+		if (_currentRoom != prevRoom || _hdForceRoomRefresh) {
 			prevRoom = _currentRoom;
+			_hdForceRoomRefresh = false;
 			// Neue Szene, neue Zeichenreihenfolge: die Stempel des vorigen Raums gelten
 			// nicht mehr, sonst erben Objekte ihre alte Lage von einem fremden Objekt.
 			hdResetObjectDrawStamps();
