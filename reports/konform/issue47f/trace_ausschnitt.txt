@@ -1,0 +1,31 @@
+# Auszug #47f2 - Quelle: reports/konform/issue47f/run_match_82_112/
+# Lauf: ROOM9_F=82 ROOM14_F=112, HD_CAPTURE_TIME=1 HD_CAPTURE_MS=10
+#       HD_CAPTURE_SKIP_MS=640, HD_DUMP_SEQ=1, HD_EXIT_AFTER=200
+# Edge-Huhn in diesem Lauf: Akteur 22 (costume 0068); 47e hatte Akteur 24.
+
+# 1) Randhuhn: 8-Bit zeichnet, HD ueberspringt (skip=offscreen)
+DRAW8 f=153 i=22 room=14 vis=1 costume=0068 skip=-
+DRAWHC f=153 i=22 room=14 vis=1 costume=0068 skip=offscreen
+DRAW8 f=173 i=22 room=14 vis=1 costume=0068 skip=-
+DRAWHC f=173 i=22 room=14 vis=1 costume=0068 skip=offscreen
+DRAW8 f=175 i=22 room=14 vis=1 costume=0068 skip=-
+DRAWHC f=175 i=22 room=14 vis=1 costume=0068 skip=offscreen
+
+# 2) einziger Frame mit sichtbarem Randstreifen (HD zeichnet ebenfalls)
+F=174 DRAW kostuem actor=22 costume=0068 cel=25 hd=(4,388) 8bit=(1,97) blit=4x209 sort=148
+
+# 3) HD-Offscreen-Warnung fuer das Randhuhn (pos/blit, ohne Frame-Nr.)
+#    aus run_match_82_112/run.log; 26 Vorkommen
+WARNING: hd_trace: costume 0068 frame 19 off-screen (pos=0,372 surf=428x384 blit=0x225)!
+
+# 4) Kostuemzuweisung script 88 beim Wiedereintritt (Akteur 22 = Randhuhn)
+SETCOSTUME i=22 old=0068 new=0068 room=14 visible=1 t=17575
+
+# 5) 47e: Akteur 24 ist der einzige 0068-Akteur am linken Rand
+F=150 DRAW kostuem actor=30 costume=0068 cel=14 hd=(1716,280) 8bit=(429,70) blit=33x29 sort=77
+F=150 DRAW kostuem actor=26 costume=0068 cel=7 hd=(1960,492) 8bit=(490,123) blit=50x42 sort=133
+F=150 DRAW kostuem actor=24 costume=0068 cel=0 hd=(4,376) 8bit=(1,94) blit=4x223 sort=148
+F=150 DRAW kostuem actor=20 costume=0068 cel=6 hd=(2176,592) 8bit=(544,148) blit=41x37 sort=157
+F=150 DRAW kostuem actor=22 costume=0067 cel=3 hd=(2008,596) 8bit=(502,149) blit=41x45 sort=158
+F=150 DRAW kostuem actor=22 costume=0067 cel=6 hd=(2008,592) 8bit=(502,148) blit=41x45 sort=158
+F=150 DRAW kostuem actor=28 costume=0068 cel=3 hd=(2272,1204) 8bit=(568,301) blit=83x75 sort=319
