@@ -3338,12 +3338,17 @@ int step2_fgPixels = 0;
 				// wird die HD-Textur fuer den spaeten Overlay-Schritt gemerkt; sonst
 				// bleibt es wie bisher unsichtbar. Der 8-Bit-Anteil (Schritt 2.6b)
 				// wird spaeter vollstaendig vom HD-Brett ueberdeckt.
+				// Issue #52: Das Merken/Zeichnen darf nur bei wirklich offenem
+				// Inventar geschehen. Die reine Pixelzaehlung greift auch bei
+				// geschlossenem Inventar waehrend Laden/Raumwechsel und liess das
+				// Brett ohne Spielereingabe erscheinen. Deshalb hier - konsistent
+				// zu den Inventarsymbolen unten - zusaetzlich inventoryActive.
 				if (od.obj_nr == 114 && od.fl_object_index != 0) {
 					if (getenv("HD_TRACE_INVBOARD"))
 						hdPrintf("INVBOARD obj114 vis=%d sw=%d sh=%d need=%d invActive=%d invOpen=%d room=%d userPut=%d frame=%d",
 						         visiblePixels, sw, sh, sw * sh / 4, inventoryActive ? 1 : 0,
 						         _hdInventoryOpen ? 1 : 0, _currentRoom, _userPut, (int)_hdFrameCount);
-					if (sw > 0 && sh > 0 && visiblePixels > sw * sh / 4) {
+					if (inventoryActive && sw > 0 && sh > 0 && visiblePixels > sw * sh / 4) {
 						hdInvBoardSurf = hdObjSurfPtr;
 						// Das Inventarbrett steht in Bildschirmkoordinaten. Der
 						// generische Objektpfad zieht die Kamera ab (in Raum 25
