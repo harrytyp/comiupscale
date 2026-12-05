@@ -1,0 +1,12 @@
+state=reports/konform/issue47b/runA/hd_state.log
+frames_with_any_draw=120 max_F=119
+
+== first_stay F=14..119 ==
+  0067: frames=106 N={1: 106} M8={1: 106} K={1: 106} dup8_frames=0 n_gt_m8_frames=0 n_gt_k_frames=0 actors=[23]
+  0068: frames=106 N={1: 106} M8={1: 106} K={1: 106} dup8_frames=0 n_gt_m8_frames=0 n_gt_k_frames=0 actors=[22]
+  0069: frames=106 N={2: 106} M8={2: 106} K={2: 106} dup8_frames=0 n_gt_m8_frames=0 n_gt_k_frames=0 actors=[18, 20]
+  0070: frames=106 N={1: 106} M8={1: 106} K={1: 106} dup8_frames=0 n_gt_m8_frames=0 n_gt_k_frames=0 actors=[24]
+
+== actor=24 costume=0067 drawn >1 in one frame (first_stay) ==
+dup_frames=0 first=[] last=[] all_distinct_8bit=0 has_same_8bit=0
+frame_list=

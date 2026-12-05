@@ -1,0 +1,27 @@
+state=reports/konform/issue47b/runB/hd_state.log
+frames_with_any_draw=360 max_F=359
+
+== first_stay F=14..61 ==
+  0067: frames=48 N={1: 48} M8={1: 48} K={1: 48} dup8_frames=0 n_gt_m8_frames=0 n_gt_k_frames=0 actors=[23]
+  0068: frames=48 N={1: 48} M8={1: 48} K={1: 48} dup8_frames=0 n_gt_m8_frames=0 n_gt_k_frames=0 actors=[22]
+  0069: frames=48 N={2: 48} M8={2: 48} K={2: 48} dup8_frames=0 n_gt_m8_frames=0 n_gt_k_frames=0 actors=[18, 20]
+  0070: frames=48 N={1: 48} M8={1: 48} K={1: 48} dup8_frames=0 n_gt_m8_frames=0 n_gt_k_frames=0 actors=[24]
+
+== map F=62..90 ==
+  0067: no draws
+  0068: no draws
+  0069: no draws
+  0070: no draws
+
+== after_return F=91..359 ==
+  0067: frames=269 N={4: 90, 3: 179} M8={4: 90, 3: 179} K={3: 269} dup8_frames=0 n_gt_m8_frames=0 n_gt_k_frames=90 actors=[24, 26, 29]
+  0068: frames=269 N={5: 269} M8={5: 269} K={5: 269} dup8_frames=0 n_gt_m8_frames=0 n_gt_k_frames=0 actors=[20, 21, 23, 27, 30]
+  0069: no draws
+  0070: no draws
+
+== actor=24 costume=0067 drawn >1 in one frame (after_return) ==
+dup_frames=90 first=[91] last=[359] all_distinct_8bit=90 has_same_8bit=0
+frame_list=91,93,94,95,96,97,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,129,130,131,132,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,181,182,198,199,215,216,232,233,249,250,266,267,283,284,285,286,302,303,318,320,321,322,323,324,340,341,342,343,358,359
+  F=91: cel=7 8bit=(-47, 87); cel=6 8bit=(-46, 93)
+  F=93: cel=38 8bit=(-47, 83); cel=6 8bit=(-46, 93)
+  F=94: cel=2 8bit=(-47, 84); cel=6 8bit=(-46, 93)
