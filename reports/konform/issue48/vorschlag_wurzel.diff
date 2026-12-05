@@ -1,0 +1,48 @@
+--- a/scummvm/fork/engines/scumm/cursor.cpp
++++ b/scummvm/fork/engines/scumm/cursor.cpp
+@@ -430,7 +430,9 @@
+ 
+ 	// FIXME: This is likely too small on high DPI displays with HE 70 games.
+ #ifdef USE_RGB_COLOR
+-	Graphics::PixelFormat format = _system->getScreenFormat();
++	Graphics::PixelFormat format = (_bytesPerPixel == 1)
++		? Graphics::PixelFormat::createFormatCLUT8()
++		: _system->getScreenFormat();
+ 	CursorMan.replaceCursor(cursor, width, height,
+ 							hotspotX, hotspotY,
+ 							(_game.platform == Common::kPlatformNES ? cursor[63] : transColor),
+@@ -572,7 +574,9 @@
+ 		mac_scaleCursor(cursor, hotspotX, hotspotY, width, height);
+ 
+ #ifdef USE_RGB_COLOR
+-	Graphics::PixelFormat format = _system->getScreenFormat();
++	Graphics::PixelFormat format = (_bytesPerPixel == 1)
++		? Graphics::PixelFormat::createFormatCLUT8()
++		: _system->getScreenFormat();
+ 	CursorMan.replaceCursor(cursor, width, height,
+ 							hotspotX, hotspotY,
+ 							transColor,
+--- a/scummvm/fork/backends/graphics/opengl/opengl-graphics.cpp
++++ b/scummvm/fork/backends/graphics/opengl/opengl-graphics.cpp
+@@ -1096,12 +1096,6 @@
+ 	Graphics::PixelFormat maskFormat;
+ 	if (format) {
+ 		inputFormat = *format;
+-		// HACK: The engine reports _system->getScreenFormat() as the cursor
+-		// format, but SCUMM cursors are always 8-bit CLUT8 even when the
+-		// screen format has been changed to RGBA32 (HD mode). If the reported
+-		// format doesn't match 1 byte per pixel, force CLUT8.
+-		if (inputFormat.bytesPerPixel != 1)
+-			inputFormat = Graphics::PixelFormat::createFormatCLUT8();
+ 	} else {
+ 		inputFormat = Graphics::PixelFormat::createFormatCLUT8();
+ 	}
+@@ -1315,7 +1309,7 @@
+ 	recalculateCursorScaling();
+ 
+ 	// HD cursor scaling: auto-detect from game screen size
+-	if (_gameScreen && _gameScreen->getWidth() > 640) {
++	if (!_cursorDontScale && _gameScreen && _gameScreen->getWidth() > 640) {
+ 		int hdScale = _gameScreen->getWidth() / 640;
+ 		_cursorHotspotXScaled *= hdScale;
+ 		_cursorHotspotYScaled *= hdScale;

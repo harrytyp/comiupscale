@@ -1,0 +1,11 @@
+--- a/scummvm/fork/backends/graphics/opengl/opengl-graphics.cpp
++++ b/scummvm/fork/backends/graphics/opengl/opengl-graphics.cpp
+@@ -1100,7 +1100,7 @@
+ 		// format, but SCUMM cursors are always 8-bit CLUT8 even when the
+ 		// screen format has been changed to RGBA32 (HD mode). If the reported
+ 		// format doesn't match 1 byte per pixel, force CLUT8.
+-		if (inputFormat.bytesPerPixel != 1)
++		if (inputFormat.bytesPerPixel != 1 && !dontScale)
+ 			inputFormat = Graphics::PixelFormat::createFormatCLUT8();
+ 	} else {
+ 		inputFormat = Graphics::PixelFormat::createFormatCLUT8();
