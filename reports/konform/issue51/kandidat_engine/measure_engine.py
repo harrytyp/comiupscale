@@ -128,18 +128,18 @@ def labelled_pair(v, n, crop, out):
     x0, y0, x1, y1 = crop
     cb = zoom2x(v.crop((x0, y0, x1, y1)))
     ca = zoom2x(n.crop((x0, y0, x1, y1)))
-    pad, gap, bar = 10, 10, 38
+    pad, gap, bar, foot = 10, 10, 38, 30
     w, h = cb.size
-    canvas = Image.new('RGB', (pad * 2 + w * 2 + gap, bar + h + pad), (18, 18, 18))
+    canvas = Image.new('RGB', (pad * 2 + w * 2 + gap, bar + h + foot), (18, 18, 18))
     canvas.paste(cb, (pad, bar))
     canvas.paste(ca, (pad + w + gap, bar))
     dr = ImageDraw.Draw(canvas)
-    f = font(26)
-    dr.text((pad, 6), 'VORHER (hd/)', fill=(255, 90, 90), font=f)
-    dr.text((pad + w + gap, 6), 'NACHHER (Kandidat 0063)', fill=(90, 255, 90), font=f)
-    dr.text((pad, bar + h + 2),
+    f = font(22)
+    dr.text((pad, 8), 'VORHER (hd/)', fill=(255, 90, 90), font=f)
+    dr.text((pad + w + gap, 8), 'NACHHER (Kandidat 0063)', fill=(90, 255, 90), font=f)
+    dr.text((pad, bar + h + 6),
             'Ausschnitt Dump x=%d..%d y=%d..%d, NEAREST 2x' % (x0, x1, y0, y1),
-            fill=(200, 200, 200), font=font(16))
+            fill=(200, 200, 200), font=font(15))
     canvas.save(out)
     return canvas.size
 
