@@ -1,0 +1,314 @@
+    C++      engines/scumm/actor.o
+    C++      engines/scumm/akos.o
+    C++      engines/scumm/base-costume.o
+    C++      engines/scumm/bomp.o
+    C++      engines/scumm/boxes.o
+    C++      engines/scumm/camera.o
+    C++      engines/scumm/charset.o
+    C++      engines/scumm/charset-fontdata.o
+    C++      engines/scumm/costume.o
+    C++      engines/scumm/cursor.o
+    C++      engines/scumm/debugger.o
+    C++      engines/scumm/dialogs.o
+    C++      engines/scumm/file_engine.o
+    C++      engines/scumm/gfx_gui.o
+    C++      engines/scumm/gfx_mac.o
+    C++      engines/scumm/gfx_nes.o
+    C++      engines/scumm/gfx_towns.o
+    C++      engines/scumm/gfx.o
+../engines/scumm/gfx.cpp: In member function ‘void Scumm::ScummEngine::renderHDComposite()’:
+../engines/scumm/gfx.cpp:3508:53: warning: declaration of ‘vm’ shadows a member of ‘Scumm::ScummEngine’ [-Wshadow]
+ 3508 |                                         const char *vm = getenv("HD_OBJ_TREFFER_MIN");
+      |                                                     ^~
+In file included from ../engines/scumm/actor.h:28,
+                 from ../engines/scumm/gfx.cpp:28:
+../engines/scumm/scumm.h:721:29: note: shadowed declaration is here
+  721 |         VirtualMachineState vm;
+      |                             ^~
+../engines/scumm/gfx.cpp:3542:58: warning: cast from type ‘const void*’ to type ‘uint32*’ {aka ‘unsigned int*’} casts away qualifiers [-Wcast-qual]
+ 3542 |                                         uint32 *srcRow = (uint32 *)hdObjSurfPtr->getBasePtr(0, my - (int)hdY);
+      |                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../engines/scumm/gfx.cpp:3566:50: warning: cast from type ‘const void*’ to type ‘uint32*’ {aka ‘unsigned int*’} casts away qualifiers [-Wcast-qual]
+ 3566 |                                 uint32 *srcRow = (uint32 *)hdObjSurfPtr->getBasePtr(0, my - (int)hdY);
+      |                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../engines/scumm/gfx.cpp:3648:70: warning: cast from type ‘const void*’ to type ‘uint32*’ {aka ‘unsigned int*’} casts away qualifiers [-Wcast-qual]
+ 3648 |                                                         uint32 px = *(uint32*)hdObjSurfPtr->getBasePtr(sx, sy);
+      |                                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../engines/scumm/gfx.cpp:3657:65: warning: cast from type ‘const void*’ to type ‘uint32*’ {aka ‘unsigned int*’} casts away qualifiers [-Wcast-qual]
+ 3657 |                                                 uint32 srcPx = *(uint32*)hdObjSurfPtr->getBasePtr(sx, sy);
+      |                                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../engines/scumm/gfx.cpp:3768:58: warning: cast from type ‘const void*’ to type ‘uint32*’ {aka ‘unsigned int*’} casts away qualifiers [-Wcast-qual]
+ 3768 |                                         uint32 *srcRow = (uint32 *)hdObjSurfPtr->getBasePtr(ox0 - (int)hdX, my - (int)hdY);
+      |                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../engines/scumm/gfx.cpp:3792:50: warning: cast from type ‘const void*’ to type ‘uint32*’ {aka ‘unsigned int*’} casts away qualifiers [-Wcast-qual]
+ 3792 |                                 uint32 *srcRow = (uint32 *)hdObjSurfPtr->getBasePtr(ox0 - (int)hdX, my - (int)hdY);
+      |                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../engines/scumm/gfx.cpp:4087:56: warning: comparison of integer expressions of different signedness: ‘uint’ {aka ‘unsigned int’} and ‘int16’ {aka ‘short int’} [-Wsign-compare]
+ 4087 |                                 for (uint sy2 = 0; sy2 < sz.h; sy2++) {
+      |                                                    ~~~~^~~~~~
+../engines/scumm/gfx.cpp:4089:64: warning: comparison of integer expressions of different signedness: ‘uint’ {aka ‘unsigned int’} and ‘int16’ {aka ‘short int’} [-Wsign-compare]
+ 4089 |                                         for (uint sx2 = 0; sx2 < sz.w; sx2++) {
+      |                                                            ~~~~^~~~~~
+../engines/scumm/gfx.cpp:4096:62: warning: declaration of ‘a’ shadows a previous local [-Wshadow]
+ 4096 |                                                 const uint32 a = (c >> 24) * 55 / 100;
+      |                                                              ^
+../engines/scumm/gfx.cpp:4026:32: note: shadowed declaration is here
+ 4026 |                         Actor *a = entries[ei].actor;
+      |                                ^
+../engines/scumm/gfx.cpp:4315:35: warning: declaration of ‘bgBpp’ shadows a previous local [-Wshadow]
+ 4315 |                         const int bgBpp = _hdBackgroundSurface.format.bytesPerPixel;
+      |                                   ^~~~~
+../engines/scumm/gfx.cpp:2345:13: note: shadowed declaration is here
+ 2345 |         int bgBpp = _hdBackgroundSurface.format.bytesPerPixel;
+      |             ^~~~~
+../engines/scumm/gfx.cpp:4331:50: warning: cast from type ‘const void*’ to type ‘uint32*’ {aka ‘unsigned int*’} casts away qualifiers [-Wcast-qual]
+ 4331 |                                 uint32 *srcRow = (uint32 *)hdCostumeSurf.getBasePtr(0, srcY);
+      |                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../engines/scumm/gfx.cpp:4982:50: warning: cast from type ‘const void*’ to type ‘uint32*’ {aka ‘unsigned int*’} casts away qualifiers [-Wcast-qual]
+ 4982 |                                 uint32 *srcRow = (uint32 *)hdItemSurfPtr->getBasePtr(0, oy);
+      |                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../engines/scumm/gfx.cpp:5073:58: warning: cast from type ‘const void*’ to type ‘uint32*’ {aka ‘unsigned int*’} casts away qualifiers [-Wcast-qual]
+ 5073 |                                         uint32 *srcRow = (uint32 *)hdObjSurfPtr->getBasePtr(0, oy);
+      |                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../engines/scumm/gfx.cpp:5268:84: warning: format ‘%d’ expects a matching ‘int’ argument [-Wformat=]
+ 5268 |                         warning("HD_AUTO_SHOTS: aktiv, bg=%dx%d screen=%dx%d raum=%d",
+      |                                                                                   ~^
+      |                                                                                    |
+      |                                                                                    int
+../engines/scumm/gfx.cpp:2349:36: warning: variable ‘hdT2Sum’ set but not used [-Wunused-but-set-variable]
+ 2349 |         static uint32 hdT1Sum = 0, hdT2Sum = 0, hdFrameN = 0;
+      |                                    ^~~~~~~
+../engines/scumm/gfx.cpp:2350:36: warning: unused variable ‘hdT2Max’ [-Wunused-variable]
+ 2350 |         static uint32 hdT1Max = 0, hdT2Max = 0;
+      |                                    ^~~~~~~
+../engines/scumm/gfx.cpp: In member function ‘void Scumm::ScummEngine::hdDumpSDComposite()’:
+../engines/scumm/gfx.cpp:5954:21: warning: declaration of ‘vs’ shadows a previous local [-Wshadow]
+ 5954 |         VirtScreen &vs = _virtscr[kMainVirtScreen];
+      |                     ^~
+../engines/scumm/gfx.cpp:5837:17: note: shadowed declaration is here
+ 5837 |     VirtScreen *vs = &_virtscr[kMainVirtScreen];
+      |                 ^~
+../engines/scumm/gfx.cpp:5955:13: warning: declaration of ‘visW’ shadows a previous local [-Wshadow]
+ 5955 |         int visW = vs.w;
+      |             ^~~~
+../engines/scumm/gfx.cpp:5845:9: note: shadowed declaration is here
+ 5845 |     int visW = _screenWidth;
+      |         ^~~~
+../engines/scumm/gfx.cpp:5956:13: warning: declaration of ‘visH’ shadows a previous local [-Wshadow]
+ 5956 |         int visH = vs.h;
+      |             ^~~~
+../engines/scumm/gfx.cpp:5846:9: note: shadowed declaration is here
+ 5846 |     int visH = _screenHeight;
+      |         ^~~~
+    C++      engines/scumm/hd_asset_manager.o
+    C++      engines/scumm/hd_costume_manager.o
+In file included from ../engines/scumm/hd_costume_manager.cpp:24:
+../engines/scumm/hd_batch_decode.h: In function ‘bool Scumm::hdDecodeOne(const Common::String&, Graphics::Surface&)’:
+../engines/scumm/hd_batch_decode.h:49:17: warning: possible problem detected in invocation of ‘operator delete’ [-Wdelete-incomplete]
+   49 |                 delete stream;
+      |                 ^~~~~~~~~~~~~
+../engines/scumm/hd_batch_decode.h:43:37: warning: ‘stream’ has incomplete type
+   43 |         Common::SeekableReadStream *stream = fileNode.createReadStream();
+      |                                     ^~~~~~
+In file included from ../common/fs.h:26,
+                 from ../engines/scumm/hd_batch_decode.h:16:
+../common/archive.h:48:7: note: forward declaration of ‘class Common::SeekableReadStream’
+   48 | class SeekableReadStream;
+      |       ^~~~~~~~~~~~~~~~~~
+../engines/scumm/hd_batch_decode.h:49:17: note: neither the destructor nor the class-specific ‘operator delete’ will be called, even if they are declared when the class is defined
+   49 |                 delete stream;
+      |                 ^~~~~~~~~~~~~
+../engines/scumm/hd_batch_decode.h:52:9: warning: possible problem detected in invocation of ‘operator delete’ [-Wdelete-incomplete]
+   52 |         delete stream;
+      |         ^~~~~~~~~~~~~
+../engines/scumm/hd_batch_decode.h:43:37: warning: ‘stream’ has incomplete type
+   43 |         Common::SeekableReadStream *stream = fileNode.createReadStream();
+      |                                     ^~~~~~
+../common/archive.h:48:7: note: forward declaration of ‘class Common::SeekableReadStream’
+   48 | class SeekableReadStream;
+      |       ^~~~~~~~~~~~~~~~~~
+../engines/scumm/hd_batch_decode.h:52:9: note: neither the destructor nor the class-specific ‘operator delete’ will be called, even if they are declared when the class is defined
+   52 |         delete stream;
+      |         ^~~~~~~~~~~~~
+../engines/scumm/hd_batch_decode.h: At global scope:
+../engines/scumm/hd_batch_decode.h:92:13: warning: ‘void Scumm::hdDecodeBatch(Common::Array<HdDecodeJob>&, int)’ defined but not used [-Wunused-function]
+   92 | static void hdDecodeBatch(Common::Array<HdDecodeJob> &jobs, int maxThreads = 4) {
+      |             ^~~~~~~~~~~~~
+    C++      engines/scumm/hd_font_manager.o
+../engines/scumm/hd_font_manager.cpp: In member function ‘bool Scumm::HdFontManager::drawChar(int, int, Graphics::Surface&, int, int, byte, byte, byte)’:
+../engines/scumm/hd_font_manager.cpp:224:37: warning: cast from type ‘const void*’ to type ‘uint32*’ {aka ‘unsigned int*’} casts away qualifiers [-Wcast-qual]
+  224 |                         uint32 p = *(uint32 *)src.getBasePtr(srcX + sx, srcY + sy);
+      |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../engines/scumm/hd_font_manager.cpp:260:45: warning: cast from type ‘const void*’ to type ‘uint32*’ {aka ‘unsigned int*’} casts away qualifiers [-Wcast-qual]
+  260 |                                 uint32 p = *(uint32 *)src.getBasePtr(srcX + minX + sx, srcY + sy);
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    C++      engines/scumm/hd_object_manager.o
+In file included from ../engines/scumm/hd_object_manager.cpp:24:
+../engines/scumm/hd_batch_decode.h: In function ‘bool Scumm::hdDecodeOne(const Common::String&, Graphics::Surface&)’:
+../engines/scumm/hd_batch_decode.h:49:17: warning: possible problem detected in invocation of ‘operator delete’ [-Wdelete-incomplete]
+   49 |                 delete stream;
+      |                 ^~~~~~~~~~~~~
+../engines/scumm/hd_batch_decode.h:43:37: warning: ‘stream’ has incomplete type
+   43 |         Common::SeekableReadStream *stream = fileNode.createReadStream();
+      |                                     ^~~~~~
+In file included from ../common/fs.h:26,
+                 from ../engines/scumm/hd_batch_decode.h:16:
+../common/archive.h:48:7: note: forward declaration of ‘class Common::SeekableReadStream’
+   48 | class SeekableReadStream;
+      |       ^~~~~~~~~~~~~~~~~~
+../engines/scumm/hd_batch_decode.h:49:17: note: neither the destructor nor the class-specific ‘operator delete’ will be called, even if they are declared when the class is defined
+   49 |                 delete stream;
+      |                 ^~~~~~~~~~~~~
+../engines/scumm/hd_batch_decode.h:52:9: warning: possible problem detected in invocation of ‘operator delete’ [-Wdelete-incomplete]
+   52 |         delete stream;
+      |         ^~~~~~~~~~~~~
+../engines/scumm/hd_batch_decode.h:43:37: warning: ‘stream’ has incomplete type
+   43 |         Common::SeekableReadStream *stream = fileNode.createReadStream();
+      |                                     ^~~~~~
+../common/archive.h:48:7: note: forward declaration of ‘class Common::SeekableReadStream’
+   48 | class SeekableReadStream;
+      |       ^~~~~~~~~~~~~~~~~~
+../engines/scumm/hd_batch_decode.h:52:9: note: neither the destructor nor the class-specific ‘operator delete’ will be called, even if they are declared when the class is defined
+   52 |         delete stream;
+      |         ^~~~~~~~~~~~~
+../engines/scumm/hd_object_manager.cpp: In member function ‘bool Scumm::HdObjectManager::init(const Common::String&)’:
+../engines/scumm/hd_object_manager.cpp:188:43: warning: unused variable ‘entry’ [-Wunused-variable]
+  188 |                 const Common::JSONObject &entry = entryVal->asObject();
+      |                                           ^~~~~
+    C++      engines/scumm/he/mixer_he.o
+    C++      engines/scumm/he/resource_he.o
+    C++      engines/scumm/he/script_v60he.o
+    C++      engines/scumm/he/script_v70he.o
+    C++      engines/scumm/he/sound_he.o
+    C++      engines/scumm/help.o
+    C++      engines/scumm/imuse/imuse.o
+    C++      engines/scumm/imuse/imuse_part.o
+    C++      engines/scumm/imuse/imuse_player.o
+    C++      engines/scumm/imuse/instrument.o
+    C++      engines/scumm/imuse/drivers/macintosh.o
+    C++      engines/scumm/input.o
+    C++      engines/scumm/macgui/macgui.o
+    C++      engines/scumm/macgui/macgui_dialogwindow.o
+    C++      engines/scumm/macgui/macgui_impl.o
+    C++      engines/scumm/macgui/macgui_indy3.o
+    C++      engines/scumm/macgui/macgui_loom.o
+    C++      engines/scumm/macgui/macgui_strings.o
+    C++      engines/scumm/macgui/macgui_v5.o
+    C++      engines/scumm/macgui/macgui_v6.o
+    C++      engines/scumm/metaengine.o
+    C++      engines/scumm/object.o
+    C++      engines/scumm/palette.o
+    C++      engines/scumm/playback.o
+    C++      engines/scumm/players/player_ad.o
+    C++      engines/scumm/players/player_apple2.o
+    C++      engines/scumm/players/player_he.o
+    C++      engines/scumm/players/player_mac_indy3.o
+    C++      engines/scumm/players/player_mac_loom_monkey.o
+    C++      engines/scumm/players/player_mac_new.o
+    C++      engines/scumm/players/player_mod.o
+    C++      engines/scumm/players/player_nes.o
+    C++      engines/scumm/players/player_sid.o
+    C++      engines/scumm/players/player_towns.o
+    C++      engines/scumm/players/player_v1.o
+    C++      engines/scumm/players/player_v2.o
+    C++      engines/scumm/players/player_v2a.o
+    C++      engines/scumm/players/player_v2base.o
+    C++      engines/scumm/players/player_v2cms.o
+    C++      engines/scumm/players/player_v3a.o
+    C++      engines/scumm/players/player_v4a.o
+    C++      engines/scumm/resource_v2.o
+    C++      engines/scumm/resource_v3.o
+    C++      engines/scumm/resource_v4.o
+    C++      engines/scumm/resource.o
+    C++      engines/scumm/room.o
+    C++      engines/scumm/saveload.o
+    C++      engines/scumm/script_v0.o
+    C++      engines/scumm/script_v2.o
+    C++      engines/scumm/script_v3.o
+    C++      engines/scumm/script_v4.o
+    C++      engines/scumm/script_v5.o
+    C++      engines/scumm/script_v6.o
+    C++      engines/scumm/script.o
+    C++      engines/scumm/scumm.o
+../engines/scumm/scumm.cpp: In member function ‘void Scumm::ScummEngine::jevPollFifoVideo()’:
+../engines/scumm/scumm.cpp:3202:45: warning: array subscript has type ‘char’ [-Wchar-subscripts]
+ 3202 |                                 _keyDownMap[*jp] = true;
+      |                                             ^~~
+../engines/scumm/scumm.cpp: In member function ‘virtual void Scumm::ScummEngine::scummLoop(int)’:
+../engines/scumm/scumm.cpp:3371:27: warning: unused variable ‘spielzeit’ [-Wunused-variable]
+ 3371 |                 const int spielzeit = (VAR_TIMER_TOTAL != 0xFF) ? (int)VAR(VAR_TIMER_TOTAL) : frames * 10;
+      |                           ^~~~~~~~~
+../engines/scumm/scumm.cpp:3667:53: warning: declaration of ‘jn’ shadows a previous local [-Wshadow]
+ 3667 |                                                 int jn = jevInt(jp), jval = jevInt(jp);
+      |                                                     ^~
+../engines/scumm/scumm.cpp:3529:33: note: shadowed declaration is here
+ 3529 |                         ssize_t jn = read(jevFifoFd, jevFifoBuf + jevFifoLen, sizeof(jevFifoBuf) - jevFifoLen - 1);
+      |                                 ^~
+    C++      engines/scumm/sound.o
+../engines/scumm/sound.cpp: In member function ‘void Scumm::Sound::startTalkSound(uint32, uint32, int, Audio::SoundHandle*)’:
+../engines/scumm/sound.cpp:479:13: warning: unused variable ‘size’ [-Wunused-variable]
+  479 |         int size = 0;
+      |             ^~~~
+    C++      engines/scumm/soundcd.o
+    C++      engines/scumm/soundse.o
+    C++      engines/scumm/string.o
+    C++      engines/scumm/usage_bits.o
+    C++      engines/scumm/vars.o
+    C++      engines/scumm/verbs.o
+../engines/scumm/verbs.cpp: In member function ‘void Scumm::ScummEngine::drawVerbBitmap(int, int, int)’:
+../engines/scumm/verbs.cpp:1255:29: warning: unused variable ‘state’ [-Wunused-variable]
+ 1255 |                         int state = 0;
+      |                             ^~~~~
+    C++      engines/scumm/nut_renderer.o
+    C++      engines/scumm/string_v7.o
+    C++      engines/scumm/script_v8.o
+    C++      engines/scumm/imuse_digi/dimuse_bndmgr.o
+    C++      engines/scumm/imuse_digi/dimuse_sndmgr.o
+../engines/scumm/imuse_digi/dimuse_sndmgr.cpp: In constructor ‘Scumm::ImuseDigiSndMgr::ImuseDigiSndMgr(Scumm::ScummEngine*)’:
+../engines/scumm/imuse_digi/dimuse_sndmgr.cpp:46:23: warning: ‘void* memset(void*, int, size_t)’ clearing an object of non-trivial type ‘struct Scumm::ImuseDigiSndMgr::SoundDesc’; use assignment or value-initialization instead [-Wclass-memaccess]
+   46 |                 memset(&_sounds[l], 0, sizeof(SoundDesc));
+      |                 ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from ../engines/scumm/imuse_digi/dimuse_sndmgr.cpp:40:
+../engines/scumm/imuse_digi/dimuse_sndmgr.h:56:16: note: ‘struct Scumm::ImuseDigiSndMgr::SoundDesc’ declared here
+   56 |         struct SoundDesc {
+      |                ^~~~~~~~~
+../engines/scumm/imuse_digi/dimuse_sndmgr.cpp: In member function ‘void Scumm::ImuseDigiSndMgr::closeSound(SoundDesc*)’:
+../engines/scumm/imuse_digi/dimuse_sndmgr.cpp:234:15: warning: ‘void* memset(void*, int, size_t)’ clearing an object of non-trivial type ‘struct Scumm::ImuseDigiSndMgr::SoundDesc’; use assignment or value-initialization instead [-Wclass-memaccess]
+  234 |         memset(soundDesc, 0, sizeof(SoundDesc));
+      |         ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../engines/scumm/imuse_digi/dimuse_sndmgr.h:56:16: note: ‘struct Scumm::ImuseDigiSndMgr::SoundDesc’ declared here
+   56 |         struct SoundDesc {
+      |                ^~~~~~~~~
+../engines/scumm/imuse_digi/dimuse_sndmgr.cpp: In member function ‘void Scumm::ImuseDigiSndMgr::closeSoundById(int)’:
+../engines/scumm/imuse_digi/dimuse_sndmgr.cpp:285:23: warning: ‘void* memset(void*, int, size_t)’ clearing an object of non-trivial type ‘struct Scumm::ImuseDigiSndMgr::SoundDesc’; use assignment or value-initialization instead [-Wclass-memaccess]
+  285 |                 memset(soundDesc, 0, sizeof(SoundDesc));
+      |                 ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../engines/scumm/imuse_digi/dimuse_sndmgr.h:56:16: note: ‘struct Scumm::ImuseDigiSndMgr::SoundDesc’ declared here
+   56 |         struct SoundDesc {
+      |                ^~~~~~~~~
+    C++      engines/scumm/imuse_digi/dimuse_engine.o
+    C++      engines/scumm/imuse_digi/dimuse_cmds.o
+    C++      engines/scumm/imuse_digi/dimuse_dispatch.o
+    C++      engines/scumm/imuse_digi/dimuse_fades.o
+    C++      engines/scumm/imuse_digi/dimuse_files.o
+    C++      engines/scumm/imuse_digi/dimuse_groups.o
+    C++      engines/scumm/imuse_digi/dimuse_internalmixer.o
+    C++      engines/scumm/imuse_digi/dimuse_scripts.o
+    C++      engines/scumm/imuse_digi/dimuse_streamer.o
+    C++      engines/scumm/imuse_digi/dimuse_tracks.o
+    C++      engines/scumm/imuse_digi/dimuse_triggers.o
+    C++      engines/scumm/imuse_digi/dimuse_utils.o
+    C++      engines/scumm/imuse_digi/dimuse_wave.o
+    C++      engines/scumm/imuse_digi/dimuse_waveout.o
+    C++      engines/scumm/insane/insane.o
+    C++      engines/scumm/insane/insane_ben.o
+    C++      engines/scumm/insane/insane_enemy.o
+    C++      engines/scumm/insane/insane_scenes.o
+    C++      engines/scumm/insane/insane_iact.o
+    C++      engines/scumm/smush/smush_player.o
+    AR       engines/scumm/libscumm.a
+    RANLIB   engines/scumm/libscumm.a
+    C++      base/version.o
+    AR       base/libbase.a
+    RANLIB   base/libbase.a
+    LINK     scummvm
