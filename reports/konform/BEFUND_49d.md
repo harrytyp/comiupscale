@@ -15,12 +15,12 @@ Das Fadenkreuz im Spiel ist der Systemcursor **Objekt 105 "system-cursor-icon"**
 - Der rote Zustand ist am HD-Asset belegt: `_0001.png` hat als Grundfarbe
   `(255,18,0)` neben Schwarz, `_0000.png` dagegen Weiss `(255,255,255)` neben
   Schwarz.
-- Die Rohdaten des #49-Laufs zeigen dieselben zwei Staende als
-  `reports/konform/issue49/cursor_raw/cursor_000001_d44230a2.bmp` (CURSORBLIT 1,
+- Die Rohdaten belegen dieselben zwei Staende als
+  `reports/konform/issue35/cursor_000001_d44230a2.bmp` (CURSORBLIT 1,
   hash `d44230a2`) und `cursor_000002_77a0f246.bmp` (CURSORBLIT 2, hash
   `77a0f246`), je 80x56.
 - Gezeichnet wird der SD-Rueckfall im Spiel in `hdDrawCursorInto`
-  (`scummvm/fork/engines/scumm/gfx.cpp:1528`, Einsetzen ab `gfx.cpp:5034`).
+  (`scummvm/fork/engines/scumm/gfx.cpp:1520`, Einsetzen ab `gfx.cpp:5035`).
 - Das in der Aufgabe genannte `0003_bullseye-icon_0000.png` ist **Objekt 152**
   (`hd/object_map.json:263`), also nicht der Cursor, sondern nur die
   Stil-/Groessenreferenz fuer Leinwand und deckende bbox.
