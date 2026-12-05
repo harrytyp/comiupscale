@@ -54,4 +54,34 @@ und der Anteil Alpha>0 / dazwischen sind wie in BEFUND_51.
 
 ## 3. Engine-Lauf und Messung
 
-_(wird nach dem Lauf ergaenzt)_
+Grundlage: zwei bereits gelaufene Raum-13-Dumps derselben Lane mit identischer
+Kostuemfolge (`HD_DUMP_SEQ=1`, je 134 `h*.ppm` + 134 `r*.ppm`). Vorher-Baum
+`.variants/dumps_vorher` (Produktion), Nachher-Baum `.variants/dumps_nachher_b`
+(Symlink-Farm, in der nur die 84 Dateien `LFLF_0013_AKOS_0063_aframe_*.png`
+Kandidat B sind). `frames.txt` und `cam.txt` sind in beiden Laeufen zeilengleich
+(134/134, selbst verglichen), der Unterschied kommt also aus dem Asset-RGB.
+
+`python3 reports/konform/issue51/kandidatenpack_b/measure_engine_b.py`
+-> `messung_engine_b.json`.
+
+| Flaeche | Luma-Mittel V -> N | Luma-Std V -> N | mittlerer Framesprung V -> N | weiss V -> N | diff>25 |
+|---|---:|---:|---:|---:|---:|
+| Nebel (608,455)-(736,591) | 117,4 -> 73,1 | 6,71 -> 5,76 | 4,77 -> 4,16 | 2,75 % -> 0,87 % | 59,18 % |
+| Schiffe rechts (992,336)-(1184,440) | 90,1 -> 89,1 | 0,29 -> 0,88 | 0,24 -> **1,08** | 0,018 % -> 0,005 % | 2,23 % |
+| Unten links (384,616)-(608,896) | 79,1 -> 78,1 | 0,31 -> 0,32 | 0,11 -> 0,21 | 0,074 % -> 0,045 % | 1,40 % |
+| Ganzbild | - | - | - | - | 3,84 % (max. 4,77 %, h00003) |
+
+**Urteil (ehrlich):** Kandidat B ist **kein Fix**. Er laesst zwar jedes deckende
+Pixel unveraendert, macht aber den Nebel deutlich dunkler (Luma 117,4 -> 73,1,
+weiss 2,75 -> 0,87 %), weil alle low-Alpha-Pixel jetzt RGB 0 tragen statt Weiss:
+aus dem weissen Schleier wird ein dunkler Rand. Das Flickern im Nebelkern sinkt
+leicht (4,77 -> 4,16), dafuer entstehen an den gesunkenen Schiffen rechts
+periodische Spruenge von 2,6 Luma (Frames 66/82/130, vorher 0,24 mittlerer
+Sprung), und unten links verdoppelt sich der mittlere Framesprung (0,11 -> 0,21).
+Damit ist auch die letzte offene Variante "deckende Pixel unangetastet" gemessen:
+die Farbkontamination ist nicht die Ursache des Flickerns. Kandidat A entfernt
+das Weiss sauberer (weiss 0,00 %), hellt aber die deckenden Pixel auf; B dunkelt
+ab und erzeugt neue Spruenge. Das Produktionspack `hd/` bleibt unveraendert.
+
+Grenzen: ein Lauf, ein Raum, ein Spielstand; die Flaeche "Schiffe rechts" ist
+eine Naeherung aus der Blob-Analyse des HD-Hintergrunds (siehe BEFUND_51 §8.1).

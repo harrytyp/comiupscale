@@ -1,0 +1,41 @@
+{
+ "frames": 134,
+ "frames_txt_equal": true,
+ "cam_txt_equal": true,
+ "whole_diff25_mean_pct": 3.842541443174751,
+ "whole_diff25_max_pct": 4.77392578125,
+ "whole_diff25_argmax": 3,
+ "fog": {
+  "luma_mean_vor": 117.35,
+  "luma_mean_nach": 73.13,
+  "luma_std_vor": 6.71,
+  "luma_std_nach": 5.76,
+  "luma_step_vor": 4.77,
+  "luma_step_nach": 4.16,
+  "white_pct_vor": 2.753,
+  "white_pct_nach": 0.873,
+  "diff25_pct": 59.18
+ },
+ "right_ships": {
+  "luma_mean_vor": 90.08,
+  "luma_mean_nach": 89.08,
+  "luma_std_vor": 0.29,
+  "luma_std_nach": 0.88,
+  "luma_step_vor": 0.24,
+  "luma_step_nach": 1.08,
+  "white_pct_vor": 0.018,
+  "white_pct_nach": 0.005,
+  "diff25_pct": 2.23
+ },
+ "bottomleft": {
+  "luma_mean_vor": 79.06,
+  "luma_mean_nach": 78.12,
+  "luma_std_vor": 0.31,
+  "luma_std_nach": 0.32,
+  "luma_step_vor": 0.11,
+  "luma_step_nach": 0.21,
+  "white_pct_vor": 0.074,
+  "white_pct_nach": 0.045,
+  "diff25_pct": 1.4
+ }
+}
