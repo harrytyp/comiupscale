@@ -19,6 +19,9 @@
  *
  */
 
+#define FORBIDDEN_SYMBOL_ALLOW_ALL
+#include <stdlib.h>
+
 #include "scumm/actor.h"
 #include "scumm/charset.h"
 #include "scumm/he/intern_he.h"
@@ -588,8 +591,16 @@ void ScummEngine::checkExecVerbs() {
 	int i, over;
 	VerbSlot *vs;
 
-	if (_userPut <= 0 || _mouseAndKeyboardStat == 0)
+	if (getenv("HD_TRACE_INVKEY"))
+		hdPrintf("INVKEY exec entry mks=%d userPut=%d room=%d ver=%d",
+			_mouseAndKeyboardStat, _userPut, _currentRoom, _game.version);
+
+	if (_userPut <= 0 || _mouseAndKeyboardStat == 0) {
+		if (getenv("HD_TRACE_INVKEY"))
+			hdPrintf("INVKEY exec skip reason=userPutOrMks userPut=%d mks=%d room=%d",
+				_userPut, _mouseAndKeyboardStat, _currentRoom);
 		return;
+	}
 
 	if (_mouseAndKeyboardStat < MBS_MAX_KEY) {
 		bool ignoreVerbKeys = false;
@@ -662,6 +673,11 @@ void ScummEngine::checkExecVerbs() {
 		}
 
 		// Generic keyboard input
+		if (getenv("HD_TRACE_INVKEY")) {
+			const int hdVerbScript = (VAR_VERB_SCRIPT == 0xFF) ? -1 : VAR(VAR_VERB_SCRIPT);
+			hdPrintf("INVKEY input area=%d val=%d mode=1 script=%d room=%d path=key",
+				kKeyClickArea, _mouseAndKeyboardStat, hdVerbScript, _currentRoom);
+		}
 		runInputScript(kKeyClickArea, _mouseAndKeyboardStat, 1);
 	} else if (_mouseAndKeyboardStat & MBS_MOUSE_MASK) {
 		const byte code = (_game.version > 3) ? (_mouseAndKeyboardStat & MBS_LEFT_CLICK ? 1 : 2) : 0;
@@ -675,8 +691,12 @@ void ScummEngine::checkExecVerbs() {
 
 		VirtScreen *zone = findVirtScreen(_mouse.y);
 		// Fixes bug #2773: "MANIACNES: Crash on click in speechtext-area"
-		if (!zone)
+		if (!zone) {
+			if (getenv("HD_TRACE_INVKEY"))
+				hdPrintf("INVKEY exec skip reason=noZone mks=%d x=%d y=%d room=%d",
+					_mouseAndKeyboardStat, _mouse.x, _mouse.y, _currentRoom);
 			return;
+		}
 
 		if (_macGui && _macGui->isVerbGuiActive() && zone->number == kVerbVirtScreen)
 			return;
@@ -684,10 +704,21 @@ void ScummEngine::checkExecVerbs() {
 		over = findVerbAtPos(_mouse.x, _mouse.y);
 		if (over != 0) {
 			// Verb was clicked
+			if (getenv("HD_TRACE_INVKEY")) {
+				const int hdVerbScript = (VAR_VERB_SCRIPT == 0xFF) ? -1 : VAR(VAR_VERB_SCRIPT);
+				hdPrintf("INVKEY input area=%d val=%d mode=%d script=%d room=%d path=mouseVerb zone=%d over=%d",
+					kVerbClickArea, _verbs[over].verbid, code, hdVerbScript, _currentRoom, zone->number, over);
+			}
 			runInputScript(kVerbClickArea, _verbs[over].verbid, code);
 		} else {
 			// Scene was clicked
-			runInputScript((zone->number == kMainVirtScreen) ? kSceneClickArea : kVerbClickArea, 0, code);
+			const int hdArea = (zone->number == kMainVirtScreen) ? kSceneClickArea : kVerbClickArea;
+			if (getenv("HD_TRACE_INVKEY")) {
+				const int hdVerbScript = (VAR_VERB_SCRIPT == 0xFF) ? -1 : VAR(VAR_VERB_SCRIPT);
+				hdPrintf("INVKEY input area=%d val=0 mode=%d script=%d room=%d path=mouseScene zone=%d x=%d y=%d",
+					hdArea, code, hdVerbScript, _currentRoom, zone->number, _mouse.x, _mouse.y);
+			}
+			runInputScript(hdArea, 0, code);
 		}
 	}
 }
@@ -746,8 +777,12 @@ void ScummEngine_v2::checkExecVerbs() {
 
 		if (object != -1) {
 			object = findInventory(_scummVars[VAR_EGO], object + 1 + _inventoryOffset);
-			if (object > 0)
+			if (object > 0) {
+				if (getenv("HD_TRACE_INVKEY"))
+					hdPrintf("INVKEY input area=%d val=%d mode=0 script=4 room=%d path=v2keyInventory",
+						kInventoryClickArea, object, _currentRoom);
 				runInputScript(kInventoryClickArea, object, 0);
+			}
 			return;
 		}
 
@@ -768,8 +803,12 @@ void ScummEngine_v2::checkExecVerbs() {
 		} else if (zone->number == kVerbVirtScreen && _mouse.y >= zone->topline + inventoryArea) {
 			// Click into V2 inventory
 			int object = checkV2Inventory(_mouse.x, _mouse.y);
-			if (object > 0)
+			if (object > 0) {
+				if (getenv("HD_TRACE_INVKEY"))
+					hdPrintf("INVKEY input area=%d val=%d mode=0 script=4 room=%d path=v2clickInventory",
+						kInventoryClickArea, object, _currentRoom);
 				runInputScript(kInventoryClickArea, object, 0);
+			}
 		} else {
 			over = findVerbAtPos(_mouse.x, _mouse.y);
 			if (over != 0) {
