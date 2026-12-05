@@ -11,6 +11,25 @@ python3 reports/konform/issue51i/measure_stages.py
 /opt/data/local/comi-hd-repo/venv/bin/python reports/konform/issue51i/build_candidate.py
 ```
 
+Die grossen Zwischen-PNGs (Upscales) sind bewusst nicht committet; die kleinen
+SD-Rohbilder (`work/sd_67.png`, `work/sd_67_nomask.png`, analog 57) und die
+Manifeste schon. Reproduktion der Stufen:
+
+```
+V=/opt/data/local/comi-hd-repo/.venv-upscale/bin/python
+M=/opt/data/local/comi-hd-repo/models
+for c in 67 57; do
+  COMI_MODELS_DIR=$M COMI_UPSCALE_DEVICE=cpu $V scripts/upscale_esrgan.py \
+    --input reports/konform/issue51i/work/sd_$c.png \
+    --output reports/konform/issue51i/work/up$c.png \
+    --manifest reports/konform/issue51i/work/manifest$c.json
+  COMI_MODELS_DIR=$M COMI_UPSCALE_DEVICE=cpu $V scripts/upscale_esrgan.py \
+    --input reports/konform/issue51i/work/sd_${c}_nomask.png \
+    --output reports/konform/issue51i/work/up${c}_nomask.png \
+    --manifest reports/konform/issue51i/work/manifest${c}_nomask.json
+done
+```
+
 ## 0. Antwort in einem Satz
 
 **Der RealESRGAN-Upscale-Schritt, ausgefuehrt auf einem SD-Bild ohne erkannte
@@ -100,7 +119,7 @@ Das Produktionspack `hd/` wurde nicht beschrieben. Der Kandidat liegt nur unter
 
 1. Kandidatenpack im Engine-Lauf (Raum 13, Cel 67/57) gegen Produktion messen:
    Erwartung: HD-Fenster faellt um ~25 Luma auf das 8-Bit-Niveau; keine weissen
-   Hintergrundsaetune mehr.
+   Hintergrundsaetume mehr.
 2. Fuer alle 84 Frames `0063` denselben Weg gehen (maskenbewusster Upscale der
    frischen SD-Extraktion, Produktions-Alpha beibehalten), erst danach ggf. die
    uebrigen grossen Kostueme pruefen. Die 8-Bit-Extraktion ist die Wahrheit.
