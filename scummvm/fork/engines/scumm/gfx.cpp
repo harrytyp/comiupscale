@@ -3371,40 +3371,51 @@ int step2_fgPixels = 0;
 			// ── VERIFY Block (debug-only) ──────────────────────────
 			// In-memory pixel verification: is the loaded texture HD, right size,
 			// and positioned correctly? Uses three checks instead of vision models.
+			// Kostet je gezeichnetem Objekt eine volle Farbzaehlung (ca. 5000 Proben
+			// in eine HashMap), Namensabfrage und 20 Zufallsvergleiche. Deshalb nur
+			// auf Anforderung: HD_VERIFY_OBJECTS=1. Einmal gelesen, damit der
+			// Normalfall keine getenv-Abfrage je Objekt zahlt.
 			{
-				const char *vname = _hdObjectManager->getObjectName(od.obj_nr).c_str();
-				int srcW = (int)hdObjSurfPtr->w, srcH = (int)hdObjSurfPtr->h;
-				int expW = od.width * _hdScale, expH = od.height * _hdScale;
-
-				// 1. SIZE: does texture size match expected (±4px tolerance)?
-				bool sizeOK = (abs(srcW - expW) <= 4 && abs(srcH - expH) <= 4);
-
-				// 2. IS_HD: unique color count → >256 colors = real HD texture
-				Common::HashMap<uint32, bool> seen;
-				int step = MAX(1, (srcW * srcH) / 5000);
-				for (int sy = 0; sy < srcH; sy += step)
-					for (int sx = 0; sx < srcW; sx += step) {
-						uint32 px = *(uint32*)hdObjSurfPtr->getBasePtr(sx, sy);
-						if (((px >> 24) & 0xFF) >= 128) seen.setVal(px & 0x00FFFFFF, true);
-					}
-				bool isHD = seen.size() > 256;
-
-				// 3. POSITION: sample opaque source pixels, check they landed in composite
-				int matches = 0, checks = 0;
-				for (int i = 0; i < 40 && checks < 20; i++) {
-					int sx = _rnd.getRandomNumber(srcW - 1), sy = _rnd.getRandomNumber(srcH - 1);
-					uint32 srcPx = *(uint32*)hdObjSurfPtr->getBasePtr(sx, sy);
-					if (((srcPx >> 24) & 0xFF) < 128) continue;
-					int dx = (int)hdX + sx, dy = (int)hdY + sy;
-					if (dx < 0 || dx >= hdW || dy < 0 || dy >= hdH) { checks++; continue; }
-					uint32 cmpPx = *(uint32*)_hdComposite.getBasePtr(dx, dy);
-					if ((srcPx & 0x00FFFFFF) == (cmpPx & 0x00FFFFFF)) matches++;
-					checks++;
+				static int hdVerifyObjects = -1;
+				if (hdVerifyObjects < 0) {
+					const char *v = getenv("HD_VERIFY_OBJECTS");
+					hdVerifyObjects = (v && *v) ? atoi(v) : 0;
 				}
-				bool posOK = (matches > 0);
+				if (hdVerifyObjects) {
+					const char *vname = _hdObjectManager->getObjectName(od.obj_nr).c_str();
+					int srcW = (int)hdObjSurfPtr->w, srcH = (int)hdObjSurfPtr->h;
+					int expW = od.width * _hdScale, expH = od.height * _hdScale;
 
-				hdPrintf("VERIFY obj=%d(%s) src=%dx%d exp=%dx%d sizeOK=%d isHD=%d colors=%d posOK=%d matches=%d/%d",
-					od.obj_nr, vname, srcW, srcH, expW, expH, sizeOK, isHD, (int)seen.size(), posOK, matches, checks);
+					// 1. SIZE: does texture size match expected (±4px tolerance)?
+					bool sizeOK = (abs(srcW - expW) <= 4 && abs(srcH - expH) <= 4);
+
+					// 2. IS_HD: unique color count → >256 colors = real HD texture
+					Common::HashMap<uint32, bool> seen;
+					int step = MAX(1, (srcW * srcH) / 5000);
+					for (int sy = 0; sy < srcH; sy += step)
+						for (int sx = 0; sx < srcW; sx += step) {
+							uint32 px = *(uint32*)hdObjSurfPtr->getBasePtr(sx, sy);
+							if (((px >> 24) & 0xFF) >= 128) seen.setVal(px & 0x00FFFFFF, true);
+						}
+					bool isHD = seen.size() > 256;
+
+					// 3. POSITION: sample opaque source pixels, check they landed in composite
+					int matches = 0, checks = 0;
+					for (int i = 0; i < 40 && checks < 20; i++) {
+						int sx = _rnd.getRandomNumber(srcW - 1), sy = _rnd.getRandomNumber(srcH - 1);
+						uint32 srcPx = *(uint32*)hdObjSurfPtr->getBasePtr(sx, sy);
+						if (((srcPx >> 24) & 0xFF) < 128) continue;
+						int dx = (int)hdX + sx, dy = (int)hdY + sy;
+						if (dx < 0 || dx >= hdW || dy < 0 || dy >= hdH) { checks++; continue; }
+						uint32 cmpPx = *(uint32*)_hdComposite.getBasePtr(dx, dy);
+						if ((srcPx & 0x00FFFFFF) == (cmpPx & 0x00FFFFFF)) matches++;
+						checks++;
+					}
+					bool posOK = (matches > 0);
+
+					hdPrintf("VERIFY obj=%d(%s) src=%dx%d exp=%dx%d sizeOK=%d isHD=%d colors=%d posOK=%d matches=%d/%d",
+						od.obj_nr, vname, srcW, srcH, expW, expH, sizeOK, isHD, (int)seen.size(), posOK, matches, checks);
+				}
 			}
 #endif
 
