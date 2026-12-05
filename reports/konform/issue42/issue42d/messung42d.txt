@@ -1,0 +1,17 @@
+Messung Issue #42d, 640x480 Graustufen, LANCZOS
+corrupted = Melder-Screenshot fe777177; expected = Melder-Screenshot 3b3b8f82
+r00018 = letzter 8-Bit-Frame des F1-Laufs (Buchmenue, Optionen-Seite)
+
+corrupted vs expected:   NCC -0.1819  MAD 76.50  Grad-NCC -0.0086
+corrupted vs 0092 bg:    NCC -0.2429  MAD 81.36
+corrupted vs r00018:     NCC -0.1862  MAD 77.74
+expected  vs r00018:     NCC 0.7720  MAD 11.98
+expected  vs 0092 bg:    NCC 0.6915  MAD 14.58
+
+Mittelwerte RGB:
+  corrupted: [128.3  65.7  30.7]
+  expected: [192.2 132.   44.7]
+
+Repro F1-Lauf: 19 Frame-Paare (r00000..r00018); alle r-Frames NCC vs expected 0.77..0.80,
+NCC vs corrupted -0.19. Der FIFO-Klick (476,164) auf den ersten Table-of-Contents-Eintrag
+hat die Optionen-Seite nicht verlassen; die Vorschau-Seite wurde nicht aufgenommen.
