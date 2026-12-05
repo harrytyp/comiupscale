@@ -1,0 +1,25 @@
+{
+  "issue": 32,
+  "title": "Odd graphical issue auf frischem Setup: Schwert-Cursor im Schwierigkeitsbildschirm bleibt 8-Bit (Raum 87)",
+  "room": 87,
+  "stand": "fix/lane-c32 auf origin/main 88d4354b; Binary ueber build-lane.sh gebaut (rc=0), Sichtpaar mit sicht.sh 32 87",
+  "findings": [
+    "Screenshot 2 (c1e1d9b3) ist der Schwierigkeitsbildschirm: Der Bildinhalt deckt sich mit hd/backgrounds/0087_easyhard.png (Raum 87). Die vom Hintergrund abweichenden Stellen liegen als einzelne Objekt-/Cursorflaechen vor; der Hintergrund selbst ist vollstaendig vorhanden, kein fehlender HD-Bereich und kein Kameraverschub.",
+    "Screenshot 1 (90ba34e8) zeigt dagegen Raum 9 (hd/backgrounds/0009_cannon.png, 'cannon'). Dort liegen 8-Bit-Sprites/Objekte ueber dem HD-Hintergrund. Das ist ein eigener Aspekt der HD-Abdeckung und nicht der Schwierigkeitsbildschirm; er wird hier nur zugeordnet, nicht repariert.",
+    "Der Sichtlauf fuer Raum 87 laedt laut run.log:20 'HD: loaded bg for room 87 (2560x1920) scale=4 (room 640x480)' und liefert das Paar h00000/r00000 mit Korrelation 0.969 (messung.txt, ausrichtung.txt = sicher).",
+    "Im Sichtpaar sind HD-Build und 8-Bit-Referenz nahezu identisch. Der Schwert-Cursor wird also im HD-Bild nicht durch ein HD-Asset ersetzt, sondern bleibt als 8-Bit-Element stehen.",
+    "Damit ist die Ursache belegt und deckt sich mit docs/STATUS.md:50 ('Sword Cursor'): easyhard-choice-object ist ein Cursor-/Verb-Element, der HD-Objektpfad (HdObjectManager) behandelt nur Raumobjekte. Auf dem fresh-setup-Schirm erscheint das Schwert daher niedrig aufgeloest/blockig ueber dem scharfen HD-Hintergrund.",
+    "Ausgeschlossen: falscher Raum, fehlender HD-Hintergrund, Skalierungs-/Geometriefehler des Hintergrunds. Offen: Ob eine HD-Version des Cursors gezeichnet werden soll (HD-Assets 0087_easyhard-choice-object_0000/0001.png sind vorhanden, werden aber nicht als HD-Objekt gerendert).",
+    "Kein Code-Fix, keine Asset-Aenderung und kein Eingriff in das Produktionspack in diesem Lauf."
+  ],
+  "questions": [
+    {
+      "text": "Screenshot 2 ist der Schwierigkeitsbildschirm (Raum 87); der Schwert-Cursor (easyhard-choice-object) bleibt 8-Bit, weil der HD-Objektpfad nur Raumobjekte und keine Cursor-/Verb-Elemente abdeckt. Wie soll ich weiter vorgehen?",
+      "options": [
+        "A) HdObjectManager um Cursor-/Verb-Elemente erweitern, damit der Schwert-Cursor als HD-Asset gezeichnet wird (eigener Fix-Lauf).",
+        "B) Nur als bekannte Luecke dokumentieren und Issue #32 beim Install-/Video-Teil (a) belassen, Raum 87 nicht erneut aufnehmen.",
+        "C) Anders: zum Beispiel zuerst pruefen, ob der Screenshot 1 (Raum 9, 8-Bit-Sprites) der eigentlich gemeinte Fehler ist."
+      ]
+    }
+  ]
+}
