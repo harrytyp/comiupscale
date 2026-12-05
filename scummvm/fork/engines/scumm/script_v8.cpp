@@ -19,6 +19,9 @@
  *
  */
 
+// getenv fuer den env-gated INVOPEN-Trace (#53h) erlauben, wie script_v6.cpp.
+#define FORBIDDEN_SYMBOL_ALLOW_ALL
+
 #include "common/config-manager.h"
 #include "common/system.h"
 
@@ -38,6 +41,10 @@
 #include "audio/mixer.h"
 
 namespace Scumm {
+
+static inline bool hdInvTraceScript(int n) {
+	return n == 32 || n == 38 || n == 45 || n == 46 || n == 50 || n == 52;
+}
 
 #define OPCODE(i, x)	_opcodes[i]._OPCODE(ScummEngine_v8, x)
 
@@ -264,6 +271,9 @@ int ScummEngine_v8::readVar(uint var) {
 	// itself uses (for example the one that carries the selected verb).
 	if (_jevOpcodeTrace > 0 && var < 200)
 		hdPrintf("JEV VARREAD: var=%u script=%d off=%ld", var, _currentScript, (long)(_scriptPointer - _scriptOrgPointer));
+	const bool invTrace = getenv("HD_TRACE_INVOPEN") &&
+		((_currentScript != 0xFF && hdInvTraceScript(vm.slot[_currentScript].number)) || var == VAR_INVENTORY_SCRIPT);
+	const uint invOrigVar = var;
 	debugC(DEBUG_VARS, "readvar(%d)", var);
 
 	// The following action re-enables the song at the beginning of Part 3,
@@ -275,19 +285,28 @@ int ScummEngine_v8::readVar(uint var) {
 
 	if (!(var & 0xF0000000)) {
 		assertRange(0, var, _numVariables - 1, "variable");
-		return _scummVars[var];
+		const int v = _scummVars[var];
+		if (invTrace)
+			hdPrintf("INVOPEN READ var=%u val=%d room=%d frame=%d", invOrigVar, v, _currentRoom, _hdFrameCount);
+		return v;
 	}
 
 	if (var & 0x80000000) {
 		var &= 0x7FFFFFFF;
 		assertRange(0, var, _numBitVariables - 1, "bit variable (reading)");
-		return (_bitVars[var >> 3] & (1 << (var & 7))) ? 1 : 0;
+		const int v = (_bitVars[var >> 3] & (1 << (var & 7))) ? 1 : 0;
+		if (invTrace)
+			hdPrintf("INVOPEN READ var=%u val=%d room=%d frame=%d", invOrigVar, v, _currentRoom, _hdFrameCount);
+		return v;
 	}
 
 	if (var & 0x40000000) {
 		var &= 0xFFFFFFF;
 		assertRange(0, var, 25, "local variable (reading)");
-		return vm.localvar[_currentScript][var];
+		const int v = vm.localvar[_currentScript][var];
+		if (invTrace)
+			hdPrintf("INVOPEN READ var=%u val=%d room=%d frame=%d", invOrigVar, v, _currentRoom, _hdFrameCount);
+		return v;
 	}
 
 	error("Illegal varbits (r)");
@@ -296,6 +315,9 @@ int ScummEngine_v8::readVar(uint var) {
 
 void ScummEngine_v8::writeVar(uint var, int value) {
 	debugC(DEBUG_VARS, "writeVar(%d, %d)", var, value);
+	const bool invTrace = getenv("HD_TRACE_INVOPEN") &&
+		((_currentScript != 0xFF && hdInvTraceScript(vm.slot[_currentScript].number)) || var == VAR_INVENTORY_SCRIPT);
+	const uint invOrigVar = var;
 
 	if (!(var & 0xF0000000)) {
 		assertRange(0, var, _numVariables - 1, "variable (writing)");
@@ -314,7 +336,12 @@ void ScummEngine_v8::writeVar(uint var, int value) {
 			}
 		}
 
+		const int invOld = _scummVars[var];
 		_scummVars[var] = value;
+		if (invTrace)
+			hdPrintf("INVOPEN WRITE var=%u old=%d new=%d script=%d room=%d frame=%d",
+				invOrigVar, invOld, value,
+				(_currentScript != 0xFF) ? vm.slot[_currentScript].number : -1, _currentRoom, _hdFrameCount);
 
 		if ((_varwatch == (int)var) || (_varwatch == 0)) {
 			if (_currentScript == 0xFF)
@@ -335,6 +362,10 @@ void ScummEngine_v8::writeVar(uint var, int value) {
 			_bitVars[var >> 3] |= (1 << (var & 7));
 		else
 			_bitVars[var >> 3] &= ~(1 << (var & 7));
+		if (invTrace)
+			hdPrintf("INVOPEN WRITE var=%u new=%d script=%d room=%d frame=%d bit=1",
+				invOrigVar, value,
+				(_currentScript != 0xFF) ? vm.slot[_currentScript].number : -1, _currentRoom, _hdFrameCount);
 		return;
 	}
 
@@ -342,6 +373,10 @@ void ScummEngine_v8::writeVar(uint var, int value) {
 		var &= 0xFFFFFFF;
 		assertRange(0, var, 25, "local variable (writing)");
 		vm.localvar[_currentScript][var] = value;
+		if (invTrace)
+			hdPrintf("INVOPEN WRITE var=%u new=%d script=%d room=%d frame=%d local=1",
+				invOrigVar, value,
+				(_currentScript != 0xFF) ? vm.slot[_currentScript].number : -1, _currentRoom, _hdFrameCount);
 		return;
 	}
 

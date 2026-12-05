@@ -37,11 +37,18 @@
 
 namespace Scumm {
 
+static inline bool hdInvTraceScript(int n) {
+	return n == 32 || n == 38 || n == 45 || n == 46 || n == 50 || n == 52;
+}
+
 /* Start executing script 'script' with the given parameters */
 void ScummEngine::runScript(int script, bool freezeResistant, bool recursive, int *lvarptr, int cycle) {
 	// JEV HARNESS: script starts, for tracing what a click triggers.
 	if (getenv("JEV_NO_DEBUGGER") && _jevOpcodeTrace > 0)
 		hdPrintf("JEV RUNSCRIPT n=%d room=%d", script, _currentRoom);
+	if (getenv("HD_TRACE_INVOPEN"))
+		hdPrintf("INVOPEN runScript n=%d global=%d numGlobal=%d room=%d frame=%d",
+			script, (script < _numGlobalScripts) ? 1 : 0, _numGlobalScripts, _currentRoom, _hdFrameCount);
 	ScriptSlot *s;
 
 	uint32 scriptOffs;
@@ -563,6 +570,10 @@ void ScummEngine::executeScript() {
 }
 
 void ScummEngine::executeOpcode(byte i) {
+	if (getenv("HD_TRACE_INVOPEN") && _currentScript != 0xFF && hdInvTraceScript(vm.slot[_currentScript].number))
+		hdPrintf("INVOPEN OP slot=%d off=%ld op=%02x %s room=%d frame=%d",
+			_currentScript, (long)(_scriptPointer - _scriptOrgPointer - 1), i, getOpcodeDesc(i),
+			_currentRoom, _hdFrameCount);
 	if (_jevOpcodeTrace > 0) {
 		if (_jevTraceScript == 0 || _jevTraceScript == _currentScript)
 			hdPrintf("JEV OP: script=%d off=%ld op=%02x %s", _currentScript,

@@ -1,0 +1,53 @@
+WAIT t=14 last=[F=93 INVKEY exec entry mks=0 userPut=0 room=14 ver=8]
+WAIT t=16 last=[F=105 INVKEY exec entry mks=0 userPut=0 room=14 ver=8]
+WAIT t=18 last=[F=119 INVKEY exec entry mks=0 userPut=0 room=14 ver=8]
+WAIT t=20 last=[F=137 INVKEY exec entry mks=0 userPut=1 room=14 ver=8]
+USERPUT_GT0 t=20 last=[F=137 INVKEY exec entry mks=0 userPut=1 room=14 ver=8]
+BASELINE inv1=69 invboard=3 framestate=157
+F=150 step2.6c inv-board: deferred=1 pos=(0,0) surf=2560x1888 drawn=4137910
+PRE_KEY inv1=108 invboard=4
+POST_KEY inv1=152 invboard=6
+DONE keyascii105=3 pathkey=3 area4=3 area3=0
+0 invcall=2
+F=273 INVBOARD obj114 vis=152704 sw=378 sh=472 need=44604 invActive=1 invOpen=0 room=14 userPut=1 frame=273
+F=273 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=273
+F=274 INVBOARD obj114 vis=152704 sw=378 sh=472 need=44604 invActive=1 invOpen=0 room=14 userPut=1 frame=274
+F=274 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=274
+F=275 INVBOARD obj114 vis=152704 sw=378 sh=472 need=44604 invActive=1 invOpen=0 room=14 userPut=1 frame=275
+F=275 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=275
+F=276 INVBOARD obj114 vis=152704 sw=378 sh=472 need=44604 invActive=1 invOpen=0 room=14 userPut=1 frame=276
+F=276 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=276
+F=277 INVBOARD obj114 vis=152704 sw=378 sh=472 need=44604 invActive=1 invOpen=0 room=14 userPut=1 frame=277
+F=277 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=277
+F=278 INVBOARD obj114 vis=152704 sw=378 sh=472 need=44604 invActive=1 invOpen=0 room=14 userPut=1 frame=278
+F=278 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=278
+F=279 INVBOARD obj114 vis=152704 sw=378 sh=472 need=44604 invActive=1 invOpen=0 room=14 userPut=1 frame=279
+F=279 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=279
+F=280 INVBOARD obj114 vis=152704 sw=378 sh=472 need=44604 invActive=1 invOpen=0 room=14 userPut=1 frame=280
+F=280 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=280
+F=281 INVBOARD obj114 vis=152704 sw=378 sh=472 need=44604 invActive=1 invOpen=0 room=14 userPut=1 frame=281
+F=281 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=281
+F=282 INVBOARD obj114 vis=152704 sw=378 sh=472 need=44604 invActive=1 invOpen=0 room=14 userPut=1 frame=282
+F=282 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=282
+F=283 INVBOARD obj114 vis=152704 sw=378 sh=472 need=44604 invActive=1 invOpen=0 room=14 userPut=1 frame=283
+F=283 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=283
+F=284 INVBOARD obj114 vis=152704 sw=378 sh=472 need=44604 invActive=1 invOpen=0 room=14 userPut=1 frame=284
+F=284 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=284
+F=285 INVBOARD obj114 vis=152704 sw=378 sh=472 need=44604 invActive=1 invOpen=0 room=14 userPut=1 frame=285
+F=285 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=285
+F=286 INVBOARD obj114 vis=152704 sw=378 sh=472 need=44604 invActive=1 invOpen=0 room=14 userPut=1 frame=286
+F=286 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=286
+F=287 INVBOARD obj114 vis=152704 sw=378 sh=472 need=44604 invActive=1 invOpen=0 room=14 userPut=1 frame=287
+F=287 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=287
+F=288 INVBOARD obj114 vis=152704 sw=378 sh=472 need=44604 invActive=1 invOpen=0 room=14 userPut=1 frame=288
+F=288 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=288
+F=289 INVBOARD obj114 vis=152704 sw=378 sh=472 need=44604 invActive=1 invOpen=0 room=14 userPut=1 frame=289
+F=289 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=289
+F=290 INVBOARD obj114 vis=152704 sw=378 sh=472 need=44604 invActive=1 invOpen=0 room=14 userPut=1 frame=290
+F=290 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=290
+F=291 INVBOARD obj114 vis=152704 sw=378 sh=472 need=44604 invActive=1 invOpen=0 room=14 userPut=1 frame=291
+F=291 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=291
+F=292 INVBOARD obj114 vis=152704 sw=378 sh=472 need=44604 invActive=1 invOpen=0 room=14 userPut=1 frame=292
+F=292 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=292
+rc=0
+frames=41
