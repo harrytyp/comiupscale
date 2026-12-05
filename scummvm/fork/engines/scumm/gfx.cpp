@@ -1818,6 +1818,28 @@ void ScummEngine::renderHDComposite() {
 		}
 	}
 
+	// Issue #47c: echte Actor-Slots je Bild ausgeben, damit sich "neuer Slot" von
+	// "HD-Geist" unterscheiden laesst. Nur mit HD_TRACE_ACTORS=1, sonst kein Aufwand.
+	if (getenv("HD_TRACE_ACTORS")) {
+		for (int ai = 0; ai < _numActors; ai++) {
+			Actor *a = _actors[ai];
+			if (!a)
+				continue;
+			bool dup = false;
+			if (a->_costume) {
+				for (int aj = 0; aj < _numActors; aj++) {
+					if (aj != ai && _actors[aj] && _actors[aj]->_costume == a->_costume) {
+						dup = true;
+						break;
+					}
+				}
+			}
+			hdPrintf("ACTORS i=%d num=%d costume=%04d room=%d number=%d visible=%d dup=%d",
+			         ai, (int)_numActors, a->_costume, (int)a->_room,
+			         (int)a->_number, a->_visible ? 1 : 0, dup ? 1 : 0);
+		}
+	}
+
 	// Waehrend einer Zwischensequenz zeigt das Spiel ein Video. Dann darf keine HD-Ebene
 	// darueber: der HD-Hintergrund des Raums und die HD-Figuren kaemen ueber das Videobild,
 	// und es entstuende eine Mischung aus zwei Szenen (Banjo-Sequenz: Banjo in HD, dahinter

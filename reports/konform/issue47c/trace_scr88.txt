@@ -1,0 +1,80 @@
+# issue47d script-88 trace - source reports/konform/issue47c/runD/hd_state.log
+# produced with temporary env-gated SCRIPTSET log in engines/scumm/script_v8.cpp o8_actorOps
+# (not committed; diff snippet in BEFUND_47d.md). HD_TRACE_ACTORS=1, no HD_DUMP_SEQ.
+# room changes: F=0 room9 (save), F=14 room14 (first stay), F=61 room9, F=92 room14 (return)
+----- all SCRIPTSET lines for script 88 (lines 9236-9294) -----
+SCRIPTSET i=17 subop=DEFAULT script=2008 room=14 t=13802
+INITACTOR i=17 mode=0 old=0073 room=14 t=13802
+SCRIPTSET i=17 subop=COSTUME new=0073 script=2008 room=14 t=13802
+SETCOSTUME i=17 old=0073 new=0073 room=14 visible=1 t=13802
+SCRIPTSET i=43 subop=DEFAULT script=2008 room=14 t=13802
+INITACTOR i=43 mode=0 old=0074 room=14 t=13802
+SCRIPTSET i=43 subop=COSTUME new=0074 script=2008 room=14 t=13802
+SETCOSTUME i=43 old=0074 new=0074 room=14 visible=1 t=13802
+SCRIPTSET i=18 subop=DEFAULT script=88 room=14 t=13804
+INITACTOR i=18 mode=0 old=0069 room=14 t=13804
+SCRIPTSET i=18 subop=COSTUME new=0069 script=88 room=14 t=13804
+SETCOSTUME i=18 old=0069 new=0069 room=14 visible=1 t=13804
+SCRIPTSET i=19 subop=DEFAULT script=88 room=14 t=13804
+INITACTOR i=19 mode=0 old=0067 room=14 t=13804
+SCRIPTSET i=19 subop=COSTUME new=0067 script=88 room=14 t=13804
+SETCOSTUME i=19 old=0067 new=0067 room=14 visible=1 t=13804
+SCRIPTSET i=20 subop=DEFAULT script=88 room=14 t=13804
+INITACTOR i=20 mode=0 old=0069 room=14 t=13804
+SCRIPTSET i=20 subop=COSTUME new=0068 script=88 room=14 t=13804
+SETCOSTUME i=20 old=0069 new=0068 room=14 visible=1 t=13804
+SCRIPTSET i=21 subop=DEFAULT script=88 room=14 t=13804
+INITACTOR i=21 mode=0 old=0068 room=14 t=13804
+SCRIPTSET i=21 subop=COSTUME new=0067 script=88 room=14 t=13804
+SETCOSTUME i=21 old=0068 new=0067 room=14 visible=1 t=13804
+SCRIPTSET i=22 subop=DEFAULT script=88 room=14 t=13805
+INITACTOR i=22 mode=0 old=0068 room=14 t=13805
+SCRIPTSET i=22 subop=COSTUME new=0067 script=88 room=14 t=13805
+SETCOSTUME i=22 old=0068 new=0067 room=14 visible=1 t=13805
+SCRIPTSET i=23 subop=DEFAULT script=88 room=14 t=13805
+INITACTOR i=23 mode=0 old=0067 room=14 t=13805
+SCRIPTSET i=23 subop=COSTUME new=0069 script=88 room=14 t=13805
+SETCOSTUME i=23 old=0067 new=0069 room=14 visible=1 t=13805
+SCRIPTSET i=24 subop=DEFAULT script=88 room=14 t=13805
+INITACTOR i=24 mode=0 old=0070 room=14 t=13805
+SCRIPTSET i=24 subop=COSTUME new=0068 script=88 room=14 t=13805
+SETCOSTUME i=24 old=0070 new=0068 room=14 visible=1 t=13805
+SCRIPTSET i=25 subop=DEFAULT script=88 room=14 t=13805
+INITACTOR i=25 mode=0 old=0067 room=14 t=13805
+SCRIPTSET i=25 subop=COSTUME new=0067 script=88 room=14 t=13805
+SETCOSTUME i=25 old=0067 new=0067 room=14 visible=1 t=13805
+SCRIPTSET i=26 subop=DEFAULT script=88 room=14 t=13805
+INITACTOR i=26 mode=0 old=0067 room=14 t=13805
+SCRIPTSET i=26 subop=COSTUME new=0067 script=88 room=14 t=13805
+SETCOSTUME i=26 old=0067 new=0067 room=14 visible=1 t=13805
+SCRIPTSET i=27 subop=DEFAULT script=88 room=14 t=13806
+INITACTOR i=27 mode=0 old=0067 room=14 t=13806
+SCRIPTSET i=27 subop=COSTUME new=0067 script=88 room=14 t=13806
+SETCOSTUME i=27 old=0067 new=0067 room=14 visible=1 t=13806
+SCRIPTSET i=28 subop=DEFAULT script=88 room=14 t=13806
+INITACTOR i=28 mode=0 old=0067 room=14 t=13806
+SCRIPTSET i=28 subop=COSTUME new=0068 script=88 room=14 t=13806
+SETCOSTUME i=28 old=0067 new=0068 room=14 visible=1 t=13806
+SCRIPTSET i=29 subop=DEFAULT script=88 room=14 t=13806
+INITACTOR i=29 mode=0 old=0013 room=10 t=13806
+SCRIPTSET i=29 subop=COSTUME new=0068 script=88 room=14 t=13806
+SETCOSTUME i=29 old=0013 new=0068 room=10 visible=0 t=13806
+SCRIPTSET i=30 subop=DEFAULT script=88 room=14 t=13806
+INITACTOR i=30 mode=0 old=0000 room=15 t=13806
+SCRIPTSET i=30 subop=COSTUME new=0067 script=88 room=14 t=13807
+----- actor.cpp SETCOSTUME trace at same moment (all rooms, t=13802..13807) -----
+SETCOSTUME i=17 old=0073 new=0073 room=14 visible=1 t=13802
+SETCOSTUME i=43 old=0074 new=0074 room=14 visible=1 t=13802
+SETCOSTUME i=18 old=0069 new=0069 room=14 visible=1 t=13804
+SETCOSTUME i=19 old=0067 new=0067 room=14 visible=1 t=13804
+SETCOSTUME i=20 old=0069 new=0068 room=14 visible=1 t=13804
+SETCOSTUME i=21 old=0068 new=0067 room=14 visible=1 t=13804
+SETCOSTUME i=22 old=0068 new=0067 room=14 visible=1 t=13805
+SETCOSTUME i=23 old=0067 new=0069 room=14 visible=1 t=13805
+SETCOSTUME i=24 old=0070 new=0068 room=14 visible=1 t=13805
+SETCOSTUME i=25 old=0067 new=0067 room=14 visible=1 t=13805
+SETCOSTUME i=26 old=0067 new=0067 room=14 visible=1 t=13805
+SETCOSTUME i=27 old=0067 new=0067 room=14 visible=1 t=13806
+SETCOSTUME i=28 old=0067 new=0068 room=14 visible=1 t=13806
+SETCOSTUME i=29 old=0013 new=0068 room=10 visible=0 t=13806
+SETCOSTUME i=30 old=0000 new=0067 room=15 visible=0 t=13807
