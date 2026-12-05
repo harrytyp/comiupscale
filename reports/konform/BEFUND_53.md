@@ -60,8 +60,15 @@ das Inventar wird im 8-Bit-Bild nicht geoeffnet.
 
 Zusatzlauf `run_before` (gleicher Aufbau, `keyh i` + `key i` + `inv`):
 118 Bildpaare, ebenfalls **0** mal `inv=1`. Der Harness-Befehl `inv` meldet
-`invScript=0`, d. h. `VAR_INVENTORY_SCRIPT` (v8: Variable 57) ist 0; der
-Engine-Weg `runInventoryScript(1)` laeuft damit leer.
+`invScript=0`. `VAR_INVENTORY_SCRIPT` ist bei v8 die Variable 57
+(`vars.cpp:496-555`); sie steht in diesem Spielstand auf 0, der Engine-Weg
+`runInventoryScript(1)` laeuft damit leer.
+
+Derselbe Befund steht bereits in `reports/konform/BEFUND_37sicht.md`
+(Abschnitt „Ergebnis“, Zeile 12, Lauf vom 04.12.2026): „Right-Click, Taste i
+und `HD_JUMP_ROOM=9` oeffnen das Brett ebenfalls nicht.“ Das war **vor** dem
+#50-Merge (`8e30626`, 05.12. 12:45) und vor diesem Lane-Branch. Die hier
+gemessene Nicht-Oeffnung ist damit nicht durch #50 entstanden.
 
 ## 2. Reproduktion B – Raum 12 per `--boot-param=12`
 
@@ -125,11 +132,14 @@ sichtbarem Brett. Gemessen: `inv=1` ab t=12318 ohne Eingabe.
 - Reproduktion #53: **ja** – in Raum 9 und 12 bleibt `_hdInventoryOpen=0`,
   kein Brett im 8-Bit- und HD-Bild (0 von 293 FRAMESTATE-Zeilen `inv=1`,
   0 `RENDER/CULL obj=114`, 0 `inv-board`).
-- Regression durch #50/#37/#15 im HD-Komposit: **nein, nicht belegt**. Der
-  HD-Pfad zeichnet ein sichtbares Brett korrekt (Kontrolle C, `drawn=4137910`).
-  Der Abbruch liegt vor der HD-Erkennung: Das 8-Bit-Bild zeigt in der Messung
-  kein Brett, und in `--boot-param`-Laeufen schaltet `gfx.cpp:3315`
-  (`bootJumpNoUi`) die Inventar-Erkennung zusaetzlich ab.
+- Regression durch #50/#37/#15 im HD-Komposit: **nein, nicht belegt, fuer #50
+  widerlegt**. Der HD-Pfad zeichnet ein sichtbares Brett korrekt (Kontrolle C,
+  `drawn=4137910`). Der Abbruch liegt vor der HD-Erkennung: Das 8-Bit-Bild
+  zeigt in der Messung kein Brett, und in `--boot-param`-Laeufen schaltet
+  `gfx.cpp:3315` (`bootJumpNoUi`) die Inventar-Erkennung zusaetzlich ab. Dass
+  Taste i/Right-Click in Raum 9 das Brett nicht oeffnen, ist bereits fuer den
+  Stand **vor** #50 in `BEFUND_37sicht.md` (04.12.) belegt; #50 hat diesen
+  Pfad nicht angefasst (`gfx.cpp:2864` Refresh, `saveload.cpp` Flags).
 - Code-Aenderung: **keine**. Eine einzeilige Aenderung an
   `gfx.cpp:3315-3317` oder `3341-3350` wuerde nur die HD-Erkennung lockern,
   nicht das fehlende 8-Bit-Brett erzeugen; sie waere damit nicht gemessen.
