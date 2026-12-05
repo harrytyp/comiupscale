@@ -937,6 +937,9 @@ void ScummEngine::stopObjectCode() {
 }
 
 void ScummEngine::runInventoryScript(int i) {
+	if (getenv("HD_TRACE_INVKEY"))
+		hdPrintf("INVKEY call i=%d var=%d room=%d", i,
+			(VAR_INVENTORY_SCRIPT == 0xFF) ? -1 : VAR(VAR_INVENTORY_SCRIPT), _currentRoom);
 	if (VAR(VAR_INVENTORY_SCRIPT)) {
 		int args[NUM_SCRIPT_LOCAL];
 		memset(args, 0, sizeof(args));
