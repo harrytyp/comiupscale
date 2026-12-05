@@ -1,23 +1,23 @@
 {
   "issue": 49,
-  "title": "Cursorflaeche im HD-Komposit glaetten (Rueckfallpfad), Raum-9-Paar als Lagebild",
-  "room": 9,
-  "stand": "main 8aa115cd (merge lane-c49), Build /opt/data/worktrees/comi-orch/scummvm/fork/build-x11/scummvm, 2026-12-05 12:23 UTC",
+  "title": "Ausgangspfeil (roter Pfeil) jetzt aus dem 4x-HD-Asset, nicht mehr aus dem skalierten 8-Bit-Cursor",
+  "room": 28,
+  "stand": "Lane comi-b, Build scummvm/fork/build-x11/scummvm, 2026-12-05; Raum 28, Maus (104,56), Frame h00005/r00005 aus einem Lauf",
   "findings": [
-    "Sichtpaar aus einem Lauf: sicht.sh 49 9 mit dem gemergten Build lieferte 200 h- und 200 r-Dumps; gewaehltes Paar h00024/r00024, Korrelation 0,943, mittlere RGB-Summen-Differenz 15,51, ausrichtung.txt = sicher. Log: 'HD: loaded bg for room 9 (2560x1920) scale=4'.",
-    "Gesamtbild: 5,4 % der Pixel mit RGB-Summe > 40. Groesste 160x112-Box (Schrittweite 16) bei (288,320) mit 51,5 % ueber 40. Das ist Hintergrund-/Upscale-Abweichung, kein Mauszeiger: eine Cursorbox muesste nahezu 100 % der Flaeche treffen (Vergleich Sicht 31: 17.920 von 17.920 Pixeln), und keine Box erreicht das.",
-    "Der Mauszeiger ist in diesem Paar damit nicht sichtbar und die Sichtpruefung belegt nur, dass Raum 9 im gemergten Build unveraendert zeichnet. Die eigentliche Cursormessung steht in reports/konform/issue49/.",
-    "Eigene Nachrechnung der committeten PNGs mit reports/konform/issue49/measure_cursor49.py 00002: vorher 4640 Cursorpixel, 94,79 % identische Nachbarpixel, 448 Kanten > 128, Gradient 12,61; nachher 4626 Pixel, 83,50 %, 0 Kanten > 128, Gradient 8,43. Die Zahlen aus BEFUND_49.md stimmen exakt.",
-    "Code: scummvm/fork/engines/scumm/gfx.cpp, hdDrawCursorInto (ab 1528). Neuer Pfad skaliert die Flaeche einmal je Inhalt bilinear mit Alpha (Cache ab 1374, Hash ab 1386), alter Naechster-Nachbar-Pfad bleibt per HD_CURSOR_NEAREST=1 messbar. Mausposition, Hotspot und Klicklogik unveraendert.",
-    "Einordnung: Cursor 105 zeichnet in origin/main bereits das HD-Objekt aus CURSOR_HD (a5f24ded, BEFUND 35b). Die Aenderung betrifft den Rueckfallpfad, der mit HD_SD_CURSOR_ONLY erzwungen wird."
+    "Vorher: CURSOR_SET img=108 room=3 trat auf, aber kein CURSOR_ITEM und kein CURSOR_HD; der Pfeil lief ueber den SD-Rueckfall hdDrawCursorInto (80x56 mal Faktor 4), also nur der hochskalierte 8-Bit-Cursor. Log: reports/konform/issue49e/before2/hd_state.log, 0 Zeilen CURSOR_HD.",
+    "Nachher: CURSOR_SET img=108 -> CURSOR_ITEM obj=108 -> 1200 Zeilen CURSOR_HD obj=108 mpos=(104,56) hotspot=(39,24) hdPos=(260,128) sz=(320x224). Log: reports/konform/issue49e/after/hd_state.log. Das gezeichnete Asset ist hd/objects/0003_north-arrow-icon_0000.png bzw. _0001.png.",
+    "Messung derselben Flaeche (deckende Nordpfeil-BBox, Dump 192,88-237,147): vorher Farben 2145, Kanten >128 = 76, Gradient 31,56; nachher Farben 1433, Kanten >128 = 307, Gradient 45,23; MAD vorher/nachher = 49,76. Datei: reports/konform/issue49e/messung_49e.txt.",
+    "Die acht Ausgangspfeile sind object_map-Objekte 106..113 (Raum 3, je Zustand 0/1): 106 west, 107 east, 108 north, 109 south, 110 northwest, 111 northeast, 112 southeast, 113 southwest. Alle Assets sind 320x224 RGBA.",
+    "Fix: scummvm/fork/engines/scumm/cursor.cpp:811 behandelt 106..113 wie 105/257 als Cursorobjekt; dadurch zeichnet gfx.cpp:5091 das 4x-Asset aus HdObjectManager::getObjectSurface.",
+    "Frage 2 des Melders: Ein Spieler ersetzt im Pack hd/objects/0003_north-arrow-icon_0000.png und _0001.png (analog je Richtung). Der Lader baut den Namen als %04d_%s_%04d.png aus object_map.json (hd_object_manager.cpp:68) und sucht den Raum ueber findObjectRoom (Zeile 448). Dateiname, object_map-Eintrag 108, Raum 3, Zustaende 0/1, 320x224 RGBA und Alpha <128 = transparent muessen gleich bleiben; die Pfeilspitze muss an derselben Stelle im 320x224-Bild bleiben, weil der SD-Hotspot (39,24) die Position bestimmt."
   ],
   "questions": [
     {
-      "text": "In normalem Spiel zeichnet Cursor 105 schon das HD-Objekt; die geglaettete Flaeche greift nur im Rueckfallpfad. Ist das der Fall, den du mit dem blockigen Fadenkreuz siehst?",
+      "text": "Der Ausgangspfeil zeichnet jetzt das 4x-Asset aus dem Pack (320x224, deckende Pfeilflaeche 88x116) statt des skalierten 8-Bit-Cursors. Passt Groesse und Position so?",
       "options": [
-        "a) Ja, der Rueckfallpfad ist der richtige Ort; #49 mit dieser Messung schliessen.",
-        "b) Nein, der blockige Zeiger kommt an anderer Stelle (Szene und Cursor nennen); dort ein Vorher/Nachher-Paar nachziehen.",
-        "c) Der Zeiger soll anders aussehen (heller Rand, andere Form); Vorgabe notieren und neu messen."
+        "a) Ja, so lassen; der Pfeil ist jetzt HD und sitzt richtig.",
+        "b) Nein, der Pfeil sitzt falsch oder ist zu gross/klein (Richtung und Abweichung nennen).",
+        "c) Der HD-Pfeil soll anders aussehen (Form/Farbe/Groesse als Vorgabe notieren, dann neu messen)."
       ]
     }
   ]

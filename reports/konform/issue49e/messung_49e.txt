@@ -1,0 +1,5 @@
+# Issue 49e - Cursorflaeche Ausgangspfeil (Raum 28, Frame h00005)
+# BBox = deckende Flaeche des Assets 0003_north-arrow-icon_0000.png, Dump 192,88-237,147
+vorher  CURSOR_SET img=108 ohne CURSOR_ITEM, SD-Rueckfall 80x56 * 4: farben=2145 kanten>128=76 grad=31.56
+nachher CURSOR_HD obj=108 sz=(320x224) Hotspot (39,24):       farben=1433 kanten>128=307 grad=45.23
+MAD vorher/nachher in derselben Flaeche: 49.76
