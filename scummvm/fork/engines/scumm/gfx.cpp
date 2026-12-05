@@ -1369,6 +1369,154 @@ void ScummEngine::redrawBGStrip(int start, int num) {
 
 // Cursor ins Bild malen, nur fuer Aufnahmen. Ohne das zeigt keine Aufnahme, was der
 // Cursor gerade anzeigt, und Cursorfehler sind nicht ueberpruefbar (Issue #35).
+// Einmalig hochskalierte Cursorflaeche. Sie haengt nur von Inhalt und Faktor k ab,
+// nicht von der Zielposition, und wird deshalb nur bei geaendertem Cursor neu gebaut.
+struct HdCursorScaleCache {
+	uint32 *pixels;
+	int w, h, k, cw, ch, bpp, pstart, pcount;
+	const byte *src, *mask, *pal;
+	uint32 hash;
+	bool ready;
+	HdCursorScaleCache() : pixels(nullptr), w(0), h(0), k(0), cw(0), ch(0), bpp(0),
+	                       pstart(0), pcount(0), src(nullptr), mask(nullptr), pal(nullptr),
+	                       hash(0), ready(false) {}
+};
+static HdCursorScaleCache s_hdCursorScale;
+
+static uint32 hdCursorHash(const byte *px, const byte *mask, const byte *pal,
+                           int cw, int ch, int bpp, int pstart, int pcount) {
+	uint32 h = 2166136261u;
+	const int npix = cw * ch;
+	const int nsrc = npix * (bpp >= 4 ? 4 : 1);
+	for (int i = 0; i < nsrc; ++i) {
+		h ^= px[i];
+		h *= 16777619u;
+	}
+	if (mask) {
+		for (int i = 0; i < npix; ++i) {
+			h ^= mask[i];
+			h *= 16777619u;
+		}
+	}
+	if (pal) {
+		for (int i = 0; i < pcount * 3; ++i) {
+			h ^= pal[i];
+			h *= 16777619u;
+		}
+	}
+	return h;
+}
+
+// Bilineare Skalierung mit Alpha: Farben werden premultipliziert interpoliert,
+// damit transparente Nachbarn keine dunklen Raender in die Kante ziehen. Das
+// Ergebnis traegt weiterhin Alpha und wird beim Einsetzen ueber den Hintergrund
+// geblendet. Damit bleiben volle Deckung und Hotspot unveraendert.
+static void hdBuildScaledCursor(const byte *px, const byte *mask, const byte *pal,
+                                int cw, int ch, int bpp, int key, int pstart, int pcount, int k) {
+	HdCursorScaleCache &c = s_hdCursorScale;
+	const int ow = cw * k, oh = ch * k;
+	if (c.w != ow || c.h != oh || !c.pixels) {
+		free(c.pixels);
+		c.pixels = (uint32 *)malloc((size_t)ow * oh * sizeof(uint32));
+		c.w = ow;
+		c.h = oh;
+	}
+	c.k = k; c.cw = cw; c.ch = ch; c.bpp = bpp; c.pstart = pstart; c.pcount = pcount;
+	c.src = px; c.mask = mask; c.pal = pal;
+
+	const uint32 *p32 = (const uint32 *)px;
+	auto sample = [&](int x, int y, int &r, int &g, int &b, int &a) {
+		if (x < 0) x = 0; else if (x >= cw) x = cw - 1;
+		if (y < 0) y = 0; else if (y >= ch) y = ch - 1;
+		if (bpp >= 4) {
+			const uint32 col = p32[y * cw + x];
+			// 32-Bit-Cursor traegt Alpha im obersten Byte. Der Key bleibt als
+			// zusaetzliche Transparenz erhalten, falls ein Pfad ihn statt Alpha setzt.
+			r = col & 0xFF; g = (col >> 8) & 0xFF; b = (col >> 16) & 0xFF;
+			a = (col >> 24) & 0xFF;
+			if ((int)col == key || !a)
+				r = g = b = a = 0;
+			return;
+		}
+		const int off = y * cw + x;
+		const byte idx = px[off];
+		bool skip = false;
+		if (mask) {
+			if (!mask[off])
+				skip = true;
+		} else if ((int)idx == key) {
+			skip = true;
+		}
+		if (skip) {
+			r = g = b = a = 0;
+			return;
+		}
+		if (pal) {
+			const int ci = (idx - pstart) * 3;
+			r = pal[ci]; g = pal[ci + 1]; b = pal[ci + 2];
+		} else {
+			r = 0xFF; g = 0x00; b = 0xFF;
+		}
+		a = 0xFF;
+	};
+
+	for (int oy = 0; oy < oh; ++oy) {
+		const int sy = oy / k;
+		for (int ox = 0; ox < ow; ++ox) {
+			const int sx = ox / k;
+			// Bilinear um die Pixelmitte: bei k=1 bleibt jeder Quellpixel exakt erhalten.
+			int r = 0, g = 0, b = 0, a = 0;
+			if (k == 1) {
+				sample(sx, sy, r, g, b, a);
+			} else {
+				// Ganzzahlige Naeherung der Pixelmitte: u = (ox + 0.5)/k - 0.5.
+				// u_num/(2k) mit u_num = (2*ox + 1) - k.
+				const int u0 = (2 * ox + 1) - k;
+				const int v0 = (2 * oy + 1) - k;
+				int x0 = u0 / (2 * k);
+				int y0 = v0 / (2 * k);
+				int wx = u0 - x0 * (2 * k), wy = v0 - y0 * (2 * k);
+				// Rest auf den Bereich 0..2k normieren, inklusive negativer Werte.
+				if (wx < 0) { wx += 2 * k; --x0; }
+				if (wy < 0) { wy += 2 * k; --y0; }
+				const int x1 = x0 + 1, y1 = y0 + 1;
+				const int w00 = (2 * k - wx) * (2 * k - wy);
+				const int w10 = wx * (2 * k - wy);
+				const int w01 = (2 * k - wx) * wy;
+				const int w11 = wx * wy;
+				const int wsum = (2 * k) * (2 * k);
+				int r00, g00, b00, a00, r10, g10, b10, a10;
+				int r01, g01, b01, a01, r11, g11, b11, a11;
+				sample(x0, y0, r00, g00, b00, a00);
+				sample(x1, y0, r10, g10, b10, a10);
+				sample(x0, y1, r01, g01, b01, a01);
+				sample(x1, y1, r11, g11, b11, a11);
+				// Premultipliziert summieren, Alpha getrennt.
+				const long pr = (long)r00 * a00 * w00 + (long)r10 * a10 * w10
+				              + (long)r01 * a01 * w01 + (long)r11 * a11 * w11;
+				const long pg = (long)g00 * a00 * w00 + (long)g10 * a10 * w10
+				              + (long)g01 * a01 * w01 + (long)g11 * a11 * w11;
+				const long pb = (long)b00 * a00 * w00 + (long)b10 * a10 * w10
+				              + (long)b01 * a01 * w01 + (long)b11 * a11 * w11;
+				const long pa = (long)a00 * w00 + (long)a10 * w10
+				              + (long)a01 * w01 + (long)a11 * w11;
+				a = (int)(pa / wsum);
+				if (a > 0) {
+					const long denom = pa * 255;
+					r = (int)(pr * 255 / denom);
+					g = (int)(pg * 255 / denom);
+					b = (int)(pb * 255 / denom);
+				} else {
+					r = g = b = 0;
+				}
+			}
+			c.pixels[oy * ow + ox] = (uint32)r | ((uint32)g << 8) | ((uint32)b << 16) | ((uint32)a << 24);
+		}
+	}
+	c.hash = hdCursorHash(px, mask, pal, cw, ch, bpp, pstart, pcount);
+	c.ready = true;
+}
+
 static void hdDrawCursorInto(Graphics::Surface *surf, int k, int mx, int my) {
 	const byte *px = nullptr, *mask = nullptr, *pal = nullptr;
 	int cw = 0, ch = 0, hsx = 0, hsy = 0, key = -1, pstart = 0, pcount = 0, bpp = 1;
@@ -1379,57 +1527,117 @@ static void hdDrawCursorInto(Graphics::Surface *surf, int k, int mx, int my) {
 		return;
 	}
 	{ static int hit = 0; if (++hit % 30 == 1) warning("CURSORDUMP: da w=%d h=%d bpp=%d pal=%d vis=%d", cw, ch, bpp, pal ? 1 : 0, (int)CursorMan.isVisible()); }
-	if (!px || !cw || !ch)
+	if (!px || !cw || !ch || k < 1)
 		return;
 	if (getenv("HD_SUPPRESS_CURSOR"))
 		return;
 	const int ox = (mx - hsx) * k;
 	const int oy = (my - hsy) * k;
 	const bool traceCur = getenv("HD_TRACE_CURSOR") != nullptr;
+	const bool nearest = getenv("HD_CURSOR_NEAREST") != nullptr;
 	long traceN = 0, traceSum = 0, traceDark = 0;
-	for (int y = 0; y < ch; ++y) {
-		for (int x = 0; x < cw; ++x) {
-			uint32 col = 0;
-			bool skip = false;
-			if (bpp >= 4) {
-				const uint32 *p32 = (const uint32 *)px;
-				col = p32[y * cw + x];
-			} else {
-				const byte idx = px[y * cw + x];
-				if (mask) {
-					if (!mask[y * cw + x])
+
+	if (traceCur) {
+		for (int y = 0; y < ch; ++y) {
+			for (int x = 0; x < cw; ++x) {
+				uint32 col = 0;
+				bool skip = false;
+				if (bpp >= 4) {
+					col = ((const uint32 *)px)[y * cw + x];
+				} else {
+					const byte idx = px[y * cw + x];
+					if (mask) {
+						if (!mask[y * cw + x])
+							skip = true;
+					} else if ((int)idx == key) {
 						skip = true;
-				} else if ((int)idx == key) {
-					skip = true;
+					}
+					if (!skip && pal) {
+						const int ci = (idx - pstart) * 3;
+						col = (uint32)pal[ci] | ((uint32)pal[ci + 1] << 8) | ((uint32)pal[ci + 2] << 16) | (0xFFu << 24);
+					} else if (!skip) {
+						col = 0xFF00FFu;
+					}
 				}
-				if (!skip && pal) {
-					const int ci = (idx - pstart) * 3;
-					col = (uint32)pal[ci] | ((uint32)pal[ci + 1] << 8) | ((uint32)pal[ci + 2] << 16) | (0xFFu << 24);
-				} else if (!skip) {
-					col = 0xFF00FFu;
-				}
-			}
-			if (skip)
-				continue;
-			if (traceCur) {
+				if (skip)
+					continue;
 				const int l = ((col & 0xFF) * 77 + ((col >> 8) & 0xFF) * 150 + ((col >> 16) & 0xFF) * 29) >> 8;
 				traceSum += l; traceN++;
 				if (l < 40)
 					traceDark++;
 			}
-			for (int dy = 0; dy < k; ++dy) {
-				const int ty = oy + y * k + dy;
-				if (ty < 0 || ty >= surf->h)
+		}
+	}
+
+	if (nearest) {
+		for (int y = 0; y < ch; ++y) {
+			for (int x = 0; x < cw; ++x) {
+				uint32 col = 0;
+				bool skip = false;
+				if (bpp >= 4) {
+					col = ((const uint32 *)px)[y * cw + x];
+				} else {
+					const byte idx = px[y * cw + x];
+					if (mask) {
+						if (!mask[y * cw + x])
+							skip = true;
+					} else if ((int)idx == key) {
+						skip = true;
+					}
+					if (!skip && pal) {
+						const int ci = (idx - pstart) * 3;
+						col = (uint32)pal[ci] | ((uint32)pal[ci + 1] << 8) | ((uint32)pal[ci + 2] << 16) | (0xFFu << 24);
+					} else if (!skip) {
+						col = 0xFF00FFu;
+					}
+				}
+				if (skip)
 					continue;
-				uint32 *row = (uint32 *)surf->getBasePtr(0, ty);
-				for (int dx = 0; dx < k; ++dx) {
-					const int tx = ox + x * k + dx;
-					if (tx >= 0 && tx < surf->w)
-						row[tx] = col;
+				for (int dy = 0; dy < k; ++dy) {
+					const int ty = oy + y * k + dy;
+					if (ty < 0 || ty >= surf->h)
+						continue;
+					uint32 *row = (uint32 *)surf->getBasePtr(0, ty);
+					for (int dx = 0; dx < k; ++dx) {
+						const int tx = ox + x * k + dx;
+						if (tx >= 0 && tx < surf->w)
+							row[tx] = col;
+					}
+				}
+			}
+		}
+	} else {
+		HdCursorScaleCache &c = s_hdCursorScale;
+		const uint32 hash = hdCursorHash(px, mask, pal, cw, ch, bpp, pstart, pcount);
+		if (!c.ready || c.hash != hash || c.k != k || c.cw != cw || c.ch != ch || c.bpp != bpp)
+			hdBuildScaledCursor(px, mask, pal, cw, ch, bpp, key, pstart, pcount, k);
+		const int ow = c.w, oh = c.h;
+		for (int y = 0; y < oh; ++y) {
+			const int ty = oy + y;
+			if (ty < 0 || ty >= surf->h)
+				continue;
+			uint32 *row = (uint32 *)surf->getBasePtr(0, ty);
+			for (int x = 0; x < ow; ++x) {
+				const int tx = ox + x;
+				if (tx < 0 || tx >= surf->w)
+					continue;
+				const uint32 sp = c.pixels[y * ow + x];
+				const int a = (sp >> 24) & 0xFF;
+				if (!a)
+					continue;
+				if (a >= 255) {
+					row[tx] = sp;
+				} else {
+					const uint32 d = row[tx];
+					const int r = ((sp & 0xFF) * a + (d & 0xFF) * (255 - a)) / 255;
+					const int g = (((sp >> 8) & 0xFF) * a + ((d >> 8) & 0xFF) * (255 - a)) / 255;
+					const int b = (((sp >> 16) & 0xFF) * a + ((d >> 16) & 0xFF) * (255 - a)) / 255;
+					row[tx] = (uint32)r | ((uint32)g << 8) | ((uint32)b << 16) | (0xFFu << 24);
 				}
 			}
 		}
 	}
+
 	if (traceCur) {
 		static int traceCnt = 0;
 		if (++traceCnt % 30 == 1)
@@ -4807,6 +5015,10 @@ int step2_fgPixels = 0;
 		int v = atoi(hdCO);
 		if (v > 0) _hdCursorObject = v;
 	}
+	// Messschalter: die Cursorflaeche aus CursorMan statt des HD-Objekts zeichnen.
+	// Damit laesst sich hdDrawCursorInto ohne Inventarobjekt pruefen.
+	if (getenv("HD_SD_CURSOR_ONLY"))
+		_hdCursorObject = 0;
 	// Ladecursor beenden, sobald der HD-Hintergrund des Raums steht. Die Sanduhr (257) gehoert
 	// in die Ladezeit; bleibt sie danach stehen, liegt sie ueber der fertigen Szene (Issue #35).
 	if (_hdCursorObject == 257 && _hdCurrentRoom == _currentRoom && _hdBackgroundSurface.getPixels()) {
