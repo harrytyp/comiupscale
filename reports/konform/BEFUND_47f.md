@@ -41,6 +41,8 @@ python3 reports/konform/issue47f/make_crops.py
 python3 reports/konform/issue47f/analyse_pixel.py
 ```
 
+Die Crops sind mitcommittet; `python3 reports/konform/issue47f/analyse_pixel.py` allein rechnet die folgende Tabelle aus dem Commit nach (der globale Dump-Ordner wird dafuer nicht gebraucht).
+
 Ergebnis im Ausschnitt **Display x=0..40, y=110..150** (F153 = Hintergrundaufnahme ohne sichtbares Randhuhn; Schwelle 25 pro RGB-Kanal):
 
 ```
