@@ -19,6 +19,11 @@
  *
  */
 
+// Roh-getenv fuer die INVKEY-Spur der Aufnahmelaeufe (wie in gfx.cpp).
+#define FORBIDDEN_SYMBOL_ALLOW_ALL
+
+#include <stdlib.h>
+
 #include "common/config-manager.h"
 #include "common/events.h"
 #include "common/system.h"
@@ -595,6 +600,9 @@ void ScummEngine::processInput() {
 
 #ifdef ENABLE_SCUMM_7_8
 void ScummEngine_v8::processKeyboard(Common::KeyState lastKeyHit) {
+	if (getenv("HD_TRACE_INVKEY") && lastKeyHit.ascii)
+		hdPrintf("INVKEY key ascii=%d keycode=%d userPut=%d mks=%d room=%d",
+			lastKeyHit.ascii, (int)lastKeyHit.keycode, _userPut, _mouseAndKeyboardStat, _currentRoom);
 	if (isUsingOriginalGUI()) {
 		if (lastKeyHit.keycode == Common::KEYCODE_INVALID)
 			return;
@@ -623,6 +631,10 @@ void ScummEngine_v8::processKeyboard(Common::KeyState lastKeyHit) {
 
 	// Fall back to V7 behavior...
 	ScummEngine_v7::processKeyboard(lastKeyHit);
+
+	if (getenv("HD_TRACE_INVKEY") && lastKeyHit.ascii)
+		hdPrintf("INVKEY keypost ascii=%d mks=%d userPut=%d room=%d",
+			lastKeyHit.ascii, _mouseAndKeyboardStat, _userPut, _currentRoom);
 
 }
 
