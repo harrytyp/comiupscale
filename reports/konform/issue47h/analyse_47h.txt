@@ -1,0 +1,86 @@
+== ROOM CHANGE runA ==
+188:F=0 ROOM CHANGE: entering room 9, 200 objects:
+1710:F=14 ROOM CHANGE: entering room 14, 200 objects:
+== ROOM CHANGE runB ==
+188:F=0 ROOM CHANGE: entering room 9, 200 objects:
+1711:F=14 ROOM CHANGE: entering room 14, 200 objects:
+7164:F=62 ROOM CHANGE: entering room 9, 200 objects:
+9951:F=91 ROOM CHANGE: entering room 14, 200 objects:
+
+== runB INITACTOR mode=-1 (Allokation resetScumm) ==
+22:INITACTOR i=21 mode=-1 old=0000 room=0 t=2554
+27:INITACTOR i=26 mode=-1 old=0000 room=0 t=2554
+28:INITACTOR i=27 mode=-1 old=0000 room=0 t=2554
+30:INITACTOR i=29 mode=-1 old=0000 room=0 t=2554
+31:INITACTOR i=30 mode=-1 old=0000 room=0 t=2554
+1538:INITACTOR i=21 mode=-1 old=0000 room=0 t=4781
+1543:INITACTOR i=26 mode=-1 old=0000 room=0 t=4781
+1544:INITACTOR i=27 mode=-1 old=0000 room=0 t=4781
+1546:INITACTOR i=29 mode=-1 old=0000 room=0 t=4781
+1547:INITACTOR i=30 mode=-1 old=0000 room=0 t=4781
+
+== runB INITACTOR mode=0 + SETCOSTUME bei Rueckkehr (F=91) ==
+9840:INITACTOR i=21 mode=0 old=0068 room=14 t=13984
+9841:SETCOSTUME i=21 old=0068 new=0068 room=14 visible=1 t=13984
+9850:INITACTOR i=26 mode=0 old=0067 room=14 t=13985
+9851:SETCOSTUME i=26 old=0067 new=0067 room=14 visible=1 t=13985
+9852:INITACTOR i=27 mode=0 old=0067 room=14 t=13985
+9853:SETCOSTUME i=27 old=0067 new=0068 room=14 visible=1 t=13985
+9856:INITACTOR i=29 mode=0 old=0013 room=10 t=13985
+9857:SETCOSTUME i=29 old=0013 new=0067 room=10 visible=0 t=13986
+9858:INITACTOR i=30 mode=0 old=0000 room=15 t=13986
+9859:SETCOSTUME i=30 old=0000 new=0070 room=15 visible=0 t=13986
+
+== Akteur 21 ==
+INITACTOR total=3 (mode=-1 2, mode=0 1)
+SETCOSTUME total=1
+erster DRAW8 ueberhaupt:
+1604:DRAW8 f=14 i=21 room=14 vis=1 costume=0068 skip=offscreen
+erste 2 DRAW8 nach Rueckkehr (f>=91):
+10331: DRAW8 f=95 i=21 room=14 vis=1 costume=0068 skip=-
+10458: DRAW8 f=96 i=21 room=14 vis=1 costume=0068 skip=-
+== Akteur 26 ==
+INITACTOR total=3 (mode=-1 2, mode=0 1)
+SETCOSTUME total=1
+erster DRAW8 ueberhaupt:
+1601:DRAW8 f=14 i=26 room=14 vis=1 costume=0067 skip=offscreen
+erste 2 DRAW8 nach Rueckkehr (f>=91):
+10335: DRAW8 f=95 i=26 room=14 vis=1 costume=0067 skip=offscreen
+10462: DRAW8 f=96 i=26 room=14 vis=1 costume=0067 skip=offscreen
+== Akteur 27 ==
+INITACTOR total=3 (mode=-1 2, mode=0 1)
+SETCOSTUME total=1
+erster DRAW8 ueberhaupt:
+1606:DRAW8 f=14 i=27 room=14 vis=1 costume=0067 skip=offscreen
+erste 2 DRAW8 nach Rueckkehr (f>=91):
+10343: DRAW8 f=95 i=27 room=14 vis=1 costume=0068 skip=offscreen
+10470: DRAW8 f=96 i=27 room=14 vis=1 costume=0068 skip=offscreen
+== Akteur 29 ==
+INITACTOR total=3 (mode=-1 2, mode=0 1)
+SETCOSTUME total=1
+erster DRAW8 ueberhaupt:
+1597:DRAW8 f=14 i=29 room=10 vis=0 costume=0013 skip=not_in_room
+erste 2 DRAW8 nach Rueckkehr (f>=91):
+10332: DRAW8 f=95 i=29 room=14 vis=1 costume=0067 skip=-
+10459: DRAW8 f=96 i=29 room=14 vis=1 costume=0067 skip=-
+== Akteur 30 ==
+INITACTOR total=3 (mode=-1 2, mode=0 1)
+SETCOSTUME total=1
+erster DRAW8 ueberhaupt:
+1598:DRAW8 f=14 i=30 room=15 vis=0 costume=0000 skip=not_in_room
+erste 2 DRAW8 nach Rueckkehr (f>=91):
+10337: DRAW8 f=95 i=30 room=14 vis=1 costume=0070 skip=offscreen
+10464: DRAW8 f=96 i=30 room=14 vis=1 costume=0070 skip=offscreen
+
+== gezeichnete Mengen (skip=-) runB ==
+DRAW8 F=14..40:  18 20 22 23 24 
+DRAW8 F=95..359: 20 21 22 23 24 25 28 29 
+DRAWHC F=14..40:  18 20 22 23 24 
+DRAWHC F=95..359: 20 21 22 23 24 25 28 29 
+
+== runA: keine mode=0/SETCOSTUME fuer die fuenf ==
+i=21 mode0=0 setcostume=0
+i=26 mode0=0 setcostume=0
+i=27 mode0=0 setcostume=0
+i=29 mode0=0 setcostume=0
+i=30 mode0=0 setcostume=0
