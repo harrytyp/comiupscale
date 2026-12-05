@@ -1,0 +1,19 @@
+{
+  "model": "RealESRGAN_x4plus_anime_6B",
+  "model_path": "/opt/data/local/comi-hd-repo/models/RealESRGAN_x4plus_anime_6B.pth",
+  "model_sha256": "f872d837d3c90ed2e05227bed711af5671a6fd1c9f7d7e91c911a61f155e99da",
+  "model_params": {
+    "num_feat": 64,
+    "num_block": 6,
+    "num_grow_ch": 32,
+    "scale": 4
+  },
+  "mask_handling": "Maskenfarbe vor dem Skalieren aus der Nachbarschaft ergaenzt (cv2.inpaint), Alpha binaer und kantentreu uebernommen; ohne Maske weicher Vektorumriss",
+  "started": "2026-12-05T18:52:45",
+  "finished": "2026-12-05T18:53:47",
+  "input": "/opt/data/worktrees/comi-c/reports/konform/issue51i/work/sd_57_nomask.png",
+  "files": 1,
+  "outputs": [
+    "up57_nomask.png"
+  ]
+}
