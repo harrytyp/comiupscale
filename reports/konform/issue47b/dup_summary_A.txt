@@ -1,0 +1,17 @@
+state=reports/konform/issue47b/runA/hd_state.log
+frames_with_any_draw=120 max_F=119 room_changes=[(0, 9), (14, 14)]
+
+== first_stay F=14..119 ==
+  0067: frames=106 N={1: 106} M={1: 106} K={1: 106} dup_box_frames=0 n_gt_k_frames=0 same_actor_multi_frames=0 actors=[23]
+  0068: frames=106 N={1: 106} M={1: 106} K={1: 106} dup_box_frames=0 n_gt_k_frames=0 same_actor_multi_frames=0 actors=[22]
+  0069: frames=106 N={2: 106} M={2: 106} K={2: 106} dup_box_frames=0 n_gt_k_frames=0 same_actor_multi_frames=0 actors=[18, 20]
+  0070: frames=106 N={1: 106} M={1: 106} K={1: 106} dup_box_frames=0 n_gt_k_frames=0 same_actor_multi_frames=0 actors=[24]
+
+== same actor+costume drawn >1 in one frame (first_stay) ==
+frames_with_duplicate_actor_draw=106
+  F=14 actor=1 costume=0002 (cel,hd_box,blitw,blith)=[(58, (2012, 1032), 140, 208), (8, (1960, 1232), 267, 688)]
+  F=15 actor=1 costume=0002 (cel,hd_box,blitw,blith)=[(58, (2012, 1032), 140, 208), (8, (1960, 1232), 267, 688)]
+  F=16 actor=1 costume=0002 (cel,hd_box,blitw,blith)=[(58, (2012, 1032), 140, 208), (8, (1960, 1232), 267, 688)]
+  F=17 actor=1 costume=0002 (cel,hd_box,blitw,blith)=[(58, (2012, 1032), 140, 208), (8, (1960, 1232), 267, 688)]
+  F=18 actor=1 costume=0002 (cel,hd_box,blitw,blith)=[(58, (2012, 1032), 140, 208), (8, (1960, 1232), 267, 688)]
+  F=19 actor=1 costume=0002 (cel,hd_box,blitw,blith)=[(58, (2012, 1032), 140, 208), (8, (1960, 1232), 267, 688)]

@@ -1,0 +1,2084 @@
+FRAMESTATE t=3399 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=0 hdperf: lade hintergrund room=0 ms=82 w=2560 h=1920 cache=kalt
+F=0 CURSOR_SET img=257 room=3 idx=1 mouse=(104,56)
+F=0 CURSOR_ITEM obj=257 room=3 img=1 pos=(104,56)
+F=0 CURSOR_SET img=257 room=3 idx=1 mouse=(104,56)
+F=0 CURSOR_ITEM obj=257 room=3 img=1 pos=(104,56)
+F=0 CURSOR_SET img=257 room=3 idx=1 mouse=(104,56)
+F=0 CURSOR_ITEM obj=257 room=3 img=1 pos=(104,56)
+F=0 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=0 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)
+F=0 hdperf: lade hintergrund room=9 ms=119 w=2560 h=1920 cache=kalt
+F=0 8BITDRAW oi=19 nr=279 state=1
+F=0 8BITDRAW oi=14 nr=275 state=1
+F=0 room=9 hdRoom=9 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=0 hdgeom: scale=4 camX=0 camY=0 bg=2560x1920 room=640x480 comp=2560x1920 xstart=0 vs=640x480 pitch=648
+F=0 hdperf: lade objekt obj=279 room=9 state=0 ms=4 w=736 h=128 call=intern cache=kalt
+F=0 hdperf: lade objekt obj=280 room=9 state=0 ms=0 w=96 h=96 call=intern cache=kalt
+F=0 hdperf: lade objekt obj=275 room=9 state=0 ms=19 w=544 h=928 call=intern cache=kalt
+F=0 hdperf: lade objekt obj=284 room=9 state=0 ms=2 w=96 h=352 call=intern cache=kalt
+F=0 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=0 step2 invArea: fg=243216/2867200 (8.5%) hdRoom=9 curRoom=9 cleanValid=1 verbDraw=0
+F=0 ROOM CHANGE: entering room 9, 200 objects:
+F=0 ROOM OBJ: oi=21 obj=289 fl=0 state=0 pos=(40,232) sz=(224x72) name=
+F=0 ROOM OBJ: oi=20 obj=288 fl=0 state=0 pos=(288,336) sz=(64x72) name=
+F=0 ROOM OBJ: oi=19 obj=279 fl=0 state=1 pos=(216,184) sz=(184x32) name=ramrod-object
+F=0 ROOM OBJ: oi=18 obj=286 fl=0 state=0 pos=(240,48) sz=(224x80) name=
+F=0 ROOM OBJ: oi=17 obj=280 fl=0 state=0 pos=(384,352) sz=(24x24) name=hook-object
+F=0 ROOM OBJ: oi=16 obj=281 fl=0 state=0 pos=(0,0) sz=(8x8) name=
+F=0 ROOM OBJ: oi=15 obj=283 fl=0 state=0 pos=(0,0) sz=(8x8) name=
+F=0 ROOM OBJ: oi=14 obj=275 fl=0 state=1 pos=(432,112) sz=(136x232) name=cannon-treasure-door
+F=0 ROOM OBJ: oi=13 obj=284 fl=0 state=0 pos=(464,200) sz=(24x88) name=cannon-door-keyhole
+F=0 ROOM OBJ: oi=12 obj=285 fl=0 state=0 pos=(320,224) sz=(112x104) name=
+F=0 ROOM OBJ: oi=11 obj=287 fl=0 state=0 pos=(496,288) sz=(80x144) name=
+F=0 ROOM OBJ: oi=10 obj=276 fl=0 state=0 pos=(40,232) sz=(224x72) name=
+F=0 ROOM OBJ: oi=9 obj=282 fl=0 state=0 pos=(0,272) sz=(152x96) name=
+F=0 ROOM OBJ: oi=8 obj=278 fl=0 state=0 pos=(40,184) sz=(88x120) name=
+F=0 ROOM OBJ: oi=7 obj=277 fl=0 state=0 pos=(248,248) sz=(64x136) name=
+F=0 ROOM OBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) name=dialog-increment-icon
+F=0 ROOM OBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) name=dialog-decrement-icon
+F=0 ROOM OBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) name=system-cursor-icon
+F=0 ROOM OBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) name=inventory-bg-object
+F=0 ROOM OBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) name=increment-inventory-arrow
+F=0 ROOM OBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) name=decrement-inventory-arrow
+F=0 JEV EGO: actor=1 x=173 y=318 room=9
+F=0 JEV INV: count=0 objs=
+F=0 JEV ACT: obj=277 name= pos=(248,248) sz=(64x136) verbs=6,7,8,15,16,17,18 where=1 untouch=0
+F=0 JEV ACT: obj=278 name= pos=(40,184) sz=(88x120) verbs=9 where=1 untouch=0
+F=0 JEV ACT: obj=282 name= pos=(0,272) sz=(152x96) verbs=6,7,8,15,18 where=1 untouch=0
+F=0 JEV ACT: obj=276 name= pos=(40,232) sz=(224x72) verbs=6,7,16 where=1 untouch=0
+F=0 JEV ACT: obj=287 name= pos=(496,288) sz=(80x144) verbs=6,7,8,15,17,18 where=1 untouch=0
+F=0 JEV ACT: obj=285 name= pos=(320,224) sz=(112x104) verbs=6,7,16 where=1 untouch=0
+F=0 JEV ACT: obj=284 name=cannon-door-keyhole pos=(464,200) sz=(24x88) verbs=6,7,8,11,15,16,17,18 where=1 untouch=0
+F=0 JEV ACT: obj=275 name=cannon-treasure-door pos=(432,112) sz=(136x232) verbs=6,7,8,18 where=1 untouch=0
+F=0 JEV ACT: obj=283 name= pos=(0,0) sz=(8x8) verbs=5,6 where=1 untouch=1
+F=0 JEV ACT: obj=281 name= pos=(0,0) sz=(8x8) verbs=5,6,7,8 where=1 untouch=1
+F=0 JEV ACT: obj=280 name=hook-object pos=(384,352) sz=(24x24) verbs=5,6,7,8,16 where=1 untouch=1
+F=0 JEV ACT: obj=286 name= pos=(240,48) sz=(224x80) verbs=6,7,8,15,16,17,18 where=1 untouch=0
+F=0 JEV ACT: obj=279 name=ramrod-object pos=(216,184) sz=(184x32) verbs=5,6,7,8,15 where=1 untouch=0
+F=0 JEV ACT: obj=288 name= pos=(288,336) sz=(64x72) verbs=6,7,8,15,16,18 where=1 untouch=1
+F=0 JEV ACT: obj=289 name= pos=(40,232) sz=(224x72) verbs=6,7,16 where=1 untouch=1
+F=0 hdperf: lade objekt obj=257 room=3 state=0 ms=2 w=320 h=224 call=intern cache=kalt
+F=0 WAITCURSOR an frame=0 room=9 t=3502 sz=320x224
+F=0 hdperf: lade kostuem akos=2 frame=22 ms=15 w=0 h=0 call=prewarm-raum cache=kalt
+F=0 hdperf: lade kostuem akos=2 frame=34 ms=2 w=0 h=0 call=prewarm-raum cache=kalt
+F=0 hdperf: lade kostuem akos=25 frame=5 ms=9 w=0 h=0 call=prewarm-raum cache=kalt
+F=0 hdperf: lade kostuem akos=25 frame=192 ms=4 w=0 h=0 call=prewarm-raum cache=kalt
+F=0 PREWARM: room 9 — 0 objects, 109 costume frames cached
+F=0 WAITCURSOR aus frame=0 room=9 t=4167 bleibt=0
+F=0 DRAW raumobj obj=279 room=9 state=0 hd=(864,736) 8bit=(216,184) sz=736x128 surf=736x128 fl=0
+F=0 DRAW raumobj obj=275 room=9 state=0 hd=(1728,448) 8bit=(432,112) sz=544x928 surf=544x928 fl=0
+F=0 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=9
+F=0 hdperf: lade objekt obj=189 room=3 state=0 ms=0 w=128 h=128 call=render-raumobj cache=kalt
+F=0 CULL obj=189 fl=6 visible=0 invActive=0
+F=0 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=9
+F=0 hdperf: lade objekt obj=188 room=3 state=0 ms=0 w=128 h=160 call=render-raumobj cache=kalt
+F=0 CULL obj=188 fl=5 visible=0 invActive=0
+F=0 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=9
+F=0 hdperf: lade objekt obj=105 room=3 state=0 ms=2 w=320 h=224 call=render-raumobj cache=kalt
+F=0 CULL obj=105 fl=4 visible=0 invActive=0
+F=0 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=9
+F=0 hdperf: lade objekt obj=114 room=3 state=0 ms=157 w=2560 h=1888 call=render-raumobj cache=kalt
+F=0 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=9
+F=0 hdperf: lade objekt obj=115 room=3 state=0 ms=1 w=320 h=160 call=render-raumobj cache=kalt
+F=0 CULL obj=115 fl=2 visible=0 invActive=0
+F=0 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=9
+F=0 hdperf: lade objekt obj=116 room=3 state=0 ms=1 w=320 h=160 call=render-raumobj cache=kalt
+F=0 CULL obj=116 fl=1 visible=0 invActive=0
+F=0 step2.5 objects: loaded=2 skipped=0 culled=6 randdeckend=0 randhalb=0
+F=0 DRAW kostuem actor=1 costume=0002 cel=34 hd=(640,488) 8bit=(160,122) blit=116x198 sort=318
+F=0 costume HIT: actor=1 costume=0002 cel=34 pos=(640,488) surf=152x260 sort=318 scl=195,195 blit=116x198
+F=0 DRAW kostuem actor=1 costume=0002 cel=22 hd=(572,664) 8bit=(143,166) blit=253x654 sort=318
+F=0 costume HIT: actor=1 costume=0002 cel=22 pos=(572,664) surf=332x856 sort=318 scl=195,195 blit=253x654
+F=0 DRAW kostuem actor=12 costume=0026 cel=0 hd=(16,876) 8bit=(4,219) blit=1168x644 sort=380
+F=0 costume HIT: actor=12 costume=0026 cel=0 pos=(16,876) surf=1168x644 sort=380 scl=255,255 blit=1168x644
+F=0 DRAW kostuem actor=2 costume=0025 cel=192 hd=(996,848) 8bit=(249,212) blit=232x376 sort=381
+F=0 costume HIT: actor=2 costume=0025 cel=192 pos=(996,848) surf=232x376 sort=381 scl=255,255 blit=232x376
+F=0 DRAW kostuem actor=2 costume=0025 cel=5 hd=(924,904) 8bit=(231,226) blit=352x644 sort=381
+F=0 costume HIT: actor=2 costume=0025 cel=5 pos=(924,904) surf=352x644 sort=381 scl=255,255 blit=352x644
+F=0 step2.6 costumes: loaded=5 skipped=77 (noCostume=77 noCel=0 noHdCostume=0 loadFail=0) maskiert=23826 saum=15614 randdeckend=0 randhalb=37229 px=764104 rest8=895 schatten=10722
+F=0 hdperf: kostuempfad je Eintrag laden=1 vorbereiten=23 punkte=9107 rest8=166 us
+F=0 hdperf: kostuempfad 5 Eintraege, 764104 Punkte, 2516 Zeilen, rest8-Flaeche=78578, gesamt 46 ms, dies Bild Treffer 5 Dekodes 0
+F=0 step2.6b ui-overlay: pixels=42 (optimized: 8-bit scan) zeit 2 ms im Schnitt, max 2 ms (1 Bilder)
+F=0 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+F=0 hdperf: raumeintritt room=9 t0=3216 bg=121 ms davor=114 ms vorladung=653 ms rest=288 ms erstes_bild=1176 ms dekodes=4
+FRAMESTATE t=4456 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=1 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=1 DRAW raumobj obj=279 room=9 state=0 hd=(864,736) 8bit=(216,184) sz=736x128 surf=736x128 fl=0
+F=1 DRAW raumobj obj=275 room=9 state=0 hd=(1728,448) 8bit=(432,112) sz=544x928 surf=544x928 fl=0
+F=1 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=9
+F=1 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=9
+F=1 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=9
+F=1 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=9
+F=1 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=9
+F=1 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=9
+F=1 ACTOR: id=1 costume=0002 cel=34 pos=(173,318) elev=0 xstart=0 scale=(195,195) w=24 top=123 bot=330 room=9 hd=1 rel=(-40,-200) limb0=(-40,-200) nLimb=2 face=1
+F=1 ACTOR: id=2 costume=0025 cel=192 pos=(0,381) elev=381 xstart=0 scale=(255,255) w=24 top=212 bot=387 room=9 hd=1 rel=(231,226) limb0=(231,226) nLimb=2 face=1
+F=1 ACTOR: id=12 costume=0026 cel=0 pos=(0,380) elev=380 xstart=0 scale=(255,255) w=24 top=219 bot=380 room=9 hd=1 rel=(4,219) limb0=(4,219) nLimb=1 face=1
+F=1 DRAW kostuem actor=1 costume=0002 cel=34 hd=(640,488) 8bit=(160,122) blit=116x198 sort=318
+F=1 DRAW kostuem actor=1 costume=0002 cel=22 hd=(572,664) 8bit=(143,166) blit=253x654 sort=318
+F=1 DRAW kostuem actor=12 costume=0026 cel=0 hd=(16,876) 8bit=(4,219) blit=1168x644 sort=380
+F=1 DRAW kostuem actor=2 costume=0025 cel=192 hd=(996,848) 8bit=(249,212) blit=232x376 sort=381
+F=1 DRAW kostuem actor=2 costume=0025 cel=5 hd=(924,904) 8bit=(231,226) blit=352x644 sort=381
+F=1 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=4575 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=2 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=2 DRAW raumobj obj=279 room=9 state=0 hd=(864,736) 8bit=(216,184) sz=736x128 surf=736x128 fl=0
+F=2 DRAW raumobj obj=275 room=9 state=0 hd=(1728,448) 8bit=(432,112) sz=544x928 surf=544x928 fl=0
+F=2 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=9
+F=2 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=9
+F=2 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=9
+F=2 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=9
+F=2 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=9
+F=2 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=9
+F=2 DRAW kostuem actor=1 costume=0002 cel=34 hd=(640,488) 8bit=(160,122) blit=116x198 sort=318
+F=2 DRAW kostuem actor=1 costume=0002 cel=22 hd=(572,664) 8bit=(143,166) blit=253x654 sort=318
+F=2 DRAW kostuem actor=12 costume=0026 cel=0 hd=(16,876) 8bit=(4,219) blit=1168x644 sort=380
+F=2 DRAW kostuem actor=2 costume=0025 cel=192 hd=(996,848) 8bit=(249,212) blit=232x376 sort=381
+F=2 DRAW kostuem actor=2 costume=0025 cel=5 hd=(924,904) 8bit=(231,226) blit=352x644 sort=381
+F=2 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=4684 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=3 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=3 DRAW raumobj obj=279 room=9 state=0 hd=(864,736) 8bit=(216,184) sz=736x128 surf=736x128 fl=0
+F=3 DRAW raumobj obj=275 room=9 state=0 hd=(1728,448) 8bit=(432,112) sz=544x928 surf=544x928 fl=0
+F=3 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=9
+F=3 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=9
+F=3 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=9
+F=3 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=9
+F=3 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=9
+F=3 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=9
+F=3 DRAW kostuem actor=1 costume=0002 cel=34 hd=(640,488) 8bit=(160,122) blit=116x198 sort=318
+F=3 DRAW kostuem actor=1 costume=0002 cel=22 hd=(572,664) 8bit=(143,166) blit=253x654 sort=318
+F=3 DRAW kostuem actor=12 costume=0026 cel=0 hd=(16,876) 8bit=(4,219) blit=1168x644 sort=380
+F=3 DRAW kostuem actor=2 costume=0025 cel=192 hd=(996,848) 8bit=(249,212) blit=232x376 sort=381
+F=3 DRAW kostuem actor=2 costume=0025 cel=5 hd=(924,904) 8bit=(231,226) blit=352x644 sort=381
+F=3 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=4811 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=4 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=4 DRAW raumobj obj=279 room=9 state=0 hd=(864,736) 8bit=(216,184) sz=736x128 surf=736x128 fl=0
+F=4 DRAW raumobj obj=275 room=9 state=0 hd=(1728,448) 8bit=(432,112) sz=544x928 surf=544x928 fl=0
+F=4 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=9
+F=4 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=9
+F=4 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=9
+F=4 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=9
+F=4 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=9
+F=4 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=9
+F=4 DRAW kostuem actor=1 costume=0002 cel=34 hd=(640,488) 8bit=(160,122) blit=116x198 sort=318
+F=4 DRAW kostuem actor=1 costume=0002 cel=22 hd=(572,664) 8bit=(143,166) blit=253x654 sort=318
+F=4 DRAW kostuem actor=12 costume=0026 cel=0 hd=(16,876) 8bit=(4,219) blit=1168x644 sort=380
+F=4 DRAW kostuem actor=2 costume=0025 cel=192 hd=(996,848) 8bit=(249,212) blit=232x376 sort=381
+F=4 DRAW kostuem actor=2 costume=0025 cel=5 hd=(924,904) 8bit=(231,226) blit=352x644 sort=381
+F=4 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=4925 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=5 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=5 DRAW raumobj obj=279 room=9 state=0 hd=(864,736) 8bit=(216,184) sz=736x128 surf=736x128 fl=0
+F=5 DRAW raumobj obj=275 room=9 state=0 hd=(1728,448) 8bit=(432,112) sz=544x928 surf=544x928 fl=0
+F=5 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=9
+F=5 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=9
+F=5 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=9
+F=5 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=9
+F=5 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=9
+F=5 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=9
+F=5 DRAW kostuem actor=1 costume=0002 cel=34 hd=(640,488) 8bit=(160,122) blit=116x198 sort=318
+F=5 DRAW kostuem actor=1 costume=0002 cel=22 hd=(572,664) 8bit=(143,166) blit=253x654 sort=318
+F=5 DRAW kostuem actor=12 costume=0026 cel=0 hd=(16,876) 8bit=(4,219) blit=1168x644 sort=380
+F=5 DRAW kostuem actor=2 costume=0025 cel=192 hd=(996,848) 8bit=(249,212) blit=232x376 sort=381
+F=5 DRAW kostuem actor=2 costume=0025 cel=5 hd=(924,904) 8bit=(231,226) blit=352x644 sort=381
+F=5 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=5064 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=6 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=6 DRAW raumobj obj=279 room=9 state=0 hd=(864,736) 8bit=(216,184) sz=736x128 surf=736x128 fl=0
+F=6 DRAW raumobj obj=275 room=9 state=0 hd=(1728,448) 8bit=(432,112) sz=544x928 surf=544x928 fl=0
+F=6 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=9
+F=6 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=9
+F=6 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=9
+F=6 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=9
+F=6 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=9
+F=6 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=9
+F=6 DRAW kostuem actor=1 costume=0002 cel=34 hd=(640,488) 8bit=(160,122) blit=116x198 sort=318
+F=6 DRAW kostuem actor=1 costume=0002 cel=22 hd=(572,664) 8bit=(143,166) blit=253x654 sort=318
+F=6 DRAW kostuem actor=12 costume=0026 cel=0 hd=(16,876) 8bit=(4,219) blit=1168x644 sort=380
+F=6 DRAW kostuem actor=2 costume=0025 cel=192 hd=(996,848) 8bit=(249,212) blit=232x376 sort=381
+F=6 DRAW kostuem actor=2 costume=0025 cel=5 hd=(924,904) 8bit=(231,226) blit=352x644 sort=381
+F=6 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=5191 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=7 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=7 DRAW raumobj obj=279 room=9 state=0 hd=(864,736) 8bit=(216,184) sz=736x128 surf=736x128 fl=0
+F=7 DRAW raumobj obj=275 room=9 state=0 hd=(1728,448) 8bit=(432,112) sz=544x928 surf=544x928 fl=0
+F=7 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=9
+F=7 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=9
+F=7 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=9
+F=7 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=9
+F=7 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=9
+F=7 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=9
+F=7 DRAW kostuem actor=1 costume=0002 cel=34 hd=(640,488) 8bit=(160,122) blit=116x198 sort=318
+F=7 DRAW kostuem actor=1 costume=0002 cel=22 hd=(572,664) 8bit=(143,166) blit=253x654 sort=318
+F=7 DRAW kostuem actor=12 costume=0026 cel=0 hd=(16,876) 8bit=(4,219) blit=1168x644 sort=380
+F=7 DRAW kostuem actor=2 costume=0025 cel=192 hd=(996,848) 8bit=(249,212) blit=232x376 sort=381
+F=7 DRAW kostuem actor=2 costume=0025 cel=5 hd=(924,904) 8bit=(231,226) blit=352x644 sort=381
+F=7 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=5300 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=8 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=8 DRAW raumobj obj=279 room=9 state=0 hd=(864,736) 8bit=(216,184) sz=736x128 surf=736x128 fl=0
+F=8 DRAW raumobj obj=275 room=9 state=0 hd=(1728,448) 8bit=(432,112) sz=544x928 surf=544x928 fl=0
+F=8 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=9
+F=8 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=9
+F=8 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=9
+F=8 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=9
+F=8 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=9
+F=8 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=9
+F=8 DRAW kostuem actor=1 costume=0002 cel=34 hd=(640,488) 8bit=(160,122) blit=116x198 sort=318
+F=8 DRAW kostuem actor=1 costume=0002 cel=22 hd=(572,664) 8bit=(143,166) blit=253x654 sort=318
+F=8 DRAW kostuem actor=12 costume=0026 cel=0 hd=(16,876) 8bit=(4,219) blit=1168x644 sort=380
+F=8 DRAW kostuem actor=2 costume=0025 cel=192 hd=(996,848) 8bit=(249,212) blit=232x376 sort=381
+F=8 DRAW kostuem actor=2 costume=0025 cel=5 hd=(924,904) 8bit=(231,226) blit=352x644 sort=381
+F=8 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=5409 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=9 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=9 DRAW raumobj obj=279 room=9 state=0 hd=(864,736) 8bit=(216,184) sz=736x128 surf=736x128 fl=0
+F=9 DRAW raumobj obj=275 room=9 state=0 hd=(1728,448) 8bit=(432,112) sz=544x928 surf=544x928 fl=0
+F=9 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=9
+F=9 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=9
+F=9 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=9
+F=9 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=9
+F=9 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=9
+F=9 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=9
+F=9 DRAW kostuem actor=1 costume=0002 cel=34 hd=(640,488) 8bit=(160,122) blit=116x198 sort=318
+F=9 DRAW kostuem actor=1 costume=0002 cel=22 hd=(572,664) 8bit=(143,166) blit=253x654 sort=318
+F=9 DRAW kostuem actor=12 costume=0026 cel=0 hd=(16,876) 8bit=(4,219) blit=1168x644 sort=380
+F=9 DRAW kostuem actor=2 costume=0025 cel=192 hd=(996,848) 8bit=(249,212) blit=232x376 sort=381
+F=9 DRAW kostuem actor=2 costume=0025 cel=5 hd=(924,904) 8bit=(231,226) blit=352x644 sort=381
+F=9 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=5516 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=10 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=10 DRAW raumobj obj=279 room=9 state=0 hd=(864,736) 8bit=(216,184) sz=736x128 surf=736x128 fl=0
+F=10 DRAW raumobj obj=275 room=9 state=0 hd=(1728,448) 8bit=(432,112) sz=544x928 surf=544x928 fl=0
+F=10 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=9
+F=10 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=9
+F=10 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=9
+F=10 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=9
+F=10 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=9
+F=10 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=9
+F=10 hdperf: lade kostuem akos=2 frame=415 ms=2 w=0 h=0 call=render cache=kalt
+F=10 DRAW kostuem actor=1 costume=0002 cel=415 hd=(640,488) 8bit=(160,122) blit=116x198 sort=318
+F=10 DRAW kostuem actor=1 costume=0002 cel=22 hd=(572,664) 8bit=(143,166) blit=253x654 sort=318
+F=10 DRAW kostuem actor=12 costume=0026 cel=0 hd=(16,876) 8bit=(4,219) blit=1168x644 sort=380
+F=10 DRAW kostuem actor=2 costume=0025 cel=192 hd=(996,848) 8bit=(249,212) blit=232x376 sort=381
+F=10 DRAW kostuem actor=2 costume=0025 cel=5 hd=(924,904) 8bit=(231,226) blit=352x644 sort=381
+F=10 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=5644 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=11 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=11 DRAW raumobj obj=279 room=9 state=0 hd=(864,736) 8bit=(216,184) sz=736x128 surf=736x128 fl=0
+F=11 DRAW raumobj obj=275 room=9 state=0 hd=(1728,448) 8bit=(432,112) sz=544x928 surf=544x928 fl=0
+F=11 hdperf: lade kostuem akos=2 frame=414 ms=2 w=0 h=0 call=render cache=kalt
+F=11 DRAW kostuem actor=1 costume=0002 cel=414 hd=(640,488) 8bit=(160,122) blit=116x198 sort=318
+F=11 DRAW kostuem actor=1 costume=0002 cel=22 hd=(572,664) 8bit=(143,166) blit=253x654 sort=318
+F=11 DRAW kostuem actor=12 costume=0026 cel=0 hd=(16,876) 8bit=(4,219) blit=1168x644 sort=380
+F=11 DRAW kostuem actor=2 costume=0025 cel=192 hd=(996,848) 8bit=(249,212) blit=232x376 sort=381
+F=11 DRAW kostuem actor=2 costume=0025 cel=5 hd=(924,904) 8bit=(231,226) blit=352x644 sort=381
+F=11 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=5805 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=12 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=12 DRAW raumobj obj=279 room=9 state=0 hd=(864,736) 8bit=(216,184) sz=736x128 surf=736x128 fl=0
+F=12 DRAW raumobj obj=275 room=9 state=0 hd=(1728,448) 8bit=(432,112) sz=544x928 surf=544x928 fl=0
+F=12 DRAW kostuem actor=1 costume=0002 cel=34 hd=(640,488) 8bit=(160,122) blit=116x198 sort=318
+F=12 DRAW kostuem actor=1 costume=0002 cel=22 hd=(572,664) 8bit=(143,166) blit=253x654 sort=318
+F=12 DRAW kostuem actor=12 costume=0026 cel=0 hd=(16,876) 8bit=(4,219) blit=1168x644 sort=380
+F=12 DRAW kostuem actor=2 costume=0025 cel=192 hd=(996,848) 8bit=(249,212) blit=232x376 sort=381
+F=12 DRAW kostuem actor=2 costume=0025 cel=5 hd=(924,904) 8bit=(231,226) blit=352x644 sort=381
+F=12 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=5916 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=13 step2info: useClean=1 cleanValid=1 hdRoom=9 curRoom=9 xstart=0 vorlageAusschnitt=0 userPut=1
+F=13 DRAW raumobj obj=279 room=9 state=0 hd=(864,736) 8bit=(216,184) sz=736x128 surf=736x128 fl=0
+F=13 DRAW raumobj obj=275 room=9 state=0 hd=(1728,448) 8bit=(432,112) sz=544x928 surf=544x928 fl=0
+F=13 DRAW kostuem actor=1 costume=0002 cel=34 hd=(640,488) 8bit=(160,122) blit=116x198 sort=318
+F=13 DRAW kostuem actor=1 costume=0002 cel=22 hd=(572,664) 8bit=(143,166) blit=253x654 sort=318
+F=13 DRAW kostuem actor=12 costume=0026 cel=0 hd=(16,876) 8bit=(4,219) blit=1168x644 sort=380
+F=13 DRAW kostuem actor=2 costume=0025 cel=192 hd=(996,848) 8bit=(249,212) blit=232x376 sort=381
+F=13 DRAW kostuem actor=2 costume=0025 cel=5 hd=(924,904) 8bit=(231,226) blit=352x644 sort=381
+F=13 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=6449 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=14 hdperf: lade hintergrund room=14 ms=324 w=5984 h=1920 cache=kalt
+F=14 hdperf: lade objekt obj=377 room=14 state=0 ms=6 w=832 h=192 call=intern cache=kalt
+F=14 hdperf: lade objekt obj=376 room=14 state=0 ms=12 w=416 h=640 call=intern cache=kalt
+F=14 hdperf: lade objekt obj=383 room=14 state=0 ms=2 w=192 h=160 call=intern cache=kalt
+F=14 hdperf: lade objekt obj=385 room=14 state=0 ms=2 w=224 h=224 call=intern cache=kalt
+F=14 hdperf: lade objekt obj=396 room=14 state=0 ms=2 w=224 h=224 call=intern cache=kalt
+F=14 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=14 ROOM CHANGE: entering room 14, 200 objects:
+F=14 ROOM OBJ: oi=28 obj=395 fl=0 state=0 pos=(232,88) sz=(96x160) name=
+F=14 ROOM OBJ: oi=27 obj=394 fl=0 state=0 pos=(1336,232) sz=(64x32) name=
+F=14 ROOM OBJ: oi=26 obj=377 fl=0 state=1 pos=(544,384) sz=(208x48) name=fortbase-monkey-prints
+F=14 ROOM OBJ: oi=25 obj=392 fl=0 state=0 pos=(1224,112) sz=(56x56) name=
+F=14 ROOM OBJ: oi=24 obj=391 fl=0 state=0 pos=(1264,328) sz=(64x64) name=
+F=14 ROOM OBJ: oi=23 obj=390 fl=0 state=0 pos=(1040,312) sz=(72x64) name=
+F=14 ROOM OBJ: oi=22 obj=389 fl=0 state=0 pos=(360,120) sz=(64x72) name=
+F=14 ROOM OBJ: oi=21 obj=388 fl=0 state=0 pos=(288,56) sz=(64x56) name=
+F=14 ROOM OBJ: oi=20 obj=387 fl=0 state=0 pos=(128,96) sz=(64x56) name=
+F=14 ROOM OBJ: oi=19 obj=382 fl=0 state=0 pos=(1000,320) sz=(48x56) name=
+F=14 ROOM OBJ: oi=18 obj=381 fl=0 state=0 pos=(56,208) sz=(160x152) name=
+F=14 ROOM OBJ: oi=17 obj=378 fl=0 state=0 pos=(1416,0) sz=(88x480) name=
+F=14 ROOM OBJ: oi=16 obj=375 fl=0 state=0 pos=(0,0) sz=(80x480) name=
+F=14 ROOM OBJ: oi=15 obj=393 fl=0 state=0 pos=(1408,128) sz=(48x40) name=
+F=14 ROOM OBJ: oi=14 obj=386 fl=0 state=0 pos=(8,96) sz=(64x64) name=
+F=14 ROOM OBJ: oi=13 obj=379 fl=0 state=0 pos=(464,40) sz=(352x296) name=
+F=14 ROOM OBJ: oi=12 obj=380 fl=0 state=0 pos=(800,232) sz=(104x96) name=
+F=14 ROOM OBJ: oi=11 obj=384 fl=0 state=0 pos=(808,272) sz=(16x24) name=
+F=14 ROOM OBJ: oi=10 obj=376 fl=0 state=0 pos=(584,264) sz=(104x160) name=fortbase-elaine-statue
+F=14 ROOM OBJ: oi=9 obj=383 fl=0 state=1 pos=(512,376) sz=(48x40) name=fortbase-elaine-plaque
+F=14 ROOM OBJ: oi=8 obj=385 fl=0 state=0 pos=(776,368) sz=(56x56) name=glowing-ember-object
+F=14 ROOM OBJ: oi=7 obj=396 fl=0 state=0 pos=(776,368) sz=(56x56) name=big-glowing-ember-object
+F=14 ROOM OBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) name=dialog-increment-icon
+F=14 ROOM OBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) name=dialog-decrement-icon
+F=14 ROOM OBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) name=system-cursor-icon
+F=14 ROOM OBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) name=inventory-bg-object
+F=14 ROOM OBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) name=increment-inventory-arrow
+F=14 ROOM OBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) name=decrement-inventory-arrow
+F=14 JEV EGO: actor=1 x=1381 y=467 room=14
+F=14 JEV INV: count=5 objs=100,283,336,343,707
+F=14 JEV ACT: obj=396 name=big-glowing-ember-object pos=(776,368) sz=(56x56) verbs=5,6,7,8 where=1 untouch=0
+F=14 JEV ACT: obj=385 name=glowing-ember-object pos=(776,368) sz=(56x56) verbs=5,6,7,8 where=1 untouch=0
+F=14 JEV ACT: obj=383 name=fortbase-elaine-plaque pos=(512,376) sz=(48x40) verbs=6 where=1 untouch=0
+F=14 JEV ACT: obj=376 name=fortbase-elaine-statue pos=(584,264) sz=(104x160) verbs=6,7,8 where=1 untouch=1
+F=14 JEV ACT: obj=384 name= pos=(808,272) sz=(16x24) verbs=7 where=1 untouch=0
+F=14 JEV ACT: obj=380 name= pos=(800,232) sz=(104x96) verbs=6 where=1 untouch=0
+F=14 JEV ACT: obj=379 name= pos=(464,40) sz=(352x296) verbs=6 where=1 untouch=0
+F=14 JEV ACT: obj=386 name= pos=(8,96) sz=(64x64) verbs=6,7,8 where=1 untouch=1
+F=14 JEV ACT: obj=393 name= pos=(1408,128) sz=(48x40) verbs=6,7,8 where=1 untouch=0
+F=14 JEV ACT: obj=375 name= pos=(0,0) sz=(80x480) verbs=9 where=1 untouch=0
+F=14 JEV ACT: obj=378 name= pos=(1416,0) sz=(88x480) verbs=9 where=1 untouch=0
+F=14 JEV ACT: obj=381 name= pos=(56,208) sz=(160x152) verbs=6 where=1 untouch=0
+F=14 JEV ACT: obj=382 name= pos=(1000,320) sz=(48x56) verbs=6 where=1 untouch=0
+F=14 JEV ACT: obj=387 name= pos=(128,96) sz=(64x56) verbs=6,7,8 where=1 untouch=0
+F=14 JEV ACT: obj=388 name= pos=(288,56) sz=(64x56) verbs=6,7,8 where=1 untouch=1
+F=14 JEV ACT: obj=389 name= pos=(360,120) sz=(64x72) verbs=6,7,8 where=1 untouch=1
+F=14 JEV ACT: obj=390 name= pos=(1040,312) sz=(72x64) verbs=6,7,8 where=1 untouch=0
+F=14 JEV ACT: obj=391 name= pos=(1264,328) sz=(64x64) verbs=6,7,8 where=1 untouch=0
+F=14 JEV ACT: obj=392 name= pos=(1224,112) sz=(56x56) verbs=6,7,8 where=1 untouch=0
+F=14 JEV ACT: obj=377 name=fortbase-monkey-prints pos=(544,384) sz=(208x48) verbs=6,7,8 where=1 untouch=0
+F=14 JEV ACT: obj=394 name= pos=(1336,232) sz=(64x32) verbs=6 where=1 untouch=0
+F=14 JEV ACT: obj=395 name= pos=(232,88) sz=(96x160) verbs=6 where=1 untouch=0
+F=14 WAITCURSOR an frame=14 room=14 t=6479 sz=320x224
+F=14 hdperf: lade kostuem akos=2 frame=8 ms=11 w=0 h=0 call=prewarm-raum cache=kalt
+F=14 hdperf: lade kostuem akos=73 frame=16 ms=26 w=0 h=0 call=prewarm-raum cache=kalt
+F=14 hdperf: lade kostuem akos=69 frame=4 ms=8 w=0 h=0 call=prewarm-raum cache=kalt
+F=14 hdperf: lade kostuem akos=67 frame=2 ms=8 w=0 h=0 call=prewarm-raum cache=kalt
+F=14 hdperf: lade kostuem akos=68 frame=24 ms=7 w=0 h=0 call=prewarm-raum cache=kalt
+F=14 hdperf: lade kostuem akos=70 frame=6 ms=8 w=0 h=0 call=prewarm-raum cache=kalt
+F=14 hdperf: lade kostuem akos=74 frame=15 ms=6 w=0 h=0 call=prewarm-raum cache=kalt
+F=14 PREWARM: room 14 — 0 objects, 206 costume frames cached
+F=14 WAITCURSOR aus frame=14 room=14 t=7505 bleibt=0
+F=14 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=14 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=14 RENDER obj=105 fl=4 visible=2688 invActive=0
+F=14 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=14 RENDER obj=115 fl=2 visible=1664 invActive=0
+F=14 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=14 RENDER obj=116 fl=1 visible=1664 invActive=0
+F=14 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=14 DRAW kostuem actor=20 costume=0069 cel=38 hd=(1492,424) 8bit=(373,106) blit=201x218 sort=158
+F=14 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=14 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=14 DRAW kostuem actor=18 costume=0069 cel=4 hd=(724,1176) 8bit=(181,294) blit=293x299 sort=365
+F=14 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=14 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=14 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=14 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+F=14 hdperf: raumeintritt room=14 t0=6103 bg=326 ms davor=46 ms vorladung=1010 ms rest=64 ms erstes_bild=1446 ms dekodes=7
+FRAMESTATE t=7717 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=15 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=15 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=15 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=15 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=15 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=15 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=15 DRAW kostuem actor=20 costume=0069 cel=2 hd=(1492,428) 8bit=(373,107) blit=201x214 sort=158
+F=15 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=15 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=15 DRAW kostuem actor=18 costume=0069 cel=3 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=15 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=15 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=15 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=15 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=7852 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=16 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=16 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=16 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=16 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=16 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=16 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=16 DRAW kostuem actor=20 costume=0069 cel=14 hd=(1492,428) 8bit=(373,107) blit=201x214 sort=158
+F=16 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=16 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=16 DRAW kostuem actor=18 costume=0069 cel=40 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=16 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=16 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=16 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=16 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=7969 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=17 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=17 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=17 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=17 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=17 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=17 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=17 DRAW kostuem actor=20 costume=0069 cel=2 hd=(1492,428) 8bit=(373,107) blit=201x214 sort=158
+F=17 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=17 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=17 DRAW kostuem actor=18 costume=0069 cel=3 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=17 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=17 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=17 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=17 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=8285 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=18 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=18 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=18 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=18 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=18 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=18 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=18 DRAW kostuem actor=20 costume=0069 cel=15 hd=(1492,424) 8bit=(373,106) blit=201x220 sort=158
+F=18 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=18 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=18 DRAW kostuem actor=18 costume=0069 cel=3 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=18 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=18 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=18 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=18 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=8389 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=19 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=19 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=19 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=19 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=19 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=19 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=19 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=19 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=19 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=19 DRAW kostuem actor=18 costume=0069 cel=3 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=19 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=19 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=19 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=19 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=8491 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=20 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=20 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=20 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=20 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=20 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=20 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=20 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=20 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=20 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=20 DRAW kostuem actor=18 costume=0069 cel=3 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=20 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=20 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=20 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=20 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=8719 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=21 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=21 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=21 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=21 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=21 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=21 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=21 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=21 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=21 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=21 DRAW kostuem actor=18 costume=0069 cel=3 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=21 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=21 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=21 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=21 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=8809 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=22 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=22 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=22 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=22 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=22 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=22 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=22 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=22 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=22 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=22 DRAW kostuem actor=18 costume=0069 cel=3 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=22 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=22 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=22 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=22 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=8937 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=23 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=23 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=23 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=23 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=23 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=23 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=23 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=23 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=23 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=23 DRAW kostuem actor=18 costume=0069 cel=3 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=23 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=23 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=23 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=23 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=9142 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=24 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=24 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=24 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=24 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=24 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=24 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=24 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=24 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=24 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=24 DRAW kostuem actor=18 costume=0069 cel=3 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=24 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=24 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=24 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=24 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=9233 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=25 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=25 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=25 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=25 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=25 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=25 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=25 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=25 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=25 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=25 DRAW kostuem actor=18 costume=0069 cel=3 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=25 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=25 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=25 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=25 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=9354 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=26 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=26 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=26 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=26 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=26 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=26 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=26 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=26 DRAW kostuem actor=24 costume=0070 cel=18 hd=(2396,540) 8bit=(599,135) blit=210x123 sort=162
+F=26 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=26 DRAW kostuem actor=18 costume=0069 cel=3 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=26 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=26 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=26 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=26 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=9567 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=27 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=27 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=27 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=27 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=27 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=27 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=27 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=27 DRAW kostuem actor=24 costume=0070 cel=19 hd=(2376,540) 8bit=(594,135) blit=191x114 sort=162
+F=27 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=27 DRAW kostuem actor=18 costume=0069 cel=3 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=27 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=27 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=27 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=27 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=9680 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=28 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=28 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=28 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=28 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=28 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=28 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=28 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=28 DRAW kostuem actor=24 costume=0070 cel=20 hd=(2396,540) 8bit=(599,135) blit=210x123 sort=162
+F=28 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=28 DRAW kostuem actor=18 costume=0069 cel=3 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=28 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=28 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=28 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=28 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=9769 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=29 hdperf: hintergrund 3 ms im Schnitt, max 14 ms (30 Bilder)
+F=29 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=29 hdperf: vordergrund 1 ms im Schnitt, max 4 ms, 0 Vordergrundpixel (30 Bilder)
+F=29 hdperf: vorstufe 0 ms, maskenaufbau 2 ms, zwischenschritt 1 ms (30 Bilder)
+F=29 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=29 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=29 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=29 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=29 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=29 hdperf: lade kostuem akos=73 frame=1 ms=28 w=0 h=0 call=render cache=kalt
+F=29 hdperf: lade kostuem akos=74 frame=0 ms=8 w=0 h=0 call=render cache=kalt
+F=29 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=29 DRAW kostuem actor=24 costume=0070 cel=21 hd=(2352,512) 8bit=(588,128) blit=167x139 sort=162
+F=29 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=29 DRAW kostuem actor=18 costume=0069 cel=3 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=29 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=29 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=29 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=29 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+F=29 hdperf: objekte+kostueme+schrift 114 ms im Schnitt, max 1069 ms (30 Bilder)
+F=29 hdperf: kostuemzugriffe treffer=306 dekode=15 (seit Start)
+F=29 hdperf: celdekode je Cel laden=6.2 (png=4.6 konv=0.4 franse=1.0) loecher=2.4 kopie=0.8 dest=0.5 prune=0.0 ms, 0.24 MPix je Cel, 19.55 ms/MPix Dekode
+F=29 hdperf: step2.5 objekte 65 ms, step2.6 kostueme 40 ms (30 Bilder)
+F=29 hdperf: uebergabe an die grafik 2 ms im Schnitt, max 4 ms (30 Bilder)
+FRAMESTATE t=10011 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=30 FRAME-TIMING: avg=149ms max=1215ms FPS=6.7 (30 frames)
+F=30 F=30 JEV EGO: actor=1 x=1381 y=467 room=14
+F=30 F=30 JEV INVTICK: count=5 objs=100,283,336,343,707
+F=30 F=30 JEV INPUT: userPut=1 cutsceneDepth=0 leftBtn=0
+F=30 hdperf: vorladung 0 ms im Schnitt, max 2 ms (30 Bilder)
+F=30 hdperf: komposition gesamt 150 ms im Schnitt, max 1216 ms (30 Bilder)
+F=30 hdperf: bildzeit 221 ms im Schnitt, max 1681 ms (30 Runden, 4.5 FPS, davon warten 56 ms, scummLoop 164 ms)
+F=30 room=14 hdRoom=14 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=30 hdgeom: scale=4 camX=3424 camY=0 bg=5984x1920 room=1496x480 comp=2560x1920 xstart=856 vs=640x480 pitch=648
+F=30 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=30 step2 invArea: fg=0/0 (0.0%) hdRoom=14 curRoom=14 cleanValid=1 verbDraw=0
+F=30 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=30 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=30 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=30 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=30 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=30 step2.5 objects: loaded=0 skipped=0 culled=2 randdeckend=0 randhalb=0
+F=30 ACTOR: id=1 costume=0002 cel=58 pos=(1381,467) elev=0 xstart=856 scale=(208,208) w=24 top=259 bot=480 room=14 hd=1 rel=(-43,-195) limb0=(-43,-195) nLimb=2 face=1
+F=30 ACTOR: id=17 costume=0073 cel=2 pos=(0,0) elev=0 xstart=856 scale=(255,255) w=24 top=2147483647 bot=0 room=14 hd=1 rel=(0,331) limb0=(0,331) nLimb=1 face=1
+F=30 ACTOR: id=18 costume=0069 cel=3 pos=(1065,365) elev=0 xstart=856 scale=(175,175) w=24 top=288 bot=369 room=14 hd=1 rel=(0,0) limb0=(0,0) nLimb=2 face=1
+F=30 ACTOR: id=19 costume=0067 cel=0 pos=(609,77) elev=0 xstart=856 scale=(20,20) w=24 top=2147483647 bot=0 room=14 hd=1 rel=(0,0) limb0=(0,0) nLimb=2 face=1
+F=30 ACTOR: id=20 costume=0069 cel=6 pos=(1248,158) elev=0 xstart=856 scale=(120,120) w=24 top=106 bot=161 room=14 hd=1 rel=(0,0) limb0=(0,0) nLimb=2 face=1
+F=30 ACTOR: id=21 costume=0068 cel=6 pos=(688,158) elev=0 xstart=856 scale=(25,25) w=24 top=2147483647 bot=0 room=14 hd=1 rel=(-40,-95) limb0=(-40,-95) nLimb=1 face=0
+F=30 ACTOR: id=22 costume=0068 cel=0 pos=(1292,388) elev=0 xstart=856 scale=(170,170) w=24 top=328 bot=390 room=14 hd=1 rel=(-41,-93) limb0=(-41,-93) nLimb=1 face=0
+F=30 ACTOR: id=23 costume=0067 cel=15 pos=(900,285) elev=0 xstart=856 scale=(60,60) w=24 top=259 bot=287 room=14 hd=1 rel=(0,0) limb0=(0,0) nLimb=2 face=1
+F=30 ACTOR: id=24 costume=0070 cel=6 pos=(1428,162) elev=0 xstart=856 scale=(100,100) w=24 top=126 bot=163 room=14 hd=1 rel=(-40,-95) limb0=(-40,-95) nLimb=1 face=0
+F=30 ACTOR: id=25 costume=0067 cel=6 pos=(669,133) elev=0 xstart=856 scale=(30,30) w=24 top=2147483647 bot=0 room=14 hd=1 rel=(0,0) limb0=(0,0) nLimb=2 face=1
+F=30 ACTOR: id=26 costume=0067 cel=15 pos=(160,148) elev=0 xstart=856 scale=(150,150) w=24 top=2147483647 bot=0 room=14 hd=1 rel=(0,0) limb0=(0,0) nLimb=2 face=1
+F=30 ACTOR: id=27 costume=0067 cel=10 pos=(736,174) elev=0 xstart=856 scale=(25,25) w=24 top=2147483647 bot=0 room=14 hd=1 rel=(0,0) limb0=(0,0) nLimb=2 face=1
+F=30 ACTOR: id=28 costume=0067 cel=0 pos=(724,157) elev=0 xstart=856 scale=(25,25) w=24 top=2147483647 bot=0 room=14 hd=1 rel=(0,0) limb0=(0,0) nLimb=2 face=1
+F=30 ACTOR: id=43 costume=0074 cel=1 pos=(640,0) elev=0 xstart=856 scale=(255,255) w=24 top=2147483647 bot=0 room=14 hd=1 rel=(0,334) limb0=(0,334) nLimb=1 face=1
+F=30 hdperf: lade kostuem akos=73 frame=2 ms=26 w=0 h=0 call=render cache=kalt
+F=30 hdperf: lade kostuem akos=74 frame=1 ms=7 w=0 h=0 call=render cache=kalt
+F=30 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=30 costume HIT: actor=20 costume=0069 cel=6 pos=(1496,424) surf=428x468 sort=158 scl=120,120 blit=201x220
+F=30 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=30 costume HIT: actor=24 costume=0070 cel=6 pos=(2348,500) surf=428x384 sort=162 scl=100,100 blit=167x150
+F=30 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=30 costume HIT: actor=23 costume=0067 cel=15 pos=(140,1036) surf=428x468 sort=285 scl=60,60 blit=100x110
+F=30 DRAW kostuem actor=18 costume=0069 cel=3 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=30 costume HIT: actor=18 costume=0069 cel=3 pos=(728,1156) surf=428x468 sort=365 scl=175,175 blit=293x321
+F=30 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=30 costume HIT: actor=22 costume=0068 cel=0 pos=(1852,1304) surf=428x380 sort=388 scl=170,170 blit=285x253
+F=30 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=30 costume HIT: actor=1 costume=0002 cel=58 pos=(2012,1032) surf=172x256 sort=467 scl=208,208 blit=140x208
+F=30 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=30 costume HIT: actor=1 costume=0002 cel=8 pos=(1960,1232) surf=328x848 sort=467 scl=208,208 blit=267x688
+F=30 step2.6 costumes: loaded=7 skipped=66 (noCostume=66 noCel=0 noHdCostume=0 loadFail=0) maskiert=1178 saum=0 randdeckend=0 randhalb=34493 px=288996 rest8=0 schatten=9402
+F=30 hdperf: kostuempfad je Eintrag laden=403 vorbereiten=14 punkte=6184 rest8=62 us
+F=30 hdperf: kostuempfad 189 Eintraege, 15609332 Punkte, 68231 Zeilen, rest8-Flaeche=-2155157, gesamt 1259 ms, dies Bild Treffer 13 Dekodes 2
+F=30 step2.6b ui-overlay: pixels=0 (optimized: 8-bit scan) zeit 1 ms im Schnitt, max 4 ms (30 Bilder)
+F=30 step2.6c inv-board: deferred=1 pos=(0,0) surf=2560x1888 drawn=4137910
+F=30 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=10228 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=31 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=31 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=31 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=31 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=31 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=31 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=31 hdperf: lade kostuem akos=73 frame=3 ms=26 w=0 h=0 call=render cache=kalt
+F=31 hdperf: lade kostuem akos=74 frame=2 ms=6 w=0 h=0 call=render cache=kalt
+F=31 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=31 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=31 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=31 DRAW kostuem actor=18 costume=0069 cel=3 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=31 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=31 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=31 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=31 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=10366 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=32 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=32 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=32 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=32 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=32 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=32 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=32 hdperf: lade kostuem akos=74 frame=3 ms=5 w=0 h=0 call=render cache=kalt
+F=32 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=32 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=32 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=32 DRAW kostuem actor=18 costume=0069 cel=3 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=32 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=32 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=32 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=32 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=10584 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=33 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=33 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=33 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=33 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=33 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=33 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=33 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=33 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=33 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=33 DRAW kostuem actor=18 costume=0069 cel=3 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=33 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=33 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=33 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=33 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=10677 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=34 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=34 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=34 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=34 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=34 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=34 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=34 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=34 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=34 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=34 DRAW kostuem actor=18 costume=0069 cel=3 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=34 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=34 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=34 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=34 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=10769 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=35 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=35 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=35 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=35 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=35 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=35 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=35 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=35 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=35 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=35 DRAW kostuem actor=18 costume=0069 cel=3 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=35 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=35 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=35 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=35 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=10978 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=36 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=36 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=36 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=36 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=36 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=36 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=36 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=36 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=36 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=36 DRAW kostuem actor=18 costume=0069 cel=3 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=36 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=36 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=36 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=36 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=11071 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=37 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=37 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=37 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=37 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=37 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=37 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=37 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=37 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=37 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=37 DRAW kostuem actor=18 costume=0069 cel=3 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=37 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=37 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=37 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=37 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=11164 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=38 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=38 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=38 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=38 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=38 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=38 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=38 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=38 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=38 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=38 DRAW kostuem actor=18 costume=0069 cel=3 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=38 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=38 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=38 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=38 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=11399 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=39 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=39 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=39 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=39 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=39 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=39 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=39 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=39 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=39 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=39 DRAW kostuem actor=18 costume=0069 cel=3 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=39 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=39 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=39 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=39 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=11506 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=40 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=40 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=40 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=40 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=40 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=40 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=40 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=40 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=40 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=40 DRAW kostuem actor=18 costume=0069 cel=3 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=40 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=40 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=40 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=40 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=11604 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=41 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=41 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=41 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=41 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=41 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=41 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=41 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=41 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=41 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=41 DRAW kostuem actor=18 costume=0069 cel=3 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=41 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=41 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=41 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=41 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=11815 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=42 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=42 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=42 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=42 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=42 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=42 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=42 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=42 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=42 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=42 DRAW kostuem actor=18 costume=0069 cel=3 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=42 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=42 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=42 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=42 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=11911 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=43 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=43 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=43 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=43 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=43 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=43 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=43 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=43 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=43 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=43 DRAW kostuem actor=18 costume=0069 cel=4 hd=(724,1176) 8bit=(181,294) blit=293x299 sort=365
+F=43 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=43 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=43 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=43 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=12008 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=44 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=44 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=44 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=44 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=44 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=44 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=44 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=44 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=44 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=44 DRAW kostuem actor=18 costume=0069 cel=4 hd=(724,1176) 8bit=(181,294) blit=293x299 sort=365
+F=44 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=44 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=44 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=44 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=12216 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=45 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=45 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=45 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=45 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=45 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=45 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=45 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=45 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=45 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=45 DRAW kostuem actor=18 costume=0069 cel=4 hd=(724,1176) 8bit=(181,294) blit=293x299 sort=365
+F=45 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=45 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=45 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=45 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=12310 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=46 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=46 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=46 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=46 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=46 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=46 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=46 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=46 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=46 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=46 DRAW kostuem actor=18 costume=0069 cel=4 hd=(724,1176) 8bit=(181,294) blit=293x299 sort=365
+F=46 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=46 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=46 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=46 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=12403 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=47 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=47 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=47 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=47 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=47 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=47 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=47 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=47 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=47 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=47 DRAW kostuem actor=18 costume=0069 cel=4 hd=(724,1176) 8bit=(181,294) blit=293x299 sort=365
+F=47 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=47 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=47 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=47 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=12605 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=48 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=48 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=48 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=48 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=48 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=48 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=48 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=48 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=48 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=48 DRAW kostuem actor=18 costume=0069 cel=4 hd=(724,1176) 8bit=(181,294) blit=293x299 sort=365
+F=48 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=48 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=48 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=48 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=12700 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=49 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=49 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=49 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=49 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=49 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=49 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=49 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=49 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=49 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=49 DRAW kostuem actor=18 costume=0069 cel=4 hd=(724,1176) 8bit=(181,294) blit=293x299 sort=365
+F=49 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=49 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=49 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=49 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=12791 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=50 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=50 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=50 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=50 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=50 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=50 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=50 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=50 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=50 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=50 DRAW kostuem actor=18 costume=0069 cel=4 hd=(724,1176) 8bit=(181,294) blit=293x299 sort=365
+F=50 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=50 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=50 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=50 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=12996 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=51 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=51 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=51 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=51 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=51 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=51 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=51 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=51 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=51 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=51 DRAW kostuem actor=18 costume=0069 cel=4 hd=(724,1176) 8bit=(181,294) blit=293x299 sort=365
+F=51 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=51 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=51 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=51 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=13089 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=52 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=52 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=52 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=52 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=52 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=52 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=52 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=52 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=52 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=52 DRAW kostuem actor=18 costume=0069 cel=4 hd=(724,1176) 8bit=(181,294) blit=293x299 sort=365
+F=52 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=52 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=52 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=52 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=13181 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=53 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=53 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=53 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=53 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=53 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=53 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=53 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=53 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=53 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=53 DRAW kostuem actor=18 costume=0069 cel=4 hd=(724,1176) 8bit=(181,294) blit=293x299 sort=365
+F=53 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=53 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=53 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=53 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=13385 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=54 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=54 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=54 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=54 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=54 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=54 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=54 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=54 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=54 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=54 DRAW kostuem actor=18 costume=0069 cel=4 hd=(724,1176) 8bit=(181,294) blit=293x299 sort=365
+F=54 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=54 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=54 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=54 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=13519 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=55 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=55 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=55 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=55 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=55 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=55 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=55 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=55 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=55 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=55 DRAW kostuem actor=18 costume=0069 cel=4 hd=(724,1176) 8bit=(181,294) blit=293x299 sort=365
+F=55 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=55 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=55 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=55 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=13636 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=56 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=56 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=56 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=56 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=56 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=56 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=56 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=56 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=56 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=56 DRAW kostuem actor=18 costume=0069 cel=4 hd=(724,1176) 8bit=(181,294) blit=293x299 sort=365
+F=56 DRAW kostuem actor=22 costume=0068 cel=0 hd=(1852,1304) 8bit=(463,326) blit=285x253 sort=388
+F=56 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=56 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=56 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=13872 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=57 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=57 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=57 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=57 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=57 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=57 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=57 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=57 DRAW kostuem actor=24 costume=0070 cel=11 hd=(2352,520) 8bit=(588,130) blit=167x133 sort=162
+F=57 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=57 DRAW kostuem actor=18 costume=0069 cel=4 hd=(724,1176) 8bit=(181,294) blit=293x299 sort=365
+F=57 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=57 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=57 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=57 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=13992 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=58 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=58 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=58 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=58 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=58 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=58 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=58 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=58 DRAW kostuem actor=24 costume=0070 cel=8 hd=(2352,504) 8bit=(588,126) blit=167x149 sort=162
+F=58 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=58 DRAW kostuem actor=18 costume=0069 cel=4 hd=(724,1176) 8bit=(181,294) blit=293x299 sort=365
+F=58 DRAW kostuem actor=22 costume=0068 cel=16 hd=(1848,1304) 8bit=(462,326) blit=285x256 sort=388
+F=58 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=58 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=58 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=14080 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=59 hdperf: hintergrund 2 ms im Schnitt, max 5 ms (30 Bilder)
+F=59 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=59 hdperf: vordergrund 0 ms im Schnitt, max 0 ms, 0 Vordergrundpixel (30 Bilder)
+F=59 hdperf: vorstufe 0 ms, maskenaufbau 0 ms, zwischenschritt 1 ms (30 Bilder)
+F=59 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=59 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=59 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=59 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=59 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=59 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=59 DRAW kostuem actor=24 costume=0070 cel=9 hd=(2352,504) 8bit=(588,126) blit=167x149 sort=162
+F=59 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=59 DRAW kostuem actor=18 costume=0069 cel=4 hd=(724,1176) 8bit=(181,294) blit=293x299 sort=365
+F=59 DRAW kostuem actor=22 costume=0068 cel=17 hd=(1848,1304) 8bit=(462,326) blit=285x256 sort=388
+F=59 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=59 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=59 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+F=59 hdperf: objekte+kostueme+schrift 43 ms im Schnitt, max 76 ms (30 Bilder)
+F=59 hdperf: kostuemzugriffe treffer=751 dekode=20 (seit Start)
+F=59 hdperf: celdekode je Cel laden=6.6 (png=4.8 konv=0.4 franse=1.2) loecher=3.0 kopie=1.0 dest=0.6 prune=0.0 ms, 0.28 MPix je Cel, 17.34 ms/MPix Dekode
+F=59 hdperf: step2.5 objekte 0 ms, step2.6 kostueme 29 ms (30 Bilder)
+F=59 hdperf: uebergabe an die grafik 2 ms im Schnitt, max 3 ms (30 Bilder)
+FRAMESTATE t=14296 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=60 FRAME-TIMING: avg=89ms max=187ms FPS=11.2 (30 frames)
+F=60 F=60 JEV EGO: actor=1 x=1381 y=467 room=14
+F=60 F=60 JEV INVTICK: count=5 objs=100,283,336,343,707
+F=60 F=60 JEV INPUT: userPut=1 cutsceneDepth=0 leftBtn=0
+F=60 hdperf: vorladung 0 ms im Schnitt, max 5 ms (30 Bilder)
+F=60 hdperf: komposition gesamt 90 ms im Schnitt, max 187 ms (30 Bilder)
+F=60 hdperf: bildzeit 142 ms im Schnitt, max 240 ms (30 Runden, 7.0 FPS, davon warten 51 ms, scummLoop 91 ms)
+F=60 room=14 hdRoom=14 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=60 hdgeom: scale=4 camX=3424 camY=0 bg=5984x1920 room=1496x480 comp=2560x1920 xstart=856 vs=640x480 pitch=648
+F=60 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=60 step2 invArea: fg=0/0 (0.0%) hdRoom=14 curRoom=14 cleanValid=1 verbDraw=0
+F=60 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=60 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=60 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=60 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=60 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=60 step2.5 objects: loaded=0 skipped=0 culled=2 randdeckend=0 randhalb=0
+F=60 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=60 costume HIT: actor=20 costume=0069 cel=6 pos=(1496,424) surf=428x468 sort=158 scl=120,120 blit=201x220
+F=60 DRAW kostuem actor=24 costume=0070 cel=0 hd=(2352,504) 8bit=(588,126) blit=167x149 sort=162
+F=60 costume HIT: actor=24 costume=0070 cel=0 pos=(2352,504) surf=428x380 sort=162 scl=100,100 blit=167x149
+F=60 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=60 costume HIT: actor=23 costume=0067 cel=15 pos=(140,1036) surf=428x468 sort=285 scl=60,60 blit=100x110
+F=60 DRAW kostuem actor=18 costume=0069 cel=4 hd=(724,1176) 8bit=(181,294) blit=293x299 sort=365
+F=60 costume HIT: actor=18 costume=0069 cel=4 pos=(724,1176) surf=428x436 sort=365 scl=175,175 blit=293x299
+F=60 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=60 costume HIT: actor=22 costume=0068 cel=6 pos=(1848,1300) surf=428x384 sort=388 scl=170,170 blit=285x256
+F=60 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=60 costume HIT: actor=1 costume=0002 cel=58 pos=(2012,1032) surf=172x256 sort=467 scl=208,208 blit=140x208
+F=60 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=60 costume HIT: actor=1 costume=0002 cel=8 pos=(1960,1232) surf=328x848 sort=467 scl=208,208 blit=267x688
+F=60 step2.6 costumes: loaded=7 skipped=66 (noCostume=66 noCel=0 noHdCostume=0 loadFail=0) maskiert=1178 saum=0 randdeckend=0 randhalb=33957 px=288125 rest8=0 schatten=9417
+F=60 hdperf: kostuempfad je Eintrag laden=291 vorbereiten=12 punkte=4906 rest8=32 us
+F=60 hdperf: kostuempfad 399 Eintraege, 24260157 Punkte, 126327 Zeilen, rest8-Flaeche=-7905723, gesamt 2091 ms, dies Bild Treffer 15 Dekodes 0
+F=60 step2.6b ui-overlay: pixels=0 (optimized: 8-bit scan) zeit 0 ms im Schnitt, max 0 ms (30 Bilder)
+F=60 step2.6c inv-board: deferred=1 pos=(0,0) surf=2560x1888 drawn=4137910
+F=60 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=14432 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=61 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=61 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=61 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=61 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=61 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=61 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=61 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=61 DRAW kostuem actor=24 costume=0070 cel=7 hd=(2352,512) 8bit=(588,128) blit=167x141 sort=162
+F=61 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=61 DRAW kostuem actor=18 costume=0069 cel=4 hd=(724,1176) 8bit=(181,294) blit=293x299 sort=365
+F=61 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=61 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=61 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=61 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=14536 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=62 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=62 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=62 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=62 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=62 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=62 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=62 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=62 DRAW kostuem actor=24 costume=0070 cel=7 hd=(2352,512) 8bit=(588,128) blit=167x141 sort=162
+F=62 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=62 DRAW kostuem actor=18 costume=0069 cel=4 hd=(724,1176) 8bit=(181,294) blit=293x299 sort=365
+F=62 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=62 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=62 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=62 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=14825 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=63 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=63 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=63 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=63 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=63 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=63 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=63 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=63 DRAW kostuem actor=24 costume=0070 cel=7 hd=(2352,512) 8bit=(588,128) blit=167x141 sort=162
+F=63 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=63 DRAW kostuem actor=18 costume=0069 cel=4 hd=(724,1176) 8bit=(181,294) blit=293x299 sort=365
+F=63 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=63 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=63 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=63 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=15031 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=64 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=64 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=64 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=64 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=64 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=64 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=64 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=64 DRAW kostuem actor=24 costume=0070 cel=7 hd=(2352,512) 8bit=(588,128) blit=167x141 sort=162
+F=64 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=64 DRAW kostuem actor=18 costume=0069 cel=4 hd=(724,1176) 8bit=(181,294) blit=293x299 sort=365
+F=64 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=64 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=64 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=64 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=15187 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=65 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=65 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=65 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=65 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=65 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=65 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=65 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=65 DRAW kostuem actor=24 costume=0070 cel=7 hd=(2352,512) 8bit=(588,128) blit=167x141 sort=162
+F=65 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=65 DRAW kostuem actor=18 costume=0069 cel=4 hd=(724,1176) 8bit=(181,294) blit=293x299 sort=365
+F=65 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=65 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=65 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=65 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=15502 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=66 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=66 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=66 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=66 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=66 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=66 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=66 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=66 DRAW kostuem actor=24 costume=0070 cel=7 hd=(2352,512) 8bit=(588,128) blit=167x141 sort=162
+F=66 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=66 DRAW kostuem actor=18 costume=0069 cel=4 hd=(724,1176) 8bit=(181,294) blit=293x299 sort=365
+F=66 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=66 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=66 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=66 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=15601 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=67 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=67 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=67 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=67 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=67 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=67 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=67 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=67 DRAW kostuem actor=24 costume=0070 cel=7 hd=(2352,512) 8bit=(588,128) blit=167x141 sort=162
+F=67 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=67 DRAW kostuem actor=18 costume=0069 cel=4 hd=(724,1176) 8bit=(181,294) blit=293x299 sort=365
+F=67 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=67 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=67 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=67 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=15797 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=68 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=68 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=68 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=68 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=68 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=68 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=68 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=68 DRAW kostuem actor=24 costume=0070 cel=7 hd=(2352,512) 8bit=(588,128) blit=167x141 sort=162
+F=68 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=68 DRAW kostuem actor=18 costume=0069 cel=4 hd=(724,1176) 8bit=(181,294) blit=293x299 sort=365
+F=68 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=68 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=68 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=68 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=16074 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=69 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=69 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=69 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=69 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=69 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=69 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=69 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=69 DRAW kostuem actor=24 costume=0070 cel=7 hd=(2352,512) 8bit=(588,128) blit=167x141 sort=162
+F=69 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=69 DRAW kostuem actor=18 costume=0069 cel=6 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=69 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=69 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=69 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=69 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=16274 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=70 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=70 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=70 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=70 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=70 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=70 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=70 DRAW kostuem actor=20 costume=0069 cel=18 hd=(1440,468) 8bit=(360,117) blit=252x175 sort=158
+F=70 DRAW kostuem actor=24 costume=0070 cel=7 hd=(2352,512) 8bit=(588,128) blit=167x141 sort=162
+F=70 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=70 DRAW kostuem actor=18 costume=0069 cel=26 hd=(728,1156) 8bit=(182,289) blit=293x318 sort=365
+F=70 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=70 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=70 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=70 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=16473 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=71 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=71 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=71 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=71 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=71 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=71 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=71 DRAW kostuem actor=20 costume=0069 cel=19 hd=(1460,468) 8bit=(365,117) blit=229x175 sort=158
+F=71 DRAW kostuem actor=24 costume=0070 cel=7 hd=(2352,512) 8bit=(588,128) blit=167x141 sort=162
+F=71 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=71 DRAW kostuem actor=18 costume=0069 cel=17 hd=(728,1156) 8bit=(182,289) blit=293x318 sort=365
+F=71 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=71 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=71 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=71 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=16716 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=72 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=72 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=72 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=72 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=72 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=72 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=72 DRAW kostuem actor=20 costume=0069 cel=20 hd=(1440,468) 8bit=(360,117) blit=252x175 sort=158
+F=72 DRAW kostuem actor=24 costume=0070 cel=7 hd=(2352,512) 8bit=(588,128) blit=167x141 sort=162
+F=72 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=72 DRAW kostuem actor=18 costume=0069 cel=6 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=72 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=72 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=72 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=72 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=16905 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=73 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=73 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=73 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=73 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=73 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=73 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=73 DRAW kostuem actor=20 costume=0069 cel=21 hd=(1492,440) 8bit=(373,110) blit=201x205 sort=158
+F=73 DRAW kostuem actor=24 costume=0070 cel=7 hd=(2352,512) 8bit=(588,128) blit=167x141 sort=162
+F=73 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=73 DRAW kostuem actor=18 costume=0069 cel=6 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=73 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=73 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=73 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=73 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=16995 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=74 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=74 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=74 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=74 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=74 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=74 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=74 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=74 DRAW kostuem actor=24 costume=0070 cel=7 hd=(2352,512) 8bit=(588,128) blit=167x141 sort=162
+F=74 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=74 DRAW kostuem actor=18 costume=0069 cel=6 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=74 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=74 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=74 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=74 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=17240 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=75 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=75 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=75 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=75 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=75 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=75 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=75 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=75 DRAW kostuem actor=24 costume=0070 cel=7 hd=(2352,512) 8bit=(588,128) blit=167x141 sort=162
+F=75 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=75 DRAW kostuem actor=18 costume=0069 cel=6 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=75 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=75 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=75 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=75 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=17335 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=76 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=76 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=76 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=76 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=76 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=76 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=76 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=76 DRAW kostuem actor=24 costume=0070 cel=7 hd=(2352,512) 8bit=(588,128) blit=167x141 sort=162
+F=76 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=76 DRAW kostuem actor=18 costume=0069 cel=6 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=76 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=76 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=76 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=76 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=17443 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=77 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=77 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=77 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=77 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=77 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=77 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=77 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=77 DRAW kostuem actor=24 costume=0070 cel=7 hd=(2352,512) 8bit=(588,128) blit=167x141 sort=162
+F=77 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=77 DRAW kostuem actor=18 costume=0069 cel=6 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=77 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=77 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=77 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=77 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=17698 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=78 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=78 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=78 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=78 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=78 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=78 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=78 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=78 DRAW kostuem actor=24 costume=0070 cel=7 hd=(2352,512) 8bit=(588,128) blit=167x141 sort=162
+F=78 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=78 DRAW kostuem actor=18 costume=0069 cel=6 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=78 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=78 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=78 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=78 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=17819 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=79 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=79 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=79 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=79 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=79 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=79 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=79 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=79 DRAW kostuem actor=24 costume=0070 cel=7 hd=(2352,512) 8bit=(588,128) blit=167x141 sort=162
+F=79 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=79 DRAW kostuem actor=18 costume=0069 cel=6 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=79 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=79 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=79 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=79 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=17944 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=80 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=80 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=80 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=80 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=80 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=80 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=80 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=80 DRAW kostuem actor=24 costume=0070 cel=7 hd=(2352,512) 8bit=(588,128) blit=167x141 sort=162
+F=80 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=80 DRAW kostuem actor=18 costume=0069 cel=6 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=80 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=80 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=80 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=80 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=18244 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=81 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=81 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=81 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=81 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=81 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=81 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=81 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=81 DRAW kostuem actor=24 costume=0070 cel=7 hd=(2352,512) 8bit=(588,128) blit=167x141 sort=162
+F=81 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=81 DRAW kostuem actor=18 costume=0069 cel=6 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=81 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=81 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=81 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=81 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=18359 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=82 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=82 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=82 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=82 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=82 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=82 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=82 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=82 DRAW kostuem actor=24 costume=0070 cel=7 hd=(2352,512) 8bit=(588,128) blit=167x141 sort=162
+F=82 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=82 DRAW kostuem actor=18 costume=0069 cel=6 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=82 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=82 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=82 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=82 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=18453 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=83 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=83 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=83 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=83 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=83 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=83 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=83 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=83 DRAW kostuem actor=24 costume=0070 cel=7 hd=(2352,512) 8bit=(588,128) blit=167x141 sort=162
+F=83 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=83 DRAW kostuem actor=18 costume=0069 cel=6 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=83 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=83 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=83 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=83 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=18676 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=84 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=84 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=84 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=84 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=84 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=84 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=84 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=84 DRAW kostuem actor=24 costume=0070 cel=7 hd=(2352,512) 8bit=(588,128) blit=167x141 sort=162
+F=84 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=84 DRAW kostuem actor=18 costume=0069 cel=6 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=84 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=84 DRAW kostuem actor=1 costume=0002 cel=413 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=84 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=84 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=18773 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=85 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=85 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=85 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=85 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=85 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=85 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=85 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=85 DRAW kostuem actor=24 costume=0070 cel=7 hd=(2352,512) 8bit=(588,128) blit=167x141 sort=162
+F=85 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=85 DRAW kostuem actor=18 costume=0069 cel=6 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=85 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=85 DRAW kostuem actor=1 costume=0002 cel=363 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=85 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=85 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=18866 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=86 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=86 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=86 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=86 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=86 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=86 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=86 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=86 DRAW kostuem actor=24 costume=0070 cel=7 hd=(2352,512) 8bit=(588,128) blit=167x141 sort=162
+F=86 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=86 DRAW kostuem actor=18 costume=0069 cel=6 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=86 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=86 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=86 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=86 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=19070 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=87 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=87 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=87 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=87 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=87 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=87 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=87 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=87 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=87 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=87 DRAW kostuem actor=18 costume=0069 cel=6 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=87 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=87 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=87 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=87 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=19162 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=88 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=88 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=88 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=88 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=88 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=88 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=88 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=88 DRAW kostuem actor=24 costume=0070 cel=16 hd=(2348,504) 8bit=(587,126) blit=167x150 sort=162
+F=88 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=88 DRAW kostuem actor=18 costume=0069 cel=6 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=88 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=88 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=88 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=88 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=19256 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=89 hdperf: hintergrund 3 ms im Schnitt, max 9 ms (30 Bilder)
+F=89 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=89 hdperf: vordergrund 0 ms im Schnitt, max 1 ms, 0 Vordergrundpixel (30 Bilder)
+F=89 hdperf: vorstufe 0 ms, maskenaufbau 0 ms, zwischenschritt 0 ms (30 Bilder)
+F=89 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=89 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=89 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=89 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=89 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=89 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=89 DRAW kostuem actor=24 costume=0070 cel=17 hd=(2348,504) 8bit=(587,126) blit=167x150 sort=162
+F=89 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=89 DRAW kostuem actor=18 costume=0069 cel=6 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=89 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=89 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=89 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=89 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+F=89 hdperf: objekte+kostueme+schrift 54 ms im Schnitt, max 125 ms (30 Bilder)
+F=89 hdperf: kostuemzugriffe treffer=1201 dekode=20 (seit Start)
+F=89 hdperf: celdekode je Cel laden=6.6 (png=4.8 konv=0.4 franse=1.2) loecher=3.0 kopie=1.0 dest=0.6 prune=0.0 ms, 0.28 MPix je Cel, 17.34 ms/MPix Dekode
+F=89 hdperf: step2.5 objekte 0 ms, step2.6 kostueme 36 ms (30 Bilder)
+F=89 hdperf: uebergabe an die grafik 2 ms im Schnitt, max 9 ms (30 Bilder)
+FRAMESTATE t=19501 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=90 FRAME-TIMING: avg=109ms max=240ms FPS=9.2 (30 frames)
+F=90 F=90 JEV EGO: actor=1 x=1381 y=467 room=14
+F=90 F=90 JEV INVTICK: count=5 objs=100,283,336,343,707
+F=90 F=90 JEV INPUT: userPut=1 cutsceneDepth=0 leftBtn=0
+F=90 hdperf: vorladung 0 ms im Schnitt, max 17 ms (30 Bilder)
+F=90 hdperf: komposition gesamt 110 ms im Schnitt, max 240 ms (30 Bilder)
+F=90 hdperf: bildzeit 173 ms im Schnitt, max 313 ms (30 Runden, 5.8 FPS, davon warten 59 ms, scummLoop 113 ms)
+F=90 room=14 hdRoom=14 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=90 hdgeom: scale=4 camX=3424 camY=0 bg=5984x1920 room=1496x480 comp=2560x1920 xstart=856 vs=640x480 pitch=648
+F=90 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=90 step2 invArea: fg=0/0 (0.0%) hdRoom=14 curRoom=14 cleanValid=1 verbDraw=0
+F=90 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=90 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=90 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=90 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=90 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=90 step2.5 objects: loaded=0 skipped=0 culled=2 randdeckend=0 randhalb=0
+F=90 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=90 costume HIT: actor=20 costume=0069 cel=6 pos=(1496,424) surf=428x468 sort=158 scl=120,120 blit=201x220
+F=90 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=90 costume HIT: actor=24 costume=0070 cel=6 pos=(2348,500) surf=428x384 sort=162 scl=100,100 blit=167x150
+F=90 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=90 costume HIT: actor=23 costume=0067 cel=15 pos=(140,1036) surf=428x468 sort=285 scl=60,60 blit=100x110
+F=90 DRAW kostuem actor=18 costume=0069 cel=6 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=90 costume HIT: actor=18 costume=0069 cel=6 pos=(728,1156) surf=428x468 sort=365 scl=175,175 blit=293x321
+F=90 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=90 costume HIT: actor=22 costume=0068 cel=6 pos=(1848,1300) surf=428x384 sort=388 scl=170,170 blit=285x256
+F=90 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=90 costume HIT: actor=1 costume=0002 cel=58 pos=(2012,1032) surf=172x256 sort=467 scl=208,208 blit=140x208
+F=90 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=90 costume HIT: actor=1 costume=0002 cel=8 pos=(1960,1232) surf=328x848 sort=467 scl=208,208 blit=267x688
+F=90 step2.6 costumes: loaded=7 skipped=66 (noCostume=66 noCel=0 noHdCostume=0 loadFail=0) maskiert=1178 saum=0 randdeckend=0 randhalb=34542 px=289196 rest8=0 schatten=9387
+F=90 hdperf: kostuempfad je Eintrag laden=191 vorbereiten=31 punkte=4972 rest8=22 us
+F=90 hdperf: kostuempfad 609 Eintraege, 32927535 Punkte, 184351 Zeilen, rest8-Flaeche=-13625415, gesamt 3178 ms, dies Bild Treffer 15 Dekodes 0
+F=90 step2.6b ui-overlay: pixels=0 (optimized: 8-bit scan) zeit 0 ms im Schnitt, max 1 ms (30 Bilder)
+F=90 step2.6c inv-board: deferred=1 pos=(0,0) surf=2560x1888 drawn=4137910
+F=90 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=19618 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=91 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=91 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=91 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=91 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=91 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=91 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=91 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=91 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=91 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=91 DRAW kostuem actor=18 costume=0069 cel=6 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=91 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=91 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=91 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=91 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=19757 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=92 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=92 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=92 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=92 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=92 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=92 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=92 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=92 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=92 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=92 DRAW kostuem actor=18 costume=0069 cel=6 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=92 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=92 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=92 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=92 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=19963 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=93 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=93 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=93 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=93 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=93 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=93 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=93 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=93 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=93 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=93 DRAW kostuem actor=18 costume=0069 cel=6 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=93 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=93 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=93 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=93 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=20052 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=94 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=94 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=94 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=94 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=94 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=94 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=94 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=94 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=94 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=94 DRAW kostuem actor=18 costume=0069 cel=6 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=94 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=94 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=94 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=94 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=20146 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=95 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=95 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=95 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=95 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=95 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=95 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=95 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=95 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=95 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=95 DRAW kostuem actor=18 costume=0069 cel=6 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=95 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=95 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=95 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=95 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=20351 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=96 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=96 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=96 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=96 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=96 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=96 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=96 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=96 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=96 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=96 DRAW kostuem actor=18 costume=0069 cel=6 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=96 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=96 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=96 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=96 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=20446 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=97 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=97 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=97 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=97 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=97 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=97 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=97 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=97 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=97 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=97 DRAW kostuem actor=18 costume=0069 cel=6 hd=(728,1156) 8bit=(182,289) blit=293x321 sort=365
+F=97 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=97 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=97 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=97 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=20560 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=98 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=98 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=98 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=98 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=98 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=98 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=98 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=98 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=98 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=98 DRAW kostuem actor=18 costume=0069 cel=8 hd=(724,1160) 8bit=(181,290) blit=293x315 sort=365
+F=98 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=98 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=98 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=98 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=20771 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=99 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=99 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=99 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=99 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=99 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=99 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=99 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=99 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=99 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=99 DRAW kostuem actor=18 costume=0069 cel=9 hd=(724,1160) 8bit=(181,290) blit=293x315 sort=365
+F=99 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=99 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=99 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=99 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=20866 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=100 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=100 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=100 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=100 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=100 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=100 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=100 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=100 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=100 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=100 DRAW kostuem actor=18 costume=0069 cel=0 hd=(836,1460) 8bit=(209,365) blit=293x315 sort=365
+F=100 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=100 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=100 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=100 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=20964 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=101 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=101 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=101 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=101 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=101 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=101 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=101 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=101 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=101 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=101 DRAW kostuem actor=18 costume=0069 cel=0 hd=(836,1460) 8bit=(209,365) blit=293x315 sort=365
+F=101 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=101 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=101 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=101 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=21174 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=102 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=102 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=102 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=102 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=102 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=102 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=102 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=102 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=102 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=102 DRAW kostuem actor=18 costume=0069 cel=0 hd=(836,1460) 8bit=(209,365) blit=293x315 sort=365
+F=102 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=102 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=102 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=102 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=21270 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=103 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=103 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=103 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=103 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=103 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=103 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=103 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=103 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=103 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=103 DRAW kostuem actor=18 costume=0069 cel=0 hd=(836,1460) 8bit=(209,365) blit=293x315 sort=365
+F=103 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=103 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=103 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=103 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=21370 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=104 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=104 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=104 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=104 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=104 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=104 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=104 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=104 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=104 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=104 DRAW kostuem actor=18 costume=0069 cel=0 hd=(836,1460) 8bit=(209,365) blit=293x315 sort=365
+F=104 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=104 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=104 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=104 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=21616 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=105 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=105 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=105 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=105 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=105 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=105 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=105 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=105 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=105 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=105 DRAW kostuem actor=18 costume=0069 cel=0 hd=(836,1460) 8bit=(209,365) blit=293x315 sort=365
+F=105 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=105 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=105 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=105 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=21713 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=106 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=106 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=106 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=106 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=106 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=106 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=106 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=106 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=106 DRAW kostuem actor=23 costume=0067 cel=15 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=106 DRAW kostuem actor=18 costume=0069 cel=0 hd=(836,1460) 8bit=(209,365) blit=293x315 sort=365
+F=106 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=106 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=106 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=106 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=21818 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=107 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=107 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=107 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=107 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=107 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=107 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=107 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=107 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=107 DRAW kostuem actor=23 costume=0067 cel=3 hd=(140,1036) 8bit=(35,259) blit=100x110 sort=285
+F=107 DRAW kostuem actor=18 costume=0069 cel=0 hd=(836,1460) 8bit=(209,365) blit=293x315 sort=365
+F=107 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=107 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=107 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=107 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=22030 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=108 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=108 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=108 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=108 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=108 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=108 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=108 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=108 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=108 DRAW kostuem actor=23 costume=0067 cel=4 hd=(140,1044) 8bit=(35,261) blit=100x102 sort=285
+F=108 DRAW kostuem actor=18 costume=0069 cel=0 hd=(836,1460) 8bit=(209,365) blit=293x315 sort=365
+F=108 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=108 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=108 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=108 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=22126 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=109 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=109 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=109 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=109 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=109 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=109 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=109 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=109 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=109 DRAW kostuem actor=23 costume=0067 cel=10 hd=(140,1044) 8bit=(35,261) blit=100x102 sort=285
+F=109 DRAW kostuem actor=18 costume=0069 cel=0 hd=(836,1460) 8bit=(209,365) blit=293x315 sort=365
+F=109 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=109 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=109 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=109 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=22224 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=110 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=110 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=110 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=110 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=110 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=110 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=110 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=110 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=110 DRAW kostuem actor=23 costume=0067 cel=13 hd=(140,1044) 8bit=(35,261) blit=100x102 sort=285
+F=110 DRAW kostuem actor=18 costume=0069 cel=0 hd=(836,1460) 8bit=(209,365) blit=293x315 sort=365
+F=110 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=110 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=110 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=110 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=22436 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=111 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=111 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=111 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=111 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=111 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=111 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=111 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=111 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=111 DRAW kostuem actor=23 costume=0067 cel=10 hd=(140,1044) 8bit=(35,261) blit=100x102 sort=285
+F=111 DRAW kostuem actor=18 costume=0069 cel=0 hd=(836,1460) 8bit=(209,365) blit=293x315 sort=365
+F=111 DRAW kostuem actor=22 costume=0068 cel=22 hd=(1848,1360) 8bit=(462,340) blit=269x229 sort=388
+F=111 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=111 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=111 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=22542 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=112 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=112 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=112 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=112 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=112 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=112 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=112 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=112 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=112 DRAW kostuem actor=23 costume=0067 cel=39 hd=(140,1044) 8bit=(35,261) blit=100x100 sort=285
+F=112 DRAW kostuem actor=18 costume=0069 cel=0 hd=(836,1460) 8bit=(209,365) blit=293x315 sort=365
+F=112 DRAW kostuem actor=22 costume=0068 cel=23 hd=(1848,1360) 8bit=(462,340) blit=269x197 sort=388
+F=112 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=112 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=112 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=22653 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=113 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=113 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=113 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=113 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=113 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=113 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=113 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=113 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=113 DRAW kostuem actor=23 costume=0067 cel=39 hd=(140,1044) 8bit=(35,261) blit=100x100 sort=285
+F=113 DRAW kostuem actor=18 costume=0069 cel=0 hd=(836,1460) 8bit=(209,365) blit=293x315 sort=365
+F=113 DRAW kostuem actor=22 costume=0068 cel=24 hd=(1848,1360) 8bit=(462,340) blit=269x229 sort=388
+F=113 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=113 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=113 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=22870 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=114 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=114 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=114 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=114 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=114 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=114 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=114 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=114 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=114 DRAW kostuem actor=23 costume=0067 cel=39 hd=(140,1044) 8bit=(35,261) blit=100x100 sort=285
+F=114 DRAW kostuem actor=18 costume=0069 cel=0 hd=(836,1460) 8bit=(209,365) blit=293x315 sort=365
+F=114 DRAW kostuem actor=22 costume=0068 cel=25 hd=(1852,1320) 8bit=(463,330) blit=285x237 sort=388
+F=114 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=114 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=114 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=22974 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=115 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=115 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=115 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=115 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=115 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=115 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=115 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=115 DRAW kostuem actor=24 costume=0070 cel=6 hd=(2348,500) 8bit=(587,125) blit=167x150 sort=162
+F=115 DRAW kostuem actor=23 costume=0067 cel=39 hd=(140,1044) 8bit=(35,261) blit=100x100 sort=285
+F=115 DRAW kostuem actor=18 costume=0069 cel=0 hd=(836,1460) 8bit=(209,365) blit=293x315 sort=365
+F=115 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=115 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=115 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=115 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=23072 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=116 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=116 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=116 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=116 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=116 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=116 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=116 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=116 DRAW kostuem actor=24 costume=0070 cel=2 hd=(2352,504) 8bit=(588,126) blit=167x147 sort=162
+F=116 DRAW kostuem actor=23 costume=0067 cel=39 hd=(140,1044) 8bit=(35,261) blit=100x100 sort=285
+F=116 DRAW kostuem actor=18 costume=0069 cel=0 hd=(836,1460) 8bit=(209,365) blit=293x315 sort=365
+F=116 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=116 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=116 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=116 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=23284 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=117 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=117 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=117 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=117 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=117 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=117 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=117 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=117 DRAW kostuem actor=24 costume=0070 cel=14 hd=(2352,504) 8bit=(588,126) blit=167x147 sort=162
+F=117 DRAW kostuem actor=23 costume=0067 cel=39 hd=(140,1044) 8bit=(35,261) blit=100x100 sort=285
+F=117 DRAW kostuem actor=18 costume=0069 cel=0 hd=(836,1460) 8bit=(209,365) blit=293x315 sort=365
+F=117 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=117 DRAW kostuem actor=1 costume=0002 cel=58 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=117 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=117 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=23379 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=118 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=118 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=118 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=118 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=118 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=118 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=118 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=118 DRAW kostuem actor=24 costume=0070 cel=2 hd=(2352,504) 8bit=(588,126) blit=167x147 sort=162
+F=118 DRAW kostuem actor=23 costume=0067 cel=39 hd=(140,1044) 8bit=(35,261) blit=100x100 sort=285
+F=118 DRAW kostuem actor=18 costume=0069 cel=0 hd=(836,1460) 8bit=(209,365) blit=293x315 sort=365
+F=118 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=118 DRAW kostuem actor=1 costume=0002 cel=413 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=118 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=118 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+FRAMESTATE t=23473 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=119 hdperf: hintergrund 2 ms im Schnitt, max 3 ms (30 Bilder)
+F=119 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=856 vorlageAusschnitt=856 userPut=1
+F=119 hdperf: vordergrund 0 ms im Schnitt, max 0 ms, 0 Vordergrundpixel (30 Bilder)
+F=119 hdperf: vorstufe 0 ms, maskenaufbau 0 ms, zwischenschritt 0 ms (30 Bilder)
+F=119 SKIP obj=377 verdeckt (Treffer 15 von 131)
+F=119 SKIP obj=383 verdeckt (Treffer 22 von 81)
+F=119 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=119 SKIP obj=115 verdeckt (Treffer 4 von 69)
+F=119 SKIP obj=116 verdeckt (Treffer 3 von 62)
+F=119 DRAW kostuem actor=20 costume=0069 cel=6 hd=(1496,424) 8bit=(374,106) blit=201x220 sort=158
+F=119 DRAW kostuem actor=24 costume=0070 cel=2 hd=(2352,504) 8bit=(588,126) blit=167x147 sort=162
+F=119 DRAW kostuem actor=23 costume=0067 cel=39 hd=(140,1044) 8bit=(35,261) blit=100x100 sort=285
+F=119 DRAW kostuem actor=18 costume=0069 cel=0 hd=(836,1460) 8bit=(209,365) blit=293x315 sort=365
+F=119 DRAW kostuem actor=22 costume=0068 cel=6 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=119 DRAW kostuem actor=1 costume=0002 cel=363 hd=(2012,1032) 8bit=(503,258) blit=140x208 sort=467
+F=119 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1960,1232) 8bit=(490,308) blit=267x688 sort=467
+F=119 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)
+F=119 hdperf: objekte+kostueme+schrift 43 ms im Schnitt, max 77 ms (30 Bilder)
+F=119 hdperf: kostuemzugriffe treffer=1651 dekode=20 (seit Start)
+F=119 hdperf: celdekode je Cel laden=6.6 (png=4.8 konv=0.4 franse=1.2) loecher=3.0 kopie=1.0 dest=0.6 prune=0.0 ms, 0.28 MPix je Cel, 17.34 ms/MPix Dekode
+F=119 hdperf: step2.5 objekte 0 ms, step2.6 kostueme 29 ms (30 Bilder)
+F=119 hdperf: uebergabe an die grafik 2 ms im Schnitt, max 3 ms (30 Bilder)
