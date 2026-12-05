@@ -1,0 +1,186 @@
+{
+  "fixed_window": [
+    608,
+    455,
+    736,
+    591
+  ],
+  "cases": {
+    "cel67": {
+      "name": "cel67",
+      "logF": 5,
+      "cel": 67,
+      "asset": "/opt/data/worktrees/comi-c/reports/konform/issue51f/run/hd/costumes/LFLF_0013_AKOS_0063_aframe_67.png",
+      "draw": {
+        "costume": 63,
+        "cel": 67,
+        "hdx": 44,
+        "hdy": 548,
+        "x8": 11,
+        "y8": 137,
+        "bw": 2516,
+        "bh": 1288
+      },
+      "rect_dump": [
+        22,
+        274,
+        1280,
+        918
+      ],
+      "w": 1258,
+      "h": 644,
+      "window_mean": 98.37049500710978,
+      "cel_content_mean": 138.74345478873238,
+      "cel_content_mean_all_alpha": 201.73481983379992,
+      "background_mean_same_frame": 96.0371878664298,
+      "background_mean_ref_frame": 96.03834836866513,
+      "alpha_gt0_frac": 0.09743973970316681,
+      "all_opaque_frac": 0.015336628188290593,
+      "all_zero_frac": 0.9025602602968332,
+      "mixed_frac": 0.08210311151487622,
+      "n_all_opaque": 12425,
+      "n_dev_gt25": 10,
+      "mad_opaque": 0.3710000000000093,
+      "match_frac_opaque_tol2": 0.998953722334004,
+      "diff_mean_opaque": -0.41044054325955714,
+      "diff_min_opaque": -57.518,
+      "diff_max_opaque": 0.0,
+      "r8_mean_on_opaque": 113.41986092555331,
+      "cel_minus_r8_opaque": 25.32359386317907,
+      "problem_window": {
+        "rect": [
+          608,
+          455,
+          736,
+          591
+        ],
+        "inside_target": true,
+        "window_mean": 119.32887735523896,
+        "background_ref_mean": 93.83259317555147,
+        "alpha_gt0_frac": 0.8365119485294118,
+        "all_opaque_frac": 0.09150965073529412,
+        "all_zero_frac": 0.16348805147058823,
+        "cel_content_mean": 160.2854005021971,
+        "background_mean_same_frame": 90.33509908643708,
+        "cel_minus_dump_opaque": 0.3811977401129809,
+        "n_dev_gt25": 0
+      },
+      "background_ref_dump": 6
+    },
+    "cel19": {
+      "name": "cel19",
+      "logF": 6,
+      "cel": 19,
+      "asset": "/opt/data/worktrees/comi-c/reports/konform/issue51f/run/hd/costumes/LFLF_0013_AKOS_0063_aframe_19.png",
+      "draw": {
+        "costume": 63,
+        "cel": 19,
+        "hdx": 568,
+        "hdy": 1884,
+        "x8": 142,
+        "y8": 471,
+        "bw": 40,
+        "bh": 32
+      },
+      "rect_dump": [
+        284,
+        942,
+        304,
+        958
+      ],
+      "w": 20,
+      "h": 16,
+      "window_mean": 113.067878125,
+      "cel_content_mean": 112.42439156626506,
+      "cel_content_mean_all_alpha": 169.74713494809689,
+      "background_mean_same_frame": 102.12938709677422,
+      "background_mean_ref_frame": 102.12938709677422,
+      "alpha_gt0_frac": 0.903125,
+      "all_opaque_frac": 0.259375,
+      "all_zero_frac": 0.096875,
+      "mixed_frac": 0.64375,
+      "n_all_opaque": 83,
+      "n_dev_gt25": 0,
+      "mad_opaque": 0.35325000000000273,
+      "match_frac_opaque_tol2": 1.0,
+      "diff_mean_opaque": -0.3672469879518077,
+      "diff_min_opaque": -0.75,
+      "diff_max_opaque": -0.028499999999993975,
+      "r8_mean_on_opaque": 94.32395180722891,
+      "cel_minus_r8_opaque": 18.10043975903615,
+      "problem_window": {
+        "rect": [
+          608,
+          455,
+          736,
+          591
+        ],
+        "inside_target": false,
+        "window_mean": 93.83259317555147,
+        "background_ref_mean": 119.32887735523896
+      },
+      "background_ref_dump": 5
+    },
+    "cel57": {
+      "name": "cel57",
+      "logF": 9,
+      "cel": 57,
+      "asset": "/opt/data/worktrees/comi-c/reports/konform/issue51f/run/hd/costumes/LFLF_0013_AKOS_0063_aframe_57.png",
+      "draw": {
+        "costume": 63,
+        "cel": 57,
+        "hdx": 32,
+        "hdy": 520,
+        "x8": 8,
+        "y8": 130,
+        "bw": 2528,
+        "bh": 1396
+      },
+      "rect_dump": [
+        16,
+        260,
+        1280,
+        958
+      ],
+      "w": 1264,
+      "h": 698,
+      "window_mean": 99.47676611861193,
+      "cel_content_mean": 137.26589477463102,
+      "cel_content_mean_all_alpha": 200.8823610013136,
+      "background_mean_same_frame": 97.37098151855226,
+      "background_mean_ref_frame": 97.38593782943269,
+      "alpha_gt0_frac": 0.09577431903086576,
+      "all_opaque_frac": 0.01420763664720177,
+      "all_zero_frac": 0.9042256809691342,
+      "mixed_frac": 0.08156668238366399,
+      "n_all_opaque": 12535,
+      "n_dev_gt25": 6,
+      "mad_opaque": 0.3710000000000093,
+      "match_frac_opaque_tol2": 0.9992022337455125,
+      "diff_mean_opaque": -0.4122304746709214,
+      "diff_min_opaque": -123.24725000000001,
+      "diff_max_opaque": 0.9537500000000136,
+      "r8_mean_on_opaque": 112.52197143996808,
+      "cel_minus_r8_opaque": 24.743923334662938,
+      "problem_window": {
+        "rect": [
+          608,
+          455,
+          736,
+          591
+        ],
+        "inside_target": true,
+        "window_mean": 120.88132462086396,
+        "background_ref_mean": 93.83259317555147,
+        "alpha_gt0_frac": 0.8467945772058824,
+        "all_opaque_frac": 0.10908777573529412,
+        "all_zero_frac": 0.15320542279411764,
+        "cel_content_mean": 156.3056452080042,
+        "background_mean_same_frame": 88.37421259842519,
+        "cel_minus_dump_opaque": 0.3741623222748558,
+        "n_dev_gt25": 0
+      },
+      "background_ref_dump": 6
+    }
+  }
+}
