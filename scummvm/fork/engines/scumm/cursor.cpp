@@ -804,7 +804,12 @@ void ScummEngine_v7::setCursorFromImg(uint img, uint room, uint imgindex) {
 							// das Original waehrend des Nachladens zeigt, etwa vor und nach einem
 							// Raumwechsel. Dazu kommt der Systemcursor 105. Alles andere ist kein
 							// Cursor und wird nicht gezeichnet.
-							bool istCursor = (img == 105 || img == 257);
+							// Issue #49: die acht Ausgangspfeile (west 106, east 107, north 108,
+							// south 109, northwest 110, northeast 111, southeast 112, southwest 113)
+							// liegen als 4x-Assets in Raum 3 (object_map.json). Ohne diesen Zweig
+							// fielen sie auf den skalierten 8-Bit-Cursor zurueck.
+							bool istCursor = (img == 105 || img == 257 ||
+							                  (img >= 106 && img <= 113));
 							for (int inv = 0; !istCursor && inv < getInventoryCount(0); ++inv) {
 								if (findInventory(0, inv) == (int)img)
 									istCursor = true;
