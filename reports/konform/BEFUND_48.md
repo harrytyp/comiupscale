@@ -34,7 +34,10 @@ Pitch = Breite mal Bytes/Pixel); der vermutete Upload-/Stride-Fehler ist
 
 Der Warte-Cursor wird bei **jedem** Raum-Eintritt gesetzt, weil der Block
 `gfx.cpp:2942-2956` nicht von `hdGameWantsWait` abhaengt; die Variable wird
-erst beim Abbau des Warte-Cursors (`gfx.cpp:3052-3063`) benutzt.
+erst beim Abbau des Warte-Cursors (`gfx.cpp:3052-3063`) benutzt. Wichtig:
+`w/2` und `h/2` in `replaceCursor` sind Hotspot-X/Y, nicht die Groesse; die
+Surface behaelt 320x224, weil der Surface-Overload
+(`cursorman.cpp:195`) keine w/h-Parameter hat.
 
 ## 2. Antworten auf die Einzelfragen
 
@@ -57,11 +60,11 @@ das vollstaendig.
 
 **Passt `format` (CLUT8/RGBA) zum Pitch?**
 Nur solange das Format stimmt. Der CLUT8-Zweig rechnet mit
-`srcPitch = w * 1` (`opengl-graphics.cpp:1191`) und die Textur ist CLUT8
-(GL_ALPHA). Das echte Wartesymbol ist aber RGBA mit Pitch `w * 4`; der Hack
-erzwingt trotzdem CLUT8, und dann liest der CLUT8-Zweig nur `w*h` Bytes des
-RGBA-Puffers als Indizes. Das ist der Fehler: nicht der Pitch des Uploads,
-sondern die Formatwahl davor.
+`srcPitch = w * 1` (`opengl-graphics.cpp:1191`) und beschreibt eine
+1-Byte-Index-Textur. Das echte Wartesymbol ist aber RGBA mit Pitch `w * 4`;
+der Hack erzwingt trotzdem CLUT8, und dann liest der CLUT8-Zweig nur `w*h`
+Bytes des RGBA-Puffers als Indizes. Das ist der Fehler: nicht der Pitch des
+Uploads, sondern die Formatwahl davor.
 
 **Pfad, der die Textur erst beim naechsten Cursor-Update fuellt?**
 Fuer diesen Fehler nicht relevant. `updateScreen` laedt nur bei sichtbarem
@@ -150,9 +153,10 @@ CLUT8-Engine-Cursor, der als RGBA gemeldet wird). Ein Ein-Zeilen-Fix im
 Backend ist deshalb nur heuristisch, der Wurzelfix beruehrt zwei Dateien.
 
 **Kleinster Vorschlag** (`reports/konform/issue48/vorschlag_minimal_opengl.diff`):
-den Pauschal-Zwang nur noch fuer skalierende Cursor anwenden. Das echte
-RGBA-Wartesymbol wird mit `dontScale=true` gesetzt (`gfx.cpp:2948`), der
-normale Engine-Cursor mit `false` (`cursor.cpp:437,579`).
+den Pauschal-Zwang nur noch anwenden, wenn der Cursor skaliert werden soll
+(`dontScale == false`). Das echte RGBA-Wartesymbol wird mit `dontScale=true`
+gesetzt (`gfx.cpp:2948`), der normale Engine-Cursor mit `false`
+(`cursor.cpp:437,579`).
 
 ```diff
 -		if (inputFormat.bytesPerPixel != 1)
@@ -172,8 +176,6 @@ Loesung, aber sie beruehrt `cursor.cpp` (2 Funktionen) und
 `opengl-graphics.cpp` (2 Stellen) und ist ohne OpenGL nicht verifizierbar.
 Beide Diff-Dateien wurden mit `git apply --check` gegen den Lane-Baum
 geprueft, aber nicht angewendet.
-
-Beide Diff-Dateien sind Vorschlaege, kein angewendeter Patch.
 
 ## 7. Grenzen dieses Befunds
 
