@@ -4031,6 +4031,10 @@ int step2_fgPixels = 0;
 			const bool keinA0Restore = getenv("HD_NO_A0RESTORE") != nullptr;
 			const bool keineMaske = getenv("HD_NO_MASKW") != nullptr;
 			const bool ringAn = getenv("HD_NO_RING") == nullptr;
+			// HD_NO_SHADOWBLEND stand als getenv() im Bildpunktpfad und wurde fuer
+			// jeden durchsichtigen Punkt einer Vollbildtextur erneut ausgewertet.
+			// Einmal je Eintrag reicht; das Ergebnis aendert das Bild nicht.
+			const bool keinShadowBlend = getenv("HD_NO_SHADOWBLEND") != nullptr;
 			const int bgBpp = _hdBackgroundSurface.format.bytesPerPixel;
 			const int bgBreite = (int)_hdBackgroundSurface.w;
 			const int spanRand = getenv("HD_SPAN_MARGIN") ? atoi(getenv("HD_SPAN_MARGIN")) : 1;
@@ -4238,7 +4242,7 @@ int step2_fgPixels = 0;
 								// den HD-Hintergrund angewendet. Damit bleibt der Schatten
 								// transparent und traegt keine eigene Farbe.
 								bool shadowApplied = false;
-								if (!getenv("HD_NO_SHADOWBLEND") && havePair && _shadowPalette &&
+								if (!keinShadowBlend && havePair && _shadowPalette &&
 								    maskY >= shadowMinY && curP != cleanP &&
 								    (besitzer == (byte)ai || besitzer == (byte)255)) {
 									int shadowLevel = -1;
