@@ -24,10 +24,10 @@ cd "$RUN" || exit 1
 DISPLAY=:99 JEV_CMD_FIFO="$FIFO" HD_STATE_LOG=1 HD_TRACE_SKIP=1 HD_TRACE_INVKEY=1 \
   HD_LOAD_SLOT="$SLOT" HD_CAPTURE_ROOM="$ROOM" HD_DUMP_SEQ=1 HD_CAPTURE_INV=1 \
   HD_CAPTURE_FRAME=1 HD_CAPTURE_STEP=5 HD_DUMP_DIR="$RUN/dumps" \
-  HD_EXIT_AFTER=5000 timeout -k 5 80 "$BIN" --config="$INI" --path=game comi > run.log 2>&1 &
+  HD_EXIT_AFTER=5000 timeout -k 5 80 "$BIN" --config="$INI" --path=/opt/data/local/comi-hd-repo/release/linux/game comi > run.log 2>&1 &
 PID=$!
 sleep 4
-exec 9>"$FIFO" || exit 1
+exec 9<>"$FIFO" || exit 1
 sleep 8
 printf 'dump\n' >&9
 sleep 2
