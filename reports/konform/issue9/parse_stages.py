@@ -30,4 +30,4 @@ for p in sys.argv[1:]:
         v=st[k]
         print("  %-12s mean=%.2f n=%d"%(k,statistics.mean(v) if v else -1,len(v)))
     vals={k:(statistics.mean(v) if v else None) for k,v in st.items()}
-    print("SUMME_STUFEN=%.2f (step1+fg+vor+maske+mid+obj+present)"%sum((vals[k] or 0) for k in ['hintergrund','vordergrund','vor','maske','mid','obj','uebergabe']))
+    print("SUMME_STUFEN=%.2f (step1+fg+vor+maske+mid+step2.5+step2.6+present; 'obj' ist der Elternwert und wird nicht mitgezaehlt)"%sum((vals[k] or 0) for k in ['hintergrund','vordergrund','vor','maske','mid','o25','o26','uebergabe']))
