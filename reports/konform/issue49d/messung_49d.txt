@@ -1,0 +1,7 @@
+# Issue 49d - Schaerfemessung (Methode wie measure_cursor49.py)
+SD-bilinear (Ist, BEFUND_49 "vorher")                pixel=4640 bbox=(572,430,731,458) gleich= 94.79% kanten>24= 448 kanten>128= 448 grad_mittel= 12.61
+  Hinweis: 448/12.61/94.79 stehen in BEFUND_49 in der Spalte "vorher" (Naechster-Nachbar); die Spalte "nachher" (bilinear) nennt 4626 px, 0 Kanten>128, 8.43, 83.50%.
+Kandidat weiss (X, schwarze Kontur)                  pixel=11125 bbox=(64, 36, 243, 215) gleich= 58.60% kanten>24=2574 kanten>128=1180 grad_mittel= 15.33
+Kandidat rot (Hotspot-Zustand)                       pixel=11125 bbox=(64, 36, 243, 215) gleich= 58.36% kanten>24=2574 kanten>128=1180 grad_mittel= 15.33
+Kontrollwert HD-Asset system-cursor-icon_0000        pixel=2768 bbox=(108, 64, 171, 139) gleich= 37.07% kanten>24= 839 kanten>128= 432 grad_mittel= 23.01
+Kontrollwert HD-Asset system-cursor-icon_0001        pixel=2768 bbox=(108, 64, 171, 139) gleich= 26.49% kanten>24=1081 kanten>128= 346 grad_mittel= 23.83
