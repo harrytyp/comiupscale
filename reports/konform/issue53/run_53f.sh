@@ -28,7 +28,7 @@ rm -f "$FIFO" hd_state.log run.log
 mkfifo "$FIFO"
 
 DISPLAY=:99 JEV_CMD_FIFO="$FIFO" HD_STATE_LOG=1 HD_TRACE_SKIP=1 HD_TRACE_INVKEY=1 \
-  HD_LOAD_SLOT="$SLOT" HD_DUMP_SEQ=1 HD_CAPTURE_INV=1 HD_CAPTURE_FRAME=1 \
+  HD_LOAD_SLOT="$SLOT" HD_CAPTURE_ROOM="$ROOM" HD_DUMP_SEQ=1 HD_CAPTURE_INV=1 HD_CAPTURE_FRAME=1 \
   HD_CAPTURE_STEP=5 HD_DUMP_DIR="$RUN/dumps" HD_EXIT_AFTER=1000000 \
   timeout -k 5 300 "$BIN" --config="$INI" \
   --path=/opt/data/local/comi-hd-repo/release/linux/game comi > run.log 2>&1 &
