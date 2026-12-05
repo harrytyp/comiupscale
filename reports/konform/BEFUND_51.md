@@ -97,10 +97,10 @@ richtig aussehen, ist der Blend-Pfad nicht die Ursache.
 
 ## 6. Grenzen / offen
 
-- Kandidatenpack ist **nicht** in einem Engine-Lauf getestet (kein Fallback-Pfad
-  fuer Kandidaten im Lauf verdrahtet); NACHHER ist mit der Engine-Blendformel
-  simuliert.
-- Nur Raum 13, ein Frame-Paar und Asset-Statistik ueber alle 84 Frames; Raum 29
+- Kandidatenpack inzwischen **im Engine-Lauf** getestet (Option a, §8): zwei
+  Raum-13-Dumps gegen `.variants/hd51test`; das frueher simulierte NACHHER-Bild
+  aus §2/§5 bleibt als Asset-Modell stehen, §8 ist der echte Lauf.
+- Nur Raum 13 und der eine Dump-Lauf (134 HD-Frames); Raum 29
   (Sumpf/Murray/Schiffswrack) nicht gemessen.
 - Objekt-368-Hotspot (`plndrmap-voodoo-x-door`) hat weiterhin kein HD-Bild; das
   ist ein separater Befund, nicht der Nebel.
@@ -119,3 +119,103 @@ print('a0', (a==0).mean(), 'a255', (a==255).mean(), 'mid', ((a>0)&(a<255)).mean(
 print('transp mean', rgb[a==0].mean(axis=0), 'white', (rgb[a==0].min(axis=1)>200).mean())
 PY
 ```
+
+## 8. Kandidat im Engine-Lauf (Option a)
+
+Der Kandidat wurde **nicht neu gerendert**: ausgewertet werden die zwei bereits
+gelaufenen Raum-13-Dumps derselben Lane (`HD_DUMP_SEQ=1`, je 134 `h*.ppm` plus
+134 `r*.ppm`). Vorher-Baum `.variants/run_vorher/hd -> hd/` (Produktion),
+Nachher-Baum `.variants/run_nachher/hd -> ../hd51test` (nur die 84 Dateien
+`LFLF_0013_AKOS_0063_aframe_*.png` sind dort echte Kandidaten).
+
+Vorabpruefung (nicht angenommen, nachgerechnet):
+
+| Datei `LFLF_0013_AKOS_0063_aframe_2.png` | MD5 |
+|---|---|
+| `.variants/run_vorher/hd/costumes/` | `5c91c27953ced6600c705a57b11bb1cc` |
+| `/opt/data/local/comi-hd-repo/hd/costumes/` (Produktion) | `5c91c27953ced6600c705a57b11bb1cc` |
+| `.variants/run_nachher/hd/costumes/` | `55c7db063e86644fac2935a2725a925d` |
+| `reports/konform/issue51/kandidatenpack/costumes/` | `55c7db063e86644fac2935a2725a925d` |
+
+Je 134 HD-Dumps in beiden Ordnern (und je 134 `r*.ppm`). Die Kostuem-Cel-Folge
+ist in beiden Laeufen gleich (14 gemeinsame `F=`-Punkte, 0 Abweichungen bei
+`cel`/`pos` in `.variants/run_*/hd_state.log`), der Unterschied kommt also aus
+dem RGB des Assets, nicht aus einer anderen Nebelphase.
+
+### 8.1 Zaehlung pro Frame (HD 1280x960, Dump gegen Dump)
+
+"diff>25" = Anteil Pixel, deren Summe |dR|+|dG|+|dB| ueber 25 liegt.
+Nebel = (608,455)-(736,591) wie im Auftrag. Weiss = min(R,G,B) > 200.
+
+| Frame | Nebel diff>25 | Nebel Luma V->N | Nebel weiss V->N | Schiffe rechts diff>25 | Unten links diff>25 |
+|---|---:|---:|---:|---:|---:|
+| h00030 | 52,98 % | 115,1 -> 124,9 | 4,64 % -> 4,09 % | 0,00 % | 2,02 % |
+| h00060 | 58,13 % | 111,4 -> 119,4 | 2,68 % -> 1,46 % | 0,00 % | 1,55 % |
+| h00090 | 57,38 % | 107,2 -> 113,7 | 2,10 % -> 0,56 % | 1,25 % | 1,23 % |
+| h00120 | 54,50 % | 108,2 -> 115,0 | 2,06 % -> 0,93 % | 0,00 % | 1,23 % |
+
+Mittel ueber alle 134 Frames: Nebel diff>25 **53,31 %**, weisse Pixel
+**2,75 % -> 1,70 %**; Schiffe rechts diff>25 **1,86 %**, weiss
+**0,018 % -> 0,000 %**; unten links diff>25 **1,28 %**, weiss
+**0,074 % -> 0,002 %**. Ganzbild: diff>25 im Mittel **3,25 %** (max. 3,95 % bei
+h00003). Der Kandidat wirkt also fast nur dort, wo der Nebel deckt, und
+entfernt dort die weissen Pixel.
+
+Messflaechen (Dump-Koordinaten, im Bild `VORHER_NACHHER_uebersicht.png`
+eingerahmt):
+
+- **Schiffe rechts** `(992,336)-(1184,440)`: die braunen Schiffskonturen des
+  HD-Hintergrunds `hd/backgrounds/0013_plndrmap.png` liegen bei HD
+  x~2080-2360/y~720-800, also Dump x~1040-1180/y~360-400 (Blob-/ASCII-Analyse
+  des Hintergrunds, braune Komponenten). Der Block x1024/y384 hat die hoechste
+  Zeit-Streuung auf dieser Seite; die Messflaeche fasst ihn plus Umfeld.
+- **Unten links** `(384,616)-(608,896)`: groesste braune zusammenhaengende
+  Flaeche des Hintergrunds, HD-Bbox (904,1268)-(1112,1656) = Dump-Bbox
+  (452,634)-(556,828), also das Wrack im linken unteren Viertel; dazu die
+  Flickerzone am unteren Rand y~864-928.
+
+### 8.2 Flicker-Mass (alle aufeinanderfolgenden Dumps)
+
+Luma der Messflaeche pro Dump, dann Standardabweichung und Mittel von
+|Luma(t)-Luma(t-1)|. Frame 2 (Dump h00002, Spiel-Frame 7) ist in beiden Laeufen
+ein Eintritts-Ausreisser (Luma 84,5, Nebel praktisch weg, weiss 0); deshalb
+zusaetzlich ohne diesen Frame.
+
+| Flaeche | Luma std V -> N | mean abs. Schritt V -> N | std ohne Eintritt V -> N | weiss mean V -> N |
+|---|---:|---:|---:|---:|
+| Nebel | 6,96 -> 9,35 | 5,01 -> 6,76 | 6,67 -> 8,97 | 2,75 % -> 1,70 % |
+| Schiffe rechts | 0,31 -> 0,48 | 0,22 -> 0,27 | 0,31 -> 0,48 | 0,018 % -> 0,000 % |
+| Unten links | 0,31 -> 0,30 | 0,11 -> 0,17 | 0,31 -> 0,30 | 0,074 % -> 0,002 % |
+
+**Urteil (ehrlich):** Der Kandidat entfernt die weisse Farbkontamination
+(weisse Pixel im Nebel und an beiden Nebenstellen gehen auf ~0 zurueck, ueber
+die Haelfte der Nebelflaeche aendert sich messbar), aber er **behebt das
+Flickern nicht**. Im Gegenteil: die Luma-Streuung im Nebelkern steigt von 6,96
+auf 9,35 und der mittlere Framesprung von 5,01 auf 6,76; rechts steigt sie
+leicht (0,31 -> 0,48), links bleibt sie praktisch gleich (0,31 -> 0,30). Grund:
+der Kandidat hat nicht nur die low-Alpha-Pixel entraemt, sondern auch die
+deckenden Pixel aufgehellt (opaque Mittel 109/148/146 -> 126/158/157, Alpha
+bitgleich). Damit wird der Nebel insgesamt heller und kontrastreicher. Als
+Engine-Beleg fuer "Weiss ist weg" taugt der Lauf; als Flicker-Fix noch nicht.
+Eine echte Verbesserung braucht entweder einen Kandidaten, der die deckenden
+Pixel unveraendert laesst, oder neue Nebel-Art.
+
+### 8.3 Bilder und Nachrechnen
+
+Bilder in `reports/konform/issue51/kandidat_engine/`, je Frame h00060,
+NEAREST 2x, beschriftet VORHER/NACHHER:
+
+- `VORHER_NACHHER_nebel_2x.png` – Nebelflaeche `(608,455)-(736,591)`.
+- `VORHER_NACHHER_schiffe_rechts_2x.png` – `(992,336)-(1184,440)`.
+- `VORHER_NACHHER_unten_links_2x.png` – `(384,616)-(608,896)`.
+- `VORHER_NACHHER_uebersicht.png` – beide Vollbilder mit eingezeichneten
+  Messflaechen (gelb = Nebel, cyan = Schiffe rechts, magenta = unten links).
+
+```
+cd /opt/data/worktrees/comi-c
+python3 reports/konform/issue51/kandidat_engine/measure_engine.py
+# schreibt messung_engine.json, messung_frames.csv und die vier PNGs neu
+```
+
+Das Produktionspack `hd/` und die Dumps in `.variants/` wurden nur gelesen; das
+Skript prueft die vier MD5 oben und bricht bei Abweichung ab.
