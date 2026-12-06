@@ -2140,6 +2140,7 @@ void ScummEngine::renderHDComposite() {
 	// Bild, also mit Figuren darin, und Raum 25 ging von 0,000 auf 68,198 Prozent
 	// (sweep10_healfix_scroll.csv). Ein richtiger Fix muss die Vorlage im Zeichenablauf
 	// erneuern (room.cpp nach drawRoomObjects) oder aus einer Aufnahme ohne Figuren.
+	const bool envSchalterAktiv = getenv("HD_HEAL_SKIP_INV") != nullptr;
 	if (_hdCleanValid && _hdCleanBackground.getPixels() && _hdCurrentRoom == _currentRoom) {
 		VirtScreen *vCheck = &_virtscr[kMainVirtScreen];
 		const int cLeft = hdWindowLeft();
@@ -2149,27 +2150,74 @@ void ScummEngine::renderHDComposite() {
 		const int cTop = ((int)_roomHeight > _screenHeight)
 		                 ? CLIP((int)_screenTop, 0, (int)_roomHeight - (int)_screenHeight) : 0;
 		if (cW > 0 && cH > 0 && _hdCleanBackground.w == cW && _hdCleanBackground.h == cH) {
+			// Issue #53: Das Inventarbrett (Objekt 114) darf nicht in die Vorlage
+			// geheilt werden. Es ist ein bildschirmfuellendes Overlay (640x472),
+			// das der 8-Bit-Engine direkt in den Hauptscreen zeichnet; weder
+			// _hdVerbDrawCount noch der Objekt-Zeichenstempel sind im Heilbild
+			// gesetzt (gemessen: beide 0 im 86-Prozent-Bild). Direkt messbar ist
+			// dagegen die Verteilung der Abweichung: das Brett deckt fast das
+			// ganze Fenster, der schmale Streifen ausserhalb bleibt Hintergrund
+			// und stimmt mit der Vorlage ueberein. Genau dieses Muster (aussen
+			// ruhig, innen fast alles anders) ist das offene Brett.
+			int invVerbSlot = -1;
+			for (int vi = 1; vi < _numVerbs; vi++) {
+				const VerbSlot *vslot = &_verbs[vi];
+				if (vslot->hd_obj_nr == 114 && vslot->verbid != 0 && vslot->curmode != 0) {
+					invVerbSlot = vi;
+					break;
+				}
+			}
+			int invObj = getObjectIndex(114);
+			int invStamp = (invObj > 0 && invObj < _hdObjDrawCap) ? (int)_hdObjDrawStamp[invObj] : 0;
+			int bx0 = 0, by0 = 0, bx1 = 0, by1 = 0;
+			if (invObj > 0) {
+				const ObjectData &iod = _objs[invObj];
+				bx0 = iod.x_pos; by0 = iod.y_pos;
+				bx1 = bx0 + iod.width; by1 = by0 + iod.height;
+			}
 			int geprueft = 0, anders = 0;
+			int inCnt = 0, inDiff = 0, outCnt = 0, outDiff = 0;
 			for (int y = 0; y < cH; y += 8) {
 				const byte *vRow = (const byte *)vCheck->getBasePtr(cLeft, y + cTop);
 				const byte *cRow = (const byte *)_hdCleanBackground.getBasePtr(0, y);
 				for (int x = 0; x < cW; x += 8) {
 					geprueft++;
-					if (vRow[x] != cRow[x])
+					const bool diff = (vRow[x] != cRow[x]);
+					if (diff)
 						anders++;
+					const bool innen = (invObj > 0) && (cLeft + x >= bx0) && (cLeft + x < bx1) &&
+					                   (y + cTop >= by0) && (y + cTop < by1);
+					if (innen) {
+						inCnt++;
+						if (diff) inDiff++;
+					} else {
+						outCnt++;
+						if (diff) outDiff++;
+					}
 				}
 			}
-			{
+			const bool boardMuster = (invObj > 0) && inCnt > 0 && inDiff * 2 > inCnt;
+			if (getenv("HD_TRACE_INVBOARD") || getenv("HD_HEAL_SKIP_INV")) {
 				FILE *hf = fopen("/opt/data/projects/comi-hd/work/dumps/hd_heal.log", "a");
 				if (hf) {
-					fprintf(hf, "heal? geprueft=%d anders=%d (%.1f%%) top=%d cTop=%d\n",
+					fprintf(hf, "heal? geprueft=%d anders=%d (%.1f%%) top=%d cTop=%d invVerb=%d draw=%d objState=%d stamp=%d nr=%u in=%d/%d out=%d/%d skipEnv=%d\n",
 					        geprueft, anders, 100.0 * anders / MAX(1, geprueft),
-					        (int)_screenTop, cTop);
+					        (int)_screenTop, cTop, invVerbSlot, _hdVerbDrawCount,
+					        (invObj > 0) ? (int)_objs[invObj].state : -1, invStamp,
+					        (unsigned)_hdObjDrawNr, inDiff, inCnt, outDiff, outCnt,
+					        getenv("HD_HEAL_SKIP_INV") ? 1 : 0);
 					fclose(hf);
 				}
 			}
-			if (geprueft > 0 && anders * 10 > geprueft * 6)
-				hdRefreshCleanBackground("heal");
+			const bool invBoardOpen = (invVerbSlot > 0) || (invStamp != 0) || boardMuster;
+			if (geprueft > 0 && anders * 10 > geprueft * 6) {
+				if (envSchalterAktiv && invBoardOpen) {
+					hdAnimLog("HEAL skip inv-open room=%d frame=%d invVerb=%d in=%d/%d out=%d/%d",
+					          _currentRoom, (int)_hdFrameCount, invVerbSlot, inDiff, inCnt, outDiff, outCnt);
+				} else {
+					hdRefreshCleanBackground("heal");
+				}
+			}
 			if (geprueft > 0)
 				hdHealPct = (int)(100.0 * anders / geprueft + 0.5);
 		} else {
