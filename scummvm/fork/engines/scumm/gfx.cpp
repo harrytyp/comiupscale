@@ -3438,7 +3438,10 @@ int step2_fgPixels = 0;
 						// solange die Blast-Queue keine Bildschirmposition liefert.
 						hdInvBoardX = (blastX >= 0) ? (int)hdX : 0;
 						hdInvBoardY = (blastY >= 0) ? (int)hdY : 0;
-						hdInvBoardDeferred = true;
+						// Issue #52f: hdInvBoardDeferred wird NICHT mehr aus dieser
+						// Pixelzaehlung gesetzt. Beim Laden ist das Brett hier sichtbar,
+						// ohne dass die 8-Bit-Engine es zeichnet (Lade-Phantom). Das
+						// Merken haengt jetzt am echten Blast-Eintrag 114 (siehe 2.5b).
 						hdInventoryActiveThisFrame = true;
 					} else {
 						step25_culled++;
@@ -3782,9 +3785,40 @@ int step2_fgPixels = 0;
 			const auto &eo = v6->getBlastObject(bi);
 			int obj_nr = eo.number;
 			// Issue #52c: 8-Bit-Brett in diesem Bild tatsaechlich gezeichnet?
+			// Issue #52f: Genau dieser Blast-Eintrag unterscheidet die echte
+			// Oeffnung vom Lade-Phantom. Beim Laden liegt 114 nur in _objs
+			// (Pixelzaehlung), aber nicht in der Blast-Queue; beim Oeffnen per
+			// Taste i umgekehrt. Deshalb wird das verzogert gezeichnete HD-Brett
+			// hier am Blast-Eintrag gemerkt und nicht mehr an der Pixelzaehlung.
 			if (obj_nr == 114) {
 				hdInvBoardInBlast = true;
 				hdInvBoardBlastIdx = bi;
+				int boardRoom = _currentRoom;
+				int boardState = getState(obj_nr);
+				if (boardState < 0) boardState = 0;
+				boardState = hdPackState(boardState);
+				if (!_hdObjectManager->hasObject(obj_nr, boardRoom, boardState)) {
+					int altRoom = _hdObjectManager->findObjectRoom(obj_nr);
+					if (altRoom >= 0) {
+						boardRoom = altRoom;
+						if (!_hdObjectManager->hasObject(obj_nr, boardRoom, boardState) &&
+						    boardState != 0 && _hdObjectManager->hasObject(obj_nr, boardRoom, 0))
+							boardState = 0;
+					}
+				}
+				if (_hdObjectManager->hasObject(obj_nr, boardRoom, boardState)) {
+					const Graphics::Surface *boardSurf = _hdObjectManager->getObjectSurface(obj_nr, boardRoom, boardState, "render-board");
+					if (boardSurf) {
+						hdInvBoardSurf = boardSurf;
+						hdInvBoardX = (eo.rect.left >= 0) ? (int)((int64)eo.rect.left * hdW / MAX(1, visW)) : 0;
+						hdInvBoardY = (eo.rect.top >= 0) ? (int)((int64)eo.rect.top * hdH / MAX(1, visH)) : 0;
+						hdInvBoardDeferred = true;
+					}
+				}
+				if (getenv("HD_TRACE_INVBOARD"))
+					hdPrintf("INVBOARD signal obj114 blastIdx=%d room=%d state=%d surf=%d deferred=%d pos=(%d,%d) frame=%d",
+					         hdInvBoardBlastIdx, boardRoom, boardState, hdInvBoardSurf ? 1 : 0,
+					         hdInvBoardDeferred ? 1 : 0, hdInvBoardX, hdInvBoardY, (int)_hdFrameCount);
 			}
 			// Zwei Arten von Eintraegen:
 			//  - Inventar/Cursor (105..274): stehen NICHT in _objs, existieren nur hier.
