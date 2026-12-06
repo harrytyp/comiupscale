@@ -589,6 +589,48 @@ void ScummEngine::processInput() {
 		}
 	}
 
+	// JEV HARNESS: emulated right-button hold, mirroring the left one above. COMI opens the
+	// verb coin through VAR_RIGHTBTN_HOLD, so this has to stay down while the cursor is moved.
+	if (_jevRightHoldState != 0 || _jevRightRelease != 0) {
+		if (_jevRightHoldX >= 0) {
+			_mouse.x = _jevRightHoldX;
+			_mouse.y = _jevRightHoldY;
+			_userPut = 120;
+		}
+		if (_jevRightRelease) {
+			_jevRightRelease = 0;
+			_jevRightHoldState = 0;
+			_rightBtnPressed = 0;
+			_mouseAndKeyboardStat = 0;
+			if (VAR_RIGHTBTN_HOLD != 0xFF)
+				VAR(VAR_RIGHTBTN_HOLD) = 0;
+			if (VAR_RIGHTBTN_DOWN != 0xFF)
+				VAR(VAR_RIGHTBTN_DOWN) = 0;
+			warning("JEV HARNESS: RRELEASE %d %d", _jevRightHoldX, _jevRightHoldY);
+		} else if (_jevRightHoldState == 1) {
+			_jevRightHoldState = 2;
+			_rightBtnPressed |= msDown | msClicked;
+			_mouseAndKeyboardStat = MBS_RIGHT_CLICK;
+			// v8 consumes clicks inside processInput(); re-apply after it so checkExecVerbs
+			// really sees this press. The hold state is restored on every following frame.
+			_jevPendingClick = 2;
+			_jevClickX = _jevRightHoldX;
+			_jevClickY = _jevRightHoldY;
+			if (VAR_RIGHTBTN_HOLD != 0xFF)
+				VAR(VAR_RIGHTBTN_HOLD) = 1;
+			if (VAR_RIGHTBTN_DOWN != 0xFF)
+				VAR(VAR_RIGHTBTN_DOWN) = 1;
+			warning("JEV HARNESS: RPRESS %d %d", _jevRightHoldX, _jevRightHoldY);
+		} else {
+			_rightBtnPressed |= msDown;
+			_mouseAndKeyboardStat = 0;
+			if (VAR_RIGHTBTN_HOLD != 0xFF)
+				VAR(VAR_RIGHTBTN_HOLD) = 1;
+			if (VAR_RIGHTBTN_DOWN != 0xFF)
+				VAR(VAR_RIGHTBTN_DOWN) = 0;
+		}
+	}
+
 	_leftBtnPressed &= ~msClicked;
 	_rightBtnPressed &= ~msClicked;
 

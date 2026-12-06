@@ -1,0 +1,23 @@
+{
+  "issue": 55,
+  "title": "Verb-Coin hinter dem Inventar: rechtes Button-Halten im Harness nachgeruestet, Coin im Lauf nicht geoeffnet",
+  "room": 9,
+  "stand": "2026-12-06, Lane C (Branch fix/lane-c55b, Basis 085006a1): Die FIFO-Kommandos rhold/rrelease halten jetzt die rechte Maustaste und setzen VAR_RIGHTBTN_HOLD; der Lauf zeigt dennoch kein drawVerb/drawVerbBitmap/step2.8. Das Sichtpaar ist der Inventarzustand aus demselben Frame (760), nicht der Verb-Coin - der Coin ist in keinem Frame sichtbar.",
+  "findings": [
+    "Harness wirkt: im Lauf run1 stehen 1x RPRESS und 2x RRELEASE im Log (grep -cE 'RPRESS|RRELEASE', Datei run1.log); das Inventarbrett ist 57 Frames offen (grep -ac 'INVBOARD overlay deferred=1' run1_hd_state.log).",
+    "Verb-Coin bleibt aus: drawVerb CALL = 0, drawVerbBitmap CALL = 0 (Loggrenze fuer HD_TRACE_DRAW aufgehoben), step2.8 verb-overlay = 0, step2.8b verb-items = 0, kein FRAMESTATE mit verb != 0x0 (jeweils grep -ac im selben Lauf).",
+    "Der rechte Druck auf die Item-Position (140,208) wird vom Engine-Hittest nicht als Item erkannt: findObject(140,208) = 0, findObject(320,240) = 285 (grep 'findObject' run1.log). Im Frame davor ist inv=1, im Frame des RPRESS inv=0: das offene Brett schliesst, statt den Coin zu zeigen.",
+    "Sichtpaar run1 Frame 760 (Raum 9, Brett offen, kein Coin): HD 1280x960 gegen 8-Bit 640x480 auf 1280x960 skaliert, mittlere absolute Differenz 4,64, 84,89 % Pixel ungleich. Das ist die normale HD/8-Bit-Differenz, keine Coin-Messung.",
+    "Grenzen: Coin in keinem Frame sichtbar, deshalb ist die Frage 'ueber oder unter dem Brett' nicht gemessen. Ein Frame als Stichprobe, ein Lauf; andere Hotspots, Raeume und echte XTest-Mausereignisse sind nicht gemessen."
+  ],
+  "questions": [
+    {
+      "text": "Der rechte Button wird jetzt gehalten und VAR_RIGHTBTN_HOLD gesetzt, aber COMI zeichnet in Raum 9 keinen Verb-Coin (drawVerb/drawVerbBitmap/step2.8 je 0); der rechte Druck auf die Item-Position schliesst stattdessen das Brett. Wie soll ich mit #55 weitermachen?",
+      "options": [
+        "a) Mit echten SDL/XTest-Mausereignissen statt FIFO-Injektion weiter messen, bis der Coin wirklich sichtbar ist.",
+        "b) Einen Spielstand/Frame nennen, in dem der Coin von Hand sichtbar ist, dann messe ich genau diesen Zustand.",
+        "c) Das negative Ergebnis als Stand akzeptieren und #55 ohne Fix schliessen."
+      ]
+    }
+  ]
+}

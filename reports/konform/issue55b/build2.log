@@ -1,0 +1,12 @@
+    C++      engines/scumm/input.o
+    C++      engines/scumm/verbs.o
+../engines/scumm/verbs.cpp: In member function ‘void Scumm::ScummEngine::drawVerbBitmap(int, int, int)’:
+../engines/scumm/verbs.cpp:1302:29: warning: unused variable ‘state’ [-Wunused-variable]
+ 1302 |                         int state = 0;
+      |                             ^~~~~
+    AR       engines/scumm/libscumm.a
+    RANLIB   engines/scumm/libscumm.a
+    C++      base/version.o
+    AR       base/libbase.a
+    RANLIB   base/libbase.a
+    LINK     scummvm

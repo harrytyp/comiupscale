@@ -1,0 +1,16 @@
+run=run1
+drawVerb CALL                    0
+drawVerbBitmap CALL              0
+drawVerbBitmap:                  0
+step2.8 verb-overlay             0
+step2.8b verb-items              0
+INVBOARD overlay deferred=1      57
+FRAMESTATE verb!=0x0             0
+RPRESS                           1
+RRELEASE                         2
+RHOLD queued                     1
+findObject                       2
+frame=760 dump_index=29
+hd=(1280, 960) 8bit=(640, 480)
+pixel: mean_abs=4.64 nonzero=84.89%
+brettband y=180..236 mean_abs=6.42
