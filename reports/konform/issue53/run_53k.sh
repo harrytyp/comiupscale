@@ -76,6 +76,25 @@ keytoggle() {
   echo "LAST_FRAMESTATE [$(lastframestate)]"
 }
 
+# Brett vor einem Brett-Klick sicher offen halten: ein Linksklick ausserhalb
+# der Brettflaeche schliesst es, daher ggf. per Rechtsklick (belegt in Phase 2)
+# wieder oeffnen. So wird jeder Brett-Kandidat bei invActive=1 gemessen.
+ensure_open() {
+  local w
+  for w in 1 2 3 4 5; do
+    [ "$(lastactive)" = "1" ] && { echo "OPEN_OK active=1 frame=$(lastframe)"; return; }
+    sleep 1
+  done
+  echo "REOPEN rclick 320 2"
+  printf 'rclick 320 2\n\n' >&9
+  sleep 3
+  for w in 1 2 3 4 5; do
+    [ "$(lastactive)" = "1" ] && break
+    sleep 1
+  done
+  echo "REOPEN_DONE active=$(lastactive) frame=$(lastframe)"
+}
+
 # Auf userPut>0 warten (Lade-Cutscene endet).
 deadline=$((SECONDS+90))
 while [ $SECONDS -lt $deadline ]; do
@@ -127,10 +146,13 @@ echo "OPEN_CONFIRMED active=$(lastactive) frame=$(lastframe)"
 printf 'dump\n\n' >&9; sleep 2
 
 echo "== PHASE BOARD_CLICK =="
+ensure_open
 do_cand click 450 225
+ensure_open
 do_cand click 100 400
 # Objekt 114: INVBOARD obj114 pos=(0,0) sz=640x472 (room=87); bei offenem
-# Brett sw=378 sh=472 -> Mittelpunkt (189,236).
+# Brett sw=378-407 sh=472 -> Mittelpunkt etwa (189,236).
+ensure_open
 do_cand click 189 236
 
 echo "== SUMMARY =="
