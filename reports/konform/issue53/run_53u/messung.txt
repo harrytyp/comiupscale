@@ -1,0 +1,67 @@
+Issue #53u Messung (reproduzierbar). Arbeitsverzeichnis:
+reports/konform/issue53/run_53u/
+VORHER-Dumps liegen in archive_20261206_033742/ (der Lauf nach dem Fix hat
+das Vorher-Verzeichnis dorthin verschoben), NACHHER in dumps/.
+
+--- Messcode (python3, aus diesem Verzeichnis) ---
+from PIL import Image
+import numpy as np, itertools
+
+def load(p): return np.asarray(Image.open(p).convert('RGB')).astype(int)
+def crop(im,x,y,w,h): return im[y:y+h, x:x+w]
+
+def pairwise(im, boxes):
+    ds=[]; gs=[]
+    for i,j in itertools.combinations(range(len(boxes)),2):
+        d=np.abs(crop(im,*boxes[i])-crop(im,*boxes[j]))
+        ds.append(d.mean()); gs.append(100.0*(d.max(axis=2)>40).mean())
+    return np.mean(ds), np.mean(gs)
+
+def vs_empty(im, boxes, empty):
+    e=crop(im,*empty); return [np.abs(crop(im,*b)-e).mean() for b in boxes]
+
+hd_boxes=[(200,360,160,112),(380,360,160,112),(560,360,160,112),(740,360,160,112)]
+hd_empty=(920,360,160,112)
+sd_boxes=[(100,180,80,56),(190,180,80,56),(280,180,80,56),(370,180,80,56)]
+sd_empty=(460,180,80,56)
+
+for name,p,boxes,empty in [
+ ('HD before','archive_20261206_033742/h00049.ppm',hd_boxes,hd_empty),
+ ('HD after','dumps/h00044.ppm',hd_boxes,hd_empty),
+ ('8bit before','archive_20261206_033742/r00049.ppm',sd_boxes,sd_empty),
+ ('8bit after','dumps/r00044.ppm',sd_boxes,sd_empty)]:
+    im=load(p); m,g=pairwise(im,boxes); ve=vs_empty(im,boxes,empty)
+    print('%-12s pairwise mean_abs=%.2f pixels_gt40=%.1f%% vs_empty=%s'
+          % (name,m,g,['%.1f'%x for x in ve]))
+
+# 8-Bit Vollbild VORHER/NACHHER
+a=load('archive_20261206_033742/r00049.ppm'); b=load('dumps/r00044.ppm')
+print('8bit full diff pixels =', int((np.abs(a-b).max(axis=2)>40).sum()))
+
+# Brettkontrolle: VORHER/NACHHER HD
+a=load('archive_20261206_033742/h00049.ppm'); b=load('dumps/h00044.ppm')
+mask=np.abs(a-b).max(axis=2)>40
+items=[(200,360,320,224),(380,360,320,224),(560,360,320,224),(740,360,320,224)]
+inside=np.zeros(mask.shape,bool)
+for x,y,w,h in items: inside[y:y+h,x:x+w]=True
+print('HD total diff=%d inside_items=%d outside_items=%d top_y0_320=%d'
+      % (mask.sum(),(mask&inside).sum(),(mask&~inside).sum(),mask[0:320,:].sum()))
+
+--- Ausgabe ---
+HD before    pairwise mean_abs=9.19 pixels_gt40=2.6% vs_empty=['9.2', '12.3', '11.2', '8.6']
+HD after     pairwise mean_abs=36.34 pixels_gt40=39.3% vs_empty=['21.9', '40.1', '26.5', '16.0']
+8bit before  pairwise mean_abs=33.77 pixels_gt40=37.0% vs_empty=['20.4', '37.2', '23.7', '15.1']
+8bit after   pairwise mean_abs=33.77 pixels_gt40=37.0% vs_empty=['20.4', '37.2', '23.7', '15.1']
+8bit full diff pixels = 0
+HD total diff=18831 inside_items=18807 outside_items=24 top_y0_320=0
+
+--- Laufbelege ---
+run_53u/summary.txt:
+field=51 pos=380,420 pre=00031 post=00044 inv_after=1 active=1 room=22
+run_53u/archive_20261206_033742/ (VORHER, main) summary stand in der
+damaligen Zusammenfassung: field=51 pos=380,420 pre=00036 post=00049
+inv_after=1 active=1 room=22
+run_53u/closed/summary.txt:
+closed-only room=22 last_hd=h00026.ppm inv=1 active=1
+run_53u/nortclick/summary.txt:
+nortclick pre=00031 post=00051 inv=0 active=0 room=22

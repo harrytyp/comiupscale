@@ -2252,6 +2252,16 @@ void ScummEngine::renderHDComposite() {
 	const Graphics::Surface *hdInvBoardSurf = nullptr;
 	int hdInvBoardX = 0, hdInvBoardY = 0;
 	bool hdInvBoardDeferred = false;
+	// Issue #53u: Inventarobjekte aus Schritt 2.5b werden gemerkt, weil das
+	// verzoegerte Brett (2.6c) sie sonst deckend uebermalt. Nach dem Brett
+	// werden genau diese Rechtecke erneut in _hdComposite geschrieben; damit
+	// bleibt das Brett ueber Raumobjekten (#37) und die Items liegen wie im
+	// 8-Bit-Bild darueber.
+	struct HdInvItemDrawRect {
+		const Graphics::Surface *surf;
+		int x, y, w, h;
+	};
+	Common::Array<HdInvItemDrawRect> hdInvItemDraws;
 	// Issue #15: Inventar in diesem Bild sichtbar? Wird beim Brett (114) gesetzt und
 	// vom Blast-Pfad (2.5b) benutzt, der ausserhalb des Objektblocks liegt.
 	bool hdInventoryActiveThisFrame = false;
@@ -3860,6 +3870,10 @@ int step2_fgPixels = 0;
 					continue;
 				}
 			}
+			// Issue #53u: Inventaritems (ohne das Brett 114) fuer das erneute
+			// Zeichnen nach dem verzoegerten Brett merken.
+			if (inventar && obj_nr != 114)
+				hdInvItemDraws.push_back(HdInvItemDrawRect{hdObjSurfPtr, (int)hdX, (int)hdY, hdObjW, hdObjH});
 			for (int my = oy0; my < oy1; my++) {
 				uint32 *srcRow = (uint32 *)hdObjSurfPtr->getBasePtr(ox0 - (int)hdX, my - (int)hdY);
 				uint32 *dstRow = (uint32 *)_hdComposite.getBasePtr(0, my);
@@ -4968,6 +4982,31 @@ int step2_fgPixels = 0;
 		if (_hdFrameCount % 30 == 0)
 			hdPrintf("step2.6c inv-board: deferred=1 pos=(%d,%d) surf=%dx%d drawn=%d",
 			         hdInvBoardX, hdInvBoardY, (int)hdInvBoardSurf->w, (int)hdInvBoardSurf->h, drawn);
+		// Issue #53u: Die in 2.5b gezeichneten Inventaritems lagen unter dem
+		// Brett. Jetzt, nach dem Brett, dieselben Rechtecke erneut deckend
+		// schreiben. Nur deckende Texelpixel (Alpha >= 128), wie in 2.5b.
+		if (!hdInvItemDraws.empty()) {
+			int step26dDrawn = 0;
+			for (uint di = 0; di < hdInvItemDraws.size(); di++) {
+				const HdInvItemDrawRect &d = hdInvItemDraws[di];
+				const int oy0 = MAX<int>(0, d.y), oy1 = MIN<int>(hdH, d.y + d.h);
+				const int ox0 = MAX<int>(0, d.x), ox1 = MIN<int>(hdW, d.x + d.w);
+				for (int my = oy0; my < oy1; my++) {
+					const uint32 *srcRow = (const uint32 *)d.surf->getBasePtr(ox0 - d.x, my - d.y);
+					uint32 *dstRow = (uint32 *)_hdComposite.getBasePtr(0, my);
+					for (int mx = ox0; mx < ox1; mx++) {
+						const uint32 pix = srcRow[mx - ox0];
+						if (((pix >> 24) & 0xFF) >= 128) {
+							dstRow[mx] = pix;
+							step26dDrawn++;
+						}
+					}
+				}
+			}
+			if (_hdFrameCount % 30 == 0)
+				hdPrintf("step2.6d inv-items-over-board: items=%d drawn=%d",
+				         (int)hdInvItemDraws.size(), step26dDrawn);
+		}
 		hdInvBoardDeferred = false;
 	}
 	// Alpha mask persists across frames (pool-reuse in _hdAlphaMask)
