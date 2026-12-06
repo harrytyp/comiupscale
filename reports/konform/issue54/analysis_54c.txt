@@ -1,0 +1,23 @@
+Objekt obj=587 clring-a-keg-gone pos=(472,176) sz=(160x96), Kamera sdX=262 sdTop=0
+pre idx=65 post idx=80
+
+Flaeche               mean_abs  pct>40
+HD  vor-vs-nach            80.94   97.50
+HD  nach-vs-Hintergrund    89.79   99.43
+HD  vor-vs-Hintergrund     26.51   25.74
+8bit vor-vs-nach           78.35   97.06
+8bit nach-vs-Hintergrund   76.99   97.31
+8bit vor-vs-Hintergrund     4.23    3.76
+
+HD   Rechteck 61440 px, Objektpixel vor-vs-Bg>40=15812, davon nach-vs-vor>40=14552, Objektpixel die nach noch Bg sind=11, Rechteck nach-vs-Bg>40=61090
+8bit Rechteck 15360 px, Objektpixel vor-vs-Bg>40=578, davon nach-vs-vor>40=541, Objektpixel die nach noch Bg sind=0, Rechteck nach-vs-Bg>40=14947
+
+Objektpixel in beiden Ebenen=578, davon nach-vor>40 in HD=577, in 8bit=541, in beiden=541
+
+Mittlere Kanalwerte Fass-Rechteck (RGB):
+HD  vor  [ 56.7 103.6 112.6]
+HD  nach [127.1  66.5  41.6]
+HD  bg   [ 47.7 120.8 142.7]
+8bit vor  [ 59.2 106.2 113. ]
+8bit nach [127.8  67.7  42.8]
+8bit bg   [ 51.9 103.8 110.6]
