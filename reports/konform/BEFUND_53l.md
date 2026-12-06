@@ -45,7 +45,10 @@ Der Lauf ist mit `timeout -k 5 300` begrenzt; `HD_EXIT_AFTER` steht auf
   `HD_TRACE_INVVERBS` (Rechtecke der Inventar-Blast-Objekte, object.cpp).
 - Das Brett ist nach dem Laden zu. Ein Linksklick auf die leere Brettfläche
   hält es zu; ein Rechtsklick `(320,2)` öffnet es (wie 53k). Vor jedem
-  Klickpunkt wird per Rechtsklick erneut geöffnet.
+  Klickpunkt wird per Rechtsklick erneut geöffnet. Ein Rechtsklick schließt
+  das Brett in diesem Aufbau nicht (er öffnet/erhält es, vgl. 53k), deshalb
+  wird der geschlossene Ausgangsdump nach dem Laden mit einem Linksklick auf
+  die leere Brettfläche erzeugt und der offene nach dem Rechtsklick.
 
 ### Klickpunkte aus den 8-Bit-Dumps
 
