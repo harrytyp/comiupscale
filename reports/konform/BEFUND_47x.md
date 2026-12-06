@@ -60,10 +60,15 @@ im per-Limb-Zeichenweg, keine zweite Zeichnung derselben Flaeche.
 Die Orchestrator-Zahlen `389` / `161` entstehen, wenn man nur die F-Nummer
 ohne Sitzung zaehlt: ueber das ganze Log gibt es 389 **verschiedene
 F-Nummern** mit `costume HIT` (weil `F` bei jedem Prozesslauf neu bei 0
-beginnt), aber 10456 `(Sitzung,F)`-Paare. Nachgerechnet:
+beginnt), aber 10456 `(Sitzung,F)`-Paare. Die `161` liess sich mit dem
+gelieferten Log nicht reproduzieren; nach Zaehlung des Skripts erscheint
+`actor=24 costume=0067` in 208 verschiedenen F-Nummern, aber in 489
+`(Sitzung,F)`-Paaren. Nachrechnen:
 
 ```
-grep -ac "^F=[0-9]* costume HIT" .agent-runs/new47/hd_state.log   # Zeilen gesamt
+grep -aoE "^F=[0-9]+ costume HIT" .agent-runs/new47/hd_state.log | grep -oE "[0-9]+" | sort -un | wc -l          # 389
+grep -a "^F=[0-9]* costume HIT" .agent-runs/new47/hd_state.log | wc -l                                          # Zeilen
+python3 reports/konform/issue47/x/zaehle_47x.py .agent-runs/new47/hd_state.log                                  # 10456 (Sitzung,F)
 ```
 
 ## 3. Messlauf mit dem neuen Savegame
@@ -98,7 +103,9 @@ F=14 ACTORS i=26 num=80 costume=0067 room=14 visible=1 dup=1
   Zeile pro Frame (Actor 23 ist off-screen). Anzahl: 191 Draws ueber 191
   Frames.
 - HD-Draws mit `costume=0068`: ausschliesslich `actor=24`, genau eine Zeile
-  pro Frame (Komplettfigur, `sameCel`).
+  pro Frame (Komplettfigur, `sameCel`). Der Actor hat `nLimb=1`, also laeuft
+  der Complete-Character-Zweig (`gfx.cpp:4040..4062`) und erzeugt **genau einen**
+  Eintrag; 1186 Draws auf 1186 Frames, nie zwei.
 
 ```
 grep -a "DRAW kostuem .*costume=0067" reports/konform/issue47/x/run_trace/hd_state.log | sed -E 's/.*actor=([0-9]+).*/\1/' | sort | uniq -c
@@ -107,12 +114,62 @@ grep -a "DRAW kostuem .*costume=0068" reports/konform/issue47/x/run_trace/hd_sta
 
 ## 4. Woher der sichtbare Schaden kommt
 
-_Offen bis zur Pixel-/Cel-Pruefung; wird in diesem Lauf ergaenzt._
+Der sichtbare Unterschied ist **kein zweiter Draw**, sondern ein
+**Kostuemwechsel mit Skalierungssprung** von Actor 24 beim Verlassen und
+erneuten Betreten von Raum 14. Im Melder-Log (Sitzung 229, letzter
+Prozesslauf) ist der Uebergang reproduzierbar:
+
+| Frame | Ereignis | Actor 24 |
+|---:|---|---|
+| 120–480 | erster Raum-14-Aufenthalt | `costume=0067`, `scl=25`, `blit=41x45`, `hd=(1996,596)` |
+| 490 | Raum 13 betreten | – |
+| 561 | Raum 14 erneut betreten | – |
+| 570+ | nach Rueckkehr | `costume=0068`, `scl=170`, `blit=285x256`, `hd=(1848,1300)` |
+| 5400 | **neues Savegame** (`comi.s15`) | `costume=0068`, `cel=3`, `hd=(1848,1300)`, `nLimb=1` |
+
+Das neue Savegame steht also exakt im Zustand nach dem Wechsel
+(`F=5400`-Zustand aus Sitzung 229) und wird vom eigenen Lauf identisch
+geladen (`F=30 ACTOR: id=24 costume=0068 ... scale=(170,170) ... nLimb=1`).
+Der Wechsel 0067 -> 0068 und 25 -> 170 wird von **Skript 88** beim
+Raum-14-Wiedereintritt gesetzt (bereits in `BEFUND_47d.md` belegt:
+`engines/scumm/script_v8.cpp:795`, `SO_COSTUME`). Das ist Engine-/Skriptzustand,
+kein HD-Zeichenfehler.
+
+Die einzelne HD-Flaeche selbst ist ausserdem nicht konstant: Actor 24 wechselt
+ueber die cels und damit ueber unterschiedlich grosse, unterschiedlich
+verankerte Vollbilder, z. B. `cel=3` surf `428x384` @ `(1848,1300)`,
+`cel=7` surf `428x360` @ `(1852,1320)`, `cel=20` surf `536x316` @
+`(1928,1364)`. Der Anker springt dabei bis `(4,20)` HD-Punkte und die
+Blit-Hoehe zwischen `256` und `210`. Ein solcher Cel-/Skalierungssprung kann
+im Einzelbild wie eine Verzerrung wirken; es ist aber immer **dieselbe eine**
+Flaeche pro Frame.
+
+Zum frueheren #47b-Befund (Actor 24 mit 0067 im **alten** Zustand): Dort gibt
+es tatsaechlich Frames mit **zwei** `actor=24 costume=0067`-Zeilen, aber immer
+mit **verschiedener cel** und im per-Limb-Zweig (z. B. Sitzung 170 F=10440:
+`cel=6` surf `428x468` @ `(524,592)` und `cel=10` surf `428x436` @
+`(520,588)`; beide Dateien sind volle Huhn-Cels). Das ist der einzige
+Doppel-Eintrag fuer Actor 24 und 0067 im ganzen Log (13 von 489
+`(Sitzung,F)`-Frames), und er tritt **nicht** im neuen Savegame auf:
+`comi.s15` laedt Actor 24 bereits als `0068` mit `nLimb=1`. Ein Fix am
+Zeichenweg ist durch diesen Lauf nicht belegt.
+
+## 5. Grenzen
+
+- Der 8-Bit-Pixelvergleich fehlt: `HD_DUMP_REF=1` schrieb in Raum 14
+  (`xstart=856`, breites Scroll-Bild) **0** `r*.ppm`; das ist derselbe
+  bekannte Referenzbreiten-Effekt wie in `BEFUND_47.md`. Die 8-Bit-Seite ist
+  hier nur ueber den Engine-Zustand (`nLimb=1`, ein Actor-Slot) belegt, nicht
+  ueber Pixel.
+- Ein Upstream-Build war nicht Teil dieses Laufs (wie im Auftrag).
 
 ## Rohdaten
 
 - Zaehlskript: `reports/konform/issue47/x/zaehle_47x.py`
 - Zaehlung: `reports/konform/issue47/x/zaehlung_47x.txt`
-- Laufskript: `reports/konform/issue47/x/run_trace.sh`
+- Laufskript Trace: `reports/konform/issue47/x/run_trace.sh`
+- Laufskript Bildfolge: `reports/konform/issue47/x/run_dump.sh`
+- Spurzeilen: `reports/konform/issue47/x/run_trace/auszug.txt`
+- Kostuemwechsel-Belege: `reports/konform/issue47/x/kostuemwechsel.txt`
 - Melder-Belege (nicht committet): `.agent-runs/new47/hd_state.log`,
   `.agent-runs/new47/comi.s15`, `.agent-runs/new47/melder_status.txt`

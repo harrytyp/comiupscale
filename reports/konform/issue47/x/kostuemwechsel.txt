@@ -1,0 +1,34 @@
+# Issue 47x – Kostuemwechsel Actor 24 in Sitzung 229 (letzter Prozesslauf des Melder-Logs)
+# Befehl: awk 'NR>=2641006' .agent-runs/new47/hd_state.log | grep -aE 'ROOM CHANGE|costume HIT: actor=24 costume=006[78]'
+
+## Raumwechsel und Actor-24-Kostuem (Auszug um den Wechsel)
+F=0 ROOM CHANGE: entering room 87, 200 objects:
+F=82 ROOM CHANGE: entering room 22, 200 objects:
+F=107 ROOM CHANGE: entering room 14, 200 objects:
+F=480 costume HIT: actor=24 costume=0067 cel=0 pos=(-32,636) surf=428x460 sort=159 scl=25,25 blit=9x45
+F=490 ROOM CHANGE: entering room 13, 200 objects:
+F=561 ROOM CHANGE: entering room 14, 200 objects:
+F=570 costume HIT: actor=24 costume=0068 cel=3 pos=(1848,1300) surf=428x384 sort=388 scl=170,170 blit=285x256
+F=600 costume HIT: actor=24 costume=0068 cel=3 pos=(1848,1300) surf=428x384 sort=388 scl=170,170 blit=285x256
+F=5400 costume HIT: actor=24 costume=0068 cel=3 pos=(1848,1300) surf=428x384 sort=388 scl=170,170 blit=285x256
+F=5430 costume HIT: actor=24 costume=0068 cel=6 pos=(1848,1300) surf=428x384 sort=388 scl=170,170 blit=285x256
+
+## Actor-24-Zustand im neuen Savegame (eigener Lauf run_trace)
+# Befehl: grep -a 'ACTOR: id=24 ' reports/konform/issue47/x/run_trace/hd_state.log
+F=30 ACTOR: id=24 costume=0068 cel=3 pos=(1292,388) elev=0 xstart=856 scale=(170,170) w=24 top=326 bot=389 room=14 hd=1 rel=(-40,-95) limb0=(-40,-95) nLimb=1 face=0
+
+## Actor-Slots nach Load (run_trace)
+# Befehl: grep -a '^F=14 ACTORS' .../run_trace/hd_state.log | grep -aE 'costume=006[78]'
+F=14 ACTORS i=19 num=80 costume=0068 room=14 number=19 visible=1 dup=1
+F=14 ACTORS i=20 num=80 costume=0068 room=14 number=20 visible=1 dup=1
+F=14 ACTORS i=21 num=80 costume=0068 room=14 number=21 visible=1 dup=1
+F=14 ACTORS i=23 num=80 costume=0067 room=14 number=23 visible=1 dup=1
+F=14 ACTORS i=24 num=80 costume=0068 room=14 number=24 visible=1 dup=1
+F=14 ACTORS i=25 num=80 costume=0068 room=14 number=25 visible=1 dup=1
+F=14 ACTORS i=26 num=80 costume=0067 room=14 number=26 visible=1 dup=1
+F=14 ACTORS i=27 num=80 costume=0068 room=14 number=27 visible=1 dup=1
+F=14 ACTORS i=28 num=80 costume=0068 room=14 number=28 visible=1 dup=1
+
+## HD-Draws actor=24 je Frame (run_trace): genau eine Zeile
+# Befehl: grep -a 'DRAW kostuem actor=24' .../run_trace/hd_state.log | sed -E 's/^F=([0-9]+).*/\1/' | sort | uniq -c | sort -k1,1 -n | uniq -c
+   1186 1 Zeichnung(en) je Frame
