@@ -41,6 +41,7 @@ snap(){
     "$(cnt '^FRAMESTATE')" "$(cnt 'INVTICK: count=')" | tee -a counts.txt
 }
 waitinv(){ local z=$1 t=$((SECONDS+$2)); while [ $SECONDS -lt $t ]; do [ "$(lastinv)" = "$z" ] && return 0; sleep 1; done; return 1; }
+shot(){ ffmpeg -loglevel error -f x11grab -video_size 2560x1920 -i :99 -frames:v 1 -y "$RUN/shot_$1.png" </dev/null >/dev/null 2>&1; }
 
 # Laden abwarten: Raum 14 muss erreicht sein.
 deadline=$((SECONDS+90))
@@ -53,6 +54,7 @@ sleep 8
 send "var 336"
 sleep 1
 snap nach_laden
+shot load
 
 # Inventar per Taste i oeffnen (echte Oeffnung ueber die FIFO).
 OPEN_OK=0
@@ -62,6 +64,7 @@ for ATT in 1 2 3 4; do
   sleep 2
 done
 sleep 3
+shot offen
 # Marker B: Ende Oeffnungsabschnitt.
 send "var 337"
 sleep 1
@@ -76,6 +79,7 @@ if [ "$OPEN_OK" = "1" ]; then
   done
 fi
 sleep 3
+shot zu
 # Marker C: Ende Schliessabschnitt.
 send "var 338"
 sleep 1

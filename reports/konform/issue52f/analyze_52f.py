@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Issue #52e3: Brett-Zeilen pro Frame gegen den 8-Bit-Blast-Eintrag 114 korrelieren.
+"""Issue #52f: Brett-Zeilen pro Frame gegen den 8-Bit-Blast-Eintrag 114 korrelieren.
 
 Abschnitte ueber die FIFO-Marker `JEV VAR: 336/337/338`:
   336 = Ende Ladeabschnitt (vor dem ersten `key i`),
@@ -12,7 +12,7 @@ Blast-Nachweis hat zwei Quellen:
   - `INVBOARD blast obj114 idx=<n> count=<m>` mit idx>=0 (Objekt 114 liegt in
     der 8-Bit-Blast-Queue, auch wenn der HD-Pfad den Eintrag spaeter ueberspringt).
 
-Aufruf: analyze_52e3.py [hd_state.log]
+Aufruf: analyze_52f.py [hd_state.log]
 """
 import re
 import sys
