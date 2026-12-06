@@ -219,6 +219,10 @@ def main():
     if ok:
         shutil.copy2(dump_files[0], hd_path)
         shutil.copy2(dump_files[1], ref_path)
+        for aux in ("frames.txt", "cam.txt"):
+            src = dumps / aux
+            if src.exists():
+                shutil.copy2(src, hd_path.with_name(hd_path.name + "." + aux))
         log.write("FRAME_RUNNER AUSGABE hd=%s ref=%s" % (hd_path, ref_path), stamp=False)
     else:
         log.write("FRAME_RUNNER FEHLER kein vollstaendiger Dump (rc=%d timeout=%d)"
