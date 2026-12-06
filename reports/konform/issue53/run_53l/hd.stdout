@@ -1,0 +1,62 @@
+WAIT t=14 last=[F=105 INVKEY exec entry mks=0 userPut=0 room=14 ver=8]
+WAIT t=16 last=[F=128 INVKEY exec entry mks=0 userPut=0 room=14 ver=8]
+WAIT t=18 last=[F=149 INVKEY exec entry mks=0 userPut=1 room=14 ver=8]
+USERPUT_GT0 t=18 last=[F=149 INVKEY exec entry mks=0 userPut=1 room=14 ver=8]
+MODE=hd PID=1450893
+OPEN_INIT active=1 frame=frame=229
+== PHASE CLICK ==
+CAND point=obj118 x=320 y=208 active_before=1
+AFTER point=obj118 active_after=0
+NEW_INVKEY_BEGIN
+F=231 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=320 y=208
+F=232 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=320 y=208
+NEW_INVKEY_END
+RESULT mode=hd point=obj118 x=320 y=208 tuple=[area=2 val=0 mode=1 script=32]
+CAND point=obj120 x=140 y=208 active_before=1
+AFTER point=obj120 active_after=0
+NEW_INVKEY_BEGIN
+F=345 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=140 y=208
+F=346 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=140 y=208
+NEW_INVKEY_END
+RESULT mode=hd point=obj120 x=140 y=208 tuple=[area=2 val=0 mode=1 script=32]
+CAND point=obj124 x=410 y=208 active_before=1
+AFTER point=obj124 active_after=0
+NEW_INVKEY_BEGIN
+F=463 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=410 y=208
+F=464 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=410 y=208
+NEW_INVKEY_END
+RESULT mode=hd point=obj124 x=410 y=208 tuple=[area=2 val=0 mode=1 script=32]
+CAND point=obj231 x=230 y=208 active_before=1
+AFTER point=obj231 active_after=0
+NEW_INVKEY_BEGIN
+F=583 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=230 y=208
+F=584 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=230 y=208
+NEW_INVKEY_END
+RESULT mode=hd point=obj231 x=230 y=208 tuple=[area=2 val=0 mode=1 script=32]
+CAND point=aussen x=520 y=100 active_before=1
+AFTER point=aussen active_after=0
+NEW_INVKEY_BEGIN
+F=706 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=520 y=100
+F=707 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=520 y=100
+NEW_INVKEY_END
+RESULT mode=hd point=aussen x=520 y=100 tuple=[area=2 val=0 mode=1 script=32]
+== SUMMARY ==
+DONE pathmouse=15 mousescene=15 mouseverb=0
+DONE area2=15 area3=0 area4=0 mode1=10 mode2=5
+F=196 INVKEY input area=2 val=0 mode=2 script=32 room=14 path=mouseScene zone=0 x=320 y=2
+F=231 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=320 y=208
+F=232 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=320 y=208
+F=319 INVKEY input area=2 val=0 mode=2 script=32 room=14 path=mouseScene zone=0 x=320 y=2
+F=345 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=140 y=208
+F=346 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=140 y=208
+F=437 INVKEY input area=2 val=0 mode=2 script=32 room=14 path=mouseScene zone=0 x=320 y=2
+F=463 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=410 y=208
+F=464 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=410 y=208
+F=558 INVKEY input area=2 val=0 mode=2 script=32 room=14 path=mouseScene zone=0 x=320 y=2
+F=583 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=230 y=208
+F=584 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=230 y=208
+F=680 INVKEY input area=2 val=0 mode=2 script=32 room=14 path=mouseScene zone=0 x=320 y=2
+F=706 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=520 y=100
+F=707 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=520 y=100
+rc=134
+frames=0
