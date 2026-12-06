@@ -5,9 +5,9 @@
   "stand": "2026-12-06, Lane C (Branch fix/lane-c48b, Basis 875d2d62, gemergt als 6dfd4666): Ueber einem Hotspot setzt das Spiel img=105 room=3 idx=2; der HD-Zweig waehlt den Pack-Zustand fuer Objekt 105 jetzt aus diesem Bildindex statt aus getState(105). Sichtpaar aus einem Lauf mit dem gemergten Binary (Raum 9, Maus auf Hotspot 260,70).",
   "findings": [
     "Beleg aus dem Lauf: CURSOR_SET img=105 room=3 idx=1 ohne Hover, idx=2 mit Hover auf (260,70); vorher stand in der CURSOR_TRACE-Zeile state=0 pack=0 img=2, jetzt state=2 pack=1 img=2 und red 507 -> 1528.",
-    "Am gemergten Binary selbst nachgemessen: 180 der 200 aufgenommenen HD-Frames zeigen den exakten Cursor-Rotton (255,18,0) im Rechteck 22x24 Pixel bei (510,128); vor dem Fix war die Zahl in der Cursormaske 0.",
-    "Die 8-Bit-Referenz zeigt im selben Fenster ebenfalls Rot (408 rotdominante Pixel gegen 382 im HD-Bild), der HD-Cursor verhaelt sich also wie die Originalgrafik.",
-    "Sichtpaar: gleicher Frame h00110/r00110, HD 1280x960 gegen 8-Bit 640x480 auf 1280x960 skaliert, Korrelation 0.944 (sicher), mittlere Differenz 15.94, Cursorausschnitt als cursor_ausschnitt_hd_8bit.png daneben gelegt.",
+    "Am gemergten Binary selbst nachgemessen: 180 der 200 aufgenommenen HD-Frames zeigen den exakten Cursor-Rotton (255,18,0) im Rechteck 22x24 Pixel bei (510,128); im Cursor-Ausschnitt vor dem Fix ist dieselbe Flaeche weiss (220 helle Pixel, 0 exakt rot).",
+    "Der 8-Bit-Referenzdump enthaelt keinen Cursor (der Cursor wird vom Backend gezeichnet, nicht in den 8-Bit-Framebuffer), deshalb zeigt der Vergleich nur HD vorher/nachher: cursor_vorher_nachher.png, links weisser Cursor, rechts roter Cursor.",
+    "Raumpaar: gleicher Frame h00110/r00110, HD 1280x960 gegen 8-Bit 640x480 auf 1280x960 skaliert, Korrelation 0.944 (sicher), mittlere Differenz 15.94; das ist die normale HD/8-Bit-Differenz des Raums, keine Cursormessung.",
     "Grenzen: nur Raum 9 und ein Hotspot, ein Lauf mit FIFO-Mausinjektion; Flimmern bei Dialogen, die OpenGL-Streifen und der Absturz am oberen Bildrand sind nicht Teil dieser Messung und weiter offen."
   ],
   "questions": [
