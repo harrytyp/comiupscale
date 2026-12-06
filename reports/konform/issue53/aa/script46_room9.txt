@@ -1,0 +1,38 @@
+F=126 INVOPEN runScript n=46 global=1 numGlobal=2000 room=9 frame=126
+F=126 INVOPEN OP slot=20 off=8 op=02 o6_pushWordVar room=9 frame=126
+F=126 INVOPEN READ var=126 val=1 room=9 frame=126
+F=126 INVOPEN OP slot=20 off=13 op=e0 o6_getInventoryCount room=9 frame=126
+F=126 INVOPEN OP slot=20 off=14 op=01 o6_pushWord room=9 frame=126
+F=126 INVOPEN OP slot=20 off=19 op=0a o6_gt room=9 frame=126
+F=126 INVOPEN OP slot=20 off=20 op=65 o6_ifNot room=9 frame=126
+F=126 INVOPEN OP slot=20 off=148 op=01 o6_pushWord room=9 frame=126
+F=126 INVOPEN OP slot=20 off=153 op=01 o6_pushWord room=9 frame=126
+F=126 INVOPEN OP slot=20 off=158 op=01 o6_pushWord room=9 frame=126
+F=126 INVOPEN OP slot=20 off=163 op=7a o6_startScriptQuick room=9 frame=126
+F=126 INVOPEN runScript n=52 global=1 numGlobal=2000 room=9 frame=126
+F=126 INVOPEN OP slot=21 off=8 op=02 o6_pushWordVar room=9 frame=126
+F=126 INVOPEN READ var=1073741824 val=3 room=9 frame=126
+F=126 INVOPEN OP slot=21 off=13 op=07 o6_not room=9 frame=126
+F=126 INVOPEN OP slot=21 off=14 op=65 o6_ifNot room=9 frame=126
+F=126 INVOPEN OP slot=21 off=29 op=02 o6_pushWordVar room=9 frame=126
+F=126 INVOPEN READ var=1073741824 val=3 room=9 frame=126
+F=126 INVOPEN OP slot=21 off=34 op=05 o6_dup room=9 frame=126
+F=126 INVOPEN OP slot=21 off=35 op=01 o6_pushWord room=9 frame=126
+F=126 INVOPEN OP slot=21 off=40 op=08 o6_eq room=9 frame=126
+F=126 INVOPEN OP slot=21 off=41 op=65 o6_ifNot room=9 frame=126
+F=126 INVOPEN OP slot=21 off=80 op=05 o6_dup room=9 frame=126
+F=126 INVOPEN OP slot=21 off=81 op=01 o6_pushWord room=9 frame=126
+F=126 INVOPEN OP slot=21 off=86 op=08 o6_eq room=9 frame=126
+F=126 INVOPEN OP slot=21 off=87 op=65 o6_ifNot room=9 frame=126
+F=126 INVOPEN OP slot=21 off=92 op=06 o6_pop room=9 frame=126
+F=126 INVOPEN OP slot=21 off=93 op=01 o6_pushWord room=9 frame=126
+F=126 INVOPEN OP slot=21 off=98 op=91 o6_talkActor room=9 frame=126
+F=126 INVOPEN OP slot=21 off=131 op=66 o6_jump room=9 frame=126
+F=126 INVOPEN OP slot=21 off=2355 op=86 o6_stopSentence room=9 frame=126
+F=126 INVOPEN OP slot=21 off=2356 op=02 o6_pushWordVar room=9 frame=126
+F=126 INVOPEN READ var=56 val=40 room=9 frame=126
+F=126 INVOPEN OP slot=21 off=2361 op=01 o6_pushWord room=9 frame=126
+F=126 INVOPEN OP slot=21 off=2366 op=09 o6_neq room=9 frame=126
+F=126 INVOPEN OP slot=21 off=2367 op=65 o6_ifNot room=9 frame=126
+F=126 INVOPEN OP slot=21 off=2378 op=7b o6_stopObjectCode room=9 frame=126
+F=126 INVOPEN OP slot=20 off=164 op=7b o6_stopObjectCode room=9 frame=126

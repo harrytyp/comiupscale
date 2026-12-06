@@ -1,0 +1,15 @@
+F=0 INVOPEN WRITE var=312 old=1 new=1 script=45 room=0 frame=0
+F=0 INVOPEN WRITE var=312 old=1 new=1 script=45 room=0 frame=0
+F=87 INVOPEN WRITE var=312 old=1 new=1 script=45 room=5 frame=87
+F=87 INVOPEN WRITE var=312 old=1 new=1 script=45 room=14 frame=87
+F=766 INVOPEN WRITE var=312 old=1 new=1 script=45 room=14 frame=766
+F=804 INVOPEN WRITE var=312 old=1 new=1 script=45 room=9 frame=804
+F=804 INVOPEN runScript n=46 global=1 numGlobal=2000 room=9 frame=804
+F=804 INVOPEN READ var=126 val=1 room=9 frame=804
+F=804 INVOPEN READ var=126 val=1 room=9 frame=804
+F=804 INVOPEN WRITE var=312 old=1 new=3 script=46 room=9 frame=804
+F=804 INVOPEN startScript script=50 flags=1 arg0=0 arg1=0 curslot=21 room=9 frame=804
+F=804 INVOPEN runScript n=50 global=1 numGlobal=2000 room=9 frame=804
+F=814 INVOPEN startScript script=50 flags=1 arg0=0 arg1=0 curslot=21 room=9 frame=814
+F=814 INVOPEN runScript n=50 global=1 numGlobal=2000 room=9 frame=814
+F=814 INVOPEN WRITE var=312 old=3 new=3 script=45 room=9 frame=814
