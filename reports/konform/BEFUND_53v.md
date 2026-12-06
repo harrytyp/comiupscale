@@ -72,7 +72,11 @@ Das Fass verschwindet auch im 8-Bit-Bild, wenn das Brett aufgeht. Im
 Fassbereich aendern sich 8-Bit 97.9 % und HD 97.8 % der Pixel (Differenz
 0.1 Prozentpunkte); Mittelwerte und `mean_abs` liegen auf demselben Niveau.
 Das Brett deckt die Szene in beiden Ebenen ab, es gibt keinen HD-spezifischen
-Fehler in diesem Bereich. Keine Code-Aenderung.
+Fehler in diesem Bereich. Keine Code-Aenderung. Beleg: das Inventarbrett ist
+`obj=114` mit `sz=(640x472)` bei `(0,0)` (`ROOM OBJ`), deckt also den
+Fasskasten `y=176..272` vollstaendig; `step2.6c inv-board: deferred=1
+pos=(0,0) surf=2560x1888 drawn=4137910` steht bei `F=270`, also zwischen den
+beiden Feld-52-Dumps.
 
 ## Kontrolle Feld 51 (Items aus 53u)
 
