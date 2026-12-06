@@ -1,0 +1,121 @@
+Using configuration file: /opt/data/local/comi-hd-repo/release/linux/scummvm_video.ini
+WARNING: Could not initialize SDL joystick: SDL not built with joystick support!
+WARNING: You are missing a valid 'translations.dat' file. GUI translation will not be available!
+WARNING: generateZipSet: Could not find 'gui-icons.dat'!
+WARNING: ScummEngine: HD path from game-dir sibling: ./hd!
+WARNING: HDAssetManager: HD mode ENABLED at ./hd!
+WARNING: HDAssetManager: room 25 has two different backgrounds (./hd/backgrounds/0025_banjo.png, ./hd/backgrounds/bg_0025.png); using ./hd/backgrounds/bg_0025.png!
+WARNING: hd_trace: HdCostumeManager: 25302 HD costume frames available!
+WARNING: HdFontManager: Font 0 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: ./hd/fonts/FONT0.NUT_chars.png!
+WARNING: HdFontManager: Font 1 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: ./hd/fonts/FONT1.NUT_chars.png!
+WARNING: HdFontManager: Font 2 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: ./hd/fonts/FONT2.NUT_chars.png!
+WARNING: HdFontManager: Font 3 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: ./hd/fonts/FONT3.NUT_chars.png!
+WARNING: HdFontManager: Font 4 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: ./hd/fonts/FONT4.NUT_chars.png!
+WARNING: HD mode enabled, scale=4, path=./hd!
+WARNING: HDAssetManager: Converting 24-bit PNG to 32-bit RGBA!
+WARNING: HD: preloaded bg_0000 (2560x1920) scale=4!
+WARNING: HD: init at 2560x1920 fmt=32 bpp err=0!
+WARNING: HQ-MUSIC: no audio file ./hd/audio/01 The Adventure Continues.wav (cue 1099-M~1.IMX) via mixer path!
+WARNING: hd_trace-arm: enter room=87 hasBg=1 ziel=87 armed=0 inv=0 hdCur=-1!
+WARNING: HDAssetManager: Converting 24-bit PNG to 32-bit RGBA!
+WARNING: hd_trace-arm: loaded room=87 ziel=87 match=1 armed=0 inv=0 hdCur=87!
+WARNING: hd_trace-arm: after-arm room=87 ziel=87 armed=1 armFrame=0 inv=0 hdCur=87!
+WARNING: HD: loaded bg for room 87 (2560x1920) scale=4 (room 640x480)!
+WARNING: JEV HARNESS: init v=8 hasKey=0 fd=-1 path=!
+WARNING: OBJQUEUE: 982 object textures queued for lazy loading!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=0 mask=0 pal=1!
+WARNING: hd_trace-arm: capture room=87 armed=1 inv=0 capInv=0 hdCur=87 comp=2560x1920 shots=0!
+WARNING: CURSORBLIT 1 t=3240 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 2 t=3249 w=80 h=56 hash=77a0f246!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: hd_trace-arm: capture room=87 armed=1 inv=0 capInv=0 hdCur=87 comp=2560x1920 shots=0!
+WARNING: CURSORBLIT 3 t=3340 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 4 t=3426 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 5 t=3502 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 6 t=3586 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 7 t=3713 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 8 t=3782 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 9 t=3868 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 10 t=3949 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 11 t=4121 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 12 t=4206 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 13 t=4274 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 14 t=4333 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 15 t=4405 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 16 t=4490 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 17 t=4576 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 18 t=4658 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 19 t=4738 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 20 t=4822 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 21 t=5007 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 22 t=5072 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 23 t=5134 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 24 t=5205 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 25 t=5289 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 26 t=5374 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 27 t=5457 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 28 t=5540 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 29 t=5623 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 30 t=5705 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: HD DEBUG: frame=30 bg=2560x1920 screen=640x480 comp=2560x1920 autoshots=0!
+WARNING: CURSORBLIT 31 t=5884 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 32 t=5985 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 33 t=6044 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 34 t=6105 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 35 t=6199 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 36 t=6295 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 37 t=6361 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 38 t=6436 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 39 t=6521 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 40 t=6603 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 41 t=6783 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 42 t=6845 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 43 t=6906 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 44 t=6982 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 45 t=7066 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 46 t=7150 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: HD_EXIT_AFTER=45 erreicht, Spiel wird beendet!
+User picked target 'comi' (engine ID 'scumm', game ID 'comi')...

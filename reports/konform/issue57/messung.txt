@@ -1,0 +1,60 @@
+Issue #57 - Messung Cursor am oberen Rand (Linux/X11, Raum 87)
+================================================================
+Build: bash /opt/data/projects/comi-hd/autopilot/build-lane.sh \
+         /opt/data/worktrees/comi-c/scummvm/fork/build-x11
+Lauf:  reports/konform/issue57/run_edge.sh <tag> <x> <y> <frames> [dumpdir]
+       HD_MOUSE_AT ist in HD-Pixeln; die Engine-Maus ist /4 (1280,960 -> 320,240).
+       HD_DUMP_DIR liefert h*.ppm mit Faktor 2 verkleinert (2560x1920 -> 1280x960).
+
+Linux stuerzt NICHT ab. rc=0 in allen Laeufen, HD_EXIT_AFTER wird erreicht.
+Die Rechnung ist trotzdem eindeutig out-of-bounds; Windows meldet dort 0xc0000005.
+
+VORHER (Basis a40b9c96, unbeschnitten)
+-------------------------------------
+$ run_edge.sh b_edge 320 0 45 reports/konform/issue57/before
+FRAMESTATE t=7141 mx=80 my=0 userPut=1 inv=0 verb=0x0
+F=44 CURSOR_HD obj=105 mpos=(80,0) hotspot=(34,25) imgPos=(46,-25) hdPos=(184,-100) sz=(320x224)
+=> dst=(184,-100), 320x224. 100 Zeilen liegen VOR dem Pufferanfang.
+   hdW=2560, pitch=2560*4=10240 Byte. Linkester Zielpunkt:
+   -100*10240 + 184*4 = -1.023.264 Byte vor _hdComposite-Pixel(0,0).
+
+$ run_edge.sh b_center 1280 960 45 reports/konform/issue57/before_center
+FRAMESTATE t=7078 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=44 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) sz=(320x224)
+=> dst=(1144,860), kein Beschneiden.
+
+NACHHER (Fix in gfx.cpp)
+------------------------
+$ run_edge.sh a_edge2 320 0 45 reports/konform/issue57/after_edge2
+FRAMESTATE t=7188 mx=80 my=0 userPut=1 inv=0 verb=0x0
+F=44 CURSOR_HD obj=105 mpos=(80,0) hotspot=(34,25) imgPos=(46,-25) hdPos=(184,-100) sz=(320x124) src=(0,100) dst=(184,0)
+=> Quelle ab Zeile 100, Ziel ab (184,0), 320x124. Keine Zeile mehr vor dem Puffer.
+
+$ run_edge.sh a_center 1280 960 45 reports/konform/issue57/after_center
+FRAMESTATE t=7028 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=44 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) sz=(320x224) src=(0,0) dst=(1144,860)
+=> unveraendert, src=(0,0).
+
+Horizontale Kante (zusaetzlich geprueft)
+----------------------------------------
+$ run_edge.sh a_xedge 0 960 30
+FRAMESTATE t=5653 mx=0 my=240 userPut=1 inv=0 verb=0x0
+F=29 CURSOR_HD obj=105 mpos=(0,240) hotspot=(34,25) imgPos=(-34,215) hdPos=(-136,860) sz=(184x224) src=(136,0) dst=(0,860)
+=> linke Kante ebenfalls beschnitten (136 Spalten).
+
+Pixelvergleich (make_bilder.py)
+-------------------------------
+Rand, sichtbarer Cursorbereich (Dump y=0..70): diffpix=0, bbox=None
+Mitte, ganze 1280x960-Flaeche, h00000..h00003: je diffpix=0, bbox=None
+=> Der Fix aendert sichtbare Pixel nicht, er entfernt nur die Schreibvorgaenge
+   vor dem Puffer.
+
+Nebenbefund VORHER vs. NACHHER am Rand (gesamtes Bild):
+VORHER weicht ein 32x18-Bereich bei (148,942)-(180,959) ab (387 Pixel, fast
+schwarz 0..2) vom NACHHER-Bild (28,39,44) ab - in allen vier Aufnahmen gleich.
+Im Mittel-Lauf gibt es diesen Unterschied nicht. Das ist mit einem
+Speicherschaden durch den unbeschnittenen Schreibvorgang vereinbar; als
+alleiniger Beweis wird es nicht gewertet.
+
+Rohlogs: reports/konform/issue57/raw/<tag>/{run.log,hd_state.txt}
+Bilder:  BILD_57_vorher_nachher_rand.png, BILD_57_mitte_vorher_nachher.png
