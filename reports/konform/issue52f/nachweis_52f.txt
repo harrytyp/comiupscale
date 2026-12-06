@@ -1,0 +1,18 @@
+abschnitt, brett_zeilen, davon_mit_blast, davon_ohne_blast
+load, 0, 0, 0
+offen, 42, 42, 0
+zu, 11, 11, 0
+
+INVTICK count= Zeilen: 8 (davon count=0: 0)
+FRAMESTATE inv= Zeilen: 263 (davon inv=1: 53)
+key-i-Frames (INVKEY input path=key): [148, 201]
+Marker: [((0, 336), 127), ((0, 337), 190), ((0, 338), 253)]
+Raum-14-Eintritte: [(0, 14)]
+
+Nachweis, dass die Lage getroffen ist:
+  Frames mit 8-Bit-Blast obj114 (INVBOARD blast idx>=0): 53
+  Frames mit INV-BLAST obj=114-Zeile: 0
+  davon je Abschnitt (Blast-Queue): {'offen': 42, 'zu': 11}
+  Frames mit INVBOARD obj114 invActive=1 je Abschnitt: {'load': 113, 'offen': 21}
+  Frames mit Brett-Zeile: 53
+  Frames mit Brett UND Blast-Queue-114: 53
