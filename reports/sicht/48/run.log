@@ -1,0 +1,1826 @@
+Using configuration file: /opt/data/local/comi-hd-repo/release/linux/scummvm_video.ini
+WARNING: Could not initialize SDL joystick: SDL not built with joystick support!
+WARNING: You are missing a valid 'translations.dat' file. GUI translation will not be available!
+WARNING: generateZipSet: Could not find 'gui-icons.dat'!
+WARNING: ScummEngine: HD path from game-dir sibling: ./hd!
+WARNING: HDAssetManager: HD mode ENABLED at ./hd!
+WARNING: HDAssetManager: room 25 has two different backgrounds (./hd/backgrounds/0025_banjo.png, ./hd/backgrounds/bg_0025.png); using ./hd/backgrounds/bg_0025.png!
+WARNING: hd_trace: HdCostumeManager: 25302 HD costume frames available!
+WARNING: HdFontManager: Font 0 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: ./hd/fonts/FONT0.NUT_chars.png!
+WARNING: HdFontManager: Font 1 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: ./hd/fonts/FONT1.NUT_chars.png!
+WARNING: HdFontManager: Font 2 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: ./hd/fonts/FONT2.NUT_chars.png!
+WARNING: HdFontManager: Font 3 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: ./hd/fonts/FONT3.NUT_chars.png!
+WARNING: HdFontManager: Font 4 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: ./hd/fonts/FONT4.NUT_chars.png!
+WARNING: HD mode enabled, scale=4, path=./hd!
+WARNING: HDAssetManager: Converting 24-bit PNG to 32-bit RGBA!
+WARNING: HD: preloaded bg_0000 (2560x1920) scale=4!
+WARNING: HD: init at 2560x1920 fmt=32 bpp err=0!
+WARNING: HQ-MUSIC: no audio file ./hd/audio/06 Bloodnose the Pirate.wav (cue 1100-H~1.IMX) via mixer path!
+WARNING: HDAssetManager: Converting 24-bit PNG to 32-bit RGBA!
+WARNING: HD: loaded bg for room 9 (2560x1920) scale=4 (room 640x480)!
+WARNING: JEV HARNESS: init v=8 hasKey=0 fd=9 path=/opt/data/tmp/jev_cmd_c48s.fifo!
+WARNING: OBJQUEUE: 982 object textures queued for lazy loading!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=0 mask=0 pal=1!
+WARNING: CURSORBLIT 1 t=3460 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 2 t=3545 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 3 t=3733 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 4 t=3820 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 5 t=3904 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 6 t=4094 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 7 t=4180 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 8 t=4261 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 9 t=4450 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 10 t=4535 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 11 t=4619 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 12 t=4807 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 13 t=4894 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 14 t=4978 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 15 t=5189 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 16 t=5280 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 17 t=5362 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 18 t=5564 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 19 t=5650 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 20 t=5733 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 21 t=5936 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 22 t=6022 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 23 t=6120 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 24 t=6319 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 25 t=6456 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 26 t=6541 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 27 t=6756 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 28 t=6839 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 29 t=6927 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: HD DEBUG: frame=30 bg=2560x1920 screen=640x480 comp=2560x1920 autoshots=0!
+WARNING: CURSORBLIT 30 t=7124 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 31 t=7248 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 32 t=7332 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 33 t=7521 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 34 t=7640 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 35 t=7728 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 36 t=7957 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 37 t=8053 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 38 t=8136 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 39 t=8340 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 40 t=8544 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 41 t=8634 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 42 t=8888 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 43 t=9009 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 44 t=9109 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 45 t=9301 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 46 t=9385 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 47 t=9469 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 48 t=9657 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 49 t=9741 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 50 t=9818 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 51 t=10012 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 52 t=10095 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 53 t=10171 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 54 t=10362 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 55 t=10468 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 56 t=10558 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 57 t=10746 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 58 t=10880 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 59 t=10971 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 60 t=11159 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 61 t=11169 w=80 h=56 hash=77a0f246!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 62 t=11312 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 63 t=11387 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 64 t=11574 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 65 t=11653 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 66 t=11727 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 67 t=11907 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 68 t=11997 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 69 t=12086 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 70 t=12274 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 71 t=12362 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 72 t=12439 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 73 t=12626 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 74 t=12707 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 75 t=12786 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 76 t=12976 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 77 t=13060 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 78 t=13144 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 79 t=13335 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 80 t=13411 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 81 t=13501 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 82 t=13743 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 83 t=13830 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 84 t=13909 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 85 t=14097 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 86 t=14176 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 87 t=14309 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 88 t=14496 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 89 t=14573 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 90 t=14648 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 91 t=14840 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 92 t=14975 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 93 t=15052 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 94 t=15243 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 95 t=15321 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 96 t=15396 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 97 t=15583 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 98 t=15658 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 99 t=15745 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 100 t=15934 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 101 t=16023 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 102 t=16108 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 103 t=16295 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 104 t=16370 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 105 t=16444 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 106 t=16632 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 107 t=16709 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 108 t=16785 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 109 t=16983 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 110 t=17063 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 111 t=17150 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 112 t=17339 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 113 t=17425 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 114 t=17509 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 115 t=17697 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 116 t=17783 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 117 t=17868 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 118 t=18062 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 119 t=18136 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 120 t=18356 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 121 t=18536 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 122 t=18667 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 123 t=18752 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 124 t=18956 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 125 t=19162 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 126 t=19240 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 127 t=19426 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 128 t=19507 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 129 t=19583 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 130 t=19770 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 131 t=19848 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 132 t=19923 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 133 t=20111 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 134 t=20185 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 135 t=20263 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 136 t=20458 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 137 t=20534 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 138 t=20608 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 139 t=20794 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 140 t=20869 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 141 t=20945 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 142 t=21133 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 143 t=21209 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 144 t=21284 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 145 t=21472 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 146 t=21546 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 147 t=21623 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 148 t=21808 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 149 t=21883 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 150 t=21959 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 151 t=22147 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 152 t=22266 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 153 t=22341 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 154 t=22531 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 155 t=22607 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 156 t=22681 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 157 t=22859 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 158 t=22932 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 159 t=23008 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 160 t=23196 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 161 t=23273 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 162 t=23347 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 163 t=23535 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 164 t=23609 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 165 t=23685 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 166 t=23883 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 167 t=23961 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 168 t=24037 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 169 t=24226 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 170 t=24301 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 171 t=24377 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 172 t=24567 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 173 t=24645 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 174 t=24721 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 175 t=24916 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 176 t=24993 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 177 t=25069 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 178 t=25261 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 179 t=25337 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 180 t=25412 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 181 t=25601 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 182 t=25720 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 183 t=25792 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 184 t=25973 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 185 t=26048 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 186 t=26124 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 187 t=26311 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 188 t=26386 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 189 t=26463 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 190 t=26650 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 191 t=26725 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 192 t=26801 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 193 t=26990 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 194 t=27066 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 195 t=27142 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 196 t=27330 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 197 t=27405 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 198 t=27480 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 199 t=27668 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 200 t=27743 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 201 t=27817 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 202 t=28007 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 203 t=28083 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 204 t=28159 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 205 t=28346 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 206 t=28420 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 207 t=28494 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 208 t=28683 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 209 t=28759 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 210 t=28834 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 211 t=29037 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 212 t=29160 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 213 t=29238 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 214 t=29426 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 215 t=29502 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 216 t=29581 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 217 t=29813 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 218 t=29892 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 219 t=29975 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 220 t=30171 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 221 t=30247 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 222 t=30324 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 223 t=30511 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 224 t=30587 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 225 t=30678 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 226 t=30870 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 227 t=30946 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 228 t=31021 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 229 t=31209 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 230 t=31289 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 231 t=31369 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 232 t=31556 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 233 t=31632 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 234 t=31716 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 235 t=31905 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 236 t=31994 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 237 t=32069 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 238 t=32259 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 239 t=32335 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 240 t=32411 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 241 t=32591 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 242 t=32702 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 243 t=32778 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 244 t=32968 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 245 t=33043 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 246 t=33120 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 247 t=33308 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 248 t=33382 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 249 t=33461 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 250 t=33654 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 251 t=33732 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 252 t=33808 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 253 t=34003 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 254 t=34128 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 255 t=34212 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 256 t=34417 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 257 t=34492 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 258 t=34568 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 259 t=34754 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 260 t=34829 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 261 t=34904 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 262 t=35095 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 263 t=35171 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 264 t=35248 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 265 t=35439 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 266 t=35518 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 267 t=35601 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 268 t=35810 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 269 t=35890 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 270 t=35973 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 271 t=36179 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 272 t=36310 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 273 t=36385 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 274 t=36574 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 275 t=36646 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 276 t=36718 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 277 t=36904 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 278 t=36981 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 279 t=37056 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 280 t=37244 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 281 t=37319 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 282 t=37395 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 283 t=37582 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 284 t=37658 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 285 t=37732 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 286 t=37919 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 287 t=37995 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 288 t=38070 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 289 t=38262 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 290 t=38338 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 291 t=38414 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 292 t=38602 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 293 t=38677 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 294 t=38753 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 295 t=38941 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 296 t=39015 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 297 t=39091 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 298 t=39292 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 299 t=39368 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 300 t=39445 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 301 t=39636 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 302 t=39756 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 303 t=39832 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 304 t=40020 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 305 t=40097 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 306 t=40172 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 307 t=40361 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 308 t=40438 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 309 t=40512 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 310 t=40701 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 311 t=40772 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 312 t=40859 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 313 t=41048 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 314 t=41152 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 315 t=41235 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 316 t=41422 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 317 t=41498 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 318 t=41573 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 319 t=41759 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 320 t=41835 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 321 t=41910 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 322 t=42098 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 323 t=42175 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 324 t=42250 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 325 t=42437 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 326 t=42521 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 327 t=42606 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 328 t=42792 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 329 t=42876 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 330 t=42953 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 331 t=43143 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 332 t=43263 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 333 t=43337 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 334 t=43528 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 335 t=43604 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 336 t=43679 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 337 t=43867 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 338 t=43941 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 339 t=44016 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 340 t=44205 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 341 t=44285 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 342 t=44367 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 343 t=44555 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 344 t=44634 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 345 t=44712 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 346 t=44904 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 347 t=44982 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 348 t=45059 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 349 t=45247 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 350 t=45321 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 351 t=45395 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 352 t=45582 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 353 t=45657 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 354 t=45732 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 355 t=45920 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 356 t=45996 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 357 t=46071 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 358 t=46258 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 359 t=46330 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 360 t=46403 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 361 t=46590 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 362 t=46709 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 363 t=46785 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 364 t=46980 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 365 t=47058 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 366 t=47135 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 367 t=47326 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 368 t=47401 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 369 t=47484 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 370 t=47671 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 371 t=47747 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 372 t=47823 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 373 t=48011 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 374 t=48126 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 375 t=48202 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 376 t=48389 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 377 t=48477 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 378 t=48553 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 379 t=48741 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 380 t=48817 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 381 t=48893 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 382 t=49081 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 383 t=49168 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 384 t=49256 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 385 t=49451 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 386 t=49526 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 387 t=49601 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 388 t=49788 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 389 t=49865 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 390 t=49943 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 391 t=50135 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 392 t=50255 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 393 t=50329 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 394 t=50507 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 395 t=50581 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 396 t=50657 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 397 t=50848 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 398 t=50925 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 399 t=51000 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 400 t=51188 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 401 t=51263 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 402 t=51339 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 403 t=51525 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 404 t=51601 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 405 t=51676 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 406 t=51862 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 407 t=51936 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 408 t=52011 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 409 t=52199 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 410 t=52274 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 411 t=52351 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 412 t=52537 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 413 t=52612 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 414 t=52688 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 415 t=52873 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 416 t=52950 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 417 t=53026 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 418 t=53213 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 419 t=53289 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 420 t=53417 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 421 t=53606 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 422 t=53726 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 423 t=53801 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 424 t=53990 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 425 t=54066 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 426 t=54142 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 427 t=54332 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 428 t=54407 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 429 t=54511 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 430 t=54718 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 431 t=54789 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 432 t=54873 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 433 t=55078 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 434 t=55157 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 435 t=55237 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 436 t=55447 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 437 t=55527 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 438 t=55604 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 439 t=55796 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 440 t=55871 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 441 t=55947 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 442 t=56144 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 443 t=56221 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 444 t=56299 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 445 t=56530 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 446 t=56617 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 447 t=56693 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 448 t=56884 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 449 t=56962 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 450 t=57038 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 451 t=57227 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 452 t=57348 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 453 t=57424 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 454 t=57611 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 455 t=57687 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 456 t=57762 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 457 t=57951 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 458 t=58025 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 459 t=58101 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 460 t=58288 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 461 t=58363 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 462 t=58440 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 463 t=58628 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 464 t=58699 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 465 t=58772 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 466 t=58958 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 467 t=59035 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 468 t=59109 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 469 t=59297 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 470 t=59370 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 471 t=59444 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 472 t=59636 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 473 t=59742 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 474 t=59826 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 475 t=60021 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 476 t=60098 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 477 t=60174 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 478 t=60365 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 479 t=60441 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 480 t=60517 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 481 t=60713 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 482 t=60852 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 483 t=60928 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 484 t=61117 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 485 t=61193 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 486 t=61268 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 487 t=61454 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 488 t=61530 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 489 t=61604 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 490 t=61791 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 491 t=61868 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 492 t=61947 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 493 t=62136 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 494 t=62241 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 495 t=62345 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 496 t=62532 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 497 t=62608 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 498 t=62673 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 499 t=62851 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 500 t=62925 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 501 t=63000 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 502 t=63185 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 503 t=63264 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 504 t=63337 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 505 t=63524 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 506 t=63603 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 507 t=63680 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 508 t=63868 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 509 t=63946 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 510 t=64024 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 511 t=64213 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 512 t=64333 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 513 t=64409 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 514 t=64597 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 515 t=64673 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 516 t=64818 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 517 t=65006 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 518 t=65081 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 519 t=65156 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 520 t=65346 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 521 t=65423 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 522 t=65499 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 523 t=65688 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 524 t=65763 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 525 t=65847 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 526 t=66032 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 527 t=66106 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 528 t=66189 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 529 t=66375 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 530 t=66451 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 531 t=66523 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 532 t=66712 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 533 t=66787 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 534 t=66861 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 535 t=67051 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 536 t=67125 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 537 t=67203 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 538 t=67391 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 539 t=67581 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 540 t=67771 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 541 t=67969 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 542 t=68096 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 543 t=68285 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 544 t=68477 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 545 t=68668 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 546 t=68743 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 547 t=68930 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 548 t=69007 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 549 t=69086 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 550 t=69275 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 551 t=69353 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 552 t=69433 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 553 t=69621 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 554 t=69704 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 555 t=69777 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 556 t=69973 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 557 t=70163 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 558 t=70242 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 559 t=70428 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 560 t=70503 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 561 t=70585 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 562 t=70774 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 563 t=70852 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 564 t=70928 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 565 t=71119 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 566 t=71201 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 567 t=71281 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 568 t=71467 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 569 t=71541 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 570 t=71617 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 571 t=71804 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 572 t=71923 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 573 t=71999 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 574 t=72186 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 575 t=72261 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 576 t=72328 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 577 t=72507 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 578 t=72594 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 579 t=72670 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 580 t=72855 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 581 t=72930 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 582 t=73005 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 583 t=73194 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 584 t=73271 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 585 t=73347 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 586 t=73533 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 587 t=73611 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 588 t=73688 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 589 t=73876 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 590 t=74115 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 591 t=74195 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 592 t=74383 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 593 t=74461 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 594 t=74535 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 595 t=74723 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 596 t=74799 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 597 t=74879 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 598 t=75089 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 599 t=75171 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 600 t=75247 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 601 t=75434 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 602 t=75552 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 603 t=75631 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 604 t=75710 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 605 t=75788 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 606 t=75865 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 607 t=75945 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 608 t=76022 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 609 t=76102 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 610 t=76177 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 611 t=76264 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 612 t=76340 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 613 t=76422 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 614 t=76518 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 615 t=76602 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 616 t=76679 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 617 t=76754 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 618 t=76837 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 619 t=76920 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 620 t=77006 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 621 t=77089 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 622 t=77174 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 623 t=77265 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 624 t=77345 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 625 t=77423 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 626 t=77505 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 627 t=77597 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 628 t=77672 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 629 t=77754 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 630 t=77841 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 631 t=77920 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 632 t=78047 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 633 t=78123 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 634 t=78199 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 635 t=78275 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 636 t=78350 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 637 t=78424 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 638 t=78506 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 639 t=78589 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 640 t=78676 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 641 t=78756 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 642 t=78845 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 643 t=78923 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 644 t=79007 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 645 t=79090 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 646 t=79173 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 647 t=79256 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 648 t=79351 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 649 t=79440 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 650 t=79520 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 651 t=79599 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 652 t=79686 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 653 t=79771 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 654 t=79846 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 655 t=79922 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 656 t=80006 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 657 t=80089 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 658 t=80171 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 659 t=80255 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 660 t=80336 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 661 t=80427 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 662 t=80547 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 663 t=80625 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 664 t=80705 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 665 t=80797 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 666 t=80938 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 667 t=81015 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 668 t=81097 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 669 t=81181 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 670 t=81259 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 671 t=81335 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 672 t=81462 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 673 t=81543 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 674 t=81620 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 675 t=81729 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 676 t=81838 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 677 t=81914 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 678 t=82101 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 679 t=82177 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 680 t=82275 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 681 t=82371 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 682 t=82458 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 683 t=82534 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 684 t=82610 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 685 t=82685 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 686 t=82760 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 687 t=82827 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 688 t=82909 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 689 t=82993 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 690 t=83092 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 691 t=83167 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 692 t=83287 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 693 t=83362 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 694 t=83436 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 695 t=83674 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 696 t=83749 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 697 t=83826 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 698 t=83904 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 699 t=83991 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 700 t=84070 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 701 t=84146 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 702 t=84226 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 703 t=84303 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 704 t=84380 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 705 t=84463 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 706 t=84551 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 707 t=84629 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 708 t=84708 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 709 t=84805 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 710 t=84880 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 711 t=84959 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 712 t=85043 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 713 t=85127 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 714 t=85209 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 715 t=85293 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 716 t=85376 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 717 t=85460 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 718 t=85542 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 719 t=85624 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 720 t=85708 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 721 t=85794 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 722 t=85923 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 723 t=85999 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 724 t=86077 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 725 t=86156 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 726 t=86240 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 727 t=86316 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 728 t=86394 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 729 t=86471 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 730 t=86547 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 731 t=86626 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 732 t=86709 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 733 t=86794 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 734 t=86875 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 735 t=86960 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 736 t=87042 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 737 t=87127 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 738 t=87209 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 739 t=87292 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 740 t=87376 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 741 t=87460 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 742 t=87544 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 743 t=87627 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 744 t=87709 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 745 t=87792 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 746 t=87875 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 747 t=87957 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 748 t=88043 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 749 t=88125 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 750 t=88208 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 751 t=88292 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 752 t=88418 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 753 t=88493 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 754 t=88569 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 755 t=88645 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 756 t=88721 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 757 t=88796 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 758 t=88876 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 759 t=88959 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 760 t=89043 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 761 t=89126 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 762 t=89211 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 763 t=89292 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 764 t=89375 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 765 t=89458 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 766 t=89544 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 767 t=89626 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 768 t=89709 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 769 t=89794 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 770 t=89876 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 771 t=89960 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 772 t=90044 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 773 t=90126 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 774 t=90209 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 775 t=90296 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 776 t=90376 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 777 t=90459 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 778 t=90543 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 779 t=90625 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 780 t=90709 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 781 t=90804 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 782 t=90930 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 783 t=91006 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 784 t=91082 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 785 t=91154 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 786 t=91228 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 787 t=91305 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 788 t=91382 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 789 t=91466 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 790 t=91548 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 791 t=91632 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 792 t=91713 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 793 t=91804 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 794 t=91892 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 795 t=91974 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 796 t=92050 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 797 t=92131 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 798 t=92214 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 799 t=92297 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 800 t=92381 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 801 t=92466 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 802 t=92547 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 803 t=92631 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 804 t=92717 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 805 t=92798 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 806 t=92880 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 807 t=92986 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 808 t=93077 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 809 t=93151 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 810 t=93227 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 811 t=93309 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 812 t=93428 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 813 t=93505 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 814 t=93580 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 815 t=93655 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 816 t=93731 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 817 t=93806 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 818 t=93881 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 819 t=93966 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 820 t=94051 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 821 t=94135 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 822 t=94218 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 823 t=94300 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 824 t=94381 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 825 t=94463 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 826 t=94548 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 827 t=94631 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 828 t=94713 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 829 t=94798 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 830 t=94919 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 831 t=95026 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 832 t=95103 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 833 t=95177 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 834 t=95252 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 835 t=95327 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 836 t=95402 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 837 t=95485 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 838 t=95564 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 839 t=95647 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 840 t=95730 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 841 t=95814 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 842 t=95936 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 843 t=96015 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 844 t=96097 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 845 t=96173 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 846 t=96382 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 847 t=96461 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 848 t=96537 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 849 t=96628 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 850 t=96719 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 851 t=96792 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 852 t=96857 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 853 t=96929 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 854 t=97001 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 855 t=97084 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 856 t=97169 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 857 t=97252 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 858 t=97334 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 859 t=97418 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 860 t=97502 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 861 t=97585 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 862 t=97668 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 863 t=97752 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 864 t=97835 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 865 t=97919 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 866 t=98000 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 867 t=98084 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 868 t=98169 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 869 t=98251 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 870 t=98335 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 871 t=98420 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 872 t=98546 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 873 t=98618 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 874 t=98691 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 875 t=98762 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 876 t=98834 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 877 t=98919 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 878 t=99001 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 879 t=99085 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 880 t=99169 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 881 t=99252 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 882 t=99334 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 883 t=99419 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 884 t=99502 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 885 t=99585 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 886 t=99669 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 887 t=99751 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 888 t=99835 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 889 t=99918 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 890 t=100001 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 891 t=100096 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 892 t=100169 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 893 t=100252 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 894 t=100334 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 895 t=100419 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 896 t=100501 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 897 t=100585 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 898 t=100669 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 899 t=100751 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 900 t=100834 w=1 h=1 hash=4b95f515!
+WARNING: CURSORDATA w=1 h=1 bpp=1 vis=1 mask=0 pal=1!
+WARNING: CURSORBLIT 901 t=100918 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: HD_EXIT_AFTER=900 erreicht, Spiel wird beendet!
+User picked target 'comi' (engine ID 'scumm', game ID 'comi')...
