@@ -31,7 +31,7 @@ DISPLAY=:99 JEV_CMD_FIFO="$FIFO" HD_STATE_LOG=1 HD_TRACE_INVKEY=1 HD_TRACE_INVBO
   HD_TRACE_INVOPEN=1 HD_CAPTURE_INV=1 HD_LOAD_SLOT=99 HD_CAPTURE_ROOM=0 \
   HD_DUMP_SEQ=1 HD_DUMP_REF=1 HD_CAPTURE_STEP=1 HD_DUMP_DIR="$DUMPS" \
   HD_DUMP_CLEAN=1 HD_DUMP_BG=1 HD_EXIT_AFTER=1000000 \
-  timeout -k 5 240 "$BIN" --config="$INI" --path="$LANE/game" comi > run.log 2>&1 &
+  timeout -k 5 240 "$BIN" --config="$INI" --path=/opt/data/local/comi-hd-repo/game comi > run.log 2>&1 &
 PID=$!
 cleanup(){ exec 9>&- 2>/dev/null || true; kill $PID 2>/dev/null; wait $PID 2>/dev/null; }
 trap cleanup EXIT
@@ -43,9 +43,14 @@ send(){ printf '%s\n\n' "$1" >&9; }
 lastentry(){ grep -a 'INVKEY exec entry' hd_state.log 2>/dev/null | tail -1; }
 field(){ echo "$1" | sed -n "s/.*$2=\([0-9-]*\).*/\1/p"; }
 lastinv(){ grep -a 'FRAMESTATE' hd_state.log 2>/dev/null | tail -1 | sed -n 's/.*inv=\([0-9]*\).*/\1/p'; }
-lastidx(){ D=$(ls h*.ppm 2>/dev/null | sort | tail -1); [ -n "$D" ] && basename "$D" .ppm | sed 's/^h//' || echo ""; }
+lastidx(){ D=$(ls "$DUMPS"/h*.ppm 2>/dev/null | sort | tail -1); [ -n "$D" ] && basename "$D" .ppm | sed 's/^h//' || echo ""; }
 lastroom(){ grep -a 'ROOM CHANGE: entering room' hd_state.log 2>/dev/null | tail -1 | sed -n 's/.*entering room \([0-9]*\).*/\1/p'; }
 mark(){ printf '%-20s idx=%s inv=%s room=%s\n' "$1" "$(lastidx)" "$(lastinv)" "$(lastroom)" | tee -a summary.txt; }
+waitinv(){ # waitinv <ziel> <maxsek>
+  local z=$1 t=$((SECONDS+$2))
+  while [ $SECONDS -lt $t ]; do [ "$(lastinv)" = "$z" ] && return 0; sleep 1; done
+  return 1
+}
 
 # 1) Laden abwarten.
 deadline=$((SECONDS+80)); LOADED=0
@@ -56,10 +61,15 @@ done
 [ "$LOADED" = 1 ] || { echo "RESULT n/a load"; mark load_na; exit 3; }
 mark loaded
 
-# Slot 99 kommt ggf. mit offenem Inventar. Fuer "vor dem Oeffnen" erst schliessen.
+# Slot 99 kommt ggf. mit offenem Inventar. Erst 6 s setzen lassen (Script 47),
+# dann wie 53m mit bis zu vier Tastendruecken schliessen. Danach ist die Taste i
+# ausschliesslich das zu messende Oeffnen.
 if [ "$(lastinv)" = "1" ]; then
-  send "key i"; sleep 4
-  [ "$(lastinv)" = "1" ] && { send "inv close"; sleep 3; }
+  sleep 6
+  for ATT in 1 2 3 4; do
+    send "key i"
+    waitinv 0 8 && break
+  done
   mark baseline_closed
 fi
 
@@ -67,19 +77,16 @@ fi
 sleep 4
 send "dump"; sleep 2
 mark pre_open
-PRE_IDX=$(lastidx)
+PRE_IDX=$(lastidx); PRE_INV=$(lastinv)
 
-# 3) Inventar per Taste i oeffnen; falls die reine Taste nicht greift, keyh i.
-send "key i"; sleep 3
-if [ "$(lastinv)" != "1" ]; then
-  send "keyh i"; sleep 2
-  send "key i"; sleep 3
-fi
+# 3) Inventar per Taste i oeffnen, dann 20 Frames warten.
+send "key i"
+waitinv 1 15 || true
 sleep 4
 send "dump"; sleep 2
 mark post_open
-POST_IDX=$(lastidx)
+POST_IDX=$(lastidx); POST_INV=$(lastinv)
 
 printf 'slot=99 pre_idx=%s post_idx=%s pre_inv=%s post_inv=%s\n' \
-  "$PRE_IDX" "$POST_IDX" "$(grep -a 'FRAMESTATE' hd_state.log | sed -n '1{s/.*inv=\([0-9]*\).*/\1/p}')" "$(lastinv)" >> summary.txt
+  "$PRE_IDX" "$POST_IDX" "$PRE_INV" "$POST_INV" >> summary.txt
 echo "RESULT slot=99 pre=$PRE_IDX post=$POST_IDX"

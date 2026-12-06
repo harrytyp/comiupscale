@@ -1,0 +1,14 @@
+Objekt Plakette pos=(512,376) sz=(48x40), Kamera pre=262 post=262
+
+Flaeche               mean_abs  pct>40
+HD  vor-vs-nach            79.28   99.80
+HD  nach-vs-Hintergrund    88.57  100.00
+HD  vor-vs-Hintergrund     11.78   14.39
+8bit vor-vs-nach           86.08   98.65
+8bit nach-vs-Hintergrund   84.59   98.65
+8bit vor-vs-Hintergrund     5.10   10.62
+
+HD   Rechteck 7680 px, Objektpixel vor-vs-Bg>40=1105, davon nach-vs-vor>40=1091, Objektpixel die nach noch Bg sind=0, Rechteck nach-vs-Bg>40=7680
+8bit Rechteck 1920 px, Objektpixel vor-vs-Bg>40=204, davon nach-vs-vor>40=204, Objektpixel die nach noch Bg sind=0, Rechteck nach-vs-Bg>40=1894
+
+Objektpixel in beiden Ebenen=204, davon nach-vor>40 in HD=204, in 8bit=204, in beiden=204
