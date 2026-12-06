@@ -60,3 +60,9 @@ Raumobjekt; das Objekt verschwindet nicht aus dem Raumzustand.
 
 Nicht gemessen: ob das Objekt nach dem *Schliessen* des Inventars wieder
 erscheint. Das war nicht Teil dieses Auftrags.
+
+## Raum 22 / Fass
+
+Geruest fuer Lauf 54c: Slot 99 laden, Inventar schliessen, per FIFO `room 22`
+wechseln, Dump vorher, ein `i` zum Oeffnen, Dump nachher. Skript
+`reports/konform/issue54/run_54c.sh`. Messwerte folgen nach dem Lauf.
