@@ -22,16 +22,19 @@ unveraendert durch die Heilung.
 ## Vorher (HD_HEAL_SKIP_INV aus, `run_53p_slot60`)
 
 ```text
-F=142 INVKEY key ascii=105
-F=142 INVBOARD obj114 vis=0    sw=640 sh=472 need=75520 invActive=0 invOpen=0
-F=143 INVBOARD obj114 vis=1712 ... invActive=0
-F=144 INVBOARD obj114 vis=3488 ... invActive=0
+F=142 INVBOARD obj114 vis=31008 sw=640 sh=472 need=75520 invActive=0 invOpen=0
+F=143 INVBOARD obj114 vis=29712 ... invActive=0
+F=144 INVBOARD obj114 vis=0    ... invActive=0
+F=145 INVBOARD obj114 vis=1680 ... invActive=0
+F=146 INVBOARD obj114 vis=2848 ... invActive=0
 RESULT slot=60 room=11 board=no invactive=0 overlay=0
-hd_heal.log: heal? anders=4162 (86.4%)  -> Vorlage samt Brett kopiert
+hd_heal.log: heal? anders=4162 (86.7%)  -> Vorlage samt Brett kopiert
 ```
 
-Das Gate `visiblePixels > 75520` wird nie erreicht: nach dem Oeffnen bleibt
-vis bei 0..13k. `inventoryActive` bleibt 0, HD-Brett fehlt.
+Maximum ueber alle 31 `INVBOARD`-Frames im Fenster ist `vis=31008` bei F=142
+(Nachrechnen: `grep -o 'INVBOARD obj114 vis=[0-9]*' window.txt`). Das Gate
+`visiblePixels > 75520` wird nie erreicht: nach dem Oeffnen bleibt vis bei
+0..31008. `inventoryActive` bleibt 0, HD-Brett fehlt.
 
 ## Nachher (HD_HEAL_SKIP_INV=1, `run_53p_slot60_on`)
 
@@ -47,9 +50,19 @@ hd_heal.log: 89.2% in=4225/4720 out=58/80 -> uebersprungen; naechstes Bild 0.7%
 ```
 
 vis im Oeffnungsbild **264128 > 75520**, `invActive=1`, HD-Brett wird gezeichnet.
-`run_53m_pixels.py`: HD-Nachherbild gegen 8-Bit-Nachherbild
-`mean_abs=4.03`, `pixels_gt40=2.0 %` – das HD-Brett liegt deckungsgleich auf dem
-8-Bit-Brett (kein doppeltes/versetztes Brett).
+Pixelbeleg nachrechenbar: Das Nachher-Paar ist ueber `dumps/frames.txt`
+eindeutig – die Testtaste liegt bei `frame=101`, der letzte Dump danach ist
+`00043 frame=132`, also `h00043.ppm` (HD) gegen `r00043.ppm` (8-Bit):
+
+```text
+python3 reports/konform/issue53/pixels_diff.py \
+  reports/konform/issue53/run_53p_slot60_on/dumps/r00043.ppm \
+  reports/konform/issue53/run_53p_slot60_on/dumps/h00043.ppm
+ref=.../r00043.ppm size=640x480 mean_abs=4.03 pixels_gt40=2.0%
+```
+
+Das HD-Brett liegt damit deckungsgleich auf dem 8-Bit-Brett (kein
+doppeltes/versetztes Brett).
 
 ## Gegenprobe Raum 14 (Slot 99, HD_HEAL_SKIP_INV=1, `run_53p_slot99_on`)
 
@@ -59,9 +72,10 @@ RESULT slot=99 room=14 board=yes invactive=18 overlay=18 inv_after=1
        pixdiff=1135984 pixfrac=92.45 sdpixdiff=152815 sdpixfrac=84.22
 ```
 
-Diese Zahlen sind identisch zum Lauf ohne Aenderung
-(`reports/konform/issue53/run_53m_slot99/summary.txt`), d. h. Oeffnen ueber den
-vorhandenen Pfad und die ruhigen Frames bleiben gleich. Kein doppeltes oder
+Nur `pixdiff`/`sdpixdiff` sind identisch zum Lauf ohne Aenderung
+(`reports/konform/issue53/run_53m_slot99/summary.txt`: 1135984 / 152815).
+`invactive`/`overlay` sind dagegen 18 statt 21 wie in der Baseline, d. h. die
+Brett-Zaehlung im Fenster weicht ab, das Pixelbild nicht. Kein doppeltes oder
 versetztes Brett.
 
 ## Urteil
