@@ -1,0 +1,8 @@
+state=reports/konform/issue47i/run_room26/hd_state.log room=26
+frames_mit_draw=106 range=14..119
+kostuem: ids=[2, 154] zeilen=212 frames_mit_n_gt_k=142 exakte_doppelungen=0 frames_m_hd_ungleich_m_8bit=0
+  id 0002: frames=106 n_verteilung={2: 106} m_hd_verteilung={2: 106} m_8bit_verteilung={2: 106} k_verteilung={1: 106} n_gt_k_frames=106 exakte_doppelung=0
+  id 0154: frames=106 n_verteilung={1: 70, 4: 36} m_hd_verteilung={1: 70, 4: 36} m_8bit_verteilung={1: 70, 4: 36} k_verteilung={1: 106} n_gt_k_frames=36 exakte_doppelung=0
+raumobj: ids=[669, 678] zeilen=212 frames_mit_n_gt_k=0 exakte_doppelungen=0 frames_m_hd_ungleich_m_8bit=0
+  id 0669: frames=106 n_verteilung={1: 106} m_hd_verteilung={1: 106} m_8bit_verteilung={1: 106} k_verteilung={1: 106} n_gt_k_frames=0 exakte_doppelung=0
+  id 0678: frames=106 n_verteilung={1: 106} m_hd_verteilung={1: 106} m_8bit_verteilung={1: 106} k_verteilung={1: 106} n_gt_k_frames=0 exakte_doppelung=0
