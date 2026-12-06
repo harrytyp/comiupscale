@@ -74,5 +74,80 @@ Pixelmuster `inDiff*2 > inCnt`) bleibt unveraendert. Der #52-Gate
 `hdInvBoardInBlast` in `gfx.cpp:4969` bleibt bestehen, also werden Bilder ohne
 Blast-Treffer weiterhin nicht mit dem HD-Brett uebermalt.
 
-Nachfix-Vergleichslaeufe (Raum 29 und Raum 14) folgen nach dem Rebuild und
-werden unten ergaenzt.
+## Nachfix (Rebuild, Produktionsverhalten ohne HD_HEAL_SKIP_INV)
+
+### Raum 29 (I-Taste)
+
+Beleg: `reports/konform/issue53/ab/postfix_room29_trace.txt`.
+
+```text
+F=805 INVBOARD obj114 vis=7280 sw=640 sh=472 need=75520 invActive=0 invOpen=0 room=29 userPut=1
+F=806 INVKEY input area=4 val=105 mode=1 script=32 room=29 path=key
+F=806 INVBOARD obj114 vis=259024 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=29 userPut=1
+F=806 INVBOARD blast obj114 idx=0 count=5 room=29
+F=806 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=29
+F=811 INVBOARD obj114 vis=259040 ... invActive=1
+F=811 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=29
+```
+
+Der zweite I-Druck des Testskripts (F=812) schliesst das Inventar wieder
+(`vis=6448`, `invActive=0`), deshalb endet das Fenster bei F=811. Das Brett wird
+in genau diesen Bildern gezeichnet.
+
+### Raum 29 (Rechtsklick)
+
+Beleg: `reports/konform/issue53/ab/postfix_room29_trace.txt`,
+Bilder `BILD_53ab_room29_hd_00062.png` / `BILD_53ab_room29_8bit_00062.png`
+sowie `BILD_53ab_room29_*_board_00062.png` (Frame 949 = `h00062/r00062`).
+
+```text
+F=949 INVBOARD obj114 vis=259168 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=29 userPut=120
+F=949 INVBOARD blast obj114 idx=0 count=5 room=29
+F=949 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=29
+```
+
+Pixelbeleg (`reports/konform/issue53/ab/postfix_room29_pixdiff.txt`):
+
+```text
+ref=.../run_room29/dumps/r00062.ppm size=640x480 mean_abs=4.39 pixels_gt40=2.4%
+```
+
+Das HD-Brett liegt damit deckungsgleich auf dem 8-Bit-Brett, nicht versetzt.
+
+### Gegenprobe Raum 14 / #52 (Slot 99 laden, Inventar per I)
+
+Beleg: `reports/konform/issue53/ab/postfix_room14_trace.txt`. Overlay-Zeilen und
+Blast-Treffer sind deckungsgleich:
+
+```text
+room14 overlay=6 blastidx0=6
+F=540 INVBOARD blast obj114 idx=-1 count=0 room=14      # vor der Taste, kein Treffer
+F=547 INVKEY input area=4 val=105 mode=1 script=32 room=14 path=key
+F=547 INVBOARD blast obj114 idx=0 count=5 room=14
+F=547 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14
+F=552 INVBOARD blast obj114 idx=0 count=5 room=14
+F=552 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14
+F=570 INVBOARD blast obj114 idx=-1 count=0 room=14      # nach dem Schliessen, kein Overlay
+```
+
+Es gibt in Raum 14 **keine** Overlay-Zeile ohne gleichzeitigen Blast-Treffer;
+die #52-Phantomsperre bleibt also wirksam.
+
+## Belege nachrechnen
+
+```text
+cd /opt/data/worktrees/comi-c
+grep -c 'INVBOARD overlay' reports/konform/issue53/ab/postfix_room14_trace.txt
+grep -c 'INVBOARD blast obj114 idx=0' reports/konform/issue53/ab/postfix_room14_trace.txt
+grep -c 'INVBOARD overlay' reports/konform/issue53/ab/postfix_room29_trace.txt
+grep -c 'INVBOARD blast obj114 idx=0' reports/konform/issue53/ab/postfix_room29_trace.txt
+```
+
+## Urteil
+
+Ursache 3 ist belegt: In Raum 29 wird `hdInvBoardSurf`/`hdInvBoardDeferred`
+wegen der kontaminierten Vergleichsvorlage nicht gesetzt (`vis=0..256`). Die
+Blast-Queue enthaelt `obj114` (`idx=0`, `count=5`), Ursache 1 trifft nicht zu.
+Die enge Korrektur an der Selbstheilung oeffnet den Melder-Fall und laesst die
+#52-Phantomsperre unveraendert: Raum 29 zeichnet das Brett, Raum 14 zeichnet
+es nur in den 6 Bildern mit Blast-Treffer und in keinem Bild davor/danach.

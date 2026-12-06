@@ -1,0 +1,91 @@
+    C++      engines/scumm/gfx.o
+../engines/scumm/gfx.cpp: In member function ‘void Scumm::ScummEngine::renderHDComposite()’:
+../engines/scumm/gfx.cpp:3600:53: warning: declaration of ‘vm’ shadows a member of ‘Scumm::ScummEngine’ [-Wshadow]
+ 3600 |                                         const char *vm = getenv("HD_OBJ_TREFFER_MIN");
+      |                                                     ^~
+In file included from ../engines/scumm/actor.h:28,
+                 from ../engines/scumm/gfx.cpp:28:
+../engines/scumm/scumm.h:724:29: note: shadowed declaration is here
+  724 |         VirtualMachineState vm;
+      |                             ^~
+../engines/scumm/gfx.cpp:3634:58: warning: cast from type ‘const void*’ to type ‘uint32*’ {aka ‘unsigned int*’} casts away qualifiers [-Wcast-qual]
+ 3634 |                                         uint32 *srcRow = (uint32 *)hdObjSurfPtr->getBasePtr(0, my - (int)hdY);
+      |                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../engines/scumm/gfx.cpp:3658:50: warning: cast from type ‘const void*’ to type ‘uint32*’ {aka ‘unsigned int*’} casts away qualifiers [-Wcast-qual]
+ 3658 |                                 uint32 *srcRow = (uint32 *)hdObjSurfPtr->getBasePtr(0, my - (int)hdY);
+      |                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../engines/scumm/gfx.cpp:3740:70: warning: cast from type ‘const void*’ to type ‘uint32*’ {aka ‘unsigned int*’} casts away qualifiers [-Wcast-qual]
+ 3740 |                                                         uint32 px = *(uint32*)hdObjSurfPtr->getBasePtr(sx, sy);
+      |                                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../engines/scumm/gfx.cpp:3749:65: warning: cast from type ‘const void*’ to type ‘uint32*’ {aka ‘unsigned int*’} casts away qualifiers [-Wcast-qual]
+ 3749 |                                                 uint32 srcPx = *(uint32*)hdObjSurfPtr->getBasePtr(sx, sy);
+      |                                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../engines/scumm/gfx.cpp:3866:58: warning: cast from type ‘const void*’ to type ‘uint32*’ {aka ‘unsigned int*’} casts away qualifiers [-Wcast-qual]
+ 3866 |                                         uint32 *srcRow = (uint32 *)hdObjSurfPtr->getBasePtr(ox0 - (int)hdX, my - (int)hdY);
+      |                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../engines/scumm/gfx.cpp:3894:50: warning: cast from type ‘const void*’ to type ‘uint32*’ {aka ‘unsigned int*’} casts away qualifiers [-Wcast-qual]
+ 3894 |                                 uint32 *srcRow = (uint32 *)hdObjSurfPtr->getBasePtr(ox0 - (int)hdX, my - (int)hdY);
+      |                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../engines/scumm/gfx.cpp:4192:56: warning: comparison of integer expressions of different signedness: ‘uint’ {aka ‘unsigned int’} and ‘int16’ {aka ‘short int’} [-Wsign-compare]
+ 4192 |                                 for (uint sy2 = 0; sy2 < sz.h; sy2++) {
+      |                                                    ~~~~^~~~~~
+../engines/scumm/gfx.cpp:4194:64: warning: comparison of integer expressions of different signedness: ‘uint’ {aka ‘unsigned int’} and ‘int16’ {aka ‘short int’} [-Wsign-compare]
+ 4194 |                                         for (uint sx2 = 0; sx2 < sz.w; sx2++) {
+      |                                                            ~~~~^~~~~~
+../engines/scumm/gfx.cpp:4201:62: warning: declaration of ‘a’ shadows a previous local [-Wshadow]
+ 4201 |                                                 const uint32 a = (c >> 24) * 55 / 100;
+      |                                                              ^
+../engines/scumm/gfx.cpp:4131:32: note: shadowed declaration is here
+ 4131 |                         Actor *a = entries[ei].actor;
+      |                                ^
+../engines/scumm/gfx.cpp:4420:35: warning: declaration of ‘bgBpp’ shadows a previous local [-Wshadow]
+ 4420 |                         const int bgBpp = _hdBackgroundSurface.format.bytesPerPixel;
+      |                                   ^~~~~
+../engines/scumm/gfx.cpp:2427:13: note: shadowed declaration is here
+ 2427 |         int bgBpp = _hdBackgroundSurface.format.bytesPerPixel;
+      |             ^~~~~
+../engines/scumm/gfx.cpp:4436:50: warning: cast from type ‘const void*’ to type ‘uint32*’ {aka ‘unsigned int*’} casts away qualifiers [-Wcast-qual]
+ 4436 |                                 uint32 *srcRow = (uint32 *)hdCostumeSurf.getBasePtr(0, srcY);
+      |                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../engines/scumm/gfx.cpp:5118:50: warning: cast from type ‘const void*’ to type ‘uint32*’ {aka ‘unsigned int*’} casts away qualifiers [-Wcast-qual]
+ 5118 |                                 uint32 *srcRow = (uint32 *)hdItemSurfPtr->getBasePtr(0, oy);
+      |                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../engines/scumm/gfx.cpp:5209:58: warning: cast from type ‘const void*’ to type ‘uint32*’ {aka ‘unsigned int*’} casts away qualifiers [-Wcast-qual]
+ 5209 |                                         uint32 *srcRow = (uint32 *)hdObjSurfPtr->getBasePtr(0, oy);
+      |                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../engines/scumm/gfx.cpp:5492:84: warning: format ‘%d’ expects a matching ‘int’ argument [-Wformat=]
+ 5492 |                         warning("HD_AUTO_SHOTS: aktiv, bg=%dx%d screen=%dx%d raum=%d",
+      |                                                                                   ~^
+      |                                                                                    |
+      |                                                                                    int
+../engines/scumm/gfx.cpp:2431:36: warning: variable ‘hdT2Sum’ set but not used [-Wunused-but-set-variable]
+ 2431 |         static uint32 hdT1Sum = 0, hdT2Sum = 0, hdFrameN = 0;
+      |                                    ^~~~~~~
+../engines/scumm/gfx.cpp:2432:36: warning: unused variable ‘hdT2Max’ [-Wunused-variable]
+ 2432 |         static uint32 hdT1Max = 0, hdT2Max = 0;
+      |                                    ^~~~~~~
+../engines/scumm/gfx.cpp: In member function ‘void Scumm::ScummEngine::hdDumpSDComposite()’:
+../engines/scumm/gfx.cpp:6178:21: warning: declaration of ‘vs’ shadows a previous local [-Wshadow]
+ 6178 |         VirtScreen &vs = _virtscr[kMainVirtScreen];
+      |                     ^~
+../engines/scumm/gfx.cpp:6061:17: note: shadowed declaration is here
+ 6061 |     VirtScreen *vs = &_virtscr[kMainVirtScreen];
+      |                 ^~
+../engines/scumm/gfx.cpp:6179:13: warning: declaration of ‘visW’ shadows a previous local [-Wshadow]
+ 6179 |         int visW = vs.w;
+      |             ^~~~
+../engines/scumm/gfx.cpp:6069:9: note: shadowed declaration is here
+ 6069 |     int visW = _screenWidth;
+      |         ^~~~
+../engines/scumm/gfx.cpp:6180:13: warning: declaration of ‘visH’ shadows a previous local [-Wshadow]
+ 6180 |         int visH = vs.h;
+      |             ^~~~
+../engines/scumm/gfx.cpp:6070:9: note: shadowed declaration is here
+ 6070 |     int visH = _screenHeight;
+      |         ^~~~
+    AR       engines/scumm/libscumm.a
+    RANLIB   engines/scumm/libscumm.a
+    C++      base/version.o
+    AR       base/libbase.a
+    RANLIB   base/libbase.a
+    LINK     scummvm
