@@ -1,0 +1,114 @@
++   0.004s BASE START     t=0.004 normal: ein Zeit-Dump bei t=600, Lauf bis Bild 60
++   0.065s Using configuration file: /opt/data/local/comi-hd-repo/release/linux/scummvm_video.ini
++   0.069s WARNING: Could not initialize SDL joystick: SDL not built with joystick support!
++   0.077s WARNING: You are missing a valid 'translations.dat' file. GUI translation will not be available!
++   0.079s WARNING: generateZipSet: Could not find 'gui-icons.dat'!
++   0.105s WARNING: ScummEngine: HD path from game-dir sibling: /opt/data/local/comi-hd-repo/hd!
++   0.105s WARNING: HDAssetManager: HD mode ENABLED at /opt/data/local/comi-hd-repo/hd!
++   0.164s BASE WINDOW    t=0.164 neu=0x400009
++   0.599s WARNING: HDAssetManager: room 25 has two different backgrounds (/opt/data/local/comi-hd-repo/hd/backgrounds/0025_banjo.png, /opt/data/local/comi-hd-repo/hd/backgrounds/bg_0025.png); using /opt/data/local/comi-hd-repo/hd/backgrounds/bg_0025.png!
++   0.964s WARNING: hd_trace: HdCostumeManager: 25302 HD costume frames available!
++   1.101s WARNING: HdFontManager: Font 0 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: /opt/data/local/comi-hd-repo/hd/fonts/FONT0.NUT_chars.png!
++   1.246s WARNING: HdFontManager: Font 1 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: /opt/data/local/comi-hd-repo/hd/fonts/FONT1.NUT_chars.png!
++   1.392s WARNING: HdFontManager: Font 2 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: /opt/data/local/comi-hd-repo/hd/fonts/FONT2.NUT_chars.png!
++   1.534s WARNING: HdFontManager: Font 3 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: /opt/data/local/comi-hd-repo/hd/fonts/FONT3.NUT_chars.png!
++   1.694s WARNING: HdFontManager: Font 4 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: /opt/data/local/comi-hd-repo/hd/fonts/FONT4.NUT_chars.png!
++   1.696s WARNING: HD mode enabled, scale=4, path=/opt/data/local/comi-hd-repo/hd!
++   1.751s WARNING: HDAssetManager: Converting 24-bit PNG to 32-bit RGBA!
++   1.780s WARNING: HD: preloaded bg_0000 (2560x1920) scale=4!
++   1.781s BASE HD_GLOBAL t=1.781 WARNING: HD: preloaded bg_0000 (2560x1920) scale=4!
++   2.818s WARNING: HD: init at 2560x1920 fmt=32 bpp err=0!
++   2.982s WARNING: HQ-MUSIC: no audio file /opt/data/local/comi-hd-repo/hd/audio/01 The Adventure Continues.wav (cue 1099-M~1.IMX) via mixer path!
++   3.065s WARNING: HDAssetManager: Converting 24-bit PNG to 32-bit RGBA!
++   3.092s WARNING: HD: loaded bg for room 87 (2560x1920) scale=4 (room 640x480)!
++   3.137s WARNING: JEV HARNESS: init v=8 hasKey=0 fd=-1 path=!
++   3.435s WARNING: OBJQUEUE: 982 object textures queued for lazy loading!
++   3.839s WARNING: CURSORBLIT 1 t=3819 w=1 h=1 hash=4b95f515!
++   3.853s WARNING: CURSORBLIT 2 t=3827 w=80 h=56 hash=d44230a2!
++   3.927s WARNING: CURSORBLIT 3 t=3907 w=1 h=1 hash=4b95f515!
++   3.935s WARNING: CURSORBLIT 4 t=3915 w=80 h=56 hash=d44230a2!
++   4.024s WARNING: CURSORBLIT 5 t=4003 w=1 h=1 hash=4b95f515!
++   4.033s WARNING: CURSORBLIT 6 t=4011 w=80 h=56 hash=d44230a2!
++   4.131s WARNING: CURSORBLIT 7 t=4110 w=1 h=1 hash=4b95f515!
++   4.139s WARNING: CURSORBLIT 8 t=4118 w=80 h=56 hash=d44230a2!
++   4.223s WARNING: CURSORBLIT 9 t=4202 w=1 h=1 hash=4b95f515!
++   4.233s WARNING: CURSORBLIT 10 t=4212 w=80 h=56 hash=d44230a2!
++   4.322s WARNING: CURSORBLIT 11 t=4301 w=1 h=1 hash=4b95f515!
++   4.331s WARNING: CURSORBLIT 12 t=4310 w=80 h=56 hash=d44230a2!
++   4.416s WARNING: CURSORBLIT 13 t=4396 w=1 h=1 hash=4b95f515!
++   4.429s WARNING: CURSORBLIT 14 t=4404 w=80 h=56 hash=d44230a2!
++   4.586s WARNING: CURSORBLIT 15 t=4566 w=1 h=1 hash=4b95f515!
++   4.596s WARNING: CURSORBLIT 16 t=4576 w=80 h=56 hash=d44230a2!
++   4.667s WARNING: CURSORBLIT 17 t=4644 w=1 h=1 hash=4b95f515!
++   4.676s WARNING: CURSORBLIT 18 t=4655 w=80 h=56 hash=d44230a2!
++   4.761s WARNING: CURSORBLIT 19 t=4737 w=1 h=1 hash=4b95f515!
++   4.768s WARNING: CURSORBLIT 20 t=4748 w=80 h=56 hash=d44230a2!
++   4.843s WARNING: CURSORBLIT 21 t=4823 w=1 h=1 hash=4b95f515!
++   4.852s WARNING: CURSORBLIT 22 t=4832 w=80 h=56 hash=d44230a2!
++   4.947s WARNING: CURSORBLIT 23 t=4926 w=1 h=1 hash=4b95f515!
++   4.955s WARNING: CURSORBLIT 24 t=4935 w=80 h=56 hash=d44230a2!
++   5.030s WARNING: CURSORBLIT 25 t=5009 w=1 h=1 hash=4b95f515!
++   5.039s WARNING: CURSORBLIT 26 t=5018 w=80 h=56 hash=d44230a2!
++   5.107s WARNING: CURSORBLIT 27 t=5085 w=1 h=1 hash=4b95f515!
++   5.114s WARNING: hd_trace: HD_LOAD_SLOT=16 -> 0 (room 87)!
++   5.129s WARNING: HQ-MUSIC: no audio file /opt/data/local/comi-hd-repo/hd/audio/24 Identification Required.wav (cue 1223-C~1.IMX) via mixer path!
++   5.237s WARNING: HDAssetManager: Converting 24-bit PNG to 32-bit RGBA!
++   5.289s WARNING: HD: loaded bg for room 26 (2560x1920) scale=4 (room 640x480)!
++   5.289s BASE HD_BILD   t=5.289 room=26
++   5.335s WARNING: CURSORBLIT 28 t=5313 w=320 h=224 hash=78dbe892!
++   5.754s WARNING: CURSORBLIT 29 t=5734 w=1 h=1 hash=4b95f515!
++   5.838s WARNING: CURSORBLIT 30 t=5818 w=1 h=1 hash=4b95f515!
++   5.927s WARNING: CURSORBLIT 31 t=5907 w=1 h=1 hash=4b95f515!
++   6.004s WARNING: CURSORBLIT 32 t=5983 w=1 h=1 hash=4b95f515!
++   6.136s WARNING: CURSORBLIT 33 t=6115 w=1 h=1 hash=4b95f515!
++   6.223s WARNING: CURSORBLIT 34 t=6202 w=1 h=1 hash=4b95f515!
++   6.309s WARNING: CURSORBLIT 35 t=6288 w=1 h=1 hash=4b95f515!
++   6.390s WARNING: CURSORBLIT 36 t=6370 w=1 h=1 hash=4b95f515!
++   6.469s WARNING: CURSORBLIT 37 t=6449 w=1 h=1 hash=4b95f515!
++   6.550s WARNING: CURSORBLIT 38 t=6530 w=1 h=1 hash=4b95f515!
++   6.629s WARNING: CURSORBLIT 39 t=6609 w=1 h=1 hash=4b95f515!
++   6.709s WARNING: CURSORBLIT 40 t=6689 w=1 h=1 hash=4b95f515!
++   6.787s WARNING: CURSORBLIT 41 t=6767 w=1 h=1 hash=4b95f515!
++   6.864s WARNING: CURSORBLIT 42 t=6843 w=1 h=1 hash=4b95f515!
++   6.944s WARNING: CURSORBLIT 43 t=6923 w=1 h=1 hash=4b95f515!
++   6.975s WARNING: HD DEBUG: frame=30 bg=2560x1920 screen=640x480 comp=2560x1920 autoshots=0!
++   7.032s WARNING: CURSORBLIT 44 t=7011 w=1 h=1 hash=4b95f515!
++   7.183s WARNING: CURSORBLIT 45 t=7161 w=1 h=1 hash=4b95f515!
++   7.263s WARNING: CURSORBLIT 46 t=7241 w=1 h=1 hash=4b95f515!
++   7.344s WARNING: CURSORBLIT 47 t=7323 w=1 h=1 hash=4b95f515!
++   7.432s WARNING: CURSORBLIT 48 t=7411 w=1 h=1 hash=4b95f515!
++   7.509s WARNING: CURSORBLIT 49 t=7489 w=1 h=1 hash=4b95f515!
++   7.597s WARNING: CURSORBLIT 50 t=7573 w=1 h=1 hash=4b95f515!
++   7.679s WARNING: CURSORBLIT 51 t=7659 w=1 h=1 hash=4b95f515!
++   7.774s WARNING: CURSORBLIT 52 t=7754 w=1 h=1 hash=4b95f515!
++   7.866s WARNING: CURSORBLIT 53 t=7846 w=1 h=1 hash=4b95f515!
++   7.954s WARNING: CURSORBLIT 54 t=7934 w=1 h=1 hash=4b95f515!
++   8.047s WARNING: CURSORBLIT 55 t=8026 w=1 h=1 hash=4b95f515!
++   8.132s WARNING: CURSORBLIT 56 t=8111 w=1 h=1 hash=4b95f515!
++   8.210s WARNING: CURSORBLIT 57 t=8188 w=1 h=1 hash=4b95f515!
++   8.289s WARNING: CURSORBLIT 58 t=8265 w=1 h=1 hash=4b95f515!
++   8.471s BASE DUMP      t=8.471 h00000.ppm
++   8.504s WARNING: CURSORBLIT 59 t=8484 w=1 h=1 hash=4b95f515!
++   8.579s WARNING: CURSORBLIT 60 t=8559 w=1 h=1 hash=4b95f515!
++   8.671s WARNING: CURSORBLIT 61 t=8648 w=1 h=1 hash=4b95f515!
++   8.749s WARNING: CURSORBLIT 62 t=8729 w=1 h=1 hash=4b95f515!
++   8.869s WARNING: CURSORBLIT 63 t=8849 w=1 h=1 hash=4b95f515!
++   8.950s WARNING: CURSORBLIT 64 t=8929 w=1 h=1 hash=4b95f515!
++   9.026s WARNING: CURSORBLIT 65 t=9005 w=1 h=1 hash=4b95f515!
++   9.102s WARNING: CURSORBLIT 66 t=9081 w=1 h=1 hash=4b95f515!
++   9.180s WARNING: CURSORBLIT 67 t=9158 w=1 h=1 hash=4b95f515!
++   9.255s WARNING: CURSORBLIT 68 t=9234 w=1 h=1 hash=4b95f515!
++   9.335s WARNING: CURSORBLIT 69 t=9313 w=1 h=1 hash=4b95f515!
++   9.415s WARNING: CURSORBLIT 70 t=9395 w=1 h=1 hash=4b95f515!
++   9.498s WARNING: CURSORBLIT 71 t=9478 w=1 h=1 hash=4b95f515!
++   9.583s WARNING: CURSORBLIT 72 t=9563 w=1 h=1 hash=4b95f515!
++   9.681s WARNING: CURSORBLIT 73 t=9661 w=1 h=1 hash=4b95f515!
++   9.761s WARNING: CURSORBLIT 74 t=9739 w=1 h=1 hash=4b95f515!
++   9.767s WARNING: hd_trace: HD_EXIT_AFTER=60 erreicht, Spiel wird beendet!
++   9.841s User picked target 'comi' (engine ID 'scumm', game ID 'comi')...
++   9.881s BASE END       t=9.881 rc=0
+BASE   start_fenster    0.160s
+BASE   fenster_hd       5.124s
+BASE   hd_dump          3.182s
+BASE   dump_ende        1.410s
+BASE   gesamt           9.881s
