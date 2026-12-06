@@ -65,9 +65,21 @@ INVVERB blast obj=124 x=370 y=180 w=80  h=56    -> Mitte (410,208)
 ```
 
 An allen vier Mittpunkten unterscheiden sich `closed.ppm` und `open.ppm`
-deutlich (Summe der RGB-Differenz 225, 294, 397, 542), d. h. dort liegt im
-offenen Zustand wirklich ein geändertes Inventarobjekt. Kontrollpunkt
-außerhalb der Icons: `(520,100)`.
+deutlich, d. h. dort liegt im offenen Zustand wirklich ein geändertes
+Inventarobjekt. Kontrollpunkt außerhalb der Icons: `(520,100)`. Nachrechnen:
+
+```bash
+cd reports/konform/issue53/run_53l/8bit
+python3 - <<'PY'
+from PIL import Image
+import numpy as np
+A=np.asarray(Image.open('closed.ppm').convert('RGB')).astype(int)
+B=np.asarray(Image.open('open.ppm').convert('RGB')).astype(int)
+for n,x,y in [('obj118',320,208),('obj120',140,208),('obj124',410,208),
+              ('obj231',230,208),('aussen',520,100)]:
+    print(n, (x,y), 'RGBdifferenz', int(np.abs(A[y,x]-B[y,x]).sum()))
+PY
+```
 
 ## Ergebnis (Modus x Klickpunkt x Tupel)
 
