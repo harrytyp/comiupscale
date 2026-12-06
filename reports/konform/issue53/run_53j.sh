@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Issue #53j: Oeffnet ein Maus-Klick auf Slot 99 / Raum 14 das Inventarbrett
 # genauso wie die Taste i? Kopie von run_53i.sh; die Tastendruecke werden durch
-# FIFO-`click x y` ersetzt. Der bekannte Tastenpfad wird nur benutzt, um vor den
-# Klick-Kandidaten den beim Laden offenen Brettzustand zu schliessen.
+# FIFO-Mauskommandos ersetzt. Der bekannte Tastenpfad wird nur benutzt, um vor
+# den Maus-Kandidaten den beim Laden offenen Brettzustand zu schliessen.
 # Aufruf: run_53j.sh <slot> <room>
 set -u
 LANE=/opt/data/worktrees/comi-b
@@ -36,10 +36,14 @@ sleep 6
 exec 9<>"$FIFO" || exit 1
 sleep 6
 
-cnt()  { grep -ac "$1" hd_state.log 2>/dev/null || echo 0; }
+cnt()  { grep -ac "$1" hd_state.log 2>/dev/null | head -1; }
 lastline() { grep -a 'INVKEY exec entry' hd_state.log 2>/dev/null | tail -1; }
-active() { grep -ac 'INVBOARD obj114 .* invActive=1' hd_state.log 2>/dev/null || echo 0; }
-inv1() { grep -ac 'FRAMESTATE .* inv=1' hd_state.log 2>/dev/null || echo 0; }
+# Aktueller Brettzustand = letzte INVBOARD-obj114-Zeile, nicht kumulativ.
+lastactive() {
+  grep -a 'INVBOARD obj114' hd_state.log 2>/dev/null | tail -1 \
+    | grep -o 'invActive=[01]' | tail -1 | cut -d= -f2
+}
+lastframe() { grep -a 'INVBOARD obj114' hd_state.log 2>/dev/null | tail -1 | grep -o 'frame=[0-9]*'; }
 
 # Auf userPut>0 warten (Lade-Cutscene endet).
 deadline=$((SECONDS+90))
@@ -54,36 +58,60 @@ while [ $SECONDS -lt $deadline ]; do
 done
 sleep 2
 
-echo "BASELINE active=$(active) inv1=$(inv1) invboard=$(cnt 'inv-board')"
+echo "BASELINE active=$(lastactive) ($(lastframe)) inv1=$(cnt 'FRAMESTATE .* inv=1') invboard=$(cnt 'inv-board')"
 printf 'dump\n\n' >&9; sleep 2
 
 # Bekannter Tastenpfad schliesst das beim Laden offene Brett (53i: 1. Paar zu).
 printf 'keyh i\n\n' >&9; sleep 1
 printf 'key i\n\n' >&9; sleep 4
-echo "AFTER_KEY_CLOSE active=$(active) inv1=$(inv1)"
+echo "AFTER_KEY_CLOSE active=$(lastactive) ($(lastframe))"
 printf 'dump\n\n' >&9; sleep 2
 
-# Klick-Kandidaten. Nach jedem Klick: Zustand aus dem Log.
-# 320/640: obere Bildkante; 450,225: Brettflaeche (sw=378 sh=472, Raum14).
-for CAND in "320 2" "320 20" "320 60" "640 2" "640 20" "640 60" "450 225"; do
+# Warten, bis das Log den geschlossenen Zustand wirklich zeigt.
+for w in 1 2 3 4 5; do
+  [ "$(lastactive)" = "0" ] && break
+  sleep 2
+done
+echo "CLOSED_CONFIRMED active=$(lastactive) ($(lastframe))"
+
+# Kandidaten: obere Bildkante (verschiedene x/y), Brettflaeche, Ecken.
+CANDS=("320 0" "320 2" "320 20" "320 60" "640 2" "640 20" "640 60" "450 225" "10 2" "630 2")
+
+echo "== PHASE CLICK =="
+OPENED=""
+for CAND in "${CANDS[@]}"; do
   set -- $CAND
   X=$1; Y=$2
   echo "CAND click $X $Y"
   printf 'click %s %s\n\n' "$X" "$Y" >&9
-  sleep 4
-  echo "AFTER_CAND x=$X y=$Y active=$(active) inv1=$(inv1)"
+  sleep 3
+  A=$(lastactive)
+  echo "AFTER_CLICK x=$X y=$Y active=$A ($(lastframe))"
   echo "LAST_MOUSE [$(grep -a 'path=mouse' hd_state.log | tail -1)]"
   grep -a 'JEV HARNESS: LEFT_CLICK' run.log | tail -1
-  if [ "$(active)" -gt 0 ]; then
-    echo "OPENED_BY_CLICK x=$X y=$Y active=$(active)"
-    printf 'dump\n\n' >&9; sleep 2
-    break
-  fi
+  if [ "$A" = "1" ]; then OPENED="click $X $Y"; break; fi
 done
 
+if [ -z "$OPENED" ]; then
+  echo "== PHASE HOVER =="
+  # Sicherstellen, dass das Brett noch zu ist.
+  echo "BEFORE_HOVER active=$(lastactive) ($(lastframe))"
+  for CAND in "${CANDS[@]}"; do
+    set -- $CAND
+    X=$1; Y=$2
+    echo "CAND gmove $X $Y"
+    printf 'gmove %s %s\n\n' "$X" "$Y" >&9
+    sleep 3
+    A=$(lastactive)
+    echo "AFTER_HOVER x=$X y=$Y active=$A ($(lastframe))"
+    if [ "$A" = "1" ]; then OPENED="hover $X $Y"; break; fi
+  done
+fi
+
+echo "OPENED=[$OPENED]"
 echo "DONE pathmouse=$(cnt 'path=mouse') mousescene=$(cnt 'path=mouseScene') mouseverb=$(cnt 'path=mouseVerb')"
 echo "DONE area2=$(cnt 'area=2') area1=$(cnt 'area=1') area4=$(cnt 'area=4') invcall=$(cnt 'INVKEY call')"
-grep -aE 'INVKEY input|INVBOARD obj114 .*invActive=1|inv-board|FRAMESTATE .*inv=1' hd_state.log | tail -40
+grep -aE 'INVKEY input|INVBOARD obj114 .*invActive=1|inv-board' hd_state.log | tail -40
 exec 9>&-
 kill $PID 2>/dev/null
 wait $PID 2>/dev/null
