@@ -1,0 +1,36 @@
+# Auszug run_trace/hd_state.log (Issue 47x, neues Savegame comi.s15)
+## ROOM CHANGE
+reports/konform/issue47/x/run_trace/run.log:WARNING: hd_trace: HD_LOAD_SLOT=15 -> 0 (room 87)!
+reports/konform/issue47/x/run_trace/hd_state.log:F=0 ROOM CHANGE: entering room 87, 200 objects:
+reports/konform/issue47/x/run_trace/hd_state.log:F=14 ROOM CHANGE: entering room 14, 200 objects:
+## Actor-Slots F=14 (Raum 14)
+F=14 ACTORS i=18 num=80 costume=0069 room=14 number=18 visible=1 dup=0
+F=14 ACTORS i=19 num=80 costume=0068 room=14 number=19 visible=1 dup=1
+F=14 ACTORS i=20 num=80 costume=0068 room=14 number=20 visible=1 dup=1
+F=14 ACTORS i=21 num=80 costume=0068 room=14 number=21 visible=1 dup=1
+F=14 ACTORS i=22 num=80 costume=0070 room=14 number=22 visible=1 dup=0
+F=14 ACTORS i=23 num=80 costume=0067 room=14 number=23 visible=1 dup=1
+F=14 ACTORS i=24 num=80 costume=0068 room=14 number=24 visible=1 dup=1
+F=14 ACTORS i=25 num=80 costume=0068 room=14 number=25 visible=1 dup=1
+F=14 ACTORS i=26 num=80 costume=0067 room=14 number=26 visible=1 dup=1
+F=14 ACTORS i=27 num=80 costume=0068 room=14 number=27 visible=1 dup=1
+F=14 ACTORS i=28 num=80 costume=0068 room=14 number=28 visible=1 dup=1
+## Erste DRAW-Zeilen costume 0067
+F=73 DRAW kostuem actor=26 costume=0067 cel=0 hd=(-32,636) 8bit=(-8,159) blit=9x45 sort=159
+F=74 DRAW kostuem actor=26 costume=0067 cel=0 hd=(-32,636) 8bit=(-8,159) blit=9x45 sort=159
+F=75 DRAW kostuem actor=26 costume=0067 cel=0 hd=(-32,636) 8bit=(-8,159) blit=9x45 sort=159
+F=76 DRAW kostuem actor=26 costume=0067 cel=0 hd=(-32,636) 8bit=(-8,159) blit=9x45 sort=159
+F=77 DRAW kostuem actor=26 costume=0067 cel=0 hd=(-32,636) 8bit=(-8,159) blit=9x45 sort=159
+## Erste DRAW-Zeilen costume 0068 actor=24
+F=14 DRAW kostuem actor=24 costume=0068 cel=3 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=15 DRAW kostuem actor=24 costume=0068 cel=3 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=16 DRAW kostuem actor=24 costume=0068 cel=3 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=17 DRAW kostuem actor=24 costume=0068 cel=3 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+F=18 DRAW kostuem actor=24 costume=0068 cel=3 hd=(1848,1300) 8bit=(462,325) blit=285x256 sort=388
+## Anzahl DRAWs je Actor/Kostuem
+costume=0067
+    191   actor=26
+costume=0068
+   1186   actor=24
+costume=0070
+   1186   actor=22
