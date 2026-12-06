@@ -1272,6 +1272,14 @@ void ScummEngine::drawVerbBitmap(int verb, int x, int y) {
 	VirtScreen *vs;
 	bool twobufs;
 	const byte *imptr = nullptr;
+
+	// Issue #53l: Inventarobjekte sind Verben mit saveid != 0. Ohne HD-Pack
+	// liefert nur diese Spur ihre tatsaechlichen Bildschirm-Rechtecke, damit
+	// die Klickpunkte nicht geraten werden muessen.
+	if (getenv("HD_TRACE_INVVERBS") && vst->saveid)
+		hdPrintf("INVVERB verb=%d saveid=%d x=%d y=%d rect=%d,%d,%d,%d type=%d curmode=%d",
+			verb, vst->saveid, x, y, vst->curRect.left, vst->curRect.top,
+			vst->curRect.right, vst->curRect.bottom, vst->type, vst->curmode);
 	int ydiff, xstrip;
 	int imgw, imgh;
 	int i, tmp;

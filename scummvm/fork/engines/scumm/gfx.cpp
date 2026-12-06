@@ -631,6 +631,20 @@ void ScummEngine::drawDirtyScreenParts() {
 			hdCompSum = 0; hdCompMax = 0; hdCompN = 0;
 		}
 	}
+	// Issue #53l: In einem Lauf ohne HD-Pack wird renderHDComposite() nie
+	// aufgerufen, dann erreicht auch der hdPrintf-Puffer die Datei nie. Mit
+	// HD_LOG_FLUSH wird er hier einmal pro Bild geschrieben; mit HD bleibt es
+	// beim bisherigen Pfad (Puffer ist dort bereits geleert).
+	if (getenv("HD_LOG_FLUSH") && !_hdDebugLog.empty()) {
+		if (!_hdLogFile)
+			_hdLogFile = fopen("hd_state.log", "a");
+		if (_hdLogFile) {
+			FILE *lf = (FILE *)_hdLogFile;
+			fwrite(_hdDebugLog.c_str(), 1, _hdDebugLog.size(), lf);
+			fflush(lf);
+		}
+		_hdDebugLog.clear();
+	}
 }
 
 void ScummEngine_v6::drawDirtyScreenParts() {
