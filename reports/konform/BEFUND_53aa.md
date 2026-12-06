@@ -47,7 +47,7 @@ Implementierung:
 
 - `ScummEngine_v8::readVar()` liest var 126:
   `scummvm/fork/engines/scumm/script_v8.cpp:269`
-  (IIVOPEN-READ-Ausgabe ebd. ab Zeile 274).
+  (INVOPEN-READ-Ausgabe ebd. ab Zeile 274).
 - `o6_getInventoryCount()`:
   `scummvm/fork/engines/scumm/script_v6.cpp:1908`
   (`push(getInventoryCount(pop()))`).
@@ -130,3 +130,8 @@ cd /opt/data/worktrees/comi-c
 bash reports/konform/issue53/aa/extract_53aa.sh
 bash reports/konform/issue53/aa/run_room9_with_items.sh   # optionaler Kontrolllauf
 ```
+
+Hinweis: Die Quell-Logs `reports/konform/issue53/x/dumps_slot04/hd_state.log`
+und `.../dumps_slot99/hd_state.log` sind lokal vorhanden, aber durch
+`.gitignore` (`hd_state.log`) nicht versioniert. Deshalb liegen die
+ausgewerteten Zeilen fest unter `reports/konform/issue53/aa/`.
