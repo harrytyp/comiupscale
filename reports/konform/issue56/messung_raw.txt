@@ -1,0 +1,35 @@
+== 1. Geometrie / Bezug HD-PPM <-> 8-Bit-Referenz ==
+r00083 ist h00083/2 ab SD-Spalte sdX=0, mittlere |Diff| je Kanal=5.193
+=> PPM = 2x SD; r = SD-Spalten 0..377; HD-Cursor-Rechteck PPM = 2 * SD-Rechteck
+
+== 2. Fall A: obj=105 mit HD-Asset (F=179, h00045) ==
+h00045 vs h00040 im Cursor-Rechteck geaendert=744 bbox global=(626,398,657,435)
+Hand 32x38 PPM an (626,398) gegen Asset 0003_system-cursor-icon_0000:
+  opake Pixel exakt (<3) = 1.0000   MAE = 0.24
+  Blockigkeit Hand: 2x2 pixel=0.409 voll=0.141 | 4x4 pixel=0.197 voll=0.000
+  Kantenenergie Hand: gx=37.12 gy=41.16
+
+== 3. Fall B: Fallback 8-Bit-Cursor (F=255, h00083) ==
+Cursor-Rechteck PPM (562,472)-(722,584) = 160x112 (SD 80x56, bilinear 4x)
+gegen dasselbe HD-Asset an erwarteter Stelle (616,504):
+  opake Pixel exakt (<3) = 0.0000   MAE = 104.06
+  Blockigkeit Rechteck: 2x2 pixel=0.708 voll=0.482 | 4x4 pixel=0.524 voll=0.254
+  Kantenenergie Rechteck: gx=1.79 gy=5.03
+obj=118 Asset 0003_skeleton-arm-icon-object_0000 (320x224, bbox 40,52,268,184):
+  opake Pixel exakt (<3) = 0.0000   MAE = 81.60 (an der Stelle, an der es laege)
+
+== 4. Vergleich mit 8-Bit-Referenz (r00083 = Hintergrund ohne Cursor) ==
+r00083 Ausschnitt (281,236)-(361,292) = 80x56, ohne Mauszeiger
+  Blockigkeit r: 2x2 pixel=0.865 voll=0.690 | 4x4 pixel=0.784 voll=0.439
+  Kantenenergie r: gx=1.97 gy=2.51
+  nearest  2x hoch: Blockigkeit 2x2 pixel=1.000 voll=1.000 | 4x4 pixel=0.865 voll=0.690 | Kanten gx=0.98 gy=1.24
+  bilinear 2x hoch: Blockigkeit 2x2 pixel=0.793 voll=0.604 | 4x4 pixel=0.622 voll=0.436 | Kanten gx=0.44 gy=0.77
+
+== 5. HD-Rechteck aus Fall A gegen dieselben Referenzen ==
+h00045 Cursor-Rechteck PPM (572,366)-(732,478) = 160x112 (obj=105 HD-Asset)
+  Blockigkeit h45: 2x2 pixel=0.490 voll=0.167 | 4x4 pixel=0.269 voll=0.043
+  Kantenenergie h45: gx=6.94 gy=12.83
+  r00083 gleiche Stelle (286,183)-(366,239), ohne Mauszeiger:
+    Blockigkeit r: 2x2 pixel=0.745 voll=0.449 | 4x4 pixel=0.634 voll=0.211 | Kanten gx=9.79 gy=18.53
+    nearest  2x hoch: Blockigkeit 2x2 pixel=1.000 voll=1.000 | 4x4 pixel=0.745 voll=0.449 | Kanten gx=4.86 gy=9.18
+    bilinear 2x hoch: Blockigkeit 2x2 pixel=0.627 voll=0.354 | 4x4 pixel=0.424 voll=0.219 | Kanten gx=3.45 gy=7.03

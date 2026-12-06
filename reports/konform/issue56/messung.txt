@@ -1,16 +1,62 @@
-Issue #56 – Item am Cursor, HD gegen 8-Bit (Geruest, Messung folgt)
+Issue #56 – Messung: HD-Asset oder 4x-Hochskalierung der 8-Bit-Grafik?
 
-Lauf: reports/konform/issue56/run_56_measure.sh, Slot 99, Raum 22, DISPLAY=:99.
-FIFO-Kommandos: inv (Inventar oeffnen), useobj <id> (Item anhaengen),
-Fallback genau zwei Klicks mit gmove+click auf dieselbe Koordinate.
+Alle Zahlen unten stammen aus EINEM Befehl (kein neuer Engine-Lauf):
 
-Aufgabenliste:
-[ ] FRAMESTATE inv=1 belegen und Zeile zitieren
-[ ] aktives Cursor-Objekt nach useobj/Klick belegen (CURSOR_ITEM/CURSOR_HD)
-[ ] dump (HD-Komposit + 8-Bit-Referenz, gleicher Frame) sichern
-[ ] Pixel im Cursorbereich HD gegen 8-Bit messen (PIL/numpy), Bounding-Box + Deckung
-[ ] Codepfad datei:zeile nennen, der das Cursor-Item zeichnet
-[ ] Sichtseite reports/sicht/56/ (8bit.png, hd.png, diff.png, meta.json)
-[ ] Heap-Abbruch (corrupted size vs. prev_size) nur als Randnotiz
+  /opt/data/local/comi-hd-repo/venv/bin/python \
+      reports/konform/issue56/messung_56.py
 
-Offene Messung: Zahlen werden nach dem Lauf aus den PPM-Dumps nachgerechnet.
+Rohausgabe: reports/konform/issue56/messung_raw.txt
+Skript:      reports/konform/issue56/messung_56.py
+Dumps:       reports/konform/issue56/dumps/  (h00045/h00040/h00083/r00083)
+Asset:       /opt/data/local/comi-hd-repo/release/linux/game/hd/objects/
+             0003_system-cursor-icon_0000.png,
+             0003_skeleton-arm-icon-object_0000.png
+
+Korrektur zur Vormessung: Der in summary.txt genannte CURSOR_HD
+`obj=105 mpos=(320,208) hdPos=(1144,732)` gehoert zu F=179..186 und damit
+zu h00045 (frames.txt: idx45 frame=179). Hingegen ist h00083 frame=255,
+dort steht der Cursor bei mpos=(320,260) und CURSOR_TRACE meldet `obj=0 hd=0`
+(HD-Objekt bereits verworfen). h00083 ist also der Fallback-Fall, h00045 der
+HD-Asset-Fall. Beide werden gemessen.
+
+Geometrie (Befehl s.o., Abschnitt 1):
+  r00083 = h00083/2 ab SD-Spalte sdX=0; mittlere |Diff| je Kanal = 5.193
+  => PPM = 2x SD; r = SD-Spalten 0..377; HD-Cursor-Rechteck PPM = 2 * SD-Rechteck.
+
+Fall A – obj=105 mit HD-Asset (h00045, F=179, CURSOR_TRACE hd=1):
+  h00045 vs h00040 im Cursor-Rechteck geaendert = 744 Pixel,
+    bbox global = (626,398)-(657,435) = 32x38 PPM = opake Hand.
+  Hand gegen Asset 0003_system-cursor-icon_0000:
+    opake Pixel exakt (<3) = 1.0000   MAE = 0.24
+  Blockigkeit Hand: 2x2 pixel=0.409 voll=0.141 | 4x4 pixel=0.197 voll=0.000
+  Kantenenergie Hand: gx=37.12 gy=41.16
+
+Fall B – Fallback 8-Bit-Cursor (h00083, F=255, CURSOR_TRACE obj=0 hd=0):
+  Cursor-Rechteck PPM (562,472)-(722,584) = 160x112 = SD 80x56 bilinear 4x.
+  gegen obj=105-HD-Asset an erwarteter Stelle (616,504):
+    opake Pixel exakt (<3) = 0.0000   MAE = 104.06
+  gegen obj=118-HD-Asset 0003_skeleton-arm-icon-object_0000 (320x224):
+    opake Pixel exakt (<3) = 0.0000   MAE = 81.60
+  Blockigkeit Rechteck: 2x2 pixel=0.708 voll=0.482 | 4x4 pixel=0.524 voll=0.254
+  Kantenenergie Rechteck: gx=1.79 gy=5.03
+
+Vergleich mit 8-Bit-Referenz r00083 (dort ist KEIN Mauszeiger enthalten;
+deshalb ist der Cursor nur ueber Fall A/B vergleichbar):
+  r-Ausschnitt (281,236)-(361,292)=80x56:
+    Blockigkeit: 2x2 pixel=0.865 voll=0.690 | 4x4 pixel=0.784 voll=0.439
+    Kanten: gx=1.97 gy=2.51
+  nearest 2x hoch: 2x2 pixel=1.000 voll=1.000 | 4x4 pixel=0.865 voll=0.690 | gx=0.98 gy=1.24
+  bilinear 2x hoch: 2x2 pixel=0.793 voll=0.604 | 4x4 pixel=0.622 voll=0.436 | gx=0.44 gy=0.77
+
+HD-Rechteck Fall A (h00045, PPM (572,366)-(732,478)=160x112) gegen dieselben Referenzen:
+  2x2 pixel=0.490 voll=0.167 | 4x4 pixel=0.269 voll=0.043 | gx=6.94 gy=12.83
+  r gleiche Stelle: 2x2 pixel=0.745 voll=0.449 | 4x4 pixel=0.634 voll=0.211 | gx=9.79 gy=18.53
+  nearest 2x hoch: 2x2 pixel=1.000 voll=1.000 | 4x4 pixel=0.745 voll=0.449 | gx=4.86 gy=9.18
+  bilinear 2x hoch: 2x2 pixel=0.627 voll=0.354 | 4x4 pixel=0.424 voll=0.219 | gx=3.45 gy=7.03
+
+Deutung der Blockigkeit: Ein reiner 4x-Nearest-Upscale der 8-Bit-Grafik haette
+im internen 4x-Komposit lauter identische 4x4-Bloecke; im PPM (Faktor 2
+heruntergeschrieben) also lauter identische 2x2-Bloecke -> "2x2 voll" = 1,000.
+Gemessen: Fall A Hand 0,141, Fall B 0,482, nearest-Kontrolle 1,000. Fall A ist
+damit klar HD-Asset, Fall B ist ein weicher (bilinearer) 8-Bit-Upscale, kein
+HD-Asset.
