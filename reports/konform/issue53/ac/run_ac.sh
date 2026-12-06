@@ -71,8 +71,8 @@ sleep 4
 PRE=$(dump_now)
 printf 'pre_room22 dump=%s inv=%s active=%s room=%s\n' "$PRE" "$(lastinv)" "$(lastact)" "$(lastroom)" | tee -a summary.txt
 
-# 3) I-Taste wie beim Melder (Inventar aktiv, Brett sichtbar?).
-send "keyh i"; sleep 1
+# 3) I-Taste wie beim Melder: genau ein Druck (keyh waere eine zweite,
+#    umschaltende Taste und schliesst das Brett wieder).
 send "key i"
 wait_inv_open; sleep 3
 POSTK=$(dump_now)
@@ -83,7 +83,6 @@ grep -a 'INVBOARD obj114\|INVBOARD blast obj114\|INVBOARD overlay\|JEV INVTICK\|
 printf 'key_i dump_before=%s dump_after=%s inv=%s active=%s room=%s\n' "$PRE" "$POSTK" "$(lastinv)" "$(lastact)" "$(lastroom)" | tee -a summary.txt
 
 # 4) Inventar schliessen, dann Rechtsklick (zweiter Melderpfad).
-for k in 1 2 3 4 5; do [ "$(lastinv)" = 0 ] && break; send "key i"; sleep 2; done
 send "inv close"; sleep 3
 send "rclick 320 2"
 wait_inv_open; sleep 3
