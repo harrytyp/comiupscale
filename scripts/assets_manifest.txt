@@ -1,0 +1,26 @@
+# HD-Asset-Manifest fuer scripts/install.sh --holen
+#
+# Format je Zeile (Pipe-getrennt):
+#   Version | Dateiname | URL | Groesse in Bytes | enthaelt-Bausteine
+#
+# Die Bausteine heissen wie in --pruefen: backgrounds, objects, objects_layers,
+# fonts, audio. Spieldaten und Engine stehen bewusst nicht hier, weil sie nicht
+# aus einem GitHub-Release kommen. audio kommt aus dem optionalen Soundtrack
+# (docs/CD_QUALITY_MUSIC.md), nicht aus den HD-Paketen.
+#
+# Quellen der URLs/Groessen: `gh release view <tag> --json tagName,assets`
+# (siehe reports/konform/BEFUND_40.md).
+#
+# Nicht fuer Endnutzer: der Python-Upscaler scripts/upscale_esrgan.py braucht
+# models/RealESRGAN_x4plus_anime_6B.pth. models/ ist in .gitignore, dieses
+# Manifest holt es nicht (Entwicklerwerkzeug, keine Installationsdatei).
+#
+# Font-Hinweis (unverifiziert): Laut Repo-Buildskript
+# (scripts/apply_reupscale.sh) soll hd_assets_v1.0.5/hd_assets_part1.zip auch
+# fonts enthalten. Ein Nutzerbericht sagt, dort fehlten sie. Deshalb fuehrt
+# dieses Manifest fonts getrennt auf hd_assets_v1.0.4/hd_assets_part1.zip, das
+# als einzige belegte Font-Quelle genannt wurde. Wer die Fonts in v1.0.5
+# vorfindet, braucht die v1.0.4-Zeile nicht.
+hd_assets_v1.0.5|hd_assets_part1.zip|https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.5/hd_assets_part1.zip|931296693|backgrounds,objects
+hd_assets_v1.0.5|hd_textures_v1.0.5_objects_layers.zip|https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.5/hd_textures_v1.0.5_objects_layers.zip|183501639|objects_layers
+hd_assets_v1.0.4|hd_assets_part1.zip|https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.4/hd_assets_part1.zip|537028660|fonts

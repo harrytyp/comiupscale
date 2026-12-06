@@ -1,0 +1,77 @@
+$ bash scripts/install.sh --pruefen --ziel run40/ziel_leer
+fehlt  Engine (scummvm)
+fehlt  Hintergruende (hd/backgrounds)
+fehlt  Objekte (hd/objects)
+fehlt  Layer (hd/objects_layers)
+fehlt  Fonts (hd/fonts)
+fehlt  Audio (hd/audio)
+fehlt  Spieldaten (game/COMI.LA0..LA2)
+fehlt: 7
+exit=1
+
+$ bash scripts/install.sh --pruefen --ziel run40/ziel_teil
+ok     Engine (scummvm)
+ok     Hintergruende (hd/backgrounds)
+ok     Objekte (hd/objects)
+fehlt  Layer (hd/objects_layers)
+fehlt  Fonts (hd/fonts)
+fehlt  Audio (hd/audio)
+fehlt  Spieldaten (game/COMI.LA0..LA2)
+fehlt: 4
+exit=1
+
+$ bash scripts/install.sh --pruefen --ziel run40/ziel_voll
+ok     Engine (scummvm)
+ok     Hintergruende (hd/backgrounds)
+ok     Objekte (hd/objects)
+ok     Layer (hd/objects_layers)
+ok     Fonts (hd/fonts)
+ok     Audio (hd/audio)
+ok     Spieldaten (game/COMI.LA0..LA2)
+fehlt: 0
+exit=0
+
+$ bash scripts/install.sh --holen --trocken --ziel run40/ziel_leer
+  wuerde holen: hd_assets_part1.zip (hd_assets_v1.0.5, 931296693 Bytes) fuer backgrounds,objects
+    https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.5/hd_assets_part1.zip
+  wuerde holen: hd_textures_v1.0.5_objects_layers.zip (hd_assets_v1.0.5, 183501639 Bytes) fuer objects_layers
+    https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.5/hd_textures_v1.0.5_objects_layers.zip
+  wuerde holen: hd_assets_part1.zip (hd_assets_v1.0.4, 537028660 Bytes) fuer fonts
+    https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.4/hd_assets_part1.zip
+  --trocken: 3 Paket(e) geplant, nichts heruntergeladen.
+  Engine nicht im Manifest: release/linux/scummvm bereitstellen.
+  Audio nicht im Manifest: optionaler Soundtrack, siehe docs/CD_QUALITY_MUSIC.md.
+  Spieldaten nicht im Manifest: COMI.LA0..LA2 aus der eigenen Kopie kopieren.
+== Pruefung nach dem Holen
+fehlt  Engine (scummvm)
+fehlt  Hintergruende (hd/backgrounds)
+fehlt  Objekte (hd/objects)
+fehlt  Layer (hd/objects_layers)
+fehlt  Fonts (hd/fonts)
+fehlt  Audio (hd/audio)
+fehlt  Spieldaten (game/COMI.LA0..LA2)
+fehlt: 7
+exit=1
+
+$ bash scripts/install.sh --holen --trocken --ziel run40/ziel_teil
+  wuerde holen: hd_textures_v1.0.5_objects_layers.zip (hd_assets_v1.0.5, 183501639 Bytes) fuer objects_layers
+    https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.5/hd_textures_v1.0.5_objects_layers.zip
+  wuerde holen: hd_assets_part1.zip (hd_assets_v1.0.4, 537028660 Bytes) fuer fonts
+    https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.4/hd_assets_part1.zip
+  --trocken: 2 Paket(e) geplant, nichts heruntergeladen.
+  Audio nicht im Manifest: optionaler Soundtrack, siehe docs/CD_QUALITY_MUSIC.md.
+  Spieldaten nicht im Manifest: COMI.LA0..LA2 aus der eigenen Kopie kopieren.
+== Pruefung nach dem Holen
+ok     Engine (scummvm)
+ok     Hintergruende (hd/backgrounds)
+ok     Objekte (hd/objects)
+fehlt  Layer (hd/objects_layers)
+fehlt  Fonts (hd/fonts)
+fehlt  Audio (hd/audio)
+fehlt  Spieldaten (game/COMI.LA0..LA2)
+fehlt: 4
+exit=1
+
+$ bash scripts/install.sh --holen --trocken --ziel run40/ziel_voll
+Alles vorhanden, nichts zu holen.
+exit=0
