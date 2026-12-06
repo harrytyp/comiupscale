@@ -32,8 +32,10 @@ HD ist in diesem Build `_hdScale=4` (640x480 -> 2560x1920), nicht 2:
 `F=0 hdgeom: scale=4 ... room=640x480 comp=2560x1920`. Gemessen wird in Raum 87
 (Schwierigkeits-/Titelauswahl, `ROOM CHANGE: entering room 87`) ohne Klick, mit
 festgehaltener Maus per `HD_MOUSE_AT` (warp in virtuelle HD-Koordinaten), 80 Bilder,
-`HD_TRACE_CURSOR_RGB=1`. Das Fenster ist 2560x1920, also `_videoMode.scaleFactor=1`;
-das belegt auch die Groesse der geblitteten Systemcursors (80x56, nicht 320x224).
+`HD_TRACE_CURSOR_RGB=1`. Das Fenster ist 2560x1920. Fuer hohe Aufloesungen setzt
+`SurfaceSdlGraphicsManager::initSize` den Default-Scaler auf
+`max(1, (scale_factor*320)/w)` (`surfacesdl-graphics.cpp:829-846`), hier also 1; der
+Systemcursor wird mit `scaleFactor=1` geblittet (Originalflaeche 80x56).
 
 Drei Laeufe:
 
@@ -112,7 +114,8 @@ Ja, um die Ganzzahl-Division der Maus und die Skalierung.
   damit bei `_mouse.x*4` (bzw. `hdX + 34*4`).
 - Backend: `warpMouse` setzt das Fensterziel aus den virtuellen Koordinaten
   (`windowed.h:435-450`); bei Fenster = virtuell (2560x1920) ist das Ziel die rohe
-  Pointerposition. `blitCursor` skaliert mit `_videoMode.scaleFactor` und setzt
+  Pointerposition. `blitCursor` skaliert mit `_videoMode.scaleFactor` (hier 1, siehe
+  `surfacesdl-graphics.cpp:829-846`) und setzt
   `rHotX=hotX*scaleFactor` (`surfacesdl-graphics.cpp:2375,2381`), `drawMouse` setzt
   `dst.x=_mouseNextRect.x` und multipliziert mit `scaleFactor`
   (`surfacesdl-graphics.cpp:2599-2608`). Mit `scaleFactor=1` liegt der System-Hotspot
