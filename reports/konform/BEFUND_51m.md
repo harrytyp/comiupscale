@@ -130,7 +130,9 @@ und −26,40 / −25,27 gegen die Produktion.
 Drei Frames nach der Verteilung aus Abschnitt 3: **Cel 8** (bester, −4,81),
 **Cel 44** (Median, +41,80; Cel 0 waere gleich weit vom Median, hat aber nur
 55 SD-deckende Pixel, deshalb die grosse Cel 44) und **Cel 6** (schlechtester,
-+151,10). Upscale exakt wie in BEFUND_51i:
++151,10). Die Stichprobe folgt damit strikt der Gesamtverteilung; mit Cel 44 ist
+ein grosser Nebel-Frame enthalten, die bekannten grossen Cels 67/57 sind in
+BEFUND_51i belegt. Upscale exakt wie in BEFUND_51i:
 
 ```
 COMI_MODELS_DIR=/opt/data/local/comi-hd-repo/models COMI_UPSCALE_DEVICE=cpu \
@@ -161,7 +163,8 @@ SD-Flaeche innerhalb von 0,8–1,1 Luma am 8-Bit-Stand.
 
 `frames.csv` traegt fuer diese drei Zeilen die Spalten `kandidat_luma`,
 `kandidat_minus_prod` und `kandidat_minus_sd` nach; die uebrigen Zeilen bleiben
-leer. Kandidaten: `kandidat/LFLF_0013_AKOS_0063_aframe_{8,44,6}.png`.
+leer. `kandidat_minus_sd` ist die Abweichung zur 8-Bit-Referenz (frische
+SD-Extraktion); fuer 67/57 steht die separate 8-Bit-Referenz in Abschnitt 4. Kandidaten: `kandidat/LFLF_0013_AKOS_0063_aframe_{8,44,6}.png`.
 
 ## 6. Grenzen
 
