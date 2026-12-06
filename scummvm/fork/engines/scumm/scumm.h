@@ -690,6 +690,11 @@ public:
 	int _jevHoldX = -1;
 	int _jevHoldY = -1;
 	int _jevRelease = 0; // 1 = release this frame
+	// Same state machine for the right button: COMI opens the verb coin with a right-button hold.
+	int _jevRightHoldState = 0; // 0 none, 1 press this frame, 2 held
+	int _jevRightHoldX = -1;
+	int _jevRightHoldY = -1;
+	int _jevRightRelease = 0; // 1 = release this frame
 	Common::String _hdDebugLog; // HD debug log buffer (flushed to hd_state.log each frame)
 	void *_hdLogFile = nullptr; // Persistent log file handle (avoids open/close per frame)
 	byte *_hdAlphaMask = nullptr; // Persistent HD alpha mask (avoids calloc/free per frame)

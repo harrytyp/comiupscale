@@ -3721,6 +3721,21 @@ void ScummEngine::scummLoop(int delta) {
 						jp += 7;
 						_jevRelease = 1;
 						warning("JEV HARNESS: RELEASE queued");
+					} else if (jevPrefix(jp, "rhold")) {
+						// Right-button hold: press on this frame, then keep the button down so
+						// COMI sees VAR_RIGHTBTN_HOLD while the cursor moves over the coin.
+						jp += 5;
+						_jevRightHoldX = jevInt(jp);
+						_jevRightHoldY = jevInt(jp);
+						_jevMouseX = _jevRightHoldX;
+						_jevMouseY = _jevRightHoldY;
+						_jevRightHoldState = 1;
+						_jevRightRelease = 0;
+						warning("JEV HARNESS: RHOLD queued %d %d", _jevRightHoldX, _jevRightHoldY);
+					} else if (jevPrefix(jp, "rrelease")) {
+						jp += 8;
+						_jevRightRelease = 1;
+						warning("JEV HARNESS: RRELEASE queued");
 					} else if (jevPrefix(jp, "gmove")) {
 						jp += 5;
 						_jevMouseX = jevInt(jp);

@@ -1,0 +1,13 @@
+run=run2
+drawVerb CALL                    0
+drawVerbBitmap CALL              0
+drawVerbBitmap:                  0
+step2.8 verb-overlay             0
+step2.8b verb-items              0
+INVBOARD overlay deferred=1      67
+FRAMESTATE verb!=0x0             0
+RPRESS                           3
+RRELEASE                         6
+RHOLD queued                     3
+findObject                       2
+frame=760 dump_index=None
