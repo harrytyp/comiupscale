@@ -1,0 +1,56 @@
+F=278 INVOPEN runScript n=46 global=1 numGlobal=2000 room=14 frame=278
+F=278 INVOPEN OP slot=28 off=8 op=02 o6_pushWordVar room=14 frame=278
+F=278 INVOPEN READ var=126 val=1 room=14 frame=278
+F=278 INVOPEN OP slot=28 off=13 op=e0 o6_getInventoryCount room=14 frame=278
+F=278 INVOPEN OP slot=28 off=14 op=01 o6_pushWord room=14 frame=278
+F=278 INVOPEN OP slot=28 off=19 op=0a o6_gt room=14 frame=278
+F=278 INVOPEN OP slot=28 off=20 op=65 o6_ifNot room=14 frame=278
+F=278 INVOPEN OP slot=28 off=25 op=86 o6_stopSentence room=14 frame=278
+F=278 INVOPEN OP slot=28 off=26 op=ad o8_cameraOps room=14 frame=278
+F=278 INVOPEN OP slot=28 off=28 op=01 o6_pushWord room=14 frame=278
+F=278 INVOPEN OP slot=28 off=33 op=ac o8_actorOps room=14 frame=278
+F=278 INVOPEN OP slot=28 off=35 op=ac o8_actorOps room=14 frame=278
+F=278 INVOPEN OP slot=28 off=37 op=02 o6_pushWordVar room=14 frame=278
+F=278 INVOPEN READ var=14 val=0 room=14 frame=278
+F=278 INVOPEN OP slot=28 off=42 op=02 o6_pushWordVar room=14 frame=278
+F=278 INVOPEN READ var=126 val=1 room=14 frame=278
+F=278 INVOPEN OP slot=28 off=47 op=08 o6_eq room=14 frame=278
+F=278 INVOPEN OP slot=28 off=48 op=65 o6_ifNot room=14 frame=278
+F=278 INVOPEN OP slot=28 off=59 op=01 o6_pushWord room=14 frame=278
+F=278 INVOPEN OP slot=28 off=64 op=6d o6_writeWordVar room=14 frame=278
+F=278 INVOPEN WRITE var=312 old=1 new=3 script=46 room=14 frame=278
+F=278 INVOPEN OP slot=28 off=69 op=01 o6_pushWord room=14 frame=278
+F=278 INVOPEN OP slot=28 off=74 op=6d o6_writeWordVar room=14 frame=278
+F=278 INVOPEN WRITE var=2147483657 new=1 script=46 room=14 frame=278 bit=1
+F=278 INVOPEN OP slot=28 off=79 op=02 o6_pushWordVar room=14 frame=278
+F=278 INVOPEN READ var=9 val=582 room=14 frame=278
+F=278 INVOPEN OP slot=28 off=84 op=01 o6_pushWord room=14 frame=278
+F=278 INVOPEN OP slot=28 off=89 op=0e o6_add room=14 frame=278
+F=278 INVOPEN OP slot=28 off=90 op=6d o6_writeWordVar room=14 frame=278
+F=278 INVOPEN WRITE var=321 old=582 new=582 script=46 room=14 frame=278
+F=278 INVOPEN OP slot=28 off=95 op=02 o6_pushWordVar room=14 frame=278
+F=278 INVOPEN READ var=10 val=240 room=14 frame=278
+F=278 INVOPEN OP slot=28 off=100 op=01 o6_pushWord room=14 frame=278
+F=278 INVOPEN OP slot=28 off=105 op=0e o6_add room=14 frame=278
+F=278 INVOPEN OP slot=28 off=106 op=6d o6_writeWordVar room=14 frame=278
+F=278 INVOPEN WRITE var=322 old=220 new=220 script=46 room=14 frame=278
+F=278 INVOPEN OP slot=28 off=111 op=01 o6_pushWord room=14 frame=278
+F=278 INVOPEN OP slot=28 off=116 op=01 o6_pushWord room=14 frame=278
+F=278 INVOPEN OP slot=28 off=121 op=01 o6_pushWord room=14 frame=278
+F=278 INVOPEN OP slot=28 off=126 op=79 o6_startScript room=14 frame=278
+F=278 INVOPEN startScript script=50 flags=1 arg0=0 arg1=0 curslot=28 room=14 frame=278
+F=278 INVOPEN runScript n=50 global=1 numGlobal=2000 room=14 frame=278
+F=278 INVOPEN OP slot=29 off=8 op=01 o6_pushWord room=14 frame=278
+F=278 INVOPEN OP slot=29 off=13 op=02 o6_pushWordVar room=14 frame=278
+F=278 INVOPEN READ var=5 val=366 room=14 frame=278
+F=278 INVOPEN OP slot=29 off=18 op=02 o6_pushWordVar room=14 frame=278
+F=278 INVOPEN READ var=6 val=56 room=14 frame=278
+F=278 INVOPEN OP slot=29 off=23 op=01 o6_pushWord room=14 frame=278
+F=278 INVOPEN OP slot=29 off=28 op=7a o6_startScriptQuick room=14 frame=278
+F=278 INVOPEN runScript n=57 global=1 numGlobal=2000 room=14 frame=278
+F=278 INVOPEN OP slot=29 off=29 op=67 o6_breakHere room=14 frame=278
+F=278 INVOPEN OP slot=28 off=127 op=01 o6_pushWord room=14 frame=278
+F=278 INVOPEN OP slot=28 off=132 op=01 o6_pushWord room=14 frame=278
+F=278 INVOPEN OP slot=28 off=137 op=01 o6_pushWord room=14 frame=278
+F=278 INVOPEN OP slot=28 off=142 op=7d o6_jumpToScript room=14 frame=278
+F=278 INVOPEN runScript n=47 global=1 numGlobal=2000 room=14 frame=278
