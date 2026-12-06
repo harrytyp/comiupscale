@@ -134,7 +134,7 @@ Das neue Savegame steht also exakt im Zustand nach dem Wechsel
 geladen (`F=30 ACTOR: id=24 costume=0068 ... scale=(170,170) ... nLimb=1`).
 Der Wechsel 0067 -> 0068 und 25 -> 170 wird von **Skript 88** beim
 Raum-14-Wiedereintritt gesetzt (bereits in `BEFUND_47d.md` belegt:
-`engines/scumm/script_v8.cpp:795`, `SO_COSTUME`). Das ist Engine-/Skriptzustand,
+`engines/scumm/script_v8.cpp:830`, `SO_COSTUME`). Das ist Engine-/Skriptzustand,
 kein HD-Zeichenfehler.
 
 Die einzelne HD-Flaeche selbst ist ausserdem nicht konstant: Actor 24 wechselt
