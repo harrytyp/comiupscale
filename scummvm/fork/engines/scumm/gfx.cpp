@@ -2252,6 +2252,11 @@ void ScummEngine::renderHDComposite() {
 	const Graphics::Surface *hdInvBoardSurf = nullptr;
 	int hdInvBoardX = 0, hdInvBoardY = 0;
 	bool hdInvBoardDeferred = false;
+	// Issue #52c: Das verzogerte HD-Brett (2.6c) darf nur erscheinen, wenn die
+	// 8-Bit-Engine das Brett in diesem Bild wirklich zeichnet. Objekt 114 liegt
+	// dann in der Blast-Queue (superBlastObject). Die Pixelzaehlung allein
+	// zaehlt auch Lade-/Menueinhalt im Brettbereich als "sichtbar".
+	bool hdInvBoardInBlast = false;
 	// Issue #53u: Inventarobjekte aus Schritt 2.5b werden gemerkt, weil das
 	// verzoegerte Brett (2.6c) sie sonst deckend uebermalt. Nach dem Brett
 	// werden genau diese Rechtecke erneut in _hdComposite geschrieben; damit
@@ -3770,6 +3775,9 @@ int step2_fgPixels = 0;
 		for (int bi = 0; bi < blastCount; bi++) {
 			const auto &eo = v6->getBlastObject(bi);
 			int obj_nr = eo.number;
+			// Issue #52c: 8-Bit-Brett in diesem Bild tatsaechlich gezeichnet?
+			if (obj_nr == 114)
+				hdInvBoardInBlast = true;
 			// Zwei Arten von Eintraegen:
 			//  - Inventar/Cursor (105..274): stehen NICHT in _objs, existieren nur hier.
 			//  - Raumobjekte (z.B. die Windsaecke der Schiffskampfkarten 829..842): haben
@@ -4956,7 +4964,9 @@ int step2_fgPixels = 0;
 	// 8-Bit-UI. Damit liegt es deckend ueber dem Raum (auch in Sprunglaeufen,
 	// in denen die 8-Bit-Erkennung das Brett als geschlossen ansah) und kann
 	// nicht mehr von einem spaeter gezeichneten HD-Raumobjekt uebermalt werden.
-	if (hdInvBoardDeferred && hdInvBoardSurf) {
+	// Issue #52c: Das deferred Brett nur zeichnen, wenn das 8-Bit-Brett in
+	// diesem Bild wirklich in der Blast-Queue lag (dort gezeichnet wurde).
+	if (hdInvBoardDeferred && hdInvBoardSurf && hdInvBoardInBlast) {
 		if (getenv("HD_TRACE_INVBOARD"))
 			hdPrintf("INVBOARD overlay deferred=1 surf=%dx%d pos=(%d,%d) room=%d frame=%d",
 			         (int)hdInvBoardSurf->w, (int)hdInvBoardSurf->h, hdInvBoardX, hdInvBoardY,

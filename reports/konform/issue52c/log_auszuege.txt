@@ -1,0 +1,48 @@
+### Auszug A: Raum 92 = Lade-Menue, Inventar leer (INVTICK count=0), Brett wird trotzdem gezeichnet
+### Quelle: .agent-runs/melder_hd_state_20261206.log
+F=126 ROOM CHANGE: entering room 92, 200 objects:
+F=150 F=150 JEV EGO: actor=1 x=0 y=0 room=92
+F=150 F=150 JEV INVTICK: count=0 objs=
+F=180 F=180 JEV EGO: actor=1 x=0 y=0 room=92
+F=180 F=180 JEV INVTICK: count=0 objs=
+F=180 F=180 JEV INVPOS: obj=1389 x=48 y=328
+F=180 F=180 JEV INVPOS: obj=1390 x=211 y=320
+F=180 F=180 JEV INPUT: userPut=1 cutsceneDepth=0 leftBtn=0
+F=180 hdperf: vorladung 0 ms im Schnitt, max 2 ms (30 Bilder)
+F=180 hdperf: komposition gesamt 51 ms im Schnitt, max 92 ms (30 Bilder)
+F=180 hdperf: bildzeit 57 ms im Schnitt, max 95 ms (30 Runden, 17.3 FPS, davon warten 2 ms, scummLoop 54 ms)
+F=180 JEV SAY: x=320 y=445 color=14 flags=1 charset=1 Choose a game to LOAD
+F=180 JEV SAY: x=168 y=160 color=0 flags=1 charset=3 Automatick  ukl d n 
+F=180 JEV SAY: x=78 y=56 color=0 flags=1 charset=3 1
+F=180 JEV SAY: x=168 y=288 color=0 flags=1 charset=3 Automatick  ukl d n 
+F=180 JEV SAY: x=78 y=184 color=0 flags=1 charset=3 2
+F=180 JEV SAY: x=168 y=416 color=0 flags=1 charset=3 Autosave
+F=180 JEV SAY: x=78 y=312 color=0 flags=1 charset=3 3
+F=180 JEV SAY: x=472 y=160 color=0 flags=1 charset=3 Quicksave 4
+F=180 JEV SAY: x=382 y=56 color=0 flags=1 charset=3 4
+F=180 JEV SAY: x=472 y=288 color=0 flags=1 charset=3 Quicksave 4
+F=180 JEV SAY: x=382 y=184 color=0 flags=1 charset=3 5
+F=180 JEV SAY: x=472 y=416 color=0 flags=1 charset=3 Quicksave 4
+F=180 JEV SAY: x=382 y=312 color=0 flags=1 charset=3 6
+F=180 CURSOR_SET img=105 room=3 idx=1 mouse=(324,273)
+F=180 CURSOR_ITEM obj=105 room=3 img=1 pos=(324,273)
+F=180 room=92 hdRoom=92 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/1 fontChars=108
+F=180 hdgeom: scale=4 camX=0 camY=0 bg=2560x1920 room=640x480 comp=2560x1920 xstart=0 vs=640x480 pitch=648
+F=180 step2info: useClean=1 cleanValid=1 hdRoom=92 curRoom=92 xstart=0 vorlageAusschnitt=0 userPut=1
+F=180 step2 invArea: fg=900480/2867200 (31.4%) hdRoom=92 curRoom=92 cleanValid=1 verbDraw=0
+F=180 step2.5 objects: loaded=0 skipped=0 culled=5 randdeckend=0 randhalb=0
+F=180 step2.6 costumes: loaded=0 skipped=80 (noCostume=80 noCel=0 noHdCostume=0 loadFail=0) maskiert=0 saum=0 randdeckend=0 randhalb=0 px=0 rest8=0 schatten=0
+F=180 hdperf: kostuempfad je Eintrag laden=0 vorbereiten=0 punkte=0 rest8=0 us
+F=180 hdperf: kostuempfad 0 Eintraege, 0 Punkte, 0 Zeilen, rest8-Flaeche=0, gesamt 0 ms, dies Bild Treffer 0 Dekodes 0
+F=180 step2.6b ui-overlay: pixels=88200 (optimized: 8-bit scan) zeit 4 ms im Schnitt, max 6 ms (30 Bilder)
+F=180 step2.6c inv-board: deferred=1 pos=(0,0) surf=2560x1888 drawn=4137910
+
+### Auszug B: Raum 14 direkt nach Raumwechsel/Laden, Inventar count=5 aber Brett ohne Blast-Eintrag 114
+F=268 ROOM CHANGE: entering room 14, 200 objects:
+F=270 F=270 JEV EGO: actor=1 x=708 y=400 room=14
+F=270 F=270 JEV INVTICK: count=5 objs=100,283,336,343,707
+F=270 step2.6c inv-board: deferred=1 pos=(0,0) surf=2560x1888 drawn=4137910
+
+### Auszug C: Gegenprobe Raum 22, Inventar wirklich offen: obj=114 liegt in der Blast-Queue
+F=4050 BLAST_DUMP[3] obj=118 mode=0 pos=(280,180) img=1
+F=4050 step2.6c inv-board: deferred=1 pos=(0,0) surf=2560x1888 drawn=4137910

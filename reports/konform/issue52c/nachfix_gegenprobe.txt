@@ -1,0 +1,19 @@
+### Nachfix-Lauf 2026-12-06, Slot 99 / Raum 14 (run_52c.sh), Binary mit 52c-Fix
+### Bin: scummvm/fork/build-x11/scummvm, Env HD_TRACE_INVBOARD=1
+### Geschlossen: INVBOARD invActive=1, aber KEIN inv-board (step2.6c).
+
+F=200 INVBOARD obj114 vis=99760 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=14 userPut=1 frame=200
+F=206 INVBOARD obj114 vis=152704 sw=378 sh=472 need=44604 invActive=1 invOpen=0 room=14 userPut=1 frame=206
+F=210 INVBOARD obj114 vis=152704 sw=378 sh=472 need=44604 invActive=1 invOpen=0 room=14 userPut=1 frame=210
+
+### Inventar geoeffnet: obj=114 liegt in der Blast-Queue und das Brett wird gezeichnet.
+F=206 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=210 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=210 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+
+### Zaehler (run_after/counts.txt):
+nach_laden     room=5 inv=0 invboard_lines=0 invBoardInvActive1=0 framestates=88
+baseline_zu    room=14 inv=0 invboard_lines=0 invBoardInvActive1=9 framestates=139
+zu_6s          room=14 inv=0 invboard_lines=0 invBoardInvActive1=75 framestates=205
+offen          room=14 inv=1 invboard_lines=2 invBoardInvActive1=122 framestates=252
+ERGEBNIS brett_geschlossen_neue=0 brett_offen_neue=2
