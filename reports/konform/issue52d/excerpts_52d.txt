@@ -1,0 +1,58 @@
+
+================================================================================
+A) Laden: ROOM CHANGE room14 -> Phantom-Boards (kein INV-BLAST 114 im Abschnitt)
+L2078258: F=268 ROOM CHANGE: entering room 14, 200 objects:
+
+================================================================================
+A) erste Phantom-Board-Zeile L2078394 F=270
+L2078394: F=270 step2.6c inv-board: deferred=1 pos=(0,0) surf=2560x1888 drawn=4137910 <<<BOARD
+L2078397: FRAMESTATE t=52866 mx=90 my=234 userPut=1 inv=1 verb=0x0
+
+================================================================================
+B) sess181 F=302 echte Oeffnung: MOUSE RCLICK + erster INV-BLAST 114
+L2096849: FRAMESTATE t=34486 mx=151 my=174 userPut=1 inv=1 verb=0x0
+L2096853: FRAMESTATE t=34573 mx=151 my=174 userPut=1 inv=1 verb=0x0
+L2096854: F=302 MOUSE RCLICK pos=(151,174)
+L2096859: F=302 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+L2096866: FRAMESTATE t=34655 mx=151 my=174 userPut=1 inv=1 verb=0x0
+L2096870: F=303 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+
+================================================================================
+B) sess181 F=330 Board mit Blast-Serie ab F=323
+L2097119: FRAMESTATE t=36983 mx=151 my=174 userPut=1 inv=1 verb=0x0
+L2097122: F=330 F=330 JEV INVTICK: count=5 objs=100,283,336,343,707
+L2097140: F=330 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+L2097168: F=330 step2.6c inv-board: deferred=1 pos=(0,0) surf=2560x1888 drawn=4137910 <<<BOARD
+L2097170: FRAMESTATE t=37064 mx=151 my=174 userPut=1 inv=1 verb=0x0
+
+================================================================================
+C) sess221 F=427 echte Oeffnung: MOUSE RCLICK + INV-BLAST 114
+L2531241: FRAMESTATE t=45452 mx=24 my=341 userPut=1 inv=1 verb=0x0
+L2531244: FRAMESTATE t=45537 mx=24 my=341 userPut=1 inv=1 verb=0x0
+L2531245: F=427 MOUSE RCLICK pos=(24,341)
+L2531250: F=427 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+L2531257: FRAMESTATE t=45621 mx=24 my=341 userPut=1 inv=1 verb=0x0
+
+================================================================================
+C) sess221 F=450 Board mit Blast-Serie ab F=427
+L2531507: FRAMESTATE t=47453 mx=24 my=341 userPut=1 inv=1 verb=0x0
+L2531510: F=450 F=450 JEV INVTICK: count=5 objs=100,283,336,343,707
+L2531528: F=450 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+L2531556: F=450 step2.6c inv-board: deferred=1 pos=(0,0) surf=2560x1888 drawn=4137910 <<<BOARD
+
+================================================================================
+D) sess219 F=509 RCLICK -> F=510 Board mit Blast
+L2519337: F=509 MOUSE RCLICK pos=(27,233)
+L2519345: F=509 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+L2519357: FRAMESTATE t=82461 mx=27 my=233 userPut=1 inv=1 verb=0x0
+L2519360: F=510 F=510 JEV INVTICK: count=5 objs=100,283,336,343,707
+L2519377: F=510 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+L2519405: F=510 step2.6c inv-board: deferred=1 pos=(0,0) surf=2560x1888 drawn=4137910 <<<BOARD
+L2519408: FRAMESTATE t=82544 mx=27 my=233 userPut=1 inv=1 verb=0x0
+
+================================================================================
+E) sess221 Phantom-Board vor Oeffnung (F=30, kein Blast)
+L2529589: F=30 step2.6c inv-board: deferred=1 pos=(0,0) surf=2560x1888 drawn=4137910 <<<BOARD
+L2529591: FRAMESTATE t=12297 mx=0 my=261 userPut=1 inv=1 verb=0x0
+L2529595: FRAMESTATE t=12381 mx=8 my=273 userPut=1 inv=1 verb=0x0
+L2529599: FRAMESTATE t=12463 mx=20 my=280 userPut=1 inv=1 verb=0x0
