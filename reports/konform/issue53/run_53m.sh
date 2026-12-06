@@ -40,7 +40,7 @@ sleep 6
 exec 9<>"$FIFO" || exit 1
 sleep 6
 
-cnt()     { grep -ac "$1" hd_state.log 2>/dev/null || echo 0; }
+cnt()     { grep -ac "$1" hd_state.log 2>/dev/null || true; }
 lastentry(){ grep -a 'INVKEY exec entry' hd_state.log 2>/dev/null | tail -1; }
 lastinv() { grep -a 'FRAMESTATE' hd_state.log 2>/dev/null | tail -1 | sed -n 's/.*inv=\([0-9]*\).*/\1/p'; }
 field()   { echo "$1" | sed -n "s/.*$2=\([0-9-]*\).*/\1/p"; }
@@ -93,6 +93,10 @@ if [ "$LOADED" != "1" ]; then
 fi
 
 ROOM=$(field "$LL" room)
+# Nach userPut>0 noch kurz setzen lassen: direkt nach dem Laden ist Script 32
+# noch nicht bereit, sonst geht die erste Taste ins Leere (vgl. 53f: 2 s Ruhe).
+echo "SETTLE 5s room=$ROOM"
+sleep 5
 INV=$(grep -a 'JEV INVTICK' hd_state.log 2>/dev/null | tail -1 | sed -n 's/.*count=\([0-9]*\).*/\1/p')
 [ -z "$INV" ] && INV=$(grep -a 'JEV INV:' hd_state.log 2>/dev/null | tail -1 | sed -n 's/.*count=\([0-9]*\).*/\1/p')
 [ -z "$INV" ] && INV="-"
@@ -105,9 +109,13 @@ printf 'dump\n\n' >&9; sleep 1
 # 3) Brett vor der Testtaste schliessen, falls es beim Laden schon offen war.
 if [ "$BASEINV" = "1" ]; then
   echo "CLOSE_BEFORE_TEST baseline_open=1"
-  printf 'key i\n\n' >&9; sleep 4
-  CLOSEDINV=$(lastinv)
-  echo "AFTER_CLOSE inv=$CLOSEDINV"
+  CLOSEDINV=1
+  for ATT in 1 2 3 4; do
+    printf 'key i\n\n' >&9; sleep 4
+    CLOSEDINV=$(lastinv)
+    echo "CLOSE_ATTEMPT n=$ATT inv=$CLOSEDINV"
+    [ "$CLOSEDINV" = "0" ] && break
+  done
   printf 'dump\n\n' >&9; sleep 1
 fi
 
@@ -120,29 +128,45 @@ echo "TEST_KEY inv_before=$INV_BEFORE pre_lines=$PRE_LINES pre_dumps=$PRE_H_NUM"
 printf 'key i\n\n' >&9; sleep 4
 POST_LINES=$(wc -l < hd_state.log)
 tail -n +$((PRE_LINES+1)) hd_state.log > window.txt
-INVACTIVE=$(grep -ac 'INVBOARD obj114 .*invActive=1' window.txt 2>/dev/null || echo 0)
-OVERLAY=$(grep -ac 'INVBOARD overlay deferred=1' window.txt 2>/dev/null || echo 0)
-INV1WIN=$(grep -ac 'inv=1' window.txt 2>/dev/null || echo 0)
+INVACTIVE=$(grep -ac 'INVBOARD obj114 .*invActive=1' window.txt 2>/dev/null || true)
+OVERLAY=$(grep -ac 'INVBOARD overlay deferred=1' window.txt 2>/dev/null || true)
+INV1WIN=$(grep -ac 'inv=1' window.txt 2>/dev/null || true)
 AFTERINV=$(lastinv)
-POST_FIRST=$(printf '%s/dumps/h%05d.ppm' "$RUN" "$PRE_H_NUM")
-echo "AFTER_KEY inv_after=$AFTERINV invactive=$INVACTIVE overlay=$OVERLAY inv1_in_window=$INV1WIN post_file=$POST_FIRST"
+# Nachlauf: das letzte Bild nach der Taste ist der stabile Nachher-Zustand.
+printf 'dump\n\n' >&9; sleep 2
+POST_LAST=$(ls dumps/h*.ppm 2>/dev/null | tail -1)
+echo "AFTER_KEY inv_after=$AFTERINV invactive=$INVACTIVE overlay=$OVERLAY inv1_in_window=$INV1WIN post_file=$POST_LAST"
 
-# 5) Optionaler Pixelbeleg: letzter Dump vor der Taste gegen ersten danach.
-PIXDIFF="-"; PIXTOTAL="-"; PIXFRAC="-"
-if [ -n "$PRE_LAST" ] && [ -f "$POST_FIRST" ]; then
-  PIXOUT=$(python3 - "$PRE_LAST" "$POST_FIRST" <<'PY'
-import sys
+# 5) Pixelbeleg (Formel wie 53i): letzter Dump vor der Taste gegen letzten
+#    Dump nach der Taste. Zusaetzlich dieselbe Zahl im 8-Bit-Referenzbild.
+PIXDIFF="-"; PIXTOTAL="-"; PIXFRAC="-"; SDPIXDIFF="-"; SDPIXFRAC="-"
+if [ -n "$PRE_LAST" ] && [ -f "$POST_LAST" ]; then
+  PRE_IDX=$(basename "$PRE_LAST" .ppm); PRE_IDX=${PRE_IDX#h}
+  POST_IDX=$(basename "$POST_LAST" .ppm); POST_IDX=${POST_IDX#h}
+  R_PRE=$(printf '%s/dumps/r%s.ppm' "$RUN" "$PRE_IDX")
+  R_POST=$(printf '%s/dumps/r%s.ppm' "$RUN" "$POST_IDX")
+  PIXOUT=$(python3 - "$PRE_LAST" "$POST_LAST" "$R_PRE" "$R_POST" <<'PY'
+import sys, os
 from PIL import Image
 import numpy as np
-a = np.asarray(Image.open(sys.argv[1]).convert("RGB")).astype(int)
-b = np.asarray(Image.open(sys.argv[2]).convert("RGB")).astype(int)
-d = np.any(a != b, axis=2)
-print(int(d.sum()), int(d.size), "%.2f" % (100.0 * d.sum() / d.size))
+def diff(a, b):
+    a = np.asarray(Image.open(a).convert("RGB")).astype(int)
+    b = np.asarray(Image.open(b).convert("RGB")).astype(int)
+    d = np.any(a != b, axis=2)
+    return int(d.sum()), int(d.size), 100.0 * d.sum() / d.size
+n, t, f = diff(sys.argv[1], sys.argv[2])
+if os.path.exists(sys.argv[3]) and os.path.exists(sys.argv[4]):
+    sn, st, sf = diff(sys.argv[3], sys.argv[4])
+else:
+    sn, st, sf = -1, -1, -1.0
+print(n, t, "%.2f" % f, sn, st, "%.2f" % sf)
 PY
 )
   PIXDIFF=$(echo "$PIXOUT" | awk '{print $1}')
   PIXTOTAL=$(echo "$PIXOUT" | awk '{print $2}')
   PIXFRAC=$(echo "$PIXOUT" | awk '{print $3}')
+  SDPIXDIFF=$(echo "$PIXOUT" | awk '{print $4}')
+  SDPIXFRAC=$(echo "$PIXOUT" | awk '{print $6}')
 fi
 
 if [ "$INVACTIVE" -gt 0 ] || [ "$OVERLAY" -gt 0 ]; then
@@ -154,9 +178,9 @@ else
 fi
 
 printf 'dump\n\n' >&9; sleep 1
-KEYEVENTS=$(grep -ac 'INVKEY key ascii=105' hd_state.log 2>/dev/null || echo 0)
-echo "RESULT slot=$SLOT room=$ROOM inv=$INV board=$BOARD inv_before=$INV_BEFORE inv_after=$AFTERINV invactive=$INVACTIVE overlay=$OVERLAY pixdiff=$PIXDIFF pixfrac=$PIXFRAC keyevents=$KEYEVENTS"
-printf 'slot=%s room=%s inv=%s board=%s inv_before=%s inv_after=%s invactive=%s overlay=%s pixdiff=%s pixtotal=%s pixfrac=%s keyevents=%s loadcode=%s\n' \
+KEYEVENTS=$(grep -ac 'INVKEY key ascii=105' hd_state.log 2>/dev/null || true)
+echo "RESULT slot=$SLOT room=$ROOM inv=$INV board=$BOARD inv_before=$INV_BEFORE inv_after=$AFTERINV invactive=$INVACTIVE overlay=$OVERLAY pixdiff=$PIXDIFF pixfrac=$PIXFRAC sdpixdiff=$SDPIXDIFF sdpixfrac=$SDPIXFRAC keyevents=$KEYEVENTS"
+printf 'slot=%s room=%s inv=%s board=%s inv_before=%s inv_after=%s invactive=%s overlay=%s pixdiff=%s pixtotal=%s pixfrac=%s sdpixdiff=%s sdpixfrac=%s keyevents=%s loadcode=%s\n' \
   "$SLOT" "$ROOM" "$INV" "$BOARD" "${INV_BEFORE:--}" "${AFTERINV:--}" "$INVACTIVE" "$OVERLAY" \
-  "$PIXDIFF" "$PIXTOTAL" "$PIXFRAC" "$KEYEVENTS" "$LOADCODE" > summary.txt
+  "$PIXDIFF" "$PIXTOTAL" "$PIXFRAC" "$SDPIXDIFF" "$SDPIXFRAC" "$KEYEVENTS" "$LOADCODE" > summary.txt
 cat summary.txt
