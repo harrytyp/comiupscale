@@ -1,0 +1,115 @@
+WAIT t=14 last=[F=97 INVKEY exec entry mks=0 userPut=0 room=14 ver=8]
+WAIT t=16 last=[F=111 INVKEY exec entry mks=0 userPut=0 room=14 ver=8]
+WAIT t=18 last=[F=124 INVKEY exec entry mks=0 userPut=1 room=14 ver=8]
+USERPUT_GT0 t=18 last=[F=124 INVKEY exec entry mks=0 userPut=1 room=14 ver=8]
+BASELINE active=1 (frame=138) inv1=18 invboard=1
+AFTER_KEY_CLOSE active=0 (frame=187)
+CLOSED_CONFIRMED active=0 (frame=202)
+== PHASE CLICK ==
+CAND click 320 0
+AFTER_CLICK x=320 y=0 active=0 (frame=223)
+LAST_MOUSE [F=204 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=320 y=0]
+WARNING: JEV HARNESS: LEFT_CLICK 320 0!
+CAND click 320 2
+AFTER_CLICK x=320 y=2 active=0 (frame=245)
+LAST_MOUSE [F=225 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=320 y=2]
+WARNING: JEV HARNESS: LEFT_CLICK 320 2!
+CAND click 320 20
+AFTER_CLICK x=320 y=20 active=0 (frame=268)
+LAST_MOUSE [F=247 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=320 y=20]
+WARNING: JEV HARNESS: LEFT_CLICK 320 20!
+CAND click 320 60
+AFTER_CLICK x=320 y=60 active=0 (frame=289)
+LAST_MOUSE [F=270 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=320 y=60]
+WARNING: JEV HARNESS: LEFT_CLICK 320 60!
+CAND click 640 2
+AFTER_CLICK x=640 y=2 active=0 (frame=311)
+LAST_MOUSE [F=292 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=640 y=2]
+WARNING: JEV HARNESS: LEFT_CLICK 640 2!
+CAND click 640 20
+AFTER_CLICK x=640 y=20 active=0 (frame=331)
+LAST_MOUSE [F=312 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=640 y=20]
+WARNING: JEV HARNESS: LEFT_CLICK 640 20!
+CAND click 640 60
+AFTER_CLICK x=640 y=60 active=0 (frame=355)
+LAST_MOUSE [F=333 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=640 y=60]
+WARNING: JEV HARNESS: LEFT_CLICK 640 60!
+CAND click 450 225
+AFTER_CLICK x=450 y=225 active=0 (frame=380)
+LAST_MOUSE [F=357 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=450 y=225]
+WARNING: JEV HARNESS: LEFT_CLICK 450 225!
+CAND click 10 2
+AFTER_CLICK x=10 y=2 active=0 (frame=405)
+LAST_MOUSE [F=381 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=10 y=2]
+WARNING: JEV HARNESS: LEFT_CLICK 10 2!
+CAND click 630 2
+AFTER_CLICK x=630 y=2 active=0 (frame=428)
+LAST_MOUSE [F=406 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=630 y=2]
+WARNING: JEV HARNESS: LEFT_CLICK 630 2!
+== PHASE HOVER ==
+BEFORE_HOVER active=0 (frame=428)
+CAND gmove 320 0
+AFTER_HOVER x=320 y=0 active=0 (frame=451)
+CAND gmove 320 2
+AFTER_HOVER x=320 y=2 active=0 (frame=475)
+CAND gmove 320 20
+AFTER_HOVER x=320 y=20 active=0 (frame=506)
+CAND gmove 320 60
+AFTER_HOVER x=320 y=60 active=0 (frame=541)
+CAND gmove 640 2
+AFTER_HOVER x=640 y=2 active=0 (frame=578)
+CAND gmove 640 20
+AFTER_HOVER x=640 y=20 active=0 (frame=614)
+CAND gmove 640 60
+AFTER_HOVER x=640 y=60 active=0 (frame=650)
+CAND gmove 450 225
+AFTER_HOVER x=450 y=225 active=0 (frame=686)
+CAND gmove 10 2
+AFTER_HOVER x=10 y=2 active=0 (frame=722)
+CAND gmove 630 2
+AFTER_HOVER x=630 y=2 active=0 (frame=758)
+OPENED=[]
+DONE pathmouse=11 mousescene=11 mouseverb=0
+DONE area2=11 area1=0 area4=2 invcall=2
+F=134 INVBOARD obj114 vis=99520 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=14 userPut=1 frame=134
+F=135 INVBOARD obj114 vis=99600 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=14 userPut=1 frame=135
+F=136 INVBOARD obj114 vis=99440 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=14 userPut=1 frame=136
+F=137 INVBOARD obj114 vis=99312 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=14 userPut=1 frame=137
+F=138 INVBOARD obj114 vis=99472 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=14 userPut=1 frame=138
+F=139 INVBOARD obj114 vis=99552 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=14 userPut=1 frame=139
+F=140 INVBOARD obj114 vis=99504 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=14 userPut=1 frame=140
+F=141 INVBOARD obj114 vis=99264 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=14 userPut=1 frame=141
+F=142 INVBOARD obj114 vis=99136 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=14 userPut=1 frame=142
+F=143 INVBOARD obj114 vis=99088 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=14 userPut=1 frame=143
+F=144 INVBOARD obj114 vis=98816 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=14 userPut=1 frame=144
+F=145 INVBOARD obj114 vis=98608 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=14 userPut=1 frame=145
+F=146 INVBOARD obj114 vis=98368 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=14 userPut=1 frame=146
+F=147 INVBOARD obj114 vis=98352 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=14 userPut=1 frame=147
+F=148 INVBOARD obj114 vis=97424 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=14 userPut=1 frame=148
+F=149 INVBOARD obj114 vis=98208 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=14 userPut=1 frame=149
+F=150 INVBOARD obj114 vis=98736 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=14 userPut=1 frame=150
+F=150 step2.6c inv-board: deferred=1 pos=(0,0) surf=2560x1888 drawn=4137910
+F=151 INVBOARD obj114 vis=99184 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=14 userPut=1 frame=151
+F=152 INVBOARD obj114 vis=99584 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=14 userPut=1 frame=152
+F=153 INVBOARD obj114 vis=99520 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=14 userPut=1 frame=153
+F=154 INVKEY input area=4 val=105 mode=1 script=32 room=14 path=key
+F=154 INVBOARD obj114 vis=152704 sw=378 sh=472 need=44604 invActive=1 invOpen=0 room=14 userPut=1 frame=154
+F=155 INVBOARD obj114 vis=152704 sw=378 sh=472 need=44604 invActive=1 invOpen=0 room=14 userPut=1 frame=155
+F=156 INVBOARD obj114 vis=152704 sw=378 sh=472 need=44604 invActive=1 invOpen=0 room=14 userPut=1 frame=156
+F=157 INVBOARD obj114 vis=152704 sw=378 sh=472 need=44604 invActive=1 invOpen=0 room=14 userPut=1 frame=157
+F=158 INVBOARD obj114 vis=152704 sw=378 sh=472 need=44604 invActive=1 invOpen=0 room=14 userPut=1 frame=158
+F=159 INVBOARD obj114 vis=152704 sw=378 sh=472 need=44604 invActive=1 invOpen=0 room=14 userPut=1 frame=159
+F=160 INVKEY input area=4 val=105 mode=1 script=32 room=14 path=key
+F=204 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=320 y=0
+F=225 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=320 y=2
+F=247 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=320 y=20
+F=270 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=320 y=60
+F=291 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=640 y=2
+F=292 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=640 y=2
+F=312 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=640 y=20
+F=333 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=640 y=60
+F=357 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=450 y=225
+F=381 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=10 y=2
+F=406 INVKEY input area=2 val=0 mode=1 script=32 room=14 path=mouseScene zone=0 x=630 y=2
+rc=134
+frames=200
