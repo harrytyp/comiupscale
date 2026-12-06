@@ -96,12 +96,14 @@ F=14 ACTORS i=24 num=80 costume=0068 room=14 visible=1 dup=1
 F=14 ACTORS i=26 num=80 costume=0067 room=14 visible=1 dup=1
 ```
 
-- **Actor 24 = Kostuem 0068**, nicht 0067.
+- **Actor 24 = Kostuem 0068**, nicht 0067. Es gibt genau **einen** Slot mit
+  `number=24` (`grep -a '^F=14 ACTORS .* number=24 ' ... | wc -l` = 1), also
+  auch in der 8-Bit-Ebene nur diesen einen Actor.
 - `0067` gehoert zu den zwei getrennten Slots 23 und 26 (`dup=1` heisst: noch
   ein anderer Slot traegt dasselbe Kostuem, also zwei echte Huehner).
 - HD-Draws mit `costume=0067`: ausschliesslich `actor=26`, jeweils genau eine
-  Zeile pro Frame (Actor 23 ist off-screen). Anzahl: 191 Draws ueber 191
-  Frames.
+  Zeile pro Frame; Actor 23 wird nie gezeichnet (`DRAWHC ... skip=offscreen`).
+  Anzahl: 191 Draws ueber 191 Frames.
 - HD-Draws mit `costume=0068`: ausschliesslich `actor=24`, genau eine Zeile
   pro Frame (Komplettfigur, `sameCel`). Der Actor hat `nLimb=1`, also laeuft
   der Complete-Character-Zweig (`gfx.cpp:4040..4062`) und erzeugt **genau einen**
