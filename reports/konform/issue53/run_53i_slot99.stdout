@@ -1,0 +1,61 @@
+WAIT t=14 last=[F=95 INVKEY exec entry mks=0 userPut=0 room=14 ver=8]
+WAIT t=16 last=[F=110 INVKEY exec entry mks=0 userPut=0 room=14 ver=8]
+WAIT t=18 last=[F=122 INVKEY exec entry mks=0 userPut=1 room=14 ver=8]
+USERPUT_GT0 t=18 last=[F=122 INVKEY exec entry mks=0 userPut=1 room=14 ver=8]
+BASELINE inv1=15 invboard=1 framestate=136
+PRE_KEY inv1=30 invboard=1
+AFTER_KEY1 inv1=37 invboard=2
+AFTER_KEY2 inv1=43 invboard=2
+DONE keyascii105=4 pathkey=4 area4=4 invcall=2
+F=206 INVBOARD obj114 vis=1072 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=206
+F=207 INVBOARD obj114 vis=976 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=207
+F=208 INVBOARD obj114 vis=0 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=208
+F=209 INVBOARD obj114 vis=896 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=209
+F=210 INVBOARD obj114 vis=1456 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=210
+F=211 INVBOARD obj114 vis=1712 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=211
+F=212 INVBOARD obj114 vis=2272 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=212
+F=213 INVBOARD obj114 vis=2160 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=213
+F=214 INVBOARD obj114 vis=2240 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=214
+F=215 INVBOARD obj114 vis=2112 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=215
+F=216 INVBOARD obj114 vis=2080 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=216
+F=217 INVBOARD obj114 vis=2144 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=217
+F=218 INVBOARD obj114 vis=2304 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=218
+F=219 INVBOARD obj114 vis=2272 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=219
+F=220 INVBOARD obj114 vis=2240 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=220
+F=221 INVBOARD obj114 vis=2240 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=221
+F=222 INVBOARD obj114 vis=2560 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=222
+F=223 INVBOARD obj114 vis=2176 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=223
+F=224 INVBOARD obj114 vis=2288 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=224
+F=225 INVBOARD obj114 vis=2128 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=225
+F=226 INVBOARD obj114 vis=2048 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=226
+F=227 INVBOARD obj114 vis=2160 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=227
+F=228 INVBOARD obj114 vis=2304 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=228
+F=229 INVBOARD obj114 vis=2208 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=229
+F=230 INVBOARD obj114 vis=2048 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=230
+F=231 INVBOARD obj114 vis=1872 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=231
+F=232 INVBOARD obj114 vis=1824 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=232
+F=233 INVBOARD obj114 vis=1616 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=233
+F=234 INVBOARD obj114 vis=1360 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=234
+F=235 INVBOARD obj114 vis=1120 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=235
+F=236 INVBOARD obj114 vis=1072 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=236
+F=237 INVBOARD obj114 vis=992 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=237
+F=238 INVBOARD obj114 vis=48 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=238
+F=239 INVBOARD obj114 vis=896 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=239
+F=240 INVBOARD obj114 vis=1456 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=240
+F=241 INVBOARD obj114 vis=1712 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=241
+F=242 INVBOARD obj114 vis=2272 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=242
+F=243 INVBOARD obj114 vis=2160 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=243
+F=244 INVBOARD obj114 vis=2240 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=244
+F=245 INVBOARD obj114 vis=2112 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=245
+F=246 INVBOARD obj114 vis=2080 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=246
+F=247 INVBOARD obj114 vis=2144 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=247
+F=248 INVBOARD obj114 vis=2272 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=248
+F=249 INVBOARD obj114 vis=2256 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=249
+F=250 INVBOARD obj114 vis=2208 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=250
+F=251 INVBOARD obj114 vis=2224 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=251
+F=252 INVBOARD obj114 vis=2544 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=252
+F=253 INVBOARD obj114 vis=2128 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=253
+F=254 INVBOARD obj114 vis=2288 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=254
+F=255 INVBOARD obj114 vis=2128 sw=378 sh=472 need=44604 invActive=0 invOpen=0 room=14 userPut=1 frame=255
+rc=0
+frames=85
