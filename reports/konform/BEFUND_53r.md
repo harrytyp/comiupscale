@@ -80,7 +80,7 @@ NEAREST auf 640x480 je Seite): `reports/konform/issue53/53r_vergleich.png`.
 
 ## Urteil
 
-Der Skip **feuert** am offenen Brett: Frame 157–176 mit
+Der Skip **feuert** am offenen Brett: Frame 136–176 mit
 `HEAL skip inv-open room=11 ...`, waehrend die Basis bei gleicher
 Abweichung (86,4 %) heilt. Das Bild bleibt mit Schalter unveraendert
 gegenueber dem 8-Bit-Brett (`mean_abs=4.06`, `pixels_gt40=2.0 %`), waehrend
