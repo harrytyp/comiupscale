@@ -65,7 +65,7 @@ Alle 84 Frames:
 | Kennzahl | Wert |
 |---|---:|
 | min delta | **−4,81** (Cel 8) |
-| Median delta | **+41,74** (Cel 44) |
+| Median delta | **+41,74** (Verteilungsmedian; naechster Frame Cel 44: +41,80) |
 | max delta | **+151,10** (Cel 6) |
 | Mittel delta | +45,30 |
 | Frames > +20 Luma | **82 / 84** |
@@ -113,8 +113,9 @@ BEFUND_51h zusaetzlich eine pixelgenaue 8-Bit-Referenz vor (113,42 / 112,52):
 | 67 | 110,41 | 113,42 | −3,01 | 160,27 | **+46,85** | 138,46 | **+25,04** |
 | 57 | 109,32 | 112,52 | −3,21 | 158,35 | **+45,83** | 136,47 | **+23,95** |
 
-Der Produktionswert auf dem **eigenen** Alpha (138,46 / 136,47) reproduziert
-BEFUND_51i und die dort genannte Aufhellung von +25/+24 Luma. Der hoehere Wert
+Der Produktionswert auf dem **eigenen** Alpha (138,46 / 136,47) reproduziert den
+Produktionswert aus BEFUND_51i; die Aufhellung gegen die 8-Bit-Referenz
+(+25,04 / +23,95) entspricht der in BEFUND_51h genannten +25,3 / +24,7 Luma. Der hoehere Wert
 auf der SD-Flaeche (160,27 / 158,35) kommt von der teildeckenden weissen
 Kontur, die in der SD-Flaeche liegt, aber nicht zum deckenden Cel-Inhalt zaehlt.
 Genau diese Kontur ist der weisse Saum; `weiss_px` erfasst sie mit
