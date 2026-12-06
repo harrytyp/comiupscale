@@ -1,0 +1,19 @@
+118 skeleton-arm-icon-object {"3": {"states": [0, 1], "state_files": {"0": ["0003_skeleton-arm-icon-object_0000.png"], "1": ["0003_skeleton-arm-icon-object_0001.png"]}, "layer_files": {}}}
+336 skeleton-arm-object {"11": {"states": [0], "state_files": {}, "layer_files": {}}}
+105 system-cursor-icon {"3": {"states": [0, 1], "state_files": {"0": ["0003_system-cursor-icon_0000.png"], "1": ["0003_system-cursor-icon_0001.png"]}, "layer_files": {}}}
+114 inventory-bg-object {"3": {"states": [0], "state_files": {"0": ["0003_inventory-bg-object_0000.png"]}, "layer_files": {}}}
+120 two-balloons-icon-object {"3": {"states": [0, 1], "state_files": {"0": ["0003_two-balloons-icon-object_0000.png"], "1": ["0003_two-balloons-icon-object_0001.png"]}, "layer_files": {}}}
+124 nickel-bag-icon-object {"3": {"states": [0, 1], "state_files": {"0": ["0003_nickel-bag-icon-object_0000.png"], "1": ["0003_nickel-bag-icon-object_0001.png"]}, "layer_files": {}}}
+231 pirate-literature-icon-object {"3": {"states": [0, 1], "state_files": {"0": ["0003_pirate-literature-icon-object_0000.png"], "1": ["0003_pirate-literature-icon-object_0001.png"]}, "layer_files": {}}}
+100 string-balloon-object {"1": {"states": [0], "state_files": {}, "layer_files": {}}}
+283 pirate-literature {"9": {"states": [0], "state_files": {}, "layer_files": {}}}
+343 nickel-bag {"12": {"states": [0, 1], "state_files": {"0": ["0012_nickel-bag_0000.png"], "1": ["0012_nickel-bag_0001.png"]}, "layer_files": {"0": ["0012_nickel-bag_0000.png"], "1": ["0012_nickel-bag_0001.png"]}}}
+		break;
+	case SO_CURSOR_IMAGE:		// Set cursor image
+		{
+			int idx = pop();
+			int room, obj;
+			obj = popRoomAndObj(&room);
+			setCursorFromImg(obj, room, idx);
+		}
+		break;

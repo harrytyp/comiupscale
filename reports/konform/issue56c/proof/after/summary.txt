@@ -1,0 +1,29 @@
+loaded                 idx=00000_cur inv=0 room=14 cur=[F=87 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)]
+inv_open               idx=00047_cur inv=1 room=14 cur=[F=183 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)]
+F=180 F=180 JEV INVTICK: count=4 objs=100,283,336,343
+F=180 F=180 JEV INVPOS: obj=114 x=0 y=0
+F=180 F=180 JEV INVPOS: obj=118 x=280 y=180
+F=180 F=180 JEV INVPOS: obj=231 x=190 y=180
+F=180 F=180 JEV INVPOS: obj=120 x=100 y=180
+F=180 F=180 JEV INVPOS: obj=124 x=370 y=180
+CLICK obj=118 x=320 y=208 set=[F=207 CURSOR_SET img=118 room=3 idx=1 mouse=(320,208)]
+PICKUP_SET obj=118 set=[F=207 CURSOR_SET img=118 room=3 idx=1 mouse=(320,208)]
+pickup                 idx=00059_cur inv=1 room=14 cur=[F=207 CURSOR_ITEM obj=118 room=3 img=1 pos=(320,208)]
+dump1                  idx=00078_cur inv=1 room=14 cur=[F=245 CURSOR_ITEM obj=118 room=3 img=1 pos=(340,240)]
+dump2                  idx=00094_cur inv=1 room=14 cur=[F=277 CURSOR_ITEM obj=118 room=3 img=1 pos=(320,260)]
+dump3                  idx=00135_cur inv=1 room=14 cur=[F=359 CURSOR_ITEM obj=118 room=3 img=1 pos=(320,260)]
+F=354 CURSOR_SET img=118 room=3 idx=1 mouse=(320,260)
+F=355 CURSOR_SET img=118 room=3 idx=1 mouse=(320,260)
+F=356 CURSOR_SET img=118 room=3 idx=1 mouse=(320,260)
+F=357 CURSOR_SET img=118 room=3 idx=1 mouse=(320,260)
+F=358 CURSOR_SET img=118 room=3 idx=1 mouse=(320,260)
+F=359 CURSOR_SET img=118 room=3 idx=1 mouse=(320,260)
+F=356 CURSOR_ITEM obj=118 room=3 img=1 pos=(320,260)
+F=356 CURSOR_HD obj=118 mpos=(320,260) hotspot=(39,24) imgPos=(281,236) hdPos=(1124,944) sz=(320x224)
+F=357 CURSOR_ITEM obj=118 room=3 img=1 pos=(320,260)
+F=357 CURSOR_HD obj=118 mpos=(320,260) hotspot=(39,24) imgPos=(281,236) hdPos=(1124,944) sz=(320x224)
+F=358 CURSOR_ITEM obj=118 room=3 img=1 pos=(320,260)
+F=358 CURSOR_HD obj=118 mpos=(320,260) hotspot=(39,24) imgPos=(281,236) hdPos=(1124,944) sz=(320x224)
+F=359 CURSOR_ITEM obj=118 room=3 img=1 pos=(320,260)
+F=359 CURSOR_HD obj=118 mpos=(320,260) hotspot=(39,24) imgPos=(281,236) hdPos=(1124,944) sz=(320x224)
+frames=273

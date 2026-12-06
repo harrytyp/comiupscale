@@ -1,0 +1,28 @@
+loaded                 idx=00002_cur inv=0 room=14 cur=[F=87 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)]
+inv_open               idx=00050_cur inv=1 room=14 cur=[F=189 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)]
+F=180 F=180 JEV INVTICK: count=4 objs=100,283,336,343
+F=180 F=180 JEV INVPOS: obj=114 x=0 y=0
+F=180 F=180 JEV INVPOS: obj=118 x=280 y=180
+F=180 F=180 JEV INVPOS: obj=231 x=190 y=180
+F=180 F=180 JEV INVPOS: obj=120 x=100 y=180
+F=180 F=180 JEV INVPOS: obj=124 x=370 y=180
+CLICK obj=118 x=320 y=208 set=[F=213 CURSOR_SET img=118 room=3 idx=1 mouse=(320,208)]
+PICKUP_SET obj=118 set=[F=213 CURSOR_SET img=118 room=3 idx=1 mouse=(320,208)]
+pickup                 idx=00062_cur inv=1 room=14 cur=[F=199 CURSOR_ITEM obj=105 room=3 img=2 pos=(320,208)]
+dump1                  idx=00081_cur inv=1 room=14 cur=[F=199 CURSOR_ITEM obj=105 room=3 img=2 pos=(320,208)]
+dump2                  idx=00097_cur inv=1 room=14 cur=[F=199 CURSOR_ITEM obj=105 room=3 img=2 pos=(320,208)]
+F=278 CURSOR_SET img=118 room=3 idx=1 mouse=(320,260)
+F=279 CURSOR_SET img=118 room=3 idx=1 mouse=(320,260)
+F=280 CURSOR_SET img=118 room=3 idx=1 mouse=(320,260)
+F=281 CURSOR_SET img=118 room=3 idx=1 mouse=(320,260)
+F=282 CURSOR_SET img=118 room=3 idx=1 mouse=(320,260)
+F=283 CURSOR_SET img=118 room=3 idx=1 mouse=(320,260)
+F=203 CURSOR_HD obj=105 mpos=(320,208) hotspot=(34,25) imgPos=(286,183) hdPos=(1144,732) sz=(320x224)
+F=204 CURSOR_HD obj=105 mpos=(320,208) hotspot=(34,25) imgPos=(286,183) hdPos=(1144,732) sz=(320x224)
+F=205 CURSOR_HD obj=105 mpos=(320,208) hotspot=(34,25) imgPos=(286,183) hdPos=(1144,732) sz=(320x224)
+F=206 CURSOR_HD obj=105 mpos=(320,208) hotspot=(34,25) imgPos=(286,183) hdPos=(1144,732) sz=(320x224)
+F=207 CURSOR_HD obj=105 mpos=(320,208) hotspot=(34,25) imgPos=(286,183) hdPos=(1144,732) sz=(320x224)
+F=208 CURSOR_HD obj=105 mpos=(320,208) hotspot=(34,25) imgPos=(286,183) hdPos=(1144,732) sz=(320x224)
+F=209 CURSOR_HD obj=105 mpos=(320,208) hotspot=(34,25) imgPos=(286,183) hdPos=(1144,732) sz=(320x224)
+F=210 CURSOR_HD obj=105 mpos=(320,208) hotspot=(34,25) imgPos=(286,183) hdPos=(1144,732) sz=(320x224)
+frames=196
