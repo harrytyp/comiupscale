@@ -111,7 +111,7 @@ Rohbilder in `reports/konform/issue53/af/before/dumps/` bzw.
 
 `reports/sicht/54/` aus dem eigenen Lauf: `8bit.png`/`hd.png` = Raum 26 mit
 **offenem** Inventar (Frame 154), `8bit_zu.png`/`hd_zu.png` = gleicher Lauf
-geschlossen (Frame 118), `diff.png` = HD offen vs geschlossen (2x verstaerkt).
+geschlossen (Frame 118), `diff.png` = HD vs 8 Bit, beide offen (2x verstaerkt).
 Die 8-Bit-Bilder sind zur Anzeige auf 1280x960 skaliert. `meta.json` und
 `index.html` wurden erzeugt mit:
 
