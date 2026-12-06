@@ -39,6 +39,7 @@ lastentry(){ grep -a 'INVKEY exec entry' hd_state.log 2>/dev/null | tail -1; }
 field(){ echo "$1" | sed -n "s/.*$2=\([0-9-]*\).*/\1/p"; }
 maxframe(){ grep -a 'INVBOARD obj114' hd_state.log 2>/dev/null | tail -1 | sed -n 's/.*frame=\([0-9]*\).*/\1/p'; }
 lastidx(){ D=$(ls h*.ppm 2>/dev/null | sort | tail -1); [ -n "$D" ] && basename "$D" .ppm | sed 's/^h//' || echo ""; }
+lastinv(){ grep -a 'FRAMESTATE' hd_state.log 2>/dev/null | tail -1 | sed -n 's/.*inv=\([0-9]*\).*/\1/p'; }
 waitframes(){ # waitframes <ziel> <maxsek>
   local ziel=$1 sek=$2 t=$((SECONDS+$2))
   while [ $SECONDS -lt $t ]; do
@@ -67,6 +68,19 @@ while [ $SECONDS -lt $deadline ]; do
 done
 [ "$LOADED" = 1 ] || { echo "RESULT slot=$SLOT n/a load"; snap load_na; exit 3; }
 sleep 5
+# Slot 99 laedt mit bereits offenem Brett (vgl. 53m: baseline_open=1). Fuer die
+# Frage "oeffnet I?" erst schliessen, sonst misst man nur das Schliessen.
+BASEINV=$(lastinv)
+if [ "$BASEINV" = "1" ]; then
+  # 53m: baseline_open -> per Taste i schliessen, dann erst die Testtaste.
+  for ATT in 1 2 3 4; do
+    send "key i"; sleep 4
+    [ "$(lastinv)" = "0" ] && break
+  done
+  waitframes $(( $(maxframe) + 15 )) 30 >/dev/null || true
+  snap closed_before_test
+  sleep 2
+fi
 BF=$(maxframe); [ -z "$BF" ] && BF=0
 snap loaded "baseline_frame=$BF"
 
