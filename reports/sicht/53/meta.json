@@ -1,0 +1,32 @@
+{
+  "issue": 53,
+  "title": "Inventarbrett in HD: Items werden vom verzoegerten Brett uebermalt (Raum 22, Feld 51)",
+  "room": 22,
+  "stand": "2026-12-06, Lane B (Commit ee8da303, gemerged als c24a6d0b): Kandidatenfix zeichnet die Inventaritems nach dem verzoegerten HD-Brett erneut, damit sie wie im 8-Bit-Bild ueber dem Brett liegen. Messung Feld 51, je ein Lauf pro Zustand, Produktionspack unveraendert.",
+  "findings": [
+    "Vorher/Nachher selbst nachgerechnet aus den PPM-Dumps des Laufs (Code aus messung.txt, eigene Ausfuehrung): mittlere Differenz der vier Item-Kaesten untereinander HD vorher 9,19 (2,6 % Pixel), HD nachher 36,34 (39,3 %), 8 Bit 33,77 (37,0 %). Vorher lagen die HD-Kaesten auf Leer-Slot-Niveau, nachher auf 8-Bit-Niveau; Einzelwerte gegen den leeren Slot 21,9 / 40,1 / 26,5 / 16,0 (8 Bit 20,4 / 37,2 / 23,7 / 15,1).",
+    "Das 8-Bit-Bild ist zwischen beiden Laeufen pixelgleich: Vollbild-Differenz r00049 gegen r00044 = 0 Pixel (selbst nachgerechnet). Der Fix wirkt nur auf die HD-Ebene.",
+    "Kontrolle #37: der obere Brettbereich y=0..320 ist zwischen VORHER (h00049) und NACHHER (h00044) exakt 0 Differenzpunkte; ausserhalb der vier Item-Rechtecke bleiben 24 Punkte bei x=1237..1243, y=435..440 am rechten Rand. Das Brett deckt weiterhin das Raumbild, die Items liegen erst danach darueber.",
+    "Kontrolle #52: im Lauf ohne finalen Rechtsklick (nortclick) sind INVBOARD deferred, step2.6c, 2.6d und INV-BLAST vom Pre- bis zum Post-Dump je 0, inv=0 active=0. Der Literal-Lauf nur Laden plus Raum 22 ist auf diesem Spielstand kein geschlossener Zustand (beim Laden vis=98944 > need=75520, userPut=1), das ist im Befund offengelegt.",
+    "Sichtpaar: das Hauptpaar kommt aus dem Fix-Lauf selbst (Frame h00044/r00044, gleicher Frame, Raum 22, Brett offen, Korrelation 0,974) - sicht.sh kann beim Booten kein Inventar oeffnen. Das Boot-Paar von sicht.sh 53 22 (Korrelation 0,989, ohne offenes Brett) liegt unter boot/.",
+    "Grenzen: nur Feld 51, je ein Lauf pro Zustand, ein Bildpaar pro Zustand. Andere Felder, andere Raeume und andere Spielstaende sind nicht gemessen."
+  ],
+  "paare": [
+    {
+      "caption": "Raum 22 beim Laden (sicht.sh 53 22), ohne geoeffnetes Brett",
+      "8bit": "boot/8bit.png",
+      "hd": "boot/hd.png",
+      "diff": "boot/diff.png"
+    }
+  ],
+  "questions": [
+    {
+      "text": "Die Inventaritems liegen im HD-Bild jetzt ueber dem offenen Brett, gemessen auf 8-Bit-Niveau, ohne Aenderung am Brett selbst (#37) und ohne Aenderung im geschlossenen Zustand (#52). Wie soll ich mit #53 weitermachen?",
+      "options": [
+        "a) So lassen und #53 schliessen, sobald du es im normalen Spiel in einem zweiten Feld/Raum bestaetigt hast.",
+        "b) Erst weitere Felder und Raeume messen (anderer Spielstand), bevor #53 geschlossen wird - Fix bleibt derweil auf main.",
+        "c) Der Fix ist falsch herum: die Items sollen unter dem Brett verschwinden, dann nehme ich das erneute Zeichnen wieder heraus."
+      ]
+    }
+  ]
+}
