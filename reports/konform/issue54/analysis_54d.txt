@@ -1,0 +1,50 @@
+==============================================================================
+Raum 14  Objekt obj=383 fortbase-elaine-plaque pos=(512,376) sz=(48x40), Kamera sdX=262 sdTop=0
+pre idx=50 post idx=63, clean=hd_clean_room14.ppm xstart=340
+
+Flaeche                      mean_abs  pct>40
+HD   vor-vs-nach              79.26   99.80
+HD   nach-vs-Hintergrund      88.57  100.00
+HD   vor-vs-Hintergrund       11.78   14.37
+8bit vor-vs-nach              86.08   98.65
+8bit nach-vs-Hintergrund      84.59   98.65
+8bit vor-vs-Hintergrund        5.10   10.62
+
+HD   Rechteck 7680 px, Objektpixel vor-vs-Bg>40=1104, davon nach-vs-vor>40=1090, Objektpixel die nach noch Bg sind=0, Rechteck nach-vs-Bg>40=7680
+8bit Rechteck 1920 px, Objektpixel vor-vs-Bg>40=204, davon nach-vs-vor>40=204, Objektpixel die nach noch Bg sind=0, Rechteck nach-vs-Bg>40=1894
+
+Objektpixel in beiden Ebenen=204, davon nach-vor>40 in HD=204, in 8bit=204, in beiden=204
+
+Mittlere Kanalwerte Objekt-Rechteck (RGB):
+HD   vor  [ 94.3 134.4 115.4]
+HD   nach [113.6  58.4  19.7]
+HD   bg   [ 85.3 139.  135.3]
+8bit vor  [ 92.7 140.5 142.4]
+8bit nach [114.5  62.7  24.8]
+8bit bg   [ 86.7 138.8 134.7]
+
+==============================================================================
+Raum 22  Objekt obj=587 clring-a-keg-gone pos=(472,176) sz=(160x96), Kamera sdX=262 sdTop=0
+pre idx=87 post idx=102, clean=hd_clean_room22.ppm xstart=262
+
+Flaeche                      mean_abs  pct>40
+HD   vor-vs-nach              80.94   97.50
+HD   nach-vs-Hintergrund      89.79   99.43
+HD   vor-vs-Hintergrund       26.51   25.74
+8bit vor-vs-nach              78.35   97.06
+8bit nach-vs-Hintergrund      76.99   97.31
+8bit vor-vs-Hintergrund        4.23    3.76
+
+HD   Rechteck 61440 px, Objektpixel vor-vs-Bg>40=15812, davon nach-vs-vor>40=14552, Objektpixel die nach noch Bg sind=11, Rechteck nach-vs-Bg>40=61090
+8bit Rechteck 15360 px, Objektpixel vor-vs-Bg>40=578, davon nach-vs-vor>40=541, Objektpixel die nach noch Bg sind=0, Rechteck nach-vs-Bg>40=14947
+
+Objektpixel in beiden Ebenen=578, davon nach-vor>40 in HD=577, in 8bit=541, in beiden=541
+
+Mittlere Kanalwerte Objekt-Rechteck (RGB):
+HD   vor  [ 56.7 103.6 112.6]
+HD   nach [127.1  66.5  41.6]
+HD   bg   [ 47.7 120.8 142.7]
+8bit vor  [ 59.2 106.2 113. ]
+8bit nach [127.8  67.7  42.8]
+8bit bg   [ 51.9 103.8 110.6]
+
