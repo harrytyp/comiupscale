@@ -112,9 +112,13 @@ stecken in diesem einen Hintergrundbild. Belege: `room26_befund.txt`,
   sich aus diesen Zeilen nicht belegen.
 - Ob das Hintergrundbild `0026_bchclub.png` inhaltlich ein oder zwei Huetten
   enthalten soll, ist eine **Asset-/Inhaltsfrage**, keine Doppelzeichnung im
-  Zeichenweg; ohne Asset-Tausch (hier nicht erlaubt) nicht entscheidbar. Der
-  HD- und der 8-Bit-Lauf zeigen an der Huettenstelle denselben Hintergrund
-  (HD-vs-8-Bit-Differenz dort unauffaellig, `run_room26/dumps/`).
+  Zeichenweg; ohne Asset-Tausch (hier nicht erlaubt) nicht entscheidbar.
+- Die hellen Huettenflaechen rechts stimmen zwischen HD-Render und
+  8-Bit-Referenz ueberein (Summe |RGB|, `h00000` vs `r00000`):
+  rechts-oben mean 11.48, rechts-unten 10.44, global 16.51, dagegen
+  Guybrush-Bereich 38.91 und Tanning-Oil 26.13. Der HD-Weg fuegt dort also
+  nichts gegenueber der 8-Bit-Ebene hinzu (Nachrechnen:
+  `python3 reports/konform/issue47/y/raum26_regiondiff.py`).
 - Der 8-Bit-Pixelvergleich fuer Raum 26 liegt als `r*.ppm` vor (640x480,
   Kamerax=0); fuer Raum 22 war die Referenz wie in #47x beschnitten.
 
@@ -124,6 +128,7 @@ stecken in diesem einen Hintergrundbild. Belege: `room26_befund.txt`,
 - Zaehlung: `reports/konform/issue47/y/zaehlung_47y.txt`
 - Screenshot-Match: `reports/konform/issue47/y/screenshot_match.txt`
 - Raum-26-Trace-Zusammenfassung: `reports/konform/issue47/y/room26_befund.txt`
+- Regionsvergleich HD vs 8 Bit: `reports/konform/issue47/y/raum26_regiondiff.py`
 - Laufskripte: `reports/konform/issue47/y/run_room26.sh`,
   `run_room22.sh`, `run_dump.sh`
 - Melder-Belege (nicht committet): `.agent-runs/new47b/hd/hd_state.log`,

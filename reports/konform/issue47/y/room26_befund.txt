@@ -19,3 +19,12 @@ F=14 ROOM OBJ: oi=13 obj=678 fl=0 state=1 pos=(272,184) sz=(24x40) name=untoucha
 
 Raum-26-Hintergrund-Asset:
 0026_bchclub.png 2560 x 1920   bg_0026.png identisch: True
+
+HD-vs-8-Bit-Regionen (h00000 vs r00000, Summe |RGB|):
+Befehl: python3 reports/konform/issue47/y/raum26_regiondiff.py
+global mean 16.51
+rechts-oben (helle Flaeche 1)    mean= 11.48 max=177 pixels>60=135
+rechts-unten (helle Flaeche 2)   mean= 10.44 max=137 pixels>60=21
+mitte (helle Flaeche)            mean= 28.67 max=291 pixels>60=612
+Guybrush/Actor-Bereich           mean= 38.91 max=216 pixels>60=2585
+Tanning-Oil                      mean= 26.13 max=170 pixels>60=200
