@@ -1,0 +1,35 @@
+# Roh-Nachweis aus run/hd_state.log (nicht committet; .gitignore).
+# Log per run_52e3.sh erzeugbar; Auswertung per analyze_52e3.py.
+
+## 1) Taste i erreicht den Spielpfad (INVKEY input ... path=key)
+F=139 INVKEY input area=4 val=105 mode=1 script=32 room=14 path=key
+F=270 INVKEY input area=4 val=105 mode=1 script=32 room=14 path=key
+F=414 INVKEY input area=4 val=105 mode=1 script=32 room=14 path=key
+F=559 INVKEY input area=4 val=105 mode=1 script=32 room=14 path=key
+
+## 2) Objekt 114 in der 8-Bit-Blast-Queue (INVBOARD blast ... idx>=0), Fenster
+Fenster 139-269
+Fenster 414-558
+Beispiele:
+F=139 INVBOARD blast obj114 idx=0 count=6 room=14 frame=139
+F=140 INVBOARD blast obj114 idx=0 count=6 room=14 frame=140
+
+## 3) Pixel-Gate inventoryActive=1 fuer Objekt 114, Fenster
+14-138 (125 Frames)
+Beispiele:
+F=14 INVBOARD obj114 vis=261520 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=14 userPut=1 frame=14
+F=15 INVBOARD obj114 vis=261536 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=14 userPut=1 frame=15
+
+## 4) Brett-Zeilen und Inventar-Ticks
+INVBOARD overlay deferred=1: 0
+INV-BLAST obj=114:          0
+step2.6c inv-board:         0
+INVTICK count=:             28
+FRAMESTATE inv=1:           0
+
+## 5) Snapshots (run/counts.txt)
+nach_laden     room=14 inv=0 overlay=0 blast114=0 step26c=0 framestates=138 invticks=4
+offen          room=14 inv=0 overlay=0 blast114=0 step26c=0 framestates=750 invticks=24
+zu             room=14 inv=0 overlay=0 blast114=0 step26c=0 framestates=798 invticks=26
+inv_switch     room=14 inv=0 overlay=0 blast114=0 step26c=0 framestates=870 invticks=28
+ERGEBNIS fertig open_ok=0
