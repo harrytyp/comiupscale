@@ -126,8 +126,41 @@ und −26,40 / −25,27 gegen die Produktion.
 
 ## 5. Stichprobe (Schritt 4)
 
-Folgt im zweiten Commit (bester / mittlerer / schlechtester Frame der obigen
-Verteilung, maskenbewusster Upscale exakt nach BEFUND_51i).
+Drei Frames nach der Verteilung aus Abschnitt 3: **Cel 8** (bester, −4,81),
+**Cel 44** (Median, +41,80; Cel 0 waere gleich weit vom Median, hat aber nur
+55 SD-deckende Pixel, deshalb die grosse Cel 44) und **Cel 6** (schlechtester,
++151,10). Upscale exakt wie in BEFUND_51i:
+
+```
+COMI_MODELS_DIR=/opt/data/local/comi-hd-repo/models COMI_UPSCALE_DEVICE=cpu \
+OMP_NUM_THREADS=2 nice -n 10 /opt/data/local/comi-hd-repo/.venv-upscale/bin/python \
+  scripts/upscale_esrgan.py --input reports/konform/issue51m/sd/<sd.png> \
+  --output reports/konform/issue51m/work/up<cel>.png \
+  --manifest reports/konform/issue51m/work/manifest<cel>.json
+```
+
+Modell `RealESRGAN_x4plus_anime_6B` (CPU), Herkunft/Hash in den Manifesten.
+Der Kandidat uebernimmt RGB aus dem maskenbewussten Lauf und Alpha aus der
+Produktion (`build_sample.py`). `kandidat_luma` ist auf derselben SD-Flaeche
+gemessen wie `prod_luma`; zusaetzlich steht der Wert auf dem Produktions-Alpha.
+
+| Cel | Rolle | sd_luma | prod_luma (SD-Flaeche) | Kandidat (SD-Flaeche) | Kand − Prod | Kand − SD | Prod (eigenes Alpha) | Kandidat (eigenes Alpha) |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 8 | bester | 58,55 | 53,74 | **48,80** | −4,94 | −9,75 | 53,74 | 48,80 |
+| 44 | mittlerer | 108,73 | 150,53 | **107,93** | **−42,60** | −0,80 | 130,60 | 110,84 |
+| 6 | schlechtester | 41,58 | 192,68 | **40,44** | **−152,25** | −1,14 | 176,09 | 40,46 |
+
+**Ergebnis:** Der maskenbewusste Export schliesst die Differenz. Beim mittleren
+Frame sinkt die Aufhellung von +41,80 auf −0,80 Luma gegen die SD-Wahrheit, beim
+schlechtesten von +151,10 auf −1,14. Beim bereits unauffaelligen Cel 8 bleibt es
+bei −4,94 gegen die Produktion (Kandidat 9,75 unter SD); dieser Frame hat nur
+8 SD-Pixel, alle deckend, also keine Maske zum Auffuellen – der reine
+Upscale-Pfad ohne Maskenfarbe. Fuer Cel 44/6 liegt der Kandidat auf der
+SD-Flaeche innerhalb von 0,8–1,1 Luma am 8-Bit-Stand.
+
+`frames.csv` traegt fuer diese drei Zeilen die Spalten `kandidat_luma`,
+`kandidat_minus_prod` und `kandidat_minus_sd` nach; die uebrigen Zeilen bleiben
+leer. Kandidaten: `kandidat/LFLF_0013_AKOS_0063_aframe_{8,44,6}.png`.
 
 ## 6. Grenzen
 
