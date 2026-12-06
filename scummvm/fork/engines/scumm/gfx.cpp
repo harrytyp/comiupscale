@@ -5238,6 +5238,94 @@ int step2_fgPixels = 0;
 		}
 	}
 
+	// Issue #48b: Trace der tatsaechlich im fertigen Komposit gezeichneten
+	// Cursorflaeche. Nur mit HD_TRACE_CURSOR_RGB=1, sonst keine Wirkung.
+	// Zeigt Cursorobjekt, getState/hdPackState (die der HD-Zweig benutzt) und
+	// den von setCursorFromImg gemerkten Bildindex (_hdCursorImage) getrennt.
+	if (getenv("HD_TRACE_CURSOR_RGB") && _hdComposite.getPixels()) {
+		int traceObj = _hdCursorObject;
+		int traceState = traceObj > 0 ? getState(traceObj) : -1;
+		int tracePack = traceState >= 0 ? hdPackState(traceState) : -1;
+		int rx = 0, ry = 0, rw = 0, rh = 0;
+		bool hdAsset = false;
+		if (traceObj > 0 && _hdObjectManager) {
+			int objRoom = _hdObjectManager->findObjectRoom(traceObj);
+			const Graphics::Surface *s = objRoom >= 0
+				? _hdObjectManager->getObjectSurface(traceObj, objRoom, tracePack) : nullptr;
+			if (s) {
+				rx = (int)((int64)(_mouse.x - _cursor.hotspotX) * hdW / MAX(1, visW));
+				ry = (int)((int64)(_mouse.y - _cursor.hotspotY) * hdH / MAX(1, visH));
+				rw = s->w; rh = s->h; hdAsset = true;
+			}
+		}
+		if (!hdAsset) {
+			const byte *tpx = nullptr, *tmask = nullptr, *tpal = nullptr;
+			int tw = 0, th = 0, thsx = 0, thsy = 0, tkey = -1, tps = 0, tpc = 0, tbpp = 1;
+			if (CursorMan.getCursorData(&tpx, &tmask, &tpal, &tw, &th, &thsx, &thsy,
+			                            &tkey, &tps, &tpc, &tbpp) && tw > 0 && th > 0) {
+				rx = (_mouse.x - thsx) * (int)_hdScale;
+				ry = (_mouse.y - thsy) * (int)_hdScale;
+				rw = tw * (int)_hdScale; rh = th * (int)_hdScale;
+			}
+		}
+		// Eigene Cursorflaeche (CursorMan), so wie die Engine sie liefert:
+		// 1 Byte/Pixel = Palette (pal), >=4 Byte/Pixel = RGBA.
+		double csr = 0, csg = 0, csb = 0, csn = 0, csred = 0;
+		{
+			const byte *cpx = nullptr, *cmask = nullptr, *cpal = nullptr;
+			int cw = 0, ch2 = 0, chsx = 0, chsy = 0, ckey = -1, cps = 0, cpc = 0, cbpp = 1;
+			if (CursorMan.getCursorData(&cpx, &cmask, &cpal, &cw, &ch2, &chsx, &chsy,
+			                            &ckey, &cps, &cpc, &cbpp) && cpx) {
+				for (int y = 0; y < ch2; y++) {
+					for (int x = 0; x < cw; x++) {
+						int r = 0, g = 0, b = 0;
+						if (cbpp >= 4) {
+							uint32 p = ((const uint32 *)cpx)[y * cw + x];
+							r = p & 0xFF; g = (p >> 8) & 0xFF; b = (p >> 16) & 0xFF;
+						} else {
+							byte idx = cpx[y * cw + x];
+							if (cmask ? !cmask[y * cw + x] : (int)idx == ckey)
+								continue;
+							if (cpal) {
+								int ci = (idx - cps) * 3;
+								r = cpal[ci]; g = cpal[ci + 1]; b = cpal[ci + 2];
+							} else {
+								r = 255; g = 0; b = 255;
+							}
+						}
+						csr += r; csg += g; csb += b; csn++;
+						if (r > 150 && r * 2 > g * 3) csred++;
+					}
+				}
+			}
+		}
+		if (rw > 0 && rh > 0) {
+			int x0 = MAX(0, rx), y0 = MAX(0, ry);
+			int x1 = MIN((int)_hdComposite.w, rx + rw);
+			int y1 = MIN((int)_hdComposite.h, ry + rh);
+			uint64 sr = 0, sg = 0, sb = 0, sn = 0, sred = 0;
+			for (int y = y0; y < y1; y++) {
+				uint32 *row = (uint32 *)_hdComposite.getBasePtr(0, y);
+				for (int x = x0; x < x1; x++) {
+					uint32 p = row[x];
+					int r = p & 0xFF, g = (p >> 8) & 0xFF, b = (p >> 16) & 0xFF;
+					sr += r; sg += g; sb += b; sn++;
+					if (r > 150 && r * 2 > g * 3) sred++;
+				}
+			}
+			hdPrintf("CURSOR_TRACE obj=%d state=%d pack=%d img=%d hd=%d rect=(%d,%d,%dx%d) "
+			         "mpos=(%d,%d) n=%llu mean=(%.1f,%.1f,%.1f) red=%llu redPct=%.2f "
+			         "surfN=%.0f surfMean=(%.1f,%.1f,%.1f) surfRedPct=%.2f",
+			         traceObj, traceState, tracePack, _hdCursorImage, hdAsset ? 1 : 0,
+			         rx, ry, rw, rh, _mouse.x, _mouse.y, (unsigned long long)sn,
+			         sn ? (double)sr / sn : 0.0, sn ? (double)sg / sn : 0.0,
+			         sn ? (double)sb / sn : 0.0, (unsigned long long)sred,
+			         sn ? 100.0 * sred / sn : 0.0, csn,
+			         csn ? csr / csn : 0.0, csn ? csg / csn : 0.0, csn ? csb / csn : 0.0,
+			         csn ? 100.0 * csred / csn : 0.0);
+		}
+	}
+
 	// Step 3: Copy the entire HD composite to the system buffer
 	// Clamp to screen dimensions to avoid assertion failure on small displays
 	uint32 hdUpT0 = g_system->getMillis();
