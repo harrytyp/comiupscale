@@ -3,11 +3,14 @@
 # Aufruf:
 #   run_53u.sh            Hauptlauf (Raum 22, Feld 51, Rechtsklick oeffnet Brett)
 #   run_53u.sh closed     Kontrolle geschlossenes Inventar (nur Laden + room 22)
+#   run_53u.sh nortclick  Kontrolle: wie Hauptlauf, aber ohne finalen Rechtsklick
 set -u
 LANE=/opt/data/worktrees/comi-b
 BASE=$LANE/reports/konform/issue53/run_53u
 MODE=${1:-field}
-if [ "$MODE" = closed ]; then RUN=$BASE/closed; else RUN=$BASE; fi
+if [ "$MODE" = closed ]; then RUN=$BASE/closed
+elif [ "$MODE" = nortclick ]; then RUN=$BASE/nortclick
+else RUN=$BASE; fi
 BIN=$LANE/scummvm/fork/build-x11/scummvm
 INI=/opt/data/local/comi-hd-repo/release/linux/scummvm_video.ini
 FIFO=$RUN/jev_cmd.fifo
@@ -56,6 +59,16 @@ printf 'walk 380 420\n\n' >&9; sleep 6
 printf 'dump\n\n' >&9; sleep 2
 PRE=$(ls dumps/h*.ppm 2>/dev/null|tail -1); PRE_IDX=${PRE##*h}; PRE_IDX=${PRE_IDX%.ppm}
 echo "FIELD 51 pos=380,420 pre=$PRE_IDX inv=$(lastinv) active=$(lastact) room=$(lastroom) ego=$(grep -a 'JEV EGO' hd_state.log|tail -1|sed 's/.*JEV EGO: //')"
+if [ "$MODE" = nortclick ]; then
+  # Kontrolle #52: Inventar ist geschlossen, kein Rechtsklick. Es darf kein
+  # Brett-Overlay mehr gezeichnet werden.
+  sleep 5
+  printf 'dump\n\n' >&9; sleep 2
+  POST=$(ls dumps/h*.ppm 2>/dev/null|tail -1); POST_IDX=${POST##*h}; POST_IDX=${POST_IDX%.ppm}
+  printf 'nortclick pre=%s post=%s inv=%s active=%s room=%s\n' \
+    "$PRE_IDX" "$POST_IDX" "$(lastinv)" "$(lastact)" "$(lastroom)" | tee -a summary.txt
+  exit 0
+fi
 printf 'rclick 320 2\n\n' >&9; sleep 5
 printf 'dump\n\n' >&9; sleep 2
 POST=$(ls dumps/h*.ppm 2>/dev/null|tail -1); POST_IDX=${POST##*h}; POST_IDX=${POST_IDX%.ppm}
