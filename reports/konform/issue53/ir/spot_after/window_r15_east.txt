@@ -1,0 +1,1075 @@
+FRAMESTATE t=68341 mx=320 my=2 userPut=120 inv=0 verb=0x0
+F=489 INVKEY exec entry mks=16384 userPut=120 room=15 ver=8
+F=489 INVKEY input area=2 val=0 mode=2 script=32 room=15 path=mouseScene zone=0 x=320 y=2
+F=489 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=489 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=489 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=489 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=489
+F=489 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=489
+F=489 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=489 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=489 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=489 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=489 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=489 INVBOARD blast obj114 idx=0 count=5 room=15 frame=489
+F=489 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=489
+F=489 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=68620 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=490 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=490 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=490 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=490 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=490 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=490 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=490
+F=490 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=490
+F=490 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=490 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=490 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=490 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=490 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=490 INVBOARD blast obj114 idx=0 count=5 room=15 frame=490
+F=490 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=490
+F=490 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=68750 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=491 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=491 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=491 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=491 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=491 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=491 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=491
+F=491 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=491
+F=491 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=491 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=491 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=491 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=491 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=491 INVBOARD blast obj114 idx=0 count=5 room=15 frame=491
+F=491 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=491
+F=491 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=68859 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=492 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=492 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=492 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=492 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=492 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=492 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=492
+F=492 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=492
+F=492 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=492 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=492 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=492 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=492 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=492 INVBOARD blast obj114 idx=0 count=5 room=15 frame=492
+F=492 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=492
+F=492 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=69079 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=493 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=493 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=493 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=493 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=493 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=493 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=493
+F=493 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=493
+F=493 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=493 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=493 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=493 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=493 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=493 INVBOARD blast obj114 idx=0 count=5 room=15 frame=493
+F=493 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=493
+F=493 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=69203 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=494 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=494 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=494 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=494 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=494 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=494 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=494
+F=494 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=494
+F=494 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=494 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=494 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=494 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=494 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=494 INVBOARD blast obj114 idx=0 count=5 room=15 frame=494
+F=494 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=494
+F=494 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=69336 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=495 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=495 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=495 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=495 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=495 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=495 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=495
+F=495 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=495
+F=495 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=495 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=495 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=495 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=495 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=495 INVBOARD blast obj114 idx=0 count=5 room=15 frame=495
+F=495 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=495
+F=495 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=69560 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=496 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=496 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=496 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=496 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=496 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=496 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=496
+F=496 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=496
+F=496 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=496 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=496 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=496 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=496 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=496 INVBOARD blast obj114 idx=0 count=5 room=15 frame=496
+F=496 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=496
+F=496 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=69674 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=497 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=497 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=497 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=497 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=497 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=497 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=497
+F=497 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=497
+F=497 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=497 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=497 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=497 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=497 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=497 INVBOARD blast obj114 idx=0 count=5 room=15 frame=497
+F=497 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=497
+F=497 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=69785 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=498 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=498 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=498 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=498 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=498 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=498 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=498
+F=498 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=498
+F=498 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=498 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=498 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=498 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=498 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=498 INVBOARD blast obj114 idx=0 count=5 room=15 frame=498
+F=498 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=498
+F=498 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=70003 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=499 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=499 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=499 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=499 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=499 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=499 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=499
+F=499 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=499
+F=499 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=499 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=499 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=499 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=499 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=499 INVBOARD blast obj114 idx=0 count=5 room=15 frame=499
+F=499 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=499
+F=499 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=70109 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=500 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=500 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=500 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=500 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=500 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=500 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=500
+F=500 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=500
+F=500 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=500 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=500 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=500 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=500 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=500 INVBOARD blast obj114 idx=0 count=5 room=15 frame=500
+F=500 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=500
+F=500 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=70221 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=501 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=501 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=501 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=501 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=501 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=501 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=501
+F=501 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=501
+F=501 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=501 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=501 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=501 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=501 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=501 INVBOARD blast obj114 idx=0 count=5 room=15 frame=501
+F=501 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=501
+F=501 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=70435 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=502 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=502 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=502 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=502 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=502 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=502 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=502
+F=502 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=502
+F=502 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=502 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=502 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=502 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=502 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=502 INVBOARD blast obj114 idx=0 count=5 room=15 frame=502
+F=502 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=502
+F=502 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=70539 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=503 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=503 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=503 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=503 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=503 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=503 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=503
+F=503 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=503
+F=503 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=503 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=503 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=503 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=503 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=503 INVBOARD blast obj114 idx=0 count=5 room=15 frame=503
+F=503 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=503
+F=503 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=70647 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=504 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=504 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=504 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=504 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=504 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=504 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=504
+F=504 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=504
+F=504 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=504 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=504 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=504 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=504 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=504 INVBOARD blast obj114 idx=0 count=5 room=15 frame=504
+F=504 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=504
+F=504 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=70866 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=505 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=505 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=505 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=505 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=505 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=505 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=505
+F=505 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=505
+F=505 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=505 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=505 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=505 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=505 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=505 INVBOARD blast obj114 idx=0 count=5 room=15 frame=505
+F=505 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=505
+F=505 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=70967 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=506 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=506 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=506 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=506 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=506 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=506 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=506
+F=506 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=506
+F=506 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=506 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=506 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=506 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=506 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=506 INVBOARD blast obj114 idx=0 count=5 room=15 frame=506
+F=506 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=506
+F=506 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=71074 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=507 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=507 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=507 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=507 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=507 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=507 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=507
+F=507 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=507
+F=507 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=507 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=507 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=507 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=507 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=507 INVBOARD blast obj114 idx=0 count=5 room=15 frame=507
+F=507 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=507
+F=507 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=71286 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=508 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=508 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=508 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=508 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=508 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=508 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=508
+F=508 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=508
+F=508 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=508 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=508 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=508 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=508 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=508 INVBOARD blast obj114 idx=0 count=5 room=15 frame=508
+F=508 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=508
+F=508 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=71392 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=509 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=509 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=509 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=509 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=509 hdperf: hintergrund 2 ms im Schnitt, max 5 ms (30 Bilder)
+F=509 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=509 hdperf: vordergrund 0 ms im Schnitt, max 0 ms, 0 Vordergrundpixel (30 Bilder)
+F=509 hdperf: vorstufe 0 ms, maskenaufbau 0 ms, zwischenschritt 0 ms (30 Bilder)
+F=509 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=509
+F=509 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=509
+F=509 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=509 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=509 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=509 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=509 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=509 INVBOARD blast obj114 idx=0 count=5 room=15 frame=509
+F=509 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=509
+F=509 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+F=509 hdperf: objekte+kostueme+schrift 33 ms im Schnitt, max 57 ms (30 Bilder)
+F=509 hdperf: kostuemzugriffe treffer=3594 dekode=33 (seit Start)
+F=509 hdperf: celdekode je Cel laden=6.8 (png=5.1 konv=0.3 franse=0.9) loecher=1.6 kopie=0.6 dest=0.5 prune=0.0 ms, 0.20 MPix je Cel, 25.02 ms/MPix Dekode
+F=509 hdperf: step2.5 objekte 5 ms, step2.6 kostueme 3 ms (30 Bilder)
+F=509 hdperf: uebergabe an die grafik 2 ms im Schnitt, max 6 ms (30 Bilder)
+FRAMESTATE t=71498 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=510 FRAME-TIMING: avg=80ms max=204ms FPS=12.5 (30 frames)
+F=510 F=510 JEV EGO: actor=1 x=1100 y=400 room=15
+F=510 F=510 JEV INVTICK: count=4 objs=100,283,336,343
+F=510 F=510 JEV INVPOS: obj=114 x=0 y=0
+F=510 F=510 JEV INVPOS: obj=118 x=280 y=180
+F=510 F=510 JEV INVPOS: obj=231 x=190 y=180
+F=510 F=510 JEV INVPOS: obj=120 x=100 y=180
+F=510 F=510 JEV INVPOS: obj=124 x=370 y=180
+F=510 F=510 JEV INPUT: userPut=120 cutsceneDepth=0 leftBtn=0
+F=510 hdperf: vorladung 5 ms im Schnitt, max 55 ms (30 Bilder)
+F=510 hdperf: komposition gesamt 86 ms im Schnitt, max 205 ms (30 Bilder)
+F=510 hdperf: bildzeit 148 ms im Schnitt, max 306 ms (30 Runden, 6.7 FPS, davon warten 50 ms, scummLoop 97 ms)
+F=510 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=510 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=510 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=510 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=510 room=15 hdRoom=15 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=510 hdgeom: scale=4 camX=3120 camY=0 bg=8384x1920 room=2096x480 comp=2560x1920 xstart=780 vs=640x480 pitch=648
+F=510 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=510 step2 invArea: fg=0/0 (0.0%) hdRoom=15 curRoom=15 cleanValid=1 verbDraw=0
+F=510 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=510
+F=510 step2.5 objects: loaded=9 skipped=0 culled=7 randdeckend=0 randhalb=0
+F=510 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=510
+F=510 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=510 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=510 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=510 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=510 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=510 INVBOARD blast obj114 idx=0 count=5 room=15 frame=510
+F=510 BLAST_DUMP[0] obj=114 mode=0 pos=(0,0) img=1
+F=510 BLAST_DUMP[1] obj=120 mode=0 pos=(100,180) img=1
+F=510 BLAST_DUMP[2] obj=231 mode=0 pos=(190,180) img=1
+F=510 BLAST_DUMP[3] obj=118 mode=0 pos=(280,180) img=1
+F=510 BLAST_DUMP[4] obj=124 mode=0 pos=(370,180) img=1
+F=510 step2.5b blast-inventory: loaded=5 skipped=0
+F=510 costume HIT: actor=1 costume=0002 cel=52 pos=(1252,760) surf=160x248 sort=400 scl=209,209 blit=131x203
+F=510 costume HIT: actor=1 costume=0002 cel=31 pos=(1164,960) surf=328x848 sort=400 scl=209,209 blit=268x695
+F=510 step2.6 costumes: loaded=2 skipped=75 (noCostume=75 noCel=0 noHdCostume=0 loadFail=0) maskiert=16721 saum=0 randdeckend=0 randhalb=10593 px=142762 rest8=0 schatten=0
+F=510 hdperf: kostuempfad je Eintrag laden=29 vorbereiten=16 punkte=1455 rest8=24 us
+F=510 hdperf: kostuempfad 1825 Eintraege, 131633933 Punkte, 553239 Zeilen, rest8-Flaeche=-27041782, gesamt 2784 ms, dies Bild Treffer 7 Dekodes 0
+F=510 step2.6b ui-overlay: pixels=0 (optimized: 8-bit scan) zeit 0 ms im Schnitt, max 0 ms (30 Bilder)
+F=510 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=510
+F=510 step2.6c inv-board: deferred=1 pos=(0,0) surf=2560x1888 drawn=4137910
+F=510 step2.6d inv-items-over-board: items=4 drawn=93583
+F=510 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=71761 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=511 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=511 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=511 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=511 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=511 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=511 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=511
+F=511 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=511
+F=511 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=511 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=511 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=511 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=511 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=511 INVBOARD blast obj114 idx=0 count=5 room=15 frame=511
+F=511 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=511
+F=511 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=71864 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=512 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=512 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=512 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=512 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=512 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=512 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=512
+F=512 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=512
+F=512 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=512 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=512 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=512 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=512 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=512 INVBOARD blast obj114 idx=0 count=5 room=15 frame=512
+F=512 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=512
+F=512 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=71971 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=513 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=513 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=513 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=513 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=513 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=513 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=513
+F=513 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=513
+F=513 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=513 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=513 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=513 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=513 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=513 INVBOARD blast obj114 idx=0 count=5 room=15 frame=513
+F=513 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=513
+F=513 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=72196 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=514 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=514 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=514 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=514 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=514 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=514 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=514
+F=514 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=514
+F=514 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=514 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=514 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=514 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=514 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=514 INVBOARD blast obj114 idx=0 count=5 room=15 frame=514
+F=514 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=514
+F=514 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=72398 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=515 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=515 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=515 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=515 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=515 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=515 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=515
+F=515 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=515
+F=515 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=515 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=515 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=515 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=515 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=515 INVBOARD blast obj114 idx=0 count=5 room=15 frame=515
+F=515 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=515
+F=515 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=72504 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=516 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=516 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=516 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=516 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=516 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=516 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=516
+F=516 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=516
+F=516 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=516 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=516 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=516 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=516 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=516 INVBOARD blast obj114 idx=0 count=5 room=15 frame=516
+F=516 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=516
+F=516 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=72738 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=517 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=517 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=517 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=517 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=517 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=517 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=517
+F=517 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=517
+F=517 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=517 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=517 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=517 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=517 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=517 INVBOARD blast obj114 idx=0 count=5 room=15 frame=517
+F=517 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=517
+F=517 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=72855 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=518 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=518 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=518 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=518 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=518 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=518 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=518
+F=518 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=518
+F=518 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=518 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=518 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=518 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=518 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=518 INVBOARD blast obj114 idx=0 count=5 room=15 frame=518
+F=518 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=518
+F=518 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=72962 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=519 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=519 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=519 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=519 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=519 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=519 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=519
+F=519 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=519
+F=519 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=519 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=519 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=519 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=519 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=519 INVBOARD blast obj114 idx=0 count=5 room=15 frame=519
+F=519 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=519
+F=519 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=73173 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=520 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=520 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=520 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=520 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=520 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=520 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=520
+F=520 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=520
+F=520 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=520 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=520 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=520 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=520 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=520 INVBOARD blast obj114 idx=0 count=5 room=15 frame=520
+F=520 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=520
+F=520 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=73277 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=521 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=521 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=521 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=521 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=521 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=521 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=521
+F=521 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=521
+F=521 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=521 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=521 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=521 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=521 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=521 INVBOARD blast obj114 idx=0 count=5 room=15 frame=521
+F=521 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=521
+F=521 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=73383 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=522 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=522 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=522 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=522 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=522 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=522 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=522
+F=522 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=522
+F=522 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=522 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=522 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=522 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=522 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=522 INVBOARD blast obj114 idx=0 count=5 room=15 frame=522
+F=522 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=522
+F=522 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=73601 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=523 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=523 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=523 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=523 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=523 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=523 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=523
+F=523 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=523
+F=523 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=523 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=523 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=523 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=523 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=523 INVBOARD blast obj114 idx=0 count=5 room=15 frame=523
+F=523 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=523
+F=523 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=73710 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=524 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=524 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=524 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=524 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=524 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=524 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=524
+F=524 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=524
+F=524 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=524 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=524 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=524 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=524 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=524 INVBOARD blast obj114 idx=0 count=5 room=15 frame=524
+F=524 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=524
+F=524 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=73816 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=525 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=525 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=525 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=525 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=525 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=525 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=525
+F=525 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=525
+F=525 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=525 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=525 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=525 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=525 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=525 INVBOARD blast obj114 idx=0 count=5 room=15 frame=525
+F=525 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=525
+F=525 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=74031 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=526 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=526 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=526 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=526 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=526 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=526 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=526
+F=526 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=526
+F=526 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=526 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=526 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=526 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=526 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=526 INVBOARD blast obj114 idx=0 count=5 room=15 frame=526
+F=526 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=526
+F=526 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=74137 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=527 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=527 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=527 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=527 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=527 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=527 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=527
+F=527 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=527
+F=527 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=527 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=527 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=527 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=527 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=527 INVBOARD blast obj114 idx=0 count=5 room=15 frame=527
+F=527 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=527
+F=527 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=74240 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=528 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=528 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=528 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=528 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=528 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=528 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=528
+F=528 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=528
+F=528 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=528 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=528 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=528 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=528 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=528 INVBOARD blast obj114 idx=0 count=5 room=15 frame=528
+F=528 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=528
+F=528 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=74483 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=529 JEV OBJSTATE: obj=116 name=decrement-inventory-arrow pos=(0,0) sz=(80x40) where=4 untouch=1
+F=529 JEV OBJSTATE: obj=115 name=increment-inventory-arrow pos=(0,0) sz=(80x40) where=4 untouch=1
+F=529 JEV OBJSTATE: obj=114 name=inventory-bg-object pos=(0,0) sz=(640x472) where=4 untouch=1
+F=529 JEV OBJSTATE: obj=105 name=system-cursor-icon pos=(0,0) sz=(80x56) where=4 untouch=1
+F=529 JEV OBJSTATE: obj=188 name=dialog-decrement-icon pos=(0,0) sz=(32x40) where=4 untouch=1
+F=529 JEV OBJSTATE: obj=189 name=dialog-increment-icon pos=(0,0) sz=(32x32) where=4 untouch=1
+F=529 JEV OBJSTATE: obj=436 name=flower-on-ground pos=(888,232) sz=(32x40) where=1 untouch=1
+F=529 JEV OBJSTATE: obj=435 name=town-ipecac-plaque pos=(960,264) sz=(24x32) where=1 untouch=0
+F=529 JEV OBJSTATE: obj=408 name=town-ipecac-flower pos=(888,168) sz=(32x24) where=1 untouch=0
+F=529 JEV OBJSTATE: obj=433 name= pos=(952,200) sz=(48x40) where=1 untouch=0
+F=529 JEV OBJSTATE: obj=407 name=town-undergrowth pos=(888,160) sz=(88x120) where=1 untouch=1
+F=529 JEV OBJSTATE: obj=434 name=town-bush-plaque pos=(872,288) sz=(24x32) where=1 untouch=0
+F=529 JEV OBJSTATE: obj=432 name= pos=(840,168) sz=(64x40) where=1 untouch=0
+F=529 JEV OBJSTATE: obj=431 name=town-nature-trail-sign pos=(848,240) sz=(40x32) where=1 untouch=0
+F=529 JEV OBJSTATE: obj=430 name=town-warning-sign pos=(832,208) sz=(56x40) where=1 untouch=0
+F=529 JEV OBJSTATE: obj=406 name= pos=(872,136) sz=(104x160) where=1 untouch=1
+F=529 JEV OBJSTATE: obj=399 name= pos=(1232,360) sz=(72x40) where=1 untouch=0
+F=529 JEV OBJSTATE: obj=397 name=town-chicken-int-door pos=(1288,168) sz=(48x144) where=1 untouch=0
+F=529 JEV OBJSTATE: obj=409 name= pos=(712,240) sz=(96x72) where=1 untouch=0
+F=529 JEV OBJSTATE: obj=410 name=town-pitcher-object pos=(504,232) sz=(40x40) where=1 untouch=1
+F=529 JEV OBJSTATE: obj=411 name= pos=(0,72) sz=(16x16) where=1 untouch=1
+F=529 JEV OBJSTATE: obj=412 name=bottomless-mug-object pos=(528,232) sz=(32x40) where=1 untouch=0
+F=529 JEV OBJSTATE: obj=413 name= pos=(520,168) sz=(72x88) where=1 untouch=0
+F=529 JEV OBJSTATE: obj=414 name=replacement-mug-object pos=(528,232) sz=(32x40) where=1 untouch=1
+F=529 JEV OBJSTATE: obj=415 name= pos=(1856,104) sz=(56x96) where=1 untouch=0
+F=529 JEV OBJSTATE: obj=416 name= pos=(0,0) sz=(208x296) where=1 untouch=0
+F=529 JEV OBJSTATE: obj=417 name= pos=(2024,0) sz=(80x480) where=1 untouch=0
+F=529 JEV OBJSTATE: obj=418 name= pos=(1032,160) sz=(56x128) where=1 untouch=0
+F=529 JEV OBJSTATE: obj=419 name=town-door-1a pos=(1000,152) sz=(32x152) where=1 untouch=0
+F=529 JEV OBJSTATE: obj=420 name=town-door-1b pos=(1824,168) sz=(24x32) where=1 untouch=0
+F=529 JEV OBJSTATE: obj=421 name= pos=(1728,32) sz=(32x40) where=1 untouch=0
+F=529 JEV OBJSTATE: obj=422 name= pos=(944,352) sz=(272x128) where=1 untouch=0
+F=529 JEV OBJSTATE: obj=423 name= pos=(456,64) sz=(144x88) where=1 untouch=0
+F=529 JEV OBJSTATE: obj=424 name= pos=(416,232) sz=(64x32) where=1 untouch=0
+F=529 JEV OBJSTATE: obj=425 name= pos=(616,200) sz=(48x48) where=1 untouch=0
+F=529 JEV OBJSTATE: obj=426 name= pos=(1952,224) sz=(80x32) where=1 untouch=0
+F=529 JEV OBJSTATE: obj=427 name= pos=(1224,160) sz=(40x200) where=1 untouch=0
+F=529 JEV OBJSTATE: obj=428 name= pos=(1752,184) sz=(32x56) where=1 untouch=0
+F=529 JEV OBJSTATE: obj=429 name= pos=(1480,32) sz=(88x80) where=1 untouch=0
+F=529 JEV OBJSTATE: obj=405 name= pos=(1712,120) sz=(64x40) where=1 untouch=0
+F=529 JEV OBJSTATE: obj=404 name=town-contract pos=(1728,176) sz=(32x24) where=1 untouch=1
+F=529 JEV OBJSTATE: obj=403 name= pos=(1720,168) sz=(48x32) where=1 untouch=0
+F=529 JEV OBJSTATE: obj=398 name= pos=(0,144) sz=(8x8) where=1 untouch=1
+F=529 JEV OBJSTATE: obj=402 name=town-offstage-door pos=(1648,184) sz=(24x32) where=1 untouch=0
+F=529 JEV OBJSTATE: obj=401 name=town-barber-int-door pos=(1976,280) sz=(24x40) where=1 untouch=0
+F=529 JEV OBJSTATE: obj=400 name=town-flyer pos=(1168,240) sz=(48x72) where=1 untouch=0
+F=529 JEV OBJSTATE: obj=437 name= pos=(896,192) sz=(56x72) where=1 untouch=0
+F=529 JEV OBJSTATE: obj=438 name=chicken-door-anim-object pos=(1288,160) sz=(120x176) where=1 untouch=1
+F=529 JEV OBJSTATE: obj=439 name=town-leaves-object pos=(888,216) sz=(64x72) where=1 untouch=1
+F=529 JEV OBJSTATE: obj=120 name=two-balloons-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=529 JEV OBJSTATE: obj=231 name=pirate-literature-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=529 JEV OBJSTATE: obj=118 name=skeleton-arm-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=529 JEV OBJSTATE: obj=124 name=nickel-bag-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=529 JEV EGO: actor=1 x=1100 y=400 room=15
+F=529 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=529 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=529 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=529 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=529 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=529 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=529
+F=529 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=529
+F=529 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=529 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=529 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=529 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=529 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=529 INVBOARD blast obj114 idx=0 count=5 room=15 frame=529
+F=529 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=529
+F=529 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=74589 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=530 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=530 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=530 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=530 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=530 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=530 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=530
+F=530 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=530
+F=530 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=530 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=530 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=530 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=530 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=530 INVBOARD blast obj114 idx=0 count=5 room=15 frame=530
+F=530 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=530
+F=530 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=74700 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=531 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=531 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=531 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=531 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=531 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=531 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=531
+F=531 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=531
+F=531 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=531 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=531 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=531 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=531 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=531 INVBOARD blast obj114 idx=0 count=5 room=15 frame=531
+F=531 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=531
+F=531 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=74913 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=532 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=532 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=532 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=532 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=532 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=532 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=532
+F=532 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=532
+F=532 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=532 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=532 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=532 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=532 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=532 INVBOARD blast obj114 idx=0 count=5 room=15 frame=532
+F=532 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=532
+F=532 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=75021 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=533 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=533 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=533 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=533 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=533 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=533 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=533
+F=533 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=533
+F=533 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=533 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=533 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=533 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=533 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=533 INVBOARD blast obj114 idx=0 count=5 room=15 frame=533
+F=533 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=533
+F=533 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=75128 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=534 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=534 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=534 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=534 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=534 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=534 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=534
+F=534 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=534
+F=534 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=534 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=534 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=534 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=534 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=534 INVBOARD blast obj114 idx=0 count=5 room=15 frame=534
+F=534 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=534
+F=534 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=75402 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=535 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=535 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=535 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=535 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=535 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=535 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=535
+F=535 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=535
+F=535 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=535 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=535 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=535 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=535 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=535 INVBOARD blast obj114 idx=0 count=5 room=15 frame=535
+F=535 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=535
+F=535 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=75515 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=536 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=536 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=536 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=536 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=536 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=536 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=536
+F=536 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=536
+F=536 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=536 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=536 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=536 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=536 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=536 INVBOARD blast obj114 idx=0 count=5 room=15 frame=536
+F=536 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=536
+F=536 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=75623 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=537 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=537 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=537 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=537 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=537 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=537 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=537
+F=537 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=537
+F=537 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=537 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=537 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=537 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=537 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=537 INVBOARD blast obj114 idx=0 count=5 room=15 frame=537
+F=537 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=537
+F=537 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=75856 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=538 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=538 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=538 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=538 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=538 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=538 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=538
+F=538 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=538
+F=538 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=538 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=538 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=538 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=538 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=538 INVBOARD blast obj114 idx=0 count=5 room=15 frame=538
+F=538 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=538
+F=538 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=75989 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=539 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=539 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=539 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=539 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=539 hdperf: hintergrund 2 ms im Schnitt, max 7 ms (30 Bilder)
+F=539 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=539 hdperf: vordergrund 0 ms im Schnitt, max 0 ms, 0 Vordergrundpixel (30 Bilder)
+F=539 hdperf: vorstufe 0 ms, maskenaufbau 1 ms, zwischenschritt 0 ms (30 Bilder)
+F=539 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=539
+F=539 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=539
+F=539 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=539 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=539 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=539 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=539 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=539 INVBOARD blast obj114 idx=0 count=5 room=15 frame=539
+F=539 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=539
+F=539 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+F=539 hdperf: objekte+kostueme+schrift 45 ms im Schnitt, max 78 ms (30 Bilder)
+F=539 hdperf: kostuemzugriffe treffer=3804 dekode=33 (seit Start)
+F=539 hdperf: celdekode je Cel laden=6.8 (png=5.1 konv=0.3 franse=0.9) loecher=1.6 kopie=0.6 dest=0.5 prune=0.0 ms, 0.20 MPix je Cel, 25.02 ms/MPix Dekode
+F=539 hdperf: step2.5 objekte 5 ms, step2.6 kostueme 2 ms (30 Bilder)
+F=539 hdperf: uebergabe an die grafik 1 ms im Schnitt, max 2 ms (30 Bilder)
+FRAMESTATE t=76096 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=540 FRAME-TIMING: avg=91ms max=211ms FPS=11.0 (30 frames)
+F=540 F=540 JEV EGO: actor=1 x=1100 y=400 room=15
+F=540 F=540 JEV INVTICK: count=4 objs=100,283,336,343
+F=540 F=540 JEV INVPOS: obj=114 x=0 y=0
+F=540 F=540 JEV INVPOS: obj=118 x=280 y=180
+F=540 F=540 JEV INVPOS: obj=231 x=190 y=180
+F=540 F=540 JEV INVPOS: obj=120 x=100 y=180
+F=540 F=540 JEV INVPOS: obj=124 x=370 y=180
+F=540 F=540 JEV INPUT: userPut=120 cutsceneDepth=0 leftBtn=0
+F=540 hdperf: vorladung 0 ms im Schnitt, max 0 ms (30 Bilder)
+F=540 hdperf: komposition gesamt 91 ms im Schnitt, max 211 ms (30 Bilder)
+F=540 hdperf: bildzeit 153 ms im Schnitt, max 269 ms (30 Runden, 6.5 FPS, davon warten 47 ms, scummLoop 105 ms)
+F=540 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=540 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=540 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=540 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=540 room=15 hdRoom=15 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=540 hdgeom: scale=4 camX=3120 camY=0 bg=8384x1920 room=2096x480 comp=2560x1920 xstart=780 vs=640x480 pitch=648
+F=540 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=540 step2 invArea: fg=0/0 (0.0%) hdRoom=15 curRoom=15 cleanValid=1 verbDraw=0
+F=540 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=540
+F=540 step2.5 objects: loaded=9 skipped=0 culled=7 randdeckend=0 randhalb=0
+F=540 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=540
+F=540 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=540 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=540 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=540 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=540 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=540 INVBOARD blast obj114 idx=0 count=5 room=15 frame=540
+F=540 BLAST_DUMP[0] obj=114 mode=0 pos=(0,0) img=1
+F=540 BLAST_DUMP[1] obj=120 mode=0 pos=(100,180) img=1
+F=540 BLAST_DUMP[2] obj=231 mode=0 pos=(190,180) img=1
+F=540 BLAST_DUMP[3] obj=118 mode=0 pos=(280,180) img=1
+F=540 BLAST_DUMP[4] obj=124 mode=0 pos=(370,180) img=1
+F=540 step2.5b blast-inventory: loaded=5 skipped=0
+F=540 costume HIT: actor=1 costume=0002 cel=52 pos=(1252,760) surf=160x248 sort=400 scl=209,209 blit=131x203
+F=540 costume HIT: actor=1 costume=0002 cel=31 pos=(1164,960) surf=328x848 sort=400 scl=209,209 blit=268x695
+F=540 step2.6 costumes: loaded=2 skipped=75 (noCostume=75 noCel=0 noHdCostume=0 loadFail=0) maskiert=16721 saum=0 randdeckend=0 randhalb=10593 px=142762 rest8=0 schatten=0
+F=540 hdperf: kostuempfad je Eintrag laden=28 vorbereiten=15 punkte=1450 rest8=24 us
+F=540 hdperf: kostuempfad 1885 Eintraege, 135916793 Punkte, 580179 Zeilen, rest8-Flaeche=-29039692, gesamt 2864 ms, dies Bild Treffer 7 Dekodes 0
+F=540 step2.6b ui-overlay: pixels=0 (optimized: 8-bit scan) zeit 0 ms im Schnitt, max 0 ms (30 Bilder)
+F=540 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=540
+F=540 step2.6c inv-board: deferred=1 pos=(0,0) surf=2560x1888 drawn=4137910
+F=540 step2.6d inv-items-over-board: items=4 drawn=93583
+F=540 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=76339 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=541 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=541 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=541 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=541 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=541 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=541 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=541
+F=541 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=541
+F=541 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=541 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=541 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=541 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=541 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=541 INVBOARD blast obj114 idx=0 count=5 room=15 frame=541
+F=541 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=541
+F=541 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=76458 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=542 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=542 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=542 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=542 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=542 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=542 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=542
+F=542 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=542
+F=542 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=542 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=542 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=542 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=542 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=542 INVBOARD blast obj114 idx=0 count=5 room=15 frame=542
+F=542 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=542
+F=542 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=76563 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=543 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=543 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=543 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=543 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=543 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=543 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=543
+F=543 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=543
+F=543 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=543 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=543 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=543 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=543 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=543 INVBOARD blast obj114 idx=0 count=5 room=15 frame=543
+F=543 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=543
+F=543 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=76785 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=544 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=544 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=544 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=544 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=544 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=544 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=544
+F=544 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=544
+F=544 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=544 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=544 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=544 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=544 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=544 INVBOARD blast obj114 idx=0 count=5 room=15 frame=544
+F=544 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=544
+F=544 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=76888 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=545 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=545 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=545 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=545 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=545 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=545 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=545
+F=545 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=545
+F=545 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=545 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=545 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=545 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=545 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=545 INVBOARD blast obj114 idx=0 count=5 room=15 frame=545
+F=545 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=545
+F=545 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=76995 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=546 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=546 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=546 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=546 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=546 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=546 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=546
+F=546 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=546
+F=546 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=546 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=546 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=546 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=546 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=546 INVBOARD blast obj114 idx=0 count=5 room=15 frame=546
+F=546 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=546
+F=546 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=77220 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=547 INVKEY exec entry mks=0 userPut=120 room=15 ver=8
+F=547 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=15
+F=547 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=547 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=547 step2info: useClean=1 cleanValid=1 hdRoom=15 curRoom=15 xstart=780 vorlageAusschnitt=780 userPut=120
+F=547 INVBOARD obj114 vis=0 sw=0 sh=472 need=0 invActive=0 invOpen=0 room=15 userPut=120 frame=547
+F=547 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=547
+F=547 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=547 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=547 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=547 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=547 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=547 INVBOARD blast obj114 idx=0 count=5 room=15 frame=547
+F=547 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=15 frame=547
+F=547 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=77353 mx=320 my=2 userPut=120 inv=1 verb=0x0
