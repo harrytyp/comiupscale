@@ -1,0 +1,30 @@
+Issue #47y – Raum-26-Messung zu comi.s16 (Melder-Savegame)
+Erzeugt aus run_room26/hd_state.log (HD_TRACE_DRAW=1, HD_TRACE_ACTORS=1, HD_LOAD_SLOT=16).
+
+Raumwechsel:
+F=0 ROOM CHANGE: entering room 87, 200 objects:
+F=14 ROOM CHANGE: entering room 26, 200 objects:
+
+Gezeichnete HD-Kostueme (Anzahl Zeilen / Akteur-Kostuem):
+    152 actor=1 costume=0002
+    121 actor=2 costume=0154
+
+Gezeichnete HD-Raumobjekte:
+     76 obj=669
+     76 obj=678
+
+Objekte 669/678 (beide an derselben Stelle, gleiche Groesse):
+F=14 ROOM OBJ: oi=12 obj=669 fl=0 state=1 pos=(272,184) sz=(24x40) name=tanning-oil-object
+F=14 ROOM OBJ: oi=13 obj=678 fl=0 state=1 pos=(272,184) sz=(24x40) name=untouchable-tanning-oil-object
+
+Raum-26-Hintergrund-Asset:
+0026_bchclub.png 2560 x 1920   bg_0026.png identisch: True
+
+HD-vs-8-Bit-Regionen (h00000 vs r00000, Summe |RGB|):
+Befehl: python3 reports/konform/issue47/y/raum26_regiondiff.py
+global mean 16.51
+rechts-oben (helle Flaeche 1)    mean= 11.48 max=177 pixels>60=135
+rechts-unten (helle Flaeche 2)   mean= 10.44 max=137 pixels>60=21
+mitte (helle Flaeche)            mean= 28.67 max=291 pixels>60=612
+Guybrush/Actor-Bereich           mean= 38.91 max=216 pixels>60=2585
+Tanning-Oil                      mean= 26.13 max=170 pixels>60=200
