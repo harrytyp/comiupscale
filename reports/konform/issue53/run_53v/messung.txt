@@ -1,0 +1,44 @@
+Issue #53v Messung (reproduzierbar)
+Basis origin/main=8c09d6e7, Branch fix/lane-b53v. Arbeitsverzeichnis run_53v/.
+
+Dumps (HD_DUMP_SEQ=1 HD_DUMP_REF=1 HD_CAPTURE_STEP=2):
+Feld 52 Brett zu   r00041.ppm/h00041.ppm frame=251
+Feld 52 Brett offen r00056.ppm/h00056.ppm frame=296 inv=1 active=1
+Feld 51 Brett zu   r00085.ppm/h00085.ppm frame=383
+Feld 51 Brett offen r00099.ppm/h00099.ppm frame=425 inv=1 active=1
+Feld 52 ego=600,380; Feld 51 ego=380,420 (summary.txt).
+8-Bit-Referenz = linkes 640-sdX-Fenster; h ist 2x logisch, daher hd_x=2*r_x.
+
+Bildgroessen: r=360x480 h=1280x960
+
+== Fassbereich aus dem Lauf, nicht geraten ==
+hd_state.log F=127 ROOM OBJ: oi=44 obj=587 fl=0 state=1 pos=(472,176) sz=(160x96) name=clring-a-keg-gone
+Das ist das einzige Objekt mit "keg" in Raum 22. Bei Feld 52 ist sdX=280,
+also Bildschirm-x=472-280=192..352, y=176..272 (8-Bit); HD x=384..704, y=352..544.
+
+== Vorher/Nachher im Fassbereich ==
+8-Bit Fass obj587: box x=192 y=176 w=160 h=96 mean_abs=80.28 pixels_gt40=97.9% (15032/15360) meanVORHER=91.3 meanNACHHER=80.3
+HD    Fass obj587: box x=384 y=352 w=320 h=192 mean_abs=83.02 pixels_gt40=97.8% (60097/61440) meanVORHER=89.5 meanNACHHER=79.1
+
+== Systematische Suche: in 8 Bit unveraendert, in HD veraendert ==
+Maske dh>40 & dr<=20, nur x<720 mit 8-Bit-Referenz: 6682 Pixel.
+Zusammenhangskomponenten: 1207; groesste:
+  n=327 x=30..89 y=14..51 (w=60 h=38)
+  n=162 x=56..67 y=235..265 (w=12 h=31)
+  n=154 x=4..39 y=420..439 (w=36 h=20)
+  n=131 x=72..93 y=361..391 (w=22 h=31)
+  n=120 x=38..47 y=302..347 (w=10 h=46)
+  n=119 x=22..38 y=376..421 (w=17 h=46)
+Pixel dieser Maske im Fassbereich (HD x384..704 y352..544): 127.
+
+== Kontrolle Feld 51: Items aus 53u ==
+HD NACHHER (Feld 51) Item-Kaesten paarweise mean_abs=36.34 pixels_gt40=39.3%
+HD NACHHER Item vs. leerer Slot x=920: 21.9, 40.1, 26.5, 16.0
+8-Bit NACHHER Item vs. leerer Slot x=460: 20.4, 37.2, 23.7, 15.1
+8-Bit NACHHER Item-Kaesten paarweise mean_abs=33.77 pixels_gt40=37.0%
+8-Bit Feld51 NACHHER (r00099) gegen 53u r00044: Vollbild mean_abs=0.00 pixels_gt40=0.0%
+  davon in den vier Item-Kaesten: mean_abs=0.00 pixels_gt40=0.0%
+
+== 8-Bit Vollbild Feld 52 ==
+8-Bit Feld52 Brett zu/offen: mean_abs=82.28 pixels_gt40=82.0%
+HD    Feld52 Brett zu/offen: mean_abs=77.97 pixels_gt40=82.6%
