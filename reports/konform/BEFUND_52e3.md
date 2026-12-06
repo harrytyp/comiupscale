@@ -82,8 +82,8 @@ unterdrueckt.
 Lauf nicht.** Die Taste `i` erreicht den Spielpfad (4x `INVKEY input ... path=key`,
 `F=139/270/414/559`) und legt Objekt 114 tatsaechlich in die 8-Bit-Blast-Queue
 (276 Frames). Trotzdem entstehen 0 Brett-Zeilen, weil im selben Fenster das
-Pixel-Gate `inventoryActive` auf 0 steht (der aufgenommene Clean-Background
-enthaelt das Brett offenbar bereits). Damit ist der Fix fuer diesen Spielstand
+Pixel-Gate `inventoryActive` auf 0 steht (`INVBOARD obj114 ... vis=0`,
+0 sichtbare Pixel, obwohl der Blast-Eintrag da ist). Damit ist der Fix fuer diesen Spielstand
 **zu streng**: das zweite, weiterhin pixelabhaengige Kriterium
 `hdInvBoardDeferred` wird nie wahr, wenn der Blast-Eintrag da ist.
 
