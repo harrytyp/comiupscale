@@ -1,0 +1,21 @@
+Issue #55a Messuebersicht (Auszug, vollstaendige Logs lokal)
+Datum: 2026-12-06T17:32:28Z
+
+Lauf | Frames | inv=1 | step2.6c | INVBOARD overlay | drawVerbBitmap: | step2.8* | drawVerb CALL | letzter Frame
+run2 | 794 | 43 | 2 | 44 | 0 | 0 | 0 | F=793
+run3 | 811 | 0 | 0 | 0 | 0 | 0 | 0 | F=810
+run4 | 1058 | 0 | 0 | 0 | 0 | 0 | 0 | F=1057
+run5 | 266 | 0 | 0 | 0 | 0 | 0 | 0 | F=265
+run6 | 736 | 61 | 2 | 62 | 0 | 0 | 0 | F=735
+run7 | 770 | 4 | 0 | 4 | 0 | 0 | 0 | F=769
+run8 | 536 | 0 | 0 | 0 | 0 | 0 | 0 | F=535
+
+Reihenfolge im HD-Pfad mit offenem Inventar (run6, Frame 690):
+  F=690 step2.6b ui-overlay: pixels=0 (optimized: 8-bit scan) zeit 8 ms im Schnitt, max 16 ms (30 Bilder)
+  F=690 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=9 frame=690
+  F=690 step2.6c inv-board: deferred=1 pos=(0,0) surf=2560x1888 drawn=4137910
+  F=690 step2.6d inv-items-over-board: items=4 drawn=93583
+
+inventory-Kommando ohne Wirkung, weil VAR_INVENTORY_SCRIPT=0 (run2):
+  F=709 INVKEY call i=1 var=0 room=9
+  F=709 JEV HARNESS: INVENTORY 1 invScript=0 room=9
