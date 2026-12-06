@@ -12,9 +12,15 @@ fi
 SYS=$(grep -ac 'CURSORBLIT .* w=80 h=56' "$LOG")
 BLANK=$(grep -ac 'CURSORBLIT .* w=1 h=1' "$LOG")
 ALL=$(grep -ac 'CURSORBLIT' "$LOG")
-SET=$(grep -ac 'CURSOR_SET img=105' "$LOG" 2>/dev/null || true)
-HD=$(grep -ac 'CURSOR_HD obj=105' "$LOG" 2>/dev/null || true)
-TRACE=$(grep -a 'CURSORTRACE\|CURSOR_TRACE' "$LOG" | tail -1)
+HDLOG=${3:-$RUN/hd_state.log}
+if [ -f "$HDLOG" ]; then
+  SET=$(grep -ac 'CURSOR_SET img=105' "$HDLOG" 2>/dev/null || true)
+  HD=$(grep -ac 'CURSOR_HD obj=105' "$HDLOG" 2>/dev/null || true)
+  HDRECT=$(grep -a 'CURSOR_HD obj=105' "$HDLOG" | tail -1)
+  TRACE=$(grep -a 'CURSORTRACE\|CURSOR_TRACE' "$LOG" | tail -1)
+else
+  SET=-; HD=-; HDRECT=-; TRACE=-
+fi
 printf 'run=%s\n' "$RUN"
 printf 'CURSORBLIT gesamt      = %s\n' "$ALL"
 printf 'Systemblit 80x56       = %s\n' "$SYS"

@@ -419,6 +419,15 @@ void ScummEngine_v6::setCursorTransparency(int a) {
 }
 
 void ScummEngine::updateCursor() {
+	// Issue #58: Solange ein HD-Cursorobjekt aktiv ist, zeichnet der HD-Komposit
+	// den Cursor. Der Backend-Cursor muss dann geblankt bleiben, sonst setzt das
+	// Spiel nach dem Komposit wieder die SD-Flaeche (80x56) und der Cursor
+	// flimmert in Dialogoptionen und im Schwierigkeits-Screen.
+	if (_hdCursorObject > 0 && _hdScale > 1 && _hdBackgroundSurface.getPixels()) {
+		byte blank[4] = {0, 0, 0, 0};
+		CursorMan.replaceCursor(blank, 1, 1, 0, 0, 0, true);
+		return;
+	}
 	int transColor = (_game.heversion >= 80) ? 5 : 255;
 	byte *cursor = _grabbedCursor;
 	int width = _cursor.width;
@@ -832,6 +841,15 @@ void ScummEngine_v7::setCursorFromImg(uint img, uint room, uint imgindex) {
 								_hdCursorObject = img;
 								_hdCursorImage = imgindex;
 								_hdLastCursorObject = img;
+								// Issue #58: Der Basisaufruf oben hat CursorMan bereits
+								// wieder auf die SD-Flaeche gesetzt (beim ersten Bild,
+								// bevor _hdCursorObject bekannt war). Vor dem folgenden
+								// updateScreen erneut blanken, damit kein 80x56-System-
+								// cursor ueber dem HD-Komposit sichtbar wird.
+								if (_hdScale > 1 && _hdBackgroundSurface.getPixels()) {
+									byte blank[4] = {0, 0, 0, 0};
+									CursorMan.replaceCursor(blank, 1, 1, 0, 0, 0, true);
+								}
 								hdPrintf("CURSOR_ITEM obj=%d room=%d img=%d pos=(%d,%d)",
 									img, room, imgindex, _mouse.x, _mouse.y);
 							} else {
