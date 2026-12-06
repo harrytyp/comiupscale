@@ -117,3 +117,29 @@ beiden Ebenen dieselbe Brettflaeche an die Stelle der Szene tritt.
   (0.70/0.73), nicht mit `state1` (0.52), also steht dort die Szene und nicht
   bereits das Brett.
 - PPM-Dumps werden nicht committet, nur Textlogs, Befund und Vergleichsbild.
+
+## Orchestrator-Gegenprobe (2026-12-06, eigener Lauf)
+
+Selbst nachgerechnet an `run_53v/dumps` (die PPMs liegen ungetrackt im
+Lane-Verzeichnis), Metrik wie `pixels_diff.py`: `mean_abs` = Mittel der
+Kanalbetraege, `pixels_gt40` = Anteil Bildpunkte mit groesster Kanaldifferenz
+ueber 40.
+
+- 8-Bit Fass `x=192 y=176 160x96`: `mean_abs=80.28`,
+  `pixels_gt40=15032/15360` (97.9 %), Mittel 91.3 -> 80.3. Deckungsgleich.
+- HD Fass `x=384 y=352 320x192`: `mean_abs=83.02`,
+  `pixels_gt40=60097/61440` (97.8 %), Mittel 89.5 -> 79.1. Deckungsgleich.
+- Vollbild Feld 52: 8-Bit 82.28 / 82.0 %, HD 77.97 / 82.6 %. Deckungsgleich.
+- Systemsuche `dh>40 & dr<=20`, 8-Bit-Referenz auf `x//2, y//2`, nur `x<720`:
+  6682 Pixel, 1207 Komponenten (8-Nachbarschaft), groesste 327 Pixel bei
+  `x=30..89 y=14..51`, danach 162, 154, 131. Deckungsgleich.
+- Abweichung: die Maske im Fasskasten zaehle ich mit 106 Pixeln (halboffener
+  Kasten, 0.17 %) oder 112 Pixeln (rechte und untere Kante eingeschlossen),
+  nicht mit 127. Am Urteil aendert das nichts (rund 0.2 % in beiden
+  Rechnungen, keine zusammenhaengende Fassflaeche), die Zahl 127 ist mit
+  meiner Kastenrechnung aber nicht reproduzierbar.
+- Zitate geprueft: `hd_state.log:1355` "F=127 ROOM OBJ: oi=44 obj=587 fl=0
+  state=1 pos=(472,176) sz=(160x96) name=clring-a-keg-gone",
+  `hd_state.log:2997` "F=270 step2.6c inv-board: deferred=1 pos=(0,0)
+  surf=2560x1888 drawn=4137910" (liegt zwischen F=251 und F=296), `frames.txt`
+  Zeilen 42/57/86/100 = Frames 251/296/383/425, `cam.txt` sdX 280/280/60/60.
