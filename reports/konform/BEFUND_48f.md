@@ -56,7 +56,7 @@ einmal. Das ist genau die vom Melder genannte Ausnahme "except for text and chec
 
 `setCursorFromImg` erkennt `img=105` als Cursor und setzt `_hdCursorObject = img`
 (`cursor.cpp:832-834`); nur unbekannte Bilder setzen `_hdCursorObject = 0`
-(`cursor.cpp:838`). Der Lauf zeigt beides im Log:
+(`cursor.cpp:838`). Der Lauf zeigt im Log:
 
 ```
 F=0 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
