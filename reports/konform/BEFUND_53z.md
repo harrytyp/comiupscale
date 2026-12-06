@@ -189,3 +189,85 @@ ausfuehrt (Raum-/Spielstandbedingung im Game-Skript, z. B. eine Raum- oder
 UI-Verriegelung; `userPut=120` statt `1`). Das Spielskript ist nicht dekodiert;
 es fehlt dafuer eine Trace der von Skript 46 gelesenen Bedingung bzw. ein
 Skript-Dump. Das ist eine Spiel-/Raumfrage, keine HD-Renderfrage.
+
+---
+
+## Nachtrag 2026-12-06 11:55 – Raum 14/15: Brett ueber Vordergrundobjekten
+
+Lane `comi-b`, Branch `fix/lane-b53z`, Basis `origin/main` = `02579a46`.
+Messlauf `reports/konform/issue53/run_53z.sh`, Dumps/Log in
+`reports/konform/issue53/run_53z/`. Kein Codefix, kein Eingriff in die
+Inventarerkennung.
+
+### Lauf
+
+Ein ScummVM-Prozess, `HD_LOAD_SLOT=99`, Xvfb `:99`, Slot 99 (Raum 14).
+Je Raum Inventar schliessen, `dump` (pre), `key i`, warten `inv=1`, `dump`
+(open), `key i` zurueck auf `inv=0`, `dump` (close). HD und 8 Bit stammen aus
+demselben Frame (`h%05d`/`r%05d`).
+
+```
+loaded               idx=00043 inv=0 room=14 cur=14
+room=14 pre_idx=00067 open_idx=00083 close_idx=00107 pre_inv=0 open_inv=1 close_inv=0 method=key_i gap_open_close=72
+room=15 pre_idx=00131 open_idx=00147 close_idx=00172 pre_inv=0 open_inv=1 close_inv=0 method=key_i gap_open_close=75
+```
+
+Kamera: Raum 14 `xstart=262` (F=202/250), Raum 15 `xstart=264` (F=394/442).
+`INVBOARD obj114` offen: Raum 14 F=250 `vis=153584 sw=378 need=44604
+invActive=1`, Raum 15 F=442 `vis=151584 sw=376 need=44368 invActive=1`.
+
+### Messung
+
+`python3 reports/konform/issue53/run_53z_analyse.py`
+
+```text
+=== Raum 14: pre=r00067/h00067 (F=202) open=r00083/h00083 (F=250) 8bit-Breite=378
+Objekt                8bit same% chg% kante% | HD same% chg% kante%
+statue 376                13.9  86.1   6.1 |      7.0  93.0   3.8
+plaque 383                 6.3  93.7  22.0 |      2.8  97.2  15.9
+sign? actor20              7.2  92.8  16.0 |      7.7  92.3  12.1
+actor22                    0.6  99.4   9.2 |      0.7  99.3   5.9
+ego actor1                25.3  74.7  10.6 |     18.7  81.3   6.8
+  offen 8bit-vs-HD: mean_abs=5.22 chg>40=3.82%
+
+=== Raum 15: pre=r00131/h00131 (F=394) open=r00147/h00147 (F=442) 8bit-Breite=376
+Objekt                8bit same% chg% kante% | HD same% chg% kante%
+pirat? actor4 A            7.9  92.1   5.0 |      6.9  93.1   5.0
+pirat? actor4 B           19.1  80.9  15.3 |     18.4  81.6  11.1
+ego actor1                 8.9  91.1   6.2 |      7.8  92.2   5.9
+  offen 8bit-vs-HD: mean_abs=5.15 chg>40=3.77%
+```
+
+`same%` = Pixelanteil im Objektrechteck, der pre-vs-open gleich bleibt
+(Kanalabstand <= 40), `kante%` = Anteil der Pre-Sobel-Kanten, die im offenen
+Bild noch Kante sind (Kantenvergleich). Rechtecke aus `DRAW kostuem`
+(F=202/394) und `ROOM OBJ`/`8BITDRAW`.
+
+### Urteil
+
+**HD ist hier schon richtig, 8-Bit zeigt dasselbe: In Raum 14 und 15 liegt das
+Brett im 8-Bit-Original ueber dem Vordergrundobjekt.** In allen gemessenen
+Rechtecken bleibt in 8 Bit nur 0,6–25,3 % gleich und nur 5,0–22,0 % der Kanten
+erhaelt; waere das Objekt im Original ueber dem Brett, muesste `same` hoch und
+`kante` nahe 100 sein. HD liegt mit 0,7–18,7 % `same` und 3,8–15,9 % `kante`
+auf demselben oder leicht staerker deckenden Niveau. Der offene Frame stimmt
+8 Bit gegen HD mit `mean_abs` 5,22 (Raum 14) bzw. 5,15 (Raum 15) und
+`chg>40` 3,82 %/3,77 % ueberein; ein in 8 Bit ueber dem Brett stehendes Objekt
+waere hier als lokaler Fehler sichtbar. Die Zeichenspur zeigt nur normale
+Akteure (`DRAW kostuem`, `sort = y`, also `_layer = 0`, keine `processUpperActors`
+Figuren); das 8-Bit-Brett (obj114) wird als Blast-Objekt nach
+`drawRoomObjects`/Akteuren gezeichnet, deckt also auch im Original zu.
+
+Kein Fix: eine Umstellung der HD-Reihenfolge wuerde von der 8-Bit-Vorlage
+abweichen. Raum 26/22 bleiben unberuehrt (kein Code geaendert).
+
+Hinweis zur Abgrenzung: Im Sprunglauf (`room 14`/`room 15`) sind die vom
+Melder genannten Szeneobjekte nicht als eigene Treffer geloggt. Ein
+"Welcome to Puerto Pollo"-Schild ist nicht im `ROOM OBJ`-Dump von Raum 14; der
+einzige Text-/Schildkandidat dort ist `fortbase-elaine-plaque` (obj383). In
+Raum 15 sind es `town-warning-sign` (obj430) und `town-nature-trail-sign`
+(obj431), beide `8BITDRAW` in `drawRoomObjects`, also ebenfalls unter dem
+Brett. Diese drei liegen ausserhalb des 8-Bit-Vergleichsfensters
+(ab `sdX` nur 376/378 Spalten), werden in HD aber vom selben deckenden Brett
+uebermalt.
+
