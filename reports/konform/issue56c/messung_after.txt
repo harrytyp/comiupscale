@@ -1,0 +1,11 @@
+== run=reports/konform/issue56c/proof/after dump=00097 frame=283 ==
+LOG F=283 CURSOR_SET img=118 room=3 idx=1 mouse=(320,260)
+LOG F=283 CURSOR_TRACE obj=118 state=0 pack=0 img=1 hd=1 rect=(1124,944,320x224) mpos=(320,260) n=71680 mean=(131.9,71.3,44.4) red=608 redPct=0.85 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+LOG F=283 CURSOR_HD obj=118 mpos=(320,260) hotspot=(39,24) imgPos=(281,236) hdPos=(1124,944) sz=(320x224)
+Cursor-Rechteck PPM = (562,472) 160x112
+Blockigkeit Rechteck: 2x2 pixel=0.591 voll=0.316 | 4x4 pixel=0.365 voll=0.125
+Kantenenergie Rechteck: gx=4.86 gy=10.85
+gegen obj=118 skeleton-arm-icon (Asset 320x224, PPM 160x112):
+  opake Pixel exakt (<3) = 0.9984   MAE = 0.37   opake Pixel = 3848
+gegen obj=105 system-cursor (Asset 320x224, PPM 160x112):
+  opake Pixel exakt (<3) = 0.0173   MAE = 111.76   opake Pixel = 692

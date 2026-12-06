@@ -90,6 +90,11 @@ mark dump1
 send "gmove 320 260"; sleep 4
 send "dump"; sleep 4
 mark dump2
+# Laenger am selben Zustand halten, bis ein gemeinsamer absoluter Frame mit dem
+# Vorher-Lauf (dort war F=283 der letzte Dump) sicher erreicht ist.
+sleep 16
+send "dump"; sleep 4
+mark dump3
 grep -a 'CURSOR_SET img=' hd_state.log | tail -6 | tee -a summary.txt
 grep -a 'CURSOR_ITEM\|CURSOR_HD' hd_state.log | tail -8 | tee -a summary.txt
 echo "frames=$(ls "$DUMPS"/h*.ppm 2>/dev/null|wc -l)" | tee -a summary.txt

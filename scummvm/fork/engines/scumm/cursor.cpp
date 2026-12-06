@@ -29,6 +29,7 @@
 #endif
 #include "scumm/bomp.h"
 #include "scumm/charset.h"
+#include "scumm/hd_object_manager.h"
 #include "scumm/he/intern_he.h"
 #include "scumm/object.h"
 #include "scumm/he/resource_he.h"
@@ -812,6 +813,19 @@ void ScummEngine_v7::setCursorFromImg(uint img, uint room, uint imgindex) {
 							                  (img >= 106 && img <= 113));
 							for (int inv = 0; !istCursor && inv < getInventoryCount(0); ++inv) {
 								if (findInventory(0, inv) == (int)img)
+									istCursor = true;
+							}
+							// Issue #56: Inventargegenstaende werden nicht ueber ihre eigene
+							// obj_nr, sondern ueber ihr Icon-Objekt in Raum 3 als Cursor gesetzt
+							// (z.B. img=118 skeleton-arm-icon-object fuer Item 336). Das Icon ist
+							// selbst kein Inventarobjekt und fiel deshalb durch istCursor; der
+							// Cursor wurde als 4x-Upscale der 8-Bit-Grafik gezeichnet. Existiert
+							// fuer das Objekt im selben Raum ein HD-Asset, hier als Cursor
+							// akzeptieren. Sonst bleibt der bisherige 8-Bit-Rueckfall.
+							if (!istCursor && _hdObjectManager && _hdObjectManager->isEnabled()) {
+								const int hdRoom = (room != (uint) - 1) ? (int)room : getObjectRoom(img);
+								if (hdRoom >= 0 && (_hdObjectManager->hasObject(img, hdRoom, 0) ||
+								                    _hdObjectManager->hasObject(img, hdRoom, 1)))
 									istCursor = true;
 							}
 							if (istCursor) {
