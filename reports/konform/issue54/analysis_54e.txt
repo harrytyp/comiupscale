@@ -1,0 +1,25 @@
+==============================================================================
+Raum 26  Objekt obj=669 tanning-oil-object pos=(272,184) sz=(24x40), Kamera sdX=0 sdTop=0
+pre idx=64 post idx=77, clean=hd_clean_room26.ppm xstart=0
+
+Flaeche                      mean_abs  pct>40
+HD   vor-vs-nach              55.52   88.36
+HD   nach-vs-Hintergrund      51.43   87.50
+HD   vor-vs-Hintergrund       28.47   30.63
+8bit vor-vs-nach              53.11   88.02
+8bit nach-vs-Hintergrund      53.11   88.02
+8bit vor-vs-Hintergrund        0.00    0.00
+
+HD   Rechteck 3840 px, Objektpixel vor-vs-Bg>40=1176, davon nach-vs-vor>40=1085, Objektpixel die nach noch Bg sind=126, Rechteck nach-vs-Bg>40=3360, Brettfarbe vor=1569 (40.9%), nach=3632 (94.6%)
+8bit Rechteck 960 px, Objektpixel vor-vs-Bg>40=0, davon nach-vs-vor>40=0, Objektpixel die nach noch Bg sind=0, Rechteck nach-vs-Bg>40=845, Brettfarbe vor=428 (44.6%), nach=909 (94.7%)
+
+Objektpixel in beiden Ebenen=0, davon nach-vor>40 in HD=0, in 8bit=0, in beiden=0
+
+Mittlere Kanalwerte Objekt-Rechteck (RGB):
+HD   vor  [131.1  98.2  72.9]
+HD   nach [132.1  64.5  40.5]
+HD   bg   [112.7  81.5  66.7]
+8bit vor  [127.   96.1  75.2]
+8bit nach [133.7  65.6  40.4]
+8bit bg   [127.   96.1  75.2]
+
