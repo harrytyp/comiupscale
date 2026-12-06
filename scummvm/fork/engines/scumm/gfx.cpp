@@ -5280,9 +5280,9 @@ int step2_fgPixels = 0;
 							dstRow[ox] = pix;
 					}
 				}
-				hdPrintf("CURSOR_HD obj=%d mpos=(%d,%d) hotspot=(%d,%d) imgPos=(%d,%d) hdPos=(%d,%d) src=(%d,%d) dst=(%d,%d) sz=(%dx%d)",
+				hdPrintf("CURSOR_HD obj=%d mpos=(%d,%d) hotspot=(%d,%d) imgPos=(%d,%d) hdPos=(%d,%d) sz=(%dx%d) src=(%d,%d) dst=(%d,%d)",
 					cursorObj, _mouse.x, _mouse.y, _cursor.hotspotX, _cursor.hotspotY,
-					imageX, imageY, (int)hdX, (int)hdY, srcX, srcY, dstX, dstY, hdObjW, hdObjH);
+					imageX, imageY, (int)hdX, (int)hdY, hdObjW, hdObjH, srcX, srcY, dstX, dstY);
 			}
 			
 		}

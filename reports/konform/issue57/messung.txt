@@ -27,19 +27,19 @@ NACHHER (Fix in gfx.cpp)
 ------------------------
 $ run_edge.sh a_edge2 320 0 45 reports/konform/issue57/after_edge2
 FRAMESTATE t=7188 mx=80 my=0 userPut=1 inv=0 verb=0x0
-F=44 CURSOR_HD obj=105 mpos=(80,0) hotspot=(34,25) imgPos=(46,-25) hdPos=(184,-100) src=(0,100) dst=(184,0) sz=(320x124)
+F=44 CURSOR_HD obj=105 mpos=(80,0) hotspot=(34,25) imgPos=(46,-25) hdPos=(184,-100) sz=(320x124) src=(0,100) dst=(184,0)
 => Quelle ab Zeile 100, Ziel ab (184,0), 320x124. Keine Zeile mehr vor dem Puffer.
 
 $ run_edge.sh a_center 1280 960 45 reports/konform/issue57/after_center
 FRAMESTATE t=7028 mx=320 my=240 userPut=1 inv=0 verb=0x0
-F=44 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=44 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) sz=(320x224) src=(0,0) dst=(1144,860)
 => unveraendert, src=(0,0).
 
 Horizontale Kante (zusaetzlich geprueft)
 ----------------------------------------
 $ run_edge.sh a_xedge 0 960 30
 FRAMESTATE t=5653 mx=0 my=240 userPut=1 inv=0 verb=0x0
-F=29 CURSOR_HD obj=105 mpos=(0,240) hotspot=(34,25) imgPos=(-34,215) hdPos=(-136,860) src=(136,0) dst=(0,860) sz=(184x224)
+F=29 CURSOR_HD obj=105 mpos=(0,240) hotspot=(34,25) imgPos=(-34,215) hdPos=(-136,860) sz=(184x224) src=(136,0) dst=(0,860)
 => linke Kante ebenfalls beschnitten (136 Spalten).
 
 Pixelvergleich (make_bilder.py)
