@@ -1,0 +1,42 @@
+================================================================================
+Raum 26  Objekt obj=669 tanning-oil-object pos=(272,184) sz=(24x40), Kamera sdX=0 sdTop=0
+HD-Rechteck im 1280x960-Dump: x=544..592 y=368..448 (48x80 px)
+8bit-Rechteck: x=272..296 y=184..224 (24x40 px)
+Dump-Indizes: pre=67 open=80 close=103 (inv pre=0 open=1 close=0, close via key_i)
+Frames: pre=202 open=241 close=310, Abstand open->close=69 Frames
+
+HD (1280x960)
+Vergleich                         mean_abs  pct>40  Brett vor%  nach%
+pre-vs-open                         55.52   88.36     40.9     94.6
+pre-vs-close                         0.00    0.00     40.9     40.9
+open-vs-close                       55.52   88.36     94.6     40.9
+pre-vs-Hintergrund                  28.47   30.63     40.9     34.9
+open-vs-Hintergrund                 51.43   87.50     94.6     34.9
+close-vs-Hintergrund                28.47   30.63     40.9     34.9
+
+8bit (640x480)
+Vergleich                         mean_abs  pct>40  Brett vor%  nach%
+pre-vs-open                         53.11   88.02     44.6     94.7
+pre-vs-close                         0.00    0.00     44.6     44.6
+open-vs-close                       53.11   88.02     94.7     44.6
+pre-vs-Hintergrund                   0.00    0.00     44.6     44.6
+open-vs-Hintergrund                 53.11   88.02     94.7     44.6
+close-vs-Hintergrund                 0.00    0.00     44.6     44.6
+
+Pixelmengen im Objekt-Rechteck:
+HD   Rechteck 3840 px | pre-vs-Bg>40=1176 | davon pre-vs-open>40=1085 | pre-vs-close>40=0 | pre-vs-close identisch=3840
+8bit Rechteck 960 px | pre-vs-Bg>40=0 | davon pre-vs-open>40=0 | pre-vs-close>40=0 | pre-vs-close identisch=960
+
+Mittlere Kanalwerte Objekt-Rechteck (RGB):
+HD   pre   [131.1  98.2  72.9]
+HD   open  [132.1  64.5  40.5]
+HD   close [131.1  98.2  72.9]
+HD   bg    [112.7  81.5  66.7]
+8bit pre   [127.   96.1  75.2]
+8bit open  [133.7  65.6  40.4]
+8bit close [127.   96.1  75.2]
+8bit bg    [127.   96.1  75.2]
+
+Kurzurteil-Zahlen pre-vs-close (Deckungsgleichheit):
+HD   mean_abs=0.00 pct>40=0.00  (pre-vs-open mean_abs=55.52 pct>40=88.36)
+8bit mean_abs=0.00 pct>40=0.00  (pre-vs-open mean_abs=53.11 pct>40=88.02)
