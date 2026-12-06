@@ -46,7 +46,7 @@ F=102 INVBOARD obj114 vis=264560 ... invActive=1
 ...
 F=108 INVBOARD obj114 vis=270000 ... invActive=1
 RESULT slot=60 room=11 board=yes invactive=17 overlay=17 inv_after=1
-hd_heal.log: 89.2% in=4225/4720 out=58/80 -> uebersprungen; naechstes Bild 0.7%
+hd_heal.log: 89.2% in=4225/4720 out=58/80 -> uebersprungen
 ```
 
 vis im Oeffnungsbild **264128 > 75520**, `invActive=1`, HD-Brett wird gezeichnet.

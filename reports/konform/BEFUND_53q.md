@@ -18,6 +18,9 @@ nicht-Default.
    `reports/konform/issue53/pixels_diff.py` nachrechenbar (siehe unten).
 3. Slot 99: nur `pixdiff`/`sdpixdiff` sind identisch zur 53m-Baseline
    (1135984 / 152815). `invactive`/`overlay` sind **18** statt **21**.
+4. Zusatz: die nicht belegte Klausel „naechstes Bild 0.7 %“ nach der
+   89.2-%-Skipzeile entfernt; die direkt folgenden Heilzeilen des Laufs bleiben
+   bei 86–89 %.
 
 ## Pixelvergleich nachrechenbar
 
