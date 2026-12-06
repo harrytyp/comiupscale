@@ -87,7 +87,7 @@ def main():
         })
 
     with open(OUT_CSV, "w", newline="") as fh:
-        writer = csv.writer(fh)
+        writer = csv.writer(fh, lineterminator="\n")
         writer.writerow(["cel", "sd_luma", "prod_luma", "delta", "weiss_px", "kanten_px"])
         for r in rows:
             writer.writerow([
