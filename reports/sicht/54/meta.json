@@ -1,0 +1,30 @@
+{
+  "issue": 54,
+  "title": "Raumobjekte verschwinden beim Inventar-Oeffnen: das Brett verdeckt sie in HD und 8 Bit",
+  "room": 26,
+  "stand": "2026-12-06, Lane C (Branch fix/lane-c54a, Basis 343f6083), eigener Lauf: Slot 16 (laedt Raum 26), Inventar per FIFO key i; Dumps aus reports/konform/issue54/run26/. Zusaetzlich Raum 14 aus vorhandenen #53af-Dumps ohne neuen Spielstart. Produktionspack hd/ und release/linux/saves unveraendert.",
+  "findings": [
+    "Raum 26 Oel (obj=669 und obj=678, pos=(272,184) 24x40, Kamera sdX=0): vor dem Oeffnen Frame 118, offen Frame 154. HD vor-vs-offen mean_abs 55,52 / pct>40 88,36 %; 8 Bit vor-vs-offen mean_abs 53,11 / pct>40 88,02 %. Das Rechteck ist offen zu 94,6 % (HD) bzw. 94,7 % (8 Bit) Brettfarbe. Das Oel bleibt mit where=1 im Raumzustand; die HD-Zeichenspur ist F=122..156 SKIP obj=669 verdeckt. Also Verdeckung in beiden Ebenen, kein HD-only-Verlust.",
+    "Raum 22 Fass (obj=587 clring-a-keg-gone, pos=(472,176) 160x96, Kamera sdX=0): vor Frame 238, offen Frame 274. HD vor-vs-offen mean_abs 69,29 / pct>40 86,53 %; 8 Bit vor-vs-offen mean_abs 65,82 / pct>40 85,35 %. Offen zu 84,3 % (HD) bzw. 84,7 % (8 Bit) Brettfarbe; HD-Spur ab F=240 SKIP obj=587 verdeckt. Ebenfalls beide Ebenen.",
+    "Raum 14 Plaque (obj=383, pos=(512,376) 48x40, Kamera sdX=262) aus vorhandenen #53af-Dumps r00069/r00084 und h00069/h00084: 8 Bit vor-vs-offen mean_abs 83,49 / pct>40 93,70 %, HD vor-vs-offen mean_abs 85,32 / pct>40 97,07 %, HD offen-vs-Hintergrund (bg_0014.png) 100,00 %. Also auch hier Verdeckung in beiden Ebenen.",
+    "In allen drei Faellen bleibt der Objektzustand where=1; das Inventarbrett liegt in HD und im 8-Bit-Original vor dem Objekt. Es gibt damit in den genannten Faellen keinen Beleg fuer einen HD-only-Zeichenfehler.",
+    "Sichtpaar aus dem eigenen Lauf: offen ist Frame 154 (r00051/h00051), geschlossen Frame 118 (r00039/h00039), Raum 26; die 8-Bit-Bilder sind zur Anzeige auf 1280x960 skaliert."
+  ],
+  "paare": [
+    {
+      "caption": "Raum 26, Inventar geschlossen (gleicher Lauf, Frame 118)",
+      "8bit": "8bit_zu.png",
+      "hd": "hd_zu.png"
+    }
+  ],
+  "questions": [
+    {
+      "text": "Alle drei genannten Objekte werden beim Oeffnen des Inventars in HD und im 8-Bit-Original gleichermassen vom Brett verdeckt; ein HD-only-Fehler ist nicht belegt. Wie soll ich mit #54 weitermachen?",
+      "options": [
+        "a) Als Vorlagenverhalten akzeptieren und #54 schliessen, da das Brett die Objekte in beiden Ebenen verdeckt.",
+        "b) Vor dem Schliessen noch pruefen, ob die Objekte nach dem Schliessen des Inventars wieder deckungsgleich erscheinen (Raum 26 war in #54f schon so gemessen).",
+        "c) Weiter nach einem echten HD-only-Fall suchen, mit einem anderen Spielstand/Raum, statt #54 jetzt zu schliessen."
+      ]
+    }
+  ]
+}

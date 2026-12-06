@@ -1,0 +1,18 @@
+Raum 14 Plaque pos=(512,376) sz=(48x40), Kamera sdX=262 sdTop=0
+pre dumps=h00069/r00069, open dumps=h00084/r00084 (#53af)
+
+Flaeche                       mean_abs  pct>40
+HD   vor-vs-nach                85.32   97.07
+HD   nach-vs-Hintergrund        88.57  100.00
+HD   vor-vs-Hintergrund         37.19   36.88
+8bit vor-vs-nach                83.49   93.70
+
+HD   Rechteck 7680 px, Objektpixel vor-vs-Bg>40=2832, davon nach-vs-vor>40=2612, Objektpixel die nach noch Bg sind=0, Rechteck nach-vs-Bg>40=7680
+8bit Rechteck 5760 px, nach-vs-vor>40=1799, vor-vs-nach identisch=0
+
+Mittlere RGB im Rechteck:
+  HD   vor  [114.7 139.2 125. ]
+  HD   nach [113.6  58.4  19.7]
+  8bit vor  [113.5 140.5 134. ]
+  8bit nach [114.5  62.7  24.8]
+  HD   bg   [ 85.3 139.  135.3]
