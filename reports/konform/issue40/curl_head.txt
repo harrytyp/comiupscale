@@ -1,0 +1,21 @@
+$ curl -sI --max-time 30 'https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.5/hd_assets_part1.zip' | head -5
+HTTP/2 302 
+date: Sun, 06 Dec 2026 16:26:09 GMT
+content-type: text/html; charset=utf-8
+vary: X-PJAX, X-PJAX-Container, Turbo-Visit, Turbo-Frame, X-Requested-With, X-GitHub-Client-Version, Sec-Fetch-Site,Accept-Encoding, Accept, X-Requested-With
+location: https://release-assets.githubusercontent.com/github-production-release-asset/1247816057/9554d24d-fbde-46ac-bed4-bdb1186985a1?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-06T17%3A23%3A49Z&rscd=attachment%3B+filename%3Dhd_assets_part1.zip&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-06T16%3A23%3A42Z&ske=2026-12-06T17%3A23%3A49Z&sks=b&skv=2018-11-09&sig=1%2B0a9EcAnmf3YlraobnO1ANMrkRhsM%2FgKuQTITraNno%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjU3Nzk2OSwibmJmIjoxNzk2NTc0MzY5LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.MQyXYk0ZFF44DHBS7XpDbjBYTiYSJThlXjDGYu0K-pE&response-content-disposition=attachment%3B%20filename%3Dhd_assets_part1.zip&response-content-type=application%2Foctet-stream
+
+$ curl -sI --max-time 30 'https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.5/hd_textures_v1.0.5_objects_layers.zip' | head -5
+HTTP/2 302 
+date: Sun, 06 Dec 2026 16:26:09 GMT
+content-type: text/html; charset=utf-8
+vary: X-PJAX, X-PJAX-Container, Turbo-Visit, Turbo-Frame, X-Requested-With, X-GitHub-Client-Version, Sec-Fetch-Site,Accept-Encoding, Accept, X-Requested-With
+location: https://release-assets.githubusercontent.com/github-production-release-asset/1247816057/fdb15b7b-4021-4c08-92ce-af91859560f2?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-06T17%3A13%3A05Z&rscd=attachment%3B+filename%3Dhd_textures_v1.0.5_objects_layers.zip&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-06T16%3A13%3A00Z&ske=2026-12-06T17%3A13%3A05Z&sks=b&skv=2018-11-09&sig=j8JLmSl%2F13oBfwjyg3GuuCix1GybtMxNzM4qQvhrH7w%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjU3Nzk2OSwibmJmIjoxNzk2NTc0MzY5LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.MQyXYk0ZFF44DHBS7XpDbjBYTiYSJThlXjDGYu0K-pE&response-content-disposition=attachment%3B%20filename%3Dhd_textures_v1.0.5_objects_layers.zip&response-content-type=application%2Foctet-stream
+
+$ curl -sI --max-time 30 'https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.4/hd_assets_part1.zip' | head -5
+HTTP/2 302 
+date: Sun, 06 Dec 2026 16:26:10 GMT
+content-type: text/html; charset=utf-8
+vary: X-PJAX, X-PJAX-Container, Turbo-Visit, Turbo-Frame, X-Requested-With, X-GitHub-Client-Version, Sec-Fetch-Site,Accept-Encoding, Accept, X-Requested-With
+location: https://release-assets.githubusercontent.com/github-production-release-asset/1247816057/b6b5580e-6ae7-4832-aaa2-e006c94c7cb4?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-06T17%3A11%3A22Z&rscd=attachment%3B+filename%3Dhd_assets_part1.zip&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-06T16%3A11%3A08Z&ske=2026-12-06T17%3A11%3A22Z&sks=b&skv=2018-11-09&sig=w9yh8dYo0KWd%2BXBp6wzGuSNomTOZEzO8146WlZv8kBs%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjU3Nzk3MCwibmJmIjoxNzk2NTc0MzcwLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.pee2_DBuEMxZku2ZNfUM-2N_0q6lk_g6LAgXG6f54Kc&response-content-disposition=attachment%3B%20filename%3Dhd_assets_part1.zip&response-content-type=application%2Foctet-stream
+

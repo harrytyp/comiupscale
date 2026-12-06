@@ -5,23 +5,202 @@
 #
 # Kopiert Engine, Startskript und HD-Assets. Die Spieldaten werden NICHT mitgeliefert, sie
 # kommen aus der eigenen Kopie des Spiels (COMI.LA0, COMI.LA1, COMI.LA2 im selben Ordner).
+#
+# Bestehende Installation pruefen bzw. nur Fehlendes nachholen:
+#
+#   bash scripts/install.sh --pruefen --ziel ~/COMI-HD
+#   bash scripts/install.sh --holen   --ziel ~/COMI-HD
+#   bash scripts/install.sh --holen   --trocken --ziel ~/COMI-HD
+#
+# --holen liest scripts/assets_manifest.txt und laedt nur Pakete, die einen fehlenden
+# Baustein enthalten. --trocken zeigt den Plan, ohne etwas herunterzuladen.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+MANIFEST="$ROOT/scripts/assets_manifest.txt"
 ZIEL=""
 SPIEL=""
 OHNE_HD=0
+PRUEFEN=0
+HOLEN=0
+TROCKEN=0
 
 while [ $# -gt 0 ]; do
     case "$1" in
         --ziel)    ZIEL="$2"; shift 2 ;;
         --spiel)   SPIEL="$2"; shift 2 ;;
         --ohne-hd) OHNE_HD=1; shift ;;
+        --pruefen) PRUEFEN=1; shift ;;
+        --holen)   HOLEN=1; shift ;;
+        --trocken) TROCKEN=1; shift ;;
         *) echo "unbekannt: $1"; exit 2 ;;
     esac
 done
 
 [ -n "$ZIEL" ] || { echo "Bitte --ziel angeben."; exit 2; }
+
+FEHLT=0
+MISSING=()
+QUIET=0
+
+melde() {
+    [ "$QUIET" -eq 0 ] && printf '%-6s %s\n' "$1" "$2"
+    return 0
+}
+
+vermerke_fehlt() {
+    FEHLT=$((FEHLT + 1))
+    MISSING+=("$1")
+}
+
+pruefe_datei() { # key label pfad
+    if [ -f "$3" ]; then melde ok "$2"; else melde fehlt "$2"; vermerke_fehlt "$1"; fi
+}
+
+pruefe_ordner() { # key label pfad
+    if [ -d "$3" ] && [ -n "$(find "$3" -mindepth 1 -maxdepth 1 -print -quit 2>/dev/null)" ]; then
+        melde ok "$2"
+    else
+        melde fehlt "$2"
+        vermerke_fehlt "$1"
+    fi
+}
+
+pruefe_spieldaten() {
+    local f da=1
+    for f in COMI.LA0 COMI.LA1 COMI.LA2; do
+        if [ ! -f "$ZIEL/game/$f" ] && [ ! -f "$ZIEL/game/$(printf '%s' "$f" | tr 'A-Z' 'a-z')" ]; then
+            da=0
+        fi
+    done
+    if [ "$da" -eq 1 ]; then melde ok "Spieldaten (game/COMI.LA0..LA2)";
+    else melde fehlt "Spieldaten (game/COMI.LA0..LA2)"; vermerke_fehlt game; fi
+}
+
+pruefe_alles() {
+    FEHLT=0
+    MISSING=()
+    pruefe_datei  engine       "Engine (scummvm)"              "$ZIEL/scummvm"
+    pruefe_ordner backgrounds  "Hintergruende (hd/backgrounds)" "$ZIEL/hd/backgrounds"
+    pruefe_ordner objects      "Objekte (hd/objects)"           "$ZIEL/hd/objects"
+    pruefe_ordner objects_layers "Layer (hd/objects_layers)"    "$ZIEL/hd/objects_layers"
+    pruefe_ordner fonts        "Fonts (hd/fonts)"              "$ZIEL/hd/fonts"
+    pruefe_ordner audio        "Audio (hd/audio)"              "$ZIEL/hd/audio"
+    pruefe_spieldaten
+    if [ "$QUIET" -eq 0 ]; then
+        printf 'fehlt: %d\n' "$FEHLT"
+    fi
+}
+
+baustein_noetig() { # baustein
+    local b="$1" m
+    for m in "${MISSING[@]}"; do
+        [ "$m" = "$b" ] && return 0
+    done
+    return 1
+}
+
+baustein_erledigt() { # baustein: aus MISSING entfernen
+    local b="$1" rest=() m
+    for m in "${MISSING[@]}"; do
+        [ "$m" = "$b" ] || rest+=("$m")
+    done
+    MISSING=("${rest[@]}")
+    return 0
+}
+
+lade_paket() { # version datei url groesse
+    local version="$1" datei="$2" url="$3" groesse="$4"
+    local ablage="$ZIEL/.downloads"
+    local zip="$ablage/$datei" ist
+    mkdir -p "$ablage"
+    if [ -f "$zip" ] && [ "$(stat -c%s "$zip" 2>/dev/null || echo 0)" -eq "$groesse" ]; then
+        echo "  schon geladen: $zip"
+    else
+        echo "  lade $url"
+        if command -v curl >/dev/null 2>&1; then
+            curl -fL --retry 3 -o "$zip.part" "$url"
+        else
+            wget -q -O "$zip.part" "$url"
+        fi
+        mv -f "$zip.part" "$zip"
+    fi
+    ist="$(stat -c%s "$zip" 2>/dev/null || echo 0)"
+    if [ "$ist" -ne "$groesse" ]; then
+        echo "  WARNUNG: $datei hat $ist Bytes, erwartet $groesse" >&2
+        return 1
+    fi
+    echo "  entpacke nach $ZIEL"
+    if command -v unzip >/dev/null 2>&1; then
+        unzip -q -o "$zip" -d "$ZIEL"
+    else
+        python3 -c "import zipfile,sys; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])" "$zip" "$ZIEL"
+    fi
+}
+
+hole_pakete() {
+    [ -f "$MANIFEST" ] || { echo "Manifest fehlt: $MANIFEST" >&2; return 2; }
+    local version datei url groesse bausteine noetig b geplant=0
+    while IFS='|' read -r version datei url groesse bausteine; do
+        case "$version" in ''|\#*) continue ;; esac
+        noetig=0
+        local comps=()
+        IFS=',' read -r -a comps <<< "$bausteine"
+        for b in "${comps[@]}"; do
+            baustein_noetig "$b" && noetig=1
+        done
+        [ "$noetig" -eq 1 ] || continue
+        geplant=$((geplant + 1))
+        if [ "$TROCKEN" -eq 1 ]; then
+            echo "  wuerde holen: $datei ($version, $groesse Bytes) fuer $bausteine"
+            echo "    $url"
+        else
+            echo "== $datei ($version) fuer $bausteine"
+            lade_paket "$version" "$datei" "$url" "$groesse" || return 1
+        fi
+        for b in "${comps[@]}"; do
+            baustein_erledigt "$b"
+        done
+    done < "$MANIFEST"
+    if [ "$geplant" -eq 0 ]; then
+        echo "  Keine Manifest-Pakete noetig."
+    elif [ "$TROCKEN" -eq 1 ]; then
+        echo "  --trocken: $geplant Paket(e) geplant, nichts heruntergeladen."
+    fi
+    local m rest=()
+    for m in "${MISSING[@]}"; do
+        case "$m" in
+            engine|game|audio) rest+=("$m") ;;
+        esac
+    done
+    for m in "${rest[@]}"; do
+        case "$m" in
+            engine) echo "  Engine nicht im Manifest: release/linux/scummvm bereitstellen." ;;
+            game)   echo "  Spieldaten nicht im Manifest: COMI.LA0..LA2 aus der eigenen Kopie kopieren." ;;
+            audio)  echo "  Audio nicht im Manifest: optionaler Soundtrack, siehe docs/CD_QUALITY_MUSIC.md." ;;
+        esac
+    done
+    return 0
+}
+
+if [ "$PRUEFEN" -eq 1 ] || [ "$HOLEN" -eq 1 ]; then
+    if [ "$HOLEN" -eq 1 ]; then
+        QUIET=1
+        pruefe_alles
+        QUIET=0
+        if [ "$FEHLT" -eq 0 ]; then
+            echo "Alles vorhanden, nichts zu holen."
+            exit 0
+        fi
+        hole_pakete
+        echo "== Pruefung nach dem Holen"
+        pruefe_alles
+        exit $([ "$FEHLT" -eq 0 ] && echo 0 || echo 1)
+    fi
+    pruefe_alles
+    exit $([ "$FEHLT" -eq 0 ] && echo 0 || echo 1)
+fi
+
 [ -n "$SPIEL" ] || { echo "Bitte --spiel angeben (Ordner mit COMI.LA0)."; exit 2; }
 [ -f "$SPIEL/COMI.LA0" ] || { echo "In $SPIEL fehlt COMI.LA0."; exit 2; }
 
@@ -60,4 +239,8 @@ Fertig. Starten mit:
 
 Eigene HD-Upscales: Bilder nach "$ZIEL/hd" legen und vorher pruefen mit
     python3 "$ROOT/scripts/validate_hd_mod.py" --dir "$ZIEL/hd"
+
+Fehlende Bausteine spaeter pruefen und nachholen:
+    bash "$ROOT/scripts/install.sh" --pruefen --ziel "$ZIEL"
+    bash "$ROOT/scripts/install.sh" --holen --ziel "$ZIEL"
 HINWEIS

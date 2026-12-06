@@ -95,6 +95,28 @@ your-game-folder/
 └── playback_comi_hd.bat
 ```
 
+### Checking and repairing a Linux install
+
+`scripts/install.sh` can inspect an existing install and fetch only what is missing. It checks the
+engine (`scummvm`), `hd/backgrounds`, `hd/objects`, `hd/objects_layers`, `hd/fonts`, `hd/audio`
+and `game/COMI.LA0..LA2`, prints `ok`/`fehlt` per item plus a final `fehlt: <n>`, and exits 1 when
+anything is missing:
+
+```bash
+bash scripts/install.sh --pruefen --ziel ~/COMI-HD
+bash scripts/install.sh --holen   --ziel ~/COMI-HD           # downloads only missing packages
+bash scripts/install.sh --holen   --trocken --ziel ~/COMI-HD # show the plan, download nothing
+```
+
+`--holen` reads `scripts/assets_manifest.txt` and only fetches packages that provide a missing
+item. The combination considered complete by this check is `hd_assets_v1.0.5/hd_assets_part1.zip`
+(backgrounds, objects), `hd_assets_v1.0.5/hd_textures_v1.0.5_objects_layers.zip` (layers),
+`hd_assets_v1.0.4/hd_assets_part1.zip` (fonts), your own `COMI.LA0..LA2`, and optionally
+`hd/audio` from the CD soundtrack. The manifest uses v1.0.4 for fonts because a user report says
+v1.0.5 part1 lacks them; this is not verified here. Costumes (`hd_assets_v1.0.4` parts 2-4) are
+needed for a normal play install too, but are not part of this check and are never fetched
+automatically.
+
 ### 3. 4K Cutscenes (Optional)
 For 4K upscaled cutscenes by **ubertrout** (~6 GB):
 📥 https://archive.org/details/COMI_4k

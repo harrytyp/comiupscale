@@ -1,0 +1,18 @@
+# Quelle der Manifest-URLs und -Groessen
+$ gh release view hd_assets_v1.0.5 --json tagName,assets --jq ...
+hd_assets_v1.0.5
+hd_assets_part1.zip 931296693 https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.5/hd_assets_part1.zip
+hd_textures_v1.0.5_objects_layers.zip 183501639 https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.5/hd_textures_v1.0.5_objects_layers.zip
+
+$ gh release view hd_assets_v1.0.4 --json tagName,assets --jq ...
+hd_assets_v1.0.4
+comi-original-assets.zip 83986955 https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.4/comi-original-assets.zip
+hd_assets_part1.zip 537028660 https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.4/hd_assets_part1.zip
+hd_assets_part2.zip 1475696390 https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.4/hd_assets_part2.zip
+hd_assets_part3.zip 1505516717 https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.4/hd_assets_part3.zip
+hd_assets_part4.zip 1478368937 https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.4/hd_assets_part4.zip
+
+$ gh release view hd_assets_v1.0.6 --json tagName,assets --jq ...
+hd_assets_v1.0.6
+hd_assets_part1.zip 938445542 https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.6/hd_assets_part1.zip
+hd_textures_v1.0.5_objects_layers.zip 183501639 https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.6/hd_textures_v1.0.5_objects_layers.zip
