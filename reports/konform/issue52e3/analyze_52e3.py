@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""Issue #52e3: Brett-Zeilen pro Frame gegen INV-BLAST obj=114 korrelieren.
+"""Issue #52e3: Brett-Zeilen pro Frame gegen den 8-Bit-Blast-Eintrag 114 korrelieren.
 
-Abschnitte werden ueber die FIFO-Marker `JEV VAR: 336/337/338` bestimmt:
+Abschnitte ueber die FIFO-Marker `JEV VAR: 336/337/338`:
   336 = Ende Ladeabschnitt (vor dem ersten `key i`),
-  337 = Ende Oeffnungsabschnitt (nach `key i`),
-  338 = Ende Schliessabschnitt (nach dem zweiten `key i`).
-Ein Frame gehoert zu [marker_start, marker_next). Ladeabschnitt ist
-[ROOM CHANGE entering room 14, Marker 336). Brett-Zeile = Zeile mit
-`INVBOARD overlay deferred=1`. Blast = `INV-BLAST obj=114 ` im selben Frame.
+  337 = Ende Oeffnungsabschnitt,
+  338 = Ende Schliessabschnitt.
+
+Brett-Zeile = `INVBOARD overlay deferred=1`.
+Blast-Nachweis hat zwei Quellen:
+  - `INV-BLAST obj=114 `  (wird erst nach dem Inventar-Gate geloggt, kann fehlen),
+  - `INVBOARD blast obj114 idx=<n> count=<m>` mit idx>=0 (Objekt 114 liegt in
+    der 8-Bit-Blast-Queue, auch wenn der HD-Pfad den Eintrag spaeter ueberspringt).
 
 Aufruf: analyze_52e3.py [hd_state.log]
 """
@@ -19,25 +22,30 @@ LOG = sys.argv[1] if len(sys.argv) > 1 else "run/hd_state.log"
 
 frame_re = re.compile(r"^F=(\d+) ")
 board_re = re.compile(r"INVBOARD overlay deferred=1 .*room=(\d+) frame=(\d+)")
-blast_re = re.compile(r"INV-BLAST obj=114 ")
+blastline_re = re.compile(r"INV-BLAST obj=114 ")
+blastq_re = re.compile(r"INVBOARD blast obj114 idx=(-?\d+) count=(\d+)")
 room_re = re.compile(r"ROOM CHANGE: entering room (\d+)")
 marker_re = re.compile(r"JEV VAR: (33[678]) = ")
 tick_re = re.compile(r"INVTICK: count=(\d+)")
 fs_inv_re = re.compile(r"^FRAMESTATE .*\binv=(\d+)")
+key_re = re.compile(r"INVKEY input area=.*path=key")
+invactive_re = re.compile(r"INVBOARD obj114 .*invActive=1 ")
 
-# frame -> flags, je (session, frame)
 session = 0
 last_frame = None
 cur_frame = None
-board = collections.Counter()        # (session,frame) -> n
-blast = set()                        # (session,frame)
-rooms = {}                           # (session,frame) -> room
-room14_entry = {}                    # session -> frame
-markers = {}                         # (session, var) -> frame
+board = collections.Counter()
+blast_line = set()
+blast_q = set()
+room14_entry = {}
+markers = {}
 tick_frames = set()
 tick_count0 = 0
 fs_inv_frames = set()
 fs_inv1 = 0
+key_frames = []
+invactive = set()
+rooms = {}
 
 for line in open(LOG, errors="replace"):
     m = frame_re.match(line)
@@ -58,11 +66,15 @@ for line in open(LOG, errors="replace"):
         board[key] += 1
         rooms[key] = int(m.group(1))
         continue
-    if blast_re.search(line):
-        blast.add(key)
+    if blastline_re.search(line):
+        blast_line.add(key)
+    m = blastq_re.search(line)
+    if m and int(m.group(1)) >= 0:
+        blast_q.add(key)
     m = room_re.search(line)
-    if m:
-        room14_entry.setdefault(session, f)
+    if m and int(m.group(1)) == 14:
+        if session not in room14_entry:
+            room14_entry[session] = f
     m = marker_re.search(line)
     if m:
         markers[(session, int(m.group(1)))] = f
@@ -76,8 +88,12 @@ for line in open(LOG, errors="replace"):
         fs_inv_frames.add(key)
         if int(m.group(1)) == 1:
             fs_inv1 += 1
+    if key_re.search(line):
+        key_frames.append(f)
+    if invactive_re.search(line):
+        invactive.add(key)
 
-# Abschnitt eines Frames bestimmen.
+
 def section(sess, f):
     a = markers.get((sess, 336))
     b = markers.get((sess, 337))
@@ -95,17 +111,29 @@ def section(sess, f):
         return "offen"
     return None
 
-agg = collections.defaultdict(lambda: [0, 0, 0])  # section -> [board, with, without]
+
+agg = collections.defaultdict(lambda: [0, 0, 0])
+section_frames = collections.Counter()
 for key, n in board.items():
-    sess, f = key
-    sec = section(sess, f)
+    sec = section(*key)
     if sec is None:
         continue
     agg[sec][0] += n
-    if key in blast:
+    if key in blast_line or key in blast_q:
         agg[sec][1] += n
     else:
         agg[sec][2] += n
+
+for key in blast_q:
+    sec = section(*key)
+    if sec is not None:
+        section_frames[sec] += 1
+
+invactive_frames = collections.Counter()
+for key in invactive:
+    sec = section(*key)
+    if sec is not None:
+        invactive_frames[sec] += 1
 
 order = ["load", "offen", "zu"]
 print("abschnitt, brett_zeilen, davon_mit_blast, davon_ohne_blast")
@@ -115,8 +143,14 @@ for sec in order:
 print()
 print(f"INVTICK count= Zeilen: {len(tick_frames)} (davon count=0: {tick_count0})")
 print(f"FRAMESTATE inv= Zeilen: {len(fs_inv_frames)} (davon inv=1: {fs_inv1})")
+print(f"key-i-Frames (INVKEY input path=key): {key_frames}")
 print(f"Marker: {sorted(markers.items())}")
 print(f"Raum-14-Eintritte: {sorted(room14_entry.items())}")
-print(f"Frames mit Brett: {len(board)}; Frames mit INV-BLAST 114: {len(blast)}")
-overlap = [k for k in board if k in blast]
-print(f"Frames mit Brett UND Blast114: {len(overlap)}")
+print()
+print("Nachweis, dass die Lage getroffen ist:")
+print(f"  Frames mit 8-Bit-Blast obj114 (INVBOARD blast idx>=0): {len(blast_q)}")
+print(f"  Frames mit INV-BLAST obj=114-Zeile: {len(blast_line)}")
+print(f"  davon je Abschnitt (Blast-Queue): {dict(section_frames)}")
+print(f"  Frames mit INVBOARD obj114 invActive=1 je Abschnitt: {dict(invactive_frames)}")
+print(f"  Frames mit Brett-Zeile: {len(board)}")
+print(f"  Frames mit Brett UND Blast-Queue-114: {len([k for k in board if k in blast_q])}")
