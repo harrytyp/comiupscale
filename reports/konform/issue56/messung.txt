@@ -1,0 +1,16 @@
+Issue #56 – Item am Cursor, HD gegen 8-Bit (Geruest, Messung folgt)
+
+Lauf: reports/konform/issue56/run_56_measure.sh, Slot 99, Raum 22, DISPLAY=:99.
+FIFO-Kommandos: inv (Inventar oeffnen), useobj <id> (Item anhaengen),
+Fallback genau zwei Klicks mit gmove+click auf dieselbe Koordinate.
+
+Aufgabenliste:
+[ ] FRAMESTATE inv=1 belegen und Zeile zitieren
+[ ] aktives Cursor-Objekt nach useobj/Klick belegen (CURSOR_ITEM/CURSOR_HD)
+[ ] dump (HD-Komposit + 8-Bit-Referenz, gleicher Frame) sichern
+[ ] Pixel im Cursorbereich HD gegen 8-Bit messen (PIL/numpy), Bounding-Box + Deckung
+[ ] Codepfad datei:zeile nennen, der das Cursor-Item zeichnet
+[ ] Sichtseite reports/sicht/56/ (8bit.png, hd.png, diff.png, meta.json)
+[ ] Heap-Abbruch (corrupted size vs. prev_size) nur als Randnotiz
+
+Offene Messung: Zahlen werden nach dem Lauf aus den PPM-Dumps nachgerechnet.
