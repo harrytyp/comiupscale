@@ -1,0 +1,35 @@
+total board lines: 1235
+
+=== board grouped (blast114, count, inv, room) -> n ===
+   850  blast114=False count=0    inv=1    room=92
+   168  blast114=False count=5    inv=1    room=14
+    69  blast114=False count=5    inv=1    room=15
+    66  blast114=True  count=5    inv=1    room=22
+    35  blast114=False count=1    inv=1    room=92
+    29  blast114=True  count=4    inv=1    room=22
+     7  blast114=True  count=5    inv=1    room=14
+     4  blast114=False count=5    inv=1    room=22
+     4  blast114=False count=5    inv=1    room=92
+     2  blast114=False count=4    inv=1    room=92
+     1  blast114=True  count=4    inv=1    room=15
+
+=== Raum-14 board MIT blast114 ===
+L2097168 sess=181 F=330 blastN=6 count=5 inv=1 userPut=1 rclick=False
+L2097463 sess=181 F=360 blastN=6 count=5 inv=1 userPut=1 rclick=False
+L2097946 sess=181 F=420 blastN=6 count=5 inv=1 userPut=1 rclick=False
+L2098160 sess=181 F=450 blastN=6 count=5 inv=1 userPut=1 rclick=False
+L2519405 sess=219 F=510 blastN=6 count=5 inv=1 userPut=1 rclick=False
+L2531556 sess=221 F=450 blastN=6 count=5 inv=1 userPut=1 rclick=False
+L2531935 sess=221 F=480 blastN=6 count=5 inv=1 userPut=1 rclick=False
+
+=== Raum-14 board OHNE blast (sess,count,inv) -> n ===
+  129  sess=180 count=5 inv=1
+   14  sess=219 count=5 inv=1
+   14  sess=221 count=5 inv=1
+    5  sess=192 count=5 inv=1
+    4  sess=181 count=5 inv=1
+    2  sess=194 count=5 inv=1
+
+Raum-14 mit blast: 7
+Raum-14 ohne blast: 168
+alle board mit blast: 103
