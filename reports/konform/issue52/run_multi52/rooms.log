@@ -1,0 +1,21 @@
+BOOT room9 armed=1 t=1s dumps=0..11
+LAND  1 room 25 ok=1 dumps=11..16
+LAND  2 room 16 ok=1 dumps=16..25
+LAND  3 room 12 ok=1 dumps=25..34
+LAND  4 room 44 ok=1 dumps=34..42
+LAND  5 room 87 ok=1 dumps=42..51
+LAND  6 room 9 ok=1 dumps=51..60
+LAND  7 room 25 ok=1 dumps=60..68
+LAND  8 room 16 ok=1 dumps=68..79
+LAND  9 room 12 ok=1 dumps=79..90
+LAND  10 room 44 ok=1 dumps=90..102
+LAND  11 room 87 ok=1 dumps=102..110
+LAND  12 room 9 ok=1 dumps=110..118
+LAND  13 room 25 ok=1 dumps=118..123
+LAND  14 room 16 ok=1 dumps=123..132
+LAND  15 room 12 ok=1 dumps=132..143
+LAND  16 room 44 ok=1 dumps=143..151
+LAND  17 room 87 ok=1 dumps=151..159
+LAND  18 room 9 ok=1 dumps=159..165
+FINAL shots=173 t=84
+COUNTS invboard=518 deferred=0 drawn=0 invopen_scripts=598 keyi=0
