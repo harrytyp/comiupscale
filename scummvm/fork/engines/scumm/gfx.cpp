@@ -5257,21 +5257,32 @@ int step2_fgPixels = 0;
 			int imageY = _mouse.y - _cursor.hotspotY;
 			int64 hdX = (int64)imageX * hdW / MAX(1, visW);
 			int64 hdY = (int64)imageY * hdH / MAX(1, visH);
-			int hdObjW = MIN<int>(hdObjSurfPtr->w, (int)(hdW - hdX));
-			int hdObjH = MIN<int>(hdObjSurfPtr->h, (int)(hdH - hdY));
+			// Issue #57: Der Startpunkt wurde bisher nur an der rechten/unteren Kante
+			// beschnitten. Bei negativem hdX/hdY zeigte getBasePtr vor den Pufferanfang,
+			// und die Zeilenschleife schrieb dort hinein (Windows: 0xc0000005, sobald
+			// der Cursor an den oberen Rand kommt). Deshalb auch links/oben beschneiden:
+			// srcX/srcY verschieben den Quellausschnitt, dstX/dstY bleiben im Puffer.
+			int srcX = 0, srcY = 0;
+			int dstX = (int)hdX, dstY = (int)hdY;
+			int hdObjW = (int)hdObjSurfPtr->w;
+			int hdObjH = (int)hdObjSurfPtr->h;
+			if (dstX < 0) { srcX = -dstX; hdObjW -= srcX; dstX = 0; }
+			if (dstY < 0) { srcY = -dstY; hdObjH -= srcY; dstY = 0; }
+			hdObjW = MIN<int>(hdObjW, (int)hdW - dstX);
+			hdObjH = MIN<int>(hdObjH, (int)hdH - dstY);
 			if (hdObjW > 0 && hdObjH > 0) {
 				for (int oy = 0; oy < hdObjH; oy++) {
-					uint32 *srcRow = (uint32 *)hdObjSurfPtr->getBasePtr(0, oy);
-					uint32 *dstRow = (uint32 *)_hdComposite.getBasePtr((int)hdX, (int)hdY + oy);
+					uint32 *srcRow = (uint32 *)hdObjSurfPtr->getBasePtr(srcX, srcY + oy);
+					uint32 *dstRow = (uint32 *)_hdComposite.getBasePtr(dstX, dstY + oy);
 					for (int ox = 0; ox < hdObjW; ox++) {
 						uint32 pix = srcRow[ox];
 						if (((pix >> 24) & 0xFF) >= 128)
 							dstRow[ox] = pix;
 					}
 				}
-				hdPrintf("CURSOR_HD obj=%d mpos=(%d,%d) hotspot=(%d,%d) imgPos=(%d,%d) hdPos=(%d,%d) sz=(%dx%d)",
+				hdPrintf("CURSOR_HD obj=%d mpos=(%d,%d) hotspot=(%d,%d) imgPos=(%d,%d) hdPos=(%d,%d) src=(%d,%d) dst=(%d,%d) sz=(%dx%d)",
 					cursorObj, _mouse.x, _mouse.y, _cursor.hotspotX, _cursor.hotspotY,
-					imageX, imageY, (int)hdX, (int)hdY, hdObjW, hdObjH);
+					imageX, imageY, (int)hdX, (int)hdY, srcX, srcY, dstX, dstY, hdObjW, hdObjH);
 			}
 			
 		}

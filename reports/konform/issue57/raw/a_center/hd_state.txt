@@ -1,0 +1,600 @@
+FRAMESTATE t=2662 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=0 hdperf: lade hintergrund room=0 ms=74 w=2560 h=1920 cache=kalt
+F=0 CURSOR_SET img=257 room=3 idx=1 mouse=(104,56)
+F=0 CURSOR_ITEM obj=257 room=3 img=1 pos=(104,56)
+F=0 CURSOR_SET img=257 room=3 idx=1 mouse=(104,56)
+F=0 CURSOR_ITEM obj=257 room=3 img=1 pos=(104,56)
+F=0 CURSOR_SET img=257 room=3 idx=1 mouse=(104,56)
+F=0 CURSOR_ITEM obj=257 room=3 img=1 pos=(104,56)
+F=0 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=0 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=0 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=0 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=0 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=0 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=0 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=0 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)
+F=0 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=0 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)
+F=0 hdperf: lade hintergrund room=87 ms=101 w=2560 h=1920 cache=kalt
+F=0 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=0 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)
+F=0 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=0 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=0 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=0 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=0 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=0 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=0 room=87 hdRoom=87 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=0 hdgeom: scale=4 camX=0 camY=0 bg=2560x1920 room=640x480 comp=2560x1920 xstart=0 vs=640x480 pitch=648
+F=0 hdperf: lade objekt obj=1367 room=87 state=0 ms=158 w=2560 h=1920 call=intern cache=kalt
+F=0 hdperf: lade objekt obj=1366 room=87 state=0 ms=9 w=1440 h=256 call=intern cache=kalt
+F=0 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=0 step2 invArea: fg=197600/2867200 (6.9%) hdRoom=87 curRoom=87 cleanValid=1 verbDraw=0
+F=0 ROOM CHANGE: entering room 87, 200 objects:
+F=0 ROOM OBJ: oi=10 obj=1367 fl=0 state=1 pos=(0,0) sz=(640x480) name=foreign-placard-object
+F=0 ROOM OBJ: oi=9 obj=1366 fl=0 state=0 pos=(112,88) sz=(360x64) name=easyhard-choice-object
+F=0 ROOM OBJ: oi=8 obj=1365 fl=0 state=0 pos=(64,72) sz=(512x80) name=
+F=0 ROOM OBJ: oi=7 obj=1364 fl=0 state=0 pos=(64,176) sz=(512x96) name=
+F=0 ROOM OBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) name=dialog-increment-icon
+F=0 ROOM OBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) name=dialog-decrement-icon
+F=0 ROOM OBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) name=system-cursor-icon
+F=0 ROOM OBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) name=inventory-bg-object
+F=0 ROOM OBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) name=increment-inventory-arrow
+F=0 ROOM OBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) name=decrement-inventory-arrow
+F=0 JEV EGO: actor=1 x=0 y=0 room=87
+F=0 JEV INV: count=0 objs=
+F=0 hdperf: lade objekt obj=257 room=3 state=0 ms=2 w=320 h=224 call=intern cache=kalt
+F=0 WAITCURSOR an frame=0 room=87 t=2896 sz=320x224
+F=0 PREWARM: room 87 — 2 objects, 0 costume frames cached
+F=0 WAITCURSOR aus frame=0 room=87 t=3064 bleibt=0
+F=0 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=87
+F=0 hdperf: lade objekt obj=189 room=3 state=0 ms=0 w=128 h=128 call=render-raumobj cache=kalt
+F=0 CULL obj=189 fl=6 visible=0 invActive=0
+F=0 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=87
+F=0 hdperf: lade objekt obj=188 room=3 state=0 ms=0 w=128 h=160 call=render-raumobj cache=kalt
+F=0 CULL obj=188 fl=5 visible=0 invActive=0
+F=0 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=87
+F=0 hdperf: lade objekt obj=105 room=3 state=0 ms=1 w=320 h=224 call=render-raumobj cache=kalt
+F=0 CULL obj=105 fl=4 visible=0 invActive=0
+F=0 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=87
+F=0 hdperf: lade objekt obj=114 room=3 state=0 ms=132 w=2560 h=1888 call=render-raumobj cache=kalt
+F=0 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=87
+F=0 hdperf: lade objekt obj=115 room=3 state=0 ms=1 w=320 h=160 call=render-raumobj cache=kalt
+F=0 CULL obj=115 fl=2 visible=0 invActive=0
+F=0 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=87
+F=0 hdperf: lade objekt obj=116 room=3 state=0 ms=1 w=320 h=160 call=render-raumobj cache=kalt
+F=0 CULL obj=116 fl=1 visible=0 invActive=0
+F=0 step2.5 objects: loaded=0 skipped=0 culled=6 randdeckend=0 randhalb=0
+F=0 step2.6 costumes: loaded=0 skipped=80 (noCostume=80 noCel=0 noHdCostume=0 loadFail=0) maskiert=0 saum=0 randdeckend=0 randhalb=0 px=0 rest8=0 schatten=0
+F=0 hdperf: kostuempfad je Eintrag laden=0 vorbereiten=0 punkte=0 rest8=0 us
+F=0 hdperf: kostuempfad 0 Eintraege, 0 Punkte, 0 Zeilen, rest8-Flaeche=0, gesamt 0 ms, dies Bild Treffer 0 Dekodes 0
+F=0 step2.6b ui-overlay: pixels=14453 (optimized: 8-bit scan) zeit 1 ms im Schnitt, max 1 ms (1 Bilder)
+F=0 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) src=(0,0) dst=(280,124) sz=(320x224)
+F=0 CURSOR_TRACE obj=105 state=1 pack=0 img=1 hd=1 rect=(280,124,320x224) mpos=(104,56) n=71680 mean=(42.3,56.8,49.1) red=0 redPct=0.00 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+F=0 hdperf: raumeintritt room=87 t0=2501 bg=103 ms davor=244 ms vorladung=157 ms rest=201 ms erstes_bild=705 ms dekodes=0
+FRAMESTATE t=3256 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=1 CURSOR_SET img=105 room=3 idx=2 mouse=(320,240)
+F=1 CURSOR_ITEM obj=105 room=3 img=2 pos=(320,240)
+F=1 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=1 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=1 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=1 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=1 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=1 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=1 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=1 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=87
+F=1 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=87
+F=1 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=87
+F=1 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=87
+F=1 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=87
+F=1 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=87
+F=1 hdperf: lade objekt obj=105 room=3 state=1 ms=1 w=320 h=224 call=intern cache=kalt
+F=1 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=1 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=3345 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=2 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=2 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=2 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=2 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=2 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=2 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=2 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=2 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=87
+F=2 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=87
+F=2 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=87
+F=2 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=87
+F=2 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=87
+F=2 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=87
+F=2 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=2 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=3430 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=3 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=3 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=3 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=3 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=3 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=3 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=3 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=3 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=87
+F=3 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=87
+F=3 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=87
+F=3 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=87
+F=3 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=87
+F=3 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=87
+F=3 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=3 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=3504 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=4 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=4 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=4 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=4 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=4 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=4 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=4 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=4 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=87
+F=4 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=87
+F=4 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=87
+F=4 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=87
+F=4 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=87
+F=4 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=87
+F=4 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=4 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=3585 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=5 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=5 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=5 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=5 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=5 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=5 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=5 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=5 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=87
+F=5 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=87
+F=5 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=87
+F=5 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=87
+F=5 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=87
+F=5 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=87
+F=5 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=5 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=3711 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=6 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=6 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=6 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=6 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=6 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=6 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=6 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=6 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=87
+F=6 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=87
+F=6 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=87
+F=6 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=87
+F=6 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=87
+F=6 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=87
+F=6 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=6 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=3770 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=7 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=7 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=7 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=7 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=7 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=7 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=7 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=7 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=87
+F=7 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=87
+F=7 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=87
+F=7 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=87
+F=7 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=87
+F=7 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=87
+F=7 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=7 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=3841 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=8 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=8 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=8 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=8 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=8 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=8 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=8 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=8 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=87
+F=8 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=87
+F=8 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=87
+F=8 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=87
+F=8 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=87
+F=8 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=87
+F=8 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=8 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=3919 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=9 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=9 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=9 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=9 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=9 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=9 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=9 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=9 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=87
+F=9 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=87
+F=9 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=87
+F=9 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=87
+F=9 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=87
+F=9 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=87
+F=9 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=9 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=4088 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=10 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=10 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=10 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=10 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=10 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=10 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=10 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=10 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=87
+F=10 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=87
+F=10 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=87
+F=10 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=87
+F=10 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=87
+F=10 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=87
+F=10 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=10 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=4172 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=11 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=11 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=11 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=11 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=11 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=11 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=11 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=11 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=11 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=4238 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=12 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=12 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=12 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=12 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=12 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=12 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=12 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=12 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=12 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=4298 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=13 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=13 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=13 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=13 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=13 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=13 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=13 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=13 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=13 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=4381 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=14 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=14 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=14 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=14 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=14 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=14 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=14 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=14 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=14 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=4464 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=15 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=15 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=15 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=15 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=15 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=15 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=15 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=15 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=15 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=4546 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=16 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=16 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=16 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=16 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=16 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=16 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=16 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=16 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=16 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=4630 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=17 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=17 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=17 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=17 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=17 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=17 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=17 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=17 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=17 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=4714 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=18 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=18 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=18 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=18 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=18 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=18 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=18 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=18 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=18 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=4797 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=19 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=19 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=19 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=19 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=19 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=19 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=19 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=19 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=19 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=4963 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=20 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=20 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=20 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=20 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=20 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=20 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=20 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=20 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=20 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=5025 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=21 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=21 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=21 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=21 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=21 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=21 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=21 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=21 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=21 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=5088 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=22 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=22 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=22 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=22 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=22 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=22 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=22 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=22 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=22 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=5173 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=23 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=23 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=23 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=23 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=23 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=23 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=23 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=23 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=23 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=5255 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=24 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=24 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=24 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=24 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=24 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=24 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=24 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=24 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=24 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=5339 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=25 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=25 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=25 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=25 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=25 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=25 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=25 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=25 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=25 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=5423 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=26 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=26 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=26 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=26 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=26 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=26 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=26 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=26 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=26 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=5506 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=27 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=27 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=27 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=27 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=27 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=27 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=27 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=27 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=27 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=5589 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=28 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=28 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=28 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=28 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=28 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=28 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=28 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=28 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=28 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=5672 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=29 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=29 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=29 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=29 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=29 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=29 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=29 hdperf: hintergrund 2 ms im Schnitt, max 12 ms (30 Bilder)
+F=29 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=29 hdperf: vordergrund 2 ms im Schnitt, max 3 ms, 14453 Vordergrundpixel (30 Bilder)
+F=29 hdperf: vorstufe 0 ms, maskenaufbau 6 ms, zwischenschritt 1 ms (30 Bilder)
+F=29 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=29 hdperf: objekte+kostueme+schrift 12 ms im Schnitt, max 309 ms (30 Bilder)
+F=29 hdperf: kostuemzugriffe treffer=0 dekode=0 (seit Start)
+F=29 hdperf: step2.5 objekte 10 ms, step2.6 kostueme 0 ms (30 Bilder)
+F=29 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+F=29 hdperf: uebergabe an die grafik 1 ms im Schnitt, max 3 ms (30 Bilder)
+FRAMESTATE t=5842 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=30 FRAME-TIMING: avg=39ms max=544ms FPS=25.6 (30 frames)
+F=30 F=30 JEV EGO: actor=1 x=0 y=0 room=87
+F=30 F=30 JEV INVTICK: count=0 objs=
+F=30 F=30 JEV INPUT: userPut=1 cutsceneDepth=0 leftBtn=0
+F=30 hdperf: vorladung 15 ms im Schnitt, max 74 ms (30 Bilder)
+F=30 hdperf: komposition gesamt 54 ms im Schnitt, max 544 ms (30 Bilder)
+F=30 hdperf: bildzeit 106 ms im Schnitt, max 602 ms (30 Runden, 9.4 FPS, davon warten 45 ms, scummLoop 60 ms)
+F=30 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=30 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=30 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=30 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=30 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=30 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=30 room=87 hdRoom=87 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=30 hdgeom: scale=4 camX=0 camY=0 bg=2560x1920 room=640x480 comp=2560x1920 xstart=0 vs=640x480 pitch=648
+F=30 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=30 step2 invArea: fg=197600/2867200 (6.9%) hdRoom=87 curRoom=87 cleanValid=1 verbDraw=0
+F=30 step2.5 objects: loaded=0 skipped=0 culled=6 randdeckend=0 randhalb=0
+F=30 step2.6 costumes: loaded=0 skipped=80 (noCostume=80 noCel=0 noHdCostume=0 loadFail=0) maskiert=0 saum=0 randdeckend=0 randhalb=0 px=0 rest8=0 schatten=0
+F=30 hdperf: kostuempfad je Eintrag laden=0 vorbereiten=0 punkte=0 rest8=0 us
+F=30 hdperf: kostuempfad 0 Eintraege, 0 Punkte, 0 Zeilen, rest8-Flaeche=0, gesamt 0 ms, dies Bild Treffer 0 Dekodes 0
+F=30 step2.6b ui-overlay: pixels=14453 (optimized: 8-bit scan) zeit 1 ms im Schnitt, max 2 ms (30 Bilder)
+F=30 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=30 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=5942 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=31 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=31 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=31 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=31 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=31 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=31 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=31 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=31 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=31 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=6001 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=32 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=32 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=32 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=32 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=32 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=32 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=32 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=32 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=32 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=6067 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=33 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=33 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=33 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=33 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=33 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=33 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=33 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=33 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=33 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=6150 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=34 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=34 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=34 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=34 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=34 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=34 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=34 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=34 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=34 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=6233 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=35 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=35 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=35 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=35 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=35 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=35 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=35 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=35 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=35 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=6316 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=36 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=36 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=36 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=36 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=36 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=36 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=36 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=36 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=36 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=6400 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=37 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=37 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=37 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=37 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=37 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=37 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=37 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=37 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=37 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=6484 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=38 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=38 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=38 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=38 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=38 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=38 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=38 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=38 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=38 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=6567 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=39 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=39 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=39 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=39 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=39 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=39 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=39 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=39 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=39 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=6735 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=40 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=40 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=40 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=40 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=40 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=40 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=40 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=40 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=40 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=6796 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=41 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=41 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=41 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=41 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=41 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=41 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=41 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=41 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=41 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=6860 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=42 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=42 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=42 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=42 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=42 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=42 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=42 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=42 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=42 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=6944 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=43 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=43 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=43 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=43 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=43 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=43 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=43 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=43 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=43 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
+FRAMESTATE t=7028 mx=320 my=240 userPut=1 inv=0 verb=0x0
+F=44 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=44 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=44 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=44 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=44 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=44 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=44 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=44 CURSOR_HD obj=105 mpos=(320,240) hotspot=(34,25) imgPos=(286,215) hdPos=(1144,860) src=(0,0) dst=(1144,860) sz=(320x224)
+F=44 CURSOR_TRACE obj=105 state=2 pack=1 img=2 hd=1 rect=(1144,860,320x224) mpos=(320,240) n=71680 mean=(79.4,87.7,67.1) red=1021 redPct=1.42 surfN=0 surfMean=(0.0,0.0,0.0) surfRedPct=0.00
