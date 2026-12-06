@@ -3834,7 +3834,13 @@ int step2_fgPixels = 0;
 			// werden, solange das Inventarbrett sichtbar ist. Vorher hing dieser Pfad
 			// allein am Queue-Inhalt und malte Symbole auch in geschlossene Raumbilder
 			// (kein CULL im gesamten 2.5b-Pfad).
-			if (inventar && !hdInventoryActiveThisFrame) {
+			// Issue #53ir: Der Blast-Eintrag 114 (Brett wirklich in diesem Bild
+			// gezeichnet) ist bereits der offene Zustand. Die Object-Pfad-Pruefung
+			// kann ihn bei xstart >= Bildbreite verfehlen: visX = MAX(0, vs->w - sdX)
+			// wird dann 0, visiblePixels bleibt 0 und hdInventoryActiveThisFrame
+			// false, obwohl das Brett in der Blast-Queue liegt. Dann wurde das Brett
+			// in 2.6c gezeichnet, die Items hier aber verworfen.
+			if (inventar && !hdInventoryActiveThisFrame && !hdInvBoardInBlast) {
 				step25b_skipped++;
 				continue;
 			}

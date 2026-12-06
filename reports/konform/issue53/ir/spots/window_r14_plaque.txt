@@ -1,0 +1,1794 @@
+FRAMESTATE t=38148 mx=320 my=2 userPut=120 inv=0 verb=0x0
+F=221 INVKEY exec entry mks=16384 userPut=120 room=14 ver=8
+F=221 INVKEY input area=2 val=0 mode=2 script=32 room=14 path=mouseScene zone=0 x=320 y=2
+F=221 INVOPEN runScript n=32 global=1 numGlobal=2000 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=8 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=113 val=61055 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=13 op=6d o6_writeWordVar room=14 frame=221
+F=221 INVOPEN WRITE var=336 old=59205 new=61055 script=32 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=18 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=2147484267 val=1 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=23 op=65 o6_ifNot room=14 frame=221
+F=221 INVOPEN OP slot=9 off=28 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=33 op=6d o6_writeWordVar room=14 frame=221
+F=221 INVOPEN WRITE var=2147484267 new=0 script=32 room=14 frame=221 bit=1
+F=221 INVOPEN OP slot=9 off=38 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=43 op=7c o6_stopScript room=14 frame=221
+F=221 INVOPEN OP slot=9 off=44 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=49 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=54 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=59 op=79 o6_startScript room=14 frame=221
+F=221 INVOPEN startScript script=111 flags=1 arg0=0 arg1=0 curslot=9 room=14 frame=221
+F=221 INVOPEN runScript n=111 global=1 numGlobal=2000 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=60 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=65 op=ac o8_actorOps room=14 frame=221
+F=221 INVOPEN OP slot=9 off=67 op=ac o8_actorOps room=14 frame=221
+F=221 INVOPEN OP slot=9 off=69 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=74 op=ac o8_actorOps room=14 frame=221
+F=221 INVOPEN OP slot=9 off=76 op=ac o8_actorOps room=14 frame=221
+F=221 INVOPEN OP slot=9 off=78 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=83 op=ac o8_actorOps room=14 frame=221
+F=221 INVOPEN OP slot=9 off=85 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=90 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=95 op=ac o8_actorOps room=14 frame=221
+F=221 INVOPEN OP slot=9 off=97 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=102 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=107 op=ac o8_actorOps room=14 frame=221
+F=221 INVOPEN OP slot=9 off=109 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=114 op=ac o8_actorOps room=14 frame=221
+F=221 INVOPEN OP slot=9 off=116 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=121 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=126 op=ac o8_actorOps room=14 frame=221
+F=221 INVOPEN OP slot=9 off=128 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=133 op=ac o8_actorOps room=14 frame=221
+F=221 INVOPEN OP slot=9 off=135 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=2147483692 val=0 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=140 op=65 o6_ifNot room=14 frame=221
+F=221 INVOPEN OP slot=9 off=159 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=164 op=ac o8_actorOps room=14 frame=221
+F=221 INVOPEN OP slot=9 off=166 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=171 op=ac o8_actorOps room=14 frame=221
+F=221 INVOPEN OP slot=9 off=173 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=178 op=ac o8_actorOps room=14 frame=221
+F=221 INVOPEN OP slot=9 off=180 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=611 val=256 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=185 op=ac o8_actorOps room=14 frame=221
+F=221 INVOPEN OP slot=9 off=187 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=31 val=14 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=192 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=197 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=202 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=207 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=212 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=217 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=222 op=cd o6_isAnyOf room=14 frame=221
+F=221 INVOPEN OP slot=9 off=223 op=07 o6_not room=14 frame=221
+F=221 INVOPEN OP slot=9 off=224 op=65 o6_ifNot room=14 frame=221
+F=221 INVOPEN OP slot=9 off=229 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=234 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=239 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=244 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=249 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=254 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=259 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=264 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=269 op=ba o8_kernelSetFunctions room=14 frame=221
+F=221 INVOPEN OP slot=9 off=270 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=275 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=280 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=285 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=290 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=295 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=300 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=305 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=310 op=ba o8_kernelSetFunctions room=14 frame=221
+F=221 INVOPEN OP slot=9 off=311 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=316 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=321 op=a4 o6_animateActor room=14 frame=221
+F=221 INVOPEN OP slot=9 off=322 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=327 op=6d o6_writeWordVar room=14 frame=221
+F=221 INVOPEN WRITE var=643 old=47 new=47 script=32 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=332 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=2147483656 val=0 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=337 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=1073741826 val=2 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=342 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=347 op=08 o6_eq room=14 frame=221
+F=221 INVOPEN OP slot=9 off=348 op=12 o6_land room=14 frame=221
+F=221 INVOPEN OP slot=9 off=349 op=07 o6_not room=14 frame=221
+F=221 INVOPEN OP slot=9 off=350 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=1073741827 val=0 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=355 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=360 op=09 o6_neq room=14 frame=221
+F=221 INVOPEN OP slot=9 off=361 op=12 o6_land room=14 frame=221
+F=221 INVOPEN OP slot=9 off=362 op=65 o6_ifNot room=14 frame=221
+F=221 INVOPEN OP slot=9 off=367 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=5 val=303 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=372 op=6d o6_writeWordVar room=14 frame=221
+F=221 INVOPEN WRITE var=204 old=480 new=303 script=32 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=377 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=6 val=56 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=382 op=6d o6_writeWordVar room=14 frame=221
+F=221 INVOPEN WRITE var=205 old=248 new=56 script=32 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=387 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=3 val=104 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=392 op=6d o6_writeWordVar room=14 frame=221
+F=221 INVOPEN WRITE var=206 old=480 new=104 script=32 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=397 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=4 val=56 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=402 op=6d o6_writeWordVar room=14 frame=221
+F=221 INVOPEN WRITE var=207 old=248 new=56 script=32 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=407 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=312 val=1 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=412 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=417 op=09 o6_neq room=14 frame=221
+F=221 INVOPEN OP slot=9 off=418 op=65 o6_ifNot room=14 frame=221
+F=221 INVOPEN OP slot=9 off=423 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=206 val=104 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=428 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=207 val=56 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=433 op=db o6_getActorFromXY room=14 frame=221
+F=221 INVOPEN OP slot=9 off=434 op=6d o6_writeWordVar room=14 frame=221
+F=221 INVOPEN WRITE var=333 old=342 new=0 script=32 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=439 op=66 o6_jump room=14 frame=221
+F=221 INVOPEN OP slot=9 off=454 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=333 val=0 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=459 op=07 o6_not room=14 frame=221
+F=221 INVOPEN OP slot=9 off=460 op=65 o6_ifNot room=14 frame=221
+F=221 INVOPEN OP slot=9 off=465 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=312 val=1 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=470 op=05 o6_dup room=14 frame=221
+F=221 INVOPEN OP slot=9 off=471 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=476 op=08 o6_eq room=14 frame=221
+F=221 INVOPEN OP slot=9 off=477 op=65 o6_ifNot room=14 frame=221
+F=221 INVOPEN OP slot=9 off=597 op=06 o6_pop room=14 frame=221
+F=221 INVOPEN OP slot=9 off=598 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=204 val=303 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=603 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=205 val=56 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=608 op=dc o6_findObject room=14 frame=221
+F=221 INVOPEN OP slot=9 off=609 op=6d o6_writeWordVar room=14 frame=221
+F=221 INVOPEN WRITE var=333 old=0 new=388 script=32 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=614 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=1073741824 val=2 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=619 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=624 op=08 o6_eq room=14 frame=221
+F=221 INVOPEN OP slot=9 off=625 op=65 o6_ifNot room=14 frame=221
+F=221 INVOPEN OP slot=9 off=645 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=1073741827 val=0 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=650 op=05 o6_dup room=14 frame=221
+F=221 INVOPEN OP slot=9 off=651 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=656 op=08 o6_eq room=14 frame=221
+F=221 INVOPEN OP slot=9 off=657 op=65 o6_ifNot room=14 frame=221
+F=221 INVOPEN OP slot=9 off=683 op=05 o6_dup room=14 frame=221
+F=221 INVOPEN OP slot=9 off=684 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=689 op=08 o6_eq room=14 frame=221
+F=221 INVOPEN OP slot=9 off=690 op=65 o6_ifNot room=14 frame=221
+F=221 INVOPEN OP slot=9 off=695 op=06 o6_pop room=14 frame=221
+F=221 INVOPEN OP slot=9 off=696 op=66 o6_jump room=14 frame=221
+F=221 INVOPEN OP slot=9 off=735 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=1073741826 val=2 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=740 op=05 o6_dup room=14 frame=221
+F=221 INVOPEN OP slot=9 off=741 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=746 op=08 o6_eq room=14 frame=221
+F=221 INVOPEN OP slot=9 off=747 op=65 o6_ifNot room=14 frame=221
+F=221 INVOPEN OP slot=9 off=768 op=05 o6_dup room=14 frame=221
+F=221 INVOPEN OP slot=9 off=769 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=774 op=08 o6_eq room=14 frame=221
+F=221 INVOPEN OP slot=9 off=775 op=65 o6_ifNot room=14 frame=221
+F=221 INVOPEN OP slot=9 off=780 op=06 o6_pop room=14 frame=221
+F=221 INVOPEN OP slot=9 off=781 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=786 op=6d o6_writeWordVar room=14 frame=221
+F=221 INVOPEN WRITE var=332 old=2 new=3 script=32 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=791 op=66 o6_jump room=14 frame=221
+F=221 INVOPEN OP slot=9 off=797 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=802 op=6d o6_writeWordVar room=14 frame=221
+F=221 INVOPEN WRITE var=337 old=0 new=0 script=32 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=807 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=333 val=388 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=812 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=307 val=342 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=817 op=08 o6_eq room=14 frame=221
+F=221 INVOPEN OP slot=9 off=818 op=65 o6_ifNot room=14 frame=221
+F=221 INVOPEN OP slot=9 off=881 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=336 val=61055 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=886 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=338 val=60570 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=891 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=896 op=0e o6_add room=14 frame=221
+F=221 INVOPEN OP slot=9 off=897 op=0b o6_lt room=14 frame=221
+F=221 INVOPEN OP slot=9 off=898 op=65 o6_ifNot room=14 frame=221
+F=221 INVOPEN OP slot=9 off=909 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=333 val=388 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=914 op=6d o6_writeWordVar room=14 frame=221
+F=221 INVOPEN WRITE var=307 old=342 new=388 script=32 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=919 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=332 val=3 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=924 op=6d o6_writeWordVar room=14 frame=221
+F=221 INVOPEN WRITE var=313 old=1 new=3 script=32 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=929 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=336 val=61055 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=934 op=6d o6_writeWordVar room=14 frame=221
+F=221 INVOPEN WRITE var=306 old=59200 new=61055 script=32 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=939 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=332 val=3 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=944 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=949 op=09 o6_neq room=14 frame=221
+F=221 INVOPEN OP slot=9 off=950 op=65 o6_ifNot room=14 frame=221
+F=221 INVOPEN OP slot=9 off=955 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=960 op=6d o6_writeWordVar room=14 frame=221
+F=221 INVOPEN WRITE var=2147483672 new=0 script=32 room=14 frame=221 bit=1
+F=221 INVOPEN OP slot=9 off=965 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=2147483660 val=0 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=970 op=65 o6_ifNot room=14 frame=221
+F=221 INVOPEN OP slot=9 off=995 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=332 val=3 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=1000 op=05 o6_dup room=14 frame=221
+F=221 INVOPEN OP slot=9 off=1001 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=1006 op=08 o6_eq room=14 frame=221
+F=221 INVOPEN OP slot=9 off=1007 op=65 o6_ifNot room=14 frame=221
+F=221 INVOPEN OP slot=9 off=1034 op=05 o6_dup room=14 frame=221
+F=221 INVOPEN OP slot=9 off=1035 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=1040 op=08 o6_eq room=14 frame=221
+F=221 INVOPEN OP slot=9 off=1041 op=65 o6_ifNot room=14 frame=221
+F=221 INVOPEN OP slot=9 off=1068 op=05 o6_dup room=14 frame=221
+F=221 INVOPEN OP slot=9 off=1069 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=1074 op=08 o6_eq room=14 frame=221
+F=221 INVOPEN OP slot=9 off=1075 op=65 o6_ifNot room=14 frame=221
+F=221 INVOPEN OP slot=9 off=1080 op=06 o6_pop room=14 frame=221
+F=221 INVOPEN OP slot=9 off=1081 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=1086 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=1091 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=9 off=1096 op=79 o6_startScript room=14 frame=221
+F=221 INVOPEN startScript script=33 flags=0 arg0=0 arg1=0 curslot=9 room=14 frame=221
+F=221 INVOPEN runScript n=33 global=1 numGlobal=2000 room=14 frame=221
+F=221 INVOPEN startScript script=46 flags=0 arg0=0 arg1=0 curslot=10 room=14 frame=221
+F=221 INVOPEN runScript n=46 global=1 numGlobal=2000 room=14 frame=221
+F=221 INVOPEN OP slot=30 off=8 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=126 val=1 room=14 frame=221
+F=221 INVOPEN OP slot=30 off=13 op=e0 o6_getInventoryCount room=14 frame=221
+F=221 INVOPEN OP slot=30 off=14 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=30 off=19 op=0a o6_gt room=14 frame=221
+F=221 INVOPEN OP slot=30 off=20 op=65 o6_ifNot room=14 frame=221
+F=221 INVOPEN OP slot=30 off=25 op=86 o6_stopSentence room=14 frame=221
+F=221 INVOPEN OP slot=30 off=26 op=ad o8_cameraOps room=14 frame=221
+F=221 INVOPEN OP slot=30 off=28 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=30 off=33 op=ac o8_actorOps room=14 frame=221
+F=221 INVOPEN OP slot=30 off=35 op=ac o8_actorOps room=14 frame=221
+F=221 INVOPEN OP slot=30 off=37 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=14 val=0 room=14 frame=221
+F=221 INVOPEN OP slot=30 off=42 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=126 val=1 room=14 frame=221
+F=221 INVOPEN OP slot=30 off=47 op=08 o6_eq room=14 frame=221
+F=221 INVOPEN OP slot=30 off=48 op=65 o6_ifNot room=14 frame=221
+F=221 INVOPEN OP slot=30 off=59 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=30 off=64 op=6d o6_writeWordVar room=14 frame=221
+F=221 INVOPEN WRITE var=312 old=1 new=3 script=46 room=14 frame=221
+F=221 INVOPEN OP slot=30 off=69 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=30 off=74 op=6d o6_writeWordVar room=14 frame=221
+F=221 INVOPEN WRITE var=2147483657 new=1 script=46 room=14 frame=221 bit=1
+F=221 INVOPEN OP slot=30 off=79 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=9 val=519 room=14 frame=221
+F=221 INVOPEN OP slot=30 off=84 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=30 off=89 op=0e o6_add room=14 frame=221
+F=221 INVOPEN OP slot=30 off=90 op=6d o6_writeWordVar room=14 frame=221
+F=221 INVOPEN WRITE var=321 old=320 new=519 script=46 room=14 frame=221
+F=221 INVOPEN OP slot=30 off=95 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=10 val=240 room=14 frame=221
+F=221 INVOPEN OP slot=30 off=100 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=30 off=105 op=0e o6_add room=14 frame=221
+F=221 INVOPEN OP slot=30 off=106 op=6d o6_writeWordVar room=14 frame=221
+F=221 INVOPEN WRITE var=322 old=220 new=220 script=46 room=14 frame=221
+F=221 INVOPEN OP slot=30 off=111 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=30 off=116 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=30 off=121 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=30 off=126 op=79 o6_startScript room=14 frame=221
+F=221 INVOPEN startScript script=50 flags=1 arg0=0 arg1=0 curslot=30 room=14 frame=221
+F=221 INVOPEN runScript n=50 global=1 numGlobal=2000 room=14 frame=221
+F=221 INVOPEN OP slot=31 off=8 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=31 off=13 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=5 val=303 room=14 frame=221
+F=221 INVOPEN OP slot=31 off=18 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=6 val=56 room=14 frame=221
+F=221 INVOPEN OP slot=31 off=23 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=31 off=28 op=7a o6_startScriptQuick room=14 frame=221
+F=221 INVOPEN runScript n=57 global=1 numGlobal=2000 room=14 frame=221
+F=221 INVOPEN OP slot=31 off=29 op=67 o6_breakHere room=14 frame=221
+F=221 INVOPEN OP slot=30 off=127 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=30 off=132 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=30 off=137 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=30 off=142 op=7d o6_jumpToScript room=14 frame=221
+F=221 INVOPEN runScript n=47 global=1 numGlobal=2000 room=14 frame=221
+F=221 INVOPEN OP slot=9 off=1097 op=66 o6_jump room=14 frame=221
+F=221 INVOPEN OP slot=9 off=1182 op=7b o6_stopObjectCode room=14 frame=221
+F=221 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=1 room=14 frame=221
+F=221 INVOPEN runScript n=47 global=1 numGlobal=2000 room=14 frame=221
+F=221 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=221 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=221 INVOPEN OP slot=31 off=30 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=213 val=0 room=14 frame=221
+F=221 INVOPEN OP slot=31 off=35 op=65 o6_ifNot room=14 frame=221
+F=221 INVOPEN OP slot=31 off=8 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=31 off=13 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=5 val=519 room=14 frame=221
+F=221 INVOPEN OP slot=31 off=18 op=02 o6_pushWordVar room=14 frame=221
+F=221 INVOPEN READ var=6 val=2 room=14 frame=221
+F=221 INVOPEN OP slot=31 off=23 op=01 o6_pushWord room=14 frame=221
+F=221 INVOPEN OP slot=31 off=28 op=7a o6_startScriptQuick room=14 frame=221
+F=221 INVOPEN runScript n=57 global=1 numGlobal=2000 room=14 frame=221
+F=221 INVOPEN OP slot=31 off=29 op=67 o6_breakHere room=14 frame=221
+F=221 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=199 vorlageAusschnitt=199 userPut=120
+F=221 hdperf: lade objekt obj=124 room=3 state=0 ms=2 w=320 h=224 call=render-raumobj cache=kalt
+F=221 hdperf: lade objekt obj=118 room=3 state=0 ms=2 w=320 h=224 call=render-raumobj cache=kalt
+F=221 hdperf: lade objekt obj=231 room=3 state=0 ms=3 w=320 h=224 call=render-raumobj cache=kalt
+F=221 hdperf: lade objekt obj=120 room=3 state=0 ms=4 w=320 h=224 call=render-raumobj cache=kalt
+F=221 CULL obj=120 fl=7 visible=4480 invActive=0
+F=221 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=221 INVBOARD obj114 vis=180112 sw=441 sh=472 need=52038 invActive=1 invOpen=0 room=14 userPut=120 frame=221
+F=221 SKIP obj=115 verdeckt (Treffer 19 von 69)
+F=221 SKIP obj=116 verdeckt (Treffer 20 von 62)
+F=221 SKIP obj=376 verdeckt (Treffer 67 von 200)
+F=221 SKIP obj=383 verdeckt (Treffer 26 von 81)
+F=221 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=221
+F=221 DRAW objekt obj=114 hd=(0,0) 8bit=(0,0) sz=(2560x1888)
+F=221 OBJTRACE pfad=blast obj=114 room=3 state=0 art=inv rect=(0,0,2560,1888) surf=(2560x1888) n=4137910 mean=74 dunkel=3
+F=221 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=221 DRAW objekt obj=120 hd=(400,720) 8bit=(100,180) sz=(320x224)
+F=221 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=221 DRAW objekt obj=231 hd=(760,720) 8bit=(190,180) sz=(320x224)
+F=221 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=221 DRAW objekt obj=118 hd=(1120,720) 8bit=(280,180) sz=(320x224)
+F=221 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=221 DRAW objekt obj=124 hd=(1480,720) 8bit=(370,180) sz=(320x224)
+F=221 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=221 INVBOARD blast obj114 idx=0 count=5 room=14 frame=221
+F=221 DRAW kostuem actor=17 costume=0073 cel=8 hd=(-796,1324) 8bit=(-199,331) blit=1764x288 sort=0
+F=221 DRAW kostuem actor=43 costume=0074 cel=7 hd=(1764,1336) 8bit=(441,334) blit=760x236 sort=0
+F=221 DRAW kostuem actor=21 costume=0068 cel=10 hd=(572,244) 8bit=(143,61) blit=234x195 sort=108
+F=221 DRAW kostuem actor=2 costume=0072 cel=5 hd=(1692,1112) 8bit=(423,278) blit=48x44 sort=240
+F=221 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1164,1208) 8bit=(291,302) blit=218x565 sort=432
+F=221 DRAW kostuem actor=1 costume=0002 cel=58 hd=(1204,1044) 8bit=(301,261) blit=114x170 sort=432
+F=221 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=221
+F=221 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=38354 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=222 INVKEY exec entry mks=0 userPut=120 room=14 ver=8
+F=222 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=14
+F=222 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=1 room=14 frame=222
+F=222 INVOPEN runScript n=47 global=1 numGlobal=2000 room=14 frame=222
+F=222 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=222 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=222 INVOPEN OP slot=31 off=30 op=02 o6_pushWordVar room=14 frame=222
+F=222 INVOPEN READ var=213 val=0 room=14 frame=222
+F=222 INVOPEN OP slot=31 off=35 op=65 o6_ifNot room=14 frame=222
+F=222 INVOPEN OP slot=31 off=8 op=01 o6_pushWord room=14 frame=222
+F=222 INVOPEN OP slot=31 off=13 op=02 o6_pushWordVar room=14 frame=222
+F=222 INVOPEN READ var=5 val=519 room=14 frame=222
+F=222 INVOPEN OP slot=31 off=18 op=02 o6_pushWordVar room=14 frame=222
+F=222 INVOPEN READ var=6 val=2 room=14 frame=222
+F=222 INVOPEN OP slot=31 off=23 op=01 o6_pushWord room=14 frame=222
+F=222 INVOPEN OP slot=31 off=28 op=7a o6_startScriptQuick room=14 frame=222
+F=222 INVOPEN runScript n=57 global=1 numGlobal=2000 room=14 frame=222
+F=222 INVOPEN OP slot=31 off=29 op=67 o6_breakHere room=14 frame=222
+F=222 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=199 vorlageAusschnitt=199 userPut=120
+F=222 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=222 INVBOARD obj114 vis=180128 sw=441 sh=472 need=52038 invActive=1 invOpen=0 room=14 userPut=120 frame=222
+F=222 SKIP obj=115 verdeckt (Treffer 19 von 69)
+F=222 SKIP obj=116 verdeckt (Treffer 20 von 62)
+F=222 SKIP obj=376 verdeckt (Treffer 67 von 200)
+F=222 SKIP obj=383 verdeckt (Treffer 26 von 81)
+F=222 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=222
+F=222 DRAW objekt obj=114 hd=(0,0) 8bit=(0,0) sz=(2560x1888)
+F=222 OBJTRACE pfad=blast obj=114 room=3 state=0 art=inv rect=(0,0,2560,1888) surf=(2560x1888) n=4137910 mean=74 dunkel=3
+F=222 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=222 DRAW objekt obj=120 hd=(400,720) 8bit=(100,180) sz=(320x224)
+F=222 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=222 DRAW objekt obj=231 hd=(760,720) 8bit=(190,180) sz=(320x224)
+F=222 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=222 DRAW objekt obj=118 hd=(1120,720) 8bit=(280,180) sz=(320x224)
+F=222 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=222 DRAW objekt obj=124 hd=(1480,720) 8bit=(370,180) sz=(320x224)
+F=222 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=222 INVBOARD blast obj114 idx=0 count=5 room=14 frame=222
+F=222 DRAW kostuem actor=17 costume=0073 cel=9 hd=(-796,1324) 8bit=(-199,331) blit=1764x288 sort=0
+F=222 DRAW kostuem actor=43 costume=0074 cel=8 hd=(1764,1336) 8bit=(441,334) blit=760x236 sort=0
+F=222 DRAW kostuem actor=21 costume=0068 cel=10 hd=(572,244) 8bit=(143,61) blit=234x195 sort=108
+F=222 DRAW kostuem actor=2 costume=0072 cel=6 hd=(1708,1128) 8bit=(427,282) blit=16x20 sort=240
+F=222 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1164,1208) 8bit=(291,302) blit=218x565 sort=432
+F=222 DRAW kostuem actor=1 costume=0002 cel=58 hd=(1204,1044) 8bit=(301,261) blit=114x170 sort=432
+F=222 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=222
+F=222 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=38699 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=223 INVKEY exec entry mks=0 userPut=120 room=14 ver=8
+F=223 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=14
+F=223 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=1 room=14 frame=223
+F=223 INVOPEN runScript n=47 global=1 numGlobal=2000 room=14 frame=223
+F=223 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=223 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=223 INVOPEN OP slot=31 off=30 op=02 o6_pushWordVar room=14 frame=223
+F=223 INVOPEN READ var=213 val=0 room=14 frame=223
+F=223 INVOPEN OP slot=31 off=35 op=65 o6_ifNot room=14 frame=223
+F=223 INVOPEN OP slot=31 off=8 op=01 o6_pushWord room=14 frame=223
+F=223 INVOPEN OP slot=31 off=13 op=02 o6_pushWordVar room=14 frame=223
+F=223 INVOPEN READ var=5 val=519 room=14 frame=223
+F=223 INVOPEN OP slot=31 off=18 op=02 o6_pushWordVar room=14 frame=223
+F=223 INVOPEN READ var=6 val=2 room=14 frame=223
+F=223 INVOPEN OP slot=31 off=23 op=01 o6_pushWord room=14 frame=223
+F=223 INVOPEN OP slot=31 off=28 op=7a o6_startScriptQuick room=14 frame=223
+F=223 INVOPEN runScript n=57 global=1 numGlobal=2000 room=14 frame=223
+F=223 INVOPEN OP slot=31 off=29 op=67 o6_breakHere room=14 frame=223
+F=223 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=199 vorlageAusschnitt=199 userPut=120
+F=223 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=223 INVBOARD obj114 vis=180112 sw=441 sh=472 need=52038 invActive=1 invOpen=0 room=14 userPut=120 frame=223
+F=223 SKIP obj=115 verdeckt (Treffer 19 von 69)
+F=223 SKIP obj=116 verdeckt (Treffer 20 von 62)
+F=223 SKIP obj=376 verdeckt (Treffer 67 von 200)
+F=223 SKIP obj=383 verdeckt (Treffer 26 von 81)
+F=223 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=223
+F=223 DRAW objekt obj=114 hd=(0,0) 8bit=(0,0) sz=(2560x1888)
+F=223 OBJTRACE pfad=blast obj=114 room=3 state=0 art=inv rect=(0,0,2560,1888) surf=(2560x1888) n=4137910 mean=74 dunkel=3
+F=223 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=223 DRAW objekt obj=120 hd=(400,720) 8bit=(100,180) sz=(320x224)
+F=223 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=223 DRAW objekt obj=231 hd=(760,720) 8bit=(190,180) sz=(320x224)
+F=223 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=223 DRAW objekt obj=118 hd=(1120,720) 8bit=(280,180) sz=(320x224)
+F=223 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=223 DRAW objekt obj=124 hd=(1480,720) 8bit=(370,180) sz=(320x224)
+F=223 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=223 INVBOARD blast obj114 idx=0 count=5 room=14 frame=223
+F=223 DRAW kostuem actor=17 costume=0073 cel=10 hd=(-796,1324) 8bit=(-199,331) blit=1764x284 sort=0
+F=223 DRAW kostuem actor=43 costume=0074 cel=9 hd=(1764,1340) 8bit=(441,335) blit=760x232 sort=0
+F=223 DRAW kostuem actor=21 costume=0068 cel=10 hd=(572,244) 8bit=(143,61) blit=234x195 sort=108
+F=223 DRAW kostuem actor=2 costume=0072 cel=6 hd=(1708,1128) 8bit=(427,282) blit=16x20 sort=240
+F=223 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1164,1208) 8bit=(291,302) blit=218x565 sort=432
+F=223 DRAW kostuem actor=1 costume=0002 cel=58 hd=(1204,1044) 8bit=(301,261) blit=114x170 sort=432
+F=223 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=223
+F=223 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=38867 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=224 INVKEY exec entry mks=0 userPut=120 room=14 ver=8
+F=224 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=14
+F=224 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=1 room=14 frame=224
+F=224 INVOPEN runScript n=47 global=1 numGlobal=2000 room=14 frame=224
+F=224 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=224 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=224 INVOPEN OP slot=31 off=30 op=02 o6_pushWordVar room=14 frame=224
+F=224 INVOPEN READ var=213 val=0 room=14 frame=224
+F=224 INVOPEN OP slot=31 off=35 op=65 o6_ifNot room=14 frame=224
+F=224 INVOPEN OP slot=31 off=8 op=01 o6_pushWord room=14 frame=224
+F=224 INVOPEN OP slot=31 off=13 op=02 o6_pushWordVar room=14 frame=224
+F=224 INVOPEN READ var=5 val=519 room=14 frame=224
+F=224 INVOPEN OP slot=31 off=18 op=02 o6_pushWordVar room=14 frame=224
+F=224 INVOPEN READ var=6 val=2 room=14 frame=224
+F=224 INVOPEN OP slot=31 off=23 op=01 o6_pushWord room=14 frame=224
+F=224 INVOPEN OP slot=31 off=28 op=7a o6_startScriptQuick room=14 frame=224
+F=224 INVOPEN runScript n=57 global=1 numGlobal=2000 room=14 frame=224
+F=224 INVOPEN OP slot=31 off=29 op=67 o6_breakHere room=14 frame=224
+F=224 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=199 vorlageAusschnitt=199 userPut=120
+F=224 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=224 INVBOARD obj114 vis=180128 sw=441 sh=472 need=52038 invActive=1 invOpen=0 room=14 userPut=120 frame=224
+F=224 SKIP obj=115 verdeckt (Treffer 19 von 69)
+F=224 SKIP obj=116 verdeckt (Treffer 20 von 62)
+F=224 SKIP obj=376 verdeckt (Treffer 67 von 200)
+F=224 SKIP obj=383 verdeckt (Treffer 26 von 81)
+F=224 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=224
+F=224 DRAW objekt obj=114 hd=(0,0) 8bit=(0,0) sz=(2560x1888)
+F=224 OBJTRACE pfad=blast obj=114 room=3 state=0 art=inv rect=(0,0,2560,1888) surf=(2560x1888) n=4137910 mean=74 dunkel=3
+F=224 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=224 DRAW objekt obj=120 hd=(400,720) 8bit=(100,180) sz=(320x224)
+F=224 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=224 DRAW objekt obj=231 hd=(760,720) 8bit=(190,180) sz=(320x224)
+F=224 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=224 DRAW objekt obj=118 hd=(1120,720) 8bit=(280,180) sz=(320x224)
+F=224 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=224 DRAW objekt obj=124 hd=(1480,720) 8bit=(370,180) sz=(320x224)
+F=224 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=224 INVBOARD blast obj114 idx=0 count=5 room=14 frame=224
+F=224 DRAW kostuem actor=17 costume=0073 cel=11 hd=(-796,1324) 8bit=(-199,331) blit=1764x284 sort=0
+F=224 DRAW kostuem actor=43 costume=0074 cel=10 hd=(1764,1352) 8bit=(441,338) blit=764x220 sort=0
+F=224 DRAW kostuem actor=21 costume=0068 cel=10 hd=(572,244) 8bit=(143,61) blit=234x195 sort=108
+F=224 DRAW kostuem actor=2 costume=0072 cel=6 hd=(1708,1128) 8bit=(427,282) blit=16x20 sort=240
+F=224 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1164,1208) 8bit=(291,302) blit=218x565 sort=432
+F=224 DRAW kostuem actor=1 costume=0002 cel=58 hd=(1204,1044) 8bit=(301,261) blit=114x170 sort=432
+F=224 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=224
+F=224 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=39039 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=225 INVKEY exec entry mks=0 userPut=120 room=14 ver=8
+F=225 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=14
+F=225 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=1 room=14 frame=225
+F=225 INVOPEN runScript n=47 global=1 numGlobal=2000 room=14 frame=225
+F=225 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=225 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=225 INVOPEN OP slot=31 off=30 op=02 o6_pushWordVar room=14 frame=225
+F=225 INVOPEN READ var=213 val=0 room=14 frame=225
+F=225 INVOPEN OP slot=31 off=35 op=65 o6_ifNot room=14 frame=225
+F=225 INVOPEN OP slot=31 off=8 op=01 o6_pushWord room=14 frame=225
+F=225 INVOPEN OP slot=31 off=13 op=02 o6_pushWordVar room=14 frame=225
+F=225 INVOPEN READ var=5 val=519 room=14 frame=225
+F=225 INVOPEN OP slot=31 off=18 op=02 o6_pushWordVar room=14 frame=225
+F=225 INVOPEN READ var=6 val=2 room=14 frame=225
+F=225 INVOPEN OP slot=31 off=23 op=01 o6_pushWord room=14 frame=225
+F=225 INVOPEN OP slot=31 off=28 op=7a o6_startScriptQuick room=14 frame=225
+F=225 INVOPEN runScript n=57 global=1 numGlobal=2000 room=14 frame=225
+F=225 INVOPEN OP slot=31 off=29 op=67 o6_breakHere room=14 frame=225
+F=225 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=199 vorlageAusschnitt=199 userPut=120
+F=225 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=225 INVBOARD obj114 vis=180112 sw=441 sh=472 need=52038 invActive=1 invOpen=0 room=14 userPut=120 frame=225
+F=225 SKIP obj=115 verdeckt (Treffer 19 von 69)
+F=225 SKIP obj=116 verdeckt (Treffer 20 von 62)
+F=225 SKIP obj=376 verdeckt (Treffer 67 von 200)
+F=225 SKIP obj=383 verdeckt (Treffer 26 von 81)
+F=225 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=225
+F=225 DRAW objekt obj=114 hd=(0,0) 8bit=(0,0) sz=(2560x1888)
+F=225 OBJTRACE pfad=blast obj=114 room=3 state=0 art=inv rect=(0,0,2560,1888) surf=(2560x1888) n=4137910 mean=74 dunkel=3
+F=225 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=225 DRAW objekt obj=120 hd=(400,720) 8bit=(100,180) sz=(320x224)
+F=225 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=225 DRAW objekt obj=231 hd=(760,720) 8bit=(190,180) sz=(320x224)
+F=225 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=225 DRAW objekt obj=118 hd=(1120,720) 8bit=(280,180) sz=(320x224)
+F=225 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=225 DRAW objekt obj=124 hd=(1480,720) 8bit=(370,180) sz=(320x224)
+F=225 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=225 INVBOARD blast obj114 idx=0 count=5 room=14 frame=225
+F=225 DRAW kostuem actor=17 costume=0073 cel=12 hd=(-796,1324) 8bit=(-199,331) blit=1764x296 sort=0
+F=225 DRAW kostuem actor=43 costume=0074 cel=11 hd=(1764,1336) 8bit=(441,334) blit=760x232 sort=0
+F=225 DRAW kostuem actor=21 costume=0068 cel=10 hd=(572,244) 8bit=(143,61) blit=234x195 sort=108
+F=225 DRAW kostuem actor=2 costume=0072 cel=6 hd=(1708,1128) 8bit=(427,282) blit=16x20 sort=240
+F=225 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1164,1208) 8bit=(291,302) blit=218x565 sort=432
+F=225 DRAW kostuem actor=1 costume=0002 cel=58 hd=(1204,1044) 8bit=(301,261) blit=114x170 sort=432
+F=225 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=225
+F=225 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=39337 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=226 INVKEY exec entry mks=0 userPut=120 room=14 ver=8
+F=226 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=14
+F=226 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=1 room=14 frame=226
+F=226 INVOPEN runScript n=47 global=1 numGlobal=2000 room=14 frame=226
+F=226 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=226 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=226 INVOPEN OP slot=31 off=30 op=02 o6_pushWordVar room=14 frame=226
+F=226 INVOPEN READ var=213 val=0 room=14 frame=226
+F=226 INVOPEN OP slot=31 off=35 op=65 o6_ifNot room=14 frame=226
+F=226 INVOPEN OP slot=31 off=8 op=01 o6_pushWord room=14 frame=226
+F=226 INVOPEN OP slot=31 off=13 op=02 o6_pushWordVar room=14 frame=226
+F=226 INVOPEN READ var=5 val=519 room=14 frame=226
+F=226 INVOPEN OP slot=31 off=18 op=02 o6_pushWordVar room=14 frame=226
+F=226 INVOPEN READ var=6 val=2 room=14 frame=226
+F=226 INVOPEN OP slot=31 off=23 op=01 o6_pushWord room=14 frame=226
+F=226 INVOPEN OP slot=31 off=28 op=7a o6_startScriptQuick room=14 frame=226
+F=226 INVOPEN runScript n=57 global=1 numGlobal=2000 room=14 frame=226
+F=226 INVOPEN OP slot=31 off=29 op=67 o6_breakHere room=14 frame=226
+F=226 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=199 vorlageAusschnitt=199 userPut=120
+F=226 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=226 INVBOARD obj114 vis=180112 sw=441 sh=472 need=52038 invActive=1 invOpen=0 room=14 userPut=120 frame=226
+F=226 SKIP obj=115 verdeckt (Treffer 19 von 69)
+F=226 SKIP obj=116 verdeckt (Treffer 20 von 62)
+F=226 SKIP obj=376 verdeckt (Treffer 67 von 200)
+F=226 SKIP obj=383 verdeckt (Treffer 26 von 81)
+F=226 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=226
+F=226 DRAW objekt obj=114 hd=(0,0) 8bit=(0,0) sz=(2560x1888)
+F=226 OBJTRACE pfad=blast obj=114 room=3 state=0 art=inv rect=(0,0,2560,1888) surf=(2560x1888) n=4137910 mean=74 dunkel=3
+F=226 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=226 DRAW objekt obj=120 hd=(400,720) 8bit=(100,180) sz=(320x224)
+F=226 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=226 DRAW objekt obj=231 hd=(760,720) 8bit=(190,180) sz=(320x224)
+F=226 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=226 DRAW objekt obj=118 hd=(1120,720) 8bit=(280,180) sz=(320x224)
+F=226 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=226 DRAW objekt obj=124 hd=(1480,720) 8bit=(370,180) sz=(320x224)
+F=226 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=226 INVBOARD blast obj114 idx=0 count=5 room=14 frame=226
+F=226 DRAW kostuem actor=17 costume=0073 cel=13 hd=(-792,1324) 8bit=(-198,331) blit=1764x296 sort=0
+F=226 DRAW kostuem actor=43 costume=0074 cel=12 hd=(1764,1340) 8bit=(441,335) blit=764x228 sort=0
+F=226 DRAW kostuem actor=21 costume=0068 cel=10 hd=(572,244) 8bit=(143,61) blit=234x195 sort=108
+F=226 DRAW kostuem actor=2 costume=0072 cel=6 hd=(1708,1128) 8bit=(427,282) blit=16x20 sort=240
+F=226 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1164,1208) 8bit=(291,302) blit=218x565 sort=432
+F=226 DRAW kostuem actor=1 costume=0002 cel=58 hd=(1204,1044) 8bit=(301,261) blit=114x170 sort=432
+F=226 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=226
+F=226 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=39514 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=227 INVKEY exec entry mks=0 userPut=120 room=14 ver=8
+F=227 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=14
+F=227 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=1 room=14 frame=227
+F=227 INVOPEN runScript n=47 global=1 numGlobal=2000 room=14 frame=227
+F=227 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=227 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=227 INVOPEN OP slot=31 off=30 op=02 o6_pushWordVar room=14 frame=227
+F=227 INVOPEN READ var=213 val=0 room=14 frame=227
+F=227 INVOPEN OP slot=31 off=35 op=65 o6_ifNot room=14 frame=227
+F=227 INVOPEN OP slot=31 off=8 op=01 o6_pushWord room=14 frame=227
+F=227 INVOPEN OP slot=31 off=13 op=02 o6_pushWordVar room=14 frame=227
+F=227 INVOPEN READ var=5 val=519 room=14 frame=227
+F=227 INVOPEN OP slot=31 off=18 op=02 o6_pushWordVar room=14 frame=227
+F=227 INVOPEN READ var=6 val=2 room=14 frame=227
+F=227 INVOPEN OP slot=31 off=23 op=01 o6_pushWord room=14 frame=227
+F=227 INVOPEN OP slot=31 off=28 op=7a o6_startScriptQuick room=14 frame=227
+F=227 INVOPEN runScript n=57 global=1 numGlobal=2000 room=14 frame=227
+F=227 INVOPEN OP slot=31 off=29 op=67 o6_breakHere room=14 frame=227
+F=227 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=199 vorlageAusschnitt=199 userPut=120
+F=227 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=227 INVBOARD obj114 vis=180176 sw=441 sh=472 need=52038 invActive=1 invOpen=0 room=14 userPut=120 frame=227
+F=227 SKIP obj=115 verdeckt (Treffer 19 von 69)
+F=227 SKIP obj=116 verdeckt (Treffer 20 von 62)
+F=227 SKIP obj=376 verdeckt (Treffer 67 von 200)
+F=227 SKIP obj=383 verdeckt (Treffer 26 von 81)
+F=227 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=227
+F=227 DRAW objekt obj=114 hd=(0,0) 8bit=(0,0) sz=(2560x1888)
+F=227 OBJTRACE pfad=blast obj=114 room=3 state=0 art=inv rect=(0,0,2560,1888) surf=(2560x1888) n=4137910 mean=74 dunkel=3
+F=227 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=227 DRAW objekt obj=120 hd=(400,720) 8bit=(100,180) sz=(320x224)
+F=227 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=227 DRAW objekt obj=231 hd=(760,720) 8bit=(190,180) sz=(320x224)
+F=227 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=227 DRAW objekt obj=118 hd=(1120,720) 8bit=(280,180) sz=(320x224)
+F=227 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=227 DRAW objekt obj=124 hd=(1480,720) 8bit=(370,180) sz=(320x224)
+F=227 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=227 INVBOARD blast obj114 idx=0 count=5 room=14 frame=227
+F=227 DRAW kostuem actor=17 costume=0073 cel=14 hd=(-796,1324) 8bit=(-199,331) blit=1764x296 sort=0
+F=227 DRAW kostuem actor=43 costume=0074 cel=13 hd=(1764,1340) 8bit=(441,335) blit=764x224 sort=0
+F=227 DRAW kostuem actor=21 costume=0068 cel=10 hd=(572,244) 8bit=(143,61) blit=234x195 sort=108
+F=227 DRAW kostuem actor=2 costume=0072 cel=10 hd=(1712,1128) 8bit=(428,282) blit=12x12 sort=240
+F=227 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1164,1208) 8bit=(291,302) blit=218x565 sort=432
+F=227 DRAW kostuem actor=1 costume=0002 cel=58 hd=(1204,1044) 8bit=(301,261) blit=114x170 sort=432
+F=227 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=227
+F=227 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=39691 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=228 INVKEY exec entry mks=0 userPut=120 room=14 ver=8
+F=228 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=14
+F=228 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=1 room=14 frame=228
+F=228 INVOPEN runScript n=47 global=1 numGlobal=2000 room=14 frame=228
+F=228 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=228 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=228 INVOPEN OP slot=31 off=30 op=02 o6_pushWordVar room=14 frame=228
+F=228 INVOPEN READ var=213 val=0 room=14 frame=228
+F=228 INVOPEN OP slot=31 off=35 op=65 o6_ifNot room=14 frame=228
+F=228 INVOPEN OP slot=31 off=8 op=01 o6_pushWord room=14 frame=228
+F=228 INVOPEN OP slot=31 off=13 op=02 o6_pushWordVar room=14 frame=228
+F=228 INVOPEN READ var=5 val=519 room=14 frame=228
+F=228 INVOPEN OP slot=31 off=18 op=02 o6_pushWordVar room=14 frame=228
+F=228 INVOPEN READ var=6 val=2 room=14 frame=228
+F=228 INVOPEN OP slot=31 off=23 op=01 o6_pushWord room=14 frame=228
+F=228 INVOPEN OP slot=31 off=28 op=7a o6_startScriptQuick room=14 frame=228
+F=228 INVOPEN runScript n=57 global=1 numGlobal=2000 room=14 frame=228
+F=228 INVOPEN OP slot=31 off=29 op=67 o6_breakHere room=14 frame=228
+F=228 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=199 vorlageAusschnitt=199 userPut=120
+F=228 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=228 INVBOARD obj114 vis=180160 sw=441 sh=472 need=52038 invActive=1 invOpen=0 room=14 userPut=120 frame=228
+F=228 SKIP obj=115 verdeckt (Treffer 19 von 69)
+F=228 SKIP obj=116 verdeckt (Treffer 20 von 62)
+F=228 SKIP obj=376 verdeckt (Treffer 67 von 200)
+F=228 SKIP obj=383 verdeckt (Treffer 26 von 81)
+F=228 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=228
+F=228 DRAW objekt obj=114 hd=(0,0) 8bit=(0,0) sz=(2560x1888)
+F=228 OBJTRACE pfad=blast obj=114 room=3 state=0 art=inv rect=(0,0,2560,1888) surf=(2560x1888) n=4137910 mean=74 dunkel=3
+F=228 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=228 DRAW objekt obj=120 hd=(400,720) 8bit=(100,180) sz=(320x224)
+F=228 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=228 DRAW objekt obj=231 hd=(760,720) 8bit=(190,180) sz=(320x224)
+F=228 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=228 DRAW objekt obj=118 hd=(1120,720) 8bit=(280,180) sz=(320x224)
+F=228 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=228 DRAW objekt obj=124 hd=(1480,720) 8bit=(370,180) sz=(320x224)
+F=228 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=228 INVBOARD blast obj114 idx=0 count=5 room=14 frame=228
+F=228 DRAW kostuem actor=17 costume=0073 cel=15 hd=(-780,1324) 8bit=(-195,331) blit=1764x296 sort=0
+F=228 DRAW kostuem actor=43 costume=0074 cel=14 hd=(1764,1340) 8bit=(441,335) blit=764x220 sort=0
+F=228 DRAW kostuem actor=21 costume=0068 cel=10 hd=(572,244) 8bit=(143,61) blit=234x195 sort=108
+F=228 DRAW kostuem actor=2 costume=0072 cel=4 hd=(1708,1124) 8bit=(427,281) blit=20x20 sort=240
+F=228 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1164,1208) 8bit=(291,302) blit=218x565 sort=432
+F=228 DRAW kostuem actor=1 costume=0002 cel=58 hd=(1204,1044) 8bit=(301,261) blit=114x170 sort=432
+F=228 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=228
+F=228 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=39991 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=229 INVKEY exec entry mks=0 userPut=120 room=14 ver=8
+F=229 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=14
+F=229 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=1 room=14 frame=229
+F=229 INVOPEN runScript n=47 global=1 numGlobal=2000 room=14 frame=229
+F=229 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=229 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=229 INVOPEN OP slot=31 off=30 op=02 o6_pushWordVar room=14 frame=229
+F=229 INVOPEN READ var=213 val=0 room=14 frame=229
+F=229 INVOPEN OP slot=31 off=35 op=65 o6_ifNot room=14 frame=229
+F=229 INVOPEN OP slot=31 off=8 op=01 o6_pushWord room=14 frame=229
+F=229 INVOPEN OP slot=31 off=13 op=02 o6_pushWordVar room=14 frame=229
+F=229 INVOPEN READ var=5 val=519 room=14 frame=229
+F=229 INVOPEN OP slot=31 off=18 op=02 o6_pushWordVar room=14 frame=229
+F=229 INVOPEN READ var=6 val=2 room=14 frame=229
+F=229 INVOPEN OP slot=31 off=23 op=01 o6_pushWord room=14 frame=229
+F=229 INVOPEN OP slot=31 off=28 op=7a o6_startScriptQuick room=14 frame=229
+F=229 INVOPEN runScript n=57 global=1 numGlobal=2000 room=14 frame=229
+F=229 INVOPEN OP slot=31 off=29 op=67 o6_breakHere room=14 frame=229
+F=229 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=199 vorlageAusschnitt=199 userPut=120
+F=229 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=229 INVBOARD obj114 vis=180160 sw=441 sh=472 need=52038 invActive=1 invOpen=0 room=14 userPut=120 frame=229
+F=229 SKIP obj=115 verdeckt (Treffer 19 von 69)
+F=229 SKIP obj=116 verdeckt (Treffer 20 von 62)
+F=229 SKIP obj=376 verdeckt (Treffer 67 von 200)
+F=229 SKIP obj=383 verdeckt (Treffer 26 von 81)
+F=229 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=229
+F=229 DRAW objekt obj=114 hd=(0,0) 8bit=(0,0) sz=(2560x1888)
+F=229 OBJTRACE pfad=blast obj=114 room=3 state=0 art=inv rect=(0,0,2560,1888) surf=(2560x1888) n=4137910 mean=74 dunkel=3
+F=229 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=229 DRAW objekt obj=120 hd=(400,720) 8bit=(100,180) sz=(320x224)
+F=229 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=229 DRAW objekt obj=231 hd=(760,720) 8bit=(190,180) sz=(320x224)
+F=229 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=229 DRAW objekt obj=118 hd=(1120,720) 8bit=(280,180) sz=(320x224)
+F=229 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=229 DRAW objekt obj=124 hd=(1480,720) 8bit=(370,180) sz=(320x224)
+F=229 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=229 INVBOARD blast obj114 idx=0 count=5 room=14 frame=229
+F=229 DRAW kostuem actor=17 costume=0073 cel=16 hd=(-788,1324) 8bit=(-197,331) blit=1764x296 sort=0
+F=229 DRAW kostuem actor=43 costume=0074 cel=15 hd=(1764,1340) 8bit=(441,335) blit=764x220 sort=0
+F=229 DRAW kostuem actor=21 costume=0068 cel=10 hd=(572,244) 8bit=(143,61) blit=234x195 sort=108
+F=229 DRAW kostuem actor=2 costume=0072 cel=5 hd=(1692,1112) 8bit=(423,278) blit=48x44 sort=240
+F=229 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1164,1208) 8bit=(291,302) blit=218x565 sort=432
+F=229 DRAW kostuem actor=1 costume=0002 cel=58 hd=(1204,1044) 8bit=(301,261) blit=114x170 sort=432
+F=229 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=229
+F=229 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=40159 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=230 INVKEY exec entry mks=0 userPut=120 room=14 ver=8
+F=230 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=14
+F=230 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=1 room=14 frame=230
+F=230 INVOPEN runScript n=47 global=1 numGlobal=2000 room=14 frame=230
+F=230 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=230 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=230 INVOPEN startScript script=203 flags=1 arg0=0 arg1=0 curslot=8 room=14 frame=230
+F=230 INVOPEN runScript n=203 global=1 numGlobal=2000 room=14 frame=230
+F=230 INVOPEN OP slot=31 off=30 op=02 o6_pushWordVar room=14 frame=230
+F=230 INVOPEN READ var=213 val=0 room=14 frame=230
+F=230 INVOPEN OP slot=31 off=35 op=65 o6_ifNot room=14 frame=230
+F=230 INVOPEN OP slot=31 off=8 op=01 o6_pushWord room=14 frame=230
+F=230 INVOPEN OP slot=31 off=13 op=02 o6_pushWordVar room=14 frame=230
+F=230 INVOPEN READ var=5 val=519 room=14 frame=230
+F=230 INVOPEN OP slot=31 off=18 op=02 o6_pushWordVar room=14 frame=230
+F=230 INVOPEN READ var=6 val=2 room=14 frame=230
+F=230 INVOPEN OP slot=31 off=23 op=01 o6_pushWord room=14 frame=230
+F=230 INVOPEN OP slot=31 off=28 op=7a o6_startScriptQuick room=14 frame=230
+F=230 INVOPEN runScript n=57 global=1 numGlobal=2000 room=14 frame=230
+F=230 INVOPEN OP slot=31 off=29 op=67 o6_breakHere room=14 frame=230
+F=230 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=199 vorlageAusschnitt=199 userPut=120
+F=230 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=230 INVBOARD obj114 vis=180160 sw=441 sh=472 need=52038 invActive=1 invOpen=0 room=14 userPut=120 frame=230
+F=230 SKIP obj=115 verdeckt (Treffer 19 von 69)
+F=230 SKIP obj=116 verdeckt (Treffer 20 von 62)
+F=230 SKIP obj=376 verdeckt (Treffer 67 von 200)
+F=230 SKIP obj=383 verdeckt (Treffer 26 von 81)
+F=230 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=230
+F=230 DRAW objekt obj=114 hd=(0,0) 8bit=(0,0) sz=(2560x1888)
+F=230 OBJTRACE pfad=blast obj=114 room=3 state=0 art=inv rect=(0,0,2560,1888) surf=(2560x1888) n=4137910 mean=74 dunkel=3
+F=230 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=230 DRAW objekt obj=120 hd=(400,720) 8bit=(100,180) sz=(320x224)
+F=230 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=230 DRAW objekt obj=231 hd=(760,720) 8bit=(190,180) sz=(320x224)
+F=230 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=230 DRAW objekt obj=118 hd=(1120,720) 8bit=(280,180) sz=(320x224)
+F=230 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=230 DRAW objekt obj=124 hd=(1480,720) 8bit=(370,180) sz=(320x224)
+F=230 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=230 INVBOARD blast obj114 idx=0 count=5 room=14 frame=230
+F=230 DRAW kostuem actor=17 costume=0073 cel=17 hd=(-796,1324) 8bit=(-199,331) blit=1764x296 sort=0
+F=230 DRAW kostuem actor=43 costume=0074 cel=16 hd=(1764,1340) 8bit=(441,335) blit=764x224 sort=0
+F=230 DRAW kostuem actor=21 costume=0068 cel=10 hd=(572,244) 8bit=(143,61) blit=234x195 sort=108
+F=230 DRAW kostuem actor=2 costume=0072 cel=6 hd=(1708,1128) 8bit=(427,282) blit=16x20 sort=240
+F=230 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1164,1208) 8bit=(291,302) blit=218x565 sort=432
+F=230 DRAW kostuem actor=1 costume=0002 cel=58 hd=(1204,1044) 8bit=(301,261) blit=114x170 sort=432
+F=230 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=230
+F=230 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=40341 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=231 INVKEY exec entry mks=0 userPut=120 room=14 ver=8
+F=231 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=14
+F=231 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=1 room=14 frame=231
+F=231 INVOPEN runScript n=47 global=1 numGlobal=2000 room=14 frame=231
+F=231 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=231 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=231 INVOPEN OP slot=31 off=30 op=02 o6_pushWordVar room=14 frame=231
+F=231 INVOPEN READ var=213 val=0 room=14 frame=231
+F=231 INVOPEN OP slot=31 off=35 op=65 o6_ifNot room=14 frame=231
+F=231 INVOPEN OP slot=31 off=8 op=01 o6_pushWord room=14 frame=231
+F=231 INVOPEN OP slot=31 off=13 op=02 o6_pushWordVar room=14 frame=231
+F=231 INVOPEN READ var=5 val=519 room=14 frame=231
+F=231 INVOPEN OP slot=31 off=18 op=02 o6_pushWordVar room=14 frame=231
+F=231 INVOPEN READ var=6 val=2 room=14 frame=231
+F=231 INVOPEN OP slot=31 off=23 op=01 o6_pushWord room=14 frame=231
+F=231 INVOPEN OP slot=31 off=28 op=7a o6_startScriptQuick room=14 frame=231
+F=231 INVOPEN runScript n=57 global=1 numGlobal=2000 room=14 frame=231
+F=231 INVOPEN OP slot=31 off=29 op=67 o6_breakHere room=14 frame=231
+F=231 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=199 vorlageAusschnitt=199 userPut=120
+F=231 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=231 INVBOARD obj114 vis=180160 sw=441 sh=472 need=52038 invActive=1 invOpen=0 room=14 userPut=120 frame=231
+F=231 SKIP obj=115 verdeckt (Treffer 19 von 69)
+F=231 SKIP obj=116 verdeckt (Treffer 20 von 62)
+F=231 SKIP obj=376 verdeckt (Treffer 67 von 200)
+F=231 SKIP obj=383 verdeckt (Treffer 26 von 81)
+F=231 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=231
+F=231 DRAW objekt obj=114 hd=(0,0) 8bit=(0,0) sz=(2560x1888)
+F=231 OBJTRACE pfad=blast obj=114 room=3 state=0 art=inv rect=(0,0,2560,1888) surf=(2560x1888) n=4137910 mean=74 dunkel=3
+F=231 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=231 DRAW objekt obj=120 hd=(400,720) 8bit=(100,180) sz=(320x224)
+F=231 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=231 DRAW objekt obj=231 hd=(760,720) 8bit=(190,180) sz=(320x224)
+F=231 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=231 DRAW objekt obj=118 hd=(1120,720) 8bit=(280,180) sz=(320x224)
+F=231 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=231 DRAW objekt obj=124 hd=(1480,720) 8bit=(370,180) sz=(320x224)
+F=231 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=231 INVBOARD blast obj114 idx=0 count=5 room=14 frame=231
+F=231 DRAW kostuem actor=17 costume=0073 cel=18 hd=(-796,1324) 8bit=(-199,331) blit=1764x296 sort=0
+F=231 DRAW kostuem actor=43 costume=0074 cel=17 hd=(1764,1340) 8bit=(441,335) blit=764x224 sort=0
+F=231 DRAW kostuem actor=21 costume=0068 cel=4 hd=(572,244) 8bit=(143,61) blit=234x195 sort=108
+F=231 DRAW kostuem actor=2 costume=0072 cel=6 hd=(1708,1128) 8bit=(427,282) blit=16x20 sort=240
+F=231 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1164,1208) 8bit=(291,302) blit=218x565 sort=432
+F=231 DRAW kostuem actor=1 costume=0002 cel=413 hd=(1204,1044) 8bit=(301,261) blit=114x170 sort=432
+F=231 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=231
+F=231 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=40667 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=232 INVKEY exec entry mks=0 userPut=120 room=14 ver=8
+F=232 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=14
+F=232 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=1 room=14 frame=232
+F=232 INVOPEN runScript n=47 global=1 numGlobal=2000 room=14 frame=232
+F=232 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=232 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=232 INVOPEN OP slot=31 off=30 op=02 o6_pushWordVar room=14 frame=232
+F=232 INVOPEN READ var=213 val=0 room=14 frame=232
+F=232 INVOPEN OP slot=31 off=35 op=65 o6_ifNot room=14 frame=232
+F=232 INVOPEN OP slot=31 off=8 op=01 o6_pushWord room=14 frame=232
+F=232 INVOPEN OP slot=31 off=13 op=02 o6_pushWordVar room=14 frame=232
+F=232 INVOPEN READ var=5 val=519 room=14 frame=232
+F=232 INVOPEN OP slot=31 off=18 op=02 o6_pushWordVar room=14 frame=232
+F=232 INVOPEN READ var=6 val=2 room=14 frame=232
+F=232 INVOPEN OP slot=31 off=23 op=01 o6_pushWord room=14 frame=232
+F=232 INVOPEN OP slot=31 off=28 op=7a o6_startScriptQuick room=14 frame=232
+F=232 INVOPEN runScript n=57 global=1 numGlobal=2000 room=14 frame=232
+F=232 INVOPEN OP slot=31 off=29 op=67 o6_breakHere room=14 frame=232
+F=232 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=199 vorlageAusschnitt=199 userPut=120
+F=232 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=232 INVBOARD obj114 vis=180128 sw=441 sh=472 need=52038 invActive=1 invOpen=0 room=14 userPut=120 frame=232
+F=232 SKIP obj=115 verdeckt (Treffer 19 von 69)
+F=232 SKIP obj=116 verdeckt (Treffer 20 von 62)
+F=232 SKIP obj=376 verdeckt (Treffer 67 von 200)
+F=232 SKIP obj=383 verdeckt (Treffer 26 von 81)
+F=232 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=232
+F=232 DRAW objekt obj=114 hd=(0,0) 8bit=(0,0) sz=(2560x1888)
+F=232 OBJTRACE pfad=blast obj=114 room=3 state=0 art=inv rect=(0,0,2560,1888) surf=(2560x1888) n=4137910 mean=74 dunkel=3
+F=232 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=232 DRAW objekt obj=120 hd=(400,720) 8bit=(100,180) sz=(320x224)
+F=232 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=232 DRAW objekt obj=231 hd=(760,720) 8bit=(190,180) sz=(320x224)
+F=232 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=232 DRAW objekt obj=118 hd=(1120,720) 8bit=(280,180) sz=(320x224)
+F=232 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=232 DRAW objekt obj=124 hd=(1480,720) 8bit=(370,180) sz=(320x224)
+F=232 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=232 INVBOARD blast obj114 idx=0 count=5 room=14 frame=232
+F=232 DRAW kostuem actor=17 costume=0073 cel=19 hd=(-796,1324) 8bit=(-199,331) blit=1764x296 sort=0
+F=232 DRAW kostuem actor=43 costume=0074 cel=18 hd=(1764,1340) 8bit=(441,335) blit=764x232 sort=0
+F=232 DRAW kostuem actor=21 costume=0068 cel=10 hd=(572,244) 8bit=(143,61) blit=234x195 sort=108
+F=232 DRAW kostuem actor=2 costume=0072 cel=6 hd=(1708,1128) 8bit=(427,282) blit=16x20 sort=240
+F=232 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1164,1208) 8bit=(291,302) blit=218x565 sort=432
+F=232 DRAW kostuem actor=1 costume=0002 cel=363 hd=(1204,1044) 8bit=(301,261) blit=114x170 sort=432
+F=232 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=232
+F=232 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=40848 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=233 INVKEY exec entry mks=0 userPut=120 room=14 ver=8
+F=233 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=14
+F=233 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=1 room=14 frame=233
+F=233 INVOPEN runScript n=47 global=1 numGlobal=2000 room=14 frame=233
+F=233 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=233 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=233 INVOPEN OP slot=31 off=30 op=02 o6_pushWordVar room=14 frame=233
+F=233 INVOPEN READ var=213 val=0 room=14 frame=233
+F=233 INVOPEN OP slot=31 off=35 op=65 o6_ifNot room=14 frame=233
+F=233 INVOPEN OP slot=31 off=8 op=01 o6_pushWord room=14 frame=233
+F=233 INVOPEN OP slot=31 off=13 op=02 o6_pushWordVar room=14 frame=233
+F=233 INVOPEN READ var=5 val=519 room=14 frame=233
+F=233 INVOPEN OP slot=31 off=18 op=02 o6_pushWordVar room=14 frame=233
+F=233 INVOPEN READ var=6 val=2 room=14 frame=233
+F=233 INVOPEN OP slot=31 off=23 op=01 o6_pushWord room=14 frame=233
+F=233 INVOPEN OP slot=31 off=28 op=7a o6_startScriptQuick room=14 frame=233
+F=233 INVOPEN runScript n=57 global=1 numGlobal=2000 room=14 frame=233
+F=233 INVOPEN OP slot=31 off=29 op=67 o6_breakHere room=14 frame=233
+F=233 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=199 vorlageAusschnitt=199 userPut=120
+F=233 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=233 INVBOARD obj114 vis=180112 sw=441 sh=472 need=52038 invActive=1 invOpen=0 room=14 userPut=120 frame=233
+F=233 SKIP obj=115 verdeckt (Treffer 19 von 69)
+F=233 SKIP obj=116 verdeckt (Treffer 20 von 62)
+F=233 SKIP obj=376 verdeckt (Treffer 67 von 200)
+F=233 SKIP obj=383 verdeckt (Treffer 26 von 81)
+F=233 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=233
+F=233 DRAW objekt obj=114 hd=(0,0) 8bit=(0,0) sz=(2560x1888)
+F=233 OBJTRACE pfad=blast obj=114 room=3 state=0 art=inv rect=(0,0,2560,1888) surf=(2560x1888) n=4137910 mean=74 dunkel=3
+F=233 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=233 DRAW objekt obj=120 hd=(400,720) 8bit=(100,180) sz=(320x224)
+F=233 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=233 DRAW objekt obj=231 hd=(760,720) 8bit=(190,180) sz=(320x224)
+F=233 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=233 DRAW objekt obj=118 hd=(1120,720) 8bit=(280,180) sz=(320x224)
+F=233 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=233 DRAW objekt obj=124 hd=(1480,720) 8bit=(370,180) sz=(320x224)
+F=233 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=233 INVBOARD blast obj114 idx=0 count=5 room=14 frame=233
+F=233 DRAW kostuem actor=17 costume=0073 cel=20 hd=(-796,1324) 8bit=(-199,331) blit=1764x288 sort=0
+F=233 DRAW kostuem actor=43 costume=0074 cel=19 hd=(1764,1340) 8bit=(441,335) blit=764x232 sort=0
+F=233 DRAW kostuem actor=21 costume=0068 cel=13 hd=(572,244) 8bit=(143,61) blit=234x195 sort=108
+F=233 DRAW kostuem actor=2 costume=0072 cel=6 hd=(1708,1128) 8bit=(427,282) blit=16x20 sort=240
+F=233 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1164,1208) 8bit=(291,302) blit=218x565 sort=432
+F=233 DRAW kostuem actor=1 costume=0002 cel=58 hd=(1204,1044) 8bit=(301,261) blit=114x170 sort=432
+F=233 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=233
+F=233 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=41016 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=234 INVKEY exec entry mks=0 userPut=120 room=14 ver=8
+F=234 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=14
+F=234 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=1 room=14 frame=234
+F=234 INVOPEN runScript n=47 global=1 numGlobal=2000 room=14 frame=234
+F=234 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=234 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=234 INVOPEN OP slot=31 off=30 op=02 o6_pushWordVar room=14 frame=234
+F=234 INVOPEN READ var=213 val=0 room=14 frame=234
+F=234 INVOPEN OP slot=31 off=35 op=65 o6_ifNot room=14 frame=234
+F=234 INVOPEN OP slot=31 off=8 op=01 o6_pushWord room=14 frame=234
+F=234 INVOPEN OP slot=31 off=13 op=02 o6_pushWordVar room=14 frame=234
+F=234 INVOPEN READ var=5 val=519 room=14 frame=234
+F=234 INVOPEN OP slot=31 off=18 op=02 o6_pushWordVar room=14 frame=234
+F=234 INVOPEN READ var=6 val=2 room=14 frame=234
+F=234 INVOPEN OP slot=31 off=23 op=01 o6_pushWord room=14 frame=234
+F=234 INVOPEN OP slot=31 off=28 op=7a o6_startScriptQuick room=14 frame=234
+F=234 INVOPEN runScript n=57 global=1 numGlobal=2000 room=14 frame=234
+F=234 INVOPEN OP slot=31 off=29 op=67 o6_breakHere room=14 frame=234
+F=234 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=199 vorlageAusschnitt=199 userPut=120
+F=234 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=234 INVBOARD obj114 vis=180144 sw=441 sh=472 need=52038 invActive=1 invOpen=0 room=14 userPut=120 frame=234
+F=234 SKIP obj=115 verdeckt (Treffer 19 von 69)
+F=234 SKIP obj=116 verdeckt (Treffer 20 von 62)
+F=234 SKIP obj=376 verdeckt (Treffer 67 von 200)
+F=234 SKIP obj=383 verdeckt (Treffer 26 von 81)
+F=234 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=234
+F=234 DRAW objekt obj=114 hd=(0,0) 8bit=(0,0) sz=(2560x1888)
+F=234 OBJTRACE pfad=blast obj=114 room=3 state=0 art=inv rect=(0,0,2560,1888) surf=(2560x1888) n=4137910 mean=74 dunkel=3
+F=234 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=234 DRAW objekt obj=120 hd=(400,720) 8bit=(100,180) sz=(320x224)
+F=234 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=234 DRAW objekt obj=231 hd=(760,720) 8bit=(190,180) sz=(320x224)
+F=234 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=234 DRAW objekt obj=118 hd=(1120,720) 8bit=(280,180) sz=(320x224)
+F=234 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=234 DRAW objekt obj=124 hd=(1480,720) 8bit=(370,180) sz=(320x224)
+F=234 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=234 INVBOARD blast obj114 idx=0 count=5 room=14 frame=234
+F=234 DRAW kostuem actor=17 costume=0073 cel=21 hd=(-796,1324) 8bit=(-199,331) blit=1764x288 sort=0
+F=234 DRAW kostuem actor=43 costume=0074 cel=20 hd=(1764,1336) 8bit=(441,334) blit=764x236 sort=0
+F=234 DRAW kostuem actor=21 costume=0068 cel=10 hd=(572,244) 8bit=(143,61) blit=234x195 sort=108
+F=234 DRAW kostuem actor=2 costume=0072 cel=6 hd=(1708,1128) 8bit=(427,282) blit=16x20 sort=240
+F=234 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1164,1208) 8bit=(291,302) blit=218x565 sort=432
+F=234 DRAW kostuem actor=1 costume=0002 cel=58 hd=(1204,1044) 8bit=(301,261) blit=114x170 sort=432
+F=234 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=234
+F=234 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=41326 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=235 INVKEY exec entry mks=0 userPut=120 room=14 ver=8
+F=235 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=14
+F=235 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=1 room=14 frame=235
+F=235 INVOPEN runScript n=47 global=1 numGlobal=2000 room=14 frame=235
+F=235 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=235 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=235 INVOPEN OP slot=31 off=30 op=02 o6_pushWordVar room=14 frame=235
+F=235 INVOPEN READ var=213 val=0 room=14 frame=235
+F=235 INVOPEN OP slot=31 off=35 op=65 o6_ifNot room=14 frame=235
+F=235 INVOPEN OP slot=31 off=8 op=01 o6_pushWord room=14 frame=235
+F=235 INVOPEN OP slot=31 off=13 op=02 o6_pushWordVar room=14 frame=235
+F=235 INVOPEN READ var=5 val=519 room=14 frame=235
+F=235 INVOPEN OP slot=31 off=18 op=02 o6_pushWordVar room=14 frame=235
+F=235 INVOPEN READ var=6 val=2 room=14 frame=235
+F=235 INVOPEN OP slot=31 off=23 op=01 o6_pushWord room=14 frame=235
+F=235 INVOPEN OP slot=31 off=28 op=7a o6_startScriptQuick room=14 frame=235
+F=235 INVOPEN runScript n=57 global=1 numGlobal=2000 room=14 frame=235
+F=235 INVOPEN OP slot=31 off=29 op=67 o6_breakHere room=14 frame=235
+F=235 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=199 vorlageAusschnitt=199 userPut=120
+F=235 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=235 INVBOARD obj114 vis=180128 sw=441 sh=472 need=52038 invActive=1 invOpen=0 room=14 userPut=120 frame=235
+F=235 SKIP obj=115 verdeckt (Treffer 19 von 69)
+F=235 SKIP obj=116 verdeckt (Treffer 20 von 62)
+F=235 SKIP obj=376 verdeckt (Treffer 67 von 200)
+F=235 SKIP obj=383 verdeckt (Treffer 26 von 81)
+F=235 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=235
+F=235 DRAW objekt obj=114 hd=(0,0) 8bit=(0,0) sz=(2560x1888)
+F=235 OBJTRACE pfad=blast obj=114 room=3 state=0 art=inv rect=(0,0,2560,1888) surf=(2560x1888) n=4137910 mean=74 dunkel=3
+F=235 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=235 DRAW objekt obj=120 hd=(400,720) 8bit=(100,180) sz=(320x224)
+F=235 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=235 DRAW objekt obj=231 hd=(760,720) 8bit=(190,180) sz=(320x224)
+F=235 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=235 DRAW objekt obj=118 hd=(1120,720) 8bit=(280,180) sz=(320x224)
+F=235 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=235 DRAW objekt obj=124 hd=(1480,720) 8bit=(370,180) sz=(320x224)
+F=235 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=235 INVBOARD blast obj114 idx=0 count=5 room=14 frame=235
+F=235 DRAW kostuem actor=17 costume=0073 cel=22 hd=(-796,1324) 8bit=(-199,331) blit=1764x288 sort=0
+F=235 DRAW kostuem actor=43 costume=0074 cel=21 hd=(1764,1336) 8bit=(441,334) blit=760x232 sort=0
+F=235 DRAW kostuem actor=21 costume=0068 cel=10 hd=(572,244) 8bit=(143,61) blit=234x195 sort=108
+F=235 DRAW kostuem actor=2 costume=0072 cel=6 hd=(1708,1128) 8bit=(427,282) blit=16x20 sort=240
+F=235 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1164,1208) 8bit=(291,302) blit=218x565 sort=432
+F=235 DRAW kostuem actor=1 costume=0002 cel=58 hd=(1204,1044) 8bit=(301,261) blit=114x170 sort=432
+F=235 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=235
+F=235 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=41493 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=236 INVKEY exec entry mks=0 userPut=120 room=14 ver=8
+F=236 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=14
+F=236 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=1 room=14 frame=236
+F=236 INVOPEN runScript n=47 global=1 numGlobal=2000 room=14 frame=236
+F=236 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=236 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=236 INVOPEN OP slot=31 off=30 op=02 o6_pushWordVar room=14 frame=236
+F=236 INVOPEN READ var=213 val=0 room=14 frame=236
+F=236 INVOPEN OP slot=31 off=35 op=65 o6_ifNot room=14 frame=236
+F=236 INVOPEN OP slot=31 off=8 op=01 o6_pushWord room=14 frame=236
+F=236 INVOPEN OP slot=31 off=13 op=02 o6_pushWordVar room=14 frame=236
+F=236 INVOPEN READ var=5 val=519 room=14 frame=236
+F=236 INVOPEN OP slot=31 off=18 op=02 o6_pushWordVar room=14 frame=236
+F=236 INVOPEN READ var=6 val=2 room=14 frame=236
+F=236 INVOPEN OP slot=31 off=23 op=01 o6_pushWord room=14 frame=236
+F=236 INVOPEN OP slot=31 off=28 op=7a o6_startScriptQuick room=14 frame=236
+F=236 INVOPEN runScript n=57 global=1 numGlobal=2000 room=14 frame=236
+F=236 INVOPEN OP slot=31 off=29 op=67 o6_breakHere room=14 frame=236
+F=236 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=199 vorlageAusschnitt=199 userPut=120
+F=236 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=236 INVBOARD obj114 vis=180144 sw=441 sh=472 need=52038 invActive=1 invOpen=0 room=14 userPut=120 frame=236
+F=236 SKIP obj=115 verdeckt (Treffer 19 von 69)
+F=236 SKIP obj=116 verdeckt (Treffer 20 von 62)
+F=236 SKIP obj=376 verdeckt (Treffer 67 von 200)
+F=236 SKIP obj=383 verdeckt (Treffer 26 von 81)
+F=236 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=236
+F=236 DRAW objekt obj=114 hd=(0,0) 8bit=(0,0) sz=(2560x1888)
+F=236 OBJTRACE pfad=blast obj=114 room=3 state=0 art=inv rect=(0,0,2560,1888) surf=(2560x1888) n=4137910 mean=74 dunkel=3
+F=236 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=236 DRAW objekt obj=120 hd=(400,720) 8bit=(100,180) sz=(320x224)
+F=236 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=236 DRAW objekt obj=231 hd=(760,720) 8bit=(190,180) sz=(320x224)
+F=236 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=236 DRAW objekt obj=118 hd=(1120,720) 8bit=(280,180) sz=(320x224)
+F=236 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=236 DRAW objekt obj=124 hd=(1480,720) 8bit=(370,180) sz=(320x224)
+F=236 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=236 INVBOARD blast obj114 idx=0 count=5 room=14 frame=236
+F=236 DRAW kostuem actor=17 costume=0073 cel=23 hd=(-796,1324) 8bit=(-199,331) blit=1764x288 sort=0
+F=236 DRAW kostuem actor=43 costume=0074 cel=22 hd=(1764,1336) 8bit=(441,334) blit=760x236 sort=0
+F=236 DRAW kostuem actor=21 costume=0068 cel=10 hd=(572,244) 8bit=(143,61) blit=234x195 sort=108
+F=236 DRAW kostuem actor=2 costume=0072 cel=35 hd=(1668,1472) 8bit=(417,368) blit=24x28 sort=240
+F=236 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1164,1208) 8bit=(291,302) blit=218x565 sort=432
+F=236 DRAW kostuem actor=1 costume=0002 cel=58 hd=(1204,1044) 8bit=(301,261) blit=114x170 sort=432
+F=236 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=236
+F=236 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=41664 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=237 INVKEY exec entry mks=0 userPut=120 room=14 ver=8
+F=237 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=14
+F=237 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=1 room=14 frame=237
+F=237 INVOPEN runScript n=47 global=1 numGlobal=2000 room=14 frame=237
+F=237 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=237 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=237 INVOPEN OP slot=31 off=30 op=02 o6_pushWordVar room=14 frame=237
+F=237 INVOPEN READ var=213 val=0 room=14 frame=237
+F=237 INVOPEN OP slot=31 off=35 op=65 o6_ifNot room=14 frame=237
+F=237 INVOPEN OP slot=31 off=8 op=01 o6_pushWord room=14 frame=237
+F=237 INVOPEN OP slot=31 off=13 op=02 o6_pushWordVar room=14 frame=237
+F=237 INVOPEN READ var=5 val=519 room=14 frame=237
+F=237 INVOPEN OP slot=31 off=18 op=02 o6_pushWordVar room=14 frame=237
+F=237 INVOPEN READ var=6 val=2 room=14 frame=237
+F=237 INVOPEN OP slot=31 off=23 op=01 o6_pushWord room=14 frame=237
+F=237 INVOPEN OP slot=31 off=28 op=7a o6_startScriptQuick room=14 frame=237
+F=237 INVOPEN runScript n=57 global=1 numGlobal=2000 room=14 frame=237
+F=237 INVOPEN OP slot=31 off=29 op=67 o6_breakHere room=14 frame=237
+F=237 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=199 vorlageAusschnitt=199 userPut=120
+F=237 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=237 INVBOARD obj114 vis=180144 sw=441 sh=472 need=52038 invActive=1 invOpen=0 room=14 userPut=120 frame=237
+F=237 SKIP obj=115 verdeckt (Treffer 19 von 69)
+F=237 SKIP obj=116 verdeckt (Treffer 20 von 62)
+F=237 SKIP obj=376 verdeckt (Treffer 67 von 200)
+F=237 SKIP obj=383 verdeckt (Treffer 26 von 81)
+F=237 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=237
+F=237 DRAW objekt obj=114 hd=(0,0) 8bit=(0,0) sz=(2560x1888)
+F=237 OBJTRACE pfad=blast obj=114 room=3 state=0 art=inv rect=(0,0,2560,1888) surf=(2560x1888) n=4137910 mean=74 dunkel=3
+F=237 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=237 DRAW objekt obj=120 hd=(400,720) 8bit=(100,180) sz=(320x224)
+F=237 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=237 DRAW objekt obj=231 hd=(760,720) 8bit=(190,180) sz=(320x224)
+F=237 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=237 DRAW objekt obj=118 hd=(1120,720) 8bit=(280,180) sz=(320x224)
+F=237 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=237 DRAW objekt obj=124 hd=(1480,720) 8bit=(370,180) sz=(320x224)
+F=237 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=237 INVBOARD blast obj114 idx=0 count=5 room=14 frame=237
+F=237 DRAW kostuem actor=17 costume=0073 cel=24 hd=(-796,1324) 8bit=(-199,331) blit=1764x288 sort=0
+F=237 DRAW kostuem actor=43 costume=0074 cel=23 hd=(1764,1344) 8bit=(441,336) blit=760x228 sort=0
+F=237 DRAW kostuem actor=21 costume=0068 cel=10 hd=(572,244) 8bit=(143,61) blit=234x195 sort=108
+F=237 DRAW kostuem actor=2 costume=0072 cel=34 hd=(1664,1476) 8bit=(416,369) blit=28x24 sort=240
+F=237 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1164,1208) 8bit=(291,302) blit=218x565 sort=432
+F=237 DRAW kostuem actor=1 costume=0002 cel=58 hd=(1204,1044) 8bit=(301,261) blit=114x170 sort=432
+F=237 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=237
+F=237 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=41966 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=238 INVKEY exec entry mks=0 userPut=120 room=14 ver=8
+F=238 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=14
+F=238 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=1 room=14 frame=238
+F=238 INVOPEN runScript n=47 global=1 numGlobal=2000 room=14 frame=238
+F=238 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=238 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=238 INVOPEN OP slot=31 off=30 op=02 o6_pushWordVar room=14 frame=238
+F=238 INVOPEN READ var=213 val=0 room=14 frame=238
+F=238 INVOPEN OP slot=31 off=35 op=65 o6_ifNot room=14 frame=238
+F=238 INVOPEN OP slot=31 off=8 op=01 o6_pushWord room=14 frame=238
+F=238 INVOPEN OP slot=31 off=13 op=02 o6_pushWordVar room=14 frame=238
+F=238 INVOPEN READ var=5 val=519 room=14 frame=238
+F=238 INVOPEN OP slot=31 off=18 op=02 o6_pushWordVar room=14 frame=238
+F=238 INVOPEN READ var=6 val=2 room=14 frame=238
+F=238 INVOPEN OP slot=31 off=23 op=01 o6_pushWord room=14 frame=238
+F=238 INVOPEN OP slot=31 off=28 op=7a o6_startScriptQuick room=14 frame=238
+F=238 INVOPEN runScript n=57 global=1 numGlobal=2000 room=14 frame=238
+F=238 INVOPEN OP slot=31 off=29 op=67 o6_breakHere room=14 frame=238
+F=238 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=199 vorlageAusschnitt=199 userPut=120
+F=238 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=238 INVBOARD obj114 vis=180128 sw=441 sh=472 need=52038 invActive=1 invOpen=0 room=14 userPut=120 frame=238
+F=238 SKIP obj=115 verdeckt (Treffer 19 von 69)
+F=238 SKIP obj=116 verdeckt (Treffer 20 von 62)
+F=238 SKIP obj=376 verdeckt (Treffer 67 von 200)
+F=238 SKIP obj=383 verdeckt (Treffer 26 von 81)
+F=238 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=238
+F=238 DRAW objekt obj=114 hd=(0,0) 8bit=(0,0) sz=(2560x1888)
+F=238 OBJTRACE pfad=blast obj=114 room=3 state=0 art=inv rect=(0,0,2560,1888) surf=(2560x1888) n=4137910 mean=74 dunkel=3
+F=238 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=238 DRAW objekt obj=120 hd=(400,720) 8bit=(100,180) sz=(320x224)
+F=238 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=238 DRAW objekt obj=231 hd=(760,720) 8bit=(190,180) sz=(320x224)
+F=238 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=238 DRAW objekt obj=118 hd=(1120,720) 8bit=(280,180) sz=(320x224)
+F=238 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=238 DRAW objekt obj=124 hd=(1480,720) 8bit=(370,180) sz=(320x224)
+F=238 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=238 INVBOARD blast obj114 idx=0 count=5 room=14 frame=238
+F=238 DRAW kostuem actor=17 costume=0073 cel=25 hd=(-796,1324) 8bit=(-199,331) blit=1764x288 sort=0
+F=238 DRAW kostuem actor=43 costume=0074 cel=24 hd=(1764,1344) 8bit=(441,336) blit=760x228 sort=0
+F=238 DRAW kostuem actor=21 costume=0068 cel=10 hd=(572,244) 8bit=(143,61) blit=234x195 sort=108
+F=238 DRAW kostuem actor=2 costume=0072 cel=33 hd=(1660,1472) 8bit=(415,368) blit=40x28 sort=240
+F=238 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1164,1208) 8bit=(291,302) blit=218x565 sort=432
+F=238 DRAW kostuem actor=1 costume=0002 cel=58 hd=(1204,1044) 8bit=(301,261) blit=114x170 sort=432
+F=238 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=238
+F=238 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=42146 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=239 INVKEY exec entry mks=0 userPut=120 room=14 ver=8
+F=239 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=14
+F=239 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=1 room=14 frame=239
+F=239 INVOPEN runScript n=47 global=1 numGlobal=2000 room=14 frame=239
+F=239 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=239 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=239 INVOPEN OP slot=31 off=30 op=02 o6_pushWordVar room=14 frame=239
+F=239 INVOPEN READ var=213 val=0 room=14 frame=239
+F=239 INVOPEN OP slot=31 off=35 op=65 o6_ifNot room=14 frame=239
+F=239 INVOPEN OP slot=31 off=8 op=01 o6_pushWord room=14 frame=239
+F=239 INVOPEN OP slot=31 off=13 op=02 o6_pushWordVar room=14 frame=239
+F=239 INVOPEN READ var=5 val=519 room=14 frame=239
+F=239 INVOPEN OP slot=31 off=18 op=02 o6_pushWordVar room=14 frame=239
+F=239 INVOPEN READ var=6 val=2 room=14 frame=239
+F=239 INVOPEN OP slot=31 off=23 op=01 o6_pushWord room=14 frame=239
+F=239 INVOPEN OP slot=31 off=28 op=7a o6_startScriptQuick room=14 frame=239
+F=239 INVOPEN runScript n=57 global=1 numGlobal=2000 room=14 frame=239
+F=239 INVOPEN OP slot=31 off=29 op=67 o6_breakHere room=14 frame=239
+F=239 hdperf: hintergrund 2 ms im Schnitt, max 4 ms (30 Bilder)
+F=239 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=199 vorlageAusschnitt=199 userPut=120
+F=239 hdperf: vordergrund 4 ms im Schnitt, max 6 ms, 208152 Vordergrundpixel (30 Bilder)
+F=239 hdperf: vorstufe 14 ms, maskenaufbau 1 ms, zwischenschritt 1 ms (30 Bilder)
+F=239 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=239 INVBOARD obj114 vis=180144 sw=441 sh=472 need=52038 invActive=1 invOpen=0 room=14 userPut=120 frame=239
+F=239 SKIP obj=115 verdeckt (Treffer 19 von 69)
+F=239 SKIP obj=116 verdeckt (Treffer 20 von 62)
+F=239 SKIP obj=376 verdeckt (Treffer 67 von 200)
+F=239 SKIP obj=383 verdeckt (Treffer 26 von 81)
+F=239 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=239
+F=239 DRAW objekt obj=114 hd=(0,0) 8bit=(0,0) sz=(2560x1888)
+F=239 OBJTRACE pfad=blast obj=114 room=3 state=0 art=inv rect=(0,0,2560,1888) surf=(2560x1888) n=4137910 mean=74 dunkel=3
+F=239 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=239 DRAW objekt obj=120 hd=(400,720) 8bit=(100,180) sz=(320x224)
+F=239 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=239 DRAW objekt obj=231 hd=(760,720) 8bit=(190,180) sz=(320x224)
+F=239 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=239 DRAW objekt obj=118 hd=(1120,720) 8bit=(280,180) sz=(320x224)
+F=239 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=239 DRAW objekt obj=124 hd=(1480,720) 8bit=(370,180) sz=(320x224)
+F=239 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=239 INVBOARD blast obj114 idx=0 count=5 room=14 frame=239
+F=239 DRAW kostuem actor=17 costume=0073 cel=26 hd=(-796,1324) 8bit=(-199,331) blit=1764x292 sort=0
+F=239 DRAW kostuem actor=43 costume=0074 cel=25 hd=(1764,1336) 8bit=(441,334) blit=760x236 sort=0
+F=239 DRAW kostuem actor=21 costume=0068 cel=10 hd=(572,244) 8bit=(143,61) blit=234x195 sort=108
+F=239 DRAW kostuem actor=2 costume=0072 cel=32 hd=(1668,1480) 8bit=(417,370) blit=20x12 sort=240
+F=239 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1164,1208) 8bit=(291,302) blit=218x565 sort=432
+F=239 DRAW kostuem actor=1 costume=0002 cel=58 hd=(1204,1044) 8bit=(301,261) blit=114x170 sort=432
+F=239 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=239
+F=239 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+F=239 hdperf: objekte+kostueme+schrift 65 ms im Schnitt, max 105 ms (30 Bilder)
+F=239 hdperf: kostuemzugriffe treffer=1405 dekode=16 (seit Start)
+F=239 hdperf: celdekode je Cel laden=6.7 (png=4.7 konv=0.5 franse=1.2) loecher=2.5 kopie=0.8 dest=0.5 prune=0.0 ms, 0.21 MPix je Cel, 22.45 ms/MPix Dekode
+F=239 hdperf: step2.5 objekte 1 ms, step2.6 kostueme 17 ms (30 Bilder)
+F=239 hdperf: uebergabe an die grafik 3 ms im Schnitt, max 30 ms (30 Bilder)
+FRAMESTATE t=42327 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=240 FRAME-TIMING: avg=139ms max=283ms FPS=7.2 (30 frames)
+F=240 F=240 JEV EGO: actor=1 x=518 y=432 room=14
+F=240 F=240 JEV INVTICK: count=4 objs=100,283,336,343
+F=240 F=240 JEV INVPOS: obj=114 x=0 y=0
+F=240 F=240 JEV INVPOS: obj=118 x=280 y=180
+F=240 F=240 JEV INVPOS: obj=231 x=190 y=180
+F=240 F=240 JEV INVPOS: obj=120 x=100 y=180
+F=240 F=240 JEV INVPOS: obj=124 x=370 y=180
+F=240 F=240 JEV INPUT: userPut=120 cutsceneDepth=0 leftBtn=0
+F=240 hdperf: vorladung 0 ms im Schnitt, max 1 ms (30 Bilder)
+F=240 hdperf: komposition gesamt 139 ms im Schnitt, max 284 ms (30 Bilder)
+F=240 hdperf: bildzeit 198 ms im Schnitt, max 347 ms (30 Runden, 5.0 FPS, davon warten 50 ms, scummLoop 148 ms)
+F=240 INVKEY exec entry mks=0 userPut=120 room=14 ver=8
+F=240 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=14
+F=240 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=1 room=14 frame=240
+F=240 INVOPEN runScript n=47 global=1 numGlobal=2000 room=14 frame=240
+F=240 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=240 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=240 INVOPEN OP slot=31 off=30 op=02 o6_pushWordVar room=14 frame=240
+F=240 INVOPEN READ var=213 val=0 room=14 frame=240
+F=240 INVOPEN OP slot=31 off=35 op=65 o6_ifNot room=14 frame=240
+F=240 INVOPEN OP slot=31 off=8 op=01 o6_pushWord room=14 frame=240
+F=240 INVOPEN OP slot=31 off=13 op=02 o6_pushWordVar room=14 frame=240
+F=240 INVOPEN READ var=5 val=519 room=14 frame=240
+F=240 INVOPEN OP slot=31 off=18 op=02 o6_pushWordVar room=14 frame=240
+F=240 INVOPEN READ var=6 val=2 room=14 frame=240
+F=240 INVOPEN OP slot=31 off=23 op=01 o6_pushWord room=14 frame=240
+F=240 INVOPEN OP slot=31 off=28 op=7a o6_startScriptQuick room=14 frame=240
+F=240 INVOPEN runScript n=57 global=1 numGlobal=2000 room=14 frame=240
+F=240 INVOPEN OP slot=31 off=29 op=67 o6_breakHere room=14 frame=240
+F=240 room=14 hdRoom=14 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=240 hdgeom: scale=4 camX=796 camY=0 bg=5984x1920 room=1496x480 comp=2560x1920 xstart=199 vs=640x480 pitch=648
+F=240 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=199 vorlageAusschnitt=199 userPut=120
+F=240 step2 invArea: fg=1791664/1975680 (90.7%) hdRoom=14 curRoom=14 cleanValid=1 verbDraw=0
+F=240 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=240 INVBOARD obj114 vis=180096 sw=441 sh=472 need=52038 invActive=1 invOpen=0 room=14 userPut=120 frame=240
+F=240 SKIP obj=115 verdeckt (Treffer 19 von 69)
+F=240 SKIP obj=116 verdeckt (Treffer 20 von 62)
+F=240 SKIP obj=376 verdeckt (Treffer 67 von 200)
+F=240 SKIP obj=383 verdeckt (Treffer 26 von 81)
+F=240 step2.5 objects: loaded=0 skipped=0 culled=6 randdeckend=0 randhalb=0
+F=240 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=240
+F=240 DRAW objekt obj=114 hd=(0,0) 8bit=(0,0) sz=(2560x1888)
+F=240 OBJTRACE pfad=blast obj=114 room=3 state=0 art=inv rect=(0,0,2560,1888) surf=(2560x1888) n=4137910 mean=74 dunkel=3
+F=240 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=240 DRAW objekt obj=120 hd=(400,720) 8bit=(100,180) sz=(320x224)
+F=240 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=240 DRAW objekt obj=231 hd=(760,720) 8bit=(190,180) sz=(320x224)
+F=240 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=240 DRAW objekt obj=118 hd=(1120,720) 8bit=(280,180) sz=(320x224)
+F=240 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=240 DRAW objekt obj=124 hd=(1480,720) 8bit=(370,180) sz=(320x224)
+F=240 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=240 INVBOARD blast obj114 idx=0 count=5 room=14 frame=240
+F=240 BLAST_DUMP[0] obj=114 mode=0 pos=(0,0) img=1
+F=240 BLAST_DUMP[1] obj=120 mode=0 pos=(100,180) img=1
+F=240 BLAST_DUMP[2] obj=231 mode=0 pos=(190,180) img=1
+F=240 BLAST_DUMP[3] obj=118 mode=0 pos=(280,180) img=1
+F=240 BLAST_DUMP[4] obj=124 mode=0 pos=(370,180) img=1
+F=240 step2.5b blast-inventory: loaded=5 skipped=0
+F=240 DRAW kostuem actor=17 costume=0073 cel=27 hd=(-796,1324) 8bit=(-199,331) blit=1764x292 sort=0
+F=240 costume HIT: actor=17 costume=0073 cel=27 pos=(-796,1324) surf=2560x292 sort=0 scl=255,255 blit=1764x292
+F=240 DRAW kostuem actor=43 costume=0074 cel=26 hd=(1764,1344) 8bit=(441,336) blit=760x228 sort=0
+F=240 costume HIT: actor=43 costume=0074 cel=26 pos=(1764,1344) surf=760x228 sort=0 scl=255,255 blit=760x228
+F=240 DRAW kostuem actor=21 costume=0068 cel=10 hd=(572,244) 8bit=(143,61) blit=234x195 sort=108
+F=240 costume HIT: actor=21 costume=0068 cel=10 pos=(572,244) surf=428x356 sort=108 scl=140,140 blit=234x195
+F=240 DRAW kostuem actor=2 costume=0072 cel=0 hd=(1672,1484) 8bit=(418,371) blit=4x4 sort=240
+F=240 costume HIT: actor=2 costume=0072 cel=0 pos=(1672,1484) surf=4x4 sort=240 scl=255,255 blit=4x4
+F=240 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1164,1208) 8bit=(291,302) blit=218x565 sort=432
+F=240 costume HIT: actor=1 costume=0002 cel=8 pos=(1164,1208) surf=328x848 sort=432 scl=170,170 blit=218x565
+F=240 DRAW kostuem actor=1 costume=0002 cel=58 hd=(1204,1044) 8bit=(301,261) blit=114x170 sort=432
+F=240 costume HIT: actor=1 costume=0002 cel=58 pos=(1204,1044) surf=172x256 sort=432 scl=170,170 blit=114x170
+F=240 step2.6 costumes: loaded=6 skipped=71 (noCostume=71 noCel=0 noHdCostume=0 loadFail=0) maskiert=63898 saum=0 randdeckend=0 randhalb=68205 px=678833 rest8=0 schatten=172
+F=240 hdperf: kostuempfad je Eintrag laden=67 vorbereiten=24 punkte=2723 rest8=78 us
+F=240 hdperf: kostuempfad 879 Eintraege, 100136219 Punkte, 221020 Zeilen, rest8-Flaeche=6245256, gesamt 2544 ms, dies Bild Treffer 10 Dekodes 0
+F=240 step2.6b ui-overlay: pixels=0 (optimized: 8-bit scan) zeit 7 ms im Schnitt, max 12 ms (30 Bilder)
+F=240 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=240
+F=240 step2.6c inv-board: deferred=1 pos=(0,0) surf=2560x1888 drawn=4137910
+F=240 step2.6d inv-items-over-board: items=4 drawn=93583
+F=240 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=42685 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=241 INVKEY exec entry mks=0 userPut=120 room=14 ver=8
+F=241 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=14
+F=241 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=1 room=14 frame=241
+F=241 INVOPEN runScript n=47 global=1 numGlobal=2000 room=14 frame=241
+F=241 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=241 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=241 INVOPEN OP slot=31 off=30 op=02 o6_pushWordVar room=14 frame=241
+F=241 INVOPEN READ var=213 val=0 room=14 frame=241
+F=241 INVOPEN OP slot=31 off=35 op=65 o6_ifNot room=14 frame=241
+F=241 INVOPEN OP slot=31 off=8 op=01 o6_pushWord room=14 frame=241
+F=241 INVOPEN OP slot=31 off=13 op=02 o6_pushWordVar room=14 frame=241
+F=241 INVOPEN READ var=5 val=519 room=14 frame=241
+F=241 INVOPEN OP slot=31 off=18 op=02 o6_pushWordVar room=14 frame=241
+F=241 INVOPEN READ var=6 val=2 room=14 frame=241
+F=241 INVOPEN OP slot=31 off=23 op=01 o6_pushWord room=14 frame=241
+F=241 INVOPEN OP slot=31 off=28 op=7a o6_startScriptQuick room=14 frame=241
+F=241 INVOPEN runScript n=57 global=1 numGlobal=2000 room=14 frame=241
+F=241 INVOPEN OP slot=31 off=29 op=67 o6_breakHere room=14 frame=241
+F=241 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=199 vorlageAusschnitt=199 userPut=120
+F=241 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=241 INVBOARD obj114 vis=180096 sw=441 sh=472 need=52038 invActive=1 invOpen=0 room=14 userPut=120 frame=241
+F=241 SKIP obj=115 verdeckt (Treffer 19 von 69)
+F=241 SKIP obj=116 verdeckt (Treffer 20 von 62)
+F=241 SKIP obj=376 verdeckt (Treffer 67 von 200)
+F=241 SKIP obj=383 verdeckt (Treffer 26 von 81)
+F=241 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=241
+F=241 DRAW objekt obj=114 hd=(0,0) 8bit=(0,0) sz=(2560x1888)
+F=241 OBJTRACE pfad=blast obj=114 room=3 state=0 art=inv rect=(0,0,2560,1888) surf=(2560x1888) n=4137910 mean=74 dunkel=3
+F=241 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=241 DRAW objekt obj=120 hd=(400,720) 8bit=(100,180) sz=(320x224)
+F=241 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=241 DRAW objekt obj=231 hd=(760,720) 8bit=(190,180) sz=(320x224)
+F=241 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=241 DRAW objekt obj=118 hd=(1120,720) 8bit=(280,180) sz=(320x224)
+F=241 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=241 DRAW objekt obj=124 hd=(1480,720) 8bit=(370,180) sz=(320x224)
+F=241 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=241 INVBOARD blast obj114 idx=0 count=5 room=14 frame=241
+F=241 DRAW kostuem actor=17 costume=0073 cel=28 hd=(-796,1324) 8bit=(-199,331) blit=1764x292 sort=0
+F=241 DRAW kostuem actor=43 costume=0074 cel=27 hd=(1764,1336) 8bit=(441,334) blit=760x236 sort=0
+F=241 DRAW kostuem actor=21 costume=0068 cel=10 hd=(572,244) 8bit=(143,61) blit=234x195 sort=108
+F=241 DRAW kostuem actor=2 costume=0072 cel=12 hd=(1596,1136) 8bit=(399,284) blit=44x44 sort=240
+F=241 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1164,1208) 8bit=(291,302) blit=218x565 sort=432
+F=241 DRAW kostuem actor=1 costume=0002 cel=58 hd=(1204,1044) 8bit=(301,261) blit=114x170 sort=432
+F=241 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=241
+F=241 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=42854 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=242 INVKEY exec entry mks=0 userPut=120 room=14 ver=8
+F=242 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=14
+F=242 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=1 room=14 frame=242
+F=242 INVOPEN runScript n=47 global=1 numGlobal=2000 room=14 frame=242
+F=242 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=242 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=242 INVOPEN OP slot=31 off=30 op=02 o6_pushWordVar room=14 frame=242
+F=242 INVOPEN READ var=213 val=0 room=14 frame=242
+F=242 INVOPEN OP slot=31 off=35 op=65 o6_ifNot room=14 frame=242
+F=242 INVOPEN OP slot=31 off=8 op=01 o6_pushWord room=14 frame=242
+F=242 INVOPEN OP slot=31 off=13 op=02 o6_pushWordVar room=14 frame=242
+F=242 INVOPEN READ var=5 val=519 room=14 frame=242
+F=242 INVOPEN OP slot=31 off=18 op=02 o6_pushWordVar room=14 frame=242
+F=242 INVOPEN READ var=6 val=2 room=14 frame=242
+F=242 INVOPEN OP slot=31 off=23 op=01 o6_pushWord room=14 frame=242
+F=242 INVOPEN OP slot=31 off=28 op=7a o6_startScriptQuick room=14 frame=242
+F=242 INVOPEN runScript n=57 global=1 numGlobal=2000 room=14 frame=242
+F=242 INVOPEN OP slot=31 off=29 op=67 o6_breakHere room=14 frame=242
+F=242 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=199 vorlageAusschnitt=199 userPut=120
+F=242 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=242 INVBOARD obj114 vis=180112 sw=441 sh=472 need=52038 invActive=1 invOpen=0 room=14 userPut=120 frame=242
+F=242 SKIP obj=115 verdeckt (Treffer 19 von 69)
+F=242 SKIP obj=116 verdeckt (Treffer 20 von 62)
+F=242 SKIP obj=376 verdeckt (Treffer 67 von 200)
+F=242 SKIP obj=383 verdeckt (Treffer 26 von 81)
+F=242 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=242
+F=242 DRAW objekt obj=114 hd=(0,0) 8bit=(0,0) sz=(2560x1888)
+F=242 OBJTRACE pfad=blast obj=114 room=3 state=0 art=inv rect=(0,0,2560,1888) surf=(2560x1888) n=4137910 mean=74 dunkel=3
+F=242 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=242 DRAW objekt obj=120 hd=(400,720) 8bit=(100,180) sz=(320x224)
+F=242 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=242 DRAW objekt obj=231 hd=(760,720) 8bit=(190,180) sz=(320x224)
+F=242 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=242 DRAW objekt obj=118 hd=(1120,720) 8bit=(280,180) sz=(320x224)
+F=242 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=242 DRAW objekt obj=124 hd=(1480,720) 8bit=(370,180) sz=(320x224)
+F=242 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=242 INVBOARD blast obj114 idx=0 count=5 room=14 frame=242
+F=242 DRAW kostuem actor=17 costume=0073 cel=29 hd=(-796,1324) 8bit=(-199,331) blit=1764x292 sort=0
+F=242 DRAW kostuem actor=43 costume=0074 cel=28 hd=(1764,1336) 8bit=(441,334) blit=760x236 sort=0
+F=242 DRAW kostuem actor=21 costume=0068 cel=10 hd=(572,244) 8bit=(143,61) blit=234x195 sort=108
+F=242 DRAW kostuem actor=2 costume=0072 cel=26 hd=(1672,1484) 8bit=(418,371) blit=8x8 sort=240
+F=242 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1164,1208) 8bit=(291,302) blit=218x565 sort=432
+F=242 DRAW kostuem actor=1 costume=0002 cel=58 hd=(1204,1044) 8bit=(301,261) blit=114x170 sort=432
+F=242 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=242
+F=242 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=43027 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=243 INVKEY exec entry mks=0 userPut=120 room=14 ver=8
+F=243 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=14
+F=243 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=1 room=14 frame=243
+F=243 INVOPEN runScript n=47 global=1 numGlobal=2000 room=14 frame=243
+F=243 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=243 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=243 INVOPEN OP slot=31 off=30 op=02 o6_pushWordVar room=14 frame=243
+F=243 INVOPEN READ var=213 val=0 room=14 frame=243
+F=243 INVOPEN OP slot=31 off=35 op=65 o6_ifNot room=14 frame=243
+F=243 INVOPEN OP slot=31 off=8 op=01 o6_pushWord room=14 frame=243
+F=243 INVOPEN OP slot=31 off=13 op=02 o6_pushWordVar room=14 frame=243
+F=243 INVOPEN READ var=5 val=519 room=14 frame=243
+F=243 INVOPEN OP slot=31 off=18 op=02 o6_pushWordVar room=14 frame=243
+F=243 INVOPEN READ var=6 val=2 room=14 frame=243
+F=243 INVOPEN OP slot=31 off=23 op=01 o6_pushWord room=14 frame=243
+F=243 INVOPEN OP slot=31 off=28 op=7a o6_startScriptQuick room=14 frame=243
+F=243 INVOPEN runScript n=57 global=1 numGlobal=2000 room=14 frame=243
+F=243 INVOPEN OP slot=31 off=29 op=67 o6_breakHere room=14 frame=243
+F=243 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=199 vorlageAusschnitt=199 userPut=120
+F=243 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=243 INVBOARD obj114 vis=180112 sw=441 sh=472 need=52038 invActive=1 invOpen=0 room=14 userPut=120 frame=243
+F=243 SKIP obj=115 verdeckt (Treffer 19 von 69)
+F=243 SKIP obj=116 verdeckt (Treffer 20 von 62)
+F=243 SKIP obj=376 verdeckt (Treffer 67 von 200)
+F=243 SKIP obj=383 verdeckt (Treffer 26 von 81)
+F=243 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=243
+F=243 DRAW objekt obj=114 hd=(0,0) 8bit=(0,0) sz=(2560x1888)
+F=243 OBJTRACE pfad=blast obj=114 room=3 state=0 art=inv rect=(0,0,2560,1888) surf=(2560x1888) n=4137910 mean=74 dunkel=3
+F=243 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=243 DRAW objekt obj=120 hd=(400,720) 8bit=(100,180) sz=(320x224)
+F=243 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=243 DRAW objekt obj=231 hd=(760,720) 8bit=(190,180) sz=(320x224)
+F=243 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=243 DRAW objekt obj=118 hd=(1120,720) 8bit=(280,180) sz=(320x224)
+F=243 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=243 DRAW objekt obj=124 hd=(1480,720) 8bit=(370,180) sz=(320x224)
+F=243 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=243 INVBOARD blast obj114 idx=0 count=5 room=14 frame=243
+F=243 DRAW kostuem actor=17 costume=0073 cel=30 hd=(-796,1324) 8bit=(-199,331) blit=1764x288 sort=0
+F=243 DRAW kostuem actor=43 costume=0074 cel=29 hd=(1764,1336) 8bit=(441,334) blit=760x236 sort=0
+F=243 DRAW kostuem actor=21 costume=0068 cel=10 hd=(572,244) 8bit=(143,61) blit=234x195 sort=108
+F=243 DRAW kostuem actor=2 costume=0072 cel=24 hd=(1656,1468) 8bit=(414,367) blit=40x36 sort=240
+F=243 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1164,1208) 8bit=(291,302) blit=218x565 sort=432
+F=243 DRAW kostuem actor=1 costume=0002 cel=58 hd=(1204,1044) 8bit=(301,261) blit=114x170 sort=432
+F=243 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=243
+F=243 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=43359 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=244 INVKEY exec entry mks=0 userPut=120 room=14 ver=8
+F=244 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=14
+F=244 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=1 room=14 frame=244
+F=244 INVOPEN runScript n=47 global=1 numGlobal=2000 room=14 frame=244
+F=244 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=244 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=244 INVOPEN startScript script=203 flags=1 arg0=0 arg1=0 curslot=8 room=14 frame=244
+F=244 INVOPEN runScript n=203 global=1 numGlobal=2000 room=14 frame=244
+F=244 INVOPEN OP slot=31 off=30 op=02 o6_pushWordVar room=14 frame=244
+F=244 INVOPEN READ var=213 val=0 room=14 frame=244
+F=244 INVOPEN OP slot=31 off=35 op=65 o6_ifNot room=14 frame=244
+F=244 INVOPEN OP slot=31 off=8 op=01 o6_pushWord room=14 frame=244
+F=244 INVOPEN OP slot=31 off=13 op=02 o6_pushWordVar room=14 frame=244
+F=244 INVOPEN READ var=5 val=519 room=14 frame=244
+F=244 INVOPEN OP slot=31 off=18 op=02 o6_pushWordVar room=14 frame=244
+F=244 INVOPEN READ var=6 val=2 room=14 frame=244
+F=244 INVOPEN OP slot=31 off=23 op=01 o6_pushWord room=14 frame=244
+F=244 INVOPEN OP slot=31 off=28 op=7a o6_startScriptQuick room=14 frame=244
+F=244 INVOPEN runScript n=57 global=1 numGlobal=2000 room=14 frame=244
+F=244 INVOPEN OP slot=31 off=29 op=67 o6_breakHere room=14 frame=244
+F=244 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=199 vorlageAusschnitt=199 userPut=120
+F=244 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=244 INVBOARD obj114 vis=180096 sw=441 sh=472 need=52038 invActive=1 invOpen=0 room=14 userPut=120 frame=244
+F=244 SKIP obj=115 verdeckt (Treffer 19 von 69)
+F=244 SKIP obj=116 verdeckt (Treffer 20 von 62)
+F=244 SKIP obj=376 verdeckt (Treffer 67 von 200)
+F=244 SKIP obj=383 verdeckt (Treffer 26 von 81)
+F=244 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=244
+F=244 DRAW objekt obj=114 hd=(0,0) 8bit=(0,0) sz=(2560x1888)
+F=244 OBJTRACE pfad=blast obj=114 room=3 state=0 art=inv rect=(0,0,2560,1888) surf=(2560x1888) n=4137910 mean=74 dunkel=3
+F=244 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=244 DRAW objekt obj=120 hd=(400,720) 8bit=(100,180) sz=(320x224)
+F=244 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=244 DRAW objekt obj=231 hd=(760,720) 8bit=(190,180) sz=(320x224)
+F=244 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=244 DRAW objekt obj=118 hd=(1120,720) 8bit=(280,180) sz=(320x224)
+F=244 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=244 DRAW objekt obj=124 hd=(1480,720) 8bit=(370,180) sz=(320x224)
+F=244 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=244 INVBOARD blast obj114 idx=0 count=5 room=14 frame=244
+F=244 DRAW kostuem actor=17 costume=0073 cel=1 hd=(-796,1324) 8bit=(-199,331) blit=1764x292 sort=0
+F=244 DRAW kostuem actor=43 costume=0074 cel=0 hd=(1764,1336) 8bit=(441,334) blit=748x236 sort=0
+F=244 DRAW kostuem actor=21 costume=0068 cel=10 hd=(572,244) 8bit=(143,61) blit=234x195 sort=108
+F=244 DRAW kostuem actor=2 costume=0072 cel=22 hd=(1660,1476) 8bit=(415,369) blit=28x24 sort=240
+F=244 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1164,1208) 8bit=(291,302) blit=218x565 sort=432
+F=244 DRAW kostuem actor=1 costume=0002 cel=58 hd=(1204,1044) 8bit=(301,261) blit=114x170 sort=432
+F=244 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=244
+F=244 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=43576 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=245 INVKEY exec entry mks=0 userPut=120 room=14 ver=8
+F=245 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=14
+F=245 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=1 room=14 frame=245
+F=245 INVOPEN runScript n=47 global=1 numGlobal=2000 room=14 frame=245
+F=245 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=245 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=245 INVOPEN OP slot=31 off=30 op=02 o6_pushWordVar room=14 frame=245
+F=245 INVOPEN READ var=213 val=0 room=14 frame=245
+F=245 INVOPEN OP slot=31 off=35 op=65 o6_ifNot room=14 frame=245
+F=245 INVOPEN OP slot=31 off=8 op=01 o6_pushWord room=14 frame=245
+F=245 INVOPEN OP slot=31 off=13 op=02 o6_pushWordVar room=14 frame=245
+F=245 INVOPEN READ var=5 val=519 room=14 frame=245
+F=245 INVOPEN OP slot=31 off=18 op=02 o6_pushWordVar room=14 frame=245
+F=245 INVOPEN READ var=6 val=2 room=14 frame=245
+F=245 INVOPEN OP slot=31 off=23 op=01 o6_pushWord room=14 frame=245
+F=245 INVOPEN OP slot=31 off=28 op=7a o6_startScriptQuick room=14 frame=245
+F=245 INVOPEN runScript n=57 global=1 numGlobal=2000 room=14 frame=245
+F=245 INVOPEN OP slot=31 off=29 op=67 o6_breakHere room=14 frame=245
+F=245 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=199 vorlageAusschnitt=199 userPut=120
+F=245 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=245 INVBOARD obj114 vis=180096 sw=441 sh=472 need=52038 invActive=1 invOpen=0 room=14 userPut=120 frame=245
+F=245 SKIP obj=115 verdeckt (Treffer 19 von 69)
+F=245 SKIP obj=116 verdeckt (Treffer 20 von 62)
+F=245 SKIP obj=376 verdeckt (Treffer 67 von 200)
+F=245 SKIP obj=383 verdeckt (Treffer 26 von 81)
+F=245 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=245
+F=245 DRAW objekt obj=114 hd=(0,0) 8bit=(0,0) sz=(2560x1888)
+F=245 OBJTRACE pfad=blast obj=114 room=3 state=0 art=inv rect=(0,0,2560,1888) surf=(2560x1888) n=4137910 mean=74 dunkel=3
+F=245 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=245 DRAW objekt obj=120 hd=(400,720) 8bit=(100,180) sz=(320x224)
+F=245 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=245 DRAW objekt obj=231 hd=(760,720) 8bit=(190,180) sz=(320x224)
+F=245 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=245 DRAW objekt obj=118 hd=(1120,720) 8bit=(280,180) sz=(320x224)
+F=245 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=245 DRAW objekt obj=124 hd=(1480,720) 8bit=(370,180) sz=(320x224)
+F=245 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=245 INVBOARD blast obj114 idx=0 count=5 room=14 frame=245
+F=245 DRAW kostuem actor=17 costume=0073 cel=2 hd=(-796,1324) 8bit=(-199,331) blit=1764x292 sort=0
+F=245 DRAW kostuem actor=43 costume=0074 cel=1 hd=(1764,1336) 8bit=(441,334) blit=760x236 sort=0
+F=245 DRAW kostuem actor=21 costume=0068 cel=10 hd=(572,244) 8bit=(143,61) blit=234x195 sort=108
+F=245 DRAW kostuem actor=2 costume=0072 cel=0 hd=(1672,1484) 8bit=(418,371) blit=4x4 sort=240
+F=245 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1164,1208) 8bit=(291,302) blit=218x565 sort=432
+F=245 DRAW kostuem actor=1 costume=0002 cel=58 hd=(1204,1044) 8bit=(301,261) blit=114x170 sort=432
+F=245 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=245
+F=245 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=43941 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=246 INVKEY exec entry mks=0 userPut=120 room=14 ver=8
+F=246 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=14
+F=246 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=1 room=14 frame=246
+F=246 INVOPEN runScript n=47 global=1 numGlobal=2000 room=14 frame=246
+F=246 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=246 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=246 INVOPEN OP slot=31 off=30 op=02 o6_pushWordVar room=14 frame=246
+F=246 INVOPEN READ var=213 val=0 room=14 frame=246
+F=246 INVOPEN OP slot=31 off=35 op=65 o6_ifNot room=14 frame=246
+F=246 INVOPEN OP slot=31 off=8 op=01 o6_pushWord room=14 frame=246
+F=246 INVOPEN OP slot=31 off=13 op=02 o6_pushWordVar room=14 frame=246
+F=246 INVOPEN READ var=5 val=519 room=14 frame=246
+F=246 INVOPEN OP slot=31 off=18 op=02 o6_pushWordVar room=14 frame=246
+F=246 INVOPEN READ var=6 val=2 room=14 frame=246
+F=246 INVOPEN OP slot=31 off=23 op=01 o6_pushWord room=14 frame=246
+F=246 INVOPEN OP slot=31 off=28 op=7a o6_startScriptQuick room=14 frame=246
+F=246 INVOPEN runScript n=57 global=1 numGlobal=2000 room=14 frame=246
+F=246 INVOPEN OP slot=31 off=29 op=67 o6_breakHere room=14 frame=246
+F=246 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=199 vorlageAusschnitt=199 userPut=120
+F=246 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=246 INVBOARD obj114 vis=180096 sw=441 sh=472 need=52038 invActive=1 invOpen=0 room=14 userPut=120 frame=246
+F=246 SKIP obj=115 verdeckt (Treffer 19 von 69)
+F=246 SKIP obj=116 verdeckt (Treffer 20 von 62)
+F=246 SKIP obj=376 verdeckt (Treffer 67 von 200)
+F=246 SKIP obj=383 verdeckt (Treffer 26 von 81)
+F=246 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=246
+F=246 DRAW objekt obj=114 hd=(0,0) 8bit=(0,0) sz=(2560x1888)
+F=246 OBJTRACE pfad=blast obj=114 room=3 state=0 art=inv rect=(0,0,2560,1888) surf=(2560x1888) n=4137910 mean=74 dunkel=3
+F=246 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=246 DRAW objekt obj=120 hd=(400,720) 8bit=(100,180) sz=(320x224)
+F=246 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=246 DRAW objekt obj=231 hd=(760,720) 8bit=(190,180) sz=(320x224)
+F=246 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=246 DRAW objekt obj=118 hd=(1120,720) 8bit=(280,180) sz=(320x224)
+F=246 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=246 DRAW objekt obj=124 hd=(1480,720) 8bit=(370,180) sz=(320x224)
+F=246 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=246 INVBOARD blast obj114 idx=0 count=5 room=14 frame=246
+F=246 DRAW kostuem actor=17 costume=0073 cel=3 hd=(-796,1324) 8bit=(-199,331) blit=1764x288 sort=0
+F=246 DRAW kostuem actor=43 costume=0074 cel=2 hd=(1764,1336) 8bit=(441,334) blit=760x236 sort=0
+F=246 DRAW kostuem actor=21 costume=0068 cel=10 hd=(572,244) 8bit=(143,61) blit=234x195 sort=108
+F=246 DRAW kostuem actor=2 costume=0072 cel=19 hd=(1720,1340) 8bit=(430,335) blit=8x12 sort=240
+F=246 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1164,1208) 8bit=(291,302) blit=218x565 sort=432
+F=246 DRAW kostuem actor=1 costume=0002 cel=58 hd=(1204,1044) 8bit=(301,261) blit=114x170 sort=432
+F=246 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=246
+F=246 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=44461 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=247 JEV OBJSTATE: obj=116 name=decrement-inventory-arrow pos=(0,0) sz=(80x40) where=4 untouch=1
+F=247 JEV OBJSTATE: obj=115 name=increment-inventory-arrow pos=(0,0) sz=(80x40) where=4 untouch=1
+F=247 JEV OBJSTATE: obj=114 name=inventory-bg-object pos=(0,0) sz=(640x472) where=4 untouch=1
+F=247 JEV OBJSTATE: obj=105 name=system-cursor-icon pos=(0,0) sz=(80x56) where=4 untouch=1
+F=247 JEV OBJSTATE: obj=188 name=dialog-decrement-icon pos=(0,0) sz=(32x40) where=4 untouch=1
+F=247 JEV OBJSTATE: obj=189 name=dialog-increment-icon pos=(0,0) sz=(32x32) where=4 untouch=1
+F=247 JEV OBJSTATE: obj=396 name=big-glowing-ember-object pos=(776,368) sz=(56x56) where=1 untouch=0
+F=247 JEV OBJSTATE: obj=385 name=glowing-ember-object pos=(776,368) sz=(56x56) where=1 untouch=0
+F=247 JEV OBJSTATE: obj=383 name=fortbase-elaine-plaque pos=(512,376) sz=(48x40) where=1 untouch=0
+F=247 JEV OBJSTATE: obj=376 name=fortbase-elaine-statue pos=(584,264) sz=(104x160) where=1 untouch=0
+F=247 JEV OBJSTATE: obj=384 name= pos=(808,272) sz=(16x24) where=1 untouch=0
+F=247 JEV OBJSTATE: obj=380 name= pos=(800,232) sz=(104x96) where=1 untouch=0
+F=247 JEV OBJSTATE: obj=379 name= pos=(464,40) sz=(352x296) where=1 untouch=0
+F=247 JEV OBJSTATE: obj=386 name= pos=(8,96) sz=(64x64) where=1 untouch=0
+F=247 JEV OBJSTATE: obj=393 name= pos=(1408,128) sz=(48x40) where=1 untouch=1
+F=247 JEV OBJSTATE: obj=375 name= pos=(0,0) sz=(80x480) where=1 untouch=0
+F=247 JEV OBJSTATE: obj=378 name= pos=(1416,0) sz=(88x480) where=1 untouch=0
+F=247 JEV OBJSTATE: obj=381 name= pos=(56,208) sz=(160x152) where=1 untouch=0
+F=247 JEV OBJSTATE: obj=382 name= pos=(1000,320) sz=(48x56) where=1 untouch=0
+F=247 JEV OBJSTATE: obj=387 name= pos=(128,96) sz=(64x56) where=1 untouch=0
+F=247 JEV OBJSTATE: obj=388 name= pos=(288,56) sz=(64x56) where=1 untouch=0
+F=247 JEV OBJSTATE: obj=389 name= pos=(360,120) sz=(64x72) where=1 untouch=1
+F=247 JEV OBJSTATE: obj=390 name= pos=(1040,312) sz=(72x64) where=1 untouch=0
+F=247 JEV OBJSTATE: obj=391 name= pos=(1264,328) sz=(64x64) where=1 untouch=1
+F=247 JEV OBJSTATE: obj=392 name= pos=(1224,112) sz=(56x56) where=1 untouch=0
+F=247 JEV OBJSTATE: obj=377 name=fortbase-monkey-prints pos=(544,384) sz=(208x48) where=1 untouch=1
+F=247 JEV OBJSTATE: obj=394 name= pos=(1336,232) sz=(64x32) where=1 untouch=0
+F=247 JEV OBJSTATE: obj=395 name= pos=(232,88) sz=(96x160) where=1 untouch=0
+F=247 JEV OBJSTATE: obj=120 name=two-balloons-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=247 JEV OBJSTATE: obj=231 name=pirate-literature-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=247 JEV OBJSTATE: obj=118 name=skeleton-arm-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=247 JEV OBJSTATE: obj=124 name=nickel-bag-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=247 JEV EGO: actor=1 x=518 y=432 room=14
+F=247 INVKEY exec entry mks=0 userPut=120 room=14 ver=8
+F=247 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=14
+F=247 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=1 room=14 frame=247
+F=247 INVOPEN runScript n=47 global=1 numGlobal=2000 room=14 frame=247
+F=247 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=247 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=247 INVOPEN OP slot=31 off=30 op=02 o6_pushWordVar room=14 frame=247
+F=247 INVOPEN READ var=213 val=0 room=14 frame=247
+F=247 INVOPEN OP slot=31 off=35 op=65 o6_ifNot room=14 frame=247
+F=247 INVOPEN OP slot=31 off=8 op=01 o6_pushWord room=14 frame=247
+F=247 INVOPEN OP slot=31 off=13 op=02 o6_pushWordVar room=14 frame=247
+F=247 INVOPEN READ var=5 val=519 room=14 frame=247
+F=247 INVOPEN OP slot=31 off=18 op=02 o6_pushWordVar room=14 frame=247
+F=247 INVOPEN READ var=6 val=2 room=14 frame=247
+F=247 INVOPEN OP slot=31 off=23 op=01 o6_pushWord room=14 frame=247
+F=247 INVOPEN OP slot=31 off=28 op=7a o6_startScriptQuick room=14 frame=247
+F=247 INVOPEN runScript n=57 global=1 numGlobal=2000 room=14 frame=247
+F=247 INVOPEN OP slot=31 off=29 op=67 o6_breakHere room=14 frame=247
+F=247 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=199 vorlageAusschnitt=199 userPut=120
+F=247 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=247 INVBOARD obj114 vis=180096 sw=441 sh=472 need=52038 invActive=1 invOpen=0 room=14 userPut=120 frame=247
+F=247 SKIP obj=115 verdeckt (Treffer 19 von 69)
+F=247 SKIP obj=116 verdeckt (Treffer 20 von 62)
+F=247 SKIP obj=376 verdeckt (Treffer 67 von 200)
+F=247 SKIP obj=383 verdeckt (Treffer 26 von 81)
+F=247 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=247
+F=247 DRAW objekt obj=114 hd=(0,0) 8bit=(0,0) sz=(2560x1888)
+F=247 OBJTRACE pfad=blast obj=114 room=3 state=0 art=inv rect=(0,0,2560,1888) surf=(2560x1888) n=4137910 mean=74 dunkel=3
+F=247 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=247 DRAW objekt obj=120 hd=(400,720) 8bit=(100,180) sz=(320x224)
+F=247 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=247 DRAW objekt obj=231 hd=(760,720) 8bit=(190,180) sz=(320x224)
+F=247 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=247 DRAW objekt obj=118 hd=(1120,720) 8bit=(280,180) sz=(320x224)
+F=247 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=247 DRAW objekt obj=124 hd=(1480,720) 8bit=(370,180) sz=(320x224)
+F=247 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=247 INVBOARD blast obj114 idx=0 count=5 room=14 frame=247
+F=247 DRAW kostuem actor=17 costume=0073 cel=4 hd=(-796,1324) 8bit=(-199,331) blit=1764x288 sort=0
+F=247 DRAW kostuem actor=43 costume=0074 cel=3 hd=(1764,1348) 8bit=(441,337) blit=760x224 sort=0
+F=247 DRAW kostuem actor=21 costume=0068 cel=10 hd=(572,244) 8bit=(143,61) blit=234x195 sort=108
+F=247 DRAW kostuem actor=2 costume=0072 cel=16 hd=(1704,1324) 8bit=(426,331) blit=36x36 sort=240
+F=247 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1164,1208) 8bit=(291,302) blit=218x565 sort=432
+F=247 DRAW kostuem actor=1 costume=0002 cel=58 hd=(1204,1044) 8bit=(301,261) blit=114x170 sort=432
+F=247 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=247
+F=247 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=44801 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=248 INVKEY exec entry mks=0 userPut=120 room=14 ver=8
+F=248 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=14
+F=248 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=1 room=14 frame=248
+F=248 INVOPEN runScript n=47 global=1 numGlobal=2000 room=14 frame=248
+F=248 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=248 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=248 INVOPEN OP slot=31 off=30 op=02 o6_pushWordVar room=14 frame=248
+F=248 INVOPEN READ var=213 val=0 room=14 frame=248
+F=248 INVOPEN OP slot=31 off=35 op=65 o6_ifNot room=14 frame=248
+F=248 INVOPEN OP slot=31 off=8 op=01 o6_pushWord room=14 frame=248
+F=248 INVOPEN OP slot=31 off=13 op=02 o6_pushWordVar room=14 frame=248
+F=248 INVOPEN READ var=5 val=519 room=14 frame=248
+F=248 INVOPEN OP slot=31 off=18 op=02 o6_pushWordVar room=14 frame=248
+F=248 INVOPEN READ var=6 val=2 room=14 frame=248
+F=248 INVOPEN OP slot=31 off=23 op=01 o6_pushWord room=14 frame=248
+F=248 INVOPEN OP slot=31 off=28 op=7a o6_startScriptQuick room=14 frame=248
+F=248 INVOPEN runScript n=57 global=1 numGlobal=2000 room=14 frame=248
+F=248 INVOPEN OP slot=31 off=29 op=67 o6_breakHere room=14 frame=248
+F=248 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=199 vorlageAusschnitt=199 userPut=120
+F=248 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=248 INVBOARD obj114 vis=180080 sw=441 sh=472 need=52038 invActive=1 invOpen=0 room=14 userPut=120 frame=248
+F=248 SKIP obj=115 verdeckt (Treffer 19 von 69)
+F=248 SKIP obj=116 verdeckt (Treffer 20 von 62)
+F=248 SKIP obj=376 verdeckt (Treffer 67 von 200)
+F=248 SKIP obj=383 verdeckt (Treffer 26 von 81)
+F=248 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=248
+F=248 DRAW objekt obj=114 hd=(0,0) 8bit=(0,0) sz=(2560x1888)
+F=248 OBJTRACE pfad=blast obj=114 room=3 state=0 art=inv rect=(0,0,2560,1888) surf=(2560x1888) n=4137910 mean=74 dunkel=3
+F=248 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=248 DRAW objekt obj=120 hd=(400,720) 8bit=(100,180) sz=(320x224)
+F=248 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=248 DRAW objekt obj=231 hd=(760,720) 8bit=(190,180) sz=(320x224)
+F=248 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=248 DRAW objekt obj=118 hd=(1120,720) 8bit=(280,180) sz=(320x224)
+F=248 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=248 DRAW objekt obj=124 hd=(1480,720) 8bit=(370,180) sz=(320x224)
+F=248 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=248 INVBOARD blast obj114 idx=0 count=5 room=14 frame=248
+F=248 DRAW kostuem actor=17 costume=0073 cel=5 hd=(-796,1324) 8bit=(-199,331) blit=1764x288 sort=0
+F=248 DRAW kostuem actor=43 costume=0074 cel=4 hd=(1764,1336) 8bit=(441,334) blit=760x236 sort=0
+F=248 DRAW kostuem actor=21 costume=0068 cel=10 hd=(572,244) 8bit=(143,61) blit=234x195 sort=108
+F=248 DRAW kostuem actor=2 costume=0072 cel=15 hd=(1700,1328) 8bit=(425,332) blit=44x40 sort=240
+F=248 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1164,1208) 8bit=(291,302) blit=218x565 sort=432
+F=248 DRAW kostuem actor=1 costume=0002 cel=58 hd=(1204,1044) 8bit=(301,261) blit=114x170 sort=432
+F=248 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=248
+F=248 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=45289 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=249 INVKEY exec entry mks=0 userPut=120 room=14 ver=8
+F=249 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=14
+F=249 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=1 room=14 frame=249
+F=249 INVOPEN runScript n=47 global=1 numGlobal=2000 room=14 frame=249
+F=249 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=249 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=249 INVOPEN OP slot=31 off=30 op=02 o6_pushWordVar room=14 frame=249
+F=249 INVOPEN READ var=213 val=0 room=14 frame=249
+F=249 INVOPEN OP slot=31 off=35 op=65 o6_ifNot room=14 frame=249
+F=249 INVOPEN OP slot=31 off=8 op=01 o6_pushWord room=14 frame=249
+F=249 INVOPEN OP slot=31 off=13 op=02 o6_pushWordVar room=14 frame=249
+F=249 INVOPEN READ var=5 val=519 room=14 frame=249
+F=249 INVOPEN OP slot=31 off=18 op=02 o6_pushWordVar room=14 frame=249
+F=249 INVOPEN READ var=6 val=2 room=14 frame=249
+F=249 INVOPEN OP slot=31 off=23 op=01 o6_pushWord room=14 frame=249
+F=249 INVOPEN OP slot=31 off=28 op=7a o6_startScriptQuick room=14 frame=249
+F=249 INVOPEN runScript n=57 global=1 numGlobal=2000 room=14 frame=249
+F=249 INVOPEN OP slot=31 off=29 op=67 o6_breakHere room=14 frame=249
+F=249 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=199 vorlageAusschnitt=199 userPut=120
+F=249 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=249 INVBOARD obj114 vis=180080 sw=441 sh=472 need=52038 invActive=1 invOpen=0 room=14 userPut=120 frame=249
+F=249 SKIP obj=115 verdeckt (Treffer 19 von 69)
+F=249 SKIP obj=116 verdeckt (Treffer 20 von 62)
+F=249 SKIP obj=376 verdeckt (Treffer 67 von 200)
+F=249 SKIP obj=383 verdeckt (Treffer 26 von 81)
+F=249 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=249
+F=249 DRAW objekt obj=114 hd=(0,0) 8bit=(0,0) sz=(2560x1888)
+F=249 OBJTRACE pfad=blast obj=114 room=3 state=0 art=inv rect=(0,0,2560,1888) surf=(2560x1888) n=4137910 mean=74 dunkel=3
+F=249 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=249 DRAW objekt obj=120 hd=(400,720) 8bit=(100,180) sz=(320x224)
+F=249 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=249 DRAW objekt obj=231 hd=(760,720) 8bit=(190,180) sz=(320x224)
+F=249 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=249 DRAW objekt obj=118 hd=(1120,720) 8bit=(280,180) sz=(320x224)
+F=249 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=249 DRAW objekt obj=124 hd=(1480,720) 8bit=(370,180) sz=(320x224)
+F=249 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=249 INVBOARD blast obj114 idx=0 count=5 room=14 frame=249
+F=249 DRAW kostuem actor=17 costume=0073 cel=6 hd=(-796,1324) 8bit=(-199,331) blit=1764x288 sort=0
+F=249 DRAW kostuem actor=43 costume=0074 cel=5 hd=(1764,1336) 8bit=(441,334) blit=760x236 sort=0
+F=249 DRAW kostuem actor=21 costume=0068 cel=10 hd=(572,244) 8bit=(143,61) blit=234x195 sort=108
+F=249 DRAW kostuem actor=2 costume=0072 cel=13 hd=(1712,1332) 8bit=(428,333) blit=24x24 sort=240
+F=249 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1164,1208) 8bit=(291,302) blit=218x565 sort=432
+F=249 DRAW kostuem actor=1 costume=0002 cel=58 hd=(1204,1044) 8bit=(301,261) blit=114x170 sort=432
+F=249 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=249
+F=249 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
+FRAMESTATE t=46014 mx=320 my=2 userPut=120 inv=1 verb=0x0
+F=250 INVKEY exec entry mks=0 userPut=120 room=14 ver=8
+F=250 INVKEY exec skip reason=userPutOrMks userPut=120 mks=0 room=14
+F=250 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=1 room=14 frame=250
+F=250 INVOPEN runScript n=47 global=1 numGlobal=2000 room=14 frame=250
+F=250 CURSOR_SET img=105 room=3 idx=1 mouse=(320,2)
+F=250 CURSOR_ITEM obj=105 room=3 img=1 pos=(320,2)
+F=250 INVOPEN OP slot=31 off=30 op=02 o6_pushWordVar room=14 frame=250
+F=250 INVOPEN READ var=213 val=0 room=14 frame=250
+F=250 INVOPEN OP slot=31 off=35 op=65 o6_ifNot room=14 frame=250
+F=250 INVOPEN OP slot=31 off=8 op=01 o6_pushWord room=14 frame=250
+F=250 INVOPEN OP slot=31 off=13 op=02 o6_pushWordVar room=14 frame=250
+F=250 INVOPEN READ var=5 val=519 room=14 frame=250
+F=250 INVOPEN OP slot=31 off=18 op=02 o6_pushWordVar room=14 frame=250
+F=250 INVOPEN READ var=6 val=2 room=14 frame=250
+F=250 INVOPEN OP slot=31 off=23 op=01 o6_pushWord room=14 frame=250
+F=250 INVOPEN OP slot=31 off=28 op=7a o6_startScriptQuick room=14 frame=250
+F=250 INVOPEN runScript n=57 global=1 numGlobal=2000 room=14 frame=250
+F=250 INVOPEN OP slot=31 off=29 op=67 o6_breakHere room=14 frame=250
+F=250 step2info: useClean=1 cleanValid=1 hdRoom=14 curRoom=14 xstart=199 vorlageAusschnitt=199 userPut=120
+F=250 SKIP obj=105 verdeckt (Treffer 0 von 12)
+F=250 INVBOARD obj114 vis=180080 sw=441 sh=472 need=52038 invActive=1 invOpen=0 room=14 userPut=120 frame=250
+F=250 SKIP obj=115 verdeckt (Treffer 19 von 69)
+F=250 SKIP obj=116 verdeckt (Treffer 20 von 62)
+F=250 SKIP obj=376 verdeckt (Treffer 67 von 200)
+F=250 SKIP obj=383 verdeckt (Treffer 26 von 81)
+F=250 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=250
+F=250 DRAW objekt obj=114 hd=(0,0) 8bit=(0,0) sz=(2560x1888)
+F=250 OBJTRACE pfad=blast obj=114 room=3 state=0 art=inv rect=(0,0,2560,1888) surf=(2560x1888) n=4137910 mean=74 dunkel=3
+F=250 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=250 DRAW objekt obj=120 hd=(400,720) 8bit=(100,180) sz=(320x224)
+F=250 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=250 DRAW objekt obj=231 hd=(760,720) 8bit=(190,180) sz=(320x224)
+F=250 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=250 DRAW objekt obj=118 hd=(1120,720) 8bit=(280,180) sz=(320x224)
+F=250 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=250 DRAW objekt obj=124 hd=(1480,720) 8bit=(370,180) sz=(320x224)
+F=250 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=250 INVBOARD blast obj114 idx=0 count=5 room=14 frame=250
+F=250 DRAW kostuem actor=17 costume=0073 cel=7 hd=(-796,1324) 8bit=(-199,331) blit=1764x288 sort=0
+F=250 DRAW kostuem actor=43 costume=0074 cel=6 hd=(1764,1336) 8bit=(441,334) blit=760x236 sort=0
+F=250 DRAW kostuem actor=21 costume=0068 cel=10 hd=(572,244) 8bit=(143,61) blit=234x195 sort=108
+F=250 DRAW kostuem actor=2 costume=0072 cel=0 hd=(1720,1344) 8bit=(430,336) blit=4x4 sort=240
+F=250 DRAW kostuem actor=1 costume=0002 cel=8 hd=(1164,1208) 8bit=(291,302) blit=218x565 sort=432
+F=250 DRAW kostuem actor=1 costume=0002 cel=58 hd=(1204,1044) 8bit=(301,261) blit=114x170 sort=432
+F=250 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=14 frame=250
+F=250 CURSOR_HD obj=105 mpos=(320,2) hotspot=(34,25) imgPos=(286,-23) hdPos=(1144,-92) sz=(320x224)
