@@ -1,0 +1,19 @@
+Issue #52 Lane comi-b Messlauf run_multi52 – Zaehler
+erzeugt: 2026-12-06T06:28:14Z
+
+JEV HARNESS: ROOM        = 18
+JEV HARNESS: INVENTORY   = 0
+INVKEY key ascii=105     = 0
+INVBOARD obj114          = 519
+davon invActive=1        = 0
+davon invOpen=1          = 0
+INVBOARD overlay deferred= 0
+step2.6c inv-board drawn = 0
+FRAMESTATE inv=1         = 0
+RENDER obj=114           = 0
+vis > need (alte Schwelle) = 137
+  davon invActive=0        = 137
+Dumps h/r                = 173 / 173
+
+Beispielzeile ueber alter Schwelle (Raum 25):
+F=33 INVBOARD obj114 vis=225056 sw=640 sh=472 need=75520 invActive=0 invOpen=0 room=25 userPut=1 frame=33
