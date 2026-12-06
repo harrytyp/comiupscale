@@ -5212,9 +5212,17 @@ int step2_fgPixels = 0;
 	// Vor dem Blanken pruefen, ob es fuer das Cursorobjekt in diesem Raum eine Flaeche gibt.
 	// Fehlte sie, blieb der Systemcursor geblankt stehen und das Symbol war weg (Issue #35).
 	if (_hdCursorObject > 0) {
-		int probeState = getState(_hdCursorObject);
-		if (probeState < 0) probeState = 0;
-		probeState = hdPackState(probeState);
+		// Issue #48b: Der Systemcursor 105 ist kein Raumobjekt; getState(105) bleibt 0,
+		// waehrend das Skript den roten Zustand ueber den Bildindex setzt (idx=2).
+		// Nur fuer 105 kommt der Pack-Zustand deshalb aus _hdCursorImage.
+		int probeState;
+		if (_hdCursorObject == 105) {
+			probeState = hdPackState(_hdCursorImage);
+		} else {
+			probeState = getState(_hdCursorObject);
+			if (probeState < 0) probeState = 0;
+			probeState = hdPackState(probeState);
+		}
 		int probeRoom = _hdObjectManager ? _hdObjectManager->findObjectRoom(_hdCursorObject) : -1;
 		// Kein Rueckfall auf den aktuellen Raum: genau der lieferte in Raum 9 eine 320x224
 		// grosse Objektflaeche als "Cursor" (Issue #35).
@@ -5231,9 +5239,16 @@ int step2_fgPixels = 0;
 		byte blank[4] = {0,0,0,0}; CursorMan.replaceCursor(blank, 1, 1, 0, 0, 0, true);																																																																																										// blank cursor instead of hiding
 		int cursorObj = _hdCursorObject;
 		// _hdCursorObject persists across frames; setCursorFromImg clears it
-		int objState = getState(cursorObj);
-		if (objState < 0) objState = 0;
-		objState = hdPackState(objState);
+		int objState;
+		if (cursorObj == 105) {
+			// Issue #48b: Zustand des Systemcursors folgt dem Cursor-Bildindex
+			// (idx=2 -> Pack-Zustand 1, das rote Asset), nicht getState(105).
+			objState = hdPackState(_hdCursorImage);
+		} else {
+			objState = getState(cursorObj);
+			if (objState < 0) objState = 0;
+			objState = hdPackState(objState);
+		}
 		int objRoom = _hdObjectManager->findObjectRoom(cursorObj);
 
 		const Graphics::Surface *hdObjSurfPtr = _hdObjectManager->getObjectSurface(cursorObj, objRoom, objState);
@@ -5305,7 +5320,10 @@ int step2_fgPixels = 0;
 	// den von setCursorFromImg gemerkten Bildindex (_hdCursorImage) getrennt.
 	if (getenv("HD_TRACE_CURSOR_RGB") && _hdComposite.getPixels()) {
 		int traceObj = _hdCursorObject;
-		int traceState = traceObj > 0 ? getState(traceObj) : -1;
+		// Issue #48b: fuer den Systemcursor 105 zeigt die Spur den Bildindex,
+		// aus dem der gezeichnete Pack-Zustand kommt (siehe Zeichenzweig oben).
+		int traceState = traceObj == 105 ? _hdCursorImage
+		              : (traceObj > 0 ? getState(traceObj) : -1);
 		int tracePack = traceState >= 0 ? hdPackState(traceState) : -1;
 		int rx = 0, ry = 0, rw = 0, rh = 0;
 		bool hdAsset = false;
