@@ -2140,7 +2140,12 @@ void ScummEngine::renderHDComposite() {
 	// Bild, also mit Figuren darin, und Raum 25 ging von 0,000 auf 68,198 Prozent
 	// (sweep10_healfix_scroll.csv). Ein richtiger Fix muss die Vorlage im Zeichenablauf
 	// erneuern (room.cpp nach drawRoomObjects) oder aus einer Aufnahme ohne Figuren.
-	const bool envSchalterAktiv = getenv("HD_HEAL_SKIP_INV") != nullptr;
+	// Issue #53ab: Das offene Inventarbrett wird immer aus der Heilaufnahme
+	// ausgenommen. Vorher hing das an HD_HEAL_SKIP_INV; ohne den Schalter kopierte
+	// die Heilung in Raum 29 das Brett in die Vorlage, obj114 galt danach als
+	// unsichtbar (vis=0) und der verzoegerte HD-Overlay wurde nie scharf. Der
+	// Zeichenweg bleibt unveraendert, die #52-Sperre (nur mit Blast-Treffer)
+	// greift weiterhin.
 	if (_hdCleanValid && _hdCleanBackground.getPixels() && _hdCurrentRoom == _currentRoom) {
 		VirtScreen *vCheck = &_virtscr[kMainVirtScreen];
 		const int cLeft = hdWindowLeft();
@@ -2211,7 +2216,7 @@ void ScummEngine::renderHDComposite() {
 			}
 			const bool invBoardOpen = (invVerbSlot > 0) || (invStamp != 0) || boardMuster;
 			if (geprueft > 0 && anders * 10 > geprueft * 6) {
-				if (envSchalterAktiv && invBoardOpen) {
+				if (invBoardOpen) {
 					hdAnimLog("HEAL skip inv-open room=%d frame=%d invVerb=%d in=%d/%d out=%d/%d",
 					          _currentRoom, (int)_hdFrameCount, invVerbSlot, inDiff, inCnt, outDiff, outCnt);
 				} else {
@@ -3772,12 +3777,15 @@ int step2_fgPixels = 0;
 		ScummEngine_v6 *v6 = static_cast<ScummEngine_v6 *>(this);
 		int blastCount = v6->getBlastCount();
 		int step25b_loaded = 0, step25b_skipped = 0;
+		int hdInvBoardBlastIdx = -1;
 		for (int bi = 0; bi < blastCount; bi++) {
 			const auto &eo = v6->getBlastObject(bi);
 			int obj_nr = eo.number;
 			// Issue #52c: 8-Bit-Brett in diesem Bild tatsaechlich gezeichnet?
-			if (obj_nr == 114)
+			if (obj_nr == 114) {
 				hdInvBoardInBlast = true;
+				hdInvBoardBlastIdx = bi;
+			}
 			// Zwei Arten von Eintraegen:
 			//  - Inventar/Cursor (105..274): stehen NICHT in _objs, existieren nur hier.
 			//  - Raumobjekte (z.B. die Windsaecke der Schiffskampfkarten 829..842): haben
@@ -3905,6 +3913,9 @@ int step2_fgPixels = 0;
 				obj_nr, inventar ? "inv" : "raum", objRoom, (int)eo.image, objState, eo.mode,
 				blastX, blastY, step25b_loaded, step25b_skipped, hdObjW, hdObjH);
 		}
+		if (getenv("HD_TRACE_INVBOARD") && (hdInvBoardBlastIdx >= 0 || _hdFrameCount % 30 == 0))
+			hdPrintf("INVBOARD blast obj114 idx=%d count=%d room=%d frame=%d",
+			         hdInvBoardBlastIdx, blastCount, _currentRoom, (int)_hdFrameCount);
 		// Debug: dump ALL blast entries every 30 frames (including skipped/non-inventory)
 		if (_hdFrameCount % 30 == 0 && blastCount > 0) {
 			ScummEngine_v6 *v6b = static_cast<ScummEngine_v6 *>(this);
