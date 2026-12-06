@@ -117,6 +117,11 @@ HDpre  vs Vorlage      mean_abs= 49.77  >40= 91.78%  ident=  0.06%
 HDpost vs Vorlage      mean_abs= 49.83  >40= 91.82%  ident=  0.06%
 ```
 
+NEAREST-Zooms des unteren Rechteckteils (HD y=600..960, 8-Bit y=300..480)
+liegen als `run_53m_slot60/rect_hd_zoom_post_pre.png`,
+`rect_hd_zoom_post.png`, `rect_sd_zoom_pre.png` und `rect_sd_zoom_post.png`
+neben den Dumps.
+
 Im HD-Rechteck aendern sich die oberen drei Viertel praktisch nicht
 (Baender 0-2: 0,06 / 0,04 / 0,18 % ueber 40); im 8-Bit-Rechteck aendern sich
 alle vier Baender (73,62-87,24 %). Der HD-Nachher-Zustand gleicht dem
