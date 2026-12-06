@@ -17,8 +17,9 @@ abgeschnitten) und sind **nicht** die Cabana aus dem Screenshot.
 ## 1. Welcher Moment ist der Screenshot?
 
 Das angehaengte PNG „double cabana“ (2580x1929, Issue-Anhang
-`f2afa3b9-1e2e-4a39-a9f0-852e4e6fda2a`) wurde auf 2560x1920 gebracht und gegen
-alle HD-Hintergruende gematcht (Grauwert, 1/8-Aufloesung, bester x-Offset):
+`f2afa3b9-1e2e-4a39-a9f0-852e4e6fda2a`, Download-URL im Skript
+`match_screenshot.py`) wurde auf 2560x1920 gebracht und gegen alle
+HD-Hintergruende gematcht (Grauwert, 1/8-Aufloesung, bester x-Offset):
 
 ```
 14.681  0026_bchclub.png   x=0
@@ -127,7 +128,10 @@ stecken in diesem einen Hintergrundbild. Belege: `room26_befund.txt`,
 - Zaehlskript: `reports/konform/issue47/y/analysiere_47y.py`
 - Zaehlung: `reports/konform/issue47/y/zaehlung_47y.txt`
 - Screenshot-Match: `reports/konform/issue47/y/screenshot_match.txt`
+  (`python3 match_screenshot.py`, Screenshot vorher per curl aus dem
+  Issue-Anhang laden – URL steht im Skriptkopf)
 - Raum-26-Trace-Zusammenfassung: `reports/konform/issue47/y/room26_befund.txt`
+  (`bash zaehle_room26.sh` nach `run_room26.sh`)
 - Regionsvergleich HD vs 8 Bit: `reports/konform/issue47/y/raum26_regiondiff.py`
 - Laufskripte: `reports/konform/issue47/y/run_room26.sh`,
   `run_room22.sh`, `run_dump.sh`
