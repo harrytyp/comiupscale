@@ -46,20 +46,21 @@ def backend_settings(cfg=None):
 
 def upscale_dir(src_dir, dst_dir, model_path, workers=2, reference_dir=None,
                 alpha_interp="bilinear", backend=None, kaggle=None,
-                progress=None, keyfill=True, key_distance=20):
+                progress=None, keyfill=True, key_distance=20,
+                key_transparent=True):
     """Upscale every PNG in ``src_dir`` into ``dst_dir``.
 
     ``backend`` and ``kaggle`` default to the values in ``config.yaml``. The
     function returns the alpha_bleed stats for local runs, extended with the
     backend name and, for Kaggle, the remote stats and the measured wall time.
-    ``keyfill`` and ``key_distance`` are forwarded to the local worker only;
-    the Kaggle kernel runs the plain bleed.
+    ``keyfill``, ``key_distance`` and ``key_transparent`` are forwarded to the
+    local worker only; the Kaggle kernel runs the plain bleed.
     """
     backend = backend or backend_settings()[0]
     if backend == "local":
         return _upscale_local(src_dir, dst_dir, model_path, workers,
                               reference_dir, alpha_interp, progress,
-                              keyfill, key_distance)
+                              keyfill, key_distance, key_transparent)
     if backend == "kaggle":
         settings = dict(backend_settings()[1] if kaggle is None else kaggle)
         return _upscale_kaggle(src_dir, dst_dir, model_path, workers,
@@ -69,7 +70,8 @@ def upscale_dir(src_dir, dst_dir, model_path, workers=2, reference_dir=None,
 
 
 def _upscale_local(src_dir, dst_dir, model_path, workers, reference_dir,
-                   alpha_interp, progress, keyfill=True, key_distance=20):
+                   alpha_interp, progress, keyfill=True, key_distance=20,
+                   key_transparent=True):
     if not os.path.isfile(model_path):
         raise FileNotFoundError("model weights not found: " + model_path)
     if not os.path.isdir(src_dir):
@@ -80,7 +82,8 @@ def _upscale_local(src_dir, dst_dir, model_path, workers, reference_dir,
     stats = alpha_bleed.upscale_objects(
         src_dir, reference, dst_dir, alpha_interp=alpha_interp,
         workers=workers, progress=progress,
-        keyfill=keyfill, key_distance=key_distance)
+        keyfill=keyfill, key_distance=key_distance,
+        key_transparent=key_transparent)
     stats["backend"] = "local"
     stats["model_path"] = os.path.abspath(model_path)
     return stats

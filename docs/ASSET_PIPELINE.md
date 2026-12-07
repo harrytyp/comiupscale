@@ -59,6 +59,9 @@ Consequences:
   the shipped pack used until the candidate pack is verified on all 982 object textures.
   With `bleed`, `alpha.keyfill` (default true) also fills the green key colour on the 1x cel
   first, and `alpha.key_distance` (default 20) sets the RGB distance that counts as key.
+  `alpha.key_transparent` (default true) makes every palette entry of a mask colour transparent
+  before the upscale, even where the room mask picked another index; without it the key area of
+  a cel is upscaled as a solid green or magenta rectangle (issue #44).
 - `scummvm.source`: build the fork or download a binary.
 
 ## Requirements

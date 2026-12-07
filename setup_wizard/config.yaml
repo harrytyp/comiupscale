@@ -42,6 +42,8 @@ alpha:
   edge: "filter"
   keyfill: true
   key_distance: 20
+  # Mask colour entries of the 1x palette stay transparent, whatever the room mask picked.
+  key_transparent: true
 
 # ── Pre-upscaled downloads ───────────────────────────
 # If mode is "express", these URLs are used to download assets.

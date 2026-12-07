@@ -21,7 +21,29 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 _SOURCE = _REFERENCE = _OUTPUT = _ALPHA_MODE = None
 _KEYFILL = True
 _KEY_DISTANCE = 20
+_KEY_ALPHA = True
 _ESRGAN = None
+
+
+def key_alpha(im):
+    """Alpha 0 on every palette entry whose colour is a measured mask colour.
+
+    Die Maske wird je Raum aus den Randpixeln gewaehlt (mask_detect.room_mask_index). Trifft die
+    Wahl einen anderen Eintrag als den Schluesselfarb-Eintrag des Bildes, bleibt dessen Flaeche
+    deckend und wird als gruenes oder magentafarbenes Rechteck hochskaliert (Issue #44). Der
+    Schluessel ist hier keine Farbfrage: die Palette steht im Bild, der Eintrag ist exakt
+    vergleichbar. Rueckgabe 255 = deckend, 0 = transparent, in Cel-Groesse.
+    """
+    import numpy as np
+
+    w, h = im.size
+    if im.mode != "P":
+        return np.full((h, w), 255, dtype=np.uint8)
+    from mask_detect import MASK_COLOURS
+
+    pal = np.array(im.getpalette()[:768]).reshape(-1, 3)
+    idx = [i for i in range(len(pal)) if tuple(int(v) for v in pal[i]) in MASK_COLOURS]
+    return np.where(np.isin(np.array(im), idx), 0, 255).astype(np.uint8)
 
 
 def key_colour(rgb, alpha=None):
@@ -102,11 +124,12 @@ def _load_esrgan():
 
 
 def _init_worker(source, reference, output, alpha_mode, keyfill=True,
-                 key_distance=20):
-    global _SOURCE, _REFERENCE, _OUTPUT, _ALPHA_MODE, _KEYFILL, _KEY_DISTANCE, _ESRGAN
+                 key_distance=20, key_transparent=True):
+    global _SOURCE, _REFERENCE, _OUTPUT, _ALPHA_MODE, _KEYFILL, _KEY_DISTANCE, _ESRGAN, _KEY_ALPHA
     _SOURCE, _REFERENCE, _OUTPUT, _ALPHA_MODE = (
         source, reference, output, alpha_mode)
     _KEYFILL, _KEY_DISTANCE = bool(keyfill), int(key_distance)
+    _KEY_ALPHA = bool(key_transparent)
     _ESRGAN = _load_esrgan()
     try:
         import torch
@@ -126,12 +149,15 @@ def _process_one(name):
     if os.path.exists(out_path):
         return name, "skip", 0, 0
 
-    rgb = np.array(Image.open(src_path).convert("RGB"))
+    src_im = Image.open(src_path)
+    rgb = np.array(src_im.convert("RGB"))
     h, w = rgb.shape[:2]
     ref = np.array(Image.open(hd_path).convert("RGBA"))
     oh, ow = ref.shape[:2]
     down = cv2.INTER_NEAREST if _ALPHA_MODE == "nearest" else cv2.INTER_AREA
     src_alpha = cv2.resize(ref[:, :, 3], (w, h), interpolation=down)
+    if _KEY_ALPHA:
+        src_alpha = np.minimum(src_alpha, key_alpha(src_im))
     holes = src_alpha < 128
 
     if _KEYFILL:
@@ -148,7 +174,7 @@ def _process_one(name):
 
 def upscale_objects(source, reference_hd, output, alpha_interp="bilinear",
                     workers=2, limit=0, progress=None, keyfill=True,
-                    key_distance=20):
+                    key_distance=20, key_transparent=True):
     """Bleed 1x object cels and write the 4x RGBA result to ``output``.
 
     With ``keyfill`` the green key colour is filled on the 1x cel before the
@@ -168,7 +194,7 @@ def upscale_objects(source, reference_hd, output, alpha_interp="bilinear",
 
         with mp.Pool(workers, initializer=_init_worker,
                      initargs=(source, reference_hd, output, alpha_interp,
-                               keyfill, key_distance)) as pool:
+                               keyfill, key_distance, key_transparent)) as pool:
             results = pool.imap_unordered(_process_one, names, chunksize=1)
             for i, (name, status, adiff, nfill) in enumerate(results, 1):
                 if status == "ok":
@@ -181,7 +207,7 @@ def upscale_objects(source, reference_hd, output, alpha_interp="bilinear",
                     progress(i, len(names), name)
     else:
         _init_worker(source, reference_hd, output, alpha_interp, keyfill,
-                     key_distance)
+                     key_distance, key_transparent)
         for i, name in enumerate(names, 1):
             name, status, adiff, nfill = _process_one(name)
             if status == "ok":
