@@ -1,7 +1,7 @@
 # BEFUND 51n – maskenbewusster Export fuer alle 84 Frames von AKOS 0063
 
-**Status:** Teilstand nach Zeitbudget. **69 von 84 Frames** sind gebaut und
-gemessen (Cel 0–68); Cel 69–83 fehlen. Kein Engine-Eingriff, kein Build, kein
+**Status:** Vollstaendig. **84 von 84 Frames** sind gebaut und gemessen
+(Cel 0–83), keine fehlenden Cels. Kein Engine-Eingriff, kein Build, kein
 Schreibzugriff auf `hd/`. Kandidaten unter
 `reports/konform/issue51n/kandidat/`, Messung in
 `reports/konform/issue51n/messung_frames.csv`/`.json`, Laufzeiten in
@@ -41,21 +41,21 @@ Produktion unveraendert uebernehmen. `build_all.py` schreibt je Frame
   Zusaetzlich ausgewiesen: `|Abw.| > 2` (51h-Treuegrenze) und `> 20`
   (51m-Grenze „zu hell“). Nichts davon neu erfunden.
 
-## 3. Zahlen (69 gebaute Frames, Cel 0–68)
+## 3. Zahlen (84 gebaute Frames, Cel 0–83)
 
 Auf der SD-Deckflaeche, Produktion bzw. Kandidat minus 8-Bit-Quelle:
 
 | Reihe | Median | Max | Max \|Abw.\| | Min | > 25 | > 20 | \|Abw.\| > 2 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Produktion − SD | **+40,68** | +151,10 | +151,10 | −4,81 | **67** | 67 | 69 |
-| Kandidat − SD | **−0,82** | +4,31 | +9,75 | −9,75 | **0** | **0** | 16 |
+| Produktion − SD | **+41,74** | +151,10 | +151,10 | −4,81 | **82** | 82 | 84 |
+| Kandidat − SD | **−0,77** | +4,31 | +9,75 | −9,75 | **0** | **0** | 16 |
 
 Die 16 Frames mit `|Abw.|>2` beim Kandidaten sind winzige Cels mit wenigen
 deckenden Pixeln (z. B. Cel 8 mit 8 SD-Pixeln, ohne aufzufuellende Maske:
-−9,75). Auf den grossen Nebel-Cels (SD-Deckflaeche >= 3.000 px, n = 33) liegt
+−9,75). Auf den grossen Nebel-Cels (SD-Deckflaeche >= 3.000 px, n = 48) liegt
 der Kandidat bei Median **−0,71**, Max **−0,57**, `|Abw.|` max **0,95** und
-**0/33** ueber 25 Luma; die Produktion liegt dort bei Median +40,29 / Max
-+58,39.
+**0/48** ueber 25 Luma; die Produktion liegt dort bei Median +45,54 / Max
++60,41.
 
 Die beiden urspruenglich gemeldeten Cels:
 
@@ -65,17 +65,18 @@ Die beiden urspruenglich gemeldeten Cels:
 | 67 | 110,414 | 160,266 | +49,852 | 109,704 | **−0,710** |
 
 Damit ist die Helligkeit im Nebel gegenueber der 8-Bit-Quelle nicht mehr
-ausgerissen: kein gebauter Frame ueberschreitet 25 Luma, der groesste
+ausgerissen: keiner der 84 Frames ueberschreitet 25 Luma, der groesste
 Kandidatenfehler auf den grossen Cels ist 0,95 Luma. Die Produktionswerte hier
 liegen – wie in 51m – auf der SD-Flaeche und enthalten den teildeckenden weissen
 Saum; auf dem eigenen Produktions-Alpha reproduzieren sie die 51i-Werte
 (138,46 / 136,47).
 
-## 4. Zeitbudget und Grenze
+## 4. Zeitbudget
 
-Gemessen: 69 Frames in **919,4 s**, im Mittel **13,33 s/Frame** (Median 0,36 s,
-Maximum 53,51 s). Die Schaetzung nach den ersten fuenf Frames (7,4 min) war zu
-optimistisch, weil die ersten Frames klein waren; die restlichen Cel 64–68
-brauchten je 38–44 s. Nach Erreichen des Budgets wurde sauber abgebrochen.
-**Cel 69–83 (15 Frames) sind nicht gebaut und nicht gemessen**; sie fehlen in
-`kandidat/` und in der Messung. `hd/` ist unveraendert.
+Gemessen: **84 Frames in 1.234,4 s**, im Mittel **14,70 s/Frame** (Median
+15,70 s, Maximum 53,51 s). Der erste Lauf (Cel 0–68) brauchte 919,4 s; der
+zweite Lauf mit `--max-seconds 540` baute die fehlenden **15 Frames (Cel
+69–83)** in **315,0 s** (Mittel 21,00 s/Frame, Minimum 13,49 s, Maximum
+31,18 s) und blieb damit klar unter dem 540-s-Budget. Alle 84 Cels sind in
+`kandidat/` vorhanden und in der Messung enthalten; es fehlt kein Cel. `hd/`
+ist unveraendert.
