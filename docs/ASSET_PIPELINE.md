@@ -87,7 +87,9 @@ was 206 RGB levels off the installed layer.
 
 `requirements.txt` covers the base (numpy, pillow, typer, rich, pyfiglet, opencv). Mode `full` also
 needs the upscaler stack in `requirements-full.txt` (torch) and the model weights under `models/`.
-Mode `express` does not need either.
+Mode `express` does not need either. The `kaggle` backend additionally needs the Kaggle command
+line tool on PATH (`pip install kaggle`) and `KAGGLE_KEY` in the environment; without the tool
+the run stops with "kaggle CLI not found on PATH".
 
 ## What is still open
 
