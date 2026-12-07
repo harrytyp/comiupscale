@@ -5712,7 +5712,14 @@ int step2_fgPixels = 0;
 			char spath[512], rpath[512];
 			snprintf(spath, sizeof(spath), "%s/h%05d.ppm", hdSeqDir, hdSeqNo);
 			snprintf(rpath, sizeof(rpath), "%s/r%05d.ppm", hdSeqDir, hdSeqNo);
-			const bool geschrieben = hdWriteCompositeShotScaled(&_hdComposite, spath, 2);
+			// HD_DUMP_DIV=1 schreibt die Komposition in voller Groesse (2560x1920), damit sich
+			// Texturen 1:1 beurteilen lassen. Ohne die Variable bleibt es beim halben Mass.
+			static int hdDumpDiv = -1;
+			if (hdDumpDiv < 0) {
+				const char *dv = getenv("HD_DUMP_DIV");
+				hdDumpDiv = (dv && atoi(dv) > 0) ? atoi(dv) : 2;
+			}
+			const bool geschrieben = hdWriteCompositeShotScaled(&_hdComposite, spath, hdDumpDiv);
 			if (getenv("HD_DUMP_CURSOR")) {
 				Graphics::Surface mitCursor;
 				mitCursor.copyFrom(_hdComposite);
