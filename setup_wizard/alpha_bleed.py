@@ -190,7 +190,18 @@ def _process_one(name):
     out_alpha = np.zeros((oh, ow), dtype=np.uint8)
     py, px = y0 * 4, x0 * 4
     out_rgb[py:py + part_rgb4.shape[0], px:px + part_rgb4.shape[1]] = part_rgb4
-    out_alpha[py:py + part_alpha4.shape[0], px:px + part_alpha4.shape[1]] = part_alpha4
+
+    # Alpha: die vorhandene 4x-Ebene ist die genaue Form. Sie durch Herunterskalieren und
+    # Wiederhochskalieren zu schicken verschiebt Kanten um ein Pixel, und an diesen Kanten
+    # zieht der Upscaler dann Randfarben ins Motiv (Farbsprenkel am Hut). Deshalb wird sie
+    # uebernommen, nur die Schluesselfarben werden zusaetzlich transparent.
+    if oh == h * 4 and ow == w * 4:
+        out_alpha = ref[:, :, 3].copy()
+        if _KEY_ALPHA:
+            keys = np.repeat(np.repeat(key_alpha(src_im) == 0, 4, axis=0), 4, axis=1)
+            out_alpha[keys] = 0
+    else:
+        out_alpha[py:py + part_alpha4.shape[0], px:px + part_alpha4.shape[1]] = part_alpha4
     rgba = np.dstack([out_rgb, out_alpha]).astype(np.uint8)
     Image.fromarray(rgba, "RGBA").save(out_path, optimize=True)
     return name, "ok", int((out_alpha != ref[:, :, 3]).sum()), int((src_alpha < 128).sum())
