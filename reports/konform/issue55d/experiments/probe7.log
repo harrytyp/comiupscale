@@ -1,0 +1,1620 @@
+Using configuration file: /opt/data/local/comi-hd-repo/release/linux/scummvm_video.ini
+WARNING: Could not initialize SDL joystick: SDL not built with joystick support!
+WARNING: You are missing a valid 'translations.dat' file. GUI translation will not be available!
+WARNING: generateZipSet: Could not find 'gui-icons.dat'!
+WARNING: ScummEngine: HD path from game-dir sibling: ./hd!
+WARNING: HDAssetManager: HD mode ENABLED at ./hd!
+WARNING: HDAssetManager: room 25 has two different backgrounds (./hd/backgrounds/0025_banjo.png, ./hd/backgrounds/bg_0025.png); using ./hd/backgrounds/bg_0025.png!
+WARNING: hd_trace: HdCostumeManager: 25302 HD costume frames available!
+WARNING: HdFontManager: Font 0 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: ./hd/fonts/FONT0.NUT_chars.png!
+WARNING: HdFontManager: Font 1 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: ./hd/fonts/FONT1.NUT_chars.png!
+WARNING: HdFontManager: Font 2 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: ./hd/fonts/FONT2.NUT_chars.png!
+WARNING: HdFontManager: Font 3 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: ./hd/fonts/FONT3.NUT_chars.png!
+WARNING: HdFontManager: Font 4 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: ./hd/fonts/FONT4.NUT_chars.png!
+WARNING: HD mode enabled, scale=4, path=./hd!
+WARNING: HDAssetManager: Converting 24-bit PNG to 32-bit RGBA!
+WARNING: HD: preloaded bg_0000 (2560x1920) scale=4!
+WARNING: HD: init at 2560x1920 fmt=32 bpp err=0!
+WARNING: HQ-MUSIC: no audio file ./hd/audio/01 The Adventure Continues.wav (cue 1099-M~1.IMX) via mixer path!
+WARNING: HDAssetManager: Converting 24-bit PNG to 32-bit RGBA!
+WARNING: HD: loaded bg for room 87 (2560x1920) scale=4 (room 640x480)!
+WARNING: JEV HARNESS: init v=8 hasKey=0 fd=9 path=/opt/data/worktrees/comi-b/reports/konform/issue55d/probe7.fifo!
+WARNING: OBJQUEUE: 982 object textures queued for lazy loading!
+WARNING: CURSORBLIT 1 t=3230 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 2 t=3238 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 3 t=3323 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 4 t=3330 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 5 t=3414 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 6 t=3422 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 7 t=3497 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 8 t=3505 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 9 t=3589 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 10 t=3597 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 11 t=3725 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 12 t=3733 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 13 t=3790 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 14 t=3800 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 15 t=3870 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 16 t=3878 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 17 t=3938 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 18 t=3945 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 19 t=4028 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 20 t=4036 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 21 t=4103 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 22 t=4110 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 23 t=4175 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 24 t=4190 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 25 t=4256 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 26 t=4273 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 27 t=4357 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: HD_LOAD_SLOT=99 -> 0 (room 87)!
+WARNING: HQ-MUSIC: no audio file ./hd/audio/13 The Curse Gets Worse.wav (cue 2200-I~1.IMX) via mixer path!
+WARNING: HDAssetManager: Converting 24-bit PNG to 32-bit RGBA!
+WARNING: HD: loaded bg for room 5 (2560x1920) scale=4 (room 640x480)!
+WARNING: CURSORBLIT 28 t=4491 w=320 h=224 hash=78dbe892!
+WARNING: HD DEBUG: frame=30 bg=2560x1920 screen=640x480 comp=2560x1920 autoshots=0!
+WARNING: HDAssetManager: Converting 24-bit PNG to 32-bit RGBA!
+WARNING: HD: loaded bg for room 14 (5984x1920) scale=4 (room 1496x480)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3008,1200 surf=428x384 blit=-155x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3008,1200 surf=428x384 blit=-155x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3008,1200 surf=428x384 blit=-155x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3008,1200 surf=428x384 blit=-155x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3008,1200 surf=428x384 blit=-155x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3008,1200 surf=428x384 blit=-155x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3008,1200 surf=428x384 blit=-155x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3008,1200 surf=428x384 blit=-155x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3008,1200 surf=428x384 blit=-155x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3008,1200 surf=428x384 blit=-155x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3008,1200 surf=428x384 blit=-155x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3008,1200 surf=428x384 blit=-155x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3008,1200 surf=428x384 blit=-155x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3008,1200 surf=428x384 blit=-155x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3008,1200 surf=428x384 blit=-155x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3008,1200 surf=428x384 blit=-155x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3008,1200 surf=428x384 blit=-155x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3008,1200 surf=428x384 blit=-155x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3008,1200 surf=428x384 blit=-155x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3008,1200 surf=428x384 blit=-155x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3008,1200 surf=428x384 blit=-155x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3008,1200 surf=428x384 blit=-155x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3008,1200 surf=428x384 blit=-155x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3008,1200 surf=428x384 blit=-155x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3008,1200 surf=428x384 blit=-155x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3008,1200 surf=428x384 blit=-155x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3008,1200 surf=428x384 blit=-155x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3008,1200 surf=428x384 blit=-155x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3008,1200 surf=428x384 blit=-155x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3008,1200 surf=428x384 blit=-155x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3008,1200 surf=428x384 blit=-155x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3012,1200 surf=428x384 blit=-159x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3024,1200 surf=428x384 blit=-171x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3048,1200 surf=428x384 blit=-195x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3080,1200 surf=428x384 blit=-227x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3112,1200 surf=428x384 blit=-259x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3144,1200 surf=428x384 blit=-291x263)!
+WARNING: hd_trace: costume 0070 frame 1 off-screen (pos=3176,1200 surf=428x384 blit=-323x263)!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3208,1200 surf=428x384 blit=-355x263)!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3244,1236 surf=428x340 blit=-391x233)!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3276,1208 surf=428x380 blit=-423x260)!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3308,1208 surf=428x380 blit=-455x260)!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1208 surf=428x380 blit=-471x260)!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 29 t=15142 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 30 t=15242 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1236 surf=428x340 blit=-471x233)!
+WARNING: CURSORBLIT 31 t=15316 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1208 surf=428x380 blit=-471x260)!
+WARNING: CURSORBLIT 32 t=15392 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1208 surf=428x380 blit=-471x260)!
+WARNING: CURSORBLIT 33 t=15498 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1208 surf=428x380 blit=-471x260)!
+WARNING: CURSORBLIT 34 t=15594 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 35 t=15663 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 36 t=15738 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 37 t=15809 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 38 t=15891 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 39 t=15974 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 40 t=16063 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 41 t=16144 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 42 t=16225 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 43 t=16308 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 44 t=16391 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 45 t=16474 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 46 t=16562 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 47 t=16644 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 48 t=16736 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 49 t=16835 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 50 t=16914 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 51 t=16989 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 52 t=17058 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 53 t=17144 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 54 t=17232 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 55 t=17310 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 56 t=17391 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 57 t=17475 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 58 t=17560 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 59 t=17641 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 60 t=17735 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 61 t=17810 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 62 t=17891 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 63 t=18083 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 64 t=18260 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 65 t=18442 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 66 t=18629 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 67 t=18710 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 68 t=18790 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 69 t=18878 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 70 t=18945 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 71 t=19130 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 72 t=19209 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 73 t=19284 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 74 t=19352 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 75 t=19432 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 76 t=19501 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 77 t=19580 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 78 t=19671 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 79 t=19772 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 80 t=19853 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 81 t=19923 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 82 t=19997 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 83 t=20239 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 84 t=20314 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 85 t=20390 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 86 t=20466 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 87 t=20543 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 88 t=20617 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 89 t=20691 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 90 t=20777 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 91 t=20857 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 92 t=20941 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 93 t=21026 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 94 t=21114 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 95 t=21193 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 96 t=21273 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 97 t=21373 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 98 t=21450 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 99 t=21525 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 100 t=21605 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 101 t=21691 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 102 t=21776 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 103 t=21857 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 104 t=21943 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 105 t=22023 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 106 t=22107 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 107 t=22198 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 108 t=22278 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 109 t=22382 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 110 t=22465 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 111 t=22539 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 112 t=22612 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 113 t=22695 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 114 t=22779 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 115 t=22859 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 116 t=22940 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 117 t=23023 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 118 t=23115 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 119 t=23197 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 120 t=23280 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 121 t=23361 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 122 t=23444 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 123 t=23523 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 6 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 124 t=23616 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 125 t=23704 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 126 t=23791 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 127 t=23876 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 128 t=23953 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 129 t=24031 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 130 t=24118 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 131 t=24247 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 132 t=24331 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 133 t=24406 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 134 t=24526 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 135 t=24602 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 136 t=24708 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 137 t=24811 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 138 t=24880 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 139 t=24978 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 140 t=25164 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 141 t=25239 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 142 t=25317 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 143 t=25394 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 144 t=25471 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 145 t=25571 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 146 t=25645 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 147 t=25720 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 148 t=25795 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 149 t=25896 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 150 t=25984 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 151 t=26060 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 152 t=26136 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 153 t=26212 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 154 t=26291 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 155 t=26376 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 156 t=26453 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 157 t=26532 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 158 t=26614 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 159 t=26699 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 160 t=26783 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 161 t=26863 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 162 t=26949 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 163 t=27029 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1236 surf=428x340 blit=-471x233)!
+WARNING: CURSORBLIT 164 t=27113 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1208 surf=428x380 blit=-471x260)!
+WARNING: CURSORBLIT 165 t=27198 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1208 surf=428x380 blit=-471x260)!
+WARNING: CURSORBLIT 166 t=27280 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1208 surf=428x380 blit=-471x260)!
+WARNING: CURSORBLIT 167 t=27364 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 168 t=27449 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 169 t=27556 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1236 surf=428x340 blit=-471x233)!
+WARNING: CURSORBLIT 170 t=27643 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1208 surf=428x380 blit=-471x260)!
+WARNING: CURSORBLIT 171 t=27726 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1208 surf=428x380 blit=-471x260)!
+WARNING: CURSORBLIT 172 t=27806 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1208 surf=428x380 blit=-471x260)!
+WARNING: CURSORBLIT 173 t=27883 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 174 t=27961 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 175 t=28040 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 176 t=28117 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 177 t=28198 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 178 t=28282 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 179 t=28364 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 180 t=28449 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 181 t=28532 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 182 t=28619 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 183 t=28708 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 184 t=28788 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 185 t=28872 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 186 t=28948 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 187 t=29031 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 188 t=29118 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 189 t=29203 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 190 t=29281 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 191 t=29364 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 192 t=29478 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 193 t=29555 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 194 t=29630 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 195 t=29703 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 196 t=29783 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 197 t=29863 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 198 t=29948 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 199 t=30105 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 200 t=30192 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 201 t=30276 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 202 t=30526 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 203 t=30600 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 204 t=30677 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 205 t=30753 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 206 t=30828 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 207 t=30904 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 208 t=30981 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 209 t=31061 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 210 t=31155 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 211 t=31233 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 212 t=31310 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 213 t=31397 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 214 t=31479 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 215 t=31560 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 216 t=31646 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 217 t=31726 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 218 t=31820 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 219 t=31894 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 220 t=31976 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 221 t=32059 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 222 t=32143 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 22 off-screen (pos=3324,1220 surf=428x360 blit=-471x247)!
+WARNING: CURSORBLIT 223 t=32226 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 224 t=32308 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1264 surf=404x344 blit=-483x236)!
+WARNING: CURSORBLIT 225 t=32393 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1264 surf=404x296 blit=-483x203)!
+WARNING: CURSORBLIT 226 t=32476 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1264 surf=404x344 blit=-483x236)!
+WARNING: CURSORBLIT 227 t=32559 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 228 t=32646 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 229 t=32752 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 230 t=32830 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 231 t=32906 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 232 t=32987 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 233 t=33067 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 234 t=33146 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 235 t=33229 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 236 t=33310 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 237 t=33395 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 238 t=33478 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 239 t=33561 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 240 t=33645 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 241 t=33729 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 242 t=33811 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 243 t=33898 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 244 t=33980 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 245 t=34059 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 246 t=34145 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 247 t=34229 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 248 t=34312 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 249 t=34397 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 250 t=34481 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 251 t=34565 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 252 t=34643 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 253 t=34727 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 254 t=34810 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 255 t=34894 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 256 t=34980 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 257 t=35061 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 258 t=35146 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 259 t=35251 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 260 t=35382 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 261 t=35468 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 262 t=35550 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 263 t=35631 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 264 t=35716 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 265 t=35801 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 266 t=35883 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 267 t=35971 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 268 t=36053 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 269 t=36135 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 270 t=36218 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 271 t=36300 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 272 t=36383 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 273 t=36467 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 274 t=36551 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 275 t=36633 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 276 t=36716 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 277 t=36798 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 278 t=36881 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 279 t=36965 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 280 t=37050 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 281 t=37132 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 282 t=37216 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 283 t=37297 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 284 t=37381 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 285 t=37465 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 286 t=37548 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 287 t=37630 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 288 t=37715 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 289 t=37824 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 290 t=37895 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 291 t=37966 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 292 t=38048 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 293 t=38131 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 294 t=38215 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 295 t=38298 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 296 t=38381 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 297 t=38464 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 298 t=38548 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 299 t=38631 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 300 t=38715 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 301 t=38798 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 302 t=38881 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 303 t=38964 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 304 t=39048 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 305 t=39130 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 306 t=39217 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 307 t=39300 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 308 t=39382 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 8 off-screen (pos=3324,1228 surf=428x348 blit=-471x238)!
+WARNING: CURSORBLIT 309 t=39464 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 310 t=39547 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 311 t=39631 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 312 t=39716 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 313 t=39814 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 314 t=39896 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 315 t=39964 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 316 t=40049 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 317 t=40131 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 318 t=40215 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 319 t=40321 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 320 t=40390 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 321 t=40465 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 322 t=40550 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 323 t=40631 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 324 t=40718 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 325 t=40799 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 326 t=40920 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 327 t=41026 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 328 t=41097 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 329 t=41165 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 330 t=41236 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 331 t=41313 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 332 t=41394 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 333 t=41478 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 334 t=41559 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 335 t=41768 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 336 t=41850 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 337 t=41932 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 338 t=42004 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 339 t=42069 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 340 t=42134 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 341 t=42217 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 342 t=42301 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 343 t=42384 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 344 t=42467 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 345 t=42551 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 346 t=42633 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 16 off-screen (pos=3324,1200 surf=428x388 blit=-471x266)!
+WARNING: CURSORBLIT 347 t=42717 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 348 t=42801 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 349 t=42907 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 350 t=42975 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 351 t=43052 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 352 t=43133 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 353 t=43217 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 354 t=43301 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 355 t=43393 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 356 t=43467 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 357 t=43551 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 358 t=43635 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 359 t=43717 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 360 t=43801 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 361 t=43884 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 362 t=43966 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 363 t=44051 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 364 t=44134 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 365 t=44216 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 366 t=44301 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 367 t=44385 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 368 t=44467 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 369 t=44551 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 370 t=44634 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 371 t=44716 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 372 t=44801 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 373 t=44883 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 374 t=44966 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 375 t=45051 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 376 t=45133 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 377 t=45217 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 378 t=45301 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 379 t=45409 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 380 t=45474 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 381 t=45550 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 382 t=45633 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 383 t=45717 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 384 t=45801 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 385 t=45884 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 386 t=45966 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 387 t=46050 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 10 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 388 t=46135 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 389 t=46217 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1264 surf=404x344 blit=-483x236)!
+WARNING: CURSORBLIT 390 t=46301 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1264 surf=404x296 blit=-483x203)!
+WARNING: CURSORBLIT 391 t=46383 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1264 surf=404x344 blit=-483x236)!
+WARNING: CURSORBLIT 392 t=46467 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 393 t=46551 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 394 t=46634 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 395 t=46718 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 396 t=46800 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 397 t=46884 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 398 t=46966 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 399 t=47051 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 400 t=47134 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 401 t=47217 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 402 t=47300 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 403 t=47384 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 404 t=47467 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 405 t=47550 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 406 t=47634 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 407 t=47716 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 408 t=47801 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 409 t=47907 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 410 t=47972 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 411 t=48051 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 412 t=48135 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 413 t=48218 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 414 t=48301 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 415 t=48384 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 416 t=48467 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 417 t=48551 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 418 t=48633 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 419 t=48717 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 420 t=48801 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 421 t=48884 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 422 t=48966 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 423 t=49052 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 424 t=49136 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 425 t=49217 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 426 t=49300 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 427 t=49384 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 428 t=49466 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 429 t=49551 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 430 t=49634 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 19 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 431 t=49717 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 432 t=49800 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1204 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 433 t=49884 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1204 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 434 t=49966 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 435 t=50051 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 436 t=50134 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 437 t=50216 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 438 t=50301 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 439 t=50408 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 440 t=50473 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 441 t=50551 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 442 t=50633 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 443 t=50717 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 444 t=50800 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 445 t=50883 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 446 t=50967 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 447 t=51051 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 448 t=51134 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 449 t=51216 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 450 t=51301 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 451 t=51384 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 452 t=51467 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 453 t=51551 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 454 t=51634 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 455 t=51716 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 456 t=51801 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 457 t=51883 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 458 t=51967 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 459 t=52051 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 460 t=52133 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 461 t=52217 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 462 t=52301 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 463 t=52383 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 464 t=52471 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 465 t=52552 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 466 t=52634 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 467 t=52718 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 468 t=52801 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 469 t=52912 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 470 t=52979 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 471 t=53051 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 17 off-screen (pos=3320,1200 surf=428x384 blit=-467x263)!
+WARNING: CURSORBLIT 472 t=53134 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 473 t=53216 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 474 t=53302 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 475 t=53384 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 476 t=53467 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 477 t=53550 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 478 t=53634 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 479 t=53716 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 480 t=53800 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 481 t=53883 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 482 t=53968 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 483 t=54051 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 484 t=54133 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 485 t=54216 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 486 t=54301 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 487 t=54384 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 488 t=54466 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 489 t=54551 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 490 t=54633 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 491 t=54717 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 492 t=54800 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 493 t=54884 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 494 t=54966 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 495 t=55051 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 496 t=55134 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 497 t=55217 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 498 t=55301 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 499 t=55408 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 500 t=55472 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 501 t=55551 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 502 t=55634 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 503 t=55717 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 504 t=55800 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 505 t=55883 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 506 t=55968 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 507 t=56051 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0070 frame 9 off-screen (pos=3324,1224 surf=428x356 blit=-471x244)!
+WARNING: CURSORBLIT 508 t=56134 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 509 t=56162 w=80 h=56 hash=d44230a2!
+WARNING: HDAssetManager: Converting 24-bit PNG to 32-bit RGBA!
+WARNING: HD: loaded bg for room 9 (2560x1920) scale=4 (room 640x480)!
+WARNING: JEV HARNESS: ROOM 9!
+WARNING: CURSORBLIT 510 t=56300 w=320 h=224 hash=78dbe892!
+WARNING: HQ-MUSIC: no audio file ./hd/audio/78 Ending Credits.wav (cue 1102-H~1.IMX) via mixer path!
+WARNING: CURSORBLIT 511 t=56778 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 512 t=56876 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 513 t=56959 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 514 t=57084 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 515 t=57160 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 516 t=57238 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 517 t=57324 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 518 t=57409 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 519 t=57487 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 520 t=57564 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 521 t=57645 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 522 t=57722 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 523 t=57798 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 524 t=57899 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 525 t=57978 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 526 t=58053 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 527 t=58130 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 528 t=58208 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 529 t=58290 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 530 t=58367 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 531 t=58524 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 532 t=58631 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 533 t=58742 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 534 t=58842 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 535 t=58943 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 536 t=59042 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 537 t=59145 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 538 t=59220 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 539 t=59293 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 540 t=59366 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 541 t=59440 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 542 t=59514 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 543 t=59595 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 544 t=59677 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 545 t=59763 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 546 t=59844 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 547 t=59927 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 548 t=60010 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 549 t=60095 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 550 t=60180 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 551 t=60263 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 552 t=60345 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 553 t=60395 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 554 t=60471 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 555 t=60547 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 556 t=60625 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 557 t=60702 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 558 t=60779 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 559 t=60787 w=80 h=56 hash=77a0f246!
+WARNING: CURSORBLIT 560 t=60862 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 561 t=60936 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 562 t=61010 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 563 t=61141 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 564 t=61217 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 565 t=61293 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 566 t=61367 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 567 t=61442 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 568 t=61517 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 569 t=61595 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 570 t=61678 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 571 t=61763 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 572 t=61846 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 573 t=61928 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 574 t=61946 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 575 t=62020 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 576 t=62116 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 577 t=62198 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 578 t=62277 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 579 t=62355 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 580 t=62434 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 581 t=62515 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 582 t=62598 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 583 t=62680 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 584 t=62765 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=472,-448 surf=4x4 blit=4x-444)!
+WARNING: CURSORBLIT 585 t=62847 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=472,-448 surf=4x4 blit=4x-444)!
+WARNING: CURSORBLIT 586 t=62930 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=472,-448 surf=4x4 blit=4x-444)!
+WARNING: CURSORBLIT 587 t=63015 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=472,-448 surf=4x4 blit=4x-444)!
+WARNING: CURSORBLIT 588 t=63098 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=472,-448 surf=4x4 blit=4x-444)!
+WARNING: CURSORBLIT 589 t=63181 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=472,-448 surf=4x4 blit=4x-444)!
+WARNING: CURSORBLIT 590 t=63264 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=472,-448 surf=4x4 blit=4x-444)!
+WARNING: CURSORBLIT 591 t=63347 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=472,-448 surf=4x4 blit=4x-444)!
+WARNING: CURSORBLIT 592 t=63431 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=472,-448 surf=4x4 blit=4x-444)!
+WARNING: CURSORBLIT 593 t=63515 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=472,-448 surf=4x4 blit=4x-444)!
+WARNING: CURSORBLIT 594 t=63645 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=472,-448 surf=4x4 blit=4x-444)!
+WARNING: CURSORBLIT 595 t=63724 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 596 t=63806 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 597 t=63890 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 598 t=63969 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 599 t=64046 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 600 t=64125 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 601 t=64206 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 602 t=64292 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 603 t=64374 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 604 t=64454 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 605 t=64533 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 606 t=64612 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 607 t=64692 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 608 t=64773 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 609 t=64851 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 610 t=64931 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 611 t=65014 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 612 t=65098 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 613 t=65182 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 614 t=65264 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 615 t=65348 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 616 t=65433 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 617 t=65515 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 618 t=65598 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 619 t=65680 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=472,-448 surf=4x4 blit=4x-444)!
+WARNING: CURSORBLIT 620 t=65766 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 621 t=65848 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 622 t=65931 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 623 t=66016 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 624 t=66146 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 625 t=66226 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 626 t=66305 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 627 t=66384 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 628 t=66463 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 629 t=66542 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 630 t=66621 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 631 t=66699 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 632 t=66779 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 633 t=66854 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 634 t=66864 w=80 h=56 hash=77a0f246!
+WARNING: CURSORBLIT 635 t=66938 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 636 t=67012 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 637 t=67096 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 638 t=67180 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 639 t=67264 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 640 t=67347 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 641 t=67430 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 642 t=67513 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 643 t=67597 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 644 t=67680 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 645 t=67766 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 646 t=67849 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 647 t=67932 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 648 t=67947 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 649 t=68022 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 650 t=68100 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 651 t=68183 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 652 t=68266 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 653 t=68350 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 654 t=68431 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 655 t=68516 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 656 t=68645 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 657 t=68721 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 658 t=68798 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 659 t=68873 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 660 t=68952 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 661 t=69029 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 662 t=69107 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 663 t=69116 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 664 t=69192 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 665 t=69270 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 666 t=69350 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 667 t=69434 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 668 t=69518 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 669 t=69601 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 670 t=69682 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 671 t=69768 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 672 t=69850 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 673 t=69933 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=792,-608 surf=4x4 blit=4x-604)!
+WARNING: CURSORBLIT 674 t=70017 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=792,-608 surf=4x4 blit=4x-604)!
+WARNING: CURSORBLIT 675 t=70101 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=792,-608 surf=4x4 blit=4x-604)!
+WARNING: CURSORBLIT 676 t=70184 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=792,-608 surf=4x4 blit=4x-604)!
+WARNING: CURSORBLIT 677 t=70266 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=792,-608 surf=4x4 blit=4x-604)!
+WARNING: CURSORBLIT 678 t=70350 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=792,-608 surf=4x4 blit=4x-604)!
+WARNING: CURSORBLIT 679 t=70434 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=792,-608 surf=4x4 blit=4x-604)!
+WARNING: CURSORBLIT 680 t=70519 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=792,-608 surf=4x4 blit=4x-604)!
+WARNING: CURSORBLIT 681 t=70601 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=792,-608 surf=4x4 blit=4x-604)!
+WARNING: CURSORBLIT 682 t=70683 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=792,-608 surf=4x4 blit=4x-604)!
+WARNING: CURSORBLIT 683 t=70768 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=792,-608 surf=4x4 blit=4x-604)!
+WARNING: CURSORBLIT 684 t=70850 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 685 t=70933 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 686 t=71017 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 687 t=71147 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 688 t=71227 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 689 t=71306 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 690 t=71383 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 691 t=71462 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 692 t=71541 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 693 t=71620 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 694 t=71699 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 695 t=71779 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 696 t=71857 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 697 t=71936 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 698 t=72018 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 699 t=72101 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 700 t=72186 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 701 t=72268 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 702 t=72350 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 703 t=72435 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 704 t=72519 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 705 t=72601 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 706 t=72683 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 707 t=72770 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 708 t=72850 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=792,-608 surf=4x4 blit=4x-604)!
+WARNING: CURSORBLIT 709 t=72934 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 710 t=73017 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 711 t=73101 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 712 t=73184 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 713 t=73268 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 714 t=73351 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 715 t=73447 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 716 t=73529 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 717 t=73655 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 718 t=73734 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 719 t=73816 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 720 t=73901 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 721 t=73982 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 722 t=74060 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 723 t=74069 w=80 h=56 hash=77a0f246!
+WARNING: CURSORBLIT 724 t=74148 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 725 t=74227 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 726 t=74303 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 727 t=74378 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 728 t=74454 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 729 t=74532 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 730 t=74608 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 731 t=74689 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 732 t=74774 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 733 t=74856 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 734 t=74939 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 735 t=75034 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 736 t=75115 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 737 t=75191 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 738 t=75272 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 739 t=75357 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 740 t=75439 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 741 t=75523 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 742 t=75606 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 743 t=75689 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 744 t=75774 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 745 t=75856 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 746 t=75938 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 747 t=76022 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 748 t=76154 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 749 t=76166 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 750 t=76293 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 751 t=76302 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 752 t=76428 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 753 t=76437 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 754 t=76565 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 755 t=76575 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 756 t=76701 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 757 t=76710 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 758 t=76843 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 759 t=76852 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 760 t=76978 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 761 t=76987 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 762 t=77112 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 763 t=77121 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 764 t=77248 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 765 t=77257 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 766 t=77383 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 767 t=77393 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 768 t=77519 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 769 t=77528 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 770 t=77654 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 771 t=77663 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 772 t=77790 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 773 t=77799 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 774 t=77925 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 775 t=77934 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 776 t=78060 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 777 t=78069 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 778 t=78196 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 779 t=78205 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 780 t=78331 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 781 t=78340 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 782 t=78467 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 783 t=78476 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 784 t=78603 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 785 t=78612 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 786 t=78738 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 787 t=78747 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 788 t=78874 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 789 t=78884 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 790 t=79008 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 791 t=79018 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 792 t=79144 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 793 t=79153 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 794 t=79281 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 795 t=79291 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 796 t=79430 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 797 t=79443 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 798 t=79575 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 799 t=79585 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 800 t=79712 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 801 t=79721 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 802 t=79848 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 803 t=79857 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 804 t=79984 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 805 t=79993 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 806 t=80119 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 807 t=80128 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 808 t=80302 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 809 t=80311 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 810 t=80437 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 811 t=80446 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 812 t=80574 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 813 t=80583 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 814 t=80709 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 815 t=80718 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 816 t=80845 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 817 t=80854 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 818 t=80979 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 819 t=80989 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 820 t=81114 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 821 t=81125 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 822 t=81253 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 823 t=81262 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 824 t=81387 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 825 t=81397 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 826 t=81523 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 827 t=81532 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 828 t=81658 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 829 t=81667 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 830 t=81793 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 831 t=81803 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 832 t=81928 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 833 t=81937 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 834 t=82063 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 835 t=82072 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 836 t=82201 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 837 t=82211 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 838 t=82340 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 839 t=82349 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 840 t=82475 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 841 t=82485 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 842 t=82612 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 843 t=82621 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 844 t=82747 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 845 t=82757 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 846 t=82883 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 847 t=82892 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 848 t=83017 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 849 t=83026 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 850 t=83161 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 851 t=83172 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 852 t=83303 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 853 t=83313 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 854 t=83449 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 855 t=83528 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 856 t=83607 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 857 t=83687 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 858 t=83763 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 859 t=83837 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 860 t=83914 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 861 t=84039 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 862 t=84117 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 863 t=84202 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 864 t=84293 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 865 t=84389 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 866 t=84484 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 867 t=84574 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 868 t=84653 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 869 t=84731 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 870 t=84809 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 871 t=84884 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 872 t=84966 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 873 t=85049 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 874 t=85131 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 875 t=85217 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 876 t=85299 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 877 t=85382 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 878 t=85466 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 879 t=85549 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 880 t=85631 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 881 t=85716 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 882 t=85799 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 883 t=85882 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 884 t=85966 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 885 t=86048 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 886 t=86132 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 887 t=86217 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 888 t=86299 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 889 t=86382 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 890 t=86481 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 891 t=86622 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 892 t=86697 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 893 t=86773 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 894 t=86848 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 895 t=86924 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 896 t=86999 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 897 t=87073 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 898 t=87155 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 899 t=87239 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 900 t=87322 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 901 t=87405 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 902 t=87490 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 903 t=87575 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 904 t=87589 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 905 t=87598 w=80 h=56 hash=77a0f246!
+WARNING: CURSORBLIT 906 t=87673 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 907 t=87748 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 908 t=87824 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 909 t=87905 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 910 t=87989 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 911 t=88073 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 912 t=88156 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 913 t=88239 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 914 t=88321 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 915 t=88405 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 916 t=88490 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 917 t=88573 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 918 t=88656 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 919 t=88743 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 920 t=88756 w=80 h=56 hash=d44230a2!
+WARNING: CURSORBLIT 921 t=88834 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 922 t=88914 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 923 t=88993 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 924 t=89130 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 925 t=89211 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 926 t=89290 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 927 t=89372 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 928 t=89454 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 929 t=89541 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 930 t=89625 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=472,-448 surf=4x4 blit=4x-444)!
+WARNING: CURSORBLIT 931 t=89705 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=472,-448 surf=4x4 blit=4x-444)!
+WARNING: CURSORBLIT 932 t=89788 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=472,-448 surf=4x4 blit=4x-444)!
+WARNING: CURSORBLIT 933 t=89871 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=472,-448 surf=4x4 blit=4x-444)!
+WARNING: CURSORBLIT 934 t=89949 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=472,-448 surf=4x4 blit=4x-444)!
+WARNING: CURSORBLIT 935 t=90033 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=472,-448 surf=4x4 blit=4x-444)!
+WARNING: CURSORBLIT 936 t=90115 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=472,-448 surf=4x4 blit=4x-444)!
+WARNING: CURSORBLIT 937 t=90195 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=472,-448 surf=4x4 blit=4x-444)!
+WARNING: CURSORBLIT 938 t=90273 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=472,-448 surf=4x4 blit=4x-444)!
+WARNING: CURSORBLIT 939 t=90352 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=472,-448 surf=4x4 blit=4x-444)!
+WARNING: CURSORBLIT 940 t=90431 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=472,-448 surf=4x4 blit=4x-444)!
+WARNING: CURSORBLIT 941 t=90511 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 942 t=90591 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 943 t=90670 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 944 t=90750 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 945 t=90831 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 946 t=90915 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 947 t=90999 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 948 t=91083 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 949 t=91165 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 950 t=91249 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 951 t=91331 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 952 t=91415 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 953 t=91499 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 954 t=91629 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 955 t=91708 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 956 t=91787 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 957 t=91865 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 958 t=91944 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 959 t=92021 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 960 t=92100 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 961 t=92180 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 962 t=92258 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 963 t=92337 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 964 t=92415 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 965 t=92500 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace: costume 0001 frame 6 off-screen (pos=472,-448 surf=4x4 blit=4x-444)!
+WARNING: CURSORBLIT 966 t=92583 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 967 t=92666 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 968 t=92750 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 969 t=92833 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 970 t=92915 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 971 t=93000 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 972 t=93085 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 973 t=93179 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 974 t=93283 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 975 t=93381 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 976 t=93462 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 977 t=93540 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 978 t=93620 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 979 t=93699 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 980 t=93779 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 981 t=93857 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 982 t=93936 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 983 t=94013 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 984 t=94139 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 985 t=94218 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 986 t=94297 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 987 t=94375 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 988 t=94454 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 989 t=94534 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 990 t=94616 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 991 t=94695 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 992 t=94705 w=80 h=56 hash=77a0f246!
+WARNING: CURSORBLIT 993 t=94782 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 994 t=94857 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 995 t=94936 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 996 t=95014 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 997 t=95092 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 998 t=95173 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 999 t=95256 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 1000 t=95339 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 1001 t=95423 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 1002 t=95506 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 1003 t=95590 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 1004 t=95672 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 1005 t=95756 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 1006 t=95839 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 1007 t=95922 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 1008 t=96005 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 1009 t=96090 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 1010 t=96173 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 1011 t=96256 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 1012 t=96339 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 1013 t=96421 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 1014 t=96507 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 1015 t=96637 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 1016 t=96713 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 1017 t=96790 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 1018 t=96864 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 1019 t=96940 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 1020 t=97014 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 1021 t=97089 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 1022 t=97173 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 1023 t=97255 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 1024 t=97338 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 1025 t=97422 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 1026 t=97506 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 1027 t=97590 w=1 h=1 hash=4b95f515!
+User picked target 'comi' (engine ID 'scumm', game ID 'comi')...
