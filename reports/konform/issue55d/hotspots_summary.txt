@@ -1,0 +1,37 @@
+findObject (FIFO `findobj`):
+  (440,160) -> 275
+  (480,200) -> 284
+  (300,200) -> 0
+  (300,280) -> 0
+  (320,240) -> 285
+  (100,250) -> 278
+  (390,360) -> 0
+
+Nicht-null Verb-Entrypoints (FIFO `entry obj verb`):
+  obj=275 verb=6 -> 131 where=1
+  obj=275 verb=7 -> 171 where=1
+  obj=275 verb=8 -> 310 where=1
+  obj=276 verb=6 -> 122 where=1
+  obj=276 verb=7 -> 208 where=1
+  obj=277 verb=6 -> 285 where=1
+  obj=277 verb=7 -> 475 where=1
+  obj=277 verb=8 -> 346 where=1
+  obj=282 verb=6 -> 153 where=1
+  obj=282 verb=7 -> 350 where=1
+  obj=282 verb=8 -> 403 where=1
+  obj=284 verb=6 -> 279 where=1
+  obj=284 verb=7 -> 296 where=1
+  obj=284 verb=8 -> 348 where=1
+  obj=285 verb=6 -> 90 where=1
+  obj=285 verb=7 -> 125 where=1
+  obj=286 verb=6 -> 115 where=1
+  obj=286 verb=7 -> 244 where=1
+  obj=286 verb=8 -> 138 where=1
+  obj=287 verb=6 -> 139 where=1
+  obj=287 verb=7 -> 188 where=1
+  obj=287 verb=8 -> 261 where=1
+  obj=288 verb=6 -> 275 where=1
+  obj=288 verb=7 -> 433 where=1
+  obj=288 verb=8 -> 336 where=1
+  obj=289 verb=6 -> 122 where=1
+  obj=289 verb=7 -> 208 where=1
