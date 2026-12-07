@@ -43,6 +43,11 @@ Zuordnung: `backgrounds/` und `audio/` nach part1, `objects/`, `objects_layers/`
 und `object_map.json` nach part3, Kostueme reihum nach SHA-1 des Dateinamens modulo 3 auf
 alle drei Packs. Am Ende prueft das Skript, dass jede Datei genau einmal enthalten ist.
 
+Ausgeliefert wird anders als lokal gebaut: das GitHub-Release `hd_assets_v1.0.7` enthaelt ein
+Archiv mit `backgrounds`, `objects`, `objects_layers`, `fonts` und `object_map.json`, die Kostueme
+bleiben in den drei Teilen von `hd_assets_v1.0.4`. `scripts/install.sh --holen` holt genau diese
+vier Pakete; die Aufteilung in `release/hd_assets_part1..3.zip` ist nur fuer lokale Prueflaeufe.
+
 Stand 19.10.2026: die Packs vom 18.07.2026 enthielten 436 Dateien nicht, die im HD-Ordner
 lagen (Hintergruende 0039 bis 0094, Audio). Sie werden deshalb neu gebaut; der vorherige Stand
 wandert beim Neubau nach `.prev`.
