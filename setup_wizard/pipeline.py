@@ -322,33 +322,36 @@ def step_manifest(cfg, progress):
 
 
 def step_assets_download(cfg, progress):
-    """Download pre-upscaled assets (express mode)."""
+    """Download and install the pre-built texture packs (express mode).
+
+    Ruft denselben Installer auf, den auch der Kommandozeilenweg benutzt:
+    ``scripts/install.sh --holen`` liest scripts/assets_manifest.txt, laedt nur die
+    Pakete, deren Bausteine fehlen, prueft die Groesse und entpackt sie nach hd/.
+    Damit gibt es einen Installationsweg statt zweier.
+    """
     if cfg["mode"] != "express":
         return False
 
-    task = progress.add_task("  Downloading pre-upscaled assets...", total=1)
-    url = cfg["assets"]["pre_upscaled_url"]
-    vid_url = cfg["assets"]["cutscene_videos_url"]
-
-    if not url and not vid_url:
-        ui.warn("No download URLs configured")
-        progress.update(task, completed=1)
+    script = _p("scripts", "install.sh")
+    if not os.path.exists(script):
+        ui.warn("scripts/install.sh fehlt, Assets muessen von Hand kopiert werden")
         return False
 
-    import urllib.request
-    import hashlib
-    import zipfile
-    import tarfile
-
-    if url:
-        ui.info(f"Downloading: {url}")
-        # TODO: implement download with progress
-        ui.warn("Download not yet implemented — place assets manually")
-
-    if vid_url:
-        ui.info(f"Downloading videos: {vid_url}")
-
+    ziel = (cfg.get("install") or {}).get("ziel") or str(ROOT)
+    task = progress.add_task("  Texturpakete holen und installieren...", total=1)
+    ui.info("Ziel: %s" % ziel)
+    result = subprocess.run(["bash", script, "--holen", "--ziel", ziel],
+                            cwd=ROOT, capture_output=True, text=True)
     progress.update(task, completed=1)
+    if result.returncode != 0:
+        ui.error("Installation fehlgeschlagen (exit %d)" % result.returncode)
+        tail = (result.stderr or result.stdout or "").strip().splitlines()[-6:]
+        for line in tail:
+            ui.warn(line)
+        return False
+    for line in (result.stdout or "").strip().splitlines()[-8:]:
+        ui.info(line)
+    ui.success("Texturpakete installiert")
     return True
 
 

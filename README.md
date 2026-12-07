@@ -62,25 +62,33 @@ You need a **legal copy of "The Curse of Monkey Island"**.
 Copy these files into a `game/` folder:
 - `COMI.LA0`, `COMI.LA1`, `COMI.LA2`, `RESOURCE/`
 
-### 2. Download HD Assets
+### 2. Install the HD Textures
 
-**Binary + HD textures from GitHub Releases:**
+One command downloads, verifies and unpacks everything that is missing:
 
-| Release | Link | Contents | Size |
-|---------|------|----------|:----:|
-| **Binary** | [Releases](https://github.com/harrytyp/comiupscale/releases) | `scummvm.exe` (Windows) + `scummvm` (Linux) + `scummvm-win-bundle.zip` (SDL2.dll, config) | ~170 MB |
-| **HD Assets** | [hd_assets_v1.0.4](https://github.com/harrytyp/comiupscale/releases/tag/hd_assets_v1.0.4) | Backgrounds, objects, costumes, fonts (4 ZIP parts) | ~4.8 GB |
-| **HD Assets part1 (corrected)** | [hd_assets_v1.0.5](https://github.com/harrytyp/comiupscale/releases/tag/hd_assets_v1.0.5) | `backgrounds`, `objects` (mask corrected, Issue #22), `objects_layers`, `fonts` | ~537 MB |
-| **HD Assets fix (objects + layers only)** | [hd_assets_v1.0.5](https://github.com/harrytyp/comiupscale/releases/tag/hd_assets_v1.0.5) | for installs that already have v1.0.4 loaded | ~123 MB |
-| **Original Assets** | [hd_assets_v1.0.4](https://github.com/harrytyp/comiupscale/releases/tag/hd_assets_v1.0.4) | `comi-original-assets.zip`, the original 1x extracted source textures (backgrounds, objects, costumes, fonts) | ~80 MB |
-| **SDL2.dll (Windows)** | [Releases](https://github.com/harrytyp/comiupscale/releases) | Included in `scummvm-win-bundle.zip`, built with audio support (see [Building SDL2](#building-sdl2-for-windows)) | - |
+```bash
+bash scripts/install.sh --holen --ziel ~/COMI-HD
+```
 
-**Installation:**
-1. Download the binary for your OS from the latest release
-2. Download `hd_assets_part1.zip` from `hd_assets_v1.0.5` (contains the corrected object textures) and `hd_assets_part2.zip` to `hd_assets_part4.zip` from `hd_assets_v1.0.4`
-3. Extract the ZIPs into the same folder; they merge into `hd/`
-4. If you already extracted v1.0.4 before, you only need `hd_textures_v1.0.5_objects_layers.zip` from `hd_assets_v1.0.5`, it replaces `hd/objects` and `hd/objects_layers` (mask fix, Issue #22)
-5. Also grab config files from the repo ([`release/windows/`](release/windows/)): `scummvm.ini`, `start_comi_hd.bat`
+The wizard does the same thing: `python setup.py`, choose **express**, and it calls that installer,
+so a single click is enough. `--trocken` shows the plan without downloading anything.
+
+| Package | Release | Contents | Size |
+|---------|---------|----------|-----:|
+| `hd_assets_part1.zip` | [hd_assets_v1.0.7](https://github.com/harrytyp/comiupscale/releases/tag/hd_assets_v1.0.7) | backgrounds, objects, object layers, fonts, `object_map.json` | 880 MB |
+| `hd_assets_part2.zip` | [hd_assets_v1.0.4](https://github.com/harrytyp/comiupscale/releases/tag/hd_assets_v1.0.4) | costumes | 1.4 GB |
+| `hd_assets_part3.zip` | [hd_assets_v1.0.4](https://github.com/harrytyp/comiupscale/releases/tag/hd_assets_v1.0.4) | costumes | 1.4 GB |
+| `hd_assets_part4.zip` | [hd_assets_v1.0.4](https://github.com/harrytyp/comiupscale/releases/tag/hd_assets_v1.0.4) | costumes | 1.4 GB |
+| Engine | [Releases](https://github.com/harrytyp/comiupscale/releases) | `scummvm` (Linux), `scummvm.exe` + `scummvm-win-bundle.zip` (Windows) | ~170 MB |
+
+Costumes are unchanged since v1.0.4; the installer still fetches them because the engine needs them.
+
+**Manual installation**, if you prefer downloads by hand:
+
+1. Download `hd_assets_part1.zip` from `hd_assets_v1.0.7` and the three costume parts from `hd_assets_v1.0.4`.
+2. Extract all four into the same folder. They merge into `hd/`.
+3. Copy the engine for your system from the latest release.
+4. Windows only: also copy `scummvm.ini` and `start_comi_hd.bat` from [`release/windows/`](release/windows/).
 
 **Final folder structure:**
 ```
@@ -95,27 +103,23 @@ your-game-folder/
 └── playback_comi_hd.bat
 ```
 
-### Checking and repairing a Linux install
+### Checking and repairing an install
 
-`scripts/install.sh` can inspect an existing install and fetch only what is missing. It checks the
-engine (`scummvm`), `hd/backgrounds`, `hd/objects`, `hd/objects_layers`, `hd/fonts`, `hd/audio`
-and `game/COMI.LA0..LA2`, prints `ok`/`fehlt` per item plus a final `fehlt: <n>`, and exits 1 when
-anything is missing:
+`scripts/install.sh` checks an existing install and fetches only what is missing. It looks at the
+engine (`scummvm`), `hd/backgrounds`, `hd/objects`, `hd/objects_layers`, `hd/fonts`, `hd/costumes`,
+`hd/audio` and `game/COMI.LA0..LA2`, prints `ok`/`fehlt` per item plus a final `fehlt: <n>`, and
+exits 1 when something is missing:
 
 ```bash
 bash scripts/install.sh --pruefen --ziel ~/COMI-HD
-bash scripts/install.sh --holen   --ziel ~/COMI-HD           # downloads only missing packages
+bash scripts/install.sh --holen   --ziel ~/COMI-HD           # download only missing packages
 bash scripts/install.sh --holen   --trocken --ziel ~/COMI-HD # show the plan, download nothing
 ```
 
-`--holen` reads `scripts/assets_manifest.txt` and only fetches packages that provide a missing
-item. The combination considered complete by this check is `hd_assets_v1.0.5/hd_assets_part1.zip`
-(backgrounds, objects), `hd_assets_v1.0.5/hd_textures_v1.0.5_objects_layers.zip` (layers),
-`hd_assets_v1.0.4/hd_assets_part1.zip` (fonts), your own `COMI.LA0..LA2`, and optionally
-`hd/audio` from the CD soundtrack. The manifest uses v1.0.4 for fonts because a user report says
-v1.0.5 part1 lacks them; this is not verified here. Costumes (`hd_assets_v1.0.4` parts 2-4) are
-needed for a normal play install too, but are not part of this check and are never fetched
-automatically.
+`--holen` reads `scripts/assets_manifest.txt`, checks the size of every archive and unpacks it.
+A package is only fetched when one of its parts is missing; costumes come from three archives and
+all three are fetched together. `hd/audio` is the optional CD soundtrack, see
+[docs/CD_QUALITY_MUSIC.md](docs/CD_QUALITY_MUSIC.md).
 
 ### 3. 4K Cutscenes (Optional)
 For 4K upscaled cutscenes by **ubertrout** (~6 GB):

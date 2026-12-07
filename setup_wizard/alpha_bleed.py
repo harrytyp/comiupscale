@@ -162,14 +162,38 @@ def _process_one(name):
 
     if _KEYFILL:
         rgb = clean_key_mask(rgb, src_alpha, _KEY_DISTANCE)
-    filled = flood_fill_border(rgb, holes)
+
+    # Nur den belegten Teil durch das Netz schicken. Eine Objektebene ist eine 640x480-Leinwand,
+    # auf der oft nur ein kleiner Ausschnitt Inhalt hat (gemessen 0,05 Prozent Flaeche). Die leere
+    # Flaeche zu skalieren kostet Minuten je Datei und das Ergebnis ist dort ohnehin transparent.
+    y0 = x0 = 0
+    y1, x1 = h, w
+    content = src_alpha >= 128
+    if content.any():
+        ys, xs = np.nonzero(content)
+        m = 2
+        cy0, cy1 = max(0, int(ys.min()) - m), min(h, int(ys.max()) + 1 + m)
+        cx0, cx1 = max(0, int(xs.min()) - m), min(w, int(xs.max()) + 1 + m)
+        if (cy1 - cy0) * (cx1 - cx0) < 0.4 * h * w:
+            y0, y1, x0, x1 = cy0, cy1, cx0, cx1
+
+    part_rgb = rgb[y0:y1, x0:x1]
+    part_alpha = src_alpha[y0:y1, x0:x1]
+    part_holes = part_alpha < 128
+    filled = flood_fill_border(part_rgb, part_holes)
     # upscale_bgr erwartet BGR und gibt RGB zurueck (siehe model_forward), deshalb hier
     # nur der eine Weg RGB->BGR und kein Rueckweg.
-    out_rgb = np.clip(_ESRGAN.upscale_bgr(filled[:, :, ::-1].copy()), 0, 255).astype(np.uint8)
-    out_alpha = alpha_up(src_alpha, ow, oh, _ALPHA_MODE)
+    part_rgb4 = np.clip(_ESRGAN.upscale_bgr(filled[:, :, ::-1].copy()), 0, 255).astype(np.uint8)
+    part_alpha4 = alpha_up(part_alpha, part_rgb4.shape[1], part_rgb4.shape[0], _ALPHA_MODE)
+
+    out_rgb = np.zeros((oh, ow, 3), dtype=np.uint8)
+    out_alpha = np.zeros((oh, ow), dtype=np.uint8)
+    py, px = y0 * 4, x0 * 4
+    out_rgb[py:py + part_rgb4.shape[0], px:px + part_rgb4.shape[1]] = part_rgb4
+    out_alpha[py:py + part_alpha4.shape[0], px:px + part_alpha4.shape[1]] = part_alpha4
     rgba = np.dstack([out_rgb, out_alpha]).astype(np.uint8)
     Image.fromarray(rgba, "RGBA").save(out_path, optimize=True)
-    return name, "ok", int((out_alpha != ref[:, :, 3]).sum()), int(holes.sum())
+    return name, "ok", int((out_alpha != ref[:, :, 3]).sum()), int((src_alpha < 128).sum())
 
 
 def upscale_objects(source, reference_hd, output, alpha_interp="bilinear",

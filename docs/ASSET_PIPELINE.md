@@ -64,6 +64,25 @@ Consequences:
   a cel is upscaled as a solid green or magenta rectangle (issue #44).
 - `scummvm.source`: build the fork or download a binary.
 
+## Only the used part is upscaled
+
+An object layer is a 640x480 canvas that usually carries content in a small corner (measured:
+0.05 percent of the area). `step_alpha_bleed` therefore crops to the content plus two pixels,
+upscales that patch and pastes it back into the full 4x canvas. Opaque pixels stay the same
+(measured mean difference 1.7 of 255 against a full-canvas run), the layer takes seconds
+instead of minutes.
+
+## Finding textures that were never upscaled
+
+A 4x nearest upscale reproduces its source exactly: the HD image thinned to 1x is the source
+again. `scripts/find_scaled_textures.py --hd hd/objects_layers --onex <1x-dir>` measures that
+share per file and lists everything at or above the threshold. Use it before a pack build;
+files that appear there went through a plain resize and belong in `step_alpha_bleed`.
+
+`scripts/deprecated/reupscale_layers_x4plus.sh` did that job for the object layers and is
+switched off: it wrote the names from the asset zip (room 0000 instead of 0016) and its output
+was 206 RGB levels off the installed layer.
+
 ## Requirements
 
 `requirements.txt` covers the base (numpy, pillow, typer, rich, pyfiglet, opencv). Mode `full` also

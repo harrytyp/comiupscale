@@ -1,3 +1,21 @@
+# hd_assets_v1.0.7 (07.12.2026)
+
+Ein Archiv fuer alles ausser den Kostuemen: `hd_assets_part1.zip`, 922.376.621 Byte,
+SHA-256 `0e06571d0c10249e7fa5765952b7658c7febec2e56aa4e25807f677a3df57a4c`.
+
+| Punkt | Ergebnis |
+|-------|----------|
+| Objektebenen | 144 von 234 waren eine reine 4x-Kopie der 1x-Leinwand, jetzt durch das Modell |
+| Alpha | 53.686 Pixel abweichend zur alten Fassung, Formfehler 0, Sicherung unter `/opt/data/backups/layers-20261207` |
+| Schluesselfarbe | Paletteneintraege der Maskenfarben sind vor dem Upscale transparent (#44) |
+| Inhalt | backgrounds, objects, objects_layers, fonts, object_map.json |
+| Kostueme | unveraendert aus v1.0.4, Teile 2 bis 4 |
+| Installation | `scripts/install.sh --holen`, der Wizard im express-Modus ruft dasselbe |
+
+Nachholbar: 24 weitere Ebenen liegen zwischen 0,99 und 1,00 Uebereinstimmung, die 705 Kostümframes
+aus der weichen Messung sind nach harter Messung nur 131 echte Kopien und wurden nicht getauscht.
+Der Piratenkopf in Raum 16 ist Hintergrundgrafik, kein Kostuem (`scripts/find_scaled_textures.py`).
+
 # Stand der Auslieferung (20.10.2026)
 
 Geprueft mit `bash scripts/verify_release.sh`, Ergebnis: **bestanden**.
