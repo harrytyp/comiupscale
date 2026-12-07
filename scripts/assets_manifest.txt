@@ -12,15 +12,19 @@
 # (siehe reports/konform/BEFUND_40.md).
 #
 # Nicht fuer Endnutzer: der Python-Upscaler scripts/upscale_esrgan.py braucht
-# models/RealESRGAN_x4plus_anime_6B.pth. models/ ist in .gitignore, dieses
-# Manifest holt es nicht (Entwicklerwerkzeug, keine Installationsdatei).
+# models/RealESRGAN_x4plus_anime_6B.pth. Der Pfad kommt aus dem Projekt
+# (models/ ist in .gitignore) und ist ueber COMI_MODELS_DIR bzw.
+# COMI_MODEL_PATH uebersteuerbar; siehe docs/TEXTURE_MASK_PIPELINE.md. Dieses
+# Manifest holt das Modell nicht (Entwicklerwerkzeug, keine Installationsdatei).
 #
-# Font-Hinweis (unverifiziert): Laut Repo-Buildskript
-# (scripts/apply_reupscale.sh) soll hd_assets_v1.0.5/hd_assets_part1.zip auch
-# fonts enthalten. Ein Nutzerbericht sagt, dort fehlten sie. Deshalb fuehrt
-# dieses Manifest fonts getrennt auf hd_assets_v1.0.4/hd_assets_part1.zip, das
-# als einzige belegte Font-Quelle genannt wurde. Wer die Fonts in v1.0.5
-# vorfindet, braucht die v1.0.4-Zeile nicht.
+# Font-Hinweis (gemessen 2026-12-07 mit scripts/zip_remote_list.py, Beleg:
+# reports/konform/BEFUND_40b.md): hd_assets_v1.0.5/hd_assets_part1.zip
+# (931296693 Byte) hat 1352 Eintraege und 0 Fonts; enthalten sind objects,
+# objects_layers, backgrounds und object_map.json. hd_assets_v1.0.4/
+# hd_assets_part1.zip (537028660 Byte) hat 920 Eintraege und genau die fuenf
+# Fonts hd/fonts/FONT0.NUT_chars.png bis FONT4.NUT_chars.png. Die v1.0.4-Zeile
+# unten ist deshalb die bewusst einzige Font-Quelle; sie wird nur wegen dieser
+# fuenf PNGs geladen. Ein eigenes Font-Only-Paket gibt es noch nicht.
 hd_assets_v1.0.5|hd_assets_part1.zip|https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.5/hd_assets_part1.zip|931296693|backgrounds,objects
 hd_assets_v1.0.5|hd_textures_v1.0.5_objects_layers.zip|https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.5/hd_textures_v1.0.5_objects_layers.zip|183501639|objects_layers
 hd_assets_v1.0.4|hd_assets_part1.zip|https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.4/hd_assets_part1.zip|537028660|fonts

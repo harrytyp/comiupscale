@@ -4,10 +4,16 @@ HD Assets v1.0.5 carries the corrected object textures and a full part 1 for fre
 
 | File | Contents | Size |
 |------|----------|------|
-| `hd_assets_part1.zip` | backgrounds, objects, objects_layers, fonts | ~534 MB |
+| `hd_assets_part1.zip` | backgrounds, objects, objects_layers, object_map.json (no fonts) | ~931 MB |
 | `hd_textures_v1.0.5_objects_layers.zip` | objects, objects_layers only, for people who already have v1.0.4 loaded | ~120 MB |
 
 Use part 1 for a fresh install. Use the small pack if you already extracted v1.0.4 and only want the corrected textures, it replaces `hd/objects` and `hd/objects_layers`.
+
+**Fonts are not in v1.0.5 part 1.** Measured on 2026-12-07 via the ZIP central directory
+(1352 entries, 0 fonts; see `reports/konform/BEFUND_40b.md`). The only documented font source
+is `hd_assets_v1.0.4/hd_assets_part1.zip`, which contains exactly
+`hd/fonts/FONT0.NUT_chars.png` to `FONT4.NUT_chars.png` (920 entries). Extract that v1.0.4
+part 1 as well when a fresh install needs HD fonts; the other textures in it are not required.
 
 Costumes stay in HD Assets v1.0.4 (`hd_assets_part2.zip` to `hd_assets_part4.zip`), they are unchanged.
 
