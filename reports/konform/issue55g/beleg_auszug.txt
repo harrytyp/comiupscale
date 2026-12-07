@@ -1,0 +1,36 @@
+# Issue 55g Beleg-Auszug (Rohlogs bleiben lokal)
+
+## Natuerlicher Pfad coin_inv3: Coin endet vor dem Brett (keine Koinzidenz)
+F=708 DRAW kostuem actor=50 costume=0001 cel=63 hd=(1520,276) 8bit=(380,69) blit=464x472 sort=2160
+F=708 DRAW kostuem actor=50 costume=0001 cel=52 hd=(1756,392) 8bit=(439,98) blit=200x256 sort=2160
+F=735 DRAW kostuem actor=50 costume=0001 cel=63 hd=(1520,276) 8bit=(380,69) blit=464x472 sort=2160
+F=735 DRAW kostuem actor=50 costume=0001 cel=19 hd=(1664,628) 8bit=(416,157) blit=48x84 sort=2160
+F=737 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=9 frame=737
+
+## Coin+offenes Inventar (linke Taste gehalten, Inventar per Engine-Skript): force_inv
+F=735 DRAW kostuem actor=50 costume=0001 cel=63 hd=(1520,276) 8bit=(380,69) blit=464x472 sort=2160
+F=735 DRAW kostuem actor=50 costume=0001 cel=22 hd=(1916,340) 8bit=(479,85) blit=16x20 sort=2160
+F=736 JEV HARNESS: INVENTORY 1 invScript=46 room=9
+F=736 DRAW kostuem actor=50 costume=0001 cel=63 hd=(1520,276) 8bit=(380,69) blit=464x472 sort=2160
+F=736 DRAW kostuem actor=50 costume=0001 cel=23 hd=(1740,336) 8bit=(435,84) blit=200x404 sort=2160
+F=736 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=9 frame=736
+F=750 DRAW kostuem actor=50 costume=0001 cel=63 hd=(1520,276) 8bit=(380,69) blit=464x472 sort=2160
+F=750 DRAW kostuem actor=50 costume=0001 cel=4 hd=(1952,392) 8bit=(488,98) blit=4x4 sort=2160
+F=750 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=9 frame=750
+F=750 step2.6c inv-board: deferred=1 pos=(0,0) surf=2560x1888 drawn=4137910
+F=755 JEV HARNESS: INVENTORY 0 invScript=46 room=9
+F=782 DRAW kostuem actor=50 costume=0001 cel=63 hd=(1520,276) 8bit=(380,69) blit=464x472 sort=2160
+F=782 DRAW kostuem actor=50 costume=0001 cel=55 hd=(1908,332) 8bit=(477,83) blit=48x64 sort=2160
+F=782 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=9 frame=782
+
+## Zwischenstaende F=750 vor/nach Step 2.6c (Instrumentierung, vor Fix)
+F=750 DRAW kostuem actor=50 costume=0001 cel=63 hd=(1520,276) 8bit=(380,69) blit=464x472 sort=2160
+F=750 DRAW kostuem actor=50 costume=0001 cel=30 hd=(1840,556) 8bit=(460,139) blit=40x56 sort=2160
+F=750 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=9 frame=750
+F=750 step2.6c inv-board: deferred=1 pos=(0,0) surf=2560x1888 drawn=4137910
+
+## Nach Fix finalcheck F=750
+F=750 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=9 frame=750
+F=750 step2.6c inv-board: deferred=1 pos=(0,0) surf=2560x1888 drawn=4137910
+F=750 DRAW kostuem actor=50 costume=0001 cel=63 hd=(1520,276) 8bit=(380,69) blit=464x472 sort=2160
+F=750 DRAW kostuem actor=50 costume=0001 cel=34 hd=(1728,564) 8bit=(432,141) blit=28x32 sort=2160

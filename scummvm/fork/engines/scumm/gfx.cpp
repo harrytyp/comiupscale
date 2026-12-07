@@ -4026,19 +4026,19 @@ int step2_fgPixels = 0;
 	static byte hdActorDrawn[256];
 	memset(hdActorDrawn, 0, sizeof(hdActorDrawn));
 
+	struct HdCostumeEntry {
+		Actor *actor;
+		int ai;
+		int cel;
+		int limb;
+		int drawX, drawY; // per-limb AKOS drawing position
+		int sortKey; // y - layer * 2000
+	};
+	HdCostumeEntry entries[256];
+	int numEntries = 0;
 	if (_hdCostumeManager && _hdCostumeManager->isEnabled()) {
 		// Collect all visible actors with HD costumes, then sort by z-order
 		// (same sorting as ScummEngine::processActors: y - layer * 2000)
-		struct HdCostumeEntry {
-			Actor *actor;
-			int ai;
-			int cel;
-			int limb;
-			int drawX, drawY; // per-limb AKOS drawing position
-			int sortKey; // y - layer * 2000
-		};
-		HdCostumeEntry entries[256];
-		int numEntries = 0;
 
 		for (int ai = 0; ai < _numActors && numEntries < 256; ai++) {
 			Actor *a = _actors[ai];
@@ -4163,12 +4163,22 @@ int step2_fgPixels = 0;
 			}
 		}
 
-		// Treffer und Dekodes dieses Bildes festhalten, damit die Ladezeit zuordenbar ist.
-		int s26HitStart = 0, s26DekStart = 0;
+	}
+	// Treffer und Dekodes dieses Bildes festhalten, damit die Ladezeit zuordenbar ist.
+	int s26HitStart = 0, s26DekStart = 0;
+	if (_hdCostumeManager && _hdCostumeManager->isEnabled())
 		HdCostumeManager::hdCostumeStats(s26HitStart, s26DekStart);
+	// Verb-Coin (Actor mit _layer < 0) wird wie in processUpperActors erst NACH
+	// Step 2.6c/2.6d gezeichnet, damit das HD-Inventarbrett ihn nicht zudeckt.
+	for (int ei = 0; ei < numEntries; ei++)
+		if (entries[ei].actor->_layer < 0)
+			hdActorDrawn[entries[ei].ai & 0xFF] = 1;
+	auto drawCostumeEntries = [&](bool upperPass) {
 		// Composite in z-sorted order
 		for (int ei = 0; ei < numEntries; ei++) {
 			Actor *a = entries[ei].actor;
+			if ((a->_layer < 0) != upperPass)
+				continue;
 			int ai = entries[ei].ai;
 			int cel = entries[ei].cel;
 			// Ein Schatten ist ein eigener Akteur mit gesetztem Schattenmodus (_shadowMode,
@@ -4821,6 +4831,8 @@ int step2_fgPixels = 0;
 
 			if (hdCostumeOwn) hdCostumeScratch.free();
 		}
+	};
+	drawCostumeEntries(false);
 		if (_hdFrameCount % 30 == 0)
 			hdPrintf("step2.6 costumes: loaded=%d skipped=%d (noCostume=%d noCel=%d noHdCostume=%d loadFail=%d) maskiert=%d saum=%d randdeckend=%d randhalb=%d px=%d rest8=%d schatten=%d", step26_loaded, step26_skipped, step26_noCostume, step26_noCel, step26_noHdCostume, step26_loadFail, step26_clipped, step26_ring, step26_randOpak, step26_randHalb, step26_px, step26_rest8, step26_shadow);
 
@@ -4889,7 +4901,6 @@ int step2_fgPixels = 0;
 				drawLabel((int)hdEX + 8, (int)hdEY, label);
 			}
 		}
-	}
 	uint32 hd26T = g_system->getMillis() - hd26T0;
 	// Step 2.6b: Re-overlay 8-bit UI on top of HD costumes. [OPTIMIZED]
 	// Instead of scanning all 4.8M HD pixels, iterate 8-bit pixels (302K)
@@ -5070,6 +5081,8 @@ int step2_fgPixels = 0;
 		}
 		hdInvBoardDeferred = false;
 	}
+	// Verb-Coin nach dem HD-Inventarbrett (Spiegel von processUpperActors).
+	drawCostumeEntries(true);
 	// Alpha mask persists across frames (pool-reuse in _hdAlphaMask)
 
 	// Step 2.7: Render HD font characters recorded during 8-bit drawing
