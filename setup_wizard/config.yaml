@@ -12,6 +12,11 @@ game:
 # bring-your-own:  You supply HD PNGs, skip extract + upscale
 mode: "express"
 
+# ── Installation ─────────────────────────────────────
+# Ziel fuer die Texturpakete im express-Modus (leer = Projektordner).
+install:
+  ziel: ""
+
 # ── Upscaling engine ─────────────────────────────────
 upscale:
   enabled: true

@@ -34,6 +34,7 @@ DEFAULT_CONFIG = {
             "timeout_min": 60,
         },
     },
+    "install": {"ziel": ""},
     "alpha": {"enabled": True, "filter": "lanczos", "edge": "filter",
               "keyfill": True, "key_distance": 20, "key_transparent": True},
     "assets": {

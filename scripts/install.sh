@@ -85,6 +85,7 @@ pruefe_alles() {
     pruefe_ordner objects      "Objekte (hd/objects)"           "$ZIEL/hd/objects"
     pruefe_ordner objects_layers "Layer (hd/objects_layers)"    "$ZIEL/hd/objects_layers"
     pruefe_ordner fonts        "Fonts (hd/fonts)"              "$ZIEL/hd/fonts"
+    pruefe_ordner costumes     "Kostueme (hd/costumes)"         "$ZIEL/hd/costumes"
     pruefe_ordner audio        "Audio (hd/audio)"              "$ZIEL/hd/audio"
     pruefe_spieldaten
     if [ "$QUIET" -eq 0 ]; then
@@ -141,6 +142,19 @@ lade_paket() { # version datei url groesse
 hole_pakete() {
     [ -f "$MANIFEST" ] || { echo "Manifest fehlt: $MANIFEST" >&2; return 2; }
     local version datei url groesse bausteine noetig b geplant=0
+
+    # Ein Baustein kann aus mehreren Paketen kommen (Kostueme liegen in drei Teilen).
+    # Deshalb zaehlen, wie viele Zeilen ihn liefern, und erst nach dem letzten als erledigt
+    # vermerken. Vorher galt ein Baustein nach dem ersten Paket als versorgt.
+    declare -A PROVIDERS=()
+    local v d u g bs comps0 x
+    while IFS='|' read -r v d u g bs; do
+        case "$v" in ''|\#*) continue ;; esac
+        IFS=',' read -r -a comps0 <<< "$bs"
+        for x in "${comps0[@]}"; do
+            PROVIDERS[$x]=$(( ${PROVIDERS[$x]:-0} + 1 ))
+        done
+    done < "$MANIFEST"
     while IFS='|' read -r version datei url groesse bausteine; do
         case "$version" in ''|\#*) continue ;; esac
         noetig=0
@@ -159,7 +173,8 @@ hole_pakete() {
             lade_paket "$version" "$datei" "$url" "$groesse" || return 1
         fi
         for b in "${comps[@]}"; do
-            baustein_erledigt "$b"
+            PROVIDERS[$b]=$(( ${PROVIDERS[$b]:-1} - 1 ))
+            [ "${PROVIDERS[$b]}" -le 0 ] && baustein_erledigt "$b"
         done
     done < "$MANIFEST"
     if [ "$geplant" -eq 0 ]; then

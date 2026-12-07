@@ -1,4 +1,11 @@
 #!/usr/bin/env bash
+# EINGESTELLT 2026-12-07. Nicht mehr benutzen, siehe docs/ASSET_PIPELINE.md.
+#
+# Zwei Fehler, gemessen: die Ausgabe traegt die Namen aus dem Asset-Zip (Raum 0000),
+# nicht die Namen der Installation (Raum 0016), sie laesst sich deshalb nicht zuordnen.
+# Und das Bild ist falsch: im Mittel 206 RGB-Stufen Abstand zur installierten Ebene,
+# also Ausschuss. Der Upscale der Objektebenen laeuft ueber den Pipeline-Schritt
+# alpha_bleed (Gruppe objects_layers) wie jeder andere Baustein.
 # Neu-Upscale der Objektebenen mit dem zweiten dokumentierten Modell realesrgan-x4plus.
 #
 # Warum ein anderes Modell als bei den Objekten: Die Ebenen sind flaechige Grafik (Logos, Schilder,
