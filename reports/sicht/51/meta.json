@@ -12,7 +12,8 @@
     "Abweichung zum Bericht: BEFUND_51.md nennt 96,39 % transparent-weiss im Aggregat. Das ist der Mittelwert ueber alle 84 Frames, wobei ein Frame ohne transparente Pixel als 0,0 eingeht; ueber die 83 Frames mit transparenten Pixeln sind es 97,55 % (eigene Rechnung). Einzelwerte, Kandidat und Aussage bleiben unveraendert.",
     "Abweichung zum Bericht: die Differenzflaeche 3,1-3,4 % ist der fg-Wert aus cam.txt, keine Nachrechnung. Ein eigener Vergleich des HD-Dumps gegen hd/backgrounds/0013_plndrmap.png ergibt 92 % abweichende Pixel, weil die Hintergrundplatte farblich nicht dem Komposit entspricht. Die 3,1-3,4 % taugen nicht als Beleg, die Sicht und die Asset-Zahlen tun es.",
     "Grenzen: das Kandidatenpack ist nicht im Engine-Lauf getestet (kein Fallback-Pfad fuer Kandidaten verdrahtet), das NACHHER-Bild ist mit der Engine-Blendformel simuliert (scummvm/fork/engines/scumm/gfx.cpp:4459-4470: dst = (src*alpha + dst*(255-alpha))/255, also fuehrt weisses src bei kleinem Alpha zu Weiss). Raum 29 (swamp/Murray) wurde nicht gemessen, der Hotspot Objekt 368 hat weiterhin kein HD-Bild.",
-    "Flicker-Messung 2026-12-05 (BEFUND_51k.md): von den beiden weiteren Flicker-Stellen in Raum 13 ist die Stelle rechts (1100,650)-(1240,790) im 8-Bit-Bild bei den groessten Spruengen unveraendert (|d|=0,0000) und springt nur im HD-Bild um 3,99 Luma bei Cel 67->19, also ein HD-Asset-/Upscale-Effekt; die Stelle unten links (144,880)-(272,944) aendert sich auch in 8 Bit (0,49-0,62 Luma) und im HD etwa 5-6x staerker (bis 3,46 Luma), dort ist Cel-Animation von 0063 die Ursache. Beides eigene Rechnung des Orchestrators aus den 120 h-/r-Dumps von Lauf 51j, keine Engine-Aenderung, hd/ unberuehrt."
+    "Flicker-Messung 2026-12-05 (BEFUND_51k.md): von den beiden weiteren Flicker-Stellen in Raum 13 ist die Stelle rechts (1100,650)-(1240,790) im 8-Bit-Bild bei den groessten Spruengen unveraendert (|d|=0,0000) und springt nur im HD-Bild um 3,99 Luma bei Cel 67->19, also ein HD-Asset-/Upscale-Effekt; die Stelle unten links (144,880)-(272,944) aendert sich auch in 8 Bit (0,49-0,62 Luma) und im HD etwa 5-6x staerker (bis 3,46 Luma), dort ist Cel-Animation von 0063 die Ursache. Beides eigene Rechnung des Orchestrators aus den 120 h-/r-Dumps von Lauf 51j, keine Engine-Aenderung, hd/ unberuehrt.",
+    "Sichtseite wird auf den fertigen Kandidaten v2 (51n) gehoben: drei beschriftete Cel-Vergleiche und die zugehoerigen Messzahlen folgen in diesem Abschnitt (Platzhalter, noch keine Zahlen)."
   ],
   "questions": [
     {
@@ -23,5 +24,6 @@
         "c) Engine-seitig low-Alpha verwerfen (Nebel wird duenner, aber ohne Weiss) - waere eine Renderer-Aenderung, kein Asset-Tausch, und muesste gegen andere Kostueme gemessen werden."
       ]
     }
-  ]
+  ],
+  "bilder": []
 }
