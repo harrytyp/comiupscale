@@ -116,6 +116,17 @@ bash scripts/install.sh --holen   --ziel ~/COMI-HD           # download only mis
 bash scripts/install.sh --holen   --trocken --ziel ~/COMI-HD # show the plan, download nothing
 ```
 
+To update only the textures later, without touching costumes, videos or music:
+
+```bash
+bash scripts/install.sh --aktualisieren --ziel ~/COMI-HD
+```
+
+That fetches just the texture archive (`backgrounds`, `objects`, `objects_layers`, `fonts`) even
+when files are already present, and leaves everything else alone. The GUI has the same two buttons,
+"Texturen holen" and "Texturen aktualisieren", plus a line showing the installed and the available
+texture version.
+
 `--holen` reads `scripts/assets_manifest.txt`, checks the size of every archive and unpacks it.
 A package is only fetched when one of its parts is missing; costumes come from three archives and
 all three are fetched together. `hd/audio` is the optional CD soundtrack, see

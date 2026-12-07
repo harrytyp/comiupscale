@@ -14,6 +14,9 @@
 #
 # --holen liest scripts/assets_manifest.txt und laedt nur Pakete, die einen fehlenden
 # Baustein enthalten. --trocken zeigt den Plan, ohne etwas herunterzuladen.
+#
+# --aktualisieren holt nur das Texturpaket neu (Hintergruende, Objekte, Ebenen, Fonts),
+# auch wenn schon Dateien liegen. Kostueme, Videos und Musik bleiben unangetastet.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -24,6 +27,7 @@ OHNE_HD=0
 PRUEFEN=0
 HOLEN=0
 TROCKEN=0
+AKTUALISIEREN=0
 
 while [ $# -gt 0 ]; do
     case "$1" in
@@ -33,6 +37,7 @@ while [ $# -gt 0 ]; do
         --pruefen) PRUEFEN=1; shift ;;
         --holen)   HOLEN=1; shift ;;
         --trocken) TROCKEN=1; shift ;;
+        --aktualisieren) AKTUALISIEREN=1; HOLEN=1; shift ;;
         *) echo "unbekannt: $1"; exit 2 ;;
     esac
 done
@@ -160,9 +165,18 @@ hole_pakete() {
         noetig=0
         local comps=()
         IFS=',' read -r -a comps <<< "$bausteine"
-        for b in "${comps[@]}"; do
-            baustein_noetig "$b" && noetig=1
-        done
+        if [ "$AKTUALISIEREN" -eq 1 ]; then
+            # Nur die Texturteile neu holen; Kostueme sind eigene Pakete und bleiben liegen.
+            for b in "${comps[@]}"; do
+                case "$b" in
+                    backgrounds|objects|objects_layers|fonts) noetig=1 ;;
+                esac
+            done
+        else
+            for b in "${comps[@]}"; do
+                baustein_noetig "$b" && noetig=1
+            done
+        fi
         [ "$noetig" -eq 1 ] || continue
         geplant=$((geplant + 1))
         if [ "$TROCKEN" -eq 1 ]; then
