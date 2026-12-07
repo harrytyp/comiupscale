@@ -252,7 +252,8 @@ def step_alpha_bleed(cfg, progress):
         stats = upscale_backend.upscale_dir(
             source, output, model_path, workers=2, reference_dir=reference,
             alpha_interp="bilinear", backend=backend, kaggle=kaggle, progress=report,
-            keyfill=keyfill, key_distance=key_distance)
+            keyfill=keyfill, key_distance=key_distance,
+            key_transparent=key_transparent)
         progress.update(task, completed=100)
         ui.success(
             "%s: %s written, %s skipped, %s alpha pixels differ"
