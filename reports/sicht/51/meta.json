@@ -12,16 +12,32 @@
     "Abweichung zum Bericht: BEFUND_51.md nennt 96,39 % transparent-weiss im Aggregat. Das ist der Mittelwert ueber alle 84 Frames, wobei ein Frame ohne transparente Pixel als 0,0 eingeht; ueber die 83 Frames mit transparenten Pixeln sind es 97,55 % (eigene Rechnung). Einzelwerte, Kandidat und Aussage bleiben unveraendert.",
     "Abweichung zum Bericht: die Differenzflaeche 3,1-3,4 % ist der fg-Wert aus cam.txt, keine Nachrechnung. Ein eigener Vergleich des HD-Dumps gegen hd/backgrounds/0013_plndrmap.png ergibt 92 % abweichende Pixel, weil die Hintergrundplatte farblich nicht dem Komposit entspricht. Die 3,1-3,4 % taugen nicht als Beleg, die Sicht und die Asset-Zahlen tun es.",
     "Grenzen: das Kandidatenpack ist nicht im Engine-Lauf getestet (kein Fallback-Pfad fuer Kandidaten verdrahtet), das NACHHER-Bild ist mit der Engine-Blendformel simuliert (scummvm/fork/engines/scumm/gfx.cpp:4459-4470: dst = (src*alpha + dst*(255-alpha))/255, also fuehrt weisses src bei kleinem Alpha zu Weiss). Raum 29 (swamp/Murray) wurde nicht gemessen, der Hotspot Objekt 368 hat weiterhin kein HD-Bild.",
-    "Flicker-Messung 2026-12-05 (BEFUND_51k.md): von den beiden weiteren Flicker-Stellen in Raum 13 ist die Stelle rechts (1100,650)-(1240,790) im 8-Bit-Bild bei den groessten Spruengen unveraendert (|d|=0,0000) und springt nur im HD-Bild um 3,99 Luma bei Cel 67->19, also ein HD-Asset-/Upscale-Effekt; die Stelle unten links (144,880)-(272,944) aendert sich auch in 8 Bit (0,49-0,62 Luma) und im HD etwa 5-6x staerker (bis 3,46 Luma), dort ist Cel-Animation von 0063 die Ursache. Beides eigene Rechnung des Orchestrators aus den 120 h-/r-Dumps von Lauf 51j, keine Engine-Aenderung, hd/ unberuehrt."
+    "Flicker-Messung 2026-12-05 (BEFUND_51k.md): von den beiden weiteren Flicker-Stellen in Raum 13 ist die Stelle rechts (1100,650)-(1240,790) im 8-Bit-Bild bei den groessten Spruengen unveraendert (|d|=0,0000) und springt nur im HD-Bild um 3,99 Luma bei Cel 67->19, also ein HD-Asset-/Upscale-Effekt; die Stelle unten links (144,880)-(272,944) aendert sich auch in 8 Bit (0,49-0,62 Luma) und im HD etwa 5-6x staerker (bis 3,46 Luma), dort ist Cel-Animation von 0063 die Ursache. Beides eigene Rechnung des Orchestrators aus den 120 h-/r-Dumps von Lauf 51j, keine Engine-Aenderung, hd/ unberuehrt.",
+    "Kandidat v2 (51n) ist vollstaendig: 84/84 Frames unter reports/konform/issue51n/kandidat/ gebaut und in reports/konform/issue51n/messung_frames.json (Key rows) gemessen. Aus rows: Produktion minus SD-Median +41,74 Luma, Maximum +151,10, 82 von 84 Frames ueber 25 Luma; Kandidat minus SD Median -0,77, Maximum +4,31, groesste Abweichung 9,75, 0 von 84 ueber 25. Die drei Bilder sind ein reiner Cel-Vergleich (Produktions-Cel gegen Kandidat, ueber Grau komponiert), kein Engine-Render und kein Spiel-Dump.",
+    "Gezeigte Frames aus messung_frames.json: Cel 67 (groesste Produktion-Abweichung, +49,85 Luma), Cel 57 (zweite grosse Produktion-Abweichung, +49,03) und Cel 8 (groesste Kandidat-Abweichung, -9,75 Luma). Cel 67 und 57 zeigen den weissen Niedrig-Alpha-Schleier der Produktion, Cel 8 die groesste verbleibende Kandidat-Abweichung."
   ],
   "questions": [
     {
-      "text": "Der Nebel hat keine echte HD-Zeichnung: Kostuem 0013_AKOS_0063 ist ein 2x-Upscale mit intakter Alpha-Maske, aber weisser Farbe im transparenten/low-Alpha-Bereich; ein gemessener Kandidat (Alpha bitgleich, Farbe aus den mittleren/hohen Alpha-Bereichen neu abgeleitet) liegt bereit. Wie soll ich weitermachen?",
+      "text": "Der Nebel hat keine echte HD-Zeichnung: Kostuem 0013_AKOS_0063 ist ein 2x-Upscale mit intakter Alpha-Maske, aber weisser Farbe im transparenten/low-Alpha-Bereich; ein gemessener Kandidat (Alpha bitgleich, Farbe aus den mittleren/hohen Alpha-Bereichen neu abgeleitet) liegt bereit. Wie soll ich weitermachen? Der Kandidat liegt inzwischen als v2 vollstaendig fuer alle 84 Frames vor (reports/konform/issue51n/kandidat/, Messung in messung_frames.json); die drei Vergleichsbilder dieser Seite zeigen ihn am aktuellen Stand. Die Optionen a/b/c bleiben in ihrer Aussage unveraendert.",
       "options": [
         "a) Kandidatenpack fuer 0063 ins Produktionspack uebernehmen (Alpha unveraendert, nur RGB), danach Raum 13 im normalen Spiel erneut sichten und den Vorher/Nachher-Vergleich im Issue zeigen.",
         "b) Nichts ins Produktionspack tauschen. Erst echte HD-Nebel-Art zeichnen oder besorgen; der Kandidat bleibt Messbeleg.",
         "c) Engine-seitig low-Alpha verwerfen (Nebel wird duenner, aber ohne Weiss) - waere eine Renderer-Aenderung, kein Asset-Tausch, und muesste gegen andere Kostueme gemessen werden."
       ]
+    }
+  ],
+  "bilder": [
+    {
+      "datei": "vergleich_cel67.png",
+      "caption": "Cel 67 (vergleich_cel67.png) - Produktions-Cel gegen Kandidat v2, ueber Grau komponiert, kein Engine-Render. Messung messung_frames.json: Produktion +49,85 Luma ueber SD (groesste Produktions-Abweichung), Kandidat -0,71 Luma."
+    },
+    {
+      "datei": "vergleich_cel57.png",
+      "caption": "Cel 57 (vergleich_cel57.png) - Produktions-Cel gegen Kandidat v2, ueber Grau komponiert, kein Engine-Render. Messung messung_frames.json: Produktion +49,03 Luma ueber SD (zweitgroesste Produktions-Abweichung), Kandidat -0,62 Luma."
+    },
+    {
+      "datei": "vergleich_cel8.png",
+      "caption": "Cel 8 (vergleich_cel8.png) - Produktions-Cel gegen Kandidat v2, ueber Grau komponiert, kein Engine-Render. Messung messung_frames.json: groesste verbleibende Kandidat-Abweichung -9,75 Luma (Produktion -4,81 Luma)."
     }
   ]
 }
