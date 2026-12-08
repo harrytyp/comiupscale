@@ -4115,24 +4115,28 @@ int step2_fgPixels = 0;
 				numEntries++;
 				foundAnyLimb = true;
 			} else {
-				// Individual limbs: collect per-limb entries at accumulated positions
+				// Individual limbs: collect every sub-cel the 8-bit renderer painted.
+				// One AKOS limb can consist of several cels in the same frame (e.g.
+				// head and hat); using only the last one dropped the others in HD.
 				for (int li = 0; li < a->_hdNumLimbs && li < 16 && numEntries < 256; li++) {
-					int cel = a->_hdLimbCel[li];
-					if (cel <= 0) continue;
-					if (!_hdCostumeManager->hasCostume(a->_costume, cel)) {
-						step26_noHdCostume++;
-						continue;
+					for (int si = 0; si < a->_hdLimbSubCount[li] && numEntries < 256; si++) {
+						int cel = a->_hdLimbSubCel[li][si];
+						if (cel <= 0) continue;
+						if (!_hdCostumeManager->hasCostume(a->_costume, cel)) {
+							step26_noHdCostume++;
+							continue;
+						}
+						int sortKey = (int)a->getPos().y - (int)a->_layer * 2000;
+						entries[numEntries].actor = a;
+						entries[numEntries].ai = ai;
+						entries[numEntries].cel = cel;
+						entries[numEntries].limb = li;
+						entries[numEntries].drawX = a->_hdLimbSubDrawX[li][si];
+						entries[numEntries].drawY = a->_hdLimbSubDrawY[li][si];
+						entries[numEntries].sortKey = sortKey;
+						numEntries++;
+						foundAnyLimb = true;
 					}
-					int sortKey = (int)a->getPos().y - (int)a->_layer * 2000;
-					entries[numEntries].actor = a;
-					entries[numEntries].ai = ai;
-					entries[numEntries].cel = cel;
-					entries[numEntries].limb = li;
-					entries[numEntries].drawX = a->_hdLimbDrawX[li];
-					entries[numEntries].drawY = a->_hdLimbDrawY[li];
-					entries[numEntries].sortKey = sortKey;
-					numEntries++;
-					foundAnyLimb = true;
 				}
 			}
 			// Fallback: if no limb was found but costume exists, try frame 0

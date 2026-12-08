@@ -2632,6 +2632,12 @@ void Actor::prepareDrawActorCostume(BaseCostumeRenderer *bcr) {
 
 	// Reset HD limb data before each costume draw
 	_hdNumLimbs = 0;
+	for (int i = 0; i < 16; i++) {
+		_hdLimbCel[i] = 0;
+		_hdLimbDrawX[i] = 0;
+		_hdLimbDrawY[i] = 0;
+		_hdLimbSubCount[i] = 0;
+	}
 
 	if (_vm->_game.version == 4 && (_boxscale & 0x8000)) {
 		bcr->_scaleX = bcr->_scaleY = _vm->getScaleFromSlot((_boxscale & 0x7fff) + 1, _pos.x, _pos.y);

@@ -324,6 +324,27 @@ byte AkosRenderer::drawLimb(const Actor *a, int limb) {
 		sequenceLayerIndirection[i] = i;
 	}
 
+	auto hdRecordLimbCel = [a](int hdLimb, int hdCel, int hdDrawX, int hdDrawY) {
+		Actor *hdActor = const_cast<Actor *>(a);
+		hdActor->_hdLimbCel[hdLimb] = hdCel;
+		hdActor->_hdLimbDrawX[hdLimb] = hdDrawX;
+		hdActor->_hdLimbDrawY[hdLimb] = hdDrawY;
+		hdActor->_hdNumLimbs = MAX((int)hdActor->_hdNumLimbs, hdLimb + 1);
+		int &count = hdActor->_hdLimbSubCount[hdLimb];
+		for (int si = 0; si < count; si++) {
+			if (hdActor->_hdLimbSubCel[hdLimb][si] == hdCel &&
+			    hdActor->_hdLimbSubDrawX[hdLimb][si] == hdDrawX &&
+			    hdActor->_hdLimbSubDrawY[hdLimb][si] == hdDrawY)
+				return;
+		}
+		if (count < Actor::kHdMaxSubCels) {
+			hdActor->_hdLimbSubCel[hdLimb][count] = hdCel;
+			hdActor->_hdLimbSubDrawX[hdLimb][count] = hdDrawX;
+			hdActor->_hdLimbSubDrawY[hdLimb][count] = hdDrawY;
+			count++;
+		}
+	};
+
 	// Save facing direction for HD compositing
 	if (limb == 0) {
 		const_cast<Actor *>(a)->_hdFacingRight = _drawActorToRight;
@@ -391,13 +412,10 @@ byte AkosRenderer::drawLimb(const Actor *a, int limb) {
 		}
 		// Save per-limb cel + drawing position for HD multi-limb compositing
 		if (limb < 16) {
-			const_cast<Actor *>(a)->_hdLimbCel[limb] = (code & AKC_CelMask);
-			const_cast<Actor *>(a)->_hdLimbDrawX[limb] = xMoveCur;
-			const_cast<Actor *>(a)->_hdLimbDrawY[limb] = yMoveCur;
-			const_cast<Actor *>(a)->_hdNumLimbs = MAX((int)const_cast<Actor *>(a)->_hdNumLimbs, limb + 1);
-			if (a->_number == 1)
-				debug(1, "HDDBG LIMB: actor=%d limb=%d cel=%d drawX=%d drawY=%d w=%d h=%d",
-					a->_number, limb, (code & AKC_CelMask), xMoveCur, yMoveCur, _width, _height);
+			hdRecordLimbCel(limb, (code & AKC_CelMask), xMoveCur, yMoveCur);
+			if (a->_number == 1 || a->_number == 2)
+				debug(1, "HDDBG LIMB: F=%d actor=%d limb=%d cel=%d drawX=%d drawY=%d w=%d h=%d",
+					_vm->_hdFrameCount, a->_number, limb, (code & AKC_CelMask), xMoveCur, yMoveCur, _width, _height);
 		}
 		_xMove += (int16)READ_LE_UINT16(&costumeInfo->moveX);
 		_yMove -= (int16)READ_LE_UINT16(&costumeInfo->moveY);
@@ -450,21 +468,6 @@ byte AkosRenderer::drawLimb(const Actor *a, int limb) {
 				const_cast<Actor *>(a)->_hdRelX = (int16)READ_LE_UINT16(p + 0);
 				const_cast<Actor *>(a)->_hdRelY = (int16)READ_LE_UINT16(p + 2);
 			}
-			// Save per-sub-cel drawing position for HD multi-limb compositing
-			{
-				int subCel = (code & 0xFFF);
-				const_cast<Actor *>(a)->_hdCurrentCel = subCel;
-				if (limb < 16) {
-					const_cast<Actor *>(a)->_hdLimbCel[limb] = subCel;
-					const_cast<Actor *>(a)->_hdLimbDrawX[limb] = xMoveCur;
-					const_cast<Actor *>(a)->_hdLimbDrawY[limb] = yMoveCur;
-					const_cast<Actor *>(a)->_hdNumLimbs = MAX((int)const_cast<Actor *>(a)->_hdNumLimbs, limb + 1);
-					if (a->_number == 1)
-						debug(1, "HDDBG LIMB: actor=%d limb=%d subCel=%d drawX=%d drawY=%d w=%d h=%d",
-							a->_number, limb, subCel, xMoveCur, yMoveCur, _width, _height);
-				}
-			}
-
 			// WORKAROUND bug #13532: There is a frame of Freddi's eye (US release of Freddi 3) accidentally being drawn
 			// big with a horizontal line at the bottom, causing this line to appear at the bottom of the screen.
 			// We draw the whole frame one pixel down so it does not appear on screen.
@@ -507,6 +510,16 @@ byte AkosRenderer::drawLimb(const Actor *a, int limb) {
 
 			if (displayCel == 0)
 				continue;
+
+			// Record only sub-cels the 8-bit renderer really paints. A cel hidden
+			// by the conditional table must not replace the visible one.
+			int subCel = (code & 0xFFF);
+			const_cast<Actor *>(a)->_hdCurrentCel = subCel;
+			if (limb < 16)
+				hdRecordLimbCel(limb, subCel, xMoveCur, yMoveCur);
+			if (a->_number == 1 || a->_number == 2)
+				debug(1, "HDDBG LIMB: F=%d actor=%d limb=%d subCel=%d drawX=%d drawY=%d w=%d h=%d displayCel=%d",
+					_vm->_hdFrameCount, a->_number, limb, subCel, xMoveCur, yMoveCur, _width, _height, (int)displayCel);
 
 			const uint8 *currentShadowPtr = _xmap;
 

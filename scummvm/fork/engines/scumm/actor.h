@@ -120,6 +120,14 @@ public:
 	int _hdLimbDrawX[16] = {};
 	int _hdLimbDrawY[16] = {};
 	int _hdNumLimbs = 0;
+	// AKOS may draw several sub-cels for one limb in a single frame (e.g. a
+	// head plus a hat). Keep every visible sub-cel so the HD overlay uses the
+	// same set as the 8-bit renderer instead of only the last one.
+	enum { kHdMaxSubCels = 8 };
+	int _hdLimbSubCel[16][kHdMaxSubCels] = {};
+	int _hdLimbSubDrawX[16][kHdMaxSubCels] = {};
+	int _hdLimbSubDrawY[16][kHdMaxSubCels] = {};
+	int _hdLimbSubCount[16] = {};
 	bool _hdFacingRight = true; // Set by akos renderer for HD compositing X-flip
 	byte _room = 0;
 
