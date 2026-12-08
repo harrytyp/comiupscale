@@ -222,6 +222,13 @@ if [ "$PRUEFEN" -eq 1 ] || [ "$HOLEN" -eq 1 ]; then
             exit 0
         fi
         hole_pakete
+        # Kleine Aenderungen kommen als eigene Pakete dazu (scripts/patches_manifest.txt).
+        # Damit muss fuer zwei getauschte Dateien nicht das ganze Texturpaket geladen werden.
+        if [ -f "$ROOT/scripts/patches_manifest.txt" ]; then
+            echo "== Aenderungspakete"
+            bash "$ROOT/scripts/patch_apply.sh" "$ZIEL/hd" "$ROOT/scripts/patches_manifest.txt" \
+                 $([ "$TROCKEN" -eq 1 ] && echo --trocken) || exit 1
+        fi
         echo "== Pruefung nach dem Holen"
         pruefe_alles
         exit $([ "$FEHLT" -eq 0 ] && echo 0 || echo 1)

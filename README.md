@@ -73,6 +73,10 @@ bash scripts/install.sh --holen --ziel ~/COMI-HD
 The wizard does the same thing: `python setup.py`, choose **express**, and it calls that installer,
 so a single click is enough. `--trocken` shows the plan without downloading anything.
 
+Small fixes ship as change packages (`scripts/patches_manifest.txt`): only the files that actually
+changed, usually a few kilobytes. The installer applies them over an existing `hd/` and remembers
+them in `hd/.patches`, so a texture update no longer pulls the full pack again.
+
 | Package | Release | Contents | Size |
 |---------|---------|----------|-----:|
 | `hd_assets_part1.zip` | [hd_assets_v1.0.7](https://github.com/harrytyp/comiupscale/releases/tag/hd_assets_v1.0.7) | backgrounds, objects, object layers, fonts, `object_map.json` | 880 MB |
