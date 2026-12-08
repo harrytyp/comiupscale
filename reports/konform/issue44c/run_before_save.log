@@ -1,0 +1,3118 @@
+Using configuration file: /opt/data/local/comi-hd-repo/release/linux/scummvm_video.ini
+Debuglevel (from command line): 1
+Using SDL Video Driver "x11"
+WARNING: Could not initialize SDL joystick: SDL not built with joystick support!
+Using SDL Audio Driver "alsa"
+Output sample rate: 44100 Hz
+Output buffer size: 1024 samples
+Output channels: 2
+WARNING: You are missing a valid 'translations.dat' file. GUI translation will not be available!
+HardwareInput with ID 'JOY_START' not known
+HardwareInput with ID 'JOY_LEFT_STICK_Y-' not known
+HardwareInput with ID 'JOY_LEFT_STICK_Y+' not known
+HardwareInput with ID 'JOY_LEFT_STICK_X-' not known
+HardwareInput with ID 'JOY_LEFT_STICK_X+' not known
+HardwareInput with ID 'JOY_RIGHT_SHOULDER' not known
+CPU extensions:
+SSE2(enabled) AVX2(enabled) NEON(not supported)
+User picked target 'comi' (engine ID 'scumm', game ID 'comi')...
+Using gameid comi, variant , extra 
+  SCUMM version 8, HE version 0
+Using MD5 'fe60d6b5ff51b0553ac59963123b5777'
+Setting 640 x 480 -> 640 x 480 -- 1
+WARNING: generateZipSet: Could not find 'gui-icons.dat'!
+HardwareInput with ID 'JOY_A' not known
+HardwareInput with ID 'JOY_B' not known
+HardwareInput with ID 'JOY_LEFT_SHOULDER' not known
+HardwareInput with ID 'JOY_Y' not known
+HardwareInput with ID 'JOY_X' not known
+HardwareInput with ID 'JOY_UP' not known
+HardwareInput with ID 'JOY_DOWN' not known
+HardwareInput with ID 'JOY_LEFT' not known
+HardwareInput with ID 'JOY_RIGHT' not known
+WARNING: ScummEngine: HD path from game-dir sibling: ./hd!
+HDAssetManager: HD path set to ./hd
+WARNING: HDAssetManager: HD mode ENABLED at ./hd!
+WARNING: HDAssetManager: room 25 has two different backgrounds (./hd/backgrounds/0025_banjo.png, ./hd/backgrounds/bg_0025.png); using ./hd/backgrounds/bg_0025.png!
+HDAssetManager: Scanned 94 backgrounds from ./hd/backgrounds
+HdObjectManager: Loaded 560 object mappings from ./hd/object_map.json
+HdCostumeManager: Registered 25302 HD costume frames from ./hd/costumes
+WARNING: hd_trace: HdCostumeManager: 25302 HD costume frames available!
+WARNING: HdFontManager: Font 0 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: ./hd/fonts/FONT0.NUT_chars.png!
+WARNING: HdFontManager: Font 1 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: ./hd/fonts/FONT1.NUT_chars.png!
+WARNING: HdFontManager: Font 2 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: ./hd/fonts/FONT2.NUT_chars.png!
+WARNING: HdFontManager: Font 3 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: ./hd/fonts/FONT3.NUT_chars.png!
+WARNING: HdFontManager: Font 4 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: ./hd/fonts/FONT4.NUT_chars.png!
+HdFontManager: Loaded 0/5 HD font sheets from ./hd/fonts/
+WARNING: HD mode enabled, scale=4, path=./hd!
+WARNING: HDAssetManager: Converting 24-bit PNG to 32-bit RGBA!
+WARNING: HD: preloaded bg_0000 (2560x1920) scale=4!
+WARNING: HD: init at 2560x1920 fmt=32 bpp err=0!
+Setting 2560 x 1920 -> 2560 x 1920 -- 1
+DEBUG: room number in boot = 16
+DEBUG: sputm-debug = 1
+DEBUG: exit room 1
+DEBUG: exit room 1
+WARNING: HQ-MUSIC: no audio file ./hd/audio/22 Tasty Buttery Biscuits.wav (cue 1280-C~1.IMX) via mixer path!
+WARNING: HDAssetManager: Converting 24-bit PNG to 32-bit RGBA!
+WARNING: HD: loaded bg for room 16 (2560x1920) scale=4 (room 640x480)!
+WARNING: JEV HARNESS: init v=8 hasKey=0 fd=9 path=/opt/data/tmp/jev_cmd_comi-b44c-save.fifo!
+NutRenderer::loadFont('font1.nut') - decodedLength = 79890
+HDDBG LIMB: F=0 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=0 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=0 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=0 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=0 actor=2 limb=2 subCel=252 drawX=45 drawY=-22 w=16 h=7
+HDDBG SEL: F=0 actor=2 limb=2 subCel=252 displayCel=1
+HDDBG LIMB: F=0 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=0 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=0 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=0 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: OBJQUEUE: 982 object textures queued for lazy loading!
+WARNING: CURSORBLIT 1 t=4634 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=1 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=1 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=1 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=1 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=1 actor=2 limb=2 subCel=253 drawX=45 drawY=-22 w=16 h=7
+HDDBG SEL: F=1 actor=2 limb=2 subCel=253 displayCel=1
+HDDBG LIMB: F=1 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=1 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=1 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=1 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 2 t=4724 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=2 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=2 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=2 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=2 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=2 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=2 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=2 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=2 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 3 t=4817 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=3 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=3 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=3 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=3 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=3 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=3 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=3 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=3 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 4 t=5025 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=4 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=4 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=4 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=4 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=4 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=4 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=4 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=4 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 5 t=5117 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=5 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=5 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=5 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=5 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=5 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=5 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=5 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=5 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 6 t=5217 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=6 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=6 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=6 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=6 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=6 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=6 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=6 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=6 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 7 t=5486 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=7 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=7 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=7 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=7 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=7 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=7 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=7 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=7 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 8 t=5571 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=8 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=8 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=8 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=8 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=8 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=8 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=8 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=8 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 9 t=5677 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=9 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=9 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=9 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=9 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=9 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=9 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=9 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=9 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 10 t=5916 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=10 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=10 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=10 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=10 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=10 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=10 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=10 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=10 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 11 t=6005 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=11 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=11 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=11 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=11 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=11 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=11 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=11 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=11 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 12 t=6096 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=12 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=12 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=12 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=12 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=12 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=12 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=12 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=12 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 13 t=6324 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=13 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=13 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=13 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=13 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=13 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=13 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=13 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=13 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 14 t=6416 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=14 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=14 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=14 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=14 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=14 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=14 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=14 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=14 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 15 t=6574 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=15 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=15 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=15 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=15 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=15 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=15 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=15 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=15 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 16 t=6798 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=16 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=16 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=16 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=16 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=16 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=16 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=16 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=16 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 17 t=6932 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=17 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=17 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=17 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=17 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=17 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=17 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=17 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=17 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 18 t=7048 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=18 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=18 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=18 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=18 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=18 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=18 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=18 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=18 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 19 t=7256 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=19 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=19 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=19 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=19 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=19 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=19 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=19 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=19 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 20 t=7374 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=20 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=20 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=20 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=20 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=20 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=20 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=20 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=20 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 21 t=7492 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=21 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=21 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=21 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=21 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=21 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=21 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=21 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=21 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 22 t=7796 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=22 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=22 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=22 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=22 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=22 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=22 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=22 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=22 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 23 t=7915 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=23 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=23 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=23 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=23 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=23 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=23 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=23 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=23 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 24 t=8021 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=24 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=24 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=24 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=24 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=24 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=24 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=24 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=24 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 25 t=8301 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=25 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=25 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=25 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=25 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=25 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=25 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=25 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=25 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 26 t=8428 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=26 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=26 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=26 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=26 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=26 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=26 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=26 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=26 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 27 t=8552 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=27 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=27 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=27 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=27 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=27 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=27 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=27 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=27 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 28 t=8808 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=28 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=28 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=28 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=28 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=28 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=28 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=28 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=28 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 29 t=8921 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=29 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=29 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=29 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=29 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=29 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=29 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=29 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=29 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: HD DEBUG: frame=30 bg=2560x1920 screen=640x480 comp=2560x1920 autoshots=0!
+WARNING: CURSORBLIT 30 t=9019 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=30 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=30 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=30 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=30 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=30 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=30 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=30 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=30 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 31 t=9290 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=31 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=31 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=31 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=31 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=31 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=31 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=31 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=31 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 32 t=9371 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=32 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=32 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=32 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=32 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=32 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=32 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=32 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=32 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 33 t=9501 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=33 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=33 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=33 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=33 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=33 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=33 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=33 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=33 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 34 t=9741 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=34 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=34 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=34 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=34 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=34 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=34 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=34 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=34 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 35 t=9835 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=35 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=35 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=35 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=35 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=35 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=35 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=35 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=35 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 36 t=9930 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=36 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=36 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=36 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=36 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=36 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=36 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=36 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=36 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 37 t=10180 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=37 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=37 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=37 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=37 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=37 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=37 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=37 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=37 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 38 t=10325 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=38 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=38 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=38 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=38 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=38 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=38 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=38 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=38 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 39 t=10422 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=39 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=39 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=39 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=39 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=39 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=39 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=39 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=39 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 40 t=10795 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=40 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=40 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=40 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=40 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=40 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=40 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=40 actor=1 limb=1 subCel=415 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=40 actor=1 limb=1 subCel=415 displayCel=1
+WARNING: CURSORBLIT 41 t=10942 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=41 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=41 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=41 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=41 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=41 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=41 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=41 actor=1 limb=1 subCel=414 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=41 actor=1 limb=1 subCel=414 displayCel=1
+WARNING: CURSORBLIT 42 t=11078 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=42 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=42 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=42 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=42 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=42 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=42 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=42 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=42 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 43 t=11375 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=43 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=43 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=43 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=43 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=43 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=43 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=43 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=43 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 44 t=11591 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=44 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=44 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=44 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=44 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=44 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=44 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=44 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=44 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 45 t=11720 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=45 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=45 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=45 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=45 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=45 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=45 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=45 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=45 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 46 t=12467 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=46 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=46 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=46 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=46 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=46 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=46 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=46 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=46 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 47 t=12554 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=47 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=47 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=47 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=47 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=47 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=47 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=47 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=47 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 48 t=12676 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=48 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=48 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=48 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=48 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=48 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=48 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=48 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=48 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 49 t=12987 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=49 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=49 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=49 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=49 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=49 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=49 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=49 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=49 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 50 t=13145 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=50 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=50 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=50 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=50 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=50 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=50 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=50 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=50 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 51 t=13243 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=51 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=51 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=51 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=51 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=51 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=51 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=51 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=51 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 52 t=13492 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=52 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=52 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=52 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=52 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=52 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=52 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=52 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=52 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 53 t=13578 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=53 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=53 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=53 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=53 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=53 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=53 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=53 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=53 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 54 t=13687 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=54 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=54 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=54 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=54 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=54 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=54 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=54 actor=1 limb=1 subCel=415 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=54 actor=1 limb=1 subCel=415 displayCel=1
+WARNING: CURSORBLIT 55 t=14283 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=55 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=55 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=55 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=55 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=55 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=55 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=55 actor=1 limb=1 subCel=414 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=55 actor=1 limb=1 subCel=414 displayCel=1
+WARNING: CURSORBLIT 56 t=14389 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=56 actor=2 limb=0 subCel=2 drawX=-1 drawY=2 w=92 h=93
+HDDBG SEL: F=56 actor=2 limb=0 subCel=2 displayCel=1
+HDDBG LIMB: F=56 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=56 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=56 actor=1 limb=0 subCel=22 drawX=-40 drawY=-200 w=83 h=214
+HDDBG SEL: F=56 actor=1 limb=0 subCel=22 displayCel=1
+HDDBG LIMB: F=56 actor=1 limb=1 subCel=34 drawX=-18 drawY=-257 w=38 h=65
+HDDBG SEL: F=56 actor=1 limb=1 subCel=34 displayCel=1
+WARNING: CURSORBLIT 57 t=14474 w=1 h=1 hash=4b95f515!
+WARNING: JEV HARNESS: LOAD slot=13 -> No error!
+WARNING: HQ-MUSIC: no audio file ./hd/audio/22 Tasty Buttery Biscuits.wav (cue 1280-C~1.IMX) via mixer path!
+WARNING: HDAssetManager: Converting 24-bit PNG to 32-bit RGBA!
+WARNING: HD: loaded bg for room 16 (2560x1920) scale=4 (room 640x480)!
+State loaded from 'comi.s13'
+WARNING: CURSORBLIT 58 t=14662 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=57 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=57 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=57 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=57 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=57 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=57 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=57 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=57 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=57 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=57 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 59 t=14715 w=320 h=224 hash=78dbe892!
+WARNING: CURSORBLIT 60 t=14982 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 61 t=15019 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=58 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=58 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=58 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=58 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=58 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=58 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=58 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=58 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=58 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=58 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 62 t=15141 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 63 t=15158 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=59 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=59 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=59 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=59 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=59 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=59 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=59 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=59 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=59 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=59 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 64 t=15298 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 65 t=15317 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=60 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=60 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=60 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=60 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=60 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=60 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=60 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=60 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=60 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=60 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 66 t=15922 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 67 t=15932 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=61 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=61 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=61 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=61 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=61 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=61 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=61 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=61 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=61 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=61 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 68 t=16024 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 69 t=16034 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=62 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=62 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=62 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=62 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=62 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=62 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=62 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=62 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=62 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=62 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 70 t=16123 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 71 t=16132 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=63 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=63 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=63 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=63 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=63 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=63 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=63 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=63 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=63 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=63 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 72 t=16343 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 73 t=16353 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=64 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=64 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=64 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=64 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=64 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=64 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=64 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=64 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=64 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=64 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 74 t=16467 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 75 t=16476 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=65 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=65 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=65 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=65 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=65 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=65 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=65 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=65 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=65 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=65 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 76 t=16566 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 77 t=16576 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=66 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=66 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=66 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=66 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=66 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=66 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=66 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=66 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=66 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=66 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 78 t=16798 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 79 t=16810 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=67 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=67 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=67 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=67 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=67 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=67 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=67 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=67 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=67 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=67 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 80 t=16906 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 81 t=16929 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=68 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=68 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=68 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=68 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=68 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=68 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=68 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=68 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=68 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=68 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 82 t=17011 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 83 t=17022 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=69 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=69 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=69 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=69 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=69 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=69 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=69 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=69 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=69 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=69 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 84 t=17227 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 85 t=17237 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=70 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=70 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=70 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=70 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=70 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=70 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=70 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=70 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=70 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=70 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 86 t=17334 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 87 t=17344 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=71 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=71 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=71 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=71 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=71 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=71 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=71 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=71 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=71 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=71 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 88 t=17425 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 89 t=17435 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=72 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=72 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=72 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=72 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=72 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=72 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=72 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=72 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=72 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=72 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 90 t=17653 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 91 t=17663 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=73 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=73 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=73 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=73 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=73 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=73 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=73 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=73 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=73 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=73 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 92 t=17755 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 93 t=17770 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=74 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=74 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=74 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=74 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=74 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=74 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=74 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=74 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=74 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=74 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 94 t=17879 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 95 t=17892 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=75 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=75 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=75 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=75 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=75 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=75 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=75 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=75 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=75 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=75 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 96 t=18096 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 97 t=18107 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=76 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=76 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=76 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=76 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=76 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=76 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=76 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=76 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=76 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=76 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 98 t=18197 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 99 t=18208 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=77 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=77 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=77 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=77 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=77 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=77 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=77 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=77 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=77 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=77 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 100 t=18297 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 101 t=18307 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=78 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=78 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=78 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=78 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=78 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=78 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=78 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=78 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=78 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=78 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 102 t=18512 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 103 t=18521 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=79 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=79 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=79 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=79 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=79 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=79 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=79 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=79 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=79 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=79 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 104 t=18613 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 105 t=18623 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=80 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=80 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=80 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=80 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=80 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=80 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=80 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=80 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=80 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=80 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 106 t=18723 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 107 t=18732 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=81 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=81 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=81 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=81 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=81 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=81 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=81 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=81 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=81 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=81 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 108 t=18941 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 109 t=18951 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=82 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=82 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=82 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=82 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=82 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=82 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=82 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=82 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=82 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=82 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 110 t=19031 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 111 t=19041 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=83 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=83 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=83 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=83 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=83 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=83 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=83 actor=2 limb=2 subCel=252 drawX=45 drawY=-22 w=16 h=7
+HDDBG SEL: F=83 actor=2 limb=2 subCel=252 displayCel=1
+HDDBG LIMB: F=83 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=83 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=83 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=83 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 112 t=19135 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 113 t=19144 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=84 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=84 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=84 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=84 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=84 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=84 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=84 actor=2 limb=2 subCel=253 drawX=45 drawY=-22 w=16 h=7
+HDDBG SEL: F=84 actor=2 limb=2 subCel=253 displayCel=1
+HDDBG LIMB: F=84 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=84 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=84 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=84 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 114 t=19350 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 115 t=19362 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=85 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=85 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=85 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=85 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=85 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=85 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=85 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=85 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=85 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=85 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 116 t=19458 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 117 t=19470 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=86 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=86 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=86 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=86 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=86 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=86 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=86 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=86 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=86 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=86 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 118 t=19559 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 119 t=19568 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=87 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=87 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=87 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=87 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=87 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=87 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=87 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=87 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=87 actor=1 limb=1 subCel=413 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=87 actor=1 limb=1 subCel=413 displayCel=1
+WARNING: CURSORBLIT 120 t=19767 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 121 t=19776 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=88 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=88 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=88 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=88 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=88 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=88 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=88 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=88 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=88 actor=1 limb=1 subCel=363 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=88 actor=1 limb=1 subCel=363 displayCel=1
+WARNING: CURSORBLIT 122 t=19862 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 123 t=19871 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=89 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=89 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=89 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=89 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=89 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=89 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=89 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=89 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=89 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=89 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 124 t=20025 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 125 t=20035 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=90 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=90 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=90 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=90 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=90 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=90 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=90 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=90 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=90 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=90 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 126 t=20286 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 127 t=20296 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=91 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=91 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=91 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=91 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=91 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=91 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=91 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=91 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=91 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=91 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 128 t=20380 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 129 t=20391 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=92 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=92 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=92 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=92 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=92 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=92 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=92 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=92 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=92 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=92 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 130 t=20472 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 131 t=20481 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=93 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=93 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=93 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=93 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=93 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=93 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=93 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=93 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=93 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=93 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 132 t=20687 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 133 t=20697 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=94 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=94 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=94 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=94 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=94 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=94 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=94 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=94 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=94 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=94 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 134 t=20782 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 135 t=20791 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=95 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=95 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=95 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=95 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=95 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=95 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=95 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=95 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=95 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=95 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 136 t=20881 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 137 t=20893 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=96 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=96 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=96 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=96 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=96 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=96 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=96 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=96 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=96 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=96 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 138 t=21103 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 139 t=21117 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=97 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=97 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=97 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=97 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=97 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=97 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=97 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=97 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=97 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=97 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 140 t=21199 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 141 t=21211 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=98 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=98 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=98 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=98 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=98 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=98 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=98 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=98 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=98 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=98 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 142 t=21294 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 143 t=21304 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=99 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=99 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=99 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=99 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=99 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=99 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=99 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=99 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=99 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=99 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 144 t=21511 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 145 t=21521 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=100 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=100 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=100 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=100 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=100 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=100 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=100 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=100 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=100 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=100 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 146 t=21615 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 147 t=21628 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=101 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=101 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=101 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=101 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=101 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=101 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=101 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=101 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=101 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=101 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 148 t=21708 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 149 t=21718 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=102 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=102 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=102 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=102 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=102 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=102 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=102 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=102 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=102 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=102 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 150 t=21958 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 151 t=21968 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=103 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=103 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=103 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=103 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=103 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=103 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=103 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=103 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=103 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=103 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 152 t=22052 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 153 t=22062 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=104 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=104 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=104 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=104 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=104 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=104 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=104 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=104 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=104 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=104 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 154 t=22161 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 155 t=22171 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=105 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=105 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=105 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=105 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=105 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=105 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=105 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=105 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=105 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=105 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 156 t=22376 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 157 t=22389 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=106 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=106 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=106 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=106 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=106 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=106 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=106 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=106 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=106 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=106 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 158 t=22489 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 159 t=22499 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=107 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=107 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=107 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=107 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=107 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=107 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=107 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=107 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=107 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=107 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 160 t=22589 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 161 t=22599 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=108 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=108 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=108 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=108 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=108 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=108 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=108 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=108 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=108 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=108 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 162 t=22794 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 163 t=22805 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=109 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=109 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=109 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=109 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=109 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=109 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=109 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=109 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=109 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=109 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 164 t=22885 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 165 t=22895 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=110 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=110 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=110 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=110 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=110 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=110 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=110 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=110 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=110 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=110 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 166 t=22976 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 167 t=22987 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=111 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=111 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=111 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=111 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=111 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=111 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=111 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=111 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=111 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=111 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 168 t=23185 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 169 t=23195 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=112 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=112 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=112 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=112 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=112 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=112 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=112 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=112 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=112 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=112 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 170 t=23279 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 171 t=23289 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=113 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=113 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=113 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=113 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=113 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=113 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=113 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=113 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=113 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=113 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 172 t=23404 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 173 t=23424 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=114 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=114 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=114 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=114 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=114 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=114 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=114 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=114 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=114 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=114 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 174 t=23626 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 175 t=23638 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=115 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=115 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=115 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=115 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=115 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=115 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=115 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=115 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=115 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=115 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 176 t=23726 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 177 t=23739 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=116 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=116 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=116 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=116 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=116 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=116 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=116 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=116 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=116 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=116 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 178 t=23840 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 179 t=23860 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=117 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=117 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=117 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=117 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=117 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=117 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=117 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=117 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=117 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=117 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 180 t=24146 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 181 t=24207 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=118 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=118 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=118 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=118 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=118 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=118 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=118 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=118 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=118 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=118 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 182 t=24373 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 183 t=24384 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=119 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=119 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=119 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=119 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=119 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=119 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=119 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=119 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=119 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=119 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 184 t=24481 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 185 t=24515 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=120 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=120 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=120 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=120 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=120 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=120 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=120 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=120 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=120 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=120 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 186 t=25149 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 187 t=25166 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=121 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=121 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=121 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=121 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=121 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=121 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=121 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=121 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=121 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=121 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 188 t=25263 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 189 t=25275 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=122 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=122 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=122 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=122 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=122 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=122 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=122 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=122 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=122 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=122 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 190 t=25364 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 191 t=25378 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=123 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=123 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=123 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=123 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=123 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=123 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=123 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=123 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=123 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=123 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 192 t=25653 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 193 t=25682 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=124 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=124 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=124 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=124 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=124 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=124 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=124 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=124 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=124 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=124 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 194 t=25766 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 195 t=25776 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=125 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=125 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=125 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=125 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=125 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=125 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=125 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=125 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=125 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=125 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 196 t=25998 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 197 t=26029 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=126 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=126 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=126 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=126 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=126 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=126 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=126 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=126 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=126 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=126 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 198 t=26276 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 199 t=26291 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=127 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=127 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=127 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=127 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=127 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=127 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=127 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=127 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=127 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=127 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 200 t=26373 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 201 t=26383 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=128 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=128 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=128 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=128 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=128 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=128 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=128 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=128 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=128 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=128 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 202 t=26486 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 203 t=26498 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=129 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=129 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=129 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=129 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=129 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=129 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=129 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=129 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=129 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=129 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 204 t=27201 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 205 t=27215 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=130 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=130 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=130 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=130 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=130 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=130 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=130 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=130 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=130 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=130 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 206 t=27306 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 207 t=27316 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=131 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=131 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=131 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=131 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=131 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=131 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=131 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=131 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=131 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=131 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 208 t=27428 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 209 t=27441 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=132 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=132 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=132 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=132 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=132 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=132 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=132 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=132 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=132 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=132 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 210 t=27660 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 211 t=27674 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=133 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=133 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=133 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=133 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=133 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=133 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=133 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=133 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=133 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=133 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 212 t=27780 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 213 t=27796 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=134 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=134 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=134 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=134 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=134 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=134 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=134 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=134 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=134 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=134 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 214 t=27875 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 215 t=27884 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=135 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=135 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=135 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=135 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=135 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=135 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=135 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=135 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=135 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=135 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 216 t=28085 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 217 t=28095 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=136 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=136 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=136 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=136 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=136 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=136 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=136 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=136 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=136 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=136 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 218 t=28185 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 219 t=28194 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=137 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=137 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=137 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=137 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=137 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=137 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=137 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=137 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=137 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=137 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 220 t=28304 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 221 t=28317 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=138 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=138 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=138 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=138 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=138 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=138 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=138 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=138 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=138 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=138 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 222 t=28533 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 223 t=28544 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=139 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=139 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=139 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=139 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=139 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=139 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=139 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=139 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=139 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=139 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 224 t=28633 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 225 t=28643 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=140 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=140 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=140 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=140 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=140 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=140 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=140 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=140 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=140 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=140 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 226 t=28725 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 227 t=28736 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=141 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=141 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=141 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=141 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=141 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=141 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=141 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=141 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=141 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=141 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 228 t=28941 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 229 t=28951 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=142 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=142 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=142 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=142 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=142 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=142 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=142 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=142 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=142 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=142 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 230 t=29203 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 231 t=29213 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=143 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=143 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=143 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=143 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=143 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=143 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=143 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=143 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=143 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=143 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 232 t=29438 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 233 t=29456 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=144 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=144 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=144 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=144 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=144 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=144 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=144 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=144 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=144 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=144 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 234 t=29665 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 235 t=29674 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=145 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=145 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=145 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=145 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=145 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=145 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=145 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=145 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=145 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=145 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 236 t=29755 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 237 t=29764 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=146 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=146 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=146 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=146 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=146 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=146 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=146 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=146 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=146 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=146 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 238 t=29855 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 239 t=29866 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=147 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=147 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=147 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=147 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=147 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=147 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=147 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=147 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=147 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=147 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 240 t=30064 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 241 t=30074 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=148 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=148 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=148 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=148 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=148 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=148 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=148 actor=2 limb=2 subCel=252 drawX=45 drawY=-22 w=16 h=7
+HDDBG SEL: F=148 actor=2 limb=2 subCel=252 displayCel=1
+HDDBG LIMB: F=148 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=148 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=148 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=148 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 242 t=30154 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 243 t=30164 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=149 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=149 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=149 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=149 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=149 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=149 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=149 actor=2 limb=2 subCel=253 drawX=45 drawY=-22 w=16 h=7
+HDDBG SEL: F=149 actor=2 limb=2 subCel=253 displayCel=1
+HDDBG LIMB: F=149 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=149 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=149 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=149 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 244 t=30245 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 245 t=30255 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=150 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=150 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=150 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=150 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=150 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=150 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=150 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=150 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=150 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=150 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 246 t=30514 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 247 t=30527 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=151 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=151 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=151 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=151 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=151 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=151 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=151 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=151 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=151 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=151 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 248 t=30621 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 249 t=30643 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=152 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=152 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=152 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=152 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=152 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=152 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=152 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=152 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=152 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=152 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 250 t=30749 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 251 t=30759 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=153 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=153 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=153 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=153 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=153 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=153 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=153 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=153 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=153 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=153 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 252 t=30965 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 253 t=30974 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=154 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=154 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=154 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=154 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=154 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=154 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=154 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=154 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=154 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=154 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 254 t=31062 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 255 t=31072 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=155 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=155 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=155 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=155 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=155 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=155 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=155 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=155 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=155 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=155 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 256 t=31162 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 257 t=31172 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=156 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=156 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=156 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=156 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=156 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=156 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=156 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=156 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=156 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=156 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 258 t=31378 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 259 t=31388 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=157 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=157 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=157 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=157 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=157 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=157 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=157 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=157 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=157 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=157 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 260 t=31467 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 261 t=31477 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=158 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=158 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=158 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=158 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=158 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=158 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=158 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=158 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=158 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=158 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 262 t=31560 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 263 t=31569 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=159 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=159 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=159 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=159 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=159 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=159 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=159 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=159 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=159 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=159 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 264 t=31773 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 265 t=31784 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=160 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=160 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=160 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=160 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=160 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=160 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=160 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=160 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=160 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=160 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 266 t=31866 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 267 t=31876 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=161 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=161 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=161 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=161 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=161 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=161 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=161 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=161 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=161 actor=1 limb=1 subCel=413 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=161 actor=1 limb=1 subCel=413 displayCel=1
+WARNING: CURSORBLIT 268 t=31962 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 269 t=31988 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=162 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=162 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=162 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=162 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=162 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=162 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=162 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=162 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=162 actor=1 limb=1 subCel=363 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=162 actor=1 limb=1 subCel=363 displayCel=1
+WARNING: CURSORBLIT 270 t=32244 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 271 t=32254 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=163 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=163 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=163 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=163 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=163 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=163 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=163 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=163 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=163 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=163 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 272 t=32335 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 273 t=32345 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=164 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=164 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=164 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=164 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=164 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=164 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=164 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=164 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=164 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=164 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 274 t=32432 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 275 t=32452 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=165 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=165 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=165 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=165 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=165 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=165 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=165 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=165 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=165 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=165 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 276 t=32685 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 277 t=32699 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=166 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=166 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=166 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=166 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=166 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=166 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=166 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=166 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=166 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=166 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 278 t=32780 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 279 t=32789 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=167 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=167 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=167 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=167 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=167 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=167 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=167 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=167 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=167 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=167 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 280 t=32876 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 281 t=32893 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=168 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=168 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=168 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=168 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=168 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=168 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=168 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=168 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=168 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=168 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 282 t=33107 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 283 t=33120 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=169 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=169 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=169 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=169 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=169 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=169 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=169 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=169 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=169 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=169 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 284 t=33229 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 285 t=33239 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=170 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=170 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=170 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=170 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=170 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=170 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=170 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=170 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=170 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=170 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 286 t=33325 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 287 t=33336 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=171 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=171 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=171 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=171 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=171 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=171 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=171 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=171 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=171 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=171 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 288 t=33546 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 289 t=33556 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=172 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=172 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=172 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=172 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=172 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=172 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=172 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=172 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=172 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=172 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 290 t=33639 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 291 t=33655 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=173 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=173 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=173 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=173 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=173 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=173 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=173 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=173 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=173 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=173 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 292 t=33755 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 293 t=33767 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=174 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=174 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=174 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=174 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=174 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=174 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=174 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=174 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=174 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=174 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 294 t=33985 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 295 t=33995 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=175 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=175 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=175 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=175 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=175 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=175 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=175 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=175 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=175 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=175 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 296 t=34111 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 297 t=34121 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=176 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=176 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=176 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=176 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=176 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=176 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=176 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=176 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=176 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=176 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 298 t=34222 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 299 t=34240 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=177 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=177 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=177 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=177 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=177 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=177 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=177 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=177 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=177 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=177 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 300 t=34497 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 301 t=34514 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=178 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=178 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=178 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=178 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=178 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=178 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=178 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=178 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=178 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=178 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 302 t=34650 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 303 t=34659 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=179 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=179 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=179 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=179 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=179 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=179 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=179 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=179 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=179 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=179 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 304 t=35015 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 305 t=35034 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=180 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=180 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=180 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=180 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=180 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=180 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=180 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=180 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=180 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=180 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 306 t=35750 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 307 t=35760 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=181 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=181 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=181 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=181 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=181 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=181 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=181 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=181 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=181 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=181 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 308 t=35955 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 309 t=35965 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=182 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=182 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=182 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=182 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=182 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=182 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=182 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=182 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=182 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=182 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 310 t=36063 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 311 t=36073 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=183 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=183 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=183 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=183 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=183 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=183 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=183 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=183 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=183 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=183 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 312 t=36281 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 313 t=36294 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=184 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=184 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=184 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=184 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=184 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=184 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=184 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=184 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=184 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=184 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 314 t=36375 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 315 t=36385 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=185 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=185 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=185 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=185 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=185 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=185 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=185 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=185 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=185 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=185 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 316 t=36465 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 317 t=36475 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=186 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=186 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=186 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=186 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=186 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=186 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=186 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=186 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=186 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=186 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 318 t=36799 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 319 t=36833 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=187 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=187 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=187 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=187 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=187 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=187 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=187 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=187 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=187 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=187 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 320 t=37035 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 321 t=37061 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=188 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=188 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=188 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=188 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=188 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=188 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=188 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=188 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=188 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=188 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 322 t=37395 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 323 t=37411 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=189 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=189 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=189 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=189 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=189 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=189 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=189 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=189 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=189 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=189 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 324 t=37734 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 325 t=37748 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=190 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=190 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=190 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=190 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=190 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=190 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=190 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=190 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=190 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=190 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 326 t=37835 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 327 t=37847 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=191 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=191 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=191 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=191 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=191 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=191 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=191 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=191 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=191 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=191 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 328 t=37954 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 329 t=37966 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=192 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=192 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=192 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=192 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=192 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=192 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=192 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=192 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=192 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=192 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 330 t=38261 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 331 t=38278 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=193 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=193 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=193 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=193 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=193 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=193 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=193 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=193 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=193 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=193 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 332 t=38357 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 333 t=38378 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=194 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=194 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=194 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=194 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=194 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=194 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=194 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=194 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=194 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=194 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 334 t=38474 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 335 t=38487 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=195 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=195 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=195 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=195 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=195 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=195 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=195 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=195 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=195 actor=1 limb=1 subCel=413 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=195 actor=1 limb=1 subCel=413 displayCel=1
+WARNING: CURSORBLIT 336 t=38764 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 337 t=38776 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=196 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=196 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=196 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=196 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=196 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=196 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=196 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=196 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=196 actor=1 limb=1 subCel=363 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=196 actor=1 limb=1 subCel=363 displayCel=1
+WARNING: CURSORBLIT 338 t=39108 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 339 t=39119 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=197 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=197 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=197 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=197 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=197 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=197 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=197 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=197 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=197 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=197 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 340 t=39219 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 341 t=39229 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=198 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=198 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=198 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=198 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=198 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=198 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=198 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=198 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=198 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=198 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 342 t=39503 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 343 t=39513 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=199 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=199 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=199 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=199 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=199 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=199 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=199 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=199 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=199 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=199 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 344 t=39616 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 345 t=39628 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=200 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=200 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=200 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=200 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=200 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=200 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=200 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=200 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=200 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=200 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 346 t=39746 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 347 t=39762 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=201 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=201 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=201 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=201 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=201 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=201 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=201 actor=2 limb=2 subCel=252 drawX=45 drawY=-22 w=16 h=7
+HDDBG SEL: F=201 actor=2 limb=2 subCel=252 displayCel=1
+HDDBG LIMB: F=201 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=201 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=201 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=201 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 348 t=40048 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 349 t=40061 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=202 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=202 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=202 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=202 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=202 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=202 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=202 actor=2 limb=2 subCel=253 drawX=45 drawY=-22 w=16 h=7
+HDDBG SEL: F=202 actor=2 limb=2 subCel=253 displayCel=1
+HDDBG LIMB: F=202 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=202 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=202 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=202 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 350 t=40168 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 351 t=40183 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=203 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=203 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=203 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=203 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=203 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=203 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=203 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=203 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=203 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=203 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 352 t=40289 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 353 t=40308 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=204 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=204 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=204 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=204 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=204 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=204 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=204 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=204 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=204 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=204 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 354 t=40596 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 355 t=40606 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=205 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=205 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=205 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=205 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=205 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=205 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=205 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=205 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=205 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=205 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 356 t=40756 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 357 t=40777 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=206 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=206 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=206 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=206 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=206 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=206 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=206 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=206 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=206 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=206 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 358 t=40873 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 359 t=40883 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=207 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=207 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=207 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=207 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=207 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=207 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=207 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=207 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=207 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=207 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 360 t=41110 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 361 t=41142 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=208 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=208 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=208 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=208 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=208 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=208 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=208 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=208 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=208 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=208 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 362 t=41234 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 363 t=41265 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=209 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=209 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=209 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=209 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=209 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=209 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=209 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=209 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=209 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=209 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 364 t=41415 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 365 t=41434 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=210 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=210 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=210 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=210 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=210 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=210 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=210 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=210 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=210 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=210 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 366 t=41870 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 367 t=41880 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=211 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=211 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=211 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=211 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=211 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=211 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=211 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=211 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=211 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=211 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 368 t=41965 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 369 t=41976 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=212 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=212 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=212 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=212 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=212 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=212 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=212 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=212 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=212 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=212 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 370 t=42071 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 371 t=42082 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=213 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=213 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=213 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=213 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=213 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=213 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=213 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=213 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=213 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=213 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 372 t=42354 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 373 t=42385 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=214 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=214 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=214 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=214 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=214 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=214 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=214 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=214 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=214 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=214 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 374 t=42466 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 375 t=42475 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=215 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=215 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=215 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=215 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=215 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=215 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=215 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=215 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=215 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=215 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 376 t=42576 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 377 t=42587 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=216 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=216 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=216 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=216 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=216 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=216 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=216 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=216 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=216 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=216 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 378 t=42799 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 379 t=42810 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=217 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=217 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=217 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=217 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=217 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=217 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=217 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=217 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=217 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=217 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 380 t=42895 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 381 t=42905 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=218 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=218 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=218 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=218 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=218 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=218 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=218 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=218 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=218 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=218 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 382 t=42992 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 383 t=43001 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=219 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=219 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=219 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=219 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=219 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=219 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=219 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=219 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=219 actor=1 limb=1 subCel=413 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=219 actor=1 limb=1 subCel=413 displayCel=1
+WARNING: CURSORBLIT 384 t=43273 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 385 t=43283 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=220 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=220 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=220 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=220 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=220 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=220 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=220 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=220 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=220 actor=1 limb=1 subCel=363 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=220 actor=1 limb=1 subCel=363 displayCel=1
+WARNING: CURSORBLIT 386 t=43376 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 387 t=43386 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=221 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=221 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=221 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=221 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=221 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=221 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=221 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=221 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=221 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=221 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 388 t=43479 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 389 t=43495 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=222 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=222 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=222 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=222 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=222 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=222 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=222 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=222 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=222 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=222 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 390 t=43718 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 391 t=43728 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=223 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=223 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=223 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=223 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=223 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=223 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=223 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=223 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=223 actor=1 limb=1 subCel=413 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=223 actor=1 limb=1 subCel=413 displayCel=1
+WARNING: CURSORBLIT 392 t=43811 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 393 t=43821 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=224 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=224 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=224 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=224 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=224 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=224 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=224 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=224 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=224 actor=1 limb=1 subCel=363 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=224 actor=1 limb=1 subCel=363 displayCel=1
+WARNING: CURSORBLIT 394 t=43919 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 395 t=43932 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=225 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=225 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=225 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=225 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=225 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=225 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=225 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=225 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=225 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=225 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 396 t=44157 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 397 t=44170 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=226 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=226 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=226 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=226 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=226 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=226 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=226 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=226 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=226 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=226 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 398 t=44256 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 399 t=44267 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=227 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=227 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=227 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=227 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=227 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=227 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=227 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=227 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=227 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=227 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 400 t=44349 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 401 t=44366 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=228 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=228 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=228 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=228 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=228 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=228 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=228 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=228 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=228 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=228 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 402 t=44605 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 403 t=44617 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=229 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=229 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=229 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=229 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=229 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=229 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=229 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=229 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=229 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=229 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 404 t=44729 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 405 t=44739 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=230 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=230 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=230 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=230 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=230 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=230 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=230 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=230 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=230 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=230 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 406 t=44846 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 407 t=44855 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=231 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=231 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=231 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=231 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=231 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=231 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=231 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=231 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=231 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=231 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 408 t=45196 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 409 t=45211 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=232 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=232 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=232 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=232 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=232 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=232 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=232 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=232 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=232 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=232 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 410 t=45471 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 411 t=45501 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=233 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=233 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=233 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=233 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=233 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=233 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=233 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=233 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=233 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=233 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 412 t=45784 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 413 t=45808 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=234 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=234 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=234 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=234 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=234 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=234 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=234 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=234 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=234 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=234 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 414 t=46610 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 415 t=46620 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=235 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=235 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=235 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=235 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=235 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=235 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=235 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=235 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=235 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=235 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 416 t=46716 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 417 t=46735 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=236 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=236 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=236 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=236 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=236 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=236 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=236 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=236 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=236 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=236 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 418 t=46921 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 419 t=46942 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=237 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=237 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=237 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=237 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=237 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=237 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=237 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=237 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=237 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=237 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 420 t=47215 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 421 t=47230 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=238 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=238 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=238 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=238 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=238 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=238 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=238 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=238 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=238 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=238 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 422 t=47362 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 423 t=47383 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=239 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=239 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=239 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=239 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=239 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=239 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=239 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=239 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=239 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=239 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 424 t=47508 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 425 t=47519 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=240 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=240 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=240 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=240 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=240 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=240 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=240 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=240 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=240 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=240 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 426 t=48020 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 427 t=48032 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=241 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=241 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=241 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=241 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=241 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=241 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=241 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=241 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=241 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=241 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 428 t=48156 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 429 t=48172 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=242 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=242 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=242 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=242 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=242 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=242 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=242 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=242 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=242 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=242 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 430 t=48494 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 431 t=48512 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=243 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=243 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=243 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=243 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=243 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=243 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=243 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=243 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=243 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=243 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 432 t=48740 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 433 t=48750 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=244 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=244 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=244 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=244 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=244 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=244 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=244 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=244 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=244 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=244 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 434 t=48964 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 435 t=48986 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=245 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=245 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=245 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=245 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=245 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=245 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=245 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=245 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=245 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=245 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 436 t=49238 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 437 t=49255 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=246 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=246 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=246 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=246 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=246 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=246 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=246 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=246 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=246 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=246 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 438 t=49659 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 439 t=49685 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=247 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=247 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=247 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=247 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=247 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=247 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=247 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=247 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=247 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=247 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 440 t=49848 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 441 t=49878 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=248 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=248 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=248 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=248 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=248 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=248 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=248 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=248 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=248 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=248 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 442 t=50021 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 443 t=50030 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=249 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=249 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=249 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=249 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=249 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=249 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=249 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=249 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=249 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=249 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 444 t=50253 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 445 t=50261 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=250 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=250 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=250 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=250 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=250 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=250 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=250 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=250 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=250 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=250 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 446 t=50378 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 447 t=50386 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=251 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=251 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=251 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=251 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=251 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=251 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=251 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=251 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=251 actor=1 limb=1 subCel=413 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=251 actor=1 limb=1 subCel=413 displayCel=1
+WARNING: CURSORBLIT 448 t=50494 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 449 t=50503 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=252 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=252 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=252 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=252 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=252 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=252 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=252 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=252 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=252 actor=1 limb=1 subCel=363 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=252 actor=1 limb=1 subCel=363 displayCel=1
+WARNING: CURSORBLIT 450 t=50737 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 451 t=50747 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=253 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=253 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=253 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=253 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=253 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=253 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=253 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=253 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=253 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=253 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 452 t=50966 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 453 t=50992 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=254 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=254 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=254 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=254 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=254 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=254 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=254 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=254 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=254 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=254 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 454 t=51079 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 455 t=51089 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=255 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=255 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=255 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=255 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=255 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=255 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=255 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=255 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=255 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=255 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 456 t=51454 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 457 t=51463 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=256 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=256 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=256 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=256 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=256 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=256 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=256 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=256 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=256 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=256 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 458 t=51615 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 459 t=51624 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=257 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=257 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=257 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=257 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=257 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=257 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=257 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=257 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=257 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=257 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 460 t=51720 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 461 t=51727 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=258 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=258 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=258 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=258 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=258 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=258 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=258 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=258 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=258 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=258 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 462 t=51949 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 463 t=51958 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=259 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=259 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=259 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=259 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=259 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=259 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=259 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=259 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=259 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=259 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 464 t=52048 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 465 t=52057 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=260 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=260 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=260 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=260 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=260 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=260 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=260 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=260 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=260 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=260 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 466 t=52424 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 467 t=52503 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=261 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=261 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=261 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=261 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=261 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=261 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=261 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=261 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=261 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=261 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 468 t=52994 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 469 t=53009 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=262 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=262 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=262 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=262 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=262 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=262 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=262 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=262 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=262 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=262 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 470 t=53090 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 471 t=53128 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=263 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=263 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=263 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=263 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=263 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=263 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=263 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=263 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=263 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=263 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 472 t=53216 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 473 t=53225 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=264 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=264 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=264 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=264 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=264 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=264 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=264 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=264 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=264 actor=1 limb=1 subCel=58 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=264 actor=1 limb=1 subCel=58 displayCel=1
+WARNING: CURSORBLIT 474 t=53567 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 475 t=53577 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=265 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=265 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=265 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=265 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=265 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=265 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=265 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=265 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=265 actor=1 limb=1 subCel=413 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=265 actor=1 limb=1 subCel=413 displayCel=1
+WARNING: CURSORBLIT 476 t=53661 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 477 t=53671 w=1 h=1 hash=4b95f515!
+HDDBG LIMB: F=266 actor=2 limb=0 subCel=15 drawX=-1 drawY=-239 w=320 h=479
+HDDBG SEL: F=266 actor=2 limb=0 subCel=15 displayCel=1
+HDDBG LIMB: F=266 actor=2 limb=1 subCel=4 drawX=14 drawY=-57 w=71 h=85
+HDDBG SEL: F=266 actor=2 limb=1 subCel=4 displayCel=1
+HDDBG LIMB: F=266 actor=2 limb=1 subCel=60 drawX=14 drawY=-57 w=57 h=43
+HDDBG SEL: F=266 actor=2 limb=1 subCel=60 displayCel=1
+HDDBG LIMB: F=266 actor=1 limb=0 subCel=8 drawX=-43 drawY=-195 w=82 h=212
+HDDBG SEL: F=266 actor=1 limb=0 subCel=8 displayCel=1
+HDDBG LIMB: F=266 actor=1 limb=1 subCel=363 drawX=-27 drawY=-257 w=43 h=64
+HDDBG SEL: F=266 actor=1 limb=1 subCel=363 displayCel=1
+WARNING: CURSORBLIT 478 t=53775 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 479 t=53784 w=1 h=1 hash=4b95f515!
