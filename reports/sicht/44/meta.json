@@ -2,7 +2,7 @@
  "issue": 44,
  "title": "The pirate in the restaurant isn't entirely in HD",
  "room": 16,
- "stand": "2026-12-05, Lane B: der gruene Balken ist jetzt im Melder-Spielstand (Slot 13, Raum 16) gemessen - 0 gruene Pixel im 8-Bit-Bild, 560 in der HD-Ebene, Ursache Alpha 255 in der Textur von Objekt 441. Das Sichtpaar aus Raum 16 (boot-param, ohne Savegame) zeigt den niedrig aufgeloesten Piraten; den Balken zeigt das Zusatzpaar aus dem geladenen Spielstand. | 07.12.: Kandidat fuer den Piraten (Kostuem 0089 Cel 2) gebaut und in der Datei nachgezaehlt; Sichtpaar unveraendert, zusaetzlich das Kandidatenbild unten.",
+ "stand": "2026-12-05, Lane B: der gruene Balken ist jetzt im Melder-Spielstand (Slot 13, Raum 16) gemessen - 0 gruene Pixel im 8-Bit-Bild, 560 in der HD-Ebene, Ursache Alpha 255 in der Textur von Objekt 441. Das Sichtpaar aus Raum 16 (boot-param, ohne Savegame) zeigt den niedrig aufgeloesten Piraten; den Balken zeigt das Zusatzpaar aus dem geladenen Spielstand. | 07.12.: Kandidat fuer den Piraten (Kostuem 0089 Cel 2) gebaut und in der Datei nachgezaehlt; Sichtpaar unveraendert, zusaetzlich das Kandidatenbild unten. | 08.12. Fix 44c gemergt (76b8baa2): der HD-Pfad zeichnet jetzt alle sichtbaren Sub-Cels eines Glieds (Cel 4 Kopf/Bart plus Cel 60 Hut). Neues Sichtpaar 44c aus einem Lauf mit dem gemergten Build, Melder-Spielstand Slot 13, Raum 16.",
  "findings": [
   "Pirat: Actor 10, Kostuem 0089, Cel 2, HD-Position (1988,1020), Surface 404x480 (hd_state_room16_aktoren.log, Zeile 3). Datei hd/costumes/LFLF_0016_AKOS_0089_aframe_2.png existiert, 404x480, 134458 Byte - selbst geprueft.",
   "Die Zahl 40,1 % (Anteil Pixel, die hoechstens 2 RGB-Stufen von der 8-Bit-Referenz abweichen) stammt aus messung_pirat.csv. Ich habe Datei, Groesse und Logzeile nachgeprueft, die Pixelmessung selbst nicht neu gerechnet (kein 8-Bit-Cel-Decoder in diesem Lauf). Das Sichtbild bestaetigt den Befund qualitativ: Kopf und Hut des sitzenden Piraten sind deutlich grober als die Umgebung, die Gesichtsflaeche ist fast strukturlos.",
@@ -21,7 +21,13 @@
   "07.12. Kandidat Pirat: Quelle ist AKOS 0089, Cel 2 aus Raum 16 (LFLF_0016), 101x120 Pixel, mit dem nutcracker-Parser aus COMI.LA0 gelesen (kein Engine-Dump). Probe gegen die Produktionsdatei: Index-0-Maske und Produktions-Alpha >= 128 stimmen auf 101x120 vollstaendig ueberein (IoU 1,000).",
   "07.12. Kandidat selbst nachgezaehlt: 404x480, Alpha bitgleich zur 4x-NEAREST-Quellmaske, nur die Werte 0 und 255 (Produktion: 163 Alphawerte). Deckende Pixel 122272 (= 7642 x 16), Produktion 117556.",
   "07.12. RGB-Unterschied auf deckenden Pixeln: Kandidat gegen Produktion 1,83; Kandidat gegen die 4x-NEAREST-Quelle 7,58; Produktion gegen die Quelle 8,35. Blockuniformitaet 6456 von 12120 (53,3 %), Produktion 5112 (42,2 %); eine reine NEAREST-Datei waere 100 %.",
-  "07.12. Das Produktionspack hd/ ist unberuehrt, der Kandidat liegt nur unter reports/konform/issue44p/candidate/ und ist nicht im Spiel verbaut. Ein In-Game-A/B gibt es nicht."
+  "07.12. Das Produktionspack hd/ ist unberuehrt, der Kandidat liegt nur unter reports/konform/issue44p/candidate/ und ist nicht im Spiel verbaut. Ein In-Game-A/B gibt es nicht.",
+  "08.12. Ursache Bart: ab F=57 (nach 'load 13', Raum 16) zeichnet die 8-Bit-Ebene fuer Aktor 2, Kostuem 0087, Glied 1 zwei Cels in dieser Reihenfolge: Cel 4 (Kopf/Bart), danach Cel 60 (Hut). Der HD-Pfad hatte pro Glied nur einen Cel-Platz und behielt den letzten, Cel 4 fehlte.",
+  "08.12. Fix (Merge 76b8baa2): Actor speichert alle sichtbaren Sub-Cels je Glied (actor.h), drawLimb traegt jeden gezeichneten Sub-Cel ein (akos.cpp), die HD-Eintragsschleife legt fuer jeden einen Eintrag an (gfx.cpp). Bedingt ausgeblendete Cels werden nicht eingetragen.",
+  "08.12. Messung selbst nachgezaehlt aus den Rohdumps (HD_TINT_8BIT, 70 Shots F=58..265 konstant): Cel-4-Rechteck 4272 auf 23 Magenta-Pixel (17,70 auf 0,095 Prozent), unterer Bartbereich 4150 auf 15 (30,44 auf 0,110 Prozent). Gesamtmagenta im Bild 13551 auf 9302, die Differenz 4249 entspricht genau 4272 minus 23.",
+  "08.12. Sichtpaar 44c: eigener Lauf mit dem gemergten Build, Melder-Spielstand Slot 13, Raum 16, Frame F=181 (Shot 60). 8bit 640x480, HD 1280x960 aus demselben Frame, Korrelation 0,974. Kein Magenta-Tint in diesem Lauf, die Bilder sind spielbar.",
+  "08.12. Trace im Sichtlauf: F=58 zeigt fuer Glied 1 beide Sub-Cels (Cel 4 und Cel 60) an derselben Draw-Position, also die HD-Komposition des ganzen Kopfes. hd/ und Produktionspack unveraendert, kein Asset getauscht.",
+  "08.12. Grenze: ein Spielstand, ein Raum. Kostueme mit mehr als 8 Sub-Cels je Glied sind nicht abgedeckt; der Lauf zeigt keine anderen Figuren mit mehrfachen Sub-Cels."
  ],
  "questions": [
   {
@@ -39,6 +45,14 @@
     "b) Kandidat verwerfen, auf eine echte Handzeichnung warten.",
     "c) Kandidat als Variante archivieren, Issue ruhen lassen."
    ]
+  },
+  {
+   "text": "Der Bart des Restaurant-Piraten wird jetzt aus HD gezeichnet statt als hochskalierter 8-Bit-Rest (Magenta-Anteil im Cel-4-Rechteck 17,70 auf 0,095 Prozent). Was siehst du im Build bei geladenem Spielstand?",
+   "options": [
+    "a) Durchgehend HD: Bart, Gesicht und Hut sind scharf, auch direkt nach dem Laden.",
+    "b) Nur der Bart ist besser, Hut oder andere Teile der Figur bleiben niedrig aufgeloest.",
+    "c) Unveraendert: der Bart ist weiter pixelig oder der Fehler ist woanders."
+   ]
   }
  ],
  "paare": [
@@ -55,6 +69,18 @@
   {
    "caption": "Kandidat 07.12.: oben Produktion, unten RealESRGAN anime_6B (2x NEAREST auf Kopf und Bart)",
    "hd": "kandidat_vergleich.png"
+  },
+  {
+   "caption": "44c: Restaurant-Pirat Raum 16, Melder-Spielstand Slot 13, F=181 (ganzes Bild)",
+   "8bit": "44c_8bit.png",
+   "hd": "44c_hd.png",
+   "diff": "44c_diff.png"
+  },
+  {
+   "caption": "44c: Zoom auf Kopf, Bart und Hut, 2x aus demselben Frame",
+   "8bit": "44c_zoom_8bit.png",
+   "hd": "44c_zoom_hd.png",
+   "diff": "44c_zoom_diff.png"
   }
  ]
 }
