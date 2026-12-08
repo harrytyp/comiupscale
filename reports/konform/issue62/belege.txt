@@ -1,0 +1,61 @@
+Issue 62 – Belege (Auszuege, volle Logs in before_final2/ und after_final4/)
+
+--- trace62b: Klick auf Yes wird vom Prompt angenommen (Instrumentierung, vor Fix) ---
+WARNING: ISSUE62: showMainMenu enter room=9 hdCursor=105!
+WARNING: ISSUE62: queryQuit enter v=8 room=9 confirm=1 origGUI=1 quitFromScript=0 hdCursor=105 hdScale=4!
+WARNING: ISSUE62: prompt loop ks=0 ascii=0 left=1 right=0 mouse=(220,255) ctrl0=(160,240)-(280,270)!
+WARNING: ISSUE62: prompt decision ctrlId=0 left=1 ascii=0 yesFirst=0!
+WARNING: ISSUE62: after decision shouldQuit=1 quitByGUI=1 rtl=0!
+
+--- probe_move: reine Mausbewegung aktualisiert _mouse im Prompt ---
+WARNING: ISSUE62: showMainMenu enter room=9 hdCursor=105!
+WARNING: ISSUE62: queryQuit enter v=8 room=9 confirm=1 origGUI=1 quitFromScript=0 hdCursor=105 hdScale=4!
+WARNING: ISSUE62: prompt loop ks=122 ascii=122 left=0 right=0 mouse=(400,300) ctrl0=(160,240)-(280,270)!
+WARNING: ISSUE62: prompt decision ctrlId=-1 left=0 ascii=122 yesFirst=0!
+WARNING: ISSUE62: after decision shouldQuit=0 quitByGUI=0 rtl=0!
+WARNING: ISSUE62: queryQuit enter v=8 room=9 confirm=1 origGUI=1 quitFromScript=0 hdCursor=105 hdScale=4!
+WARNING: ISSUE62: prompt loop ks=0 ascii=0 left=0 right=0 mouse=(400,300) ctrl0=(160,240)-(280,270)!
+WARNING: ISSUE62: prompt decision ctrlId=-1 left=0 ascii=0 yesFirst=0!
+WARNING: ISSUE62: after decision shouldQuit=1 quitByGUI=0 rtl=0!
+
+--- before_final2 markers ---
+1796760930.274196034 MENU
+MENU_LAST=WARNING: CURSORBLIT 345 t=14959 w=20 h=20 hash=df25d63f!
+1796760934.144301704 QUIT
+QUIT_LAST=WARNING: CURSORBLIT 469 t=16568 w=1 h=1 hash=4b95f515!
+1796760936.235149490 MOVED
+MOVED_LAST=WARNING: CURSORBLIT 470 t=19362 w=1 h=1 hash=4b95f515!
+EXITED=1 RC=139
+
+--- before_final2 CURSORBLIT um den Prompt ---
+WARNING: CURSORBLIT 466 t=16233 w=20 h=20 hash=df25d63f!
+WARNING: CURSORBLIT 467 t=16244 w=20 h=20 hash=df25d63f!
+WARNING: CURSORBLIT 468 t=16332 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 469 t=16568 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 470 t=19362 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 471 t=21461 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 472 t=21578 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 473 t=21587 w=80 h=56 hash=d44230a2!
+
+--- after_final4 markers ---
+1796760892.004390975 MENU
+MENU_LAST=WARNING: CURSORBLIT 356 t=14802 w=20 h=20 hash=df25d63f!
+1796760895.716874610 QUIT
+QUIT_LAST=WARNING: CURSORBLIT 721 t=18520 w=20 h=20 hash=df25d63f!
+1796760897.915558811 MOVED
+MOVED_LAST=WARNING: CURSORBLIT 950 t=20720 w=20 h=20 hash=df25d63f!
+EXITED=1 RC=139
+
+--- after_final4 CURSORBLIT um den Prompt ---
+WARNING: CURSORBLIT 1013 t=21360 w=20 h=20 hash=df25d63f!
+WARNING: CURSORBLIT 1014 t=21370 w=20 h=20 hash=df25d63f!
+WARNING: CURSORBLIT 1015 t=21379 w=20 h=20 hash=df25d63f!
+WARNING: CURSORBLIT 1016 t=21389 w=20 h=20 hash=df25d63f!
+WARNING: CURSORBLIT 1017 t=21398 w=20 h=20 hash=df25d63f!
+WARNING: CURSORBLIT 1018 t=21408 w=20 h=20 hash=df25d63f!
+WARNING: CURSORBLIT 1019 t=21486 w=20 h=20 hash=df25d63f!
+WARNING: CURSORBLIT 1020 t=21496 w=80 h=56 hash=d44230a2!
+
+--- after_final4 letzter Klick ---
+F=86 MOUSE LCLICK pos=(262,283)
+F=88 MOUSE LCLICK pos=(220,255)

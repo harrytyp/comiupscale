@@ -903,8 +903,14 @@ void ScummEngine_v7::queryQuit(bool returnToLauncher) {
 			byte *curGrabbedCursor;
 			int curCursorWidth, curCursorHeight, curCursorHotspotX, curCursorHotspotY, curCursorState;
 
+			// Issue 62: Waehrend der Ja/Nein-Rueckfrage laeuft kein HD-Komposit, das den
+			// Cursor zeichnet. Ein aktives HD-Cursorobjekt blankt in updateCursor() sonst
+			// den Backend-Cursor auf 1x1, und der Benutzer sieht keinen Cursor mehr.
+			int oldHdCursorObject = _hdCursorObject;
+
 			_messageBannerActive = true;
 			_comiQuitMenuIsOpen = true;
+			_hdCursorObject = 0;
 
 			int oldScreenTop = _screenTop;
 			if (isSmushActive())
@@ -1093,6 +1099,7 @@ void ScummEngine_v7::queryQuit(bool returnToLauncher) {
 			// Restore the old cursor state...
 			_cursor.state = oldCursorState;
 			CursorMan.showMouse(_cursor.state > 0);
+			_hdCursorObject = oldHdCursorObject;
 
 			_comiQuitMenuIsOpen = false;
 			_messageBannerActive = false;
@@ -2435,6 +2442,11 @@ void ScummEngine::restoreCursorPostMenu() {
 }
 
 void ScummEngine::showMainMenu() {
+	// Issue 62: Das Original-Menue zeichnet sich selbst und laeuft ohne HD-Komposit.
+	// Ein aktives HD-Cursorobjekt blankt in updateCursor() den Backend-Cursor auf 1x1,
+	// dadurch ist im Menue und in der Quit-Rueckfrage kein Cursor zu sehen.
+	int oldHdCursorObject = _hdCursorObject;
+	_hdCursorObject = 0;
 	char saveScreenTitle[512];
 	int args[NUM_SCRIPT_LOCAL];
 	bool leftMsClicked = false, rightMsClicked = false;
@@ -2698,6 +2710,8 @@ void ScummEngine::showMainMenu() {
 	}
 
 	_savegameThumbnail.free();
+
+	_hdCursorObject = oldHdCursorObject;
 
 	// Resume the engine
 	pt.clear();
