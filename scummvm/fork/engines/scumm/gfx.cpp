@@ -3234,6 +3234,17 @@ int step2_fgPixels = 0;
 					         od.obj_nr, whereIsObject(od.obj_nr), _currentRoom);
 				continue;
 			}
+			// Dasselbe fuer Objekte mit eigener Ebene (FLOBJ, fl_object_index != 0): die liefen
+			// an der Pruefung oben vorbei. Im Schatzraum (12) ist der Ring so ein Objekt, er wurde
+			// nach dem Aufnehmen weiter als HD-Textur gezeichnet, obwohl er im Inventar liegt
+			// (Issue #16). Nur der Fall "liegt im Inventar" wird verworfen, damit FLOBJs, die aus
+			// anderen Gruenden nicht WIO_ROOM sind, unveraendert bleiben.
+			if (od.fl_object_index != 0 && whereIsObject(od.obj_nr) == WIO_INVENTORY) {
+				step25_skipped++;
+				if (getenv("HD_TRACE_DRAW"))
+					hdPrintf("SKIP flobj obj=%d grund=im_inventar room=%d", od.obj_nr, _currentRoom);
+				continue;
+			}
 
 			int objRoom = _currentRoom;
 			int objState = getState(od.obj_nr);
