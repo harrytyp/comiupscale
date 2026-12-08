@@ -1,0 +1,36 @@
+== 1. Raum der Issue-Screenshots (grau, 320x240, Korrelation) ==
+s60_1.png -> bg_0029 0.8565, 0029_voodoo-e 0.8565, 0064_portrait 0.3802
+s60_2.png -> bg_0013 0.8671, 0013_plndrmap 0.8671, bg_0023 0.4531
+s60_1 gegen run_switch h00000(room30) / h00033(room29): -0.1758 / 0.8487
+
+== 2. Raumwechsel-Frames in run_switch (r_i gegen r_(i-1), nativ 640x480) ==
+  idx=33 frame=00033 frame=68 arm=0 t=340 r_i-r_(i-1) mae=65.49 corr=-0.1243
+  idx=70 frame=00070 frame=142 arm=0 t=710 r_i-r_(i-1) mae=65.70 corr=-0.1077
+
+== 3. native HD-vs-8-Bit-Abweichung je Frame (r auf 1280x960 skaliert) ==
+  max_mae=6.5839, Plateau (>=99,5%): idx 33..69, n=37
+  idx= 33 mae=6.5757 corr=0.9706 pct>25=18.72
+  idx= 46 mae=6.5839 corr=0.9706 pct>25=18.75
+  idx= 64 mae=6.5839 corr=0.9706 pct>25=18.75
+  idx= 70 mae=6.3897 corr=0.9706 pct>25=20.18
+  room30 idx0-32 mae=5.83..5.85 ; room29 idx33-69 mae=6.57..6.58 ; room30 idx70+ mae=6.38..6.39
+
+== 4. Differenzcluster h00033/r00033 (Summe RGB > 60) ==
+  flaeche=1280x960 mittlere_summe=19.73 pct>25=18.72
+  area=  8453 spiel(155,179)-(210,292) max=720
+  area=  3702 spiel(64,40)-(131,98) max=714
+  area=  1818 spiel(389,7)-(530,58) max=336
+  area=  1059 spiel(324,108)-(357,152) max=478
+  area=   652 spiel(319,16)-(339,60) max=292
+  area=   462 spiel(100,293)-(130,322) max=171
+
+== 5. tatsaechlich dargestelltes Fenster (display/frames, 640x480, 30 fps) ==
+  frames=301
+  groesste Bildsprunge: f0168.png->f0169.png 75.15, f0072.png->f0073.png 72.74
+  f0060 mean=54.48
+  f0062 mean=66.90
+  f0072 mean=66.90
+  f0073 mean=98.46
+  f0163 mean=101.95
+  f0169 mean=59.31
+  f0062 vs f0060(pre): corr=+0.7235 mae=13.46 ; vs f0080(post): corr=-0.0319 mae=72.80
