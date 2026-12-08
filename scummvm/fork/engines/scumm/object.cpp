@@ -1887,6 +1887,15 @@ void ScummEngine_v6::drawBlastObject(BlastObject *eo) {
 	if (!ptr)
 		error("BlastObject object %d image not found", eo->number);
 
+	// Spur fuer #44: Blast-Objekte (BOMP) werden gezeichnet, tauchen aber in keiner
+	// 8BITDRAW-Zeile auf. Ohne diese Zeile ist nicht belegbar, welches Objekt eine
+	// Stelle im Bild malt. Nur mit HD_TRACE_DRAW.
+	if (getenv("HD_TRACE_DRAW"))
+		hdPrintf("BLAST obj=%d img=%d x=%d y=%d w=%d h=%d where=%d",
+			eo->number, eo->image, eo->rect.left, eo->rect.top,
+			eo->rect.right - eo->rect.left, eo->rect.bottom - eo->rect.top,
+			whereIsObject(eo->number));
+
 	const byte *img = getObjectImage(ptr, eo->image);
 	if (_game.version == 8) {
 		assert(img);
