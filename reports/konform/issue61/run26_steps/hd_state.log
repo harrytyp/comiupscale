@@ -1,0 +1,1356 @@
+FRAMESTATE t=3993 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=0 hdperf: lade hintergrund room=0 ms=89 w=2560 h=1920 cache=kalt
+F=0 INVOPEN runScript n=1 global=1 numGlobal=2000 room=0 frame=0
+F=0 INVOPEN startScript script=4 flags=0 arg0=0 arg1=0 curslot=1 room=0 frame=0
+F=0 INVOPEN runScript n=4 global=1 numGlobal=2000 room=0 frame=0
+F=0 INVOPEN WRITE var=57 old=0 new=0 script=1 room=0 frame=0
+F=0 INVOPEN startScript script=9 flags=1 arg0=0 arg1=0 curslot=1 room=0 frame=0
+F=0 INVOPEN runScript n=9 global=1 numGlobal=2000 room=0 frame=0
+F=0 INVOPEN startScript script=86 flags=0 arg0=0 arg1=0 curslot=1 room=0 frame=0
+F=0 INVOPEN runScript n=86 global=1 numGlobal=2000 room=0 frame=0
+F=0 INVOPEN startScript script=41 flags=1 arg0=0 arg1=0 curslot=1 room=0 frame=0
+F=0 INVOPEN runScript n=41 global=1 numGlobal=2000 room=0 frame=0
+F=0 INVOPEN startScript script=39 flags=1 arg0=0 arg1=0 curslot=1 room=0 frame=0
+F=0 INVOPEN runScript n=39 global=1 numGlobal=2000 room=0 frame=0
+F=0 INVOPEN runScript n=12 global=1 numGlobal=2000 room=0 frame=0
+F=0 INVOPEN runScript n=24 global=1 numGlobal=2000 room=0 frame=0
+F=0 CURSOR_SET img=257 room=3 idx=1 mouse=(104,56)
+F=0 CURSOR_ITEM obj=257 room=3 img=1 pos=(104,56)
+F=0 CURSOR_SET img=257 room=3 idx=1 mouse=(104,56)
+F=0 CURSOR_ITEM obj=257 room=3 img=1 pos=(104,56)
+F=0 INVOPEN startScript script=45 flags=0 arg0=0 arg1=0 curslot=5 room=0 frame=0
+F=0 INVOPEN runScript n=45 global=1 numGlobal=2000 room=0 frame=0
+F=0 INVOPEN OP slot=6 off=8 op=01 o6_pushWord room=0 frame=0
+F=0 INVOPEN OP slot=6 off=13 op=6d o6_writeWordVar room=0 frame=0
+F=0 INVOPEN WRITE var=2147483656 new=0 script=45 room=0 frame=0 bit=1
+F=0 INVOPEN OP slot=6 off=18 op=02 o6_pushWordVar room=0 frame=0
+F=0 INVOPEN READ var=2147483657 val=0 room=0 frame=0
+F=0 INVOPEN OP slot=6 off=23 op=65 o6_ifNot room=0 frame=0
+F=0 INVOPEN OP slot=6 off=59 op=ad o8_cameraOps room=0 frame=0
+F=0 INVOPEN OP slot=6 off=61 op=01 o6_pushWord room=0 frame=0
+F=0 INVOPEN OP slot=6 off=66 op=6d o6_writeWordVar room=0 frame=0
+F=0 INVOPEN WRITE var=312 old=1 new=1 script=45 room=0 frame=0
+F=0 INVOPEN OP slot=6 off=71 op=7b o6_stopObjectCode room=0 frame=0
+F=0 INVOPEN startScript script=28 flags=1 arg0=0 arg1=0 curslot=1 room=0 frame=0
+F=0 INVOPEN runScript n=28 global=1 numGlobal=2000 room=0 frame=0
+F=0 INVOPEN startScript script=111 flags=1 arg0=0 arg1=0 curslot=1 room=0 frame=0
+F=0 INVOPEN runScript n=111 global=1 numGlobal=2000 room=0 frame=0
+F=0 INVOPEN runScript n=20 global=1 numGlobal=2000 room=0 frame=0
+F=0 INVOPEN startScript script=24 flags=0 arg0=0 arg1=0 curslot=7 room=0 frame=0
+F=0 INVOPEN runScript n=24 global=1 numGlobal=2000 room=0 frame=0
+F=0 INVOPEN startScript script=22 flags=2 arg0=0 arg1=97 curslot=7 room=0 frame=0
+F=0 INVOPEN runScript n=22 global=1 numGlobal=2000 room=0 frame=0
+F=0 INVOPEN startScript script=21 flags=3 arg0=1 arg1=0 curslot=7 room=0 frame=0
+F=0 INVOPEN runScript n=21 global=1 numGlobal=2000 room=0 frame=0
+F=0 INVOPEN startScript script=25 flags=0 arg0=0 arg1=0 curslot=8 room=0 frame=0
+F=0 INVOPEN runScript n=25 global=1 numGlobal=2000 room=0 frame=0
+F=0 INVOPEN runScript n=12 global=1 numGlobal=2000 room=0 frame=0
+F=0 INVOPEN runScript n=24 global=1 numGlobal=2000 room=0 frame=0
+F=0 CURSOR_SET img=257 room=3 idx=1 mouse=(104,56)
+F=0 CURSOR_ITEM obj=257 room=3 img=1 pos=(104,56)
+F=0 INVOPEN startScript script=45 flags=0 arg0=0 arg1=0 curslot=7 room=0 frame=0
+F=0 INVOPEN runScript n=45 global=1 numGlobal=2000 room=0 frame=0
+F=0 INVOPEN OP slot=8 off=8 op=01 o6_pushWord room=0 frame=0
+F=0 INVOPEN OP slot=8 off=13 op=6d o6_writeWordVar room=0 frame=0
+F=0 INVOPEN WRITE var=2147483656 new=0 script=45 room=0 frame=0 bit=1
+F=0 INVOPEN OP slot=8 off=18 op=02 o6_pushWordVar room=0 frame=0
+F=0 INVOPEN READ var=2147483657 val=0 room=0 frame=0
+F=0 INVOPEN OP slot=8 off=23 op=65 o6_ifNot room=0 frame=0
+F=0 INVOPEN OP slot=8 off=59 op=ad o8_cameraOps room=0 frame=0
+F=0 INVOPEN OP slot=8 off=61 op=01 o6_pushWord room=0 frame=0
+F=0 INVOPEN OP slot=8 off=66 op=6d o6_writeWordVar room=0 frame=0
+F=0 INVOPEN WRITE var=312 old=1 new=1 script=45 room=0 frame=0
+F=0 INVOPEN OP slot=8 off=71 op=7b o6_stopObjectCode room=0 frame=0
+F=0 INVOPEN runScript n=10 global=1 numGlobal=2000 room=87 frame=0
+F=0 INVOPEN startScript script=18 flags=0 arg0=0 arg1=0 curslot=7 room=87 frame=0
+F=0 INVOPEN runScript n=18 global=1 numGlobal=2000 room=87 frame=0
+F=0 INVOPEN startScript script=4 flags=0 arg0=0 arg1=0 curslot=7 room=87 frame=0
+F=0 INVOPEN runScript n=4 global=1 numGlobal=2000 room=87 frame=0
+F=0 INVOPEN startScript script=2000 flags=0 arg0=0 arg1=0 curslot=7 room=87 frame=0
+F=0 INVOPEN runScript n=2000 global=0 numGlobal=2000 room=87 frame=0
+F=0 INVOPEN startScript script=2002 flags=0 arg0=0 arg1=0 curslot=7 room=87 frame=0
+F=0 INVOPEN runScript n=2002 global=0 numGlobal=2000 room=87 frame=0
+F=0 INVOPEN startScript script=2006 flags=1 arg0=0 arg1=0 curslot=8 room=87 frame=0
+F=0 INVOPEN runScript n=2006 global=0 numGlobal=2000 room=87 frame=0
+F=0 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=0 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=0 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=0 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=0 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=0 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=0 INVOPEN startScript script=2007 flags=1 arg0=0 arg1=0 curslot=8 room=87 frame=0
+F=0 INVOPEN runScript n=2007 global=0 numGlobal=2000 room=87 frame=0
+F=0 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=0 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)
+F=0 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=0 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)
+F=0 INVOPEN startScript script=2001 flags=0 arg0=0 arg1=0 curslot=7 room=87 frame=0
+F=0 INVOPEN runScript n=2001 global=0 numGlobal=2000 room=87 frame=0
+F=0 INVKEY call i=0 var=0 room=87
+F=0 INVOPEN startScript script=2003 flags=0 arg0=0 arg1=0 curslot=7 room=87 frame=0
+F=0 INVOPEN runScript n=2003 global=0 numGlobal=2000 room=87 frame=0
+F=0 INVOPEN runScript n=11 global=1 numGlobal=2000 room=87 frame=0
+F=0 INVOPEN runScript n=19 global=1 numGlobal=2000 room=87 frame=0
+F=0 INVOPEN startScript script=65 flags=1 arg0=0 arg1=0 curslot=7 room=87 frame=0
+F=0 INVOPEN runScript n=65 global=1 numGlobal=2000 room=87 frame=0
+F=0 INVOPEN startScript script=29 flags=0 arg0=0 arg1=0 curslot=7 room=87 frame=0
+F=0 INVOPEN runScript n=29 global=1 numGlobal=2000 room=87 frame=0
+F=0 hdperf: lade hintergrund room=87 ms=137 w=2560 h=1920 cache=kalt
+F=0 INVKEY exec entry mks=0 userPut=1 room=87 ver=8
+F=0 INVKEY exec skip reason=userPutOrMks userPut=1 mks=0 room=87
+F=0 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=0 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)
+F=0 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=0 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=0 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=0 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=0 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=0 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=0 room=87 hdRoom=87 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=0 hdgeom: scale=4 camX=0 camY=0 bg=2560x1920 room=640x480 comp=2560x1920 xstart=0 vs=640x480 pitch=648
+F=0 hdperf: lade objekt obj=1367 room=87 state=0 ms=633 w=2560 h=1920 call=intern cache=kalt
+F=0 hdperf: lade objekt obj=1366 room=87 state=0 ms=1286 w=1440 h=256 call=intern cache=kalt
+F=0 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=0 step2 invArea: fg=197600/2867200 (6.9%) hdRoom=87 curRoom=87 cleanValid=1 verbDraw=0
+F=0 ROOM CHANGE: entering room 87, 200 objects:
+F=0 ROOM OBJ: oi=10 obj=1367 fl=0 state=1 pos=(0,0) sz=(640x480) name=foreign-placard-object
+F=0 ROOM OBJ: oi=9 obj=1366 fl=0 state=0 pos=(112,88) sz=(360x64) name=easyhard-choice-object
+F=0 ROOM OBJ: oi=8 obj=1365 fl=0 state=0 pos=(64,72) sz=(512x80) name=
+F=0 ROOM OBJ: oi=7 obj=1364 fl=0 state=0 pos=(64,176) sz=(512x96) name=
+F=0 ROOM OBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) name=dialog-increment-icon
+F=0 ROOM OBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) name=dialog-decrement-icon
+F=0 ROOM OBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) name=system-cursor-icon
+F=0 ROOM OBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) name=inventory-bg-object
+F=0 ROOM OBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) name=increment-inventory-arrow
+F=0 ROOM OBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) name=decrement-inventory-arrow
+F=0 JEV EGO: actor=1 x=0 y=0 room=87
+F=0 JEV INV: count=0 objs=
+F=0 hdperf: lade objekt obj=257 room=3 state=0 ms=24 w=320 h=224 call=intern cache=kalt
+F=0 WAITCURSOR an frame=0 room=87 t=7336 sz=320x224
+F=0 PREWARM: room 87 — 2 objects, 0 costume frames cached
+F=0 WAITCURSOR aus frame=0 room=87 t=7913 bleibt=0
+F=0 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=87
+F=0 hdperf: lade objekt obj=189 room=3 state=0 ms=8 w=128 h=128 call=render-raumobj cache=kalt
+F=0 CULL obj=189 fl=6 visible=0 invActive=0
+F=0 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=87
+F=0 hdperf: lade objekt obj=188 room=3 state=0 ms=2 w=128 h=160 call=render-raumobj cache=kalt
+F=0 CULL obj=188 fl=5 visible=0 invActive=0
+F=0 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=87
+F=0 hdperf: lade objekt obj=105 room=3 state=0 ms=9 w=320 h=224 call=render-raumobj cache=kalt
+F=0 CULL obj=105 fl=4 visible=0 invActive=0
+F=0 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=87
+F=0 hdperf: lade objekt obj=114 room=3 state=0 ms=407 w=2560 h=1888 call=render-raumobj cache=kalt
+F=0 INVBOARD obj114 vis=14784 sw=640 sh=472 need=75520 invActive=0 invOpen=0 room=87 userPut=1 frame=0
+F=0 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=87
+F=0 hdperf: lade objekt obj=115 room=3 state=0 ms=8 w=320 h=160 call=render-raumobj cache=kalt
+F=0 CULL obj=115 fl=2 visible=0 invActive=0
+F=0 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=87
+F=0 hdperf: lade objekt obj=116 room=3 state=0 ms=3 w=320 h=160 call=render-raumobj cache=kalt
+F=0 CULL obj=116 fl=1 visible=0 invActive=0
+F=0 step2.5 objects: loaded=0 skipped=0 culled=6 randdeckend=0 randhalb=0
+F=0 INVBOARD blast obj114 idx=-1 count=0 room=87 frame=0
+F=0 step2.6 costumes: loaded=0 skipped=80 (noCostume=80 noCel=0 noHdCostume=0 loadFail=0) maskiert=0 saum=0 randdeckend=0 randhalb=0 px=0 rest8=0 schatten=0
+F=0 hdperf: kostuempfad je Eintrag laden=0 vorbereiten=0 punkte=0 rest8=0 us
+F=0 hdperf: kostuempfad 0 Eintraege, 0 Punkte, 0 Zeilen, rest8-Flaeche=0, gesamt 0 ms, dies Bild Treffer 0 Dekodes 0
+F=0 step2.6b ui-overlay: pixels=14453 (optimized: 8-bit scan) zeit 6 ms im Schnitt, max 6 ms (1 Bilder)
+F=0 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224) src=(0,0) dst=(280,124)
+F=0 hdperf: raumeintritt room=87 t0=3773 bg=140 ms davor=3411 ms vorladung=496 ms rest=1924 ms erstes_bild=5971 ms dekodes=0
+FRAMESTATE t=10622 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=1 INVKEY exec entry mks=0 userPut=1 room=87 ver=8
+F=1 INVKEY exec skip reason=userPutOrMks userPut=1 mks=0 room=87
+F=1 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=1 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)
+F=1 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=1 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=1 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=1 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=1 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=1 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=1 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=1 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=87
+F=1 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=87
+F=1 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=87
+F=1 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=87
+F=1 INVBOARD obj114 vis=14784 sw=640 sh=472 need=75520 invActive=0 invOpen=0 room=87 userPut=1 frame=1
+F=1 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=87
+F=1 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=87
+F=1 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224) src=(0,0) dst=(280,124)
+FRAMESTATE t=12515 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=2 INVKEY exec entry mks=0 userPut=1 room=87 ver=8
+F=2 INVKEY exec skip reason=userPutOrMks userPut=1 mks=0 room=87
+F=2 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=2 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)
+F=2 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=2 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=2 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=2 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=2 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=2 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=2 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=2 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=87
+F=2 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=87
+F=2 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=87
+F=2 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=87
+F=2 INVBOARD obj114 vis=14784 sw=640 sh=472 need=75520 invActive=0 invOpen=0 room=87 userPut=1 frame=2
+F=2 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=87
+F=2 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=87
+F=2 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224) src=(0,0) dst=(280,124)
+FRAMESTATE t=13938 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=3 INVKEY exec entry mks=0 userPut=1 room=87 ver=8
+F=3 INVKEY exec skip reason=userPutOrMks userPut=1 mks=0 room=87
+F=3 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=3 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)
+F=3 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=3 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=3 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=3 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=3 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=3 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=3 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=3 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=87
+F=3 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=87
+F=3 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=87
+F=3 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=87
+F=3 INVBOARD obj114 vis=14784 sw=640 sh=472 need=75520 invActive=0 invOpen=0 room=87 userPut=1 frame=3
+F=3 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=87
+F=3 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=87
+F=3 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224) src=(0,0) dst=(280,124)
+FRAMESTATE t=15967 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=4 INVKEY exec entry mks=0 userPut=1 room=87 ver=8
+F=4 INVKEY exec skip reason=userPutOrMks userPut=1 mks=0 room=87
+F=4 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=4 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)
+F=4 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=4 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=4 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=4 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=4 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=4 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=4 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=4 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=87
+F=4 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=87
+F=4 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=87
+F=4 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=87
+F=4 INVBOARD obj114 vis=14784 sw=640 sh=472 need=75520 invActive=0 invOpen=0 room=87 userPut=1 frame=4
+F=4 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=87
+F=4 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=87
+F=4 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224) src=(0,0) dst=(280,124)
+FRAMESTATE t=17454 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=5 INVKEY exec entry mks=0 userPut=1 room=87 ver=8
+F=5 INVKEY exec skip reason=userPutOrMks userPut=1 mks=0 room=87
+F=5 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=5 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)
+F=5 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=5 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=5 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=5 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=5 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=5 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=5 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=5 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=87
+F=5 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=87
+F=5 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=87
+F=5 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=87
+F=5 INVBOARD obj114 vis=14784 sw=640 sh=472 need=75520 invActive=0 invOpen=0 room=87 userPut=1 frame=5
+F=5 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=87
+F=5 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=87
+F=5 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224) src=(0,0) dst=(280,124)
+FRAMESTATE t=18961 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=6 INVKEY exec entry mks=0 userPut=1 room=87 ver=8
+F=6 INVKEY exec skip reason=userPutOrMks userPut=1 mks=0 room=87
+F=6 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=6 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)
+F=6 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=6 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=6 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=6 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=6 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=6 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=6 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=6 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=87
+F=6 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=87
+F=6 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=87
+F=6 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=87
+F=6 INVBOARD obj114 vis=14784 sw=640 sh=472 need=75520 invActive=0 invOpen=0 room=87 userPut=1 frame=6
+F=6 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=87
+F=6 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=87
+F=6 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224) src=(0,0) dst=(280,124)
+FRAMESTATE t=21103 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=7 INVKEY exec entry mks=0 userPut=1 room=87 ver=8
+F=7 INVKEY exec skip reason=userPutOrMks userPut=1 mks=0 room=87
+F=7 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=7 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)
+F=7 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=7 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=7 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=7 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=7 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=7 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=7 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=7 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=87
+F=7 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=87
+F=7 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=87
+F=7 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=87
+F=7 INVBOARD obj114 vis=14784 sw=640 sh=472 need=75520 invActive=0 invOpen=0 room=87 userPut=1 frame=7
+F=7 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=87
+F=7 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=87
+F=7 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224) src=(0,0) dst=(280,124)
+FRAMESTATE t=22843 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=8 INVKEY exec entry mks=0 userPut=1 room=87 ver=8
+F=8 INVKEY exec skip reason=userPutOrMks userPut=1 mks=0 room=87
+F=8 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=8 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)
+F=8 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=8 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=8 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=8 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=8 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=8 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=8 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=8 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=87
+F=8 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=87
+F=8 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=87
+F=8 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=87
+F=8 INVBOARD obj114 vis=14784 sw=640 sh=472 need=75520 invActive=0 invOpen=0 room=87 userPut=1 frame=8
+F=8 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=87
+F=8 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=87
+F=8 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224) src=(0,0) dst=(280,124)
+FRAMESTATE t=24486 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=9 INVKEY exec entry mks=0 userPut=1 room=87 ver=8
+F=9 INVKEY exec skip reason=userPutOrMks userPut=1 mks=0 room=87
+F=9 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=9 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)
+F=9 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=9 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=9 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=9 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=9 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=9 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=9 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=9 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=87
+F=9 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=87
+F=9 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=87
+F=9 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=87
+F=9 INVBOARD obj114 vis=14784 sw=640 sh=472 need=75520 invActive=0 invOpen=0 room=87 userPut=1 frame=9
+F=9 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=87
+F=9 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=87
+F=9 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224) src=(0,0) dst=(280,124)
+FRAMESTATE t=26456 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=10 INVKEY exec entry mks=0 userPut=1 room=87 ver=8
+F=10 INVKEY exec skip reason=userPutOrMks userPut=1 mks=0 room=87
+F=10 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=10 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)
+F=10 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=10 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=10 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=10 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=10 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=10 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=10 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=10 step2.5 FLOBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) room=87
+F=10 step2.5 FLOBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) room=87
+F=10 step2.5 FLOBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) room=87
+F=10 step2.5 FLOBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) room=87
+F=10 INVBOARD obj114 vis=14784 sw=640 sh=472 need=75520 invActive=0 invOpen=0 room=87 userPut=1 frame=10
+F=10 step2.5 FLOBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) room=87
+F=10 step2.5 FLOBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) room=87
+F=10 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224) src=(0,0) dst=(280,124)
+FRAMESTATE t=28195 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=11 INVKEY exec entry mks=0 userPut=1 room=87 ver=8
+F=11 INVKEY exec skip reason=userPutOrMks userPut=1 mks=0 room=87
+F=11 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=11 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)
+F=11 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=11 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=11 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=11 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=11 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=11 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=11 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=11 INVBOARD obj114 vis=14784 sw=640 sh=472 need=75520 invActive=0 invOpen=0 room=87 userPut=1 frame=11
+F=11 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224) src=(0,0) dst=(280,124)
+FRAMESTATE t=29630 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=12 INVKEY exec entry mks=0 userPut=1 room=87 ver=8
+F=12 INVKEY exec skip reason=userPutOrMks userPut=1 mks=0 room=87
+F=12 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=12 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)
+F=12 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=12 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=12 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=12 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=12 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=12 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=12 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=12 INVBOARD obj114 vis=14784 sw=640 sh=472 need=75520 invActive=0 invOpen=0 room=87 userPut=1 frame=12
+F=12 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224) src=(0,0) dst=(280,124)
+FRAMESTATE t=31802 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=13 INVKEY exec entry mks=0 userPut=1 room=87 ver=8
+F=13 INVKEY exec skip reason=userPutOrMks userPut=1 mks=0 room=87
+F=13 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=13 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)
+F=13 JEV SAY: x=370 y=110 color=19 flags=5 charset=1 The Curse of Monkey Island
+F=13 JEV SAY: x=370 y=135 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=13 JEV SAY: x=370 y=200 color=19 flags=5 charset=1 The Curse of Monkey Island:
+F=13 JEV SAY: x=370 y=225 color=19 flags=5 charset=1 Oberaffig
+F=13 JEV SAY: x=370 y=250 color=15 flags=5 charset=1 Geschichten von 1002 Seem nnern
+F=13 JEV SAY: x=370 y=275 color=15 flags=5 charset=1 (aber mit mehr R tseln)
+F=13 step2info: useClean=1 cleanValid=1 hdRoom=87 curRoom=87 xstart=0 vorlageAusschnitt=0 userPut=1
+F=13 INVBOARD obj114 vis=14784 sw=640 sh=472 need=75520 invActive=0 invOpen=0 room=87 userPut=1 frame=13
+F=13 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224) src=(0,0) dst=(280,124)
+FRAMESTATE t=33629 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=14 INVKEY exec entry mks=0 userPut=1 room=87 ver=8
+F=14 INVKEY exec skip reason=userPutOrMks userPut=1 mks=0 room=87
+F=14 hdperf: lade hintergrund room=26 ms=126 w=2560 h=1920 cache=kalt
+F=14 INVOPEN startScript script=56 flags=0 arg0=664 arg1=0 curslot=3 room=26 frame=14
+F=14 INVOPEN runScript n=56 global=1 numGlobal=2000 room=26 frame=14
+F=14 CURSOR_SET img=106 room=3 idx=1 mouse=(104,56)
+F=14 CURSOR_ITEM obj=106 room=3 img=1 pos=(104,56)
+F=14 INVOPEN startScript script=203 flags=1 arg0=0 arg1=0 curslot=8 room=26 frame=14
+F=14 INVOPEN runScript n=203 global=1 numGlobal=2000 room=26 frame=14
+F=14 hdperf: lade objekt obj=675 room=26 state=0 ms=10 w=608 h=480 call=intern cache=kalt
+F=14 hdperf: lade objekt obj=678 room=26 state=0 ms=0 w=96 h=160 call=intern cache=kalt
+F=14 hdperf: lade objekt obj=669 room=26 state=0 ms=1 w=96 h=160 call=intern cache=kalt
+F=14 step2info: useClean=1 cleanValid=1 hdRoom=26 curRoom=26 xstart=0 vorlageAusschnitt=0 userPut=1
+F=14 ROOM CHANGE: entering room 26, 200 objects:
+F=14 ROOM OBJ: oi=26 obj=165 fl=11 state=0 pos=(0,0) sz=(80x56) name=voodoo-pin-icon-object
+F=14 ROOM OBJ: oi=25 obj=124 fl=10 state=0 pos=(0,0) sz=(80x56) name=nickel-bag-icon-object
+F=14 ROOM OBJ: oi=24 obj=118 fl=9 state=0 pos=(0,0) sz=(80x56) name=skeleton-arm-icon-object
+F=14 ROOM OBJ: oi=23 obj=231 fl=8 state=0 pos=(0,0) sz=(80x56) name=pirate-literature-icon-object
+F=14 ROOM OBJ: oi=22 obj=120 fl=7 state=0 pos=(0,0) sz=(80x56) name=two-balloons-icon-object
+F=14 ROOM OBJ: oi=21 obj=675 fl=0 state=0 pos=(384,360) sz=(152x120) name=towels-animation-object
+F=14 ROOM OBJ: oi=20 obj=677 fl=0 state=0 pos=(368,136) sz=(88x88) name=
+F=14 ROOM OBJ: oi=19 obj=674 fl=0 state=0 pos=(368,136) sz=(88x88) name=
+F=14 ROOM OBJ: oi=18 obj=676 fl=0 state=0 pos=(296,176) sz=(72x48) name=
+F=14 ROOM OBJ: oi=17 obj=673 fl=0 state=0 pos=(296,176) sz=(72x48) name=
+F=14 ROOM OBJ: oi=16 obj=672 fl=0 state=0 pos=(216,0) sz=(208x72) name=
+F=14 ROOM OBJ: oi=15 obj=665 fl=0 state=0 pos=(520,0) sz=(120x232) name=
+F=14 ROOM OBJ: oi=14 obj=670 fl=0 state=0 pos=(320,136) sz=(72x96) name=
+F=14 ROOM OBJ: oi=13 obj=678 fl=0 state=1 pos=(272,184) sz=(24x40) name=untouchable-tanning-oil-object
+F=14 ROOM OBJ: oi=12 obj=669 fl=0 state=1 pos=(272,184) sz=(24x40) name=tanning-oil-object
+F=14 ROOM OBJ: oi=11 obj=664 fl=0 state=0 pos=(0,0) sz=(112x480) name=
+F=14 ROOM OBJ: oi=10 obj=667 fl=0 state=0 pos=(0,8) sz=(8x8) name=
+F=14 ROOM OBJ: oi=9 obj=666 fl=0 state=0 pos=(0,8) sz=(8x8) name=
+F=14 ROOM OBJ: oi=8 obj=671 fl=0 state=0 pos=(288,272) sz=(136x104) name=
+F=14 ROOM OBJ: oi=7 obj=668 fl=0 state=0 pos=(304,240) sz=(48x56) name=
+F=14 ROOM OBJ: oi=6 obj=189 fl=6 state=0 pos=(0,0) sz=(32x32) name=dialog-increment-icon
+F=14 ROOM OBJ: oi=5 obj=188 fl=5 state=0 pos=(0,0) sz=(32x40) name=dialog-decrement-icon
+F=14 ROOM OBJ: oi=4 obj=105 fl=4 state=0 pos=(0,0) sz=(80x56) name=system-cursor-icon
+F=14 ROOM OBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) name=inventory-bg-object
+F=14 ROOM OBJ: oi=2 obj=115 fl=2 state=0 pos=(0,0) sz=(80x40) name=increment-inventory-arrow
+F=14 ROOM OBJ: oi=1 obj=116 fl=1 state=0 pos=(0,0) sz=(80x40) name=decrement-inventory-arrow
+F=14 JEV EGO: actor=1 x=213 y=405 room=26
+F=14 JEV INV: count=5 objs=100,283,336,343,707
+F=14 JEV ACT: obj=668 name= pos=(304,240) sz=(48x56) verbs=6,7,8 where=1 untouch=0
+F=14 JEV ACT: obj=671 name= pos=(288,272) sz=(136x104) verbs=6 where=1 untouch=0
+F=14 JEV ACT: obj=666 name= pos=(0,8) sz=(8x8) verbs=5,6 where=1 untouch=1
+F=14 JEV ACT: obj=667 name= pos=(0,8) sz=(8x8) verbs=5,6 where=1 untouch=1
+F=14 JEV ACT: obj=664 name= pos=(0,0) sz=(112x480) verbs=9 where=1 untouch=0
+F=14 JEV ACT: obj=669 name=tanning-oil-object pos=(272,184) sz=(24x40) verbs=5,6,7,8 where=1 untouch=1
+F=14 JEV ACT: obj=678 name=untouchable-tanning-oil-object pos=(272,184) sz=(24x40) verbs=6,7,8 where=1 untouch=0
+F=14 JEV ACT: obj=670 name= pos=(320,136) sz=(72x96) verbs=6,8,11 where=1 untouch=0
+F=14 JEV ACT: obj=665 name= pos=(520,0) sz=(120x232) verbs=9,12 where=1 untouch=0
+F=14 JEV ACT: obj=672 name= pos=(216,0) sz=(208x72) verbs=6 where=1 untouch=0
+F=14 JEV ACT: obj=673 name= pos=(296,176) sz=(72x48) verbs=6,7,8 where=1 untouch=1
+F=14 JEV ACT: obj=676 name= pos=(296,176) sz=(72x48) verbs=6,7,8 where=1 untouch=0
+F=14 JEV ACT: obj=674 name= pos=(368,136) sz=(88x88) verbs=6,7,8 where=1 untouch=1
+F=14 JEV ACT: obj=677 name= pos=(368,136) sz=(88x88) verbs=6,7,8 where=1 untouch=0
+F=14 JEV ACT: obj=675 name=towels-animation-object pos=(384,360) sz=(152x120) verbs=6,7,11 where=1 untouch=0
+F=14 WAITCURSOR an frame=14 room=26 t=34336 sz=320x224
+F=14 hdperf: lade kostuem akos=2 frame=31 ms=11 w=0 h=0 call=prewarm-raum cache=kalt
+F=14 hdperf: lade kostuem akos=2 frame=52 ms=2 w=0 h=0 call=prewarm-raum cache=kalt
+F=14 hdperf: lade kostuem akos=154 frame=4 ms=2 w=0 h=0 call=prewarm-raum cache=kalt
+F=14 hdperf: lade kostuem akos=154 frame=9 ms=2 w=0 h=0 call=prewarm-raum cache=kalt
+F=14 hdperf: lade kostuem akos=154 frame=2 ms=1 w=0 h=0 call=prewarm-raum cache=kalt
+F=14 hdperf: lade kostuem akos=154 frame=3 ms=1 w=0 h=0 call=prewarm-raum cache=kalt
+F=14 PREWARM: room 26 — 0 objects, 115 costume frames cached
+F=14 WAITCURSOR aus frame=14 room=26 t=34752 bleibt=0
+F=14 hdperf: lade objekt obj=165 room=3 state=0 ms=2 w=320 h=224 call=render-raumobj cache=kalt
+F=14 hdperf: lade objekt obj=124 room=3 state=0 ms=59 w=320 h=224 call=render-raumobj cache=kalt
+F=14 hdperf: lade objekt obj=118 room=3 state=0 ms=7 w=320 h=224 call=render-raumobj cache=kalt
+F=14 hdperf: lade objekt obj=231 room=3 state=0 ms=9 w=320 h=224 call=render-raumobj cache=kalt
+F=14 hdperf: lade objekt obj=120 room=3 state=0 ms=7 w=320 h=224 call=render-raumobj cache=kalt
+F=14 CULL obj=120 fl=7 visible=0 invActive=0
+F=14 INVBOARD obj114 vis=13728 sw=640 sh=472 need=75520 invActive=0 invOpen=0 room=26 userPut=1 frame=14
+F=14 hdperf: lade objekt obj=106 room=3 state=0 ms=5 w=320 h=224 call=intern cache=kalt
+F=14 CURSOR_HD obj=106 mpos=(104,56) hotspot=(39,24) imgPos=(65,32) hdPos=(260,128) sz=(320x224) src=(0,0) dst=(260,128)
+F=14 hdperf: raumeintritt room=26 t0=33470 bg=127 ms davor=723 ms vorladung=400 ms rest=846 ms erstes_bild=2096 ms dekodes=6
+FRAMESTATE t=35674 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=15 INVKEY exec entry mks=0 userPut=1 room=26 ver=8
+F=15 INVKEY exec skip reason=userPutOrMks userPut=1 mks=0 room=26
+F=15 INVOPEN startScript script=56 flags=0 arg0=664 arg1=0 curslot=3 room=26 frame=15
+F=15 INVOPEN runScript n=56 global=1 numGlobal=2000 room=26 frame=15
+F=15 step2info: useClean=1 cleanValid=1 hdRoom=26 curRoom=26 xstart=0 vorlageAusschnitt=0 userPut=1
+F=15 INVBOARD obj114 vis=13728 sw=640 sh=472 need=75520 invActive=0 invOpen=0 room=26 userPut=1 frame=15
+F=15 CURSOR_HD obj=106 mpos=(104,56) hotspot=(39,24) imgPos=(65,32) hdPos=(260,128) sz=(320x224) src=(0,0) dst=(260,128)
+FRAMESTATE t=37739 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=16 INVKEY exec entry mks=0 userPut=1 room=26 ver=8
+F=16 INVKEY exec skip reason=userPutOrMks userPut=1 mks=0 room=26
+F=16 INVOPEN startScript script=56 flags=0 arg0=664 arg1=0 curslot=3 room=26 frame=16
+F=16 INVOPEN runScript n=56 global=1 numGlobal=2000 room=26 frame=16
+F=16 step2info: useClean=1 cleanValid=1 hdRoom=26 curRoom=26 xstart=0 vorlageAusschnitt=0 userPut=1
+F=16 INVBOARD obj114 vis=13728 sw=640 sh=472 need=75520 invActive=0 invOpen=0 room=26 userPut=1 frame=16
+F=16 CURSOR_HD obj=106 mpos=(104,56) hotspot=(39,24) imgPos=(65,32) hdPos=(260,128) sz=(320x224) src=(0,0) dst=(260,128)
+FRAMESTATE t=39300 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=17 INVKEY exec entry mks=0 userPut=1 room=26 ver=8
+F=17 INVKEY exec skip reason=userPutOrMks userPut=1 mks=0 room=26
+F=17 INVOPEN startScript script=56 flags=0 arg0=664 arg1=0 curslot=3 room=26 frame=17
+F=17 INVOPEN runScript n=56 global=1 numGlobal=2000 room=26 frame=17
+F=17 step2info: useClean=1 cleanValid=1 hdRoom=26 curRoom=26 xstart=0 vorlageAusschnitt=0 userPut=1
+F=17 INVBOARD obj114 vis=13728 sw=640 sh=472 need=75520 invActive=0 invOpen=0 room=26 userPut=1 frame=17
+F=17 CURSOR_HD obj=106 mpos=(104,56) hotspot=(39,24) imgPos=(65,32) hdPos=(260,128) sz=(320x224) src=(0,0) dst=(260,128)
+FRAMESTATE t=40945 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=18 INVKEY exec entry mks=0 userPut=1 room=26 ver=8
+F=18 INVKEY exec skip reason=userPutOrMks userPut=1 mks=0 room=26
+F=18 INVOPEN startScript script=56 flags=0 arg0=664 arg1=0 curslot=3 room=26 frame=18
+F=18 INVOPEN runScript n=56 global=1 numGlobal=2000 room=26 frame=18
+F=18 step2info: useClean=1 cleanValid=1 hdRoom=26 curRoom=26 xstart=0 vorlageAusschnitt=0 userPut=1
+F=18 INVBOARD obj114 vis=13728 sw=640 sh=472 need=75520 invActive=0 invOpen=0 room=26 userPut=1 frame=18
+F=18 CURSOR_HD obj=106 mpos=(104,56) hotspot=(39,24) imgPos=(65,32) hdPos=(260,128) sz=(320x224) src=(0,0) dst=(260,128)
+FRAMESTATE t=42980 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=19 JEV OBJSTATE: obj=116 name=decrement-inventory-arrow pos=(0,0) sz=(80x40) where=4 untouch=1
+F=19 JEV OBJSTATE: obj=115 name=increment-inventory-arrow pos=(0,0) sz=(80x40) where=4 untouch=1
+F=19 JEV OBJSTATE: obj=114 name=inventory-bg-object pos=(0,0) sz=(640x472) where=4 untouch=1
+F=19 JEV OBJSTATE: obj=105 name=system-cursor-icon pos=(0,0) sz=(80x56) where=4 untouch=1
+F=19 JEV OBJSTATE: obj=188 name=dialog-decrement-icon pos=(0,0) sz=(32x40) where=4 untouch=1
+F=19 JEV OBJSTATE: obj=189 name=dialog-increment-icon pos=(0,0) sz=(32x32) where=4 untouch=1
+F=19 JEV OBJSTATE: obj=668 name= pos=(304,240) sz=(48x56) where=1 untouch=0
+F=19 JEV OBJSTATE: obj=671 name= pos=(288,272) sz=(136x104) where=1 untouch=0
+F=19 JEV OBJSTATE: obj=666 name= pos=(0,8) sz=(8x8) where=1 untouch=1
+F=19 JEV OBJSTATE: obj=667 name= pos=(0,8) sz=(8x8) where=1 untouch=1
+F=19 JEV OBJSTATE: obj=664 name= pos=(0,0) sz=(112x480) where=1 untouch=0
+F=19 JEV OBJSTATE: obj=669 name=tanning-oil-object pos=(272,184) sz=(24x40) where=1 untouch=1
+F=19 JEV OBJSTATE: obj=678 name=untouchable-tanning-oil-object pos=(272,184) sz=(24x40) where=1 untouch=0
+F=19 JEV OBJSTATE: obj=670 name= pos=(320,136) sz=(72x96) where=1 untouch=0
+F=19 JEV OBJSTATE: obj=665 name= pos=(520,0) sz=(120x232) where=1 untouch=0
+F=19 JEV OBJSTATE: obj=672 name= pos=(216,0) sz=(208x72) where=1 untouch=0
+F=19 JEV OBJSTATE: obj=673 name= pos=(296,176) sz=(72x48) where=1 untouch=1
+F=19 JEV OBJSTATE: obj=676 name= pos=(296,176) sz=(72x48) where=1 untouch=0
+F=19 JEV OBJSTATE: obj=674 name= pos=(368,136) sz=(88x88) where=1 untouch=1
+F=19 JEV OBJSTATE: obj=677 name= pos=(368,136) sz=(88x88) where=1 untouch=0
+F=19 JEV OBJSTATE: obj=675 name=towels-animation-object pos=(384,360) sz=(152x120) where=1 untouch=0
+F=19 JEV OBJSTATE: obj=120 name=two-balloons-icon-object pos=(0,0) sz=(80x56) where=4 untouch=1
+F=19 JEV OBJSTATE: obj=231 name=pirate-literature-icon-object pos=(0,0) sz=(80x56) where=4 untouch=1
+F=19 JEV OBJSTATE: obj=118 name=skeleton-arm-icon-object pos=(0,0) sz=(80x56) where=4 untouch=1
+F=19 JEV OBJSTATE: obj=124 name=nickel-bag-icon-object pos=(0,0) sz=(80x56) where=4 untouch=1
+F=19 JEV OBJSTATE: obj=165 name=voodoo-pin-icon-object pos=(0,0) sz=(80x56) where=4 untouch=1
+F=19 JEV EGO: actor=1 x=213 y=405 room=26
+F=19 INVKEY exec entry mks=0 userPut=1 room=26 ver=8
+F=19 INVKEY exec skip reason=userPutOrMks userPut=1 mks=0 room=26
+F=19 INVOPEN startScript script=56 flags=0 arg0=664 arg1=0 curslot=3 room=26 frame=19
+F=19 INVOPEN runScript n=56 global=1 numGlobal=2000 room=26 frame=19
+F=19 step2info: useClean=1 cleanValid=1 hdRoom=26 curRoom=26 xstart=0 vorlageAusschnitt=0 userPut=1
+F=19 INVBOARD obj114 vis=13728 sw=640 sh=472 need=75520 invActive=0 invOpen=0 room=26 userPut=1 frame=19
+F=19 CURSOR_HD obj=106 mpos=(104,56) hotspot=(39,24) imgPos=(65,32) hdPos=(260,128) sz=(320x224) src=(0,0) dst=(260,128)
+FRAMESTATE t=44505 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=20 INVKEY exec entry mks=0 userPut=1 room=26 ver=8
+F=20 INVKEY exec skip reason=userPutOrMks userPut=1 mks=0 room=26
+F=20 INVOPEN startScript script=56 flags=0 arg0=664 arg1=0 curslot=3 room=26 frame=20
+F=20 INVOPEN runScript n=56 global=1 numGlobal=2000 room=26 frame=20
+F=20 step2info: useClean=1 cleanValid=1 hdRoom=26 curRoom=26 xstart=0 vorlageAusschnitt=0 userPut=1
+F=20 INVBOARD obj114 vis=13728 sw=640 sh=472 need=75520 invActive=0 invOpen=0 room=26 userPut=1 frame=20
+F=20 CURSOR_HD obj=106 mpos=(104,56) hotspot=(39,24) imgPos=(65,32) hdPos=(260,128) sz=(320x224) src=(0,0) dst=(260,128)
+FRAMESTATE t=46507 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=21 INVKEY exec entry mks=0 userPut=1 room=26 ver=8
+F=21 INVKEY exec skip reason=userPutOrMks userPut=1 mks=0 room=26
+F=21 INVOPEN startScript script=56 flags=0 arg0=664 arg1=0 curslot=3 room=26 frame=21
+F=21 INVOPEN runScript n=56 global=1 numGlobal=2000 room=26 frame=21
+F=21 step2info: useClean=1 cleanValid=1 hdRoom=26 curRoom=26 xstart=0 vorlageAusschnitt=0 userPut=1
+F=21 INVBOARD obj114 vis=13728 sw=640 sh=472 need=75520 invActive=0 invOpen=0 room=26 userPut=1 frame=21
+F=21 CURSOR_HD obj=106 mpos=(104,56) hotspot=(39,24) imgPos=(65,32) hdPos=(260,128) sz=(320x224) src=(0,0) dst=(260,128)
+FRAMESTATE t=48483 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=22 INVKEY key ascii=105 keycode=105 userPut=1 mks=0 room=26
+F=22 INVKEY keypost ascii=105 mks=105 userPut=1 room=26
+F=22 INVKEY exec entry mks=105 userPut=1 room=26 ver=8
+F=22 INVKEY input area=4 val=105 mode=1 script=32 room=26 path=key
+F=22 INVOPEN runScript n=32 global=1 numGlobal=2000 room=26 frame=22
+F=22 INVOPEN OP slot=4 off=8 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=113 val=343680 room=26 frame=22
+F=22 INVOPEN OP slot=4 off=13 op=6d o6_writeWordVar room=26 frame=22
+F=22 INVOPEN WRITE var=336 old=343550 new=343680 script=32 room=26 frame=22
+F=22 INVOPEN OP slot=4 off=18 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=2147484267 val=0 room=26 frame=22
+F=22 INVOPEN OP slot=4 off=23 op=65 o6_ifNot room=26 frame=22
+F=22 INVOPEN OP slot=4 off=332 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=2147483656 val=0 room=26 frame=22
+F=22 INVOPEN OP slot=4 off=337 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=1073741826 val=1 room=26 frame=22
+F=22 INVOPEN OP slot=4 off=342 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=4 off=347 op=08 o6_eq room=26 frame=22
+F=22 INVOPEN OP slot=4 off=348 op=12 o6_land room=26 frame=22
+F=22 INVOPEN OP slot=4 off=349 op=07 o6_not room=26 frame=22
+F=22 INVOPEN OP slot=4 off=350 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=1073741827 val=0 room=26 frame=22
+F=22 INVOPEN OP slot=4 off=355 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=4 off=360 op=09 o6_neq room=26 frame=22
+F=22 INVOPEN OP slot=4 off=361 op=12 o6_land room=26 frame=22
+F=22 INVOPEN OP slot=4 off=362 op=65 o6_ifNot room=26 frame=22
+F=22 INVOPEN OP slot=4 off=367 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=5 val=104 room=26 frame=22
+F=22 INVOPEN OP slot=4 off=372 op=6d o6_writeWordVar room=26 frame=22
+F=22 INVOPEN WRITE var=204 old=169 new=104 script=32 room=26 frame=22
+F=22 INVOPEN OP slot=4 off=377 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=6 val=56 room=26 frame=22
+F=22 INVOPEN OP slot=4 off=382 op=6d o6_writeWordVar room=26 frame=22
+F=22 INVOPEN WRITE var=205 old=137 new=56 script=32 room=26 frame=22
+F=22 INVOPEN OP slot=4 off=387 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=3 val=104 room=26 frame=22
+F=22 INVOPEN OP slot=4 off=392 op=6d o6_writeWordVar room=26 frame=22
+F=22 INVOPEN WRITE var=206 old=169 new=104 script=32 room=26 frame=22
+F=22 INVOPEN OP slot=4 off=397 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=4 val=56 room=26 frame=22
+F=22 INVOPEN OP slot=4 off=402 op=6d o6_writeWordVar room=26 frame=22
+F=22 INVOPEN WRITE var=207 old=137 new=56 script=32 room=26 frame=22
+F=22 INVOPEN OP slot=4 off=407 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=312 val=1 room=26 frame=22
+F=22 INVOPEN OP slot=4 off=412 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=4 off=417 op=09 o6_neq room=26 frame=22
+F=22 INVOPEN OP slot=4 off=418 op=65 o6_ifNot room=26 frame=22
+F=22 INVOPEN OP slot=4 off=423 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=206 val=104 room=26 frame=22
+F=22 INVOPEN OP slot=4 off=428 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=207 val=56 room=26 frame=22
+F=22 INVOPEN OP slot=4 off=433 op=db o6_getActorFromXY room=26 frame=22
+F=22 INVOPEN OP slot=4 off=434 op=6d o6_writeWordVar room=26 frame=22
+F=22 INVOPEN WRITE var=333 old=0 new=0 script=32 room=26 frame=22
+F=22 INVOPEN OP slot=4 off=439 op=66 o6_jump room=26 frame=22
+F=22 INVOPEN OP slot=4 off=454 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=333 val=0 room=26 frame=22
+F=22 INVOPEN OP slot=4 off=459 op=07 o6_not room=26 frame=22
+F=22 INVOPEN OP slot=4 off=460 op=65 o6_ifNot room=26 frame=22
+F=22 INVOPEN OP slot=4 off=465 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=312 val=1 room=26 frame=22
+F=22 INVOPEN OP slot=4 off=470 op=05 o6_dup room=26 frame=22
+F=22 INVOPEN OP slot=4 off=471 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=4 off=476 op=08 o6_eq room=26 frame=22
+F=22 INVOPEN OP slot=4 off=477 op=65 o6_ifNot room=26 frame=22
+F=22 INVOPEN OP slot=4 off=597 op=06 o6_pop room=26 frame=22
+F=22 INVOPEN OP slot=4 off=598 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=204 val=104 room=26 frame=22
+F=22 INVOPEN OP slot=4 off=603 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=205 val=56 room=26 frame=22
+F=22 INVOPEN OP slot=4 off=608 op=dc o6_findObject room=26 frame=22
+F=22 INVOPEN OP slot=4 off=609 op=6d o6_writeWordVar room=26 frame=22
+F=22 INVOPEN WRITE var=333 old=0 new=664 script=32 room=26 frame=22
+F=22 INVOPEN OP slot=4 off=614 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=1073741824 val=4 room=26 frame=22
+F=22 INVOPEN OP slot=4 off=619 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=4 off=624 op=08 o6_eq room=26 frame=22
+F=22 INVOPEN OP slot=4 off=625 op=65 o6_ifNot room=26 frame=22
+F=22 INVOPEN OP slot=4 off=630 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=4 off=635 op=6d o6_writeWordVar room=26 frame=22
+F=22 INVOPEN WRITE var=332 old=3 new=5 script=32 room=26 frame=22
+F=22 INVOPEN OP slot=4 off=640 op=66 o6_jump room=26 frame=22
+F=22 INVOPEN OP slot=4 off=939 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=332 val=5 room=26 frame=22
+F=22 INVOPEN OP slot=4 off=944 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=4 off=949 op=09 o6_neq room=26 frame=22
+F=22 INVOPEN OP slot=4 off=950 op=65 o6_ifNot room=26 frame=22
+F=22 INVOPEN OP slot=4 off=955 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=4 off=960 op=6d o6_writeWordVar room=26 frame=22
+F=22 INVOPEN WRITE var=2147483672 new=0 script=32 room=26 frame=22 bit=1
+F=22 INVOPEN OP slot=4 off=965 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=2147483660 val=0 room=26 frame=22
+F=22 INVOPEN OP slot=4 off=970 op=65 o6_ifNot room=26 frame=22
+F=22 INVOPEN OP slot=4 off=995 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=332 val=5 room=26 frame=22
+F=22 INVOPEN OP slot=4 off=1000 op=05 o6_dup room=26 frame=22
+F=22 INVOPEN OP slot=4 off=1001 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=4 off=1006 op=08 o6_eq room=26 frame=22
+F=22 INVOPEN OP slot=4 off=1007 op=65 o6_ifNot room=26 frame=22
+F=22 INVOPEN OP slot=4 off=1034 op=05 o6_dup room=26 frame=22
+F=22 INVOPEN OP slot=4 off=1035 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=4 off=1040 op=08 o6_eq room=26 frame=22
+F=22 INVOPEN OP slot=4 off=1041 op=65 o6_ifNot room=26 frame=22
+F=22 INVOPEN OP slot=4 off=1068 op=05 o6_dup room=26 frame=22
+F=22 INVOPEN OP slot=4 off=1069 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=4 off=1074 op=08 o6_eq room=26 frame=22
+F=22 INVOPEN OP slot=4 off=1075 op=65 o6_ifNot room=26 frame=22
+F=22 INVOPEN OP slot=4 off=1102 op=05 o6_dup room=26 frame=22
+F=22 INVOPEN OP slot=4 off=1103 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=4 off=1108 op=08 o6_eq room=26 frame=22
+F=22 INVOPEN OP slot=4 off=1109 op=65 o6_ifNot room=26 frame=22
+F=22 INVOPEN OP slot=4 off=1136 op=05 o6_dup room=26 frame=22
+F=22 INVOPEN OP slot=4 off=1137 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=4 off=1142 op=08 o6_eq room=26 frame=22
+F=22 INVOPEN OP slot=4 off=1143 op=65 o6_ifNot room=26 frame=22
+F=22 INVOPEN OP slot=4 off=1148 op=06 o6_pop room=26 frame=22
+F=22 INVOPEN OP slot=4 off=1149 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=4 off=1154 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=4 off=1159 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=1073741825 val=105 room=26 frame=22
+F=22 INVOPEN OP slot=4 off=1164 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=4 off=1169 op=79 o6_startScript room=26 frame=22
+F=22 INVOPEN startScript script=38 flags=0 arg0=105 arg1=0 curslot=4 room=26 frame=22
+F=22 INVOPEN runScript n=38 global=1 numGlobal=2000 room=26 frame=22
+F=22 INVOPEN OP slot=11 off=8 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=1073741824 val=105 room=26 frame=22
+F=22 INVOPEN OP slot=11 off=13 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=11 off=18 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=11 off=23 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=11 off=28 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=11 off=33 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=11 off=38 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=11 off=43 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=11 off=48 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=11 off=53 op=cd o6_isAnyOf room=26 frame=22
+F=22 INVOPEN OP slot=11 off=54 op=65 o6_ifNot room=26 frame=22
+F=22 INVOPEN OP slot=11 off=59 op=86 o6_stopSentence room=26 frame=22
+F=22 INVOPEN OP slot=11 off=60 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=11 off=65 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=11 off=70 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=11 off=75 op=79 o6_startScript room=26 frame=22
+F=22 INVOPEN startScript script=45 flags=1 arg0=0 arg1=0 curslot=11 room=26 frame=22
+F=22 INVOPEN runScript n=45 global=1 numGlobal=2000 room=26 frame=22
+F=22 INVOPEN OP slot=15 off=8 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=15 off=13 op=6d o6_writeWordVar room=26 frame=22
+F=22 INVOPEN WRITE var=2147483656 new=0 script=45 room=26 frame=22 bit=1
+F=22 INVOPEN OP slot=15 off=18 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=2147483657 val=0 room=26 frame=22
+F=22 INVOPEN OP slot=15 off=23 op=65 o6_ifNot room=26 frame=22
+F=22 INVOPEN OP slot=15 off=59 op=ad o8_cameraOps room=26 frame=22
+F=22 INVOPEN OP slot=15 off=61 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=15 off=66 op=6d o6_writeWordVar room=26 frame=22
+F=22 INVOPEN WRITE var=312 old=1 new=1 script=45 room=26 frame=22
+F=22 INVOPEN OP slot=15 off=71 op=7b o6_stopObjectCode room=26 frame=22
+F=22 INVOPEN OP slot=11 off=76 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=290 val=106 room=26 frame=22
+F=22 INVOPEN OP slot=11 off=81 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=11 off=86 op=09 o6_neq room=26 frame=22
+F=22 INVOPEN OP slot=11 off=87 op=65 o6_ifNot room=26 frame=22
+F=22 INVOPEN OP slot=11 off=92 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=291 val=106 room=26 frame=22
+F=22 INVOPEN OP slot=11 off=97 op=6d o6_writeWordVar room=26 frame=22
+F=22 INVOPEN WRITE var=292 old=105 new=106 script=38 room=26 frame=22
+F=22 INVOPEN OP slot=11 off=102 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=11 off=107 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=11 off=112 op=9c o8_cursorCommand room=26 frame=22
+F=22 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=22 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)
+F=22 INVOPEN OP slot=11 off=114 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=11 off=119 op=6d o6_writeWordVar room=26 frame=22
+F=22 INVOPEN WRITE var=290 old=106 new=105 script=38 room=26 frame=22
+F=22 INVOPEN OP slot=11 off=124 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=11 off=129 op=6d o6_writeWordVar room=26 frame=22
+F=22 INVOPEN WRITE var=291 old=106 new=105 script=38 room=26 frame=22
+F=22 INVOPEN OP slot=11 off=134 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=11 off=139 op=6d o6_writeWordVar room=26 frame=22
+F=22 INVOPEN WRITE var=2147483667 new=0 script=38 room=26 frame=22 bit=1
+F=22 INVOPEN OP slot=11 off=144 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=333 val=664 room=26 frame=22
+F=22 INVOPEN OP slot=11 off=149 op=6d o6_writeWordVar room=26 frame=22
+F=22 INVOPEN WRITE var=216 old=369 new=664 script=38 room=26 frame=22
+F=22 INVOPEN OP slot=11 off=154 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=1073741824 val=105 room=26 frame=22
+F=22 INVOPEN OP slot=11 off=159 op=05 o6_dup room=26 frame=22
+F=22 INVOPEN OP slot=11 off=160 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=11 off=165 op=08 o6_eq room=26 frame=22
+F=22 INVOPEN OP slot=11 off=166 op=65 o6_ifNot room=26 frame=22
+F=22 INVOPEN OP slot=11 off=236 op=05 o6_dup room=26 frame=22
+F=22 INVOPEN OP slot=11 off=237 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=11 off=242 op=08 o6_eq room=26 frame=22
+F=22 INVOPEN OP slot=11 off=243 op=65 o6_ifNot room=26 frame=22
+F=22 INVOPEN OP slot=11 off=248 op=06 o6_pop room=26 frame=22
+F=22 INVOPEN OP slot=11 off=249 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=31 val=26 room=26 frame=22
+F=22 INVOPEN OP slot=11 off=254 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=11 off=259 op=08 o6_eq room=26 frame=22
+F=22 INVOPEN OP slot=11 off=260 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=31 val=26 room=26 frame=22
+F=22 INVOPEN OP slot=11 off=265 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=11 off=270 op=08 o6_eq room=26 frame=22
+F=22 INVOPEN OP slot=11 off=271 op=13 o6_lor room=26 frame=22
+F=22 INVOPEN OP slot=11 off=272 op=65 o6_ifNot room=26 frame=22
+F=22 INVOPEN OP slot=11 off=282 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=312 val=1 room=26 frame=22
+F=22 INVOPEN OP slot=11 off=287 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=11 off=292 op=08 o6_eq room=26 frame=22
+F=22 INVOPEN OP slot=11 off=293 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=2147483656 val=0 room=26 frame=22
+F=22 INVOPEN OP slot=11 off=298 op=07 o6_not room=26 frame=22
+F=22 INVOPEN OP slot=11 off=299 op=12 o6_land room=26 frame=22
+F=22 INVOPEN OP slot=11 off=300 op=65 o6_ifNot room=26 frame=22
+F=22 INVOPEN OP slot=11 off=305 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=11 off=310 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=11 off=315 op=7a o6_startScriptQuick room=26 frame=22
+F=22 INVOPEN runScript n=46 global=1 numGlobal=2000 room=26 frame=22
+F=22 INVOPEN OP slot=15 off=8 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=126 val=1 room=26 frame=22
+F=22 INVOPEN OP slot=15 off=13 op=e0 o6_getInventoryCount room=26 frame=22
+F=22 INVOPEN OP slot=15 off=14 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=15 off=19 op=0a o6_gt room=26 frame=22
+F=22 INVOPEN OP slot=15 off=20 op=65 o6_ifNot room=26 frame=22
+F=22 INVOPEN OP slot=15 off=25 op=86 o6_stopSentence room=26 frame=22
+F=22 INVOPEN OP slot=15 off=26 op=ad o8_cameraOps room=26 frame=22
+F=22 INVOPEN OP slot=15 off=28 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=15 off=33 op=ac o8_actorOps room=26 frame=22
+F=22 INVOPEN OP slot=15 off=35 op=ac o8_actorOps room=26 frame=22
+F=22 INVOPEN OP slot=15 off=37 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=14 val=0 room=26 frame=22
+F=22 INVOPEN OP slot=15 off=42 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=126 val=1 room=26 frame=22
+F=22 INVOPEN OP slot=15 off=47 op=08 o6_eq room=26 frame=22
+F=22 INVOPEN OP slot=15 off=48 op=65 o6_ifNot room=26 frame=22
+F=22 INVOPEN OP slot=15 off=59 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=15 off=64 op=6d o6_writeWordVar room=26 frame=22
+F=22 INVOPEN WRITE var=312 old=1 new=3 script=46 room=26 frame=22
+F=22 INVOPEN OP slot=15 off=69 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=15 off=74 op=6d o6_writeWordVar room=26 frame=22
+F=22 INVOPEN WRITE var=2147483657 new=1 script=46 room=26 frame=22 bit=1
+F=22 INVOPEN OP slot=15 off=79 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=9 val=320 room=26 frame=22
+F=22 INVOPEN OP slot=15 off=84 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=15 off=89 op=0e o6_add room=26 frame=22
+F=22 INVOPEN OP slot=15 off=90 op=6d o6_writeWordVar room=26 frame=22
+F=22 INVOPEN WRITE var=321 old=320 new=320 script=46 room=26 frame=22
+F=22 INVOPEN OP slot=15 off=95 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=10 val=240 room=26 frame=22
+F=22 INVOPEN OP slot=15 off=100 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=15 off=105 op=0e o6_add room=26 frame=22
+F=22 INVOPEN OP slot=15 off=106 op=6d o6_writeWordVar room=26 frame=22
+F=22 INVOPEN WRITE var=322 old=220 new=220 script=46 room=26 frame=22
+F=22 INVOPEN OP slot=15 off=111 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=15 off=116 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=15 off=121 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=15 off=126 op=79 o6_startScript room=26 frame=22
+F=22 INVOPEN startScript script=50 flags=1 arg0=0 arg1=0 curslot=15 room=26 frame=22
+F=22 INVOPEN runScript n=50 global=1 numGlobal=2000 room=26 frame=22
+F=22 INVOPEN OP slot=21 off=8 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=21 off=13 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=5 val=104 room=26 frame=22
+F=22 INVOPEN OP slot=21 off=18 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=6 val=56 room=26 frame=22
+F=22 INVOPEN OP slot=21 off=23 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=21 off=28 op=7a o6_startScriptQuick room=26 frame=22
+F=22 INVOPEN runScript n=57 global=1 numGlobal=2000 room=26 frame=22
+F=22 INVOPEN OP slot=21 off=29 op=67 o6_breakHere room=26 frame=22
+F=22 INVOPEN OP slot=15 off=127 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=15 off=132 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=15 off=137 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=15 off=142 op=7d o6_jumpToScript room=26 frame=22
+F=22 INVOPEN runScript n=47 global=1 numGlobal=2000 room=26 frame=22
+F=22 INVOPEN OP slot=11 off=316 op=66 o6_jump room=26 frame=22
+F=22 INVOPEN OP slot=11 off=347 op=66 o6_jump room=26 frame=22
+F=22 INVOPEN OP slot=11 off=914 op=66 o6_jump room=26 frame=22
+F=22 INVOPEN OP slot=11 off=1019 op=7b o6_stopObjectCode room=26 frame=22
+F=22 INVOPEN OP slot=4 off=1170 op=66 o6_jump room=26 frame=22
+F=22 INVOPEN OP slot=4 off=1182 op=7b o6_stopObjectCode room=26 frame=22
+F=22 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=3 room=26 frame=22
+F=22 INVOPEN runScript n=47 global=1 numGlobal=2000 room=26 frame=22
+F=22 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=22 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)
+F=22 INVOPEN OP slot=21 off=30 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=213 val=0 room=26 frame=22
+F=22 INVOPEN OP slot=21 off=35 op=65 o6_ifNot room=26 frame=22
+F=22 INVOPEN OP slot=21 off=8 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=21 off=13 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=5 val=104 room=26 frame=22
+F=22 INVOPEN OP slot=21 off=18 op=02 o6_pushWordVar room=26 frame=22
+F=22 INVOPEN READ var=6 val=56 room=26 frame=22
+F=22 INVOPEN OP slot=21 off=23 op=01 o6_pushWord room=26 frame=22
+F=22 INVOPEN OP slot=21 off=28 op=7a o6_startScriptQuick room=26 frame=22
+F=22 INVOPEN runScript n=57 global=1 numGlobal=2000 room=26 frame=22
+F=22 INVOPEN OP slot=21 off=29 op=67 o6_breakHere room=26 frame=22
+F=22 step2info: useClean=1 cleanValid=1 hdRoom=26 curRoom=26 xstart=0 vorlageAusschnitt=0 userPut=1
+F=22 RENDER obj=105 fl=4 visible=2912 invActive=0
+F=22 INVOBJ: oi=26 obj=165 fl=11 state=0 parent=0 pos=(0,0) sz=(80x56)
+F=22 INVOBJ: oi=25 obj=124 fl=10 state=0 parent=0 pos=(0,0) sz=(80x56)
+F=22 INVOBJ: oi=24 obj=118 fl=9 state=0 parent=0 pos=(0,0) sz=(80x56)
+F=22 INVOBJ: oi=23 obj=231 fl=8 state=0 parent=0 pos=(0,0) sz=(80x56)
+F=22 INVOBJ: oi=22 obj=120 fl=7 state=0 parent=0 pos=(0,0) sz=(80x56)
+F=22 INVOBJ: oi=21 obj=675 fl=0 state=0 parent=0 pos=(384,360) sz=(152x120)
+F=22 INVOBJ: oi=20 obj=677 fl=0 state=0 parent=0 pos=(368,136) sz=(88x88)
+F=22 INVOBJ: oi=19 obj=674 fl=0 state=0 parent=0 pos=(368,136) sz=(88x88)
+F=22 INVOBJ: oi=18 obj=676 fl=0 state=0 parent=0 pos=(296,176) sz=(72x48)
+F=22 INVOBJ: oi=17 obj=673 fl=0 state=0 parent=0 pos=(296,176) sz=(72x48)
+F=22 INVOBJ: oi=16 obj=672 fl=0 state=0 parent=0 pos=(216,0) sz=(208x72)
+F=22 INVOBJ: oi=15 obj=665 fl=0 state=0 parent=0 pos=(520,0) sz=(120x232)
+F=22 INVOBJ: oi=14 obj=670 fl=0 state=0 parent=0 pos=(320,136) sz=(72x96)
+F=22 INVOBJ: oi=13 obj=678 fl=0 state=1 parent=0 pos=(272,184) sz=(24x40)
+F=22 INVOBJ: oi=12 obj=669 fl=0 state=1 parent=0 pos=(272,184) sz=(24x40)
+F=22 INVOBJ: oi=11 obj=664 fl=0 state=0 parent=0 pos=(0,0) sz=(112x480)
+F=22 INVOBJ: oi=10 obj=667 fl=0 state=0 parent=0 pos=(0,8) sz=(8x8)
+F=22 INVOBJ: oi=9 obj=666 fl=0 state=0 parent=0 pos=(0,8) sz=(8x8)
+F=22 INVOBJ: oi=8 obj=671 fl=0 state=0 parent=0 pos=(288,272) sz=(136x104)
+F=22 INVOBJ: oi=7 obj=668 fl=0 state=0 parent=0 pos=(304,240) sz=(48x56)
+F=22 INVOBJ: oi=6 obj=189 fl=6 state=0 parent=0 pos=(0,0) sz=(32x32)
+F=22 INVOBJ: oi=5 obj=188 fl=5 state=0 parent=0 pos=(0,0) sz=(32x40)
+F=22 INVOBJ: oi=4 obj=105 fl=4 state=0 parent=0 pos=(0,0) sz=(80x56)
+F=22 INVOBJ: oi=3 obj=114 fl=3 state=0 parent=0 pos=(0,0) sz=(640x472)
+F=22 INVOBJ: oi=2 obj=115 fl=2 state=0 parent=0 pos=(0,0) sz=(80x40)
+F=22 INVOBJ: oi=1 obj=116 fl=1 state=0 parent=0 pos=(0,0) sz=(80x40)
+F=22 INVBOARD obj114 vis=258864 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=26 userPut=1 frame=22
+F=22 RENDER obj=115 fl=2 visible=1792 invActive=1
+F=22 RENDER obj=116 fl=1 visible=1792 invActive=1
+F=22 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=22
+F=22 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=22 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=22 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=22 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=22 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=22 INV-BLAST obj=165 art=inv room=3 img=1 pstate=0 mode=0 pos=(460,180) loaded=6 skip=0 sz=(320x224)
+F=22 INVBOARD blast obj114 idx=0 count=6 room=26 frame=22
+F=22 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=26 frame=22
+F=22 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224) src=(0,0) dst=(280,124)
+FRAMESTATE t=50043 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=23 INVKEY exec entry mks=0 userPut=1 room=26 ver=8
+F=23 INVKEY exec skip reason=userPutOrMks userPut=1 mks=0 room=26
+F=23 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=3 room=26 frame=23
+F=23 INVOPEN runScript n=47 global=1 numGlobal=2000 room=26 frame=23
+F=23 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=23 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)
+F=23 INVOPEN OP slot=21 off=30 op=02 o6_pushWordVar room=26 frame=23
+F=23 INVOPEN READ var=213 val=0 room=26 frame=23
+F=23 INVOPEN OP slot=21 off=35 op=65 o6_ifNot room=26 frame=23
+F=23 INVOPEN OP slot=21 off=8 op=01 o6_pushWord room=26 frame=23
+F=23 INVOPEN OP slot=21 off=13 op=02 o6_pushWordVar room=26 frame=23
+F=23 INVOPEN READ var=5 val=104 room=26 frame=23
+F=23 INVOPEN OP slot=21 off=18 op=02 o6_pushWordVar room=26 frame=23
+F=23 INVOPEN READ var=6 val=56 room=26 frame=23
+F=23 INVOPEN OP slot=21 off=23 op=01 o6_pushWord room=26 frame=23
+F=23 INVOPEN OP slot=21 off=28 op=7a o6_startScriptQuick room=26 frame=23
+F=23 INVOPEN runScript n=57 global=1 numGlobal=2000 room=26 frame=23
+F=23 INVOPEN OP slot=21 off=29 op=67 o6_breakHere room=26 frame=23
+F=23 step2info: useClean=1 cleanValid=1 hdRoom=26 curRoom=26 xstart=0 vorlageAusschnitt=0 userPut=1
+F=23 INVBOARD obj114 vis=258864 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=26 userPut=1 frame=23
+F=23 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=23
+F=23 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=23 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=23 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=23 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=23 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=23 INV-BLAST obj=165 art=inv room=3 img=1 pstate=0 mode=0 pos=(460,180) loaded=6 skip=0 sz=(320x224)
+F=23 INVBOARD blast obj114 idx=0 count=6 room=26 frame=23
+F=23 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=26 frame=23
+F=23 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224) src=(0,0) dst=(280,124)
+FRAMESTATE t=51707 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=24 INVKEY exec entry mks=0 userPut=1 room=26 ver=8
+F=24 INVKEY exec skip reason=userPutOrMks userPut=1 mks=0 room=26
+F=24 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=3 room=26 frame=24
+F=24 INVOPEN runScript n=47 global=1 numGlobal=2000 room=26 frame=24
+F=24 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=24 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)
+F=24 INVOPEN OP slot=21 off=30 op=02 o6_pushWordVar room=26 frame=24
+F=24 INVOPEN READ var=213 val=0 room=26 frame=24
+F=24 INVOPEN OP slot=21 off=35 op=65 o6_ifNot room=26 frame=24
+F=24 INVOPEN OP slot=21 off=8 op=01 o6_pushWord room=26 frame=24
+F=24 INVOPEN OP slot=21 off=13 op=02 o6_pushWordVar room=26 frame=24
+F=24 INVOPEN READ var=5 val=104 room=26 frame=24
+F=24 INVOPEN OP slot=21 off=18 op=02 o6_pushWordVar room=26 frame=24
+F=24 INVOPEN READ var=6 val=56 room=26 frame=24
+F=24 INVOPEN OP slot=21 off=23 op=01 o6_pushWord room=26 frame=24
+F=24 INVOPEN OP slot=21 off=28 op=7a o6_startScriptQuick room=26 frame=24
+F=24 INVOPEN runScript n=57 global=1 numGlobal=2000 room=26 frame=24
+F=24 INVOPEN OP slot=21 off=29 op=67 o6_breakHere room=26 frame=24
+F=24 step2info: useClean=1 cleanValid=1 hdRoom=26 curRoom=26 xstart=0 vorlageAusschnitt=0 userPut=1
+F=24 INVBOARD obj114 vis=258864 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=26 userPut=1 frame=24
+F=24 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=24
+F=24 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=24 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=24 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=24 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=24 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=24 INV-BLAST obj=165 art=inv room=3 img=1 pstate=0 mode=0 pos=(460,180) loaded=6 skip=0 sz=(320x224)
+F=24 INVBOARD blast obj114 idx=0 count=6 room=26 frame=24
+F=24 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=26 frame=24
+F=24 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224) src=(0,0) dst=(280,124)
+FRAMESTATE t=53839 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=25 INVKEY exec entry mks=0 userPut=1 room=26 ver=8
+F=25 INVKEY exec skip reason=userPutOrMks userPut=1 mks=0 room=26
+F=25 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=3 room=26 frame=25
+F=25 INVOPEN runScript n=47 global=1 numGlobal=2000 room=26 frame=25
+F=25 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=25 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)
+F=25 INVOPEN OP slot=21 off=30 op=02 o6_pushWordVar room=26 frame=25
+F=25 INVOPEN READ var=213 val=0 room=26 frame=25
+F=25 INVOPEN OP slot=21 off=35 op=65 o6_ifNot room=26 frame=25
+F=25 INVOPEN OP slot=21 off=8 op=01 o6_pushWord room=26 frame=25
+F=25 INVOPEN OP slot=21 off=13 op=02 o6_pushWordVar room=26 frame=25
+F=25 INVOPEN READ var=5 val=104 room=26 frame=25
+F=25 INVOPEN OP slot=21 off=18 op=02 o6_pushWordVar room=26 frame=25
+F=25 INVOPEN READ var=6 val=56 room=26 frame=25
+F=25 INVOPEN OP slot=21 off=23 op=01 o6_pushWord room=26 frame=25
+F=25 INVOPEN OP slot=21 off=28 op=7a o6_startScriptQuick room=26 frame=25
+F=25 INVOPEN runScript n=57 global=1 numGlobal=2000 room=26 frame=25
+F=25 INVOPEN OP slot=21 off=29 op=67 o6_breakHere room=26 frame=25
+F=25 step2info: useClean=1 cleanValid=1 hdRoom=26 curRoom=26 xstart=0 vorlageAusschnitt=0 userPut=1
+F=25 INVBOARD obj114 vis=258864 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=26 userPut=1 frame=25
+F=25 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=25
+F=25 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=25 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=25 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=25 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=25 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=25 INV-BLAST obj=165 art=inv room=3 img=1 pstate=0 mode=0 pos=(460,180) loaded=6 skip=0 sz=(320x224)
+F=25 INVBOARD blast obj114 idx=0 count=6 room=26 frame=25
+F=25 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=26 frame=25
+F=25 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224) src=(0,0) dst=(280,124)
+FRAMESTATE t=55680 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=26 INVKEY exec entry mks=0 userPut=1 room=26 ver=8
+F=26 INVKEY exec skip reason=userPutOrMks userPut=1 mks=0 room=26
+F=26 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=3 room=26 frame=26
+F=26 INVOPEN runScript n=47 global=1 numGlobal=2000 room=26 frame=26
+F=26 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=26 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)
+F=26 INVOPEN OP slot=21 off=30 op=02 o6_pushWordVar room=26 frame=26
+F=26 INVOPEN READ var=213 val=0 room=26 frame=26
+F=26 INVOPEN OP slot=21 off=35 op=65 o6_ifNot room=26 frame=26
+F=26 INVOPEN OP slot=21 off=8 op=01 o6_pushWord room=26 frame=26
+F=26 INVOPEN OP slot=21 off=13 op=02 o6_pushWordVar room=26 frame=26
+F=26 INVOPEN READ var=5 val=104 room=26 frame=26
+F=26 INVOPEN OP slot=21 off=18 op=02 o6_pushWordVar room=26 frame=26
+F=26 INVOPEN READ var=6 val=56 room=26 frame=26
+F=26 INVOPEN OP slot=21 off=23 op=01 o6_pushWord room=26 frame=26
+F=26 INVOPEN OP slot=21 off=28 op=7a o6_startScriptQuick room=26 frame=26
+F=26 INVOPEN runScript n=57 global=1 numGlobal=2000 room=26 frame=26
+F=26 INVOPEN OP slot=21 off=29 op=67 o6_breakHere room=26 frame=26
+F=26 step2info: useClean=1 cleanValid=1 hdRoom=26 curRoom=26 xstart=0 vorlageAusschnitt=0 userPut=1
+F=26 INVBOARD obj114 vis=258864 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=26 userPut=1 frame=26
+F=26 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=26
+F=26 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=26 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=26 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=26 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=26 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=26 INV-BLAST obj=165 art=inv room=3 img=1 pstate=0 mode=0 pos=(460,180) loaded=6 skip=0 sz=(320x224)
+F=26 INVBOARD blast obj114 idx=0 count=6 room=26 frame=26
+F=26 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=26 frame=26
+F=26 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224) src=(0,0) dst=(280,124)
+FRAMESTATE t=57719 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=27 JEV OBJSTATE: obj=116 name=decrement-inventory-arrow pos=(0,0) sz=(80x40) where=4 untouch=1
+F=27 JEV OBJSTATE: obj=115 name=increment-inventory-arrow pos=(0,0) sz=(80x40) where=4 untouch=1
+F=27 JEV OBJSTATE: obj=114 name=inventory-bg-object pos=(0,0) sz=(640x472) where=4 untouch=1
+F=27 JEV OBJSTATE: obj=105 name=system-cursor-icon pos=(0,0) sz=(80x56) where=4 untouch=1
+F=27 JEV OBJSTATE: obj=188 name=dialog-decrement-icon pos=(0,0) sz=(32x40) where=4 untouch=1
+F=27 JEV OBJSTATE: obj=189 name=dialog-increment-icon pos=(0,0) sz=(32x32) where=4 untouch=1
+F=27 JEV OBJSTATE: obj=668 name= pos=(304,240) sz=(48x56) where=1 untouch=0
+F=27 JEV OBJSTATE: obj=671 name= pos=(288,272) sz=(136x104) where=1 untouch=0
+F=27 JEV OBJSTATE: obj=666 name= pos=(0,8) sz=(8x8) where=1 untouch=1
+F=27 JEV OBJSTATE: obj=667 name= pos=(0,8) sz=(8x8) where=1 untouch=1
+F=27 JEV OBJSTATE: obj=664 name= pos=(0,0) sz=(112x480) where=1 untouch=0
+F=27 JEV OBJSTATE: obj=669 name=tanning-oil-object pos=(272,184) sz=(24x40) where=1 untouch=1
+F=27 JEV OBJSTATE: obj=678 name=untouchable-tanning-oil-object pos=(272,184) sz=(24x40) where=1 untouch=0
+F=27 JEV OBJSTATE: obj=670 name= pos=(320,136) sz=(72x96) where=1 untouch=0
+F=27 JEV OBJSTATE: obj=665 name= pos=(520,0) sz=(120x232) where=1 untouch=0
+F=27 JEV OBJSTATE: obj=672 name= pos=(216,0) sz=(208x72) where=1 untouch=0
+F=27 JEV OBJSTATE: obj=673 name= pos=(296,176) sz=(72x48) where=1 untouch=1
+F=27 JEV OBJSTATE: obj=676 name= pos=(296,176) sz=(72x48) where=1 untouch=0
+F=27 JEV OBJSTATE: obj=674 name= pos=(368,136) sz=(88x88) where=1 untouch=1
+F=27 JEV OBJSTATE: obj=677 name= pos=(368,136) sz=(88x88) where=1 untouch=0
+F=27 JEV OBJSTATE: obj=675 name=towels-animation-object pos=(384,360) sz=(152x120) where=1 untouch=0
+F=27 JEV OBJSTATE: obj=120 name=two-balloons-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=27 JEV OBJSTATE: obj=231 name=pirate-literature-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=27 JEV OBJSTATE: obj=118 name=skeleton-arm-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=27 JEV OBJSTATE: obj=124 name=nickel-bag-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=27 JEV OBJSTATE: obj=165 name=voodoo-pin-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=27 JEV EGO: actor=1 x=213 y=405 room=26
+F=27 INVKEY exec entry mks=0 userPut=1 room=26 ver=8
+F=27 INVKEY exec skip reason=userPutOrMks userPut=1 mks=0 room=26
+F=27 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=3 room=26 frame=27
+F=27 INVOPEN runScript n=47 global=1 numGlobal=2000 room=26 frame=27
+F=27 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=27 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)
+F=27 INVOPEN OP slot=21 off=30 op=02 o6_pushWordVar room=26 frame=27
+F=27 INVOPEN READ var=213 val=0 room=26 frame=27
+F=27 INVOPEN OP slot=21 off=35 op=65 o6_ifNot room=26 frame=27
+F=27 INVOPEN OP slot=21 off=8 op=01 o6_pushWord room=26 frame=27
+F=27 INVOPEN OP slot=21 off=13 op=02 o6_pushWordVar room=26 frame=27
+F=27 INVOPEN READ var=5 val=104 room=26 frame=27
+F=27 INVOPEN OP slot=21 off=18 op=02 o6_pushWordVar room=26 frame=27
+F=27 INVOPEN READ var=6 val=56 room=26 frame=27
+F=27 INVOPEN OP slot=21 off=23 op=01 o6_pushWord room=26 frame=27
+F=27 INVOPEN OP slot=21 off=28 op=7a o6_startScriptQuick room=26 frame=27
+F=27 INVOPEN runScript n=57 global=1 numGlobal=2000 room=26 frame=27
+F=27 INVOPEN OP slot=21 off=29 op=67 o6_breakHere room=26 frame=27
+F=27 step2info: useClean=1 cleanValid=1 hdRoom=26 curRoom=26 xstart=0 vorlageAusschnitt=0 userPut=1
+F=27 INVBOARD obj114 vis=258864 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=26 userPut=1 frame=27
+F=27 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=27
+F=27 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=27 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=27 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=27 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=27 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=27 INV-BLAST obj=165 art=inv room=3 img=1 pstate=0 mode=0 pos=(460,180) loaded=6 skip=0 sz=(320x224)
+F=27 INVBOARD blast obj114 idx=0 count=6 room=26 frame=27
+F=27 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=26 frame=27
+F=27 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224) src=(0,0) dst=(280,124)
+FRAMESTATE t=60207 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=28 JEV OBJSTATE: obj=116 name=decrement-inventory-arrow pos=(0,0) sz=(80x40) where=4 untouch=1
+F=28 JEV OBJSTATE: obj=115 name=increment-inventory-arrow pos=(0,0) sz=(80x40) where=4 untouch=1
+F=28 JEV OBJSTATE: obj=114 name=inventory-bg-object pos=(0,0) sz=(640x472) where=4 untouch=1
+F=28 JEV OBJSTATE: obj=105 name=system-cursor-icon pos=(0,0) sz=(80x56) where=4 untouch=1
+F=28 JEV OBJSTATE: obj=188 name=dialog-decrement-icon pos=(0,0) sz=(32x40) where=4 untouch=1
+F=28 JEV OBJSTATE: obj=189 name=dialog-increment-icon pos=(0,0) sz=(32x32) where=4 untouch=1
+F=28 JEV OBJSTATE: obj=668 name= pos=(304,240) sz=(48x56) where=1 untouch=0
+F=28 JEV OBJSTATE: obj=671 name= pos=(288,272) sz=(136x104) where=1 untouch=0
+F=28 JEV OBJSTATE: obj=666 name= pos=(0,8) sz=(8x8) where=1 untouch=1
+F=28 JEV OBJSTATE: obj=667 name= pos=(0,8) sz=(8x8) where=1 untouch=1
+F=28 JEV OBJSTATE: obj=664 name= pos=(0,0) sz=(112x480) where=1 untouch=0
+F=28 JEV OBJSTATE: obj=669 name=tanning-oil-object pos=(272,184) sz=(24x40) where=1 untouch=1
+F=28 JEV OBJSTATE: obj=678 name=untouchable-tanning-oil-object pos=(272,184) sz=(24x40) where=1 untouch=0
+F=28 JEV OBJSTATE: obj=670 name= pos=(320,136) sz=(72x96) where=1 untouch=0
+F=28 JEV OBJSTATE: obj=665 name= pos=(520,0) sz=(120x232) where=1 untouch=0
+F=28 JEV OBJSTATE: obj=672 name= pos=(216,0) sz=(208x72) where=1 untouch=0
+F=28 JEV OBJSTATE: obj=673 name= pos=(296,176) sz=(72x48) where=1 untouch=1
+F=28 JEV OBJSTATE: obj=676 name= pos=(296,176) sz=(72x48) where=1 untouch=0
+F=28 JEV OBJSTATE: obj=674 name= pos=(368,136) sz=(88x88) where=1 untouch=1
+F=28 JEV OBJSTATE: obj=677 name= pos=(368,136) sz=(88x88) where=1 untouch=0
+F=28 JEV OBJSTATE: obj=675 name=towels-animation-object pos=(384,360) sz=(152x120) where=1 untouch=0
+F=28 JEV OBJSTATE: obj=120 name=two-balloons-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=28 JEV OBJSTATE: obj=231 name=pirate-literature-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=28 JEV OBJSTATE: obj=118 name=skeleton-arm-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=28 JEV OBJSTATE: obj=124 name=nickel-bag-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=28 JEV OBJSTATE: obj=165 name=voodoo-pin-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=28 JEV EGO: actor=1 x=213 y=405 room=26
+F=28 JEV OBJSTATE: obj=116 name=decrement-inventory-arrow pos=(0,0) sz=(80x40) where=4 untouch=1
+F=28 JEV OBJSTATE: obj=115 name=increment-inventory-arrow pos=(0,0) sz=(80x40) where=4 untouch=1
+F=28 JEV OBJSTATE: obj=114 name=inventory-bg-object pos=(0,0) sz=(640x472) where=4 untouch=1
+F=28 JEV OBJSTATE: obj=105 name=system-cursor-icon pos=(0,0) sz=(80x56) where=4 untouch=1
+F=28 JEV OBJSTATE: obj=188 name=dialog-decrement-icon pos=(0,0) sz=(32x40) where=4 untouch=1
+F=28 JEV OBJSTATE: obj=189 name=dialog-increment-icon pos=(0,0) sz=(32x32) where=4 untouch=1
+F=28 JEV OBJSTATE: obj=668 name= pos=(304,240) sz=(48x56) where=1 untouch=0
+F=28 JEV OBJSTATE: obj=671 name= pos=(288,272) sz=(136x104) where=1 untouch=0
+F=28 JEV OBJSTATE: obj=666 name= pos=(0,8) sz=(8x8) where=1 untouch=1
+F=28 JEV OBJSTATE: obj=667 name= pos=(0,8) sz=(8x8) where=1 untouch=1
+F=28 JEV OBJSTATE: obj=664 name= pos=(0,0) sz=(112x480) where=1 untouch=0
+F=28 JEV OBJSTATE: obj=669 name=tanning-oil-object pos=(272,184) sz=(24x40) where=1 untouch=1
+F=28 JEV OBJSTATE: obj=678 name=untouchable-tanning-oil-object pos=(272,184) sz=(24x40) where=1 untouch=0
+F=28 JEV OBJSTATE: obj=670 name= pos=(320,136) sz=(72x96) where=1 untouch=0
+F=28 JEV OBJSTATE: obj=665 name= pos=(520,0) sz=(120x232) where=1 untouch=0
+F=28 JEV OBJSTATE: obj=672 name= pos=(216,0) sz=(208x72) where=1 untouch=0
+F=28 JEV OBJSTATE: obj=673 name= pos=(296,176) sz=(72x48) where=1 untouch=1
+F=28 JEV OBJSTATE: obj=676 name= pos=(296,176) sz=(72x48) where=1 untouch=0
+F=28 JEV OBJSTATE: obj=674 name= pos=(368,136) sz=(88x88) where=1 untouch=1
+F=28 JEV OBJSTATE: obj=677 name= pos=(368,136) sz=(88x88) where=1 untouch=0
+F=28 JEV OBJSTATE: obj=675 name=towels-animation-object pos=(384,360) sz=(152x120) where=1 untouch=0
+F=28 JEV OBJSTATE: obj=120 name=two-balloons-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=28 JEV OBJSTATE: obj=231 name=pirate-literature-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=28 JEV OBJSTATE: obj=118 name=skeleton-arm-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=28 JEV OBJSTATE: obj=124 name=nickel-bag-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=28 JEV OBJSTATE: obj=165 name=voodoo-pin-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=28 JEV EGO: actor=1 x=213 y=405 room=26
+F=28 INVKEY exec entry mks=0 userPut=1 room=26 ver=8
+F=28 INVKEY exec skip reason=userPutOrMks userPut=1 mks=0 room=26
+F=28 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=3 room=26 frame=28
+F=28 INVOPEN runScript n=47 global=1 numGlobal=2000 room=26 frame=28
+F=28 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=28 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)
+F=28 INVOPEN startScript script=203 flags=1 arg0=0 arg1=0 curslot=8 room=26 frame=28
+F=28 INVOPEN runScript n=203 global=1 numGlobal=2000 room=26 frame=28
+F=28 INVOPEN OP slot=21 off=30 op=02 o6_pushWordVar room=26 frame=28
+F=28 INVOPEN READ var=213 val=0 room=26 frame=28
+F=28 INVOPEN OP slot=21 off=35 op=65 o6_ifNot room=26 frame=28
+F=28 INVOPEN OP slot=21 off=8 op=01 o6_pushWord room=26 frame=28
+F=28 INVOPEN OP slot=21 off=13 op=02 o6_pushWordVar room=26 frame=28
+F=28 INVOPEN READ var=5 val=104 room=26 frame=28
+F=28 INVOPEN OP slot=21 off=18 op=02 o6_pushWordVar room=26 frame=28
+F=28 INVOPEN READ var=6 val=56 room=26 frame=28
+F=28 INVOPEN OP slot=21 off=23 op=01 o6_pushWord room=26 frame=28
+F=28 INVOPEN OP slot=21 off=28 op=7a o6_startScriptQuick room=26 frame=28
+F=28 INVOPEN runScript n=57 global=1 numGlobal=2000 room=26 frame=28
+F=28 INVOPEN OP slot=21 off=29 op=67 o6_breakHere room=26 frame=28
+F=28 step2info: useClean=1 cleanValid=1 hdRoom=26 curRoom=26 xstart=0 vorlageAusschnitt=0 userPut=1
+F=28 INVBOARD obj114 vis=258864 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=26 userPut=1 frame=28
+F=28 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=28
+F=28 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=28 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=28 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=28 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=28 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=28 INV-BLAST obj=165 art=inv room=3 img=1 pstate=0 mode=0 pos=(460,180) loaded=6 skip=0 sz=(320x224)
+F=28 INVBOARD blast obj114 idx=0 count=6 room=26 frame=28
+F=28 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=26 frame=28
+F=28 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224) src=(0,0) dst=(280,124)
+FRAMESTATE t=62028 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=29 JEV OBJSTATE: obj=116 name=decrement-inventory-arrow pos=(0,0) sz=(80x40) where=4 untouch=1
+F=29 JEV OBJSTATE: obj=115 name=increment-inventory-arrow pos=(0,0) sz=(80x40) where=4 untouch=1
+F=29 JEV OBJSTATE: obj=114 name=inventory-bg-object pos=(0,0) sz=(640x472) where=4 untouch=1
+F=29 JEV OBJSTATE: obj=105 name=system-cursor-icon pos=(0,0) sz=(80x56) where=4 untouch=1
+F=29 JEV OBJSTATE: obj=188 name=dialog-decrement-icon pos=(0,0) sz=(32x40) where=4 untouch=1
+F=29 JEV OBJSTATE: obj=189 name=dialog-increment-icon pos=(0,0) sz=(32x32) where=4 untouch=1
+F=29 JEV OBJSTATE: obj=668 name= pos=(304,240) sz=(48x56) where=1 untouch=0
+F=29 JEV OBJSTATE: obj=671 name= pos=(288,272) sz=(136x104) where=1 untouch=0
+F=29 JEV OBJSTATE: obj=666 name= pos=(0,8) sz=(8x8) where=1 untouch=1
+F=29 JEV OBJSTATE: obj=667 name= pos=(0,8) sz=(8x8) where=1 untouch=1
+F=29 JEV OBJSTATE: obj=664 name= pos=(0,0) sz=(112x480) where=1 untouch=0
+F=29 JEV OBJSTATE: obj=669 name=tanning-oil-object pos=(272,184) sz=(24x40) where=1 untouch=1
+F=29 JEV OBJSTATE: obj=678 name=untouchable-tanning-oil-object pos=(272,184) sz=(24x40) where=1 untouch=0
+F=29 JEV OBJSTATE: obj=670 name= pos=(320,136) sz=(72x96) where=1 untouch=0
+F=29 JEV OBJSTATE: obj=665 name= pos=(520,0) sz=(120x232) where=1 untouch=0
+F=29 JEV OBJSTATE: obj=672 name= pos=(216,0) sz=(208x72) where=1 untouch=0
+F=29 JEV OBJSTATE: obj=673 name= pos=(296,176) sz=(72x48) where=1 untouch=1
+F=29 JEV OBJSTATE: obj=676 name= pos=(296,176) sz=(72x48) where=1 untouch=0
+F=29 JEV OBJSTATE: obj=674 name= pos=(368,136) sz=(88x88) where=1 untouch=1
+F=29 JEV OBJSTATE: obj=677 name= pos=(368,136) sz=(88x88) where=1 untouch=0
+F=29 JEV OBJSTATE: obj=675 name=towels-animation-object pos=(384,360) sz=(152x120) where=1 untouch=0
+F=29 JEV OBJSTATE: obj=120 name=two-balloons-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=29 JEV OBJSTATE: obj=231 name=pirate-literature-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=29 JEV OBJSTATE: obj=118 name=skeleton-arm-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=29 JEV OBJSTATE: obj=124 name=nickel-bag-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=29 JEV OBJSTATE: obj=165 name=voodoo-pin-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=29 JEV EGO: actor=1 x=213 y=405 room=26
+F=29 JEV OBJSTATE: obj=116 name=decrement-inventory-arrow pos=(0,0) sz=(80x40) where=4 untouch=1
+F=29 JEV OBJSTATE: obj=115 name=increment-inventory-arrow pos=(0,0) sz=(80x40) where=4 untouch=1
+F=29 JEV OBJSTATE: obj=114 name=inventory-bg-object pos=(0,0) sz=(640x472) where=4 untouch=1
+F=29 JEV OBJSTATE: obj=105 name=system-cursor-icon pos=(0,0) sz=(80x56) where=4 untouch=1
+F=29 JEV OBJSTATE: obj=188 name=dialog-decrement-icon pos=(0,0) sz=(32x40) where=4 untouch=1
+F=29 JEV OBJSTATE: obj=189 name=dialog-increment-icon pos=(0,0) sz=(32x32) where=4 untouch=1
+F=29 JEV OBJSTATE: obj=668 name= pos=(304,240) sz=(48x56) where=1 untouch=0
+F=29 JEV OBJSTATE: obj=671 name= pos=(288,272) sz=(136x104) where=1 untouch=0
+F=29 JEV OBJSTATE: obj=666 name= pos=(0,8) sz=(8x8) where=1 untouch=1
+F=29 JEV OBJSTATE: obj=667 name= pos=(0,8) sz=(8x8) where=1 untouch=1
+F=29 JEV OBJSTATE: obj=664 name= pos=(0,0) sz=(112x480) where=1 untouch=0
+F=29 JEV OBJSTATE: obj=669 name=tanning-oil-object pos=(272,184) sz=(24x40) where=1 untouch=1
+F=29 JEV OBJSTATE: obj=678 name=untouchable-tanning-oil-object pos=(272,184) sz=(24x40) where=1 untouch=0
+F=29 JEV OBJSTATE: obj=670 name= pos=(320,136) sz=(72x96) where=1 untouch=0
+F=29 JEV OBJSTATE: obj=665 name= pos=(520,0) sz=(120x232) where=1 untouch=0
+F=29 JEV OBJSTATE: obj=672 name= pos=(216,0) sz=(208x72) where=1 untouch=0
+F=29 JEV OBJSTATE: obj=673 name= pos=(296,176) sz=(72x48) where=1 untouch=1
+F=29 JEV OBJSTATE: obj=676 name= pos=(296,176) sz=(72x48) where=1 untouch=0
+F=29 JEV OBJSTATE: obj=674 name= pos=(368,136) sz=(88x88) where=1 untouch=1
+F=29 JEV OBJSTATE: obj=677 name= pos=(368,136) sz=(88x88) where=1 untouch=0
+F=29 JEV OBJSTATE: obj=675 name=towels-animation-object pos=(384,360) sz=(152x120) where=1 untouch=0
+F=29 JEV OBJSTATE: obj=120 name=two-balloons-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=29 JEV OBJSTATE: obj=231 name=pirate-literature-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=29 JEV OBJSTATE: obj=118 name=skeleton-arm-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=29 JEV OBJSTATE: obj=124 name=nickel-bag-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=29 JEV OBJSTATE: obj=165 name=voodoo-pin-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=29 JEV EGO: actor=1 x=213 y=405 room=26
+F=29 INVKEY exec entry mks=0 userPut=1 room=26 ver=8
+F=29 INVKEY exec skip reason=userPutOrMks userPut=1 mks=0 room=26
+F=29 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=3 room=26 frame=29
+F=29 INVOPEN runScript n=47 global=1 numGlobal=2000 room=26 frame=29
+F=29 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=29 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)
+F=29 INVOPEN startScript script=2012 flags=1 arg0=0 arg1=0 curslot=12 room=26 frame=29
+F=29 INVOPEN runScript n=2012 global=0 numGlobal=2000 room=26 frame=29
+F=29 INVOPEN startScript script=102 flags=3 arg0=2 arg1=6 curslot=4 room=26 frame=29
+F=29 INVOPEN runScript n=102 global=1 numGlobal=2000 room=26 frame=29
+F=29 INVOPEN startScript script=104 flags=1 arg0=2 arg1=6 curslot=11 room=26 frame=29
+F=29 INVOPEN runScript n=104 global=1 numGlobal=2000 room=26 frame=29
+F=29 INVOPEN OP slot=21 off=30 op=02 o6_pushWordVar room=26 frame=29
+F=29 INVOPEN READ var=213 val=0 room=26 frame=29
+F=29 INVOPEN OP slot=21 off=35 op=65 o6_ifNot room=26 frame=29
+F=29 INVOPEN OP slot=21 off=8 op=01 o6_pushWord room=26 frame=29
+F=29 INVOPEN OP slot=21 off=13 op=02 o6_pushWordVar room=26 frame=29
+F=29 INVOPEN READ var=5 val=104 room=26 frame=29
+F=29 INVOPEN OP slot=21 off=18 op=02 o6_pushWordVar room=26 frame=29
+F=29 INVOPEN READ var=6 val=56 room=26 frame=29
+F=29 INVOPEN OP slot=21 off=23 op=01 o6_pushWord room=26 frame=29
+F=29 INVOPEN OP slot=21 off=28 op=7a o6_startScriptQuick room=26 frame=29
+F=29 INVOPEN runScript n=57 global=1 numGlobal=2000 room=26 frame=29
+F=29 INVOPEN OP slot=21 off=29 op=67 o6_breakHere room=26 frame=29
+F=29 hdperf: hintergrund 4 ms im Schnitt, max 20 ms (30 Bilder)
+F=29 step2info: useClean=1 cleanValid=1 hdRoom=26 curRoom=26 xstart=0 vorlageAusschnitt=0 userPut=1
+F=29 hdperf: vordergrund 4 ms im Schnitt, max 24 ms, 302080 Vordergrundpixel (30 Bilder)
+F=29 hdperf: vorstufe 32 ms, maskenaufbau 67 ms, zwischenschritt 3 ms (30 Bilder)
+F=29 INVBOARD obj114 vis=258864 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=26 userPut=1 frame=29
+F=29 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=29
+F=29 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=29 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=29 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=29 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=29 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=29 INV-BLAST obj=165 art=inv room=3 img=1 pstate=0 mode=0 pos=(460,180) loaded=6 skip=0 sz=(320x224)
+F=29 INVBOARD blast obj114 idx=0 count=6 room=26 frame=29
+F=29 hdperf: lade kostuem akos=154 frame=65 ms=5 w=0 h=0 call=render cache=kalt
+F=29 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=26 frame=29
+F=29 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224) src=(0,0) dst=(280,124)
+F=29 hdperf: objekte+kostueme+schrift 849 ms im Schnitt, max 2442 ms (30 Bilder)
+F=29 hdperf: kostuemzugriffe treffer=92 dekode=7 (seit Start)
+F=29 hdperf: celdekode je Cel laden=2.8 (png=2.0 konv=0.0 franse=0.4) loecher=0.6 kopie=0.2 dest=0.1 prune=0.0 ms, 0.07 MPix je Cel, 28.80 ms/MPix Dekode
+F=29 hdperf: step2.5 objekte 53 ms, step2.6 kostueme 5 ms (30 Bilder)
+F=29 hdperf: uebergabe an die grafik 2 ms im Schnitt, max 11 ms (30 Bilder)
+FRAMESTATE t=63863 mx=104 my=56 userPut=1 inv=1 verb=0x0
+F=30 FRAME-TIMING: avg=1897ms max=6495ms FPS=0.5 (30 frames)
+F=30 F=30 JEV EGO: actor=1 x=213 y=405 room=26
+F=30 F=30 JEV INVTICK: count=5 objs=100,283,336,343,707
+F=30 F=30 JEV INVPOS: obj=114 x=0 y=0
+F=30 F=30 JEV INVPOS: obj=165 x=460 y=180
+F=30 F=30 JEV INVPOS: obj=118 x=280 y=180
+F=30 F=30 JEV INVPOS: obj=231 x=190 y=180
+F=30 F=30 JEV INVPOS: obj=120 x=100 y=180
+F=30 F=30 JEV INVPOS: obj=124 x=370 y=180
+F=30 F=30 JEV INPUT: userPut=1 cutsceneDepth=0 leftBtn=0
+F=30 hdperf: vorladung 0 ms im Schnitt, max 3 ms (30 Bilder)
+F=30 hdperf: komposition gesamt 1898 ms im Schnitt, max 6499 ms (30 Bilder)
+F=30 hdperf: bildzeit 1993 ms im Schnitt, max 6585 ms (30 Runden, 0.5 FPS, davon warten 72 ms, scummLoop 1921 ms)
+F=30 JEV OBJSTATE: obj=116 name=decrement-inventory-arrow pos=(0,0) sz=(80x40) where=4 untouch=1
+F=30 JEV OBJSTATE: obj=115 name=increment-inventory-arrow pos=(0,0) sz=(80x40) where=4 untouch=1
+F=30 JEV OBJSTATE: obj=114 name=inventory-bg-object pos=(0,0) sz=(640x472) where=4 untouch=1
+F=30 JEV OBJSTATE: obj=105 name=system-cursor-icon pos=(0,0) sz=(80x56) where=4 untouch=1
+F=30 JEV OBJSTATE: obj=188 name=dialog-decrement-icon pos=(0,0) sz=(32x40) where=4 untouch=1
+F=30 JEV OBJSTATE: obj=189 name=dialog-increment-icon pos=(0,0) sz=(32x32) where=4 untouch=1
+F=30 JEV OBJSTATE: obj=668 name= pos=(304,240) sz=(48x56) where=1 untouch=0
+F=30 JEV OBJSTATE: obj=671 name= pos=(288,272) sz=(136x104) where=1 untouch=0
+F=30 JEV OBJSTATE: obj=666 name= pos=(0,8) sz=(8x8) where=1 untouch=1
+F=30 JEV OBJSTATE: obj=667 name= pos=(0,8) sz=(8x8) where=1 untouch=1
+F=30 JEV OBJSTATE: obj=664 name= pos=(0,0) sz=(112x480) where=1 untouch=0
+F=30 JEV OBJSTATE: obj=669 name=tanning-oil-object pos=(272,184) sz=(24x40) where=1 untouch=1
+F=30 JEV OBJSTATE: obj=678 name=untouchable-tanning-oil-object pos=(272,184) sz=(24x40) where=1 untouch=0
+F=30 JEV OBJSTATE: obj=670 name= pos=(320,136) sz=(72x96) where=1 untouch=0
+F=30 JEV OBJSTATE: obj=665 name= pos=(520,0) sz=(120x232) where=1 untouch=0
+F=30 JEV OBJSTATE: obj=672 name= pos=(216,0) sz=(208x72) where=1 untouch=0
+F=30 JEV OBJSTATE: obj=673 name= pos=(296,176) sz=(72x48) where=1 untouch=1
+F=30 JEV OBJSTATE: obj=676 name= pos=(296,176) sz=(72x48) where=1 untouch=0
+F=30 JEV OBJSTATE: obj=674 name= pos=(368,136) sz=(88x88) where=1 untouch=1
+F=30 JEV OBJSTATE: obj=677 name= pos=(368,136) sz=(88x88) where=1 untouch=0
+F=30 JEV OBJSTATE: obj=675 name=towels-animation-object pos=(384,360) sz=(152x120) where=1 untouch=0
+F=30 JEV OBJSTATE: obj=120 name=two-balloons-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=30 JEV OBJSTATE: obj=231 name=pirate-literature-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=30 JEV OBJSTATE: obj=118 name=skeleton-arm-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=30 JEV OBJSTATE: obj=124 name=nickel-bag-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=30 JEV OBJSTATE: obj=165 name=voodoo-pin-icon-object pos=(0,0) sz=(80x56) where=4 untouch=0
+F=30 JEV EGO: actor=1 x=213 y=405 room=26
+F=30 INVKEY exec entry mks=0 userPut=1 room=26 ver=8
+F=30 INVKEY exec skip reason=userPutOrMks userPut=1 mks=0 room=26
+F=30 INVOPEN startScript script=47 flags=0 arg0=0 arg1=0 curslot=3 room=26 frame=30
+F=30 INVOPEN runScript n=47 global=1 numGlobal=2000 room=26 frame=30
+F=30 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=30 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)
+F=30 INVOPEN OP slot=21 off=30 op=02 o6_pushWordVar room=26 frame=30
+F=30 INVOPEN READ var=213 val=0 room=26 frame=30
+F=30 INVOPEN OP slot=21 off=35 op=65 o6_ifNot room=26 frame=30
+F=30 INVOPEN OP slot=21 off=8 op=01 o6_pushWord room=26 frame=30
+F=30 INVOPEN OP slot=21 off=13 op=02 o6_pushWordVar room=26 frame=30
+F=30 INVOPEN READ var=5 val=104 room=26 frame=30
+F=30 INVOPEN OP slot=21 off=18 op=02 o6_pushWordVar room=26 frame=30
+F=30 INVOPEN READ var=6 val=56 room=26 frame=30
+F=30 INVOPEN OP slot=21 off=23 op=01 o6_pushWord room=26 frame=30
+F=30 INVOPEN OP slot=21 off=28 op=7a o6_startScriptQuick room=26 frame=30
+F=30 INVOPEN runScript n=57 global=1 numGlobal=2000 room=26 frame=30
+F=30 INVOPEN OP slot=21 off=29 op=67 o6_breakHere room=26 frame=30
+F=30 room=26 hdRoom=26 bg=1 objMgr=1/1 costMgr=1/1 fontMgr=1/0 fontChars=0
+F=30 hdgeom: scale=4 camX=0 camY=0 bg=2560x1920 room=640x480 comp=2560x1920 xstart=0 vs=640x480 pitch=648
+F=30 step2info: useClean=1 cleanValid=1 hdRoom=26 curRoom=26 xstart=0 vorlageAusschnitt=0 userPut=1
+F=30 step2 invArea: fg=2557808/2867200 (89.2%) hdRoom=26 curRoom=26 cleanValid=1 verbDraw=0
+F=30 INVBOARD obj114 vis=258864 sw=640 sh=472 need=75520 invActive=1 invOpen=0 room=26 userPut=1 frame=30
+F=30 step2.5 objects: loaded=1 skipped=0 culled=7 randdeckend=0 randhalb=0
+F=30 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=30
+F=30 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+F=30 INV-BLAST obj=120 art=inv room=3 img=1 pstate=0 mode=0 pos=(100,180) loaded=2 skip=0 sz=(320x224)
+F=30 INV-BLAST obj=231 art=inv room=3 img=1 pstate=0 mode=0 pos=(190,180) loaded=3 skip=0 sz=(320x224)
+F=30 INV-BLAST obj=118 art=inv room=3 img=1 pstate=0 mode=0 pos=(280,180) loaded=4 skip=0 sz=(320x224)
+F=30 INV-BLAST obj=124 art=inv room=3 img=1 pstate=0 mode=0 pos=(370,180) loaded=5 skip=0 sz=(320x224)
+F=30 INV-BLAST obj=165 art=inv room=3 img=1 pstate=0 mode=0 pos=(460,180) loaded=6 skip=0 sz=(320x224)
+F=30 INVBOARD blast obj114 idx=0 count=6 room=26 frame=30
+F=30 BLAST_DUMP[0] obj=114 mode=0 pos=(0,0) img=1
+F=30 BLAST_DUMP[1] obj=120 mode=0 pos=(100,180) img=1
+F=30 BLAST_DUMP[2] obj=231 mode=0 pos=(190,180) img=1
+F=30 BLAST_DUMP[3] obj=118 mode=0 pos=(280,180) img=1
+F=30 BLAST_DUMP[4] obj=124 mode=0 pos=(370,180) img=1
+F=30 BLAST_DUMP[5] obj=165 mode=0 pos=(460,180) img=1
+F=30 step2.5b blast-inventory: loaded=6 skipped=0
+F=30 ACTOR: id=1 costume=0002 cel=52 pos=(213,405) elev=0 xstart=0 scale=(255,255) w=24 top=148 bot=421 room=26 hd=1 rel=(-36,-196) limb0=(-36,-196) nLimb=2 face=1
+F=30 ACTOR: id=2 costume=0154 cel=64 pos=(350,234) elev=0 xstart=0 scale=(255,255) w=24 top=134 bot=231 room=26 hd=1 rel=(-30,-100) limb0=(-30,-100) nLimb=1 face=1
+F=30 hdperf: lade kostuem akos=154 frame=64 ms=5 w=0 h=0 call=render cache=kalt
+F=30 costume HIT: actor=2 costume=0154 cel=64 pos=(1280,536) surf=228x388 sort=234 scl=255,255 blit=228x388
+F=30 costume HIT: actor=1 costume=0002 cel=52 pos=(816,592) surf=160x248 sort=405 scl=255,255 blit=160x248
+F=30 costume HIT: actor=1 costume=0002 cel=31 pos=(708,836) surf=328x848 sort=405 scl=255,255 blit=328x848
+F=30 step2.6 costumes: loaded=3 skipped=78 (noCostume=78 noCel=0 noHdCostume=0 loadFail=0) maskiert=1532 saum=0 randdeckend=0 randhalb=34920 px=268509 rest8=0 schatten=457
+F=30 hdperf: kostuempfad je Eintrag laden=120 vorbereiten=19 punkte=1253 rest8=218 us
+F=30 hdperf: kostuempfad 96 Eintraege, 4578593 Punkte, 30892 Zeilen, rest8-Flaeche=427779, gesamt 154 ms, dies Bild Treffer 2 Dekodes 1
+F=30 step2.6b ui-overlay: pixels=0 (optimized: 8-bit scan) zeit 5 ms im Schnitt, max 41 ms (30 Bilder)
+F=30 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=26 frame=30
+F=30 step2.6c inv-board: deferred=1 pos=(0,0) surf=2560x1888 drawn=4833280
+F=30 step2.6d inv-items-over-board: items=5 drawn=100699
+F=30 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224) src=(0,0) dst=(280,124)

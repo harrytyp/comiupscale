@@ -5059,6 +5059,34 @@ int step2_fgPixels = 0;
 				if (((pix >> 24) & 0xFF) >= 128) {
 					dstRow[mx] = pix;
 					drawn++;
+				} else if (_hdBackgroundSurface.getPixels()) {
+					// Issue #61: Der Rand des Bretts ist im HD-Asset durchsichtig und
+					// soll den Raum zeigen. Step 2 hatte dort bereits die 8-Bit-Ebene
+					// (hochskaliert) eingetragen; 2.6c deckt nur Alpha >= 128 ab und
+					// liess sie stehen. Deshalb hier den HD-Hintergrund aus demselben
+					// Ausschnitt wie in Step 1 einsetzen -- aber nur, wo noch der
+					// 8-Bit-Wert steht. Ein bereits gezeichnetes HD-Objekt oder -Kostuem
+					// hat eine andere Farbe und bleibt dadurch erhalten.
+					const int sx8 = MIN(visX - 1, mx * visW / MAX(1, hdW));
+					const int sy8 = MIN(visH - 1, my * visH / MAX(1, hdH));
+					if (sx8 >= 0 && sy8 >= 0) {
+						const uint8 curIdx = *(const uint8 *)vs->getBasePtr(sdX + sx8, sy8 + sdTop);
+						const uint32 acht = (uint32)_currentPalette[curIdx * 3]
+						                  | ((uint32)_currentPalette[curIdx * 3 + 1] << 8)
+						                  | ((uint32)_currentPalette[curIdx * 3 + 2] << 16) | 0xFF000000u;
+						if (dstRow[mx] == acht) {
+							const int bgx = srcBgX + mx, bgy = srcBgY + my;
+							if (bgx >= 0 && bgy >= 0 && bgx < _hdBackgroundSurface.w && bgy < _hdBackgroundSurface.h) {
+								const byte *bp = (const byte *)_hdBackgroundSurface.getBasePtr(bgx, bgy);
+								if (bgBpp == 4) {
+									dstRow[mx] = *(const uint32 *)bp;
+								} else {
+									dstRow[mx] = (uint32)bp[0] | ((uint32)bp[1] << 8) | ((uint32)bp[2] << 16) | 0xFF000000u;
+								}
+								drawn++;
+							}
+						}
+					}
 				}
 			}
 		}
