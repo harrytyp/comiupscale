@@ -259,6 +259,32 @@ def step_alpha_bleed(cfg, progress):
             "%s: %s written, %s skipped, %s alpha pixels differ"
             % (src_name, stats["written"], stats["skipped"], stats["alpha_diff"]))
         did_work = True
+    # Kostueme genauso behandeln, aber ohne Keyfill: ihre Transparenz kommt aus der Cel-Maske,
+    # nicht aus einer Schluesselfarbe. Ohne diesen Schritt bleibt die Farbe unter Alpha 0 stehen
+    # und der Upscaler zieht sie in die Kante; im Pack war das der weisse Saum am Nebel
+    # (Kostuem 0013_AKOS_0063, Issue #51).
+    source = _p("assets", "extracted", "COMI", "costumes")
+    reference = _p("hd", "costumes")
+    output = _p("assets", "upscaled", "costumes_bleed")
+    if os.path.isdir(source) and os.path.isdir(reference):
+        task = progress.add_task("  Bleed + upscale (costumes)...", total=100)
+
+        def report_c(done, total=None, name=None, task=task):
+            if total is None:
+                progress.update(task, description="  %s" % done)
+            else:
+                progress.update(task, completed=int(done * 100 / max(total, 1)))
+
+        stats = upscale_backend.upscale_dir(
+            source, output, model_path, workers=2, reference_dir=reference,
+            alpha_interp="bilinear", backend=backend, kaggle=kaggle, progress=report_c,
+            keyfill=False, key_transparent=False)
+        progress.update(task, completed=100)
+        ui.success("costumes: %s written, %s skipped, %s alpha pixels differ"
+                   % (stats["written"], stats["skipped"], stats["alpha_diff"]))
+        did_work = True
+    else:
+        ui.info("Costume bleed skipped - extracted costumes or HD reference missing")
     return did_work
 
 
@@ -368,6 +394,48 @@ def step_videos(cfg, progress):
     return True
 
 
+def step_edge_check(cfg, progress):
+    """Weisse Farbe unter Alpha 0 in den Texturen finden (und optional fuellen).
+
+    Der Fehler ist im Pack aufgetreten: durchsichtige Pixel trugen Weiss, der Upscaler
+    zog es in die Kante und das Motiv bekam einen hellen Saum (Issue #51, Nebel Raum 13).
+    Der Schritt meldet solche Dateien nach dem Deploy. Mit alpha.repair_white=true werden
+    sie gleich gefuellt; Alpha bleibt dabei unangetastet.
+    """
+    script = _p("scripts", "fix_white_alpha.py")
+    if not os.path.exists(script):
+        ui.warn("fix_white_alpha.py not found, skipping edge check")
+        return False
+    hd = None
+    for kandidat in (_p("hd"), _p("game", "hd"), _p("ScummVM", "monkey3", "hd")):
+        if os.path.isdir(kandidat):
+            hd = kandidat
+            break
+    ordner = [os.path.join(hd, n) for n in ("costumes", "objects", "objects_layers")
+              if hd and os.path.isdir(os.path.join(hd, n))]
+    if not ordner:
+        ui.warn("HD directory not found")
+        return False
+    reparieren = bool(cfg["alpha"].get("repair_white", False))
+    args = [_py(), script] + ordner + (["--reparieren"] if reparieren else [])
+    res = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=3600)
+    zeilen = [z for z in (res.stdout or "").splitlines() if z.strip()]
+    befund = [z for z in zeilen if z.startswith("Befund") or z.startswith("gefuellt")]
+    for z in befund[:20]:
+        ui.info("  " + z)
+    if len(befund) > 20:
+        ui.info("  ... %d weitere" % (len(befund) - 20))
+    if zeilen:
+        ui.info("  " + zeilen[-1])
+    if reparieren and befund:
+        ui.success("Edge check: %d Datei(en) gefuellt" % len(befund))
+    elif befund:
+        ui.warn("Edge check: %d Datei(en) mit weisser Farbe unter Alpha 0" % len(befund))
+    else:
+        ui.success("Edge check: keine weissen Raender")
+    return bool(befund)
+
+
 def step_packcheck(cfg, progress):
     """HD-Pack-Manifest pruefen: Version, Raumabdeckung, Objektzahl."""
     import os
@@ -448,6 +516,7 @@ PIPELINE_STEPS = [
     ("🩸  Alpha Bleed",            step_alpha_bleed),
     ("📋  Deploy",                 step_deploy),
     ("📝  Manifest",               step_manifest),
+    ("🩹  Edge Check",            step_edge_check),
     ("📦  Pack Check",            step_packcheck),
     ("📊  Summary",                step_summary),
 ]

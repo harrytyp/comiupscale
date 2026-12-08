@@ -62,6 +62,10 @@ Consequences:
   `alpha.key_transparent` (default true) makes every palette entry of a mask colour transparent
   before the upscale, even where the room mask picked another index; without it the key area of
   a cel is upscaled as a solid green or magenta rectangle (issue #44).
+  Costumes go through the same bleed, without keyfill: their transparency comes from the cel mask.
+  Textures upscaled before that rule carried white under transparent pixels and got a light fringe;
+  `alpha.repair_white` (default false) makes the new `step_edge_check` fill those colours, and the
+  step reports them either way (`scripts/fix_white_alpha.py`, issue #51).
 - `scummvm.source`: build the fork or download a binary.
 
 ## Only the used part is upscaled
