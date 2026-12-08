@@ -1,0 +1,128 @@
+Using configuration file: /opt/data/local/comi-hd-repo/release/linux/scummvm_video.ini
+WARNING: Could not initialize SDL joystick: SDL not built with joystick support!
+WARNING: You are missing a valid 'translations.dat' file. GUI translation will not be available!
+WARNING: generateZipSet: Could not find 'gui-icons.dat'!
+WARNING: ScummEngine: HD path from game-dir sibling: /opt/data/worktrees/comi-c/run/hd!
+WARNING: HDAssetManager: HD mode ENABLED at /opt/data/worktrees/comi-c/run/hd!
+WARNING: HDAssetManager: room 25 has two different backgrounds (/opt/data/worktrees/comi-c/run/hd/backgrounds/0025_banjo.png, /opt/data/worktrees/comi-c/run/hd/backgrounds/bg_0025.png); using /opt/data/worktrees/comi-c/run/hd/backgrounds/bg_0025.png!
+WARNING: hd_trace: HdCostumeManager: 25302 HD costume frames available!
+WARNING: HdFontManager: Font 0 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: /opt/data/worktrees/comi-c/run/hd/fonts/FONT0.NUT_chars.png!
+WARNING: HdFontManager: Font 1 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: /opt/data/worktrees/comi-c/run/hd/fonts/FONT1.NUT_chars.png!
+WARNING: HdFontManager: Font 2 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: /opt/data/worktrees/comi-c/run/hd/fonts/FONT2.NUT_chars.png!
+WARNING: HdFontManager: Font 3 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: /opt/data/worktrees/comi-c/run/hd/fonts/FONT3.NUT_chars.png!
+WARNING: HdFontManager: Font 4 ist vollstaendig deckend (kein Alpha, veraltetes Platzhalter-Sheet) - wird verworfen: /opt/data/worktrees/comi-c/run/hd/fonts/FONT4.NUT_chars.png!
+WARNING: HD mode enabled, scale=4, path=/opt/data/worktrees/comi-c/run/hd!
+WARNING: HDAssetManager: Converting 24-bit PNG to 32-bit RGBA!
+WARNING: HD: preloaded bg_0000 (2560x1920) scale=4!
+WARNING: HD: init at 2560x1920 fmt=32 bpp err=0!
+WARNING: HQ-MUSIC: no audio file /opt/data/worktrees/comi-c/run/hd/audio/16 The International Ship of Mojo.wav (cue 1203-P~1.IMX) via mixer path!
+WARNING: hd_trace-arm: enter room=30 hasBg=1 ziel=30 armed=0 inv=0 hdCur=-1!
+WARNING: HDAssetManager: Converting 24-bit PNG to 32-bit RGBA!
+WARNING: hd_trace-arm: loaded room=30 ziel=30 match=1 armed=0 inv=0 hdCur=30!
+WARNING: hd_trace-arm: after-arm room=30 ziel=30 armed=1 armFrame=0 inv=0 hdCur=30!
+WARNING: HD: loaded bg for room 30 (2560x1920) scale=4 (room 640x480)!
+WARNING: JEV HARNESS: init v=8 hasKey=0 fd=9 path=/opt/data/worktrees/comi-c/reports/konform/issue60/run_seq_step1/jev_cmd.fifo!
+WARNING: OBJQUEUE: 982 object textures queued for lazy loading!
+WARNING: hd_trace-arm: capture room=30 armed=1 inv=0 capInv=0 hdCur=30 comp=2560x1920 shots=0!
+WARNING: CURSORBLIT 1 t=3733 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace-arm: capture room=30 armed=1 inv=0 capInv=0 hdCur=30 comp=2560x1920 shots=1!
+WARNING: CURSORBLIT 2 t=3932 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 3 t=4136 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 4 t=4364 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 5 t=4572 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 6 t=4758 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 7 t=4983 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 8 t=5175 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 9 t=5401 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 10 t=5614 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 11 t=5799 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 12 t=6070 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 13 t=6325 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 14 t=6617 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 15 t=6799 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 16 t=7114 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 17 t=7384 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 18 t=7585 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 19 t=7779 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 20 t=7986 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 21 t=8227 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 22 t=8488 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 23 t=8725 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 24 t=8982 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 25 t=9244 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 26 t=9430 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 27 t=9616 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 28 t=9798 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 29 t=9983 w=1 h=1 hash=4b95f515!
+WARNING: HD DEBUG: frame=30 bg=2560x1920 screen=640x480 comp=2560x1920 autoshots=0!
+WARNING: CURSORBLIT 30 t=10168 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 31 t=10405 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 32 t=10608 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 33 t=10818 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 34 t=11018 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 35 t=11215 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 36 t=11406 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 37 t=11597 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 38 t=11791 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 39 t=12000 w=1 h=1 hash=4b95f515!
+WARNING: HQ-MUSIC: no audio file /opt/data/worktrees/comi-c/run/hd/audio/16 The International Ship of Mojo.wav (cue 1202-P~1.IMX) via mixer path!
+WARNING: CURSORBLIT 40 t=12018 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace-arm: enter room=29 hasBg=1 ziel=30 armed=1 inv=0 hdCur=-1!
+WARNING: HDAssetManager: Converting 24-bit PNG to 32-bit RGBA!
+WARNING: hd_trace-arm: loaded room=29 ziel=30 match=0 armed=1 inv=0 hdCur=29!
+WARNING: hd_trace-arm: after-arm room=29 ziel=30 armed=1 armFrame=0 inv=0 hdCur=29!
+WARNING: HD: loaded bg for room 29 (2560x1920) scale=4 (room 640x480)!
+WARNING: JEV HARNESS: ROOM 29!
+WARNING: CURSORBLIT 41 t=12178 w=320 h=224 hash=78dbe892!
+WARNING: CURSORBLIT 42 t=12543 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 43 t=12721 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 44 t=12891 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 45 t=13062 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 46 t=13234 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 47 t=13404 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 48 t=13574 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 49 t=13751 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 50 t=13935 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 51 t=14106 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 52 t=14275 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 53 t=14459 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 54 t=14641 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 55 t=14826 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 56 t=15000 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 57 t=15178 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 58 t=15348 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 59 t=15519 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 60 t=15692 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 61 t=15864 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 62 t=16035 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 63 t=16255 w=1 h=1 hash=4b95f515!
+WARNING: hd_trace-arm: capture room=29 armed=1 inv=0 capInv=0 hdCur=29 comp=2560x1920 shots=61!
+WARNING: CURSORBLIT 64 t=16426 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 65 t=16599 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 66 t=16769 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 67 t=16939 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 68 t=17113 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 69 t=17282 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 70 t=17493 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 71 t=17665 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 72 t=17844 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 73 t=18020 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 74 t=18190 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 75 t=18360 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 76 t=18532 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 77 t=18704 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 78 t=18877 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 79 t=19055 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 80 t=19226 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 81 t=19396 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 82 t=19569 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 83 t=19741 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 84 t=19913 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 85 t=20084 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 86 t=20254 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 87 t=20425 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 88 t=20598 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 89 t=20769 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 90 t=20940 w=1 h=1 hash=4b95f515!
+WARNING: CURSORBLIT 91 t=21111 w=1 h=1 hash=4b95f515!
+User picked target 'comi' (engine ID 'scumm', game ID 'comi')...

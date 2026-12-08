@@ -1,0 +1,34 @@
+{
+ "issue": 60,
+ "title": "Kurzer Grafik-Glitch beim Raumwechsel (Wechsel 30->29, Raum 29)",
+ "room": 29,
+ "stand": "2026-12-08, Lane C (Branch fix/lane-c60c, Basis origin/main). Sichtpaar aus dem vorhandenen Wechsel-Lauf reports/konform/issue60/run_switch (30->29->30), eigenes Mass measure_60_pair.py / Messbelege verify_60.py+.txt. Kein Fix, keine Code-Aenderung, hd/ unangetastet.",
+ "findings": [
+  "Raumbestimmung der Issue-Screenshots: s60_1.png (1313x983) korreliert (grau, 320x240) am besten mit hd/backgrounds/0029_voodoo-e.png (0,8565; zweitbester 0064_portrait 0,3802) und mit dem Wechsel-Dump h00033 (Raum 29) 0,8487 gegen h00000 (Raum 30) -0,1758. s60_1 ist also Raum 29. s60_2.png (1312x982) korreliert am besten mit 0013_plndrmap (0,8671; zweitbester 0023_clring-b 0,4531), also Raum 13 (Karte). Die beiden Screenshots zeigen verschiedene Raeume; das Paar wird fuer Raum 29 gebaut. Beleg: verify_60.txt Abschnitt 1.",
+  "Der Wechsel-Lauf reports/konform/issue60/run_switch (FIFO-Kommandos room 29 / room 30, HD_DUMP_SEQ, 110 h-/r-Frames) wechselt bei Dump-idx 33 (frames.txt frame=68) und idx 70 (frame=142): r_i gegen r_(i-1) springt dort auf MAE 65,49 bzw. 65,70 (Korrelation -0,124 bzw. -0,108). idx 33 ist damit der erste Frame nach 30->29. Beleg: verify_60.txt Abschnitt 2.",
+  "Native HD-vs-8-Bit-Messung (r 640x480 per LANCZOS auf h 1280x960, Differenz ueber alle drei Kanaele): Raum-29-Plateau idx 33..69 (37 Frames) MAE 6,57..6,58, Korrelation 0,9706, 18,7 Prozent der Pixel ueber 25; Raum 30 vorher (idx 0..32) MAE 5,83..5,85, nachher (idx 70+) 6,38..6,39. Groesste Abweichung max_mae 6,5839; gewaehlt wurde im Plateau der frueheste Frame idx 33 (MAE 6,5757 = 99,88 Prozent vom Max), also der eigentliche Wechsel-Frame. Beleg: verify_60.txt Abschnitt 3, messung.txt.",
+  "Paar h00033/r00033 (8bit.png = r skaliert, hd.png = h, 8bit_nativ.png = r 640x480, diff.png): mittlere Summen-Differenz 19,73, 18,72 Prozent der Pixel ueber 25, staerkster 8x8-Block Summe 661,8 bei h(176,160) = Spiel (88,80). Groesste zusammenhaengende Differenzflaechen (Summe>60): Spiel (155,179)-(210,292) Flaecher 8453 max 720; Spiel (64,40)-(131,98) 3702 max 714; Spiel (389,7)-(530,58) 1818 max 336; Spiel (324,108)-(357,152) 1059 max 478. Beleg: verify_60.txt Abschnitt 4.",
+  "Tatsaechlich dargestelltes Fenster (display/, 640x480, 30 fps, 301 Frames): die beiden grossen Bildspruenge fallen mit den Raumwechseln zusammen (f0072->f0073 MAE 72,74; f0168->f0169 75,15). Dazwischen wird jeweils ein STEHENDES Zwischenbild gehalten: f0062..f0072 (11 Frames ~0,37 s) bzw. f0163..f0168 (6 Frames ~0,20 s). f0062 hat mittlere Helligkeit 66,90 (vorher f0060 54,48, nachher f0073 98,46), Korrelation zu f0060 +0,7235 (MAE 13,46) und zu f0080 -0,0319 (MAE 72,80): es ist weder der alte noch der neue Raum. Das ist die einzige kurze, klar abgrenzbare Zwischen-Darstellung im Fenster. Beleg: verify_60.txt Abschnitt 5 (Bild als zwischen_f0062.png beigelegt).",
+  "Grenzen: Das Sichtpaar stammt aus den h-/r-Dumps desselben Frames; es zeigt den stehenden HD-vs-8-Bit-Unterschied des ersten Raum-29-Frames, nicht den kurzen Zwischenzustand selbst (dafuer gibt es in diesem Lauf keine 8-Bit-Referenz). Ob der gehaltene Zwischenzustand der gemeldete Glitch ist oder eine gewollte Wechsel-/Ladeanzeige, ist mit den vorhandenen Daten nicht entschieden. Der zweite Screenshot (Raum 13) ist nicht als Paar ausgestellt. Kein Fix, hd/ und Saves unveraendert."
+ ],
+ "bilder": [
+  {
+   "datei": "zwischen_f0062.png",
+   "caption": "Tatsaechlich dargestelltes Zwischenbild waehrend des Wechsels 30->29 (f0062, 640x480, ~0,37 s gehalten, weder Raum 30 noch Raum 29)"
+  },
+  {
+   "datei": "screenshot_s60_1.png",
+   "caption": "Issue-Screenshot s60_1.png, per Korrelation 0,8565 als Raum 29 (0029_voodoo-e) bestimmt"
+  }
+ ],
+ "questions": [
+  {
+   "text": "Das Sichtpaar zeigt den ersten Frame nach dem Wechsel 30->29 (h00033/r00033, HD gegen 8-Bit). Zusaetzlich liegt das tatsaechlich dargestellte Zwischenbild waehrend des Wechsels bei (f0062, ~0,37 s gehalten, weder alter noch neuer Raum). Welche Auffaelligkeit entspricht dem von dir gemeldeten Glitch?",
+   "options": [
+    "a) Die stehende Differenz im Sichtpaar: im Raum-29-Bild weicht vor allem der Bereich Spiel ca. (64,40)-(210,292) in HD stark vom 8-Bit-Bild ab (die groessten roten Flaechen in diff.png) - dort sitzt der Glitch.",
+    "b) Das gehaltene Zwischenbild beim Wechsel (f0062): genau dieser kurze Zustand fuer ~0,2-0,4 s ist der Glitch, nicht das fertige Raum-29-Bild.",
+    "c) Etwas anderes: der Glitch ist weder die stehende Differenz noch das Zwischenbild (bitte im Screenshot markieren, welcher Bereich/welcher Moment es ist)."
+   ]
+  }
+ ]
+}
