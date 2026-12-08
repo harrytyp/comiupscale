@@ -2,23 +2,34 @@
   "issue": 59,
   "title": "Visueller Glitch nach dem Ziehen der Alligator-Zunge (Raum 30)",
   "room": 30,
-  "stand": "2026-12-08, Lane B (Branch fix/lane-b59), Standardlauf sicht.sh 59 30: Raum 30 (Voodoo-Huette) ueber --boot-param=30, Sichtpaar aus EINEM Frame h00105/r00105, Korrelation 0,979 (sicher). Zungen-Trigger per Harness (FIFO) versucht; Aktor-/Kostuemspur in run_zunge/state_zug2.log. Produktionspack hd/ und release/linux/saves unveraendert.",
+  "stand": "2026-12-08, Lane B (Branch fix/lane-b59), Standardlauf sicht.sh 59 30: Raum 30 (Voodoo-Huette) ueber --boot-param=30, Sichtpaar aus EINEM Frame h00105/r00105, Korrelation 0,979 (sicher). Zungen-Trigger per Harness (FIFO) versucht, aber nicht als sichtbare Zieh-Sequenz erreicht; Aktor-/Kostuem- und Objektspur in run_zunge/state_zug2.log, state_probe2.log, state_probe3.log. Produktionspack hd/ und release/linux/saves unveraendert, kein Asset getauscht.",
   "findings": [
-    "Sichtpaar aus Raum 30, Engine-Lauf ueber sicht.sh (eigener Lauf): Basis h00105.ppm/r00105.ppm, Korrelation 0,979, mittlere Differenz 17,39 (reports/sicht/59/messung.txt, ausrichtung.txt). Das Paar ist als 8bit.png/hd.png/diff.png abgelegt; 8bit_nativ.png ist die unskalierte 640x480-Vorlage.",
-    "Raum 30 ist die Voodoo-Huette: ROOM OBJ oi=9 obj=711 name=voodoo-alligator-tongue pos=(264,120) sz=(24x40) state=0, dazu oi=10 obj=710 name=voodoo-alligator-object pos=(232,88) sz=(120x224). Beleg: reports/sicht/59/run_zunge/state_zug2.log (ROOM OBJ / JEV OBJSTATE).",
-    "Object-Map config/object_map.json: Objekt 711 (voodoo-alligator-tongue) hat genau einen HD-Zustand 0 mit Datei 0030_voodoo-alligator-tongue_0000.png; Objekt 710 (voodoo-alligator-object) ist zwar als Objekt gefuehrt, hat aber leere state_files/layer_files, also keine eigene HD-Zeichnung. Die HD-Zunge liegt als 2560x1920-Layer in hd/objects_layers/0030_voodoo-alligator-tongue_0000.png (opake Flaeche bbox (1056,480)-(1152,640), entspricht Spielkoordinate (264,120) bei Faktor 4).",
-    "Zungen-Trigger erreichbar, aber in der Aufnahme nicht als sichtbare Zieh-Animation belegt: FIFO 'act 6 711' (SENTENCE verb=6 obj=711, Entry 162) lies Guybrush von (128,183) nach (228,336) laufen (JEV EGO F=90..F=120); danach bleibt Kostuem 0002 cel=19 stehen, Objekt 710/711 state=0 unveraendert, kein cutsceneDepth>0. FIFO 'useobj 711 6' (Entry 162) aus der Ferne bewirkte keine Bewegung. Damit ist der Zungen-Zug in diesem Lauf nicht als abgeschlossene Zieh-Sequenz belegt (Grenze).",
-    "Verb-Entries der Zunge (eigene Abfrage 'entry 711 <verb>'): nur verb 6 -> Entry 162, verb 7 -> 270, verb 8 -> 231; verb 0..5 und 9..20 -> 0. Der Alligator (710) hat dieselben drei Coin-Verben (6->121, 7->228, 8->198). Welcher Coin-Verb dem 'Ziehen' entspricht, ist ohne echten Klickpfad nicht eindeutig; die drei Entries sind der Beleg dafuer, dass die Zunge ueber das Coin-System (verb 6/7/8) ansprechbar ist.",
-    "Sichtbare HD-Abweichung im ausgestellten Paar (Frame 105, Raum 30): ueber die ganze Flaeche mittlere Summen-Differenz 17,39, 19,3 % der Pixel ueber 25. Im Alligator-Rechteck (game 232,88-352,312) Mittel 18,70 (max 281, 21,3 % >25); im Zungen-Rechteck (264,120-288,160) Mittel 25,32 (max 233, 32,9 % >25). Die helle Zungenflaeche ist damit der lokal auffaelligste Bereich, aber ohne Zieh-Frame nicht sicher als der gemeldete Glitch belegbar.",
-    "Grenzen: Der Standardlauf endet mit rc=124 (timeout 90 s), liefert aber 200/200 h-/r-Dumps; das Paar stammt aus diesen Dumps. Der Zungen-Zieh-Zustand (offener Alligatormund / Guybrush-Geste) wurde nicht erreicht, deshalb zeigt das Paar den Ruhezustand von Raum 30. Kein Fix, kein Asset-Tausch, hd/ unangetastet."
+    "Sichtpaar aus Raum 30 (eigener Lauf, sicht.sh): Basis h00105.ppm/r00105.ppm, Korrelation 0,979, mittlere Differenz 17,39 (reports/sicht/59/messung.txt und ausrichtung.txt). Das Paar liegt als 8bit.png/hd.png/diff.png vor, 8bit_nativ.png ist die unskalierte 640x480-Vorlage. Der Lauf endet mit rc=124 (timeout 90 s), hat aber 200/200 h-/r-Dumps geschrieben.",
+    "Raum 30 ist die Voodoo-Huette: ROOM OBJ oi=9 obj=711 name=voodoo-alligator-tongue pos=(264,120) sz=(24x40) state=0 und oi=10 obj=710 name=voodoo-alligator-object pos=(232,88) sz=(120x224) state=0. Beleg: reports/sicht/59/run_zunge/state_zug2.log (ROOM OBJ / JEV OBJSTATE).",
+    "config/object_map.json: Objekt 711 (voodoo-alligator-tongue) hat genau einen HD-Zustand 0 mit 0030_voodoo-alligator-tongue_0000.png; Objekt 710 (voodoo-alligator-object) ist als Objekt gefuehrt, hat aber leere state_files und layer_files, also keine eigene HD-Zeichnung. Die HD-Zunge liegt als Layer hd/objects_layers/0030_voodoo-alligator-tongue_0000.png (2560x1920) mit opaker Flaeche bbox (1056,480)-(1152,640), das entspricht Spielkoordinate (264,120) bei Faktor 4.",
+    "Zungen-Trigger erreichbar, aber nicht als abgeschlossene Zieh-Animation belegt: FIFO 'act 6 711' (SENTENCE verb=6 obj=711, Entry 162) laesst Guybrush von (128,183) nach (228,336) laufen (JEV EGO F=90..F=120, state_probe2/state_zug2), danach bleibt Kostuem 0002 cel=19 stehen, Objekt 710/711 state=0 unveraendert, kein cutsceneDepth>0 und kein Objekt-Zustandswechsel.",
+    "Auch direkte Objekt-Scripts ohne Satzpfad aendern nichts: 'useobj 711 6/7/8' (Entries 162/270/231) und 'useobj 710 6/7/8' (Entries 121/228/198) aus naeher Position (241,326) erzeugen keine Zieh-Geste und keinen Zustandswechsel; Kostuem 0002 bleibt bei cel=31, cutsceneDepth bleibt 0 (state_probe2.log, state_probe3.log). Der Zungen-Zug ist im reinen --boot-param-Lauf damit nicht als Animation erreichbar (Grenze); ein Fortschritts-/Spielstand-Kontext fehlt.",
+    "Verb-Entries der Zunge (eigene Abfrage 'entry 711 <verb>'): nur verb 6 -> Entry 162, verb 7 -> Entry 270, verb 8 -> Entry 231; verb 0..5 und 9..20 -> 0. Der Alligator (710) hat dieselben drei Coin-Verben (6->121, 7->228, 8->198). Die Zunge haengt also am Coin-System (verb 6/7/8); welcher Coin-Verb das Ziehen ist, liess sich ohne echten Klick-/Fortschrittspfad nicht abschliessend belegen.",
+    "Bildmessung des ausgestellten Paares (eigene Rechnung mit PIL auf 8bit.png und hd.png, beide 1280x960): mittlere Summen-Differenz 17,39, 19,3 % der Pixel ueber 25. Der groesste Einzelblock liegt bei Spielkoordinate (104,48)-(112,64) mit Mittel 240 - das ist die Mauszeiger-Position (FRAMESTATE mx=104 my=56), also der HD-Cursor gegen den 8-Bit-Cursor, nicht der Alligator.",
+    "Im Alligator-Rechteck (Spiel 232,88-352,312) ist die mittlere Differenz 18,70, der staerkste 8x8-Block 67,7 bei Spiel (288,112)-(296,120), also am rechten Rand der Zunge. Das Zungen-Rechteck (264,120-288,160) hat Mittel 25,32 (max 233, 32,9 % >25) und den staerksten Block 59,7. Damit ist die Zunge im Ruhezustand der lokal auffaelligste Alligator-Bereich, aber ohne Zieh-Frame nicht sicher als der gemeldete Glitch belegbar.",
+    "Verdacht fuer die Zieh-Flaeche: Objekt 710 (der Alligator) hat in HD keine eigene Zeichnung (state_files/layer_files leer), nur die Zunge 711 hat HD-Art. Wenn der Zug den Alligator-Zustand aendert, muss dieser aus der 8-Bit-/Hintergrundebene kommen, waehrend die HD-Zunge darueber liegt; genau dort (Alligator-Koerper plus Zunge, Spiel ca. 232,88-352,312) ist die wahrscheinliche Glitch-Flaeche. Das ist eine begruendete Kandidatenflaeche, kein gemessener Zieh-Beleg.",
+    "Grenzen: Das ausgestellte Paar zeigt den Ruhezustand von Raum 30, nicht den Zieh-Moment. Der echte Zieh-Zustand (offener Alligatormund / Guybrush-Geste) wurde in der verfuegbaren Zeit nicht erreicht. Kein Fix, keine Asset-Aenderung, hd/ unangetastet."
+  ],
+  "paare": [
+    {
+      "caption": "Ausschnitt Alligator + Zunge (Spiel 232,88-352,312) aus demselben Frame h00105/r00105",
+      "8bit": "8bit_alligator.png",
+      "hd": "hd_alligator.png",
+      "diff": "diff_alligator.png"
+    }
   ],
   "questions": [
     {
-      "text": "Im Sichtpaar aus Raum 30 ist die Zunge der lokal auffaelligste HD-Bereich (Mittel 25,3 gegen 18,7 im Alligator-Rechteck), aber der echte Zieh-Moment war per FIFO nicht als Animation ausloesbar. Welche Beobachtung soll ich als Naechstes absichern?",
+      "text": "Das Sichtpaar zeigt Raum 30 im Ruhezustand; der Zieh-Moment war per FIFO nicht ausloesbar. Im Ausschnitt ist die Zunge der lokal auffaelligste HD-Bereich, und dem Alligator-Koerper (Objekt 710) fehlt eine eigene HD-Zeichnung. Was zeigt der Glitch bei dir am deutlichsten?",
       "options": [
-        "a) Die Zunge selbst: kleines helles Rechteck an der Alligator-Schnauze, das beim Ziehen in HD anders aussieht als in 8 Bit.",
-        "b) Guybrush: seine Figur/Geste beim Ziehen wirkt in HD verzerrt oder falsch eingefaerbt.",
-        "c) Nur ein kurzer Moment direkt nach dem Zug (1-2 Frames), danach ist das Bild wieder sauber."
+        "a) Die Zunge selbst: das helle Rechteck an der Alligator-Schnauze sieht beim Ziehen in HD falsch aus (Farbe/Kante/Position).",
+        "b) Der Alligator-Koerper: er wirkt beim Ziehen in HD verzerrt, blockig oder falsch eingefaerbt, waehrend die Zunge stimmt.",
+        "c) Guybrush: seine Figur oder Geste direkt nach dem Zug ist in HD falsch, und der Alligator ist nur mitbetroffen."
       ]
     }
   ]
