@@ -217,13 +217,18 @@ if [ "$PRUEFEN" -eq 1 ] || [ "$HOLEN" -eq 1 ]; then
         QUIET=1
         pruefe_alles
         QUIET=0
+        # Grosse Pakete nur holen, wenn etwas fehlt. --aktualisieren heisst: nichts Grosses
+        # nachladen, nur die Aenderungspakete anwenden (das ist der Sinn des Updaters).
         if [ "$FEHLT" -eq 0 ]; then
-            echo "Alles vorhanden, nichts zu holen."
-            exit 0
+            echo "Alle Bausteine vorhanden."
+        elif [ "$AKTUALISIEREN" -eq 1 ]; then
+            echo "Fehlende Bausteine werden bei --aktualisieren nicht nachgeladen."
+        else
+            hole_pakete
         fi
-        hole_pakete
         # Kleine Aenderungen kommen als eigene Pakete dazu (scripts/patches_manifest.txt).
-        # Damit muss fuer zwei getauschte Dateien nicht das ganze Texturpaket geladen werden.
+        # Sie werden IMMER angewendet, auch wenn sonst alles vorhanden ist; angewendete
+        # Pakete stehen in <ziel>/hd/.patches und werden nicht zweimal geladen.
         if [ -f "$ROOT/scripts/patches_manifest.txt" ]; then
             echo "== Aenderungspakete"
             bash "$ROOT/scripts/patch_apply.sh" "$ZIEL/hd" "$ROOT/scripts/patches_manifest.txt" \
