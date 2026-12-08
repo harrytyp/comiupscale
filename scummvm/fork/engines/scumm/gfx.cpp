@@ -4079,6 +4079,18 @@ int step2_fgPixels = 0;
 
 			bool foundAnyLimb = false;
 
+			// Spur fuer #44: welche Cels liefert die Limb-Erkennung fuer diesen Akteur?
+			// Nur mit HD_TRACE_DRAW, damit der Normallauf unberuehrt bleibt.
+			if (getenv("HD_TRACE_DRAW") && getenv("HD_TRACE_LIMBS")) {
+				char celBuf[96];
+				int pos = 0;
+				celBuf[0] = '\0';
+				for (int li = 0; li < a->_hdNumLimbs && li < 8; li++)
+					pos += snprintf(celBuf + pos, sizeof(celBuf) - pos, "%s%d", li ? "," : "", a->_hdLimbCel[li]);
+				hdPrintf("LIMBS ai=%d akos=%04d n=%d cels=%s sameCel=%d", ai, a->_costume,
+				         a->_hdNumLimbs, celBuf, (int)sameCel);
+			}
+
 			if (sameCel && firstCel > 0 && _hdCostumeManager->hasCostume(a->_costume, firstCel)) {
 				// Complete character: single entry at actor's base position
 				int sortKey = (int)a->getPos().y - (int)a->_layer * 2000;
