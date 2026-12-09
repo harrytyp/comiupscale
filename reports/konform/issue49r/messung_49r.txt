@@ -1,0 +1,23 @@
+# Issue 49r - Schaerfemessung (Methode wie 49d)
+SD 16x19: px=173 bbox=(27,16,42,34) -> x4=64x76 an (108,64)
+
+[SD-Form: #35-BMPs, wie gespeichert]
+  cursor_000001_d44230a2.bmp   alpha>0     px=1098 bbox=(0, 0, 79, 13) x4=320x56
+  cursor_000001_d44230a2.bmp   alpha>=128  px=1078 bbox=(0, 0, 79, 13) x4=320x56
+  cursor_000002_77a0f246.bmp   alpha>0     px=1098 bbox=(0, 0, 79, 13) x4=320x56
+  cursor_000002_77a0f246.bmp   alpha>=128  px=1078 bbox=(0, 0, 79, 13) x4=320x56
+  Hinweis: beide BMPs enthalten eine weisse 80x14-Leiste, nicht die
+  16x19-Glyphe. Die SD-Form wird deshalb aus der harten 4x-Silhouette
+  des Ist-Assets gelesen; diese ist blockweise uniform.
+
+[Messung]
+49d Kandidat weiss (uebernommen aus messung_49d.txt) pixel=11125 bbox=(64, 36, 243, 215) gleich= 58.60% kanten>24= 2574 kanten>128= 1180 grad_mittel= 15.33 form_iou=34.78%
+Ist-Asset system-cursor-icon_0000                  pixel= 2768 bbox=(108, 64, 171, 139) gleich= 37.07% kanten>24=  839 kanten>128=  432 grad_mittel= 23.01 form_iou=100.00%
+Ist-Asset system-cursor-icon_0001                  pixel= 2768 bbox=(108, 64, 171, 139) gleich= 26.49% kanten>24= 1081 kanten>128=  346 grad_mittel= 23.83 form_iou=100.00%
+49r Kandidat weiss                                 pixel= 2768 bbox=(108, 64, 171, 139) gleich= 91.78% kanten>24=  436 kanten>128=  436 grad_mittel= 20.96 form_iou=100.00%
+49r Kandidat rot (255,20,0)                        pixel= 2768 bbox=(108, 64, 171, 139) gleich= 91.78% kanten>24=  436 kanten>128=  436 grad_mittel= 20.96 form_iou=100.00%
+
+weiche Kanten (24<diff<=128) = kanten>24 - kanten>128:
+  Ist _0000                  407
+  49d weiss (uebernommen)    1394
+  49r weiss                  0
