@@ -1,0 +1,11 @@
+Frame-Paar: reports/konform/issue63/run63d/scene/h_scene_f256.ppm / r_scene_f256.ppm
+Szene: Raum 72, F=256 (Log F), Mort actor=4 costume=0365 cel=0
+DRAW kostuem actor=4 costume=0365 cel=0 hd=(1008,972) 8bit=(252,243) blit=576x624
+
+Befehl: /opt/data/local/comi-hd-repo/venv/bin/python reports/konform/issue63/run63d/measure_scene.py
+HD  (h_scene_f256, 1280x960): box=288x312@504,486 weiss=7105 px (7.91% der Box) groesste=7104 bbox=(54, 138, 114, 99)
+8bit(r_scene_f256, 640x480): box=144x156@252,243 weiss=0 px (0.00% der Box) groesste=0 bbox=(0, 0, 0, 0)
+
+Pack (nur lesen): /opt/data/local/comi-hd-repo/venv/bin/python reports/konform/issue63/analyze_63c.py
+AKOS_0365, alle 12 Frames: weiss ca. 28800 px, groesste zusammenhaengende Flaeche ca. 28740 px, bbox=(108,274) 228x201, fill=0.627
+AKOS_0363, alle 104 Frames: weiss=0
