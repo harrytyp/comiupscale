@@ -42,7 +42,8 @@ Befehl und vollstaendige Rohausgabe:
 
 Die Restweiss-Werte (60–85 px) sind die bewusst nicht angetasteten kleinen
 Glanzsprenkel; der Block selbst ist in allen 12 Frames auf 0 Weiss-Pixel.
-Kandidat: `hd_candidate63/costumes/LFLF_0072_AKOS_0365_aframe_0..11.png`.
+Kandidat: `hd_candidate63/LFLF_0072_AKOS_0365_aframe_0..11.png` (identisch auch
+unter `hd_candidate63/costumes/`, das der Lauf als Pack nutzt).
 
 ## 2. Lauf mit dem Kandidatenpack
 
