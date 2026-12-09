@@ -2,34 +2,48 @@
   "issue": 63,
   "title": "Mort wird falsch gerendert: weisser Block im HD-Bild",
   "room": 72,
-  "stand": "2026-12-09, Lane C (Branch fix/lane-c63d), Merge 7446e263 auf main. Das Paar stammt aus einem Frame des echten Szenenlaufs (Raum 72, F=256, Mort costume 0365 cel 0), weil die Szene nur nach dem Pin-Aufnehmen erscheint und sicht.sh keinen Eingabepfad hat.",
+  "stand": "2026-12-09, Kandidatenlauf 63e auf main (Merge a494eea0): repariertes AKOS-0365-Kandidatenpack, Weissblock im Rendering 7105 -> 0 px (F=244, cel 0). Das Produktionspack ist unveraendert, der Kandidat liegt unter hd_candidate63/.",
   "findings": [
-    "Der Pin wird mit Verb 7 aufgenommen (F=243: INV count=1 objs=707), danach wechselt das Spiel nach Raum 72 und Mort erscheint als actor=4 costume=0365.",
-    "Im HD-Komposit sitzt ein zusammenhaengender weisser Block von 7105 Pixeln (7,91 Prozent der Mort-Box, 114x99 px) im Oberkoerper; in der 8-Bit-Referenz desselben Frames ist kein reiner Weiss-Pixel vorhanden (0 px).",
-    "Die HD-Textur selbst enthaelt den Block: alle 12 Frames von AKOS_0365 haben rund 28800 weisse Pixel mit einer zusammenhaengenden Flaeche von etwa 28740 Pixeln; AKOS_0363 (Raum 72 ohne Mort) hat 0 weisse Pixel.",
-    "Differenzbild: mittlere Summen-Differenz 19,83 zwischen HD und hochskalierter 8-Bit-Referenz."
+    "Der weisse Block steckt in der HD-Textur: alle 12 Frames von AKOS_0365 tragen rund 28800 weisse Pixel, davon etwa 28720 in einer zusammenhaengenden Flaeche.",
+    "Der Kandidat ersetzt diese Flaeche durch den x4-hochskalierten 8-Bit-Inhalt (Crop 144x156 aus Raum 72); der Alpha-Kanal bleibt byte-identisch, ausserhalb des Blocks aendert sich kein Pixel.",
+    "Im gerenderten HD-Bild sinkt die Weissflaeche der Mort-Box bei F=244 (cel 0, beide Laeufe gleicher Frame) von 7105 auf 0 Pixel; die 8-Bit-Referenz hat dort ebenfalls 0.",
+    "Der Kandidat ist eine Notloesung: x4-Nearest liefert weiche 8-Bit-Kanten statt echter HD-Rekonstruktion, und alle 12 Frames nutzen die Cel-0-Farben."
   ],
   "paare": [
     {
-      "caption": "Mort nach dem Pin-Aufnehmen, Raum 72, F=256 (gleicher Frame)",
+      "caption": "Produktionspack, Raum 72, F=256, Mort nach dem Pin-Aufnehmen (Block sichtbar)",
       "8bit": "8bit.png",
       "hd": "hd.png",
       "diff": "diff.png"
+    },
+    {
+      "caption": "Kandidatenpack, Raum 72, F=244, cel 0: HD nach der Reparatur neben der 8-Bit-Referenz desselben Frames",
+      "8bit": "8bit_f244.png",
+      "hd": "hd_kandidat.png",
+      "diff": "diff_f244.png"
     }
   ],
   "bilder": [
     {
       "datei": "markierung.png",
-      "caption": "HD links, 8-Bit-Referenz rechts (2x), roter Rahmen um den weissen Block"
+      "caption": "Produktionspack (links) gegen 8-Bit-Referenz (rechts, 2x), roter Rahmen um den weissen Block"
+    },
+    {
+      "datei": "hd_prod_f244.png",
+      "caption": "Produktionspack, derselbe Frame F=244 wie der Kandidat: der Block ist im Oberkoerper zu sehen"
+    },
+    {
+      "datei": "markierung_kandidat.png",
+      "caption": "Mort-Box in doppelter Groesse: Produktionspack links, Kandidat Mitte, 8-Bit-Referenz rechts"
     }
   ],
   "questions": [
     {
-      "text": "Was siehst du im Build, wenn Mort nach dem Aufnehmen der Nadel in der Folgeszene erscheint?",
+      "text": "Der Kandidat entfernt den weissen Block, ersetzt ihn aber nur durch hochskalierten 8-Bit-Inhalt. Wie soll ich mit dem Kandidatenpack umgehen?",
       "options": [
-        "a) Ein deutlich weisser Block im Oberkoerper, so wie in der HD-Aufnahme links.",
-        "b) Mort sieht normal aus, kein weisser Block.",
-        "c) Der Block ist nur kurz zu sehen oder wandert mit der Bewegung."
+        "a) Als Produktionspack einspielen: Block ist weg, dafuer weiche 8-Bit-Kanten an dieser Stelle.",
+        "b) Nicht einspielen und stattdessen eine echte HD-Rekonstruktion der 12 Frames versuchen.",
+        "c) Einspielen, aber vorher pro Cel eine eigene 8-Bit-Referenz ziehen, damit die Farben der uebrigen Cels stimmen."
       ]
     }
   ]

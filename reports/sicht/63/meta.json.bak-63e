@@ -1,0 +1,36 @@
+{
+  "issue": 63,
+  "title": "Mort wird falsch gerendert: weisser Block im HD-Bild",
+  "room": 72,
+  "stand": "2026-12-09, Lane C (Branch fix/lane-c63d), Merge 7446e263 auf main. Das Paar stammt aus einem Frame des echten Szenenlaufs (Raum 72, F=256, Mort costume 0365 cel 0), weil die Szene nur nach dem Pin-Aufnehmen erscheint und sicht.sh keinen Eingabepfad hat.",
+  "findings": [
+    "Der Pin wird mit Verb 7 aufgenommen (F=243: INV count=1 objs=707), danach wechselt das Spiel nach Raum 72 und Mort erscheint als actor=4 costume=0365.",
+    "Im HD-Komposit sitzt ein zusammenhaengender weisser Block von 7105 Pixeln (7,91 Prozent der Mort-Box, 114x99 px) im Oberkoerper; in der 8-Bit-Referenz desselben Frames ist kein reiner Weiss-Pixel vorhanden (0 px).",
+    "Die HD-Textur selbst enthaelt den Block: alle 12 Frames von AKOS_0365 haben rund 28800 weisse Pixel mit einer zusammenhaengenden Flaeche von etwa 28740 Pixeln; AKOS_0363 (Raum 72 ohne Mort) hat 0 weisse Pixel.",
+    "Differenzbild: mittlere Summen-Differenz 19,83 zwischen HD und hochskalierter 8-Bit-Referenz."
+  ],
+  "paare": [
+    {
+      "caption": "Mort nach dem Pin-Aufnehmen, Raum 72, F=256 (gleicher Frame)",
+      "8bit": "8bit.png",
+      "hd": "hd.png",
+      "diff": "diff.png"
+    }
+  ],
+  "bilder": [
+    {
+      "datei": "markierung.png",
+      "caption": "HD links, 8-Bit-Referenz rechts (2x), roter Rahmen um den weissen Block"
+    }
+  ],
+  "questions": [
+    {
+      "text": "Was siehst du im Build, wenn Mort nach dem Aufnehmen der Nadel in der Folgeszene erscheint?",
+      "options": [
+        "a) Ein deutlich weisser Block im Oberkoerper, so wie in der HD-Aufnahme links.",
+        "b) Mort sieht normal aus, kein weisser Block.",
+        "c) Der Block ist nur kurz zu sehen oder wandert mit der Bewegung."
+      ]
+    }
+  ]
+}
