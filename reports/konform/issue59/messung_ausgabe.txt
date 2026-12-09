@@ -1,0 +1,97 @@
+=== reports/konform/issue59/screenshot.png (1223x987) ===
+Kacheln: 285 (128px, Schritt 64) | Median-NCC aller Peaks 0.618 | Median-Rauschen(P95) 0.365
+
+Region                      Koordinaten | Messung                                                                                                                       | Bewertung
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+alligator/guybrush      413,183-728,709 | block= 2px (Anteil 0.50) | dx= 15 dy=  3 | eqH=0.14 eqV=0.08 | NCC=0.864 Rauschen(P95)=0.466 Abstand=+0.398 | MAD=23.5 (Rauschen 38.8) | DUPLIKAT/VERSATZ
+zunge                   500,220-620,360 | block= 2px (Anteil 0.48) | dx=-14 dy=-15 | eqH=0.14 eqV=0.15 | NCC=0.489 Rauschen(P95)=0.247 Abstand=+0.242 | MAD=40.7 (Rauschen 50.9) | unauffaellig
+wand-textur              700,64-780,280 | block= 2px (Anteil 0.53) | dx= -2 dy= 15 | eqH=0.11 eqV=0.17 | NCC=0.600 Rauschen(P95)=0.381 Abstand=+0.219 | MAD=22.0 (Rauschen 35.1) | unauffaellig
+cursor (bekannt)         190,80-225,135 | block= 2px (Anteil 0.52) | dx=-37 dy= 49 | eqH=0.14 eqV=0.14 | NCC=0.266 Rauschen(P95)=0.159 Abstand=+0.106 | MAD=22.5 (Rauschen 23.3) | unauffaellig
+
+Kacheln mit deutlichem Duplikat-Peak (Abstand>=0.25, NCC>=0.75): 27/285
+  x= 320 y= 512 | block= 2px (Anteil 0.50) | dx= 16 dy= -3 | eqH=0.19 eqV=0.13 | NCC=0.817 Rauschen(P95)=0.179 Abstand=+0.639 | MAD=18.8 (Rauschen 31.6)
+  x=1024 y= 768 | block= 2px (Anteil 0.41) | dx= 15 dy= -1 | eqH=0.37 eqV=0.25 | NCC=0.766 Rauschen(P95)=0.150 Abstand=+0.615 | MAD=10.0 (Rauschen 20.6)
+  x= 960 y= 192 | block= 2px (Anteil 0.45) | dx=  0 dy=-33 | eqH=0.28 eqV=0.35 | NCC=0.972 Rauschen(P95)=0.357 Abstand=+0.615 | MAD=3.9 (Rauschen 8.7)
+  x= 960 y= 128 | block= 2px (Anteil 0.47) | dx=  0 dy= 33 | eqH=0.25 eqV=0.33 | NCC=0.968 Rauschen(P95)=0.363 Abstand=+0.605 | MAD=4.2 (Rauschen 9.4)
+  x= 960 y=   0 | block= 2px (Anteil 0.51) | dx=  0 dy=-17 | eqH=0.17 eqV=0.34 | NCC=0.921 Rauschen(P95)=0.339 Abstand=+0.583 | MAD=nan (Rauschen 10.3)
+  x= 960 y=  64 | block= 2px (Anteil 0.49) | dx=  0 dy= 16 | eqH=0.19 eqV=0.34 | NCC=0.923 Rauschen(P95)=0.345 Abstand=+0.578 | MAD=4.4 (Rauschen 10.3)
+  x= 576 y= 859 | block= 2px (Anteil 0.46) | dx=-15 dy= -2 | eqH=0.24 eqV=0.14 | NCC=0.781 Rauschen(P95)=0.233 Abstand=+0.548 | MAD=21.7 (Rauschen 38.4)
+  x= 192 y= 384 | block= 2px (Anteil 0.58) | dx= 15 dy= -8 | eqH=0.06 eqV=0.08 | NCC=0.808 Rauschen(P95)=0.285 Abstand=+0.523 | MAD=31.4 (Rauschen 42.4)
+  x= 960 y= 320 | block= 2px (Anteil 0.38) | dx=  0 dy=-47 | eqH=0.26 eqV=0.31 | NCC=0.891 Rauschen(P95)=0.370 Abstand=+0.521 | MAD=9.5 (Rauschen 12.6)
+  x= 960 y= 256 | block= 2px (Anteil 0.38) | dx=  0 dy= 16 | eqH=0.31 eqV=0.38 | NCC=0.937 Rauschen(P95)=0.474 Abstand=+0.463 | MAD=3.6 (Rauschen 8.7)
+  ... 17 weitere (alle mit denselben ca. 16-px-Texturversaetzen)
+Restliche 258 Kacheln: unauffaellig.
+
+=== reports/sicht/59/hd.png (1280x960) ===
+Kacheln: 266 (128px, Schritt 64) | Median-NCC aller Peaks 0.614 | Median-Rauschen(P95) 0.360
+
+Region                      Koordinaten | Messung                                                                                                                       | Bewertung
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+alligator/guybrush      408,180-713,690 | block= 2px (Anteil 0.52) | dx=-18 dy=  4 | eqH=0.24 eqV=0.13 | NCC=0.715 Rauschen(P95)=0.130 Abstand=+0.585 | MAD=17.3 (Rauschen 37.7) | unauffaellig
+zunge                   492,216-608,352 | block= 2px (Anteil 0.55) | dx= 15 dy= -1 | eqH=0.16 eqV=0.16 | NCC=0.532 Rauschen(P95)=0.305 Abstand=+0.228 | MAD=23.5 (Rauschen 38.4) | unauffaellig
+wand-textur              686,65-764,274 | block= 2px (Anteil 0.61) | dx= 10 dy=-16 | eqH=0.09 eqV=0.10 | NCC=0.637 Rauschen(P95)=0.443 Abstand=+0.194 | MAD=23.3 (Rauschen 37.3) | unauffaellig
+cursor (bekannt)         192,80-226,134 | block= 2px (Anteil 0.55) | dx=-64 dy= 38 | eqH=0.18 eqV=0.19 | NCC=0.532 Rauschen(P95)=0.291 Abstand=+0.241 | MAD=22.9 (Rauschen 27.9) | unauffaellig
+
+Kacheln mit deutlichem Duplikat-Peak (Abstand>=0.25, NCC>=0.75): 23/266
+  x= 960 y= 192 | block= 2px (Anteil 0.44) | dx=  0 dy=-16 | eqH=0.35 eqV=0.40 | NCC=0.979 Rauschen(P95)=0.223 Abstand=+0.756 | MAD=3.2 (Rauschen 8.2)
+  x= 960 y= 128 | block= 2px (Anteil 0.48) | dx=  0 dy= 16 | eqH=0.31 eqV=0.37 | NCC=0.982 Rauschen(P95)=0.235 Abstand=+0.747 | MAD=3.2 (Rauschen 8.6)
+  x= 320 y= 512 | block= 2px (Anteil 0.50) | dx= 15 dy= -3 | eqH=0.22 eqV=0.11 | NCC=0.839 Rauschen(P95)=0.141 Abstand=+0.698 | MAD=15.3 (Rauschen 35.5)
+  x= 960 y= 256 | block= 2px (Anteil 0.40) | dx=  0 dy=-32 | eqH=0.37 eqV=0.42 | NCC=0.947 Rauschen(P95)=0.254 Abstand=+0.693 | MAD=4.6 (Rauschen 9.1)
+  x= 960 y= 320 | block= 2px (Anteil 0.45) | dx=  0 dy=-16 | eqH=0.26 eqV=0.30 | NCC=0.885 Rauschen(P95)=0.195 Abstand=+0.689 | MAD=7.1 (Rauschen 13.1)
+  x= 960 y=   0 | block= 2px (Anteil 0.53) | dx=  0 dy=-16 | eqH=0.22 eqV=0.31 | NCC=0.913 Rauschen(P95)=0.241 Abstand=+0.672 | MAD=nan (Rauschen 10.2)
+  x= 960 y=  64 | block= 2px (Anteil 0.52) | dx=  0 dy= 16 | eqH=0.23 eqV=0.32 | NCC=0.912 Rauschen(P95)=0.255 Abstand=+0.657 | MAD=4.0 (Rauschen 9.9)
+  x= 384 y= 640 | block= 2px (Anteil 0.58) | dx= 15 dy=  2 | eqH=0.20 eqV=0.11 | NCC=0.825 Rauschen(P95)=0.211 Abstand=+0.614 | MAD=18.9 (Rauschen 33.2)
+  x= 960 y= 448 | block= 2px (Anteil 0.54) | dx=  0 dy= 16 | eqH=0.20 eqV=0.20 | NCC=0.803 Rauschen(P95)=0.210 Abstand=+0.593 | MAD=11.1 (Rauschen 15.8)
+  x=1088 y= 256 | block= 2px (Anteil 0.41) | dx= 15 dy=  3 | eqH=0.37 eqV=0.35 | NCC=0.764 Rauschen(P95)=0.232 Abstand=+0.532 | MAD=7.3 (Rauschen 9.0)
+  ... 13 weitere (alle mit denselben ca. 16-px-Texturversaetzen)
+Restliche 243 Kacheln: unauffaellig.
+
+=== reports/sicht/59/8bit.png (1280x960) ===
+Kacheln: 266 (128px, Schritt 64) | Median-NCC aller Peaks 0.626 | Median-Rauschen(P95) 0.380
+
+Region                      Koordinaten | Messung                                                                                                                       | Bewertung
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+alligator/guybrush      408,180-713,690 | block= 2px (Anteil 0.32) | dx=-15 dy=  3 | eqH=0.12 eqV=0.07 | NCC=0.774 Rauschen(P95)=0.145 Abstand=+0.629 | MAD=15.6 (Rauschen 36.9) | DUPLIKAT/VERSATZ
+zunge                   492,216-608,352 | block= 2px (Anteil 0.49) | dx= 15 dy= -2 | eqH=0.07 eqV=0.07 | NCC=0.584 Rauschen(P95)=0.329 Abstand=+0.255 | MAD=22.5 (Rauschen 37.1) | unauffaellig
+wand-textur              686,65-764,274 | block= 2px (Anteil 0.39) | dx= 14 dy=-24 | eqH=0.09 eqV=0.11 | NCC=0.700 Rauschen(P95)=0.490 Abstand=+0.209 | MAD=22.6 (Rauschen 35.6) | unauffaellig
+cursor (bekannt)         192,80-226,134 | block= 2px (Anteil 0.45) | dx=-37 dy= 47 | eqH=0.08 eqV=0.08 | NCC=0.324 Rauschen(P95)=0.170 Abstand=+0.154 | MAD=21.9 (Rauschen 23.7) | unauffaellig
+
+Kacheln mit deutlichem Duplikat-Peak (Abstand>=0.25, NCC>=0.75): 26/266
+  x= 320 y= 512 | block= 2px (Anteil 0.29) | dx= 20 dy= -4 | eqH=0.12 eqV=0.06 | NCC=0.843 Rauschen(P95)=0.189 Abstand=+0.654 | MAD=14.9 (Rauschen 32.3)
+  x= 384 y= 512 | block= 2px (Anteil 0.32) | dx=-15 dy=  3 | eqH=0.12 eqV=0.07 | NCC=0.774 Rauschen(P95)=0.145 Abstand=+0.629 | MAD=15.6 (Rauschen 36.9)
+  x= 960 y= 320 | block= 2px (Anteil 0.54) | dx=  0 dy=-16 | eqH=0.09 eqV=0.12 | NCC=0.899 Rauschen(P95)=0.292 Abstand=+0.607 | MAD=7.9 (Rauschen 14.0)
+  x= 384 y= 640 | block= 2px (Anteil 0.47) | dx= 15 dy=  2 | eqH=0.09 eqV=0.05 | NCC=0.869 Rauschen(P95)=0.270 Abstand=+0.599 | MAD=16.9 (Rauschen 31.5)
+  x= 960 y= 192 | block= 2px (Anteil 0.53) | dx=  0 dy=-16 | eqH=0.09 eqV=0.12 | NCC=0.939 Rauschen(P95)=0.368 Abstand=+0.571 | MAD=5.0 (Rauschen 10.5)
+  x= 960 y= 128 | block= 2px (Anteil 0.53) | dx=  0 dy= 32 | eqH=0.10 eqV=0.14 | NCC=0.940 Rauschen(P95)=0.377 Abstand=+0.563 | MAD=5.4 (Rauschen 11.0)
+  x= 960 y= 448 | block= 2px (Anteil 0.54) | dx=  0 dy=-16 | eqH=0.09 eqV=0.10 | NCC=0.816 Rauschen(P95)=0.254 Abstand=+0.562 | MAD=11.8 (Rauschen 15.9)
+  x= 960 y= 256 | block= 2px (Anteil 0.53) | dx=  0 dy=-16 | eqH=0.09 eqV=0.12 | NCC=0.919 Rauschen(P95)=0.374 Abstand=+0.545 | MAD=5.1 (Rauschen 10.8)
+  x= 192 y= 384 | block= 2px (Anteil 0.53) | dx= 19 dy=-10 | eqH=0.02 eqV=0.03 | NCC=0.812 Rauschen(P95)=0.294 Abstand=+0.518 | MAD=30.5 (Rauschen 39.9)
+  x= 960 y=  64 | block= 2px (Anteil 0.45) | dx=  0 dy= 16 | eqH=0.10 eqV=0.16 | NCC=0.904 Rauschen(P95)=0.386 Abstand=+0.517 | MAD=5.5 (Rauschen 11.4)
+  ... 16 weitere (alle mit denselben ca. 16-px-Texturversaetzen)
+Restliche 240 Kacheln: unauffaellig.
+
+=== Vergleich derselben Regionen (Screenshot / Ruhe-HD / Ruhe-8bit) ===
+Region                 Bild      Block px       dx / dy       eqH / eqV  NCC / Rauschen(P95)     MAD / MAD-Rauschen | Bewertung
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+alligator/guybrush     shot             2        +15/+3       0.14/0.08          0.864/0.466              23.5/38.8 | DUPLIKAT/VERSATZ
+alligator/guybrush     hd               2        -18/+4       0.24/0.13          0.715/0.130              17.3/37.7 | unauffaellig
+alligator/guybrush     8bit             2        -15/+3       0.12/0.07          0.774/0.145              15.6/36.9 | DUPLIKAT/VERSATZ
+zunge                  shot             2       -14/-15       0.14/0.15          0.489/0.247              40.7/50.9 | unauffaellig
+zunge                  hd               2        +15/-1       0.16/0.16          0.532/0.305              23.5/38.4 | unauffaellig
+zunge                  8bit             2        +15/-2       0.07/0.07          0.584/0.329              22.5/37.1 | unauffaellig
+wand-textur            shot             2        -2/+15       0.11/0.17          0.600/0.381              22.0/35.1 | unauffaellig
+wand-textur            hd               2       +10/-16       0.09/0.10          0.637/0.443              23.3/37.3 | unauffaellig
+wand-textur            8bit             2       +14/-24       0.09/0.11          0.700/0.490              22.6/35.6 | unauffaellig
+cursor (bekannt)       shot             2       -37/+49       0.14/0.14          0.266/0.159              22.5/23.3 | unauffaellig
+cursor (bekannt)       hd               2       -64/+38       0.18/0.19          0.532/0.291              22.9/27.9 | unauffaellig
+cursor (bekannt)       8bit             2       -37/+47       0.08/0.08          0.324/0.170              21.9/23.7 | unauffaellig
+
+=== Aufloesungsvergleich Screenshot vs. ausgerichtetes hd.png / 8bit.png ===
+Region                      Koordinaten |     MAD HD   MAD 8bit | naeher an
+------------------------------------------------------------------------------------------
+alligator/guybrush      413,183-728,709 |      90.52      92.98 | HD
+zunge                   500,220-620,360 |     119.31     116.89 | 8bit (Aufloesung reduziert)
+wand-textur              700,64-780,280 |      45.16      46.25 | HD
+cursor (bekannt)         190,80-225,135 |     107.19      13.53 | 8bit (Aufloesung reduziert)
+Frame ohne Cursor                     - |      24.74      29.39 | HD
+
