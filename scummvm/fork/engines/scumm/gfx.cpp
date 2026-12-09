@@ -9564,7 +9564,18 @@ void Gdi::writeRoomColor(byte *dst, byte color) const {
 #pragma mark --- Transition effects ---
 #pragma mark -
 
+#define HD_TRACE_EFFECT(what, a, b, c, d) do { \
+	if (getenv("HD_TRACE_EFFEKT")) { \
+		int hdSlot = _currentScript; \
+		int hdScript = (hdSlot != 0xFF) ? vm.slot[hdSlot].number : -1; \
+		long hdOff = (hdSlot != 0xFF) ? (long)(_scriptPointer - _scriptOrgPointer) : -1; \
+		hdPrintf("EFFEKT %s script=%d off=%ld room=%d frame=%d a=%d b=%d c=%d d=%d", \
+		         what, hdScript, hdOff, _currentRoom, _hdFrameCount, a, b, c, d); \
+	} \
+} while (0)
+
 void ScummEngine::fadeIn(int effect) {
+	HD_TRACE_EFFECT("fadeIn", effect, 0, 0, 0);
 	if (_disableFadeInEffect || (_game.id == GID_MANIAC && _game.platform == Common::kPlatformAmiga)) {
 		// fadeIn() calls can be disabled in TheDig after a SMUSH movie
 		// has been played. Like the original interpreter, we introduce
@@ -9623,6 +9634,7 @@ void ScummEngine::fadeIn(int effect) {
 }
 
 void ScummEngine::fadeOut(int effect) {
+	HD_TRACE_EFFECT("fadeOut", effect, 0, 0, 0);
 	// Screen fades are disabled in the Amiga version of
 	// Maniac Mansion, verified on WinUAE
 	if (_game.id == GID_MANIAC && _game.platform == Common::kPlatformAmiga) {
@@ -9703,6 +9715,7 @@ void ScummEngine::fadeOut(int effect) {
  * @param a		the transition effect to perform
  */
 void ScummEngine::transitionEffect(int a) {
+	HD_TRACE_EFFECT("transitionEffect", a, 0, 0, 0);
 	int delta[16]; // Offset applied during each iteration
 	int tab_2[16];
 	int i, j;
@@ -9805,6 +9818,7 @@ void ScummEngine::transitionEffect(int a) {
  * dissolveEffect(virtsrc[0].width, 1) produces a line-by-line dissolve
  */
 void ScummEngine::dissolveEffect(int width, int height) {
+	HD_TRACE_EFFECT("dissolveEffect", width, height, 0, 0);
 	// Apparently Mac versions discarded this effect
 	if (_macScreen)
 		return;
@@ -9962,6 +9976,7 @@ void ScummEngine::dissolveEffect(int width, int height) {
 }
 
 void ScummEngine::scrollEffect(int dir) {
+	HD_TRACE_EFFECT("scrollEffect", dir, 0, 0, 0);
 #ifndef DISABLE_TOWNS_DUAL_LAYER_MODE
 	// The FM-Towns versions use smooth scrolling here, but only for left and right.
 	if (_enableSmoothScrolling && dir > 1) {

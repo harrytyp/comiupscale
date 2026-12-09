@@ -748,6 +748,13 @@ void ScummEngine_v8::o8_resourceRoutines() {
 void ScummEngine_v8::o8_roomOps() {
 	byte subOp = fetchScriptByte();
 	int a, b, c, d, e;
+	if (getenv("HD_TRACE_EFFEKT")) {
+		int hdSlot = _currentScript;
+		int hdScript = (hdSlot != 0xFF) ? vm.slot[hdSlot].number : -1;
+		long hdOff = (hdSlot != 0xFF) ? (long)(_scriptPointer - _scriptOrgPointer - 1) : -1;
+		hdPrintf("EFFEKT roomOps script=%d off=%ld room=%d frame=%d subop=0x%02x",
+		         hdScript, hdOff, _currentRoom, _hdFrameCount, subOp);
+	}
 
 	switch (subOp) {
 	case SO_ROOM_PALETTE:		// Set room palette
@@ -1110,6 +1117,13 @@ void ScummEngine_v8::o8_systemOps() {
 
 void ScummEngine_v8::o8_startVideo() {
 	int len = resStrLen(_scriptPointer);
+	if (getenv("HD_TRACE_EFFEKT")) {
+		int hdSlot = _currentScript;
+		int hdScript = (hdSlot != 0xFF) ? vm.slot[hdSlot].number : -1;
+		long hdOff = (hdSlot != 0xFF) ? (long)(_scriptPointer - _scriptOrgPointer) : -1;
+		hdPrintf("EFFEKT startVideo script=%d off=%ld room=%d frame=%d file=%s",
+		         hdScript, hdOff, _currentRoom, _hdFrameCount, (const char*)_scriptPointer);
+	}
 
 	_splayer->play((const char*)_scriptPointer, 12);
 

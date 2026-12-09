@@ -43,6 +43,8 @@ static inline bool hdInvTraceScript(int n) {
 
 /* Start executing script 'script' with the given parameters */
 void ScummEngine::runScript(int script, bool freezeResistant, bool recursive, int *lvarptr, int cycle) {
+	if (getenv("HD_TRACE_EFFEKT"))
+		hdPrintf("EFFEKT runScript n=%d room=%d frame=%d", script, _currentRoom, _hdFrameCount);
 	// JEV HARNESS: script starts, for tracing what a click triggers.
 	if (getenv("JEV_NO_DEBUGGER") && _jevOpcodeTrace > 0)
 		hdPrintf("JEV RUNSCRIPT n=%d room=%d", script, _currentRoom);
@@ -120,6 +122,8 @@ void ScummEngine::runScript(int script, bool freezeResistant, bool recursive, in
 }
 
 void ScummEngine::runObjectScript(int object, int entry, bool freezeResistant, bool recursive, int *vars, int slot, int cycle) {
+	if (getenv("HD_TRACE_EFFEKT"))
+		hdPrintf("EFFEKT runObjectScript obj=%d entry=%d room=%d frame=%d", object, entry, _currentRoom, _hdFrameCount);
 	// JEV HARNESS: trace verb execution so the harness can see whether a clicked or
 	// requested action actually reaches the game's per-object scripts.
 	if (getenv("JEV_NO_DEBUGGER") && _jevOpcodeTrace > 0)

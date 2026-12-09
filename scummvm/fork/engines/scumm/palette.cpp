@@ -19,6 +19,8 @@
  *
  */
 
+#define FORBIDDEN_SYMBOL_ALLOW_ALL
+
 #include "common/config-manager.h"
 #include "common/system.h"
 #include "common/textconsole.h"
@@ -820,6 +822,13 @@ void ScummEngine::moveMemInPalRes(int start, int end, byte direction) {
 }
 
 void ScummEngine::palManipulateInit(int resID, int start, int end, int time) {
+	if (getenv("HD_TRACE_EFFEKT")) {
+		int hdSlot = _currentScript;
+		int hdScript = (hdSlot != 0xFF) ? vm.slot[hdSlot].number : -1;
+		long hdOff = (hdSlot != 0xFF) ? (long)(_scriptPointer - _scriptOrgPointer) : -1;
+		hdPrintf("EFFEKT palManipulateInit script=%d off=%ld room=%d frame=%d res=%d start=%d end=%d time=%d",
+		         hdScript, hdOff, _currentRoom, _hdFrameCount, resID, start, end, time);
+	}
 #ifndef DISABLE_TOWNS_DUAL_LAYER_MODE
 	if (_game.platform == Common::kPlatformFMTowns && !(_townsPaletteFlags & 1))
 		return;
@@ -1050,6 +1059,13 @@ byte egaFindBestMatch(int r, int g, int b) {
 }
 
 void ScummEngine::darkenPalette(int redScale, int greenScale, int blueScale, int startColor, int endColor) {
+	if (getenv("HD_TRACE_EFFEKT")) {
+		int hdSlot = _currentScript;
+		int hdScript = (hdSlot != 0xFF) ? vm.slot[hdSlot].number : -1;
+		long hdOff = (hdSlot != 0xFF) ? (long)(_scriptPointer - _scriptOrgPointer) : -1;
+		hdPrintf("EFFEKT darkenPalette script=%d off=%ld room=%d frame=%d a=%d b=%d c=%d d=%d e=%d",
+		         hdScript, hdOff, _currentRoom, _hdFrameCount, redScale, greenScale, blueScale, startColor, endColor);
+	}
 	if (_game.platform == Common::kPlatformAmiga && _game.id == GID_INDY4) {
 		startColor = CLIP(startColor, 0, 255);
 
