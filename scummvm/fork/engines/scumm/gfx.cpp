@@ -4060,9 +4060,10 @@ int step2_fgPixels = 0;
 				// Eintrag bekommt (Raum 86: 16 Kostueme vorhanden, 2 Eintraege).
 				FILE *af = fopen("/opt/data/projects/comi-hd/work/dumps/hd_actor_probe.log", "a");
 				if (af) {
-					fprintf(af, "AKTEUR ai=%d akos=%d sichtbar=%d schatten=%d limbs=%d cel0=%d cel1=%d\n",
+					fprintf(af, "AKTEUR ai=%d akos=%d sichtbar=%d schatten=%d limbs=%d cel0=%d cel1=%d raum=%d rel=%d,%d\n",
 					        ai, (int)a->_costume, (int)(a->_visible ? 1 : 0), (int)a->_shadowMode,
-					        (int)a->_hdNumLimbs, (int)a->_hdLimbCel[0], (int)a->_hdLimbCel[1]);
+					        (int)a->_hdNumLimbs, (int)a->_hdLimbCel[0], (int)a->_hdLimbCel[1],
+					        (int)a->_room, (int)a->_hdRelX, (int)a->_hdRelY);
 					fclose(af);
 				}
 			}
@@ -4070,6 +4071,15 @@ int step2_fgPixels = 0;
 				if (a && hdTraceActorWindow(this) && a->_number >= 18 && a->_number <= 30)
 					hdTraceActorHCWrite(this, a, a->_costume == 0 ? "no_costume" : "invisible");
 				step26_noCostume++;
+				step26_skipped++;
+				continue;
+			}
+
+			// #47u: A/B-Schalter fuer die Vermutung, dass die HD-Sammelschleife
+			// Akteure aus einem anderen Raum mit veralteten _hdRelX/_hdRelY
+			// aufnimmt. Nur mit HD_ACTOR_ROOM_GATE=1 wird uebersprungen.
+			static const bool hdActorRoomGate = getenv("HD_ACTOR_ROOM_GATE") != nullptr;
+			if (hdActorRoomGate && a->_room != _currentRoom) {
 				step26_skipped++;
 				continue;
 			}
