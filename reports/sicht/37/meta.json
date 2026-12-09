@@ -2,7 +2,7 @@
   "issue": 37,
   "title": "Inventar wird mit sichtbarem Fehler gezeichnet, solange es offen ist",
   "room": 9,
-  "stand": "fix/lane-b37, Lauf 2026-12-04 19:47 UTC, HD_JUMP_ROOM=9, HD_CAPTURE_ROOM=9, HD_CAPTURE_INV=1, HD_CAPTURE_FRAME=1 HD_CAPTURE_STEP=6, Build scummvm/fork/build-x11",
+  "stand": "fix/lane-b37o von origin/main (563c68f2), Build scummvm/fork/build-x11 aus 2026-12-09; Lauf mit OFFENEM Inventar: Raum 9, Save-Slot 16 (comi.s16 aus issue61/raum9_run), FIFO 'room 9' -> 'key i' -> 'dump', FRAMESTATE inv=1; Sichtpaar aus EINEM Frame h00003/r00003 (frame=51, t=95), Korrelation 0.954.",
   "findings": [
     "Raumwahl aus dem Screenshot in #32: Der sichtbare Streifen unter dem Inventarbrett ist Raum 9 (bg_0009, mittlere Abweichung 5,48 gegen den naechstbesten Raum 16,97). Das Inventarbrett selbst entspricht in diesem Screenshot bereits der HD-Datei 0003_inventory-bg-object_0000.png (Median-Abweichung 2,0).",
     "Kandidat 1 belegt: Wird das Inventarbrett sichtbar, ohne dass die bisherige Erkennung inventoryActive greift (Sprungraeume 25/77/82), verwarf Schritt 2.5 die HD-Textur (Raum 25: CULL obj=114 visible=224576 invActive=0; Raum 77: visible=298816 invActive=0). Sichtbar war das Brett nur als 8-Bit-Ebene aus Schritt 2.6b (Raum 25: ui-overlay pixels=67928).",
@@ -12,15 +12,21 @@
     "Messung nach dem Fix, Raum 25: step2.6c inv-board pos=(0,0) surf=2560x1888 drawn=4137910; Stufendump 4_kostueme jetzt 0,0 mittlere Abweichung/Median 0,0 gegen die HD-Textur. Sauberer Endframe h00000: 1,8 mittlere Abweichung, Median 0,2.",
     "Die automatische Sichtpruefung meldet eine niedrige Korrelation (0,144), weil der 8-Bit-Lauf 640x480 und der HD-Lauf 1600x1200 ohne Fenstermanager unterschiedlich skaliert; die Einzelbilder zeigen denselben Raum 9. Die belastbaren Vorher/Nachher-Zahlen stammen aus den Stufendumps, nicht aus dieser Korrelation.",
     "Neues Paar aus EINEM Lauf, Raum 9: h00091/r00091, Korrelation 0,942, mittlere Differenz 15,42, abweichende Pixel 155374. Das alte Paar mit Korrelation 0,144 ist damit ueberholt.",
-    "Grenze: Das Inventar blieb in Raum 9 geschlossen. Das FIFO-Kommando inv protokolliert INVENTORY 1 invScript=0, es folgt kein RENDER obj=114; auch Right-Click, Taste i und HD_JUMP_ROOM oeffnen das Brett nicht. Brettdeckung gegen 0003_inventory-bg-object_0000.png: HD 0,0065, 8-Bit 0,0066, also geschlossen. Der offene Zustand aus #32 ist ohne den Spielstand des Melders in Raum 9 nicht erreichbar (BEFUND_37 Abschnitt 6). Die drei Optionen und die Frage bleiben unveraendert."
+    "Grenze: Das Inventar blieb in Raum 9 geschlossen. Das FIFO-Kommando inv protokolliert INVENTORY 1 invScript=0, es folgt kein RENDER obj=114; auch Right-Click, Taste i und HD_JUMP_ROOM oeffnen das Brett nicht. Brettdeckung gegen 0003_inventory-bg-object_0000.png: HD 0,0065, 8-Bit 0,0066, also geschlossen. Der offene Zustand aus #32 ist ohne den Spielstand des Melders in Raum 9 nicht erreichbar (BEFUND_37 Abschnitt 6). Die drei Optionen und die Frage bleiben unveraendert.",
+    "Neuer Lauf 2026-12-09 mit OFFENEM Inventar (das alte Paar war geschlossen): Save-Slot 16, Raum 26 geladen, per FIFO 'room 9' nach Raum 9, per FIFO 'key i' geoeffnet (FRAMESTATE inv=1). Die Frames 00003-00014 sind untereinander pixelgleich (mittlere Differenz 0,000); das Sichtpaar nutzt h00003/r00003 (frame=51, t=95) aus EINEM Frame, Korrelation 0,954, mittlere Differenz 15,14.",
+    "Brett gegen HD-Textur 0003_inventory-bg-object_0000.png (2560x1888, Position 0,0): deckende Flaeche 4.136.000 px; ausserhalb der fuenf Inventarsymbole mittlere Abweichung 0,24, Median 0,0, nur 0,08 Prozent der Pixel ueber 40. Die Brettflaeche ist also 1:1 die HD-Textur, nicht ein hochskaliertes 8-Bit-Overlay.",
+    "Durchsichtiger Brettrand (697.280 px, Alpha<128) gegen HD-Raumhintergrund bg_0009: mittlere Abweichung 1,32, Median 0,0, 0,66 Prozent ueber 40. Der Rand zeigt HD-Raum (der #61-Fix greift), keine hochskalierte 8-Bit-Kopie.",
+    "Kandidat 1 nicht belegt: gegen das auf 2560x1920 hochskalierte 8-Bit-Referenzbild r00003 liegt die deckende Brettflaeche bei 15,64 mittlerer Abweichung (Median 7,0, 8,52 Prozent ueber 40), gegen die HD-Textur ausserhalb der Symbole bei 0,24.",
+    "Kandidat 2 nicht belegt: Die Objektliste (JEV OBJSTATE, offenes Inventar) zeigt Raum-9-Objekte (u. a. cannon-treasure-door, cannon-door-keyhole, hook-object, ramrod-object) mit where=1 bzw. -1, also unter dem Brett. Nach dem Overlay (F=51) werden nur die fuenf Inventarsymbole (INV-BLAST obj=120/231/118/124/165) und CURSOR_HD obj=105 gezeichnet. Von 98.630 Pixeln ueber 40 liegen 95.717 (97,05 Prozent) in den Symbolboxen und 2.913 im Cursorbereich; ausserhalb von Symbolen und Cursor: 0.",
+    "Damit ist der gemeldete Glitch in diesem offenen Frame weder Kandidat 1 (8-Bit-Overlay hochskaliert) noch Kandidat 2 (HD-Raumobjekt ueber dem Brett). Sichtbar sind die regulaer gezeichneten HD-Inventarsymbole und der HD-Cursor; der eigentliche Fehler aus dem Screenshot ist mit diesem Frame nicht reproduziert."
   ],
   "questions": [
     {
-      "text": "Ist der Fehler mit dem HD-Inventarbrett, das jetzt nach Raum und UI deckend oben liegt, behoben – oder zeigt dein Screenshot aus #32 einen anderen Zustand (z. B. einzelne 8-Bit-Symbole)?",
+      "text": "Das offene Inventar in Raum 9 zeigt jetzt die HD-Brett-Textur (ausserhalb der Symbole 0,24 mittlere Abweichung) und HD-Raum im transparenten Rand (1,32). Welchen Zustand zeigt dein Screenshot aus #37?",
       "options": [
-        "a) Ja, das HD-Brett soll immer spaet ueber Raum und UI liegen; Fix so behalten.",
-        "b) Nein, im Screenshot sind einzelne Inventarsymbole/8-Bit-Reste das Problem; dort weiter messen.",
-        "c) Nur den Sprunglauf-Sonderfall beheben, das normale Inventar aber unveraendert lassen."
+        "a) Das Brett ist bereits HD; der Fehler liegt an den Inventarsymbolen oder am Cursor und soll dort weiter gemessen werden.",
+        "b) Der Glitch ist ein Raumobjekt ueber dem Brett; bitte den Raum und das Objekt im Screenshot nennen.",
+        "c) Der Glitch ist ein hochskaliertes 8-Bit-Brett; das Brett soll deckend als HD-Textur gezeichnet werden."
       ]
     }
   ]
