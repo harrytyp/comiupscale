@@ -2,7 +2,7 @@
   "issue": 41,
   "title": "Temporary disappearance of parts of the image (chicken, Guybrush's yellow hair)",
   "room": 14,
-  "stand": "2026-12-09, Lane B (#41w): Raum 14 mit Hennen im Bild aufgenommen (400 Frames, 134 HD-Dumps, Kamera xstart=600); temporaeres Verschwinden nicht reproduziert",
+  "stand": "2026-12-09, Lane C (#41x): Ursache der durchscheinenden rechten Henne belegt - Kostuem 0070/Cel 6, Alpha-Pfad, Textur zu 78,27 % Alpha 0; kein Schattenzweig, kein Fix",
   "findings": [
     "Kandidatenpack gegen Produktionspack, 44 PNGs (LFLF 14/AKOS 68, 14/AKOS 70, 1/AKOS 2): Loecher im Roh-Cel 155798 -> 0, geaenderte Pixel 186548, hinzugefuegt 155798, davon begruendet 155798 (Roh-Cel deckend, luma>=100), unbegruendet 0. Zahlen aus messung_kandidaten.csv selbst summiert und unabhaengig am Vollbild nachgezaehlt: Alpha-0-Flaeche 5005844 -> 2572720 Pixel (CSV zaehlt dieselbe Flaeche im Roh-Cel-Massstab: 316593 -> 160795); alle 44 Dateien aendern sich.",
     "Nicht im Bericht, hier nachgemessen: 324588 Vollbild-Pixel verlieren Alpha, aber ausschliesslich aus dem Bereich 1..6 (Kantenglaettung), kein Pixel von 255 auf 0. Der Satz 'kein entferntes Alpha' gilt also fuer den Roh-Cel-Test, fuer die HD-Kante ist er zu absolut.",
@@ -16,7 +16,12 @@
     "In 400 Frames werden die Huhn-Kostueme 0067..0070 von drei Akteuren gezeichnet: 18 (0070, 53 Aufnahmen), 19 (0068, 93), 20 (0068, 41), zusammen 187 Flaechen in 134 HD-Aufnahmen. In jedem Frame ist mindestens eine Henne gezeichnet.",
     "Kriterium fehlender Akteur: 0 fehlende Huhn-Akteure in 395 direkt aufeinanderfolgenden Frame-Paaren gleicher Kamera (4 Kameraspruenge ausgenommen). Akteur 20 laeuft ab F~235 links aus dem Fenster (letzter Blit 4x185 Pixel, danach offscreen) - kein Ausfall.",
     "Kriterium Farbzusammenbruch: 0 einfarbige Flaechen unter den 147 messbaren Huhnflaechen (px>=100, keine <=2 Farben, keine dominante Farbe >=99%); die uebrigen 40 der 187 gezeichneten Flaechen (Akteur 18, Kamera 400, Blitlage hdx 2768..2852) liegen ausserhalb des Komposits (px=0) und sind nicht messbar. 0 von 146 echten messbaren Flaechen ohne Vordergrund gegen bg_0014.png (die 4x185-Randflaeche ausgenommen, sie hat bg_diff_frac=0.000). Vordergrundanteil min. 18,7% (Akteur 18), 23,1% (19), 41,0% (20); kleinste Farbvielfalt 810 bzw. 11029 Farben. Groesster Farbmittelsprung (dmean=70) ist ein Zellwechsel 22->25, kein Zusammenbruch. Nachzaehlung des Orchestrators an farben_shots_41w.csv: 187 Zeilen, davon 40 mit px=0.",
-    "Urteil: das in #41 beschriebene temporaere Verschwinden ist in diesem Fenster NICHT reproduziert. Grenzen: gesetzte statt erlaufene Kamera, --boot-param-Start statt Melder-Spielstand, HD-Dumpgrenze 200 je Lauf, Akteur 20 bei xstart=600 nicht mehr im Fenster."
+    "Urteil: das in #41 beschriebene temporaere Verschwinden ist in diesem Fenster NICHT reproduziert. Grenzen: gesetzte statt erlaufene Kamera, --boot-param-Start statt Melder-Spielstand, HD-Dumpgrenze 200 je Lauf, Akteur 20 bei xstart=600 nicht mehr im Fenster.",
+    "#41x Ursache: Die rechte Henne im gelieferten Ausschnitt ist Kostuem 0070, Cel 6, nicht 0068. Ihre HD-Textur hat 11.218 voll deckende (6,83 %), 128.639 voll transparente (78,27 %) und 24.495 teiltransparente Punkte (14,90 %) von 164.352. Der HD-Zeichner liest das Textur-Alpha und geht in den Alpha-Zweig: Alpha 255 wird voll geschrieben, 1..254 geblendet, Alpha 0 holt den HD-Hintergrund zurueck. Daher scheinen die Palmen durch den Koerper und nur die wenigen deckenden Randpunkte bleiben stehen.",
+    "#41x Trace aus echtem Frame (run_long, HD_TRACE_DRAW=1): F=394 actor=18 number=18 akos=0070 cel=6 shadowMode=3 sichtbar=1 layer=0 alphaBody=32 alphaOrig=32 body=(318,192) surf=428x384 branch=alpha. Dazu F=394 DRAW kostuem actor=18 costume=0070 cel=6 hd=(1968,1200) 8bit=(492,300) blit=293x263. Bei Kamera xstart=200 ist der erste gezeichnete 0070/Cel-6-Frame F=239 (hd=(2768,1200), blit 85x263). Bei F=131/xstart=200 steht dieselbe Textur im Trace, aber der Akteur ist dort ausserhalb des Fensters.",
+    "#41x Zeichenzweig: istSchatten ist nur bei _shadowMode==1 wahr (gfx.cpp:4234), hier ist shadowMode=3, also wird der Schatten-Alpha-Setzer gfx.cpp:4324 (alpha = altes Alpha * 55 / 100) nicht ausgefuehrt. Das Alpha kommt aus der Textur (gfx.cpp:4631), Teilpunkte blenden in gfx.cpp:4700, Alpha-0-Punkte setzen den HD-Hintergrund in gfx.cpp:4818 zurueck. Es gibt keinen vom Zeichenweg gesetzten Alpha-Faktor.",
+    "#41x Korrektur der Vorgabe: Die gelieferte Detail-PNG ist ein 2x-Ausschnitt aus h00131 (Frame 394, xstart=600), Rastervergleich Skalierung 2 bei (180,520), mittlere Abweichung 1,79. Dort ist die rechte Henne 0070/Cel 6 an hd=(1968,1200); die linke ist 0068/Cel 0 an hd=(608,1204). Die in der Vorgabe genannte Alpha-0-Zahl 68.606 ist genau 0068/Cel 6 (eigene Zaehlung), nicht die der sichtbaren rechten Henne.",
+    "#41x Texturmessung Cel 6 (eigene Zaehlung, Alpha-Kanal): 0067 85.726 deckend/100.117 transparent/14.461 teiltransparent, 0068 83.928/68.606/11.818, 0069 85.726/100.117/14.461, 0070 11.218/128.639/24.495. Im 1:1-Ausschnitt der rechten Henne (Frame 391, h00130, 300x293 Blit) liegen 99,79 % der Punkte innerhalb 8 Farbstufen am HD-Hintergrund; nur 186 Punkte (0,21 %) weichen staerker ab."
   ],
   "questions": [
     {
@@ -25,6 +30,14 @@
         "a) Einen Lauf mit erlaufener Kamera bzw. Melder-Spielstand rechts bauen (Klickweg debuggen oder Savegame setzen) und dort A/B mit dem Kandidatenpack fahren.",
         "b) Kandidatenpack ins Produktionspack uebernehmen und danach dieselbe sichtbare Aufnahme wiederholen.",
         "c) Messung als Beleg ablegen und Issue ruhen lassen, bis das Symptom erneut auftritt und mit Frame-Dump belegt ist."
+      ]
+    },
+    {
+      "text": "Die rechte Henne ist Kostuem 0070/Cel 6; ihre HD-Textur ist zu 78,27 % Alpha 0 und nur zu 6,83 % voll deckend, deshalb scheinen die Palmen durch. Wie soll ich weiter vorgehen?",
+      "options": [
+        "a) Textur 0070/Cel 6 neu aus der 8-Bit-Vorlage extrahieren und dieselbe Aufnahme danach wiederholen.",
+        "b) Erst pruefen, ob Kostuem 0070 als Schatten oder als sichtbare Figur gemeint ist, bevor Texturen getauscht werden.",
+        "c) Befund ablegen und das Issue offen lassen, in diesem Lauf kein Fix."
       ]
     }
   ],
@@ -36,6 +49,10 @@
     {
       "datei": "hd_raum14_hennen_detail.png",
       "caption": "#41w: Ausschnitt derselben Aufnahme (2x), Hennen links und rechts im Fenster"
+    },
+    {
+      "datei": "hd_raum14_henne_0070_cel6_f391_original.png",
+      "caption": "#41x: HD-Ausschnitt 1:1 (500x420) aus Frame 391, Raum 14, Kamera xstart=600. Rechte Henne Kostuem 0070, Cel 6: 78,27 % der Textur ist Alpha 0, nur 6,83 % voll deckend, deshalb scheinen die Palmen durch den Koerper."
     }
   ]
 }

@@ -1,0 +1,24 @@
+# Issue 41x: Trace-Auszug aus run_long/hd_state.log (nur HD_TRACE_DRAW-Zeilen)
+# Lauf: reports/konform/issue41x/run_41x_long.sh, Raum 14, HD_SCROLL_TEST/HOLD=40/STEP=200,
+#       HD_CAPTURE_ROOM=14 HD_DUMP_SEQ=1 HD_DUMP_DIV=1 HD_EXIT_AFTER=640.
+
+## F=239/240 (Kamera xstart=200): erste gezeichnete 0070-Henne, Cel 6
+F=239 TRACE41 actor=18 number=18 akos=0070 cel=6 shadowMode=3 sichtbar=1 layer=0 alphaBody=32 alphaOrig=32 body=(318,192) surf=428x384 branch=alpha
+F=239 DRAW kostuem actor=18 costume=0070 cel=6 hd=(2768,1200) 8bit=(692,300) blit=85x263 sort=365
+F=240 TRACE41 actor=18 number=18 akos=0070 cel=6 shadowMode=3 sichtbar=1 layer=0 alphaBody=32 alphaOrig=32 body=(318,192) surf=428x384 branch=alpha
+F=240 DRAW kostuem actor=18 costume=0070 cel=6 hd=(2768,1200) 8bit=(692,300) blit=85x263 sort=365
+
+## F=394 (Kamera xstart=600): rechte Henne des gelieferten Ausschnitts (h00131)
+F=394 TRACE41 actor=18 number=18 akos=0070 cel=6 shadowMode=3 sichtbar=1 layer=0 alphaBody=32 alphaOrig=32 body=(318,192) surf=428x384 branch=alpha
+F=394 DRAW kostuem actor=18 costume=0070 cel=6 hd=(1968,1200) 8bit=(492,300) blit=293x263 sort=365
+
+## F=131 (Kamera xstart=200): 0070/Cel 6 im Trace, aber noch nicht gezeichnet (offscreen)
+F=131 TRACE41 actor=18 number=18 akos=0070 cel=6 shadowMode=3 sichtbar=1 layer=0 alphaBody=32 alphaOrig=32 body=(318,192) surf=428x384 branch=alpha
+
+## Kamera und Aufnahme-Mapping (global hd_seq, Lauf run_long)
+F=360 hdgeom: scale=4 camX=2400 camY=0 bg=5984x1920 room=1496x480 comp=2560x1920 xstart=600 vs=640x480 pitch=648
+F=390 hdgeom: scale=4 camX=2400 camY=0 bg=5984x1920 room=1496x480 comp=2560x1920 xstart=600 vs=640x480 pitch=648
+00130 frame=391 arm=0 t=1955
+00131 frame=394 arm=0 t=1970
+00130 600 0 640 480 fg=0.0 clean=1 heal=-2 mask=5 ref=640x480 cw=40x480 maskpx=0
+00131 600 0 640 480 fg=0.1 clean=1 heal=-2 mask=5 ref=640x480 cw=40x480 maskpx=0
