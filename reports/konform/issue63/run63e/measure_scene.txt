@@ -1,0 +1,15 @@
+=== F=256 (Briefing-Frame; Cel vorher=4, nachher=5)
+HD vorher (prod): box=288x312@504,486 weiss=7104 px (7.91% der Box) groesste=7103 bbox=(54, 138, 114, 99)
+HD nachher (kand): box=288x312@504,486 weiss=1 px (0.00% der Box) groesste=1 bbox=(89, 144, 1, 1)
+8bit Referenz (kand): box=144x156@252,243 weiss=0 px (0.00% der Box) groesste=0 bbox=(0, 0, 0, 0)
+
+=== F=244 (gleiche Cel 0 in beiden Laeufen)
+HD vorher (prod): box=288x312@504,486 weiss=7105 px (7.91% der Box) groesste=7104 bbox=(54, 138, 114, 99)
+HD nachher (kand): box=288x312@504,486 weiss=0 px (0.00% der Box) groesste=0 bbox=(0, 0, 0, 0)
+8bit Referenz (kand): box=144x156@252,243 weiss=0 px (0.00% der Box) groesste=0 bbox=(0, 0, 0, 0)
+
+=== Textur frame0 vorher/nachher
+RGB-Differenz bbox: 108,274 228x201
+RGB ausserhalb Weissblock-Differenz: 0 px (Differenzbbox = Block)
+Alpha-Kanal byte-identisch: True
+Silhouette (Alpha>=128, h-PPM-Skala): vorher=35998 px nachher=35998 px, Differenz=0 px (Toleranz 0)
