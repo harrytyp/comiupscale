@@ -1,0 +1,122 @@
+--- reports/konform/issue47t/upstream/engines/scumm/object.cpp	2026-12-09 04:18:46.114905767 +0000
++++ scummvm/fork/engines/scumm/object.cpp	2026-12-08 20:08:54.662399255 +0000
+@@ -19,7 +19,11 @@
+  *
+  */
+ 
++// Roh-fopen fuer die Texturspur der Aufnahmelaeufe (wie in gfx.cpp).
++#define FORBIDDEN_SYMBOL_ALLOW_ALL
++
+ #include "scumm/actor.h"
++#include "scumm/hd_asset_manager.h"
+ #include "scumm/bomp.h"
+ #include "scumm/he/intern_he.h"
+ #include "scumm/object.h"
+@@ -644,11 +648,67 @@
+ 	}
+ }
+ 
++void ScummEngine::hdStampObjectDraw(int oi) {
++	if (oi <= 0)
++		return;
++	if (oi >= _hdObjDrawCap) {
++		const int neu = MAX(_numLocalObjects, oi + 1);
++		uint32 *a = new uint32[neu];
++		for (int i = 0; i < neu; i++)
++			a[i] = (_hdObjDrawStamp && i < _hdObjDrawCap) ? _hdObjDrawStamp[i] : 0;
++		delete[] _hdObjDrawStamp;
++		_hdObjDrawStamp = a;
++		_hdObjDrawCap = neu;
++	}
++	_hdObjDrawStamp[oi] = ++_hdObjDrawNr;
++}
++
++void ScummEngine::hdResetObjectDrawStamps() {
++	for (int i = 0; i < _hdObjDrawCap; i++)
++		_hdObjDrawStamp[i] = 0;
++	_hdObjDrawNr = 0;
++}
++
+ void ScummEngine::drawObject(int obj, int scrollType) {
++	// Diagnose: HD_NO_OBJECTS zeichnet keine Objekte in die 8-Bit-Ebene. Damit laesst sich
++	// messen, welchen Anteil die Objekte am sichtbaren 8-Bit-Rest haben, statt es aus
++	// Koordinatenkaesten zu schliessen.
++	if (getenv("HD_NO_OBJECTS"))
++		return;
+ 	if (_skipDrawObject)
+ 		return;
+ 
+ 	ObjectData &od = _objs[obj];
++
++	// Ein Objekt, das den ganzen Bildschirm deckt, ist der Raumhintergrund selbst: das
++	// Spiel zeichnet ihn in COMI als Objekt. In 8 Bit ueber die HD-Ebene gelegt verdeckt es
++	// sie vollstaendig — in Raum 47 (Objekt 1367, 640x480) waren 97,4 Prozent des Bildes
++	// magenta, gemessen mit HD_TINT_8BIT. Fuer solche Objekte gibt es kein HD-Asset, weil
++	// sie mit dem Hintergrund identisch sind; deshalb wird hier nicht gezeichnet, wenn ein
++	// HD-Hintergrund fuer den Raum vorliegt.
++	if (_hdAssetManager && _hdAssetManager->isEnabled() && _hdCurrentRoom == _currentRoom &&
++	    _hdBackgroundSurface.getPixels() && od.width >= _screenWidth && od.height >= _screenHeight) {
++		if (getenv("HD_SPY")) {
++			FILE *vf = fopen("/opt/data/projects/comi-hd/work/dumps/hd_fullcover.log", "a");
++			if (vf) {
++				fprintf(vf, "SKIP room=%d obj=%d w=%d h=%d\n", _currentRoom, od.obj_nr, od.width, od.height);
++				fclose(vf);
++			}
++		}
++		return;
++	}
++
++	// HD_SPY=1 schreibt mit, WELCHE 8-Bit-Textur gezeichnet wird: Objektnummer, Zustand,
++	// Lage und Groesse. Damit laesst sich eine fehlende HD-Textur im Code benennen, statt
++	// sie im Bild zu suchen.
++	if (getenv("HD_SPY")) {
++		FILE *sf = fopen("/opt/data/projects/comi-hd/work/dumps/hd_spy.log", "a");
++		if (sf) {
++			fprintf(sf, "OBJ nr=%d state=%d x=%d y=%d w=%d h=%d\n",
++			        od.obj_nr, od.state, od.x_pos, od.y_pos, od.width, od.height);
++			fclose(sf);
++		}
++	}
+ 	int height, width;
+ 	const byte *ptr;
+ 	int x, a, numstrip;
+@@ -688,6 +748,12 @@
+ 	if (!ptr)
+ 		return;
+ 
++	// Ab hier wird wirklich gezeichnet: Aufruf stempeln, damit die HD-Objektschicht
++	// dieselbe Reihenfolge benutzt (letzter Aufruf liegt oben).
++	hdStampObjectDraw(obj);
++	if (getenv("HD_TRACE_DRAW"))
++		hdPrintf("8BITDRAW oi=%d nr=%d state=%d", obj, od.obj_nr, od.state & 0xF);
++
+ 	x = 0xFFFF;
+ 
+ 	for (a = numstrip = 0; a < width; a++) {
+@@ -1810,10 +1876,26 @@
+ 	if (objnum == -1)
+ 		error("drawBlastObject: getObjectIndex on BlastObject %d failed", eo->number);
+ 
++	// Issue #53l: Inventarobjekte liegen als Blast-Objekte (where=4) im
++	// Zeichenpuffer. Ohne HD-Pack liefert diese Spur ihre echten Rechtecke.
++	if (getenv("HD_TRACE_INVVERBS") && whereIsObject(eo->number) == 4)
++		hdPrintf("INVVERB blast obj=%d x=%d y=%d w=%d h=%d image=%d",
++			eo->number, eo->rect.left, eo->rect.top,
++			eo->rect.right - eo->rect.left, eo->rect.bottom - eo->rect.top, eo->image);
++
+ 	ptr = getOBIMFromObjectData(_objs[objnum]);
+ 	if (!ptr)
+ 		error("BlastObject object %d image not found", eo->number);
+ 
++	// Spur fuer #44: Blast-Objekte (BOMP) werden gezeichnet, tauchen aber in keiner
++	// 8BITDRAW-Zeile auf. Ohne diese Zeile ist nicht belegbar, welches Objekt eine
++	// Stelle im Bild malt. Nur mit HD_TRACE_DRAW.
++	if (getenv("HD_TRACE_DRAW"))
++		hdPrintf("BLAST obj=%d img=%d x=%d y=%d w=%d h=%d where=%d",
++			eo->number, eo->image, eo->rect.left, eo->rect.top,
++			eo->rect.right - eo->rect.left, eo->rect.bottom - eo->rect.top,
++			whereIsObject(eo->number));
++
+ 	const byte *img = getObjectImage(ptr, eo->image);
+ 	if (_game.version == 8) {
+ 		assert(img);
