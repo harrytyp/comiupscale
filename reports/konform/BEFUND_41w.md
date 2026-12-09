@@ -69,11 +69,17 @@ Akteur. Danach meldet `DRAWHC` ihn als `offscreen`.
 Je gezeichneter Huhn-Flaeche wurde die tatsaechliche Blitlage (Anker, bei
 gespiegelten Figuren links vom Anker) im HD-Komposit geprueft:
 
-- **Einfarbig / falsche Palette: 0 von 187.** Keine Flaeche hat <= 2 Farben
-  oder eine dominante Farbe >= 99 %. Die kleinsten Flaechen haben 810
+- **Einfarbig / falsche Palette: 0 von 147 messbaren Flaechen.** Keine Flaeche
+  mit `px >= 100` hat <= 2 Farben oder eine dominante Farbe >= 99 %. Von den
+  187 gezeichneten Flaechen liegen 40 (Akteur 18, Kamera 400, Blitlage
+  `hdx` 2768..2852) ausserhalb des Komposits (`px=0`) und sind fuer dieses Kriterium
+  nicht messbar (Nachzaehlung des Orchestrators an `farben_shots_41w.csv`).
+  Die kleinsten Flaechen haben 810
   (Akteur 19, 1.287 Pixel) bzw. 11.029 (Akteur 18, 19.126 Pixel) verschiedene Farben.
-- **Flaeche ohne Vordergrund gegen den Hintergrund: 0 von 186 echten
-  Huhnflaechen** (die 4x185-Randflaeche aus 3. ausgenommen). Anteil Pixel mit
+- **Flaeche ohne Vordergrund gegen den Hintergrund: 0 von 146 echten
+  Huhnflaechen** (von den 147 messbaren die 4x185-Randflaeche aus 3.
+  ausgenommen; die 40 Flaechen ausserhalb des Fensters sind nicht gemessen).
+  Anteil Pixel mit
   Kanalabstand > 24 zum Hintergrund `bg_0014.png`, gleiches Fenster:
   Akteur 18 min. **18,7 %** (Median 18,7 %), Akteur 19 min. **23,1 %**
   (Median 58,7 %), Akteur 20 min. **41,0 %** (Median 61,4 %, ohne die
@@ -97,8 +103,10 @@ reproduziert.** In 400 Frames / 134 HD-Aufnahmen, mit den Hennen bei
 `xstart=600` sichtbar, gibt es:
 
 - 0 fehlende Huhn-Akteure in 395 gleiche-Kamera-Paaren,
-- 0 einfarbige Huhnflaechen von 187,
-- 0 Huhnflaechen ohne Vordergrund von 186 (ohne die 4x185-Randflaeche),
+- 0 einfarbige Huhnflaechen von 147 messbaren (40 der 187 lagen ausserhalb
+  des Fensters),
+- 0 Huhnflaechen ohne Vordergrund von 146 (147 messbare ohne die
+  4x185-Randflaeche),
 - sichtbare Henne in jeder geprueften HD-Aufnahme (Vordergrund min. 18,7 %).
 
 ## 6. Grenzen
