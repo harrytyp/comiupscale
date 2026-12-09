@@ -2,7 +2,7 @@
   "issue": 41,
   "title": "Temporary disappearance of parts of the image (chicken, Guybrush's yellow hair)",
   "room": 14,
-  "stand": "2026-12-04, Lane C: Kandidatenpack gemessen und gegengeprueft; Sichtpaar aus Raum 14, aber die Hennen waren im ganzen Aufnahmefenster ausserhalb des Bildes",
+  "stand": "2026-12-09, Lane B (#41w): Raum 14 mit Hennen im Bild aufgenommen (400 Frames, 134 HD-Dumps, Kamera xstart=600); temporaeres Verschwinden nicht reproduziert",
   "findings": [
     "Kandidatenpack gegen Produktionspack, 44 PNGs (LFLF 14/AKOS 68, 14/AKOS 70, 1/AKOS 2): Loecher im Roh-Cel 155798 -> 0, geaenderte Pixel 186548, hinzugefuegt 155798, davon begruendet 155798 (Roh-Cel deckend, luma>=100), unbegruendet 0. Zahlen aus messung_kandidaten.csv selbst summiert und unabhaengig am Vollbild nachgezaehlt: Alpha-0-Flaeche 5005844 -> 2572720 Pixel (CSV zaehlt dieselbe Flaeche im Roh-Cel-Massstab: 316593 -> 160795); alle 44 Dateien aendern sich.",
     "Nicht im Bericht, hier nachgemessen: 324588 Vollbild-Pixel verlieren Alpha, aber ausschliesslich aus dem Bereich 1..6 (Kantenglaettung), kein Pixel von 255 auf 0. Der Satz 'kein entferntes Alpha' gilt also fuer den Roh-Cel-Test, fuer die HD-Kante ist er zu absolut.",
@@ -11,16 +11,31 @@
     "Sichtpaar: 169 Frame-Paare, bestes Paar h00078/r00078, Korrelation 0.920 (Schwelle 0.75 -> sicher). ABER: im gesamten 25-Sekunden-Fenster waren die Hennen-Kostueme nicht im Bild. Der Trace meldet 505 Zeichnungen von Kostuem 0070, alle 'off-screen' bei pos=4368,1200 (Spielkoordinate x=1092); die Kamera stand auf Fenster x=0..640. Grund: --boot-param setzt Guybrush an den Raumeingang links, die Hennen stehen im rechten Raumteil.",
     "Zwei Versuche, die Kamera per HD_SCROLL_TEST (mit und ohne HD_SCROLL_HOLD) nach rechts zu fahren, brachten kein einziges Kostuem ins Bild (0 on-screen-Zeilen, im zweiten Lauf 35 Frame-Paare). Das Sichtpaar zeigt also den richtigen Raum, aber nicht das Motiv.",
     "Zeitliche Messung auf den 169 Frame-Paaren (Aktivitaet gegen den zeitlichen Median): hoechstens 133 Pixel je Frame bewegen sich im 8-Bit-Bild, fehlen aber im HD-Bild; im Median 7 von 1839 aktiven Pixeln. Ein Ausfall in Groesse einer Henne (mehrere tausend Pixel) ist in diesem Fenster nicht messbar.",
-    "Folge: die 155798 fehlenden Deckungspixel im Kostuem sind belegt, das im Issue beschriebene temporaere Verschwinden ist mit diesem Sichtpaar NICHT reproduziert. Produktionspack unveraendert, Kandidatenpack liegt nur unter reports/konform/issue41/kandidatenpack/."
+    "Folge: die 155798 fehlenden Deckungspixel im Kostuem sind belegt, das im Issue beschriebene temporaere Verschwinden ist mit diesem Sichtpaar NICHT reproduziert. Produktionspack unveraendert, Kandidatenpack liegt nur unter reports/konform/issue41/kandidatenpack/.",
+    "Aufnahme #41w: Raum 14 per --boot-param=14, HD_SCROLL_TEST/HOLD/STEP, 400 Frames (F=0..399), 134 HD-Aufnahmen h00000..h00133. Kamera xstart=0/200/400/600; bei 600 (F361..400) liegen die Hennen bei Raum-x 736 und 1065 im Fenster. Klickweg an den rechten Rand bewegte Guybrush nicht (x=246,y=367, xstart blieb 0).",
+    "In 400 Frames werden die Huhn-Kostueme 0067..0070 von drei Akteuren gezeichnet: 18 (0070, 53 Aufnahmen), 19 (0068, 93), 20 (0068, 41), zusammen 187 Flaechen in 134 HD-Aufnahmen. In jedem Frame ist mindestens eine Henne gezeichnet.",
+    "Kriterium fehlender Akteur: 0 fehlende Huhn-Akteure in 395 direkt aufeinanderfolgenden Frame-Paaren gleicher Kamera (4 Kameraspruenge ausgenommen). Akteur 20 laeuft ab F~235 links aus dem Fenster (letzter Blit 4x185 Pixel, danach offscreen) - kein Ausfall.",
+    "Kriterium Farbzusammenbruch: 0 von 187 Huhnflaechen einfarbig (keine <=2 Farben, keine dominante Farbe >=99%); 0 von 186 echten Flaechen ohne Vordergrund gegen bg_0014.png. Vordergrundanteil min. 18,7% (Akteur 18), 23,1% (19), 41,0% (20); kleinste Farbvielfalt 810 bzw. 11029 Farben. Groesster Farbmittelsprung (dmean=70) ist ein Zellwechsel 22->25, kein Zusammenbruch.",
+    "Urteil: das in #41 beschriebene temporaere Verschwinden ist in diesem Fenster NICHT reproduziert. Grenzen: gesetzte statt erlaufene Kamera, --boot-param-Start statt Melder-Spielstand, HD-Dumpgrenze 200 je Lauf, Akteur 20 bei xstart=600 nicht mehr im Fenster."
   ],
   "questions": [
     {
-      "text": "Die Kostuemtexturen der Hennen haben 155798 undichte Pixel, das gemeldete kurzfristige Verschwinden ist in Raum 14 aber nicht reproduziert, weil die Hennen im Aufnahmefenster ausserhalb des Bildes waren. Wie soll ich weiter vorgehen?",
+      "text": "Das temporaere Verschwinden von Henne/Haar ist in 400 Frames mit sichtbaren Hennen (Raum 14, Kamera xstart=600) nicht aufgetreten; der Rand-Klickweg bewegte Guybrush nicht, die Kamera wurde per HD_SCROLL_TEST gesetzt. Wie soll ich weiter vorgehen?",
       "options": [
-        "a) Kandidatenpack ins Produktionspack uebernehmen, dann erneut sichten, diesmal mit Guybrush im rechten Raumteil, damit die Hennen im Bild sind.",
-        "b) Nichts tauschen, zuerst einen Lauf bauen, der die Hennen wirklich im Bild hat (Kamerafahrt oder Spielstand rechts), und dort A/B mit dem Kandidatenpack fahren.",
-        "c) Messung als Beleg ablegen und Issue ruhen lassen, bis das Symptom im Spiel erneut auftritt und mit Frame-Dump belegt ist."
+        "a) Einen Lauf mit erlaufener Kamera bzw. Melder-Spielstand rechts bauen (Klickweg debuggen oder Savegame setzen) und dort A/B mit dem Kandidatenpack fahren.",
+        "b) Kandidatenpack ins Produktionspack uebernehmen und danach dieselbe sichtbare Aufnahme wiederholen.",
+        "c) Messung als Beleg ablegen und Issue ruhen lassen, bis das Symptom erneut auftritt und mit Frame-Dump belegt ist."
       ]
+    }
+  ],
+  "bilder": [
+    {
+      "datei": "hd_raum14_hennen_h00131.png",
+      "caption": "#41w: HD-Komposit Raum 14, Kamera xstart=600, Frame 394 (Aufnahme h00131) - Hennen bei Raum-x 736 und 1065 im Bild"
+    },
+    {
+      "datei": "hd_raum14_hennen_detail.png",
+      "caption": "#41w: Ausschnitt derselben Aufnahme (2x), Hennen links und rechts im Fenster"
     }
   ]
 }
