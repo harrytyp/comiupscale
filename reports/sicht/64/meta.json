@@ -1,0 +1,40 @@
+{
+  "issue": 64,
+  "title": "Kessel-Blitz in Raum 30: 35-Frame-SMUSH-Block (zap010.san) ohne HD-Komposit",
+  "room": 30,
+  "stand": "2026-12-09",
+  "findings": [
+    "Gemessener 8-Bit-Block im Reporter-Video: f0238 bis f0272 = 35 Frames durchgehend 8 Bit, f0237 und f0273 sind HD. Rekonstruktionsfehler recon (640x480->NEAREST-Rueckrechnung): f0237=5.76, f0238=4.51, f0250=4.55, f0272=4.46, f0273=5.72; niedriger Wert = 8-Bit-Upscale-Signatur.",
+    "Ursache: o8_startVideo (Opcode 0xB9) in Globalskript 416, Bytecode-Offset 636, startet zap010.san. AHDR des Videos: 36 Frames; der gemessene 35-Frame-Block entspricht dem Video, ein Grenzframe liegt ausserhalb des gemessenen Sprungpaars.",
+    "renderHDComposite() steigt bei aktivem SMUSH vor der Komposition aus (gfx.cpp:2094-2097 und gfx.cpp:2284-2287). In diesen 35 Frames gibt es daher kein HD-Komposit; der HD-Build zeigt das native 640x480-Video, auf die Ausgabegroesse skaliert.",
+    "Ein echtes HD/8-Bit-Dump-Paar genau des Blitzes existiert nicht: HD_DUMP_SEQ haengt im selben Renderpfad, der bei SMUSH aussteigt. Fuer diese Frames waeren HD- und 8-Bit-Pfad identisch, es gibt kein unabhaengiges HD-Referenzbild.",
+    "Ersatzpaar 8bit.png/hd.png: sicht.sh 64 30 hat Raum 30 ohne Blitz aufgenommen, gleicher Frame h00123/r00123, Korrelation 0.979, mittlere Differenz 17.39 (ausrichtung.txt: sicher). Das Paar zeigt die normale HD-Qualitaet des Raums, NICHT den Blitz.",
+    "Den Blitz selbst zeigen die beigelegten Einzelbilder aus dem Reporter-Video: vorblitz_f0237.png (letzter HD-Frame), blitz_f0250.png (mitten im 8-Bit-Block), nachblitz_f0273.png (erster HD-Frame danach).",
+    "Ausgeloest wurde Skript 416 ueber das Harness-Kommando 'runscript 416' (FIFO); ein natuerlicher Einstiegspfad in Raum 30 ist nicht belegt (siehe BEFUND_64b.md).",
+    "Kein Produktionsfix in diesem Lauf, keine Aenderung unter hd/; Issue #64 bleibt offen."
+  ],
+  "questions": [
+    {
+      "text": "Wie soll der native SMUSH-Block zap010.san (35 Frames 640x480) im HD-Build behandelt werden?",
+      "options": [
+        "So lassen: nativer Videoblock bleibt, als bewusster Stilbruch im Effekt.",
+        "Video auf HD-Fenstergroesse hochskalieren (z. B. 1280x960), damit es formatfuellend wirkt; Bild bleibt weich.",
+        "Nur den Uebergang glaetten (kurzer Crossfade HD->Video->HD); das Video selbst bleibt nativ."
+      ]
+    }
+  ],
+  "bilder": [
+    {
+      "datei": "vorblitz_f0237.png",
+      "caption": "Reporter-Video f0237: letzter HD-Frame vor dem Blitz (recon 5.76)"
+    },
+    {
+      "datei": "blitz_f0250.png",
+      "caption": "Reporter-Video f0250: mitten im 8-Bit-Block (recon 4.55); HD-Build zeigt hier nur das native 640x480-Video"
+    },
+    {
+      "datei": "nachblitz_f0273.png",
+      "caption": "Reporter-Video f0273: erster HD-Frame nach dem Blitz (recon 5.72)"
+    }
+  ]
+}
