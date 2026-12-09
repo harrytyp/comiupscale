@@ -1,0 +1,33 @@
+{
+  "issue": 47,
+  "title": "Raum 14: Huhn-Platzierung und Doppelung (Sichtbericht, Ersatzpaar)",
+  "room": 14,
+  "stand": "2026-12-09",
+  "ersatzpaar": {
+    "grund": "Der frische Lauf 'sicht.sh 47 14' (Boot direkt in Raum 14) zeichnete im HD-Pfad keinen einzigen Huhn-Actor (0 DRAW kostuem mit Kostuem 0067-0070); das Bild zeigte daher keine Huehner.",
+    "quelle": "reports/konform/issue47c/runB/dumps",
+    "frame": "h00020.ppm/r00020.ppm (identischer Frameindex 20 desselben Aufnahmelaufs)",
+    "korrelation": 0.959,
+    "ausrichtung": "sicher (ausrichtung.txt)"
+  },
+  "findings": [
+    "Ersatzpaar: 8bit.png/hd.png stammen nicht aus dem frischen sicht-Lauf, sondern aus den vorhandenen Dumps reports/konform/issue47c/runB, Frameindex 20 (h00020.ppm/r00020.ppm, gleicher Lauf und Frame). Korrelation 0.959, mittlere Differenz 16.44, als sicher eingestuft. Im frischen sicht-Lauf war der HD-Pfad ohne Huhn-Draw, deshalb wurde auf das Ersatzpaar ausgewichen.",
+    "Das Huhn wird pro Frame genau einmal gezeichnet; es gibt keine doppelte HD-Zeichnung derselben Kostuemzelle in einem Frame.",
+    "Actor 24 verliert am linken Bildrand nichts; der HD-Pfad behaelt die sichtbaren 8-Bit-Pixel.",
+    "Vor dem Raumwechsel fuehrt Raum 14 elf Huhn-Actors (18..28, bei F=20 alle visible=1, zehn davon dup=1); nach Rueckkehr aus Raum 9 sind es dreizehn (18..30, alle visible=1 und dup=1). Actors 29 und 30 sind neu, Actors 21 und 26 werden nach der Rueckkehr nicht mehr gezeichnet. Nachrechnen: grep -E '^F=(20|91) ACTORS' reports/konform/issue47c/runB/hd_state.log | grep -E 'costume=00(67|68|69|70)' | grep 'room=14'.",
+    "Die HD-Zelle entspricht dem 8-Bit-Cel.",
+    "Zahl der im gewaehlten Bild sichtbaren Huhn-Actors: 5, naemlich die Actors 18 (Kostuem 0069), 20 (0069), 22 (0068), 23 (0067) und 24 (0070); alle fuenf stehen mit positiver Blitbreite im 640x480-Fenster. Nachrechnen: grep -E '^F=20 DRAW kostuem' reports/konform/issue47c/runB/hd_state.log | grep -E 'costume=00(67|68|69|70)' (ergibt genau 5 Actors).",
+    "Derselbe Lauf zeigt die Doppelung als Zustand nach Raumwechsel: Nach Verlassen nach Raum 9 (F=62) und erneutem Betreten von Raum 14 (F=91) zeichnet der HD-Pfad von F=91 bis zum Laufende (F=359) konstant 7 verschiedene Huhn-Actors (22, 24, 25, 27, 28, 29, 30) statt 5. Nachrechnen: grep -E '^F=(9[1-9]|1[01][0-9]|120) DRAW kostuem' reports/konform/issue47c/runB/hd_state.log | grep -E 'costume=00(67|68|69|70)' | sed -E 's/^F=([0-9]+).*actor=([0-9]+).*/\\1 \\2/' | sort -u | awk '{c[$1]++} END{for(f in c) print f, c[f]}'.",
+    "Das Verhalten ist laut Melder nicht deterministisch und tritt erst nach mehrfachem Raumwechsel auf; ein Produktionsfix liegt nicht vor, Issue #47 bleibt offen, keine Aenderung unter hd/ und keine Engine-Aenderung."
+  ],
+  "questions": [
+    {
+      "text": "Wie soll mit der nicht deterministischen Huhn-Doppelung nach mehrfachem Raumwechsel umgegangen werden?",
+      "options": [
+        "Duplikation als bekanntes, nicht deterministisches Restproblem akzeptieren und #47 schliessen.",
+        "Weiter im Skript-Spawn suchen (Aufwand hoch, Erfolg ungewiss).",
+        "Workaround im HD-Renderer: gleiche Kostuemzelle pro Frame nur einmal zeichnen."
+      ]
+    }
+  ]
+}
