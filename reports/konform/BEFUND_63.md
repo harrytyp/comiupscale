@@ -103,3 +103,18 @@ Silhouette ein Flaechenverhaeltnis von 4,0 zu erwarten. Die Bounding-Box entspri
   HD-Alpha-Kante ab; die Bounding-Box ist davon unabhaengiger und stimmt.
 - `hd_bg_loaded`/`hd_clean_full` wurden in einem separaten kurzen Raum-72-Lauf
   erzeugt; sie liegen als Kopie unter `issue63/refs/`.
+
+# 63d – Pin-Aufnahme und Nach-Pin-Szene (Lane C)
+
+Lane: `/opt/data/worktrees/comi-c`, Branch `fix/lane-c63d`, Basis `origin/main`.
+Ziel: den Pin in Raum 30 tatsaechlich aufnehmen, die Folgeszene mit Mort ausloesen
+und ein Frame-Paar (HD-Komposit + 8-Bit-Referenz) desselben Frames sichern. Kein Codefix.
+
+Vorgehen (Geruest, Zahlen folgen nach der Messung):
+- Ego per `walk`/`gotoact` in Reichweite des Pins bringen, dann Verb aus dem
+  Objekt-Skript (via `entry`/`traceops`/`scriptdump`) feuern.
+- Zustand mit `save`/`load` reproduzierbar halten, Saves unter
+  `reports/konform/issue63/saves/` kopieren.
+- Bei laufender Szene `dump` pro Frame, `HD_DUMP_REF=1` fuer die 8-Bit-Seite.
+
+Ergebnis: _offen_ (wird nach der Messung ersetzt).
