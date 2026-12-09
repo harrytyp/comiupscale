@@ -2,7 +2,7 @@
   "issue": 59,
   "title": "Visueller Glitch nach dem Ziehen der Alligator-Zunge (Raum 30)",
   "room": 30,
-  "stand": "2026-12-08, Lane B (Branch fix/lane-b59), Standardlauf sicht.sh 59 30: Raum 30 (Voodoo-Huette) ueber --boot-param=30, Sichtpaar aus EINEM Frame h00105/r00105, Korrelation 0,979 (sicher). Zungen-Trigger per Harness (FIFO) versucht, aber nicht als sichtbare Zieh-Sequenz erreicht; Aktor-/Kostuem- und Objektspur in run_zunge/state_zug2.log, state_probe2.log, state_probe3.log. Produktionspack hd/ und release/linux/saves unveraendert, kein Asset getauscht. NACHTRAG 2026-12-09 (Branch fix/lane-c59d): Zungenzug in Raum 30 per FIFO wirklich ausgeloest (Raum 26 aus saves44/comi.s16 laden, per room 30 nach Raum 30, dann act 7 711 = Pull). Beleg: run_pull7c/run.log und hd_state.log (SENTENCE verb=7 obj=711, cutsceneDepth=1 F180..F240), Sichtpaar h00083/r00083 (F209) in zunge_8bit.png/zunge_hd.png, Messung in zunge_messung.txt. hd/ und release-Spielstaende unveraendert.",
+  "stand": "2026-12-09, Lane comi-c59d (Branch fix/lane-c59d): Save-Slot 16 (laedt Raum 26), per FIFO 'room 30', dann 'act 7 711' -> SENTENCE verb=7 obj=711; Paar h00083/r00083 = Spiel-F209 aus run_pull7c, HD 2560x1920 gegen 8-Bit 640x480, Anzeige 1280x960.",
   "findings": [
     "Sichtpaar aus Raum 30 (eigener Lauf, sicht.sh): Basis h00105.ppm/r00105.ppm, Korrelation 0,979, mittlere Differenz 17,39 (reports/sicht/59/messung.txt und ausrichtung.txt). Das Paar liegt als 8bit.png/hd.png/diff.png vor, 8bit_nativ.png ist die unskalierte 640x480-Vorlage. Der Lauf endet mit rc=124 (timeout 90 s), hat aber 200/200 h-/r-Dumps geschrieben.",
     "Raum 30 ist die Voodoo-Huette: ROOM OBJ oi=9 obj=711 name=voodoo-alligator-tongue pos=(264,120) sz=(24x40) state=0 und oi=10 obj=710 name=voodoo-alligator-object pos=(232,88) sz=(120x224) state=0. Beleg: reports/sicht/59/run_zunge/state_zug2.log (ROOM OBJ / JEV OBJSTATE).",
@@ -37,14 +37,6 @@
     }
   ],
   "questions": [
-    {
-      "text": "Das Sichtpaar zeigt Raum 30 im Ruhezustand; der Zieh-Moment war per FIFO nicht ausloesbar. Im Ausschnitt ist die Zunge der lokal auffaelligste HD-Bereich, und dem Alligator-Koerper (Objekt 710) fehlt eine eigene HD-Zeichnung. Was zeigt der Glitch bei dir am deutlichsten?",
-      "options": [
-        "a) Die Zunge selbst: das helle Rechteck an der Alligator-Schnauze sieht beim Ziehen in HD falsch aus (Farbe/Kante/Position).",
-        "b) Der Alligator-Koerper: er wirkt beim Ziehen in HD verzerrt, blockig oder falsch eingefaerbt, waehrend die Zunge stimmt.",
-        "c) Guybrush: seine Figur oder Geste direkt nach dem Zug ist in HD falsch, und der Alligator ist nur mitbetroffen."
-      ]
-    },
     {
       "text": "Der Zungenzug ist jetzt ausgeloest (Frame F209, Zunge in Bewegung). Im Zug-Paar unterscheiden sich HD und 8-Bit am staerksten im Alligator/Zungen-Feld (HD 3058 vs. 8-Bit 2127 Laplace-Detail, 31 % der Zungenpixel >25). Was zeigt der Glitch bei dir in genau diesem Zug-Frame?",
       "options": [
