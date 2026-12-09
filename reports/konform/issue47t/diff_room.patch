@@ -1,0 +1,224 @@
+--- reports/konform/issue47t/upstream/engines/scumm/room.cpp	2026-12-09 04:18:46.122905775 +0000
++++ scummvm/fork/engines/scumm/room.cpp	2026-12-05 12:54:47.193116697 +0000
+@@ -20,12 +20,17 @@
+  */
+ 
+ 
++// Roh-fopen fuer die Raumspur der Aufnahmelaeufe (wie in gfx.cpp).
++#define FORBIDDEN_SYMBOL_ALLOW_ALL
++
+ #include "common/system.h"
+ #include "scumm/actor.h"
+ #include "scumm/boxes.h"
+ #ifdef ENABLE_HE
+ #include "scumm/he/intern_he.h"
+ #endif
++#include "scumm/hd_asset_manager.h"
++#include "scumm/hd_costume_manager.h"
+ #include "scumm/object.h"
+ #include "scumm/resource.h"
+ #include "scumm/scumm_v3.h"
+@@ -42,6 +47,14 @@
+ void ScummEngine::startScene(int room, Actor *a, int objectNr) {
+ 	int i, where;
+ 
++	// HACK: skip THX (room 2) and go directly to room 3 (boat scene) for HD screenshot
++	// DISABLED - SMUSH skip handles room 2 instead
++	if (false && _hdDebugDumpCount == 3 && room == 2 && room != 0 && room != 87) {
++		warning("HD DEBUG: Skipping room 2 (THX), going to room 3");
++		room = 3;
++		objectNr = 0;
++	}
++
+ 	debugC(DEBUG_GENERAL, "Loading room %d", room);
+ 
+ #ifdef ENABLE_SCUMM_7_8
+@@ -298,6 +311,128 @@
+ 			_system->setFeatureState(OSystem::kFeatureVirtualKeyboard, true);
+ 	}
+ 
++	loadHdBackgroundForRoom(room);
++}
++
++void ScummEngine::loadHdBackgroundForRoom(int room) {
++	// Try to load the HD background for this room
++	// Only free the old background if we're about to load a new one.
++	// Otherwise keep it (e.g. overlay menus that share the prev room's bg).
++	_hdCleanBackground.free();
++	free(_hdCleanValid);
++	_hdCleanValid = nullptr;
++	_hdCleanValidSize = 0;
++	_hdCleanXStart = -1;
++	_hdCleanYStart = -1;
++	_hdCurrentRoom = -1;
++	// Anker fuer die Aufteilung des Raumeintritts: ab hier laeuft die Uhr, _hdEntryBgMs
++	// ist der Anteil des HD-Hintergrunds. Ohne diese zwei Werte war nur die Wanduhr je Raum
++	// bekannt und "Hintergrund oder Erstzugriffe" blieb eine Vermutung.
++	{
++		int hdEntryKt0 = 0, hdEntryKd0 = 0;
++		HdCostumeManager::hdCostumeStats(hdEntryKt0, hdEntryKd0);
++		_hdEntryDecodes0 = hdEntryKd0;
++		_hdEntryRoom = room;
++		_hdEntryBgMs = 0;
++		_hdEntryStartMs = g_system->getMillis();
++	}
++	if (_hdAssetManager->isEnabled()) {
++		const bool hdTraceArm = getenv("HD_TRACE_ARM") != nullptr;
++		const char *hdTraceZielStr = getenv("HD_CAPTURE_ROOM");
++		if (!hdTraceZielStr)
++			hdTraceZielStr = getenv("HD_JUMP_ROOM");
++		const int hdTraceZiel = hdTraceZielStr ? atoi(hdTraceZielStr) : -1;
++		if (hdTraceArm)
++			warning("hd_trace-arm: enter room=%d hasBg=%d ziel=%d armed=%d inv=%d hdCur=%d",
++			        room, _hdAssetManager->hasBackground(room) ? 1 : 0, hdTraceZiel,
++			        _hdCaptureArmed ? 1 : 0, _hdInventoryOpen ? 1 : 0, _hdCurrentRoom);
++		if (_hdAssetManager->hasBackground(room)) {
++			_hdBackgroundSurface.free();
++			if (_hdAssetManager->loadBackground(room, _hdBackgroundSurface)) {
++				_hdEntryBgMs = g_system->getMillis() - _hdEntryStartMs;
++				_hdCurrentRoom = room;
++				if (hdTraceArm)
++					warning("hd_trace-arm: loaded room=%d ziel=%d match=%d armed=%d inv=%d hdCur=%d",
++					        room, hdTraceZiel, (hdTraceZiel <= 0 || room == hdTraceZiel) ? 1 : 0,
++					        _hdCaptureArmed ? 1 : 0, _hdInventoryOpen ? 1 : 0, _hdCurrentRoom);
++				// Aufzeichnung scharfschalten, sobald ein Raum mit HD-Hintergrund geladen
++				// ist. Vorher haing das am Sprung allein; in Raeumen, die nicht ueber
++				// HD_JUMP_ROOM erreichbar sind (25, 42, 43, 86), entstanden dadurch gar
++				// keine Bilder — der Lauf war in Ordnung, nur die Spur fehlte.
++				// Aber nur der Zielraum scharfschalten: sonst sammelt die Titelszene
++				// (Raum 87) die ersten 15 Aufnahmen ein, und der Sweep rechnet sie dem
++				// angefragten Raum zu. Genau so kamen fuer 25, 77 und 82 "15 Bilder,
++				// 0,000 Prozent" zustande, obwohl vom Raum selbst kein Bild dabei war.
++				// HD_CAPTURE_ROOM schaltet die Aufnahme scharf, ohne zu springen. Dann
++				// laesst sich der Raum ueber --boot-param betreten (Eingangsskript laeuft,
++				// Figuren sind da) und trotzdem messen. Beides zusammen betritt den Raum
++				// zweimal: gemessen Raum 10 mit HD_JUMP_ROOM+--boot-param 25,8 Prozent,
++				// davon 22,5 ausserhalb jeder Figur, also kein Figurenfehler.
++				const char *zielRaum = getenv("HD_CAPTURE_ROOM");
++				if (!zielRaum)
++					zielRaum = getenv("HD_JUMP_ROOM");
++				if (zielRaum) {
++					const int ziel = atoi(zielRaum);
++					if (ziel <= 0 || room == ziel) {
++						_hdCaptureArmed = true;
++						// Anker fuer den Frame-Takt: Raumeintritt, nicht erst die erste
++						// Komposition (der Versatz dazwischen ist die Ladezeit).
++						if (_hdCaptureArmFrame < 0)
++							_hdCaptureArmFrame = (int)_hdFrameCount;
++						// Anker fuer den Zeit-Takt: Spielzeit beim Raumeintritt.
++						if (_hdCaptureArmTime < 0)
++							_hdCaptureArmTime = _hdGameMs;
++					}
++				}
++				if (hdTraceArm)
++					warning("hd_trace-arm: after-arm room=%d ziel=%d armed=%d armFrame=%d inv=%d hdCur=%d",
++					        room, hdTraceZiel, _hdCaptureArmed ? 1 : 0, (int)_hdCaptureArmFrame,
++					        _hdInventoryOpen ? 1 : 0, _hdCurrentRoom);
++				// Nach dem Laden neu zeichnen lassen: das Spiel zeichnet ein Vollbild-Objekt
++				// (den Raumhintergrund) unter Umstaenden, bevor der HD-Hintergrund bereit
++				// ist. Dann greift die Regel "Vollbild-Objekt nicht ueber HD zeichnen"
++				// nicht, und die 8-Bit-Fassung bleibt liegen. Ein Neuzeichnen nach dem
++				// Laden raeumt das auf.
++				// Testbremse: verzoegert das Fertigwerden des HD-Hintergrunds, damit sich der
++				// Ladecursor pruefen laesst (Issue #35). Ohne die Variable keine Aenderung.
++				if (const char *slow = getenv("HD_LOAD_SLOW_MS"))
++					g_system->delayMillis(atoi(slow));
++				_bgNeedsRedraw = true;
++				// Tatsaechlich geladenen Raum festhalten. Zweimal habe ich Reihen ueber
++				// Raeume gerechnet, in denen der Sprung woanders landete — das Protokoll
++				// ging beim Abschneiden verloren, eine Datei nicht.
++				{
++					FILE *raumSpur = fopen("/opt/data/projects/comi-hd/work/dumps/hd_room.txt", "w");
++					if (raumSpur) {
++						fprintf(raumSpur, "%d\n", room);
++						fclose(raumSpur);
++					}
++				}
++				// The HD pack upscales the FULL room image by an integer factor, so the
++				// scale is bg/room, never bg/screen. For the scrolling room 14 the old
++				// formula gave 5984/640 = 9 instead of 4 (Issue #20), and against the
++				// screen the ship combat maps (rooms 40-43) came out as 4800/640 = 7
++				// instead of 4, which blew the composite up to 4480x3360 and crashed
++				// room 40. Deriving it against the screen height alone gave 8 or 17 for
++				// the tall rooms 77, 79, 82.
++				// _roomWidth/_roomHeight are the right quantity and ARE available here:
++				// setupRoomSubBlocks() runs earlier in this function, the comment that
++				// claimed otherwise was wrong. The source art of the ship combat maps
++				// is 48 columns narrower than the room, so round rather than truncate:
++				// 4800/1248 then gives 4 instead of 3.
++				const int roomW = MAX(1, (int)_roomWidth);
++				_hdScale = MAX(1, (int)((_hdBackgroundSurface.w + roomW / 2) / roomW));
++				_hdAssetManager->setScale(_hdScale);
++				warning("HD: loaded bg for room %d (%dx%d) scale=%d (room %dx%d)",
++					room, _hdBackgroundSurface.w, _hdBackgroundSurface.h, _hdScale,
++					(int)_roomWidth, (int)_roomHeight);
++			}
++		} else {
++			warning("HD: no bg for room %d", room);
++			_hdCurrentRoom = room;
++		}
++	}
++
+ }
+ 
+ /**
+@@ -363,10 +498,8 @@
+ 	// Look for an exit script
+ 	//
+ 	ptr = findResourceData(MKTAG('E','X','C','D'), roomResPtr);
+-	if (ptr) {
++	if (ptr)
+ 		_EXCD_offs = ptr - roomResPtr;
+-		scriptOverride(_roomResource, -2);
+-	}
+ 	if (_dumpScripts && _EXCD_offs)
+ 		dumpResource("exit-", _roomResource, roomResPtr + _EXCD_offs - _resourceHeaderSize, -1);
+ 
+@@ -374,10 +507,8 @@
+ 	// Look for an entry script
+ 	//
+ 	ptr = findResourceData(MKTAG('E','N','C','D'), roomResPtr);
+-	if (ptr) {
++	if (ptr)
+ 		_ENCD_offs = ptr - roomResPtr;
+-		scriptOverride(_roomResource, -1);
+-	}
+ 	if (_dumpScripts && _ENCD_offs)
+ 		dumpResource("entry-", _roomResource, roomResPtr + _ENCD_offs - _resourceHeaderSize, -1);
+ 
+@@ -418,9 +549,7 @@
+ 			id = READ_LE_UINT32(ptr);
+ 
+ 			assertRange(_numGlobalScripts, id, _numLocalScripts + _numGlobalScripts, "local script");
+-
+ 			_localScriptOffsets[id - _numGlobalScripts] = ptr + 4 - roomResPtr;
+-			scriptOverride(_roomResource, id);
+ 
+ 			if (_dumpScripts) {
+ 				char buf[32];
+@@ -437,7 +566,6 @@
+ 
+ 			id = ptr[0];
+ 			_localScriptOffsets[id - _numGlobalScripts] = ptr + 1 - roomResPtr;
+-			scriptOverride(_roomResource, id);
+ 
+ 			if (_dumpScripts) {
+ 				char buf[32];
+@@ -638,17 +766,6 @@
+ 	if (_PALS_offs || _CLUT_offs)
+ 		setCurrentPalette(0);
+ 
+-	if (_game.id == GID_TENTACLE && VAR(VAR_VIDEOMODE) == 13) {
+-		// This is a hack to avoid color glitches caused by incomplete EGA mode handling in the scripts.
+-		// The original DOTT interpreter (executable and scripts) has various EGA mode handling leftovers
+-		// from SCUMM5 in it, but the mode isn't supported. We always set VAR_VIDEOMODE to VGA setting for
+-		// SCUMM6, so this codepath here is currently never executed. But it would be if we (for whatever reason)
+-		// decided to change that.
+-		const byte *room = getResourceAddress(rtRoom, _roomResource);
+-		if (findPalInPals(room + _PALS_offs, 1))
+-			setCurrentPalette(1);
+-	}
+-
+ 	// Color cycling
+ 	// HE 7.0 games load resources but don't use them.
+ 	if (_game.version >= 4 && _game.heversion <= 62) {

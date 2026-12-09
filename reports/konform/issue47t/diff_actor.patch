@@ -1,0 +1,188 @@
+--- reports/konform/issue47t/upstream/engines/scumm/actor.cpp	2026-12-09 04:18:46.054905703 +0000
++++ scummvm/fork/engines/scumm/actor.cpp	2026-12-09 00:10:28.582277617 +0000
+@@ -19,6 +19,9 @@
+  *
+  */
+ 
++// Roh-fopen fuer die Texturspur der Aufnahmelaeufe (wie in gfx.cpp).
++#define FORBIDDEN_SYMBOL_ALLOW_ALL
++
+ #include "common/system.h"	// for setFocusRectangle/clearFocusRectangle
+ #include "common/scummsys.h"
+ #include "scumm/scumm.h"
+@@ -42,6 +45,31 @@
+ 
+ byte Actor::kInvalidBox = 0;
+ 
++// Issue #47e: dieselbe, eng begrenzte Actor-Spur fuer den 8-Bit-Zeichenweg.
++// Nur die Fenster F=14..40 und F=95..130, nur Akteure 18..30, nur mit HD_TRACE_ACTORS=1.
++static bool hdTraceActorWindow(ScummEngine *vm) {
++	if (!getenv("HD_TRACE_ACTORS"))
++		return false;
++	const int f = vm->_hdFrameCount;
++	return (f >= 14 && f <= 40) || (f >= 95 && f <= 359);
++}
++
++static bool hdTraceActorNumber(const Actor *a) {
++	return a && a->_number >= 18 && a->_number <= 30;
++}
++
++// Actor ist kein ScummEngine-Member; hdPrintf ist protected. Daher direkt schreiben,
++// wie es die vorhandene SETCOSTUME-Spur tut.
++static void hdTraceActor8Write(ScummEngine *vm, const Actor *a, const char *skip) {
++	FILE *f = fopen("hd_state.log", "a");
++	if (!f)
++		return;
++	fprintf(f, "DRAW8 f=%d i=%d room=%d vis=%d costume=%04d skip=%s\n",
++	        vm->_hdFrameCount, (int)a->_number, (int)a->_room,
++	        a->_visible ? 1 : 0, (int)a->_costume, skip);
++	fclose(f);
++}
++
+ static const byte v0ActorDemoTalk[25] = {
+ 	0x00,
+ 	0x06, // Syd
+@@ -160,6 +188,16 @@
+ 
+ void Actor::initActor(int mode) {
+ 
++	if (getenv("HD_TRACE_ACTORS")) {
++		FILE *hdAktF = fopen("hd_state.log", "a");
++		if (hdAktF) {
++			fprintf(hdAktF, "INITACTOR i=%d mode=%d old=%04d room=%d t=%u\n",
++			        (int)_number, mode, (int)_costume, (int)_room,
++			        g_system->getMillis());
++			fclose(hdAktF);
++		}
++	}
++
+ 	if (mode == -1) {
+ 		_top = _bottom = 0;
+ 		_needRedraw = false;
+@@ -2321,10 +2359,15 @@
+ 
+ 	// Make a list of all actors in this room
+ 	for (int i = 1; i < _numActors; i++) {
+-		if (_game.version == 8 && _actors[i]->_layer < 0)
++		if (_game.version == 8 && _actors[i]->_layer < 0) {
++			if (hdTraceActorWindow(this) && hdTraceActorNumber(_actors[i]))
++				hdTraceActor8Write(this, _actors[i], "other");
+ 			continue;
++		}
+ 		if (_actors[i]->isInCurrentRoom()) {
+ 			_sortedActors[numactors++] = _actors[i];
++		} else if (hdTraceActorWindow(this) && hdTraceActorNumber(_actors[i])) {
++			hdTraceActor8Write(this, _actors[i], "not_in_room");
+ 		}
+ 	}
+ 	if (!numactors) {
+@@ -2465,6 +2508,8 @@
+ 					}
+ 				}
+ 			}
++		} else if (hdTraceActorWindow(this) && hdTraceActorNumber(a)) {
++			hdTraceActor8Write(this, a, "no_costume");
+ 		}
+ 	}
+ }
+@@ -2520,12 +2565,28 @@
+ }
+ 
+ void Actor::drawActorCostume(bool hitTestMode) {
++	// Diagnose: HD_NO_ACTORS zeichnet keine Figuren in die 8-Bit-Ebene (Gegenprobe zu
++	// HD_NO_OBJECTS, siehe object.cpp).
++	if (!hitTestMode && getenv("HD_NO_ACTORS"))
++		return;
++	// HD_SPY=1: welches Kostuem wird in 8 Bit gezeichnet (AKOS, Bild)?
++	if (getenv("HD_SPY")) {
++		FILE *sf = fopen("/opt/data/projects/comi-hd/work/dumps/hd_spy.log", "a");
++		if (sf) {
++			fprintf(sf, "AKOS nr=%d frame=%d x=%d y=%d\n",
++			        _costume, _frame, _pos.x, _pos.y);
++			fclose(sf);
++		}
++	}
+ 	if (_costume == 0)
+ 		return;
+ 
+ 	if (!hitTestMode) {
+-		if (!_needRedraw)
++		if (!_needRedraw) {
++			if (hdTraceActorWindow(_vm) && hdTraceActorNumber(this))
++				hdTraceActor8Write(_vm, this, "no_redraw");
+ 			return;
++		}
+ 
+ 		_needRedraw = false;
+ 	}
+@@ -2547,15 +2608,37 @@
+ 		// Record the vertical extent of the drawn actor
+ 		_top = bcr->_drawTop;
+ 		_bottom = bcr->_drawBottom;
++
++		if (hdTraceActorWindow(_vm) && hdTraceActorNumber(this))
++			hdTraceActor8Write(_vm, this, (_top == 0x7fffffff) ? "offscreen" : "-");
+ 	}
+ }
+ 
+ 
++byte Actor::getClipZPlane() {
++	byte z = _forceClip;
++	if (z == 100) {
++		z = _vm->getMaskFromBox(_walkbox);
++		if (z > _vm->_gdi->_numZBuffer - 1)
++			z = _vm->_gdi->_numZBuffer - 1;
++	}
++	return z;
++}
++
+ void Actor::prepareDrawActorCostume(BaseCostumeRenderer *bcr) {
+ 	bcr->_actorID = _number;
+ 	bcr->_actorX = _pos.x - _vm->_virtscr[kMainVirtScreen].xstart;
+ 	bcr->_actorY = _pos.y - _elevation;
+ 
++	// Reset HD limb data before each costume draw
++	_hdNumLimbs = 0;
++	for (int i = 0; i < 16; i++) {
++		_hdLimbCel[i] = 0;
++		_hdLimbDrawX[i] = 0;
++		_hdLimbDrawY[i] = 0;
++		_hdLimbSubCount[i] = 0;
++	}
++
+ 	if (_vm->_game.version == 4 && (_boxscale & 0x8000)) {
+ 		bcr->_scaleX = bcr->_scaleY = _vm->getScaleFromSlot((_boxscale & 0x7fff) + 1, _pos.x, _pos.y);
+ 	} else {
+@@ -2573,14 +2656,7 @@
+ 	bcr->setFacing(this);
+ 
+ 	if (_vm->_game.version >= 7) {
+-
+-		bcr->_zbuf = _forceClip;
+-		if (bcr->_zbuf == 100) {
+-			bcr->_zbuf = _vm->getMaskFromBox(_walkbox);
+-			if (bcr->_zbuf > _vm->_gdi->_numZBuffer-1)
+-				bcr->_zbuf = _vm->_gdi->_numZBuffer-1;
+-		}
+-
++		bcr->_zbuf = getClipZPlane();
+ 	} else {
+ 		if (_forceClip)
+ 			bcr->_zbuf = _forceClip;
+@@ -3661,6 +3737,16 @@
+ void Actor::setActorCostume(int c) {
+ 	int i;
+ 
++	if (getenv("HD_TRACE_ACTORS")) {
++		FILE *hdAktF = fopen("hd_state.log", "a");
++		if (hdAktF) {
++			fprintf(hdAktF, "SETCOSTUME i=%d old=%04d new=%04d room=%d visible=%d t=%u\n",
++			        (int)_number, (int)_costume, c, (int)_room, _visible ? 1 : 0,
++			        g_system->getMillis());
++			fclose(hdAktF);
++		}
++	}
++
+ 	_costumeNeedsInit = true;
+ 
+ 	if (_vm->_game.features & GF_NEW_COSTUMES) {

@@ -1,0 +1,139 @@
+--- reports/konform/issue47t/upstream/engines/scumm/akos.cpp	2026-12-09 04:18:46.054905703 +0000
++++ scummvm/fork/engines/scumm/akos.cpp	2026-12-09 00:10:28.582277617 +0000
+@@ -324,6 +324,32 @@
+ 		sequenceLayerIndirection[i] = i;
+ 	}
+ 
++	auto hdRecordLimbCel = [a](int hdLimb, int hdCel, int hdDrawX, int hdDrawY) {
++		Actor *hdActor = const_cast<Actor *>(a);
++		hdActor->_hdLimbCel[hdLimb] = hdCel;
++		hdActor->_hdLimbDrawX[hdLimb] = hdDrawX;
++		hdActor->_hdLimbDrawY[hdLimb] = hdDrawY;
++		hdActor->_hdNumLimbs = MAX((int)hdActor->_hdNumLimbs, hdLimb + 1);
++		int &count = hdActor->_hdLimbSubCount[hdLimb];
++		for (int si = 0; si < count; si++) {
++			if (hdActor->_hdLimbSubCel[hdLimb][si] == hdCel &&
++			    hdActor->_hdLimbSubDrawX[hdLimb][si] == hdDrawX &&
++			    hdActor->_hdLimbSubDrawY[hdLimb][si] == hdDrawY)
++				return;
++		}
++		if (count < Actor::kHdMaxSubCels) {
++			hdActor->_hdLimbSubCel[hdLimb][count] = hdCel;
++			hdActor->_hdLimbSubDrawX[hdLimb][count] = hdDrawX;
++			hdActor->_hdLimbSubDrawY[hdLimb][count] = hdDrawY;
++			count++;
++		}
++	};
++
++	// Save facing direction for HD compositing
++	if (limb == 0) {
++		const_cast<Actor *>(a)->_hdFacingRight = _drawActorToRight;
++	}
++
+ 	if (_skipLimbs)
+ 		return 0;
+ 
+@@ -362,7 +388,12 @@
+ 	if (code != AKC_DrawMany && code != AKC_RelativeOffsetDrawMany) {
+ 		off = _akof + (code & AKC_CelMask);
+ 
+-		assert((code & AKC_CelMask) * 6 < READ_BE_UINT32((const byte *)_akof - 4) - 8);
++	// Save current cel and per-limb drawing position for HD overlay
++	if ((code & AKC_CelMask) != 0) {
++		const_cast<Actor *>(a)->_hdCurrentCel = (code & AKC_CelMask);
++	}
++
++	assert((code & AKC_CelMask) * 6 < READ_BE_UINT32((const byte *)_akof - 4) - 8);
+ 		assert((code & 0x7000) == 0);
+ 
+ 		_srcPtr = _akcd + READ_LE_UINT32(&off->akcd);
+@@ -372,6 +403,20 @@
+ 		_height = READ_LE_UINT16(&costumeInfo->height);
+ 		xMoveCur = _xMove + (int16)READ_LE_UINT16(&costumeInfo->relX);
+ 		yMoveCur = _yMove + (int16)READ_LE_UINT16(&costumeInfo->relY);
++		// Save relX/relY for HD overlay (limb 0 only)
++		// Getestet und verworfen: _hdRelX/_hdRelY immer neu setzen aendert in Raum 44 nichts
++		// (3,87 Prozent unveraendert). Der Versatz kommt also nicht aus einem alten Rel-Wert.
++		if (limb == 0 || a->_hdRelX == 0) {
++			const_cast<Actor *>(a)->_hdRelX = (int16)READ_LE_UINT16(&costumeInfo->relX);
++			const_cast<Actor *>(a)->_hdRelY = (int16)READ_LE_UINT16(&costumeInfo->relY);
++		}
++		// Save per-limb cel + drawing position for HD multi-limb compositing
++		if (limb < 16) {
++			hdRecordLimbCel(limb, (code & AKC_CelMask), xMoveCur, yMoveCur);
++			if (a->_number == 1 || a->_number == 2)
++				debug(1, "HDDBG LIMB: F=%d actor=%d limb=%d cel=%d drawX=%d drawY=%d w=%d h=%d",
++					_vm->_hdFrameCount, a->_number, limb, (code & AKC_CelMask), xMoveCur, yMoveCur, _width, _height);
++		}
+ 		_xMove += (int16)READ_LE_UINT16(&costumeInfo->moveX);
+ 		_yMove -= (int16)READ_LE_UINT16(&costumeInfo->moveY);
+ 
+@@ -405,6 +450,11 @@
+ 				code = READ_BE_UINT16(p + 4);
+ 			off = _akof + (code & 0xFFF);
+ 
++			// Save current cel index from DrawMany for HD costume overlay
++			if (limb == 0) {
++				const_cast<Actor *>(a)->_hdCurrentCel = (code & 0xFFF);
++			}
++
+ 			_srcPtr = _akcd + READ_LE_UINT32(&off->akcd);
+ 			costumeInfo = (const CostumeInfo *) (_akci + READ_LE_UINT16(&off->akci));
+ 
+@@ -413,7 +463,11 @@
+ 
+ 			xMoveCur = _xMove + (int16)READ_LE_UINT16(p + 0);
+ 			yMoveCur = _yMove + (int16)READ_LE_UINT16(p + 2);
+-
++			// Save draw position for HD overlay (limb 0 only)
++			if (limb == 0) {
++				const_cast<Actor *>(a)->_hdRelX = (int16)READ_LE_UINT16(p + 0);
++				const_cast<Actor *>(a)->_hdRelY = (int16)READ_LE_UINT16(p + 2);
++			}
+ 			// WORKAROUND bug #13532: There is a frame of Freddi's eye (US release of Freddi 3) accidentally being drawn
+ 			// big with a horizontal line at the bottom, causing this line to appear at the bottom of the screen.
+ 			// We draw the whole frame one pixel down so it does not appear on screen.
+@@ -457,6 +511,16 @@
+ 			if (displayCel == 0)
+ 				continue;
+ 
++			// Record only sub-cels the 8-bit renderer really paints. A cel hidden
++			// by the conditional table must not replace the visible one.
++			int subCel = (code & 0xFFF);
++			const_cast<Actor *>(a)->_hdCurrentCel = subCel;
++			if (limb < 16)
++				hdRecordLimbCel(limb, subCel, xMoveCur, yMoveCur);
++			if (a->_number == 1 || a->_number == 2)
++				debug(1, "HDDBG LIMB: F=%d actor=%d limb=%d subCel=%d drawX=%d drawY=%d w=%d h=%d displayCel=%d",
++					_vm->_hdFrameCount, a->_number, limb, subCel, xMoveCur, yMoveCur, _width, _height, (int)displayCel);
++
+ 			const uint8 *currentShadowPtr = _xmap;
+ 
+ 			if (_vm->_game.heversion >= 90) {
+@@ -644,20 +708,18 @@
+ 	_vm->markRectAsDirty(kMainVirtScreen, rect, _actorID);
+ }
+ 
+-void AkosRenderer::clipBoundsRect(Common::Rect &boundsRect) {
++void AkosRenderer::markAsDirty(const Common::Rect &rect, ByleRLEData &compData, bool &decode) {
+ 	if (_vm->_game.heversion >= 71) {
+ 		if (_clipOverride.right > _clipOverride.left && _clipOverride.bottom > _clipOverride.top) {
+-			boundsRect = _clipOverride;
+-			boundsRect.right += 1;
+-			boundsRect.bottom += 1;
++			compData.boundsRect = _clipOverride;
++			compData.boundsRect.right += 1;
++			compData.boundsRect.bottom += 1;
+ 
+-			boundsRect.right = CLIP<int16>(boundsRect.right, 0, _vm->_screenWidth);
+-			boundsRect.bottom = CLIP<int16>(boundsRect.bottom, 0, _vm->_screenHeight);
++			compData.boundsRect.right = CLIP<int16>(compData.boundsRect.right, 0, _vm->_screenWidth);
++			compData.boundsRect.bottom = CLIP<int16>(compData.boundsRect.bottom, 0, _vm->_screenHeight);
+ 		}
+ 	}
+-}
+ 
+-void AkosRenderer::markAsDirty(const Common::Rect &rect, ByleRLEData &compData, bool &decode) {
+ 	if (_actorHitMode) {
+ 		if (_actorHitX < rect.left || _actorHitX >= rect.right || _actorHitY < rect.top || _actorHitY >= rect.bottom)
+ 			decode = false;

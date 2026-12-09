@@ -1,0 +1,96 @@
+# Rohmaterial Issue #47t
+
+## Upstream
+v2026.4.0
+7d2709da5136866589f7602f5f5a7b17de03420e
+
+## HD_ Treffer upstream (sechs .cpp + vier vorhandene .h)
+(Ende upstream; leer = keine Treffer)
+
+## HD_ Treffer Fork (sechs .cpp + vier vorhandene .h)
+scumm.cpp:3226:	// Fester Zeitschritt fuer den Aufnahmelauf (HD_FIXED_DELTA=<ms>). Animationen laufen
+scumm.cpp:3230:	if (const char *fest = getenv("HD_FIXED_DELTA")) {
+scumm.cpp:3236:	// Tastendruecke fuer Aufnahmen (HD_AUTOKEYS="ms:code,ms:code"). ACHTUNG: dieser Weg
+scumm.cpp:3241:	if (const char *keys = getenv("HD_AUTOKEYS")) {
+scumm.cpp:3288:	// Kamera festsetzen (HD_FIX_CAMERA="x,y"), bevor gezeichnet wird. Im Renderer gesetzt
+scumm.cpp:3292:	if (const char *fixCam = getenv("HD_FIX_CAMERA")) {
+scumm.cpp:3301:	// Raumwechsel auf dem Weg des Spiels (HD_JUMP_ROOM=<raum>). startScene fuehrt das
+scumm.cpp:3314:		// Gesundheitscheck fuer die Messlaeufe: HD_DUMP_SEQ versprochen und keine einzige
+scumm.cpp:3319:			if (!getenv("HD_DUMP_SEQ") || _hdSeqWritten > 0)
+scumm.cpp:3325:			warning("HD_DUMP_SEQ ist gesetzt, aber keine einzige Aufnahme geschrieben "
+scumm.cpp:3336:		if (const char *aufnahme = getenv("HD_DUMP_AT")) {
+scumm.cpp:3344:		if (const char *ende = getenv("HD_EXIT_AFTER")) {
+scumm.cpp:3347:				warning("hd_trace: HD_EXIT_AFTER=%d erreicht, Spiel wird beendet", grenze);
+scumm.cpp:3358:		if (const char *aufnahmen = getenv("HD_EXIT_AFTER_SHOTS")) {
+scumm.cpp:3361:				warning("hd_trace: HD_EXIT_AFTER_SHOTS=%d erreicht (%d Aufnahmen), Spiel wird beendet",
+scumm.cpp:3366:		const char *loadSlot = getenv("HD_LOAD_SLOT");
+scumm.cpp:3367:		const char *saveSlot = getenv("HD_SAVE_SLOT");
+scumm.cpp:3368:		const char *jumpRoom = getenv("HD_JUMP_ROOM");
+scumm.cpp:3378:				warning("hd_trace: HD_LOAD_SLOT=%s -> %d (room %d)", loadSlot, (int)res.getCode(), _currentRoom);
+scumm.cpp:3381:				warning("hd_trace: HD_SAVE_SLOT=%s -> %d (room %d)", saveSlot, (int)res.getCode(), _currentRoom);
+scumm.cpp:3398:				// HD_HIDE_UI=1 holt das fuer die Messung nach, ohne Variable unveraendert.
+scumm.cpp:3399:				if (getenv("HD_HIDE_UI"))
+scumm.cpp:3401:				warning("hd_trace: HD_JUMP_ROOM -> startScene(%d)", room);
+scumm.cpp:3405:		// Pruefmittel fuer die Zeichenreihenfolge (HD_QUEUE_TEST=<Objektnummer>): das
+scumm.cpp:3410:		if (const char *queueTest = getenv("HD_QUEUE_TEST")) {
+scumm.cpp:3459:	// Aufnahme (HD_CAPTURE_TIME), ohne Einfluss auf den Spielablauf.
+scumm.cpp:3517:		if (const char *hdGive = getenv("HD_GIVE_ITEM")) {
+scumm.cpp:3522:				warning("HD_GIVE_ITEM: Objekt %s ins Inventar gelegt", hdGive);
+scumm.cpp:3582:						// Taste i erreichen in einem per HD_JUMP_ROOM betretenen Raum keinen
+scumm.cpp:4090:	// Aufnahmeantrieb: Kamera direkt nach moveCamera() setzen, vor dem Zeichnen (HD_SCROLL_TEST). Im Renderpfad
+scumm.cpp:4094:	// Ebenen dasselbe Fenster zeigen. Ohne HD_SCROLL_TEST passiert nichts.
+scumm.cpp:4095:	if (getenv("HD_SCROLL_TEST")) {
+scumm.cpp:4098:		const char *panZiel = getenv("HD_JUMP_ROOM");
+scumm.cpp:4101:			const char *holdEnv = getenv("HD_SCROLL_HOLD");
+scumm.cpp:4104:				const char *stepEnv = getenv("HD_SCROLL_STEP");
+scumm.cpp:4114:				// Achsen setzen, damit HD_SCROLL_HOLD eine senkrechte Messfahrt erlaubt.
+scumm.cpp:4120:				// Schwenk: 4 Pixel je Schleifendurchlauf, oder je HD_PAN_MS aus der Spielzeit.
+scumm.cpp:4122:				// und die Kamera damit von Lauf zu Lauf woanders stand. Mit HD_FIXED_DELTA ist
+scumm.cpp:4125:				const char *panMsEnv = getenv("HD_PAN_MS");
+scumm.cpp:4127:				if (getenv("HD_PAN_SHOT")) {
+scumm.cpp:4132:					// 4 Pixel je Aufnahme reichen bei 36 Aufnahmen nicht ueber einen Raum. HD_SCROLL_STEP
+scumm.cpp:4135:					const char *pstepEnv = getenv("HD_SCROLL_STEP");
+scumm.cpp:5042:	// Zwischensequenz gezielt abspielen (HD_SMUSH_TEST=<name>): der Videopfad hat bisher
+scumm.cpp:5044:	// zum Ende der Sequenz, die Bilder schreibt HD_SMUSH_DUMP (smush_player.cpp).
+scumm.cpp:5045:	if (const char *smushTest = getenv("HD_SMUSH_TEST")) {
+scumm.cpp:5048:			warning("hd_trace: HD_SMUSH_TEST=%s", smushTest);
+scumm.cpp:5050:			warning("hd_trace: HD_SMUSH_TEST=%s beendet", smushTest);
+scumm.cpp:5051:			if (getenv("HD_SMUSH_TEST_EXIT"))
+actor.cpp:49:// Nur die Fenster F=14..40 und F=95..130, nur Akteure 18..30, nur mit HD_TRACE_ACTORS=1.
+actor.cpp:51:	if (!getenv("HD_TRACE_ACTORS"))
+actor.cpp:191:	if (getenv("HD_TRACE_ACTORS")) {
+actor.cpp:2568:	// Diagnose: HD_NO_ACTORS zeichnet keine Figuren in die 8-Bit-Ebene (Gegenprobe zu
+actor.cpp:2569:	// HD_NO_OBJECTS, siehe object.cpp).
+actor.cpp:2570:	if (!hitTestMode && getenv("HD_NO_ACTORS"))
+actor.cpp:2572:	// HD_SPY=1: welches Kostuem wird in 8 Bit gezeichnet (AKOS, Bild)?
+actor.cpp:2573:	if (getenv("HD_SPY")) {
+actor.cpp:3740:	if (getenv("HD_TRACE_ACTORS")) {
+room.cpp:340:		const bool hdTraceArm = getenv("HD_TRACE_ARM") != nullptr;
+room.cpp:341:		const char *hdTraceZielStr = getenv("HD_CAPTURE_ROOM");
+room.cpp:343:			hdTraceZielStr = getenv("HD_JUMP_ROOM");
+room.cpp:360:				// HD_JUMP_ROOM erreichbar sind (25, 42, 43, 86), entstanden dadurch gar
+room.cpp:366:				// HD_CAPTURE_ROOM schaltet die Aufnahme scharf, ohne zu springen. Dann
+room.cpp:369:				// zweimal: gemessen Raum 10 mit HD_JUMP_ROOM+--boot-param 25,8 Prozent,
+room.cpp:371:				const char *zielRaum = getenv("HD_CAPTURE_ROOM");
+room.cpp:373:					zielRaum = getenv("HD_JUMP_ROOM");
+room.cpp:398:				if (const char *slow = getenv("HD_LOAD_SLOW_MS"))
+script_v8.cpp:274:	const bool invTrace = getenv("HD_TRACE_INVOPEN") &&
+script_v8.cpp:318:	const bool invTrace = getenv("HD_TRACE_INVOPEN") &&
+script_v8.cpp:751:	if (getenv("HD_TRACE_EFFEKT")) {
+script_v8.cpp:1120:	if (getenv("HD_TRACE_EFFEKT")) {
+object.cpp:673:	// Diagnose: HD_NO_OBJECTS zeichnet keine Objekte in die 8-Bit-Ebene. Damit laesst sich
+object.cpp:676:	if (getenv("HD_NO_OBJECTS"))
+object.cpp:686:	// magenta, gemessen mit HD_TINT_8BIT. Fuer solche Objekte gibt es kein HD-Asset, weil
+object.cpp:691:		if (getenv("HD_SPY")) {
+object.cpp:701:	// HD_SPY=1 schreibt mit, WELCHE 8-Bit-Textur gezeichnet wird: Objektnummer, Zustand,
+object.cpp:704:	if (getenv("HD_SPY")) {
+object.cpp:754:	if (getenv("HD_TRACE_DRAW"))
+object.cpp:1881:	if (getenv("HD_TRACE_INVVERBS") && whereIsObject(eo->number) == 4)
+object.cpp:1892:	// Stelle im Bild malt. Nur mit HD_TRACE_DRAW.
+object.cpp:1893:	if (getenv("HD_TRACE_DRAW"))
+scumm.h:606:	// Der Frame-Takt (HD_CAPTURE_FRAME=1) zaehlt ab hier, NICHT ab dem ersten komponierten
+scumm.h:612:	// Spielzeit (VAR_TIMER_TOTAL) beim Raumeintritt. Der Zeit-Takt (HD_CAPTURE_TIME=1) zaehlt
+scumm.h:618:	// Skripte (decreaseScriptDelay, Timer-Variablen) und ist mit HD_FIXED_DELTA exakt
+scumm.h:622:	// Zahl der wirklich geschriebenen Bildfolgen-Aufnahmen (HD_DUMP_SEQ). Die Messlaeufe
+scumm.h:628:	// reine Pixel-Schwelle gegen die Vorlage. HD_FG_DIRTY=1 schaltet die Nutzung ein.
+scumm.h:1596:	 * Datei _0000 im 8-Bit-Bild. Abschaltbar mit HD_STATE_OFFSET=0.

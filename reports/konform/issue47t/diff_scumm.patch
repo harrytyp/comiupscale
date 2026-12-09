@@ -1,0 +1,1435 @@
+--- reports/konform/issue47t/upstream/engines/scumm/scumm.cpp	2026-12-09 04:18:46.126905778 +0000
++++ scummvm/fork/engines/scumm/scumm.cpp	2026-12-09 01:13:23.783268504 +0000
+@@ -19,6 +19,16 @@
+  *
+  */
+ 
++#define FORBIDDEN_SYMBOL_ALLOW_ALL
++#include <fcntl.h>
++#ifdef WIN32
++// Der JEV-Kanal ist ein Entwicklerwerkzeug des Linux-Harness. Windows kennt kein nicht
++// blockierendes Lesen auf diese Weise; der Kanal bleibt dort einfach geschlossen.
++#define O_NONBLOCK 0
++#endif
++#include <sys/stat.h>
++#include <unistd.h>
++
+ #include "common/config-manager.h"
+ #include "common/compression/clickteam.h"
+ #include "common/debug-channels.h"
+@@ -27,6 +37,7 @@
+ #include "common/events.h"
+ #include "common/str.h"
+ #include "common/system.h"
++#include "common/file.h"
+ #include "common/translation.h"
+ 
+ #include "backends/keymapper/keymap.h"
+@@ -47,18 +58,16 @@
+ #include "scumm/dialogs.h"
+ #include "scumm/file.h"
+ #include "scumm/file_nes.h"
++#include "scumm/hd_asset_manager.h"
++#include "scumm/hd_path.h"
++#include "scumm/hd_object_manager.h"
++#include "scumm/hd_costume_manager.h"
++#include "scumm/hd_font_manager.h"
+ #include "scumm/imuse/imuse.h"
+ #include "scumm/imuse_digi/dimuse_engine.h"
+ #include "scumm/smush/smush_player.h"
+-#include "scumm/smush/rebel/smush_player_ra1.h"
+-#include "scumm/smush/rebel/smush_player_ra2.h"
+ #include "scumm/players/player_towns.h"
+ #include "scumm/insane/insane.h"
+-#include "scumm/insane/rebel2/rebel.h"
+-#ifdef ENABLE_REBEL2_PSX
+-#include "scumm/insane/rebel2/psx/psx.h"
+-#endif
+-#include "scumm/insane/rebel1/rebel.h"
+ #include "scumm/he/animation_he.h"
+ #include "scumm/he/font_he.h"
+ #include "scumm/he/intern_he.h"
+@@ -148,10 +157,6 @@
+ 			_gdi = new GdiPCEngine(this);
+ 		else if (_game.heversion > 0)
+ 			_gdi = new GdiHE16bit(this);
+-#ifdef ENABLE_REBEL2_PSX
+-		else if (_game.id == GID_REBEL2 && _game.platform == Common::kPlatformPSX)
+-			_gdi = new Gdi(this);
+-#endif
+ 	} else
+ #endif
+ 	if (_game.heversion > 0) {
+@@ -166,6 +171,10 @@
+ 		_gdi = new Gdi(this);
+ 	}
+ 	_res = new ResourceManager(this);
++	_hdAssetManager = new HDAssetManager(this);
++	_hdObjectManager = new HdObjectManager(this);
++	_hdCostumeManager = new HdCostumeManager(this);
++	_hdFontManager = new HdFontManager(this);
+ 
+ 	// Convert MD5 checksum back into a digest
+ 	for (int i = 0; i < 16; ++i) {
+@@ -208,15 +217,6 @@
+ 		}
+ 	}
+ 
+-#ifdef USE_SID_AUDIO
+-	if (_game.platform == Common::kPlatformC64) {
+-		ConfMan.registerDefault("c64_sid_type", "ntsc");
+-		if (ConfMan.hasKey("c64_sid_type", _targetName)) {
+-			_isC64PALSystem = SID::Config::parseSidType(ConfMan.get("c64_sid_type")) == SID::Config::kSidPAL;
+-		}
+-	}
+-#endif
+-
+ 	if (_game.platform == Common::kPlatformMacintosh) {
+ 		ConfMan.registerDefault("mac_graphics_smoothing", true);
+ 		ConfMan.registerDefault("gamma_correction", true);
+@@ -417,14 +417,6 @@
+ 		// #15666, #11290, and <https://forums.scummvm.org/viewtopic.php?p=97395#p97395>).
+ 		if (_game.id == GID_LOOM || !ConfMan.getBool("trim_fmtowns_to_200_pixels"))
+ 			_screenHeight = 240;
+-#ifdef ENABLE_REBEL2_PSX
+-	} else if (_game.id == GID_REBEL2 && _game.platform == Common::kPlatformPSX) {
+-		_screenHeight = 240;
+-#endif
+-	} else if (_game.id == GID_REBEL2 &&
+-			Common::checkGameGUIOption(GAMEOPTION_REBEL2_HIRES, _game.guioptions) && ConfMan.getBool("rebel2_hires")) {
+-		_screenWidth = 640;
+-		_screenHeight = 400;
+ 	} else if (_game.version == 8 || _game.heversion >= 71) {
+ 		// COMI uses 640x480. Likewise starting from version 7.1, HE games use
+ 		// 640x480, too.
+@@ -557,9 +549,6 @@
+ 
+ 	delete _macGui;
+ 
+-	for (auto &it : _scriptOverrides)
+-		delete it._value;
+-
+ #ifndef DISABLE_TOWNS_DUAL_LAYER_MODE
+ 	delete _townsScreen;
+ #ifdef USE_RGB_COLOR
+@@ -568,6 +557,10 @@
+ #endif
+ 
+ 	delete _res;
++	delete _hdCostumeManager;
++	delete _hdFontManager;
++	delete _hdObjectManager;
++	delete _hdAssetManager;
+ 	delete _gdi;
+ }
+ 
+@@ -983,9 +976,6 @@
+ 	}
+ 
+ 	delete _insane;
+-#ifdef ENABLE_REBEL2_PSX
+-	delete _rebel2PSX;
+-#endif
+ 	delete _textV7;
+ 	delete[] _guiStringTransBuff;
+ 
+@@ -1013,7 +1003,65 @@
+ 
+ Common::Error ScummEngine::init() {
+ 
+-	const Common::FSNode gameDataDir(ConfMan.getPath("path"));
++		const Common::FSNode gameDataDir(ConfMan.getPath("path"));
++
++	// ── Resolve HD path ─────────────────────────────────────────
++	// Priority: 1) active domain, 2) explicit comi/comi-de,
++	//           3) sibling "hd" directory of game dir (one-up + /hd)
++	Common::String hdPath;
++	Common::String domain = ConfMan.getActiveDomainName();
++
++	// Helper: check a domain and log result
++	auto tryDomain = [&](const Common::String &d) -> bool {
++		if (d.empty() || !ConfMan.hasKey("hd_path", d))
++			return false;
++		hdPath = hdPathString(ConfMan.get("hd_path", d));
++		warning("ScummEngine: HD path from config domain '%s': %s", d.c_str(), hdPath.c_str());
++		return true;
++	};
++
++	if (!tryDomain(domain) && !tryDomain("comi") && !tryDomain("comi-de")) {
++		// Compute HD as sibling directory of game data
++		// e.g. game = "/path/to/game/" → hd = "/path/to/hd/"
++		Common::Path parent = gameDataDir.getPath().getParent();
++		if (parent.empty())
++			parent = Common::Path(".");   // bare name → sibling is current directory
++		hdPath = parent.appendComponent("hd").toString('/');
++		warning("ScummEngine: HD path from game-dir sibling: %s", hdPath.c_str());
++	}
++	_hdAssetManager->setHDPath(hdPath);
++	_hdObjectManager->init(hdPath);
++	_hdCostumeManager->init(hdPath);
++	_hdFontManager->init(hdPath);
++
++	// Issue #19: CD-quality music replacement. Enabled by default; the
++	// external check is defensive (any failure falls back to the bundle).
++	// (ConfMan domain keys are not reliably loaded in this fork, so the
++	// config flag is not consulted here.)
++	_hqMusic = true;
++
++	if (_hdAssetManager->isEnabled()) {
++		_hdScale = _hdAssetManager->getScale();
++		warning("HD mode enabled, scale=%d, path=%s", _hdScale, hdPath.c_str());
++
++		_hdDebugDumpCount = 0; // no auto-injection, user plays normally
++
++		// Preload test pattern (room 0)
++		_hdBackgroundSurface.free();
++		if (_hdAssetManager->loadBackground(0, _hdBackgroundSurface)) {
++			_hdCurrentRoom = 0;
++			_hdScale = MAX(1, _hdBackgroundSurface.w / _screenWidth);
++			_hdAssetManager->setScale(_hdScale);
++			warning("HD: preloaded bg_0000 (%dx%d) scale=%d",
++				_hdBackgroundSurface.w, _hdBackgroundSurface.h, _hdScale);
++
++			// Re-init screen at HD resolution so the OpenGL backend
++			// allocates a texture large enough for copyRectToScreen.
++			_system->beginGFXTransaction();
++			_system->initSize(_hdBackgroundSurface.w, _hdBackgroundSurface.h, &_hdBackgroundSurface.format);
++			_system->endGFXTransaction();
++		}
++	}
+ 
+ 	for (uint i = 0; ruScummPatcherTable[i].patcherName; i++) {
+ 		if (ruScummPatcherTable[i].gameid == _game.id && (_game.variant == nullptr || strcmp(_game.variant, ruScummPatcherTable[i].variant) == 0)) {
+@@ -1078,11 +1126,6 @@
+ 		SearchMan.addSubDirectoryMatching(gameDataDir, "video");
+ 		SearchMan.addSubDirectoryMatching(gameDataDir, "data");
+ 	}
+-
+-	if (_game.id == GID_REBEL1 && _game.platform == Common::kPlatformMacintosh) {
+-		SearchMan.addSubDirectoryMatching(gameDataDir, "REBEL", 0, 2);
+-		SearchMan.addSubDirectoryMatching(gameDataDir, "REBELMAC", 0, 2);
+-	}
+ #endif
+ 
+ 	// Extra directories needed for the Steam versions
+@@ -1196,11 +1239,6 @@
+ 
+ 			_filenamePattern.pattern = "%.2d.LFL";
+ 			_filenamePattern.genMethod = kGenRoomNum;
+-		} else if (_game.id == GID_REBEL1 || _game.id == GID_REBEL2) {
+-			_fileHandle = new ScummFile(this);
+-			// RA2 must disable the SCUMM GUI before Mac screen initialization.
+-			if (_game.id == GID_REBEL2)
+-				_useOriginalGUI = false;
+ 		} else if (_game.platform == Common::kPlatformMacintosh) {
+ 			// The mac versions of Indy4, Sam&Max, DOTT, FT and The Dig used a
+ 			// special meta (container) file format to store the actual SCUMM data
+@@ -1294,7 +1332,7 @@
+ 		Common::MacResManager resource;
+ 
+ 		// Indy3 and LOOM *must* use the _macScreen
+-		if (_game.id != GID_REBEL1 && (isUsingOriginalGUI() || _game.version == 3)) {
++		if (isUsingOriginalGUI() || _game.version == 3) {
+ 			_macScreen = new Graphics::Surface();
+ 			_macScreen->create(640, _useMacScreenCorrectHeight ? 480 : 400, Graphics::PixelFormat::createFormatCLUT8());
+ 		}
+@@ -1548,13 +1586,22 @@
+ 
+ 	setupScumm(macResourceFile);
+ 
+-	if (_game.id == GID_REBEL1 || _game.id == GID_REBEL2) {
+-		_setupIsComplete = true;
+-		return Common::kNoError;
+-	}
+-
+ 	readIndexFile();
+ 
++	// HD mode: set system buffer to native HD resolution (32-bit RGBA)
++	// so the HD background and composited game content render at full quality.
++	if (_hdScale > 1) {
++		int hdW = _screenWidth * _hdScale;
++		int hdH = _screenHeight * _hdScale;
++		Graphics::PixelFormat rgbaFmt(4, 8, 8, 8, 8, 0, 8, 16, 24);
++		_system->beginGFXTransaction();
++		_system->initSize(hdW, hdH, &rgbaFmt);
++		OSystem::TransactionError err = _system->endGFXTransaction();
++		_outputPixelFormat = _system->getScreenFormat();
++		warning("HD: init at %dx%d fmt=%d bpp err=%d",
++			hdW, hdH, _outputPixelFormat.bytesPerPixel * 8, (int)err);
++	}
++
+ 	// Create the debugger now that _numVariables has been set
+ 	setDebugger(new ScummDebugger(this));
+ 
+@@ -1827,81 +1874,6 @@
+ 
+ #ifdef ENABLE_SCUMM_7_8
+ void ScummEngine_v7::setupScumm(const Common::Path &macResourceFile) {
+-	if (_game.id == GID_REBEL1) {
+-		_res->allocResTypeData(rtBuffer, 0, 10, kDynamicResTypeMode);
+-		initScreens(0, 200);
+-
+-		_numVariables = 256;
+-		_scummVars = (int32 *)calloc(_numVariables, sizeof(int32));
+-
+-		_numArray = 50;
+-		_res->allocResTypeData(rtString, 0, _numArray, kDynamicResTypeMode);
+-		_res->allocResTypeData(rtSound, 0, 200, kDynamicResTypeMode);
+-		_res->allocResTypeData(rtCostume, 0, 200, kDynamicResTypeMode);
+-		_res->allocResTypeData(rtRoom, 0, 20, kDynamicResTypeMode);
+-
+-		defineArray(0, kIntArray, 0, 1000);
+-		_numActors = 0;
+-
+-		setupScummVars();
+-
+-		_useOriginalGUI = false;
+-
+-		_sound = new Sound(this, _mixer, false);
+-		_musicEngine = _imuseDigital = nullptr;
+-		_res->allocResTypeData(rtBuffer, 0, 10, kDynamicResTypeMode);
+-		initScreens(0, 200);
+-
+-		_insane = new InsaneRebel1(this);
+-		_splayer = new SmushPlayerRebel1(this, nullptr, _insane);
+-
+-		_macGui = nullptr;
+-		_charset = new CharsetRendererV7(this);
+-
+-		initBanners();
+-		return;
+-	}
+-
+-	if (_game.id == GID_REBEL2) {
+-#ifdef ENABLE_REBEL2_PSX
+-		if (_game.platform == Common::kPlatformPSX) {
+-			_useOriginalGUI = false;
+-			_musicEngine = _imuseDigital = nullptr;
+-			_rebel2PSX = new Rebel2PSX(this);
+-			return;
+-		}
+-#endif
+-
+-		_res->allocResTypeData(rtBuffer, 0, 10, kDynamicResTypeMode);
+-		initScreens(0, _screenHeight);
+-
+-		_numVariables = 256;
+-		_scummVars = (int32 *)calloc(_numVariables, sizeof(int32));
+-
+-		_numArray = 50;
+-		_res->allocResTypeData(rtString, 0, _numArray, kDynamicResTypeMode);
+-		_res->allocResTypeData(rtSound, 0, 200, kDynamicResTypeMode);
+-		_res->allocResTypeData(rtCostume, 0, 200, kDynamicResTypeMode);
+-		_res->allocResTypeData(rtRoom, 0, 20, kDynamicResTypeMode);
+-
+-		defineArray(0, kIntArray, 0, 1000);
+-		_numActors = 0;
+-
+-		setupScummVars();
+-
+-		_sound = new Sound(this, _mixer, false);
+-		// Rebel Assault 2 doesn't use iMUSE for audio.
+-		_musicEngine = _imuseDigital = nullptr;
+-		_insane = new InsaneRebel2(this);
+-		_splayer = new SmushPlayerRebel2(this, nullptr, _insane);
+-
+-		// Initialize cursor
+-		_macGui = nullptr; // Ensure this is null as we don't want MacGui behavior
+-		_charset = new CharsetRendererV7(this); // Just in case
+-
+-		initBanners();
+-		return;
+-	}
+ 
+ 	// The object line toggle is always synchronized from the main game to
+ 	// our internal Game Options; at startup we do the opposite, since an user
+@@ -2172,6 +2144,8 @@
+ 		_verbs[i].saveid = 0;
+ 		_verbs[i].center = 0;
+ 		_verbs[i].key = 0;
++		_verbs[i].hd_obj_nr = 0;
++		_verbs[i].hd_room = 0;
+ 	}
+ 
+ 	if (_game.version >= 7) {
+@@ -2702,10 +2676,6 @@
+ 
+ 	if (!isUsingOriginalGUI()) {
+ 		ScummEngine::syncSoundSettings();
+-		if (_splayer) {
+-			_splayer->setChanFlag(0, true);
+-			_splayer->setChanFlag(2, true);
+-		}
+ 		return;
+ 	}
+ 
+@@ -2738,14 +2708,6 @@
+ 		_imuseDigital->diMUSESetMusicGroupVol(ConfMan.getInt("music_volume") / 2);
+ 		_imuseDigital->diMUSESetVoiceGroupVol(ConfMan.getInt("speech_volume") / 2);
+ 		_imuseDigital->diMUSESetSFXGroupVol(ConfMan.getInt("sfx_volume") / 2);
+-	} else if (_game.id == GID_REBEL1) {
+-		const int musicVolume = ConfMan.getInt("music_volume");
+-		const int sfxVolume = ConfMan.getInt("sfx_volume");
+-		const int speechVolume = ConfMan.getInt("speech_volume");
+-
+-		_mixer->setVolumeForSoundType(Audio::Mixer::kMusicSoundType, musicVolume);
+-		_mixer->setVolumeForSoundType(Audio::Mixer::kSFXSoundType, sfxVolume);
+-		_mixer->setVolumeForSoundType(Audio::Mixer::kSpeechSoundType, speechVolume);
+ 	}
+ }
+ #endif
+@@ -2764,26 +2726,6 @@
+ #pragma mark -
+ 
+ Common::Error ScummEngine::go() {
+-#ifdef ENABLE_SCUMM_7_8
+-	if (_game.id == GID_REBEL1) {
+-		ScummEngine_v7 *vm7 = (ScummEngine_v7 *)this;
+-		InsaneRebel1 *rebel = (InsaneRebel1 *)vm7->getInsane();
+-		rebel->runGame();
+-		return Common::kNoError;
+-	}
+-
+-	if (_game.id == GID_REBEL2) {
+-		ScummEngine_v7 *vm7 = (ScummEngine_v7 *)this;
+-#ifdef ENABLE_REBEL2_PSX
+-		if (_game.platform == Common::kPlatformPSX)
+-			return vm7->getRebel2PSX()->runGame();
+-#endif
+-		InsaneRebel2 *rebel = (InsaneRebel2 *)vm7->getInsane();
+-		rebel->runGame();
+-		return Common::kNoError;
+-	}
+-#endif
+-
+ 	setTotalPlayTime();
+ 
+ 	_lastWaitTime = _system->getMillis();
+@@ -2837,8 +2779,8 @@
+ 		filenames = saveFileMan->listSavefiles(_targetName + "-chase???.???");
+ 
+ 		for (Common::StringArray::const_iterator file = filenames.begin(); file != filenames.end(); ++file) {
+-			Common::String from = file->c_str();
+-			Common::String to = file->c_str();
++			Common::String from = (*file).c_str();
++			Common::String to = (*file).c_str();
+ 			to.insertString("000-", from.size() - 12);
+ 			saveFileMan->renameSavefile(from, to);
+ 		}
+@@ -2846,7 +2788,7 @@
+ #endif // ENABLE_HE
+ 
+ #ifdef USE_IMGUI
+-	if (debugChannelSet(-1, kDebugImGui)) {
++	if (debugChannelSet(-1, DEBUG_IMGUI)) {
+ 		ImGuiCallbacks callbacks;
+ 		callbacks.init = Editor::onImGuiInit;
+ 		callbacks.render = Editor::onImGuiRender;
+@@ -2925,7 +2867,18 @@
+ 		// but this way if it overshoots that time will count as part
+ 		// of the main loop.
+ 
++		// Bildzeit: Dauer einer Schleifenrunde inklusive Warten, Zeichnen und Nachladen.
++		// FRAME-TIMING misst nur die HD-Komposition, die Vorladung liegt danach und der
++		// 33-ms-Deckel unten ebenfalls - eine Kundenaussage ueber FPS braucht die Runde.
++		static uint32 hdLoopT0 = 0, hdLoopSum = 0, hdLoopMax = 0, hdLoopWart = 0, hdLoopScumm = 0;
++		static int hdLoopN = 0;
++		const uint32 hdLoopNow = _system->getMillis();
++		if (!hdLoopT0)
++			hdLoopT0 = hdLoopNow;
++
+ 		waitForTimer(delta * 4);
++		hdLoopWart += _system->getMillis() - hdLoopNow;
++		const uint32 hdScummT0 = _system->getMillis();
+ 
+ 		// Run the main loop
+ 		if (!isPaused()) {
+@@ -2944,12 +2897,39 @@
+ 
+ 			if (VAR_LAST_FRAME_SCUMM_TIME != 0xFF)
+ 				VAR(VAR_LAST_FRAME_SCUMM_TIME) = _system->getMillis() - _lastWaitTime;
++
++			// HD mode frame limiter: limit to ~30fps to prevent GPU saturation
++			// on fast gaming hardware. _hdScale > 1 means HD rendering is active.
++			if (_hdScale > 1) {
++				uint32 elapsed = _system->getMillis() - _lastWaitTime;
++				if (elapsed < 33)
++					_system->delayMillis(33 - elapsed);
++			}
+ 		}
+ 
+ 		if (shouldQuit()) {
+ 			// TODO: Maybe perform an autosave on exit?
+ 			runQuitScript();
+ 		}
++
++		// Runde schliessen: Bildzeit, davon Warten und scummLoop (Rest ist Deckel/Render).
++		{
++			const uint32 hdRoundEnd = _system->getMillis();
++			hdLoopScumm += hdRoundEnd - hdScummT0;
++			const uint32 hdRoundDt = hdRoundEnd - hdLoopT0;
++			hdLoopSum += hdRoundDt;
++			hdLoopN++;
++			if (hdRoundDt > hdLoopMax)
++				hdLoopMax = hdRoundDt;
++			if (hdLoopN >= 30) {
++				hdPrintf("hdperf: bildzeit %u ms im Schnitt, max %u ms (30 Runden, %.1f FPS, davon warten %u ms, scummLoop %u ms)",
++				         hdLoopSum / hdLoopN, hdLoopMax,
++				         hdLoopSum > 0 ? 30000.0 / hdLoopSum : 0.0,
++				         hdLoopWart / hdLoopN, hdLoopScumm / hdLoopN);
++				hdLoopSum = 0; hdLoopMax = 0; hdLoopWart = 0; hdLoopScumm = 0; hdLoopN = 0;
++			}
++			hdLoopT0 = hdRoundEnd;
++		}
+ 	}
+ 
+ 	return Common::kNoError;
+@@ -3064,8 +3044,6 @@
+ 			}
+ 		} else if (_game.platform == Common::kPlatformAmiga && _game.id != GID_MONKEY_VGA) {
+ 			_shakeTimerRate = _timerFrequency = _isAmigaPALSystem ? AMIGA_PAL_VBLANK_RATE : AMIGA_NTSC_VBLANK_RATE;
+-		} else if (_game.platform == Common::kPlatformC64) {
+-			_shakeTimerRate = _timerFrequency = _isC64PALSystem ? C64_PAL_VBLANK_RATE : C64_NTSC_VBLANK_RATE;
+ 		}
+ 	} else {
+ 		if (_game.heversion < 70 && _game.platform == Common::kPlatformDOS) {
+@@ -3144,7 +3122,300 @@
+ 	ScummEngine::scummLoop(delta);
+ }
+ 
++// --- JEV HARNESS state (projects/comi-hd/harness) ----------------------------
++// Off unless ConfigManager key "jev_cmd_fifo" names a FIFO.
++namespace {
++	int jevFifoFd = -2;
++	char jevFifoBuf[512];
++	size_t jevFifoLen = 0;
++	bool jevPendingDump = false;
++	// gotoact: walk to a point first, run the sentence once the ego is there (or after a
++	// timeout). A verb only does something when the actor stands close to the object.
++	int jevGotoX = 0, jevGotoY = 0, jevGotoVerb = 0, jevGotoObj = 0, jevGotoTicks = 0;
++
++	bool jevPrefix(const char *s, const char *prefix) {
++		while (*prefix)
++			if (*s++ != *prefix++)
++				return false;
++		return true;
++	}
++
++	int jevInt(const char *&p) {
++		while (*p == ' ')
++			++p;
++		bool neg = (*p == '-');
++		if (neg)
++			++p;
++		int v = 0;
++		while (*p >= '0' && *p <= '9')
++			v = v * 10 + (*p++ - '0');
++		return neg ? -v : v;
++	}
++}
++
++void ScummEngine::jevPollFifoVideo() {
++	// Called from processInput(), which also runs inside the SMUSH video loop while scummLoop
++	// does not. Only key lines are handled here (they are the only way to skip a video); every
++	// other command is put back into the buffer for the normal reader in scummLoop.
++	if (jevFifoFd == -1)
++		return;
++	if (jevFifoFd == -2) {
++		Common::String jpath;
++		if (ConfMan.hasKey("jev_cmd_fifo"))
++			jpath = ConfMan.get("jev_cmd_fifo");
++		else if (getenv("JEV_CMD_FIFO"))
++			jpath = getenv("JEV_CMD_FIFO");
++		if (jpath.empty())
++			return;
++		jevFifoFd = open(jpath.c_str(), O_RDONLY | O_NONBLOCK);
++		if (jevFifoFd < 0) {
++			jevFifoFd = -1;
++			return;
++		}
++		warning("JEV HARNESS: video-path FIFO open fd=%d path=%s", jevFifoFd, jpath.c_str());
++	}
++	ssize_t jn = read(jevFifoFd, jevFifoBuf + jevFifoLen, sizeof(jevFifoBuf) - jevFifoLen - 1);
++	if (jn <= 0)
++		return;
++	jevFifoLen += jn;
++	jevFifoBuf[jevFifoLen] = 0;
++	char jkeep[512];
++	size_t jkeepLen = 0;
++	jkeep[0] = 0;
++	char *jstart = jevFifoBuf;
++	char *jnl;
++	while ((jnl = strchr(jstart, '\n')) != nullptr) {
++		*jnl = 0;
++		const char *jp = jstart;
++		if (jevPrefix(jp, "key")) {
++			jp += 3;
++			while (*jp == ' ')
++				jp++;
++			if (jevPrefix(jp, "esc")) {
++				_keyPressed.keycode = Common::KEYCODE_ESCAPE;
++				_keyPressed.ascii = 27;
++				_keyDownMap[27] = true;
++				warning("JEV HARNESS: video-path ESC, asking the video to finish");
++			} else if (*jp >= 'a' && *jp <= 'z') {
++				_keyPressed.keycode = (Common::KeyCode)*jp;
++				_keyPressed.ascii = *jp;
++				_keyDownMap[*jp] = true;
++			}
++		} else {
++			size_t jl = strlen(jstart);
++			if (jkeepLen + jl + 2 < sizeof(jkeep)) {
++				memcpy(jkeep + jkeepLen, jstart, jl);
++				jkeepLen += jl;
++				jkeep[jkeepLen++] = '\n';
++				jkeep[jkeepLen] = 0;
++			}
++		}
++		jstart = jnl + 1;
++	}
++	size_t jtail = strlen(jstart);
++	if (jkeepLen + jtail + 1 < sizeof(jkeep)) {
++		memcpy(jkeep + jkeepLen, jstart, jtail);
++		jkeepLen += jtail;
++		jkeep[jkeepLen] = 0;
++	}
++	memcpy(jevFifoBuf, jkeep, jkeepLen + 1);
++	jevFifoLen = jkeepLen;
++}
++
+ void ScummEngine::scummLoop(int delta) {
++	// Fester Zeitschritt fuer den Aufnahmelauf (HD_FIXED_DELTA=<ms>). Animationen laufen
++	// sonst mit der echten Zeit, und der Moment der Aufnahme haengt an der Rechenlast:
++	// Raum 40 lieferte in vier Laeufen 3,8, 8,8, 0,0 und 7,6 Prozent. Mit festem Schritt
++	// ist derselbe Frame auch derselbe Spielinhalt.
++	if (const char *fest = getenv("HD_FIXED_DELTA")) {
++		const int schritt = atoi(fest);
++		if (schritt > 0)
++			delta = schritt;
++	}
++
++	// Tastendruecke fuer Aufnahmen (HD_AUTOKEYS="ms:code,ms:code"). ACHTUNG: dieser Weg
++	// ist wieder ausgebaut, weil er die Engine beim Start zum Absturz bringt (leerer
++	// Ausgabe, kein Log). Fuer echten Spielverlauf wird ein Spielstand gebraucht, der
++	// mitten im Spiel liegt.
++#if 0
++	if (const char *keys = getenv("HD_AUTOKEYS")) {
++		static const char *gemerkt = nullptr;
++		static char puffer[512];
++		static int anzahl = 0;
++		static int ms[32];
++		static int code[32];
++		static int naechster = 0;
++		static uint32 beginn = 0;
++		if (gemerkt != keys) {
++			gemerkt = keys;
++			Common::strlcpy(puffer, keys, sizeof(puffer));
++			anzahl = 0;
++			naechster = 0;
++			beginn = 0;
++			char *p = puffer;
++			while (p && *p && anzahl < 32) {
++				int t = atoi(p);
++				char *dp = strchr(p, ':');
++				if (!dp)
++					break;
++				int c = atoi(dp + 1);
++				ms[anzahl] = t;
++				code[anzahl] = c;
++				anzahl++;
++				p = strchr(dp + 1, ',');
++				if (p)
++					p++;
++			}
++		}
++		if (anzahl > 0) {
++			const uint32 jetzt = g_system->getMillis();
++			if (!beginn)
++				beginn = jetzt ? jetzt : 1;
++			while (naechster < anzahl && (int)(jetzt - beginn) >= ms[naechster]) {
++				Common::Event ev;
++				ev.type = Common::EVENT_KEYDOWN;
++				ev.kbd.keycode = (Common::KeyCode)code[naechster];
++				ev.kbd.ascii = (code[naechster] < 128) ? code[naechster] : 0;
++				g_system->getEventManager()->pushEvent(ev);
++				ev.type = Common::EVENT_KEYUP;
++				g_system->getEventManager()->pushEvent(ev);
++				naechster++;
++			}
++		}
++	}
++#endif
++
++	// Kamera festsetzen (HD_FIX_CAMERA="x,y"), bevor gezeichnet wird. Im Renderer gesetzt
++	// wirkt sie nur auf die HD-Ebene, waehrend das 8-Bit-Bild laengst mit der echten Kamera
++	// gezeichnet ist — dann vergleicht die Messung zwei Ausschnitte. Raum 40 (gescriptete
++	// Schiffsfahrt) schwankte dadurch zwischen 1,6 und 7,1 Prozent.
++	if (const char *fixCam = getenv("HD_FIX_CAMERA")) {
++		int fx = 0, fy = 0;
++		const int n = sscanf(fixCam, "%d,%d", &fx, &fy);
++		if (n >= 2) {
++			setCameraAt(fx, fy);
++			camera._cur.y = camera._dest.y = fy;
++		}
++	}
++
++	// Raumwechsel auf dem Weg des Spiels (HD_JUMP_ROOM=<raum>). startScene fuehrt das
++	// Raumskript aus, deshalb stimmen Oberflaechensperre (SO_USERPUT_OFF) und die
++	// Sichtbarkeit der Akteure. Der Startparameter --boot-param springt dagegen mitten in
++	// den Raum, ohne dass das Skript je laeuft; dann wird Guybrush ueberall mitgeladen und
++	// die Oberflaeche bleibt sichtbar.
++	// Aufnahmelauf mit Spielstand: erst laden (oder einen anlegen), dann in den Raum
++	// wechseln. Damit laedt der Raum wie im Spiel, mit Raumskript, Oberflaechensperre und
++	// der Sichtbarkeit, die das Spiel dort setzt. Der Startparameter --boot-param springt
++	// dagegen mitten hinein, ohne dass das Skript laeuft.
++	{
++		static int frames = 0;
++		static int phase = 0;
++		++frames;
++		// Gesundheitscheck fuer die Messlaeufe: HD_DUMP_SEQ versprochen und keine einzige
++		// Aufnahme geschrieben heisst, es wurde nichts gemessen. Statt still eine leere
++		// Messung zu protokollieren, bricht der Lauf hier mit exit(1) und klarer Meldung ab
++		// (error() -> fatalError() -> exit(1), sdl.cpp:677).
++		auto hdAufnahmenPruefen = [this]() {
++			if (!getenv("HD_DUMP_SEQ") || _hdSeqWritten > 0)
++				return;
++			// Bewusst fatalError() statt error(): error() landet in einem Build mit
++			// Debugger in der Debugger-Konsole und der Lauf haengt (gemessen: Abbruch
++			// erst nach dem timeout, exit 124). fatalError() beendet mit exit(1)
++			// (sdl.cpp:677), das sehen die Messkripte am Rueckgabewert.
++			warning("HD_DUMP_SEQ ist gesetzt, aber keine einzige Aufnahme geschrieben "
++			        "(Raum %d, Aufnahme scharf=%d). Messung abgebrochen statt stiller Leermessung.",
++			        _currentRoom, _hdCaptureArmed ? 1 : 0);
++			g_system->fatalError();
++		};
++		// Aufnahmelauf selbst beenden statt per timeout abschiessen: ein abgebrochener Lauf
++		// schreibt Bilddateien mitten im Schreiben ab, und halbe Aufnahmen haben die Messung
++		// verfaelscht (Raum 25: 38,6 statt 1,4 Prozent Abweichung).
++		// Auch nach Spielzeit beenden: schnelle Raeume laufen ihre Bildzahl in weniger als
++		// einer Sekunde ab und erreichen den Aufnahmezeitpunkt nie (fehlende Aufnahmen in
++		// 14 Raeumen). Mit der Zeitgrenze endet der Lauf erst, wenn die Aufnahme vorliegt.
++		if (const char *aufnahme = getenv("HD_DUMP_AT")) {
++			const int bis = atoi(aufnahme);
++			if (bis > 0 && VAR_TIMER_TOTAL != 0xFF && (int)VAR(VAR_TIMER_TOTAL) >= bis + 70) {
++				warning("hd_trace: Aufnahmezeit erreicht, Spiel wird beendet");
++				hdAufnahmenPruefen();
++				g_system->quit();
++			}
++		}
++		if (const char *ende = getenv("HD_EXIT_AFTER")) {
++			const int grenze = atoi(ende);
++			if (grenze > 0 && frames > grenze) {
++				warning("hd_trace: HD_EXIT_AFTER=%d erreicht, Spiel wird beendet", grenze);
++				hdAufnahmenPruefen();
++				g_system->quit();
++			}
++		}
++		// Ende nach Aufnahmen statt nach Bildern. Ein festes Bildlimit trifft Raeume
++		// mitten in ihrer Zwischensequenz: in SMUSH-Bildern wird die HD-Schicht bewusst
++		// nicht komponiert (gfx.cpp, isSmushActive), es gibt dort also nichts zu messen.
++		// Raeume 25, 77 und 82 lieferten deshalb bei 90 Bildern null Aufnahmen, Raum 40
++		// je nach Lauf 0 oder 36. Mit dieser Grenze endet jeder Lauf bei derselben
++		// Bildzahl, und die Mittelwerte sind untereinander vergleichbar.
++		if (const char *aufnahmen = getenv("HD_EXIT_AFTER_SHOTS")) {
++			const int ziel = atoi(aufnahmen);
++			if (ziel > 0 && (int)_hdSeqWritten >= ziel) {
++				warning("hd_trace: HD_EXIT_AFTER_SHOTS=%d erreicht (%d Aufnahmen), Spiel wird beendet",
++				        ziel, (int)_hdSeqWritten);
++				g_system->quit();
++			}
++		}
++		const char *loadSlot = getenv("HD_LOAD_SLOT");
++		const char *saveSlot = getenv("HD_SAVE_SLOT");
++		const char *jumpRoom = getenv("HD_JUMP_ROOM");
++		// Spielzeit statt Bildzahl: die Bilder sind je nach Szene langsam, die Spielzeit
++		// laeuft unabhaengig davon weiter.
++		const int spielzeit = (VAR_TIMER_TOTAL != 0xFF) ? (int)VAR(VAR_TIMER_TOTAL) : frames * 10;
++		// Sprung und Laden wieder nach Bildzahl: die Spielzeit steht waehrend der
++		// Zwischensequenzen still, dadurch wurde nie in den Raum gesprungen.
++		if (phase == 0 && frames >= 15) {
++			phase = 1;
++			if (loadSlot) {
++				const Common::Error res = loadGameState(atoi(loadSlot));
++				warning("hd_trace: HD_LOAD_SLOT=%s -> %d (room %d)", loadSlot, (int)res.getCode(), _currentRoom);
++			} else if (saveSlot) {
++				const Common::Error res = saveGameState(atoi(saveSlot), "hd-harness");
++				warning("hd_trace: HD_SAVE_SLOT=%s -> %d (room %d)", saveSlot, (int)res.getCode(), _currentRoom);
++			}
++		} else if (phase == 1 && frames >= 45 && jumpRoom) {
++			phase = 2;
++			const int room = atoi(jumpRoom);
++			if (room > 0 && VAR(VAR_EGO) < _numActors) {
++				_actors[VAR(VAR_EGO)]->_room = room;
++				_sound->stopAllSounds();
++				startScene(room, nullptr, 0);
++				_hdCaptureArmed = true;
++				_hdCaptureArmFrame = (int)_hdFrameCount;
++				_hdCaptureArmTime = _hdGameMs;
++				// Der Sprung fuehrt das Eingangsskript des Raums nicht aus; normalerweise
++				// schaltet genau dieses Skript die Bedienleiste und das Inventar ab
++				// (SO_USERPUT_OFF, script_v5.cpp:870). Bleibt die Oberflaeche an, liegt das
++				// Inventarbrett (Objekt 114) ueber dem Raumbild und die Aufnahme verweigert
++				// jedes Bild (Raeume 25, 77, 82: null Bilder, Lauf bis zum Timeout).
++				// HD_HIDE_UI=1 holt das fuer die Messung nach, ohne Variable unveraendert.
++				if (getenv("HD_HIDE_UI"))
++					_userPut = 0;
++				warning("hd_trace: HD_JUMP_ROOM -> startScene(%d)", room);
++
++			}
++		}
++		// Pruefmittel fuer die Zeichenreihenfolge (HD_QUEUE_TEST=<Objektnummer>): das
++		// Raumskript erreicht man in einem Sprunglauf nicht, deshalb wird hier dasselbe
++		// ausgeloest, was ein Skript mit setObjectState tut — das Objekt kommt in die
++		// Zeichen-Warteschlange und wird von processDrawQue ZULETZT gezeichnet, also oben.
++		// Damit laesst sich zeigen, ob die HD-Schicht dieser Reihenfolge folgt.
++		if (const char *queueTest = getenv("HD_QUEUE_TEST")) {
++			static int queueTestNr = -1, queueTestFrames = 0;
++			if (queueTestNr < 0)
++				queueTestNr = atoi(queueTest);
++			if (queueTestNr > 0 && phase == 2 && ++queueTestFrames >= 3)
++				setObjectState(queueTestNr, 1, -1, -1);
++		}
++	}
++
+ 	// Notify the script about how much time has passed, in jiffies
+ 	if (VAR_TIMER != 0xFF)
+ 		VAR(VAR_TIMER) = delta;
+@@ -3165,9 +3436,29 @@
+ 		}
+ 	}
+ 
+-	if (delta > 15)
++	// HD DEBUG: auto-load save slot — DISABLED, using auto-start instead
++	if (false && _currentRoom == 87 && _hdAssetManager && _hdAssetManager->isEnabled()) {
++		static int menuCount = 0;
++		menuCount++;
++			if (menuCount > 5) {
++				warning("HD DEBUG: Loading save slot 1 (Chapter 2)");
++				_saveLoadFlag = 2;  // 2 = trigger load
++				_saveLoadSlot = 1;  // tentakelvilla save (Chapter 2)
++				menuCount = 0;
++			}
++	}
++	
++	// HD DEBUG: inventory events removed — now uses direct _mouseAndKeyboardStat
++	// injection between processInput and checkExecVerbs (see below).
++	if (false && _hdDebugDumpCount > 0) {}
++	
++	if (delta > 15 && _hdScale <= 1)
+ 		delta = 15;
+ 
++	// Harness-Spielzeituhr: Summe der delta-Werte, wie sie die Skripte sehen. Nur fuer die
++	// Aufnahme (HD_CAPTURE_TIME), ohne Einfluss auf den Spielablauf.
++	_hdGameMs += delta;
++
+ 	decreaseScriptDelay(delta);
+ 
+ 	_talkDelay -= delta;
+@@ -3213,12 +3504,487 @@
+ 	// to allow one frame time to pass between checkExecVerbs() and runAllScripts().
+ 	// Several time-based effects (e.g. shaking) depend on this...
+ 	if (_game.version != 7 || isFTDOSDemo) {
++		// JEV HARNESS (projects/comi-hd/harness): one command per frame from the FIFO named by
++		// the env var JEV_CMD_FIFO. Runs BEFORE processInput() because v8 (COMI) runs its click
++		// handling at the end of processInput(). Unset => feature off, unchanged behaviour.
++		if (jevFifoFd == -2) {
++			Common::String jevPath;
++			if (getenv("JEV_CMD_FIFO"))
++				jevPath = getenv("JEV_CMD_FIFO");
++			else if (ConfMan.hasKey("jev_cmd_fifo"))
++				jevPath = ConfMan.get("jev_cmd_fifo");
++			jevFifoFd = jevPath.empty() ? -1 : open(jevPath.c_str(), O_RDONLY | O_NONBLOCK);
++		if (const char *hdGive = getenv("HD_GIVE_ITEM")) {
++			static bool gegeben = false;
++			if (!gegeben && atoi(hdGive) > 0) {
++				gegeben = true;
++				addObjectToInventory(atoi(hdGive), _currentRoom);
++				warning("HD_GIVE_ITEM: Objekt %s ins Inventar gelegt", hdGive);
++			}
++		}
++			warning("JEV HARNESS: init v=%d hasKey=%d fd=%d path=%s", _game.version,
++			        ConfMan.hasKey("jev_cmd_fifo") ? 1 : 0, jevFifoFd, jevPath.c_str());
++		}
++		if (jevFifoFd >= 0) {
++			ssize_t jn = read(jevFifoFd, jevFifoBuf + jevFifoLen, sizeof(jevFifoBuf) - jevFifoLen - 1);
++			if (jn > 0) {
++				char *jstart = jevFifoBuf;
++				char *jnl;
++				jevFifoLen += jn;
++				jevFifoBuf[jevFifoLen] = 0;
++				while ((jnl = strchr(jstart, '\n')) != nullptr) {
++					*jnl = 0;
++					const char *jp = jstart;
++					bool jClick = jevPrefix(jp, "gclick") || jevPrefix(jp, "click");
++					if (jClick) {
++						jp += jevPrefix(jp, "gclick") ? 6 : 5;
++						int jx = jevInt(jp), jy = jevInt(jp);
++						// Set the state here AND let the v8 block apply it again after
++						// processInput(): v8 consumes clicks inside processInput(), so a
++						// click that only lands afterwards is silently dropped.
++						_mouse.x = jx;
++						_mouse.y = jy;
++						_userPut = 120;
++						_leftBtnPressed = 3;
++						_mouseAndKeyboardStat = MBS_LEFT_CLICK;
++						_jevPendingClick = 1;
++						_jevClickX = jx;
++						_jevClickY = jy;
++						_jevMouseX = jx;
++						_jevMouseY = jy;
++						warning("JEV HARNESS: LEFT_CLICK %d %d", jx, jy);
++					} else if (jevPrefix(jp, "room")) {
++						jp += 5;
++						const int ziel = jevInt(jp);
++						if (ziel > 0) {
++							_actors[VAR(VAR_EGO)]->_room = ziel;
++							_sound->stopAllSounds();
++							startScene(ziel, nullptr, 0);
++							_fullRedraw = true;
++							warning("JEV HARNESS: ROOM %d", ziel);
++						}
++					} else if (jevPrefix(jp, "rclick")) {
++						jp += 6;
++						int jx = jevInt(jp), jy = jevInt(jp);
++						_mouse.x = jx;
++						_mouse.y = jy;
++						_userPut = 120;
++						_rightBtnPressed = 3;
++						_mouseAndKeyboardStat = MBS_RIGHT_CLICK;
++						_jevPendingClick = 2;
++						_jevClickX = jx;
++						_jevClickY = jy;
++						_jevMouseX = jx;
++						_jevMouseY = jy;
++						warning("JEV HARNESS: RIGHT_CLICK %d %d", jx, jy);
++					} else if (jevPrefix(jp, "inv")) {
++						// Inventar direkt ueber den Spielweg oeffnen/schliessen. Klicks und die
++						// Taste i erreichen in einem per HD_JUMP_ROOM betretenen Raum keinen
++						// Skriptpfad, der das Inventar aufmacht; der Engineschalter schon.
++						jp += 3;
++						while (*jp == ' ')
++							jp++;
++						const int jopen = jevPrefix(jp, "close") ? 0 : 1;
++						const int jscript = (VAR_INVENTORY_SCRIPT != 0xFF) ? VAR(VAR_INVENTORY_SCRIPT) : -1;
++						runInventoryScript(jopen);
++						hdPrintf("JEV HARNESS: INVENTORY %d invScript=%d room=%d", jopen, jscript, _currentRoom);
++					} else if (jevPrefix(jp, "useobj")) {
++						// Run an object's verb script directly, bypassing the sentence script.
++						// COMI's interaction goes through VAR_SENTENCE_SCRIPT, which depends on
++						// the verb coin state; this lets the harness fire a single verb.
++						jp += 6;
++						int jobj = jevInt(jp), jverb = jevInt(jp);
++						int jentry = getVerbEntrypoint(jobj, jverb);
++						warning("JEV HARNESS: useobj obj=%d verb=%d entry=%d", jobj, jverb, jentry);
++						if (jentry) {
++							// The object script reads the sentence's verb/object from its local
++							// parameters, so they have to be passed along like the sentence path does.
++							int jvars[NUM_SCRIPT_LOCAL];
++							memset(jvars, 0, sizeof(jvars));
++							jvars[0] = jverb;
++							jvars[1] = jobj;
++							jvars[2] = 0;
++							runObjectScript(jobj, jentry, false, false, jvars);
++						}
++					} else if (jevPrefix(jp, "dump")) {
++						// On-demand state dump: the room-change dump is stale while a scene changes,
++						// so the harness needs a fresh look at named objects (hook, cannon, ...).
++						for (int jd = 1; jd < _numLocalObjects; jd++) {
++							ObjectData &jod = _objs[jd];
++							if (!jod.obj_nr)
++								continue;
++							Common::String jnm = _hdObjectManager ? _hdObjectManager->getObjectName(jod.obj_nr) : "";
++							if (jnm.empty() && whereIsObject(jod.obj_nr) != 1)
++								continue;   // unnamed: only objects that are actually in the room
++							hdPrintf("JEV OBJSTATE: obj=%d name=%s pos=(%d,%d) sz=(%dx%d) where=%d untouch=%d",
++								jod.obj_nr, jnm.c_str(), jod.x_pos, jod.y_pos, jod.width, jod.height,
++								whereIsObject(jod.obj_nr), getClass(jod.obj_nr, kObjectClassUntouchable) ? 1 : 0);
++						}
++						if (VAR_EGO != 0xFF && _actors && VAR(VAR_EGO) > 0 && VAR(VAR_EGO) < _numActors) {
++							const Common::Point jp2 = _actors[VAR(VAR_EGO)]->getPos();
++							hdPrintf("JEV EGO: actor=%d x=%d y=%d room=%d", VAR(VAR_EGO), jp2.x, jp2.y, _currentRoom);
++						}
++					} else if (jevPrefix(jp, "entry")) {
++						jp += 5;
++						int jobj = jevInt(jp), jverb = jevInt(jp);
++						hdPrintf("JEV ENTRY: obj=%d verb=%d -> %d where=%d", jobj, jverb, getVerbEntrypoint(jobj, jverb), whereIsObject(jobj));
++					} else if (jevPrefix(jp, "traceops")) {
++						// traceops <count> [script]: bounded opcode trace for reading game logic
++						jp += 8;
++						_jevOpcodeTrace = jevInt(jp);
++						_jevTraceScript = jevInt(jp);
++						hdPrintf("JEV HARNESS: traceops count=%d script=%d", _jevOpcodeTrace, _jevTraceScript);
++					} else if (jevPrefix(jp, "runscript")) {
++						jp += 9;
++						int jn = jevInt(jp);
++						if (jn > 0) {
++							warning("JEV HARNESS: RUNSCRIPT %d room=%d", jn, _currentRoom);
++							runScript(jn, 0, 0, nullptr);
++						}
++					} else if (jevPrefix(jp, "scriptdump")) {
++						// Turn ScummVM's own opcode trace on/off: shows exactly what a script does.
++						jp += 10;
++						while (*jp == ' ')
++							jp++;
++						_dumpScripts = jevPrefix(jp, "off") ? false : true;
++						warning("JEV HARNESS: _dumpScripts = %d", _dumpScripts ? 1 : 0);
++					} else if (jevPrefix(jp, "findobj")) {
++						// Which object does the engine's own hit test return at this point?
++						jp += 7;
++						int fx = jevInt(jp), fy = jevInt(jp);
++						warning("JEV HARNESS: findObject(%d,%d) = %d", fx, fy, findObject(fx, fy));
++					} else if (jevPrefix(jp, "vars")) {
++						// Dump a range of game variables, so the harness can find the variable that
++						// holds the currently selected verb (COMI drives interactions through it).
++						jp += 4;
++						int ja = jevInt(jp), jb = jevInt(jp);
++						if (ja < 0)
++							ja = 0;
++						if (jb > 0x3FFF)
++							jb = 0x3FFF;
++						Common::String jdump;
++						for (int jv = ja; jv <= jb; jv += 16) {
++							Common::String jline;
++							for (int jk = jv; jk < jv + 16 && jk <= jb; jk++)
++								jline += Common::String::format("%d:%d ", jk, VAR(jk));
++							hdPrintf("JEV VARS: %s", jline.c_str());
++						}
++					} else if (jevPrefix(jp, "setvar")) {
++						jp += 6;
++						int jn = jevInt(jp), jval = jevInt(jp);
++						if (jn >= 0 && jn < 0x4000) {
++							VAR(jn) = jval;
++							warning("JEV HARNESS: setvar %d = %d", jn, jval);
++						}
++					} else if (jevPrefix(jp, "var")) {
++						jp += 3;
++						int jv = jevInt(jp);
++						hdPrintf("JEV VAR: %d = %d", jv, (jv >= 0 && jv < 0x4000) ? VAR(jv) : -1);
++					} else if (jevPrefix(jp, "run")) {
++						jp += 3;
++						int js = jevInt(jp);
++						warning("JEV HARNESS: run script %d", js);
++						runScript(js, 0, 0, nullptr);
++					} else if (jevPrefix(jp, "save")) {
++						// Checkpoint: der Playthrough wird sonst bei jedem Lauf neu aufgerollt, weil
++						// jedes Spiel frisch startet. Mit Spielstaenden kann der Loop dort weitermachen,
++						// wo er aufgehoert hat (Ladestock, Haken, Kanone).
++						jp += 4;
++						int jslot = jevInt(jp);
++						if (!canSaveGameStateCurrently()) {
++							warning("JEV HARNESS: SAVE slot=%d refused (not allowed right now)", jslot);
++						} else {
++							Common::Error je = saveGameState(jslot, "jev-checkpoint");
++							warning("JEV HARNESS: SAVE slot=%d -> %s", jslot, je.getDesc().c_str());
++						}
++					} else if (jevPrefix(jp, "load")) {
++						jp += 4;
++						int jslot = jevInt(jp);
++						if (!canLoadGameStateCurrently()) {
++							warning("JEV HARNESS: LOAD slot=%d refused (not allowed right now)", jslot);
++						} else {
++							Common::Error je = loadGameState(jslot);
++							warning("JEV HARNESS: LOAD slot=%d -> %s", jslot, je.getDesc().c_str());
++						}
++					} else if (jevPrefix(jp, "press")) {
++						jp += 5;
++						_jevHoldX = jevInt(jp);
++						_jevHoldY = jevInt(jp);
++						_jevMouseX = _jevHoldX;
++						_jevMouseY = _jevHoldY;
++						_jevHoldState = 1;
++						_jevRelease = 0;
++						warning("JEV HARNESS: PRESS queued %d %d", _jevHoldX, _jevHoldY);
++					} else if (jevPrefix(jp, "hold")) {
++						jp += 4;
++						_jevHoldX = jevInt(jp);
++						_jevHoldY = jevInt(jp);
++						_jevMouseX = _jevHoldX;
++						_jevMouseY = _jevHoldY;
++						if (_jevHoldState == 0)
++							_jevHoldState = 2;
++						warning("JEV HARNESS: HOLD move to %d %d", _jevHoldX, _jevHoldY);
++					} else if (jevPrefix(jp, "release")) {
++						jp += 7;
++						_jevRelease = 1;
++						warning("JEV HARNESS: RELEASE queued");
++					} else if (jevPrefix(jp, "rhold")) {
++						// Right-button hold: press on this frame, then keep the button down so
++						// COMI sees VAR_RIGHTBTN_HOLD while the cursor moves over the coin.
++						jp += 5;
++						_jevRightHoldX = jevInt(jp);
++						_jevRightHoldY = jevInt(jp);
++						_jevMouseX = _jevRightHoldX;
++						_jevMouseY = _jevRightHoldY;
++						_jevRightHoldState = 1;
++						_jevRightRelease = 0;
++						warning("JEV HARNESS: RHOLD queued %d %d", _jevRightHoldX, _jevRightHoldY);
++					} else if (jevPrefix(jp, "rrelease")) {
++						jp += 8;
++						_jevRightRelease = 1;
++						warning("JEV HARNESS: RRELEASE queued");
++					} else if (jevPrefix(jp, "gmove")) {
++						jp += 5;
++						_jevMouseX = jevInt(jp);
++						_jevMouseY = jevInt(jp);
++						_mouse.x = _jevMouseX;
++						_mouse.y = _jevMouseY;
++						_userPut = 120;
++					} else if (jevPrefix(jp, "walk")) {
++						jp += 4;
++						int jx = jevInt(jp), jy = jevInt(jp);
++						if (VAR_EGO != 0xFF && _actors && VAR(VAR_EGO) > 0 && VAR(VAR_EGO) < _numActors) {
++							_actors[VAR(VAR_EGO)]->startWalkActor(jx, jy, -1);
++							warning("JEV HARNESS: WALK %d %d", jx, jy);
++						}
++					} else if (jevPrefix(jp, "rec")) {
++						jp += 3;
++						while (*jp == ' ')
++							jp++;
++						if (jevPrefix(jp, "on")) {
++#ifndef WIN32
++							// Verzeichnis fuer die Frameaufnahme des Linux-Harness; unter Windows gibt
++							// es diesen Pfad und die POSIX-Signatur von mkdir nicht.
++							mkdir("/tmp/jev_rec", 0777);
++#endif
++							_jevRecording = true;
++							_jevRecFrame = 0;
++							_jevRecCount = 0;
++							warning("JEV HARNESS: recording on");
++						} else {
++							_jevRecording = false;
++							warning("JEV HARNESS: recording off after %d frames", _jevRecCount);
++						}
++					} else if (jevPrefix(jp, "gotoact")) {
++						jp += 7;
++						int jx = jevInt(jp), jy = jevInt(jp);
++						int jverb = jevInt(jp), jobj = jevInt(jp);
++						jevGotoX = jx;
++						jevGotoY = jy;
++						jevGotoVerb = jverb;
++						jevGotoObj = jobj;
++						jevGotoTicks = 0;
++						if (VAR_EGO != 0xFF && _actors && VAR(VAR_EGO) > 0 && VAR(VAR_EGO) < _numActors) {
++							_actors[VAR(VAR_EGO)]->startWalkActor(jx, jy, -1);
++							warning("JEV HARNESS: GOTOACT walk %d %d verb=%d obj=%d", jx, jy, jverb, jobj);
++						}
++					} else if (jevPrefix(jp, "act")) {
++						jp += 3;
++						int jverb = jevInt(jp);
++						int jobj = jevInt(jp);
++						doSentence(jverb, jobj, 0);
++						warning("JEV HARNESS: SENTENCE verb=%d obj=%d", jverb, jobj);
++					} else if (jevPrefix(jp, "keyh")) {
++						// Same as "key" but the key stays down for ~1 s: COMI wants the verb key
++						// held while the click that executes the verb arrives.
++						jp += 4;
++						while (*jp == ' ')
++							jp++;
++						if (*jp >= 'a' && *jp <= 'z') {
++							_jevPendingKey = *jp;
++							_jevPendingAscii = *jp;
++							if (_jevKeyN < 8) {
++								_jevKeyKc[_jevKeyN] = _jevPendingKey;
++								_jevKeyAscii[_jevKeyN] = _jevPendingAscii;
++								_jevKeyHoldFrames[_jevKeyN] = 30;
++								_jevKeyN++;
++							}
++							_jevPendingKey = 0;
++							_jevPendingAscii = 0;
++							warning("JEV HARNESS: KEYH queued %d", (int)*jp);
++						}
++					} else if (jevPrefix(jp, "key")) {
++						jp += 3;
++						while (*jp == ' ')
++							jp++;
++						if (jevPrefix(jp, "esc")) {
++							_jevPendingKey = Common::KEYCODE_ESCAPE;
++							_jevPendingAscii = 27;
++						} else if (jevPrefix(jp, "return")) {
++							_jevPendingKey = Common::KEYCODE_RETURN;
++							_jevPendingAscii = 13;
++						} else if (jevPrefix(jp, "space")) {
++							_jevPendingKey = Common::KEYCODE_SPACE;
++							_jevPendingAscii = 32;
++						} else if (jevPrefix(jp, "tab")) {
++							_jevPendingKey = Common::KEYCODE_TAB;
++							_jevPendingAscii = 9;
++						} else if (jevPrefix(jp, "f10")) {
++							_jevPendingKey = Common::KEYCODE_F10;
++							_jevPendingAscii = 0;
++						} else if (*jp >= 'a' && *jp <= 'z') {
++							// Single letters carry their ASCII value: v7+ hands key presses to the
++							// game scripts as _mouseAndKeyboardStat = ascii, which is how COMI's
++							// verb shortcuts (u = use, e = examine, t = talk, i = inventory) work.
++							_jevPendingKey = *jp;
++							_jevPendingAscii = *jp;
++						}
++						warning("JEV HARNESS: KEY queued %d ascii=%d", _jevPendingKey, _jevPendingAscii);
++						if (_jevKeyN < 8) {
++							_jevKeyKc[_jevKeyN] = _jevPendingKey;
++							_jevKeyAscii[_jevKeyN] = _jevPendingAscii;
++							_jevKeyN++;
++						}
++						_jevPendingKey = 0;
++						_jevPendingAscii = 0;
++					} else if (jevPrefix(jp, "f10")) {
++						// Applied after processInput(), which overwrites _keyPressed.
++						jevPendingDump = true;
++					}
++					jstart = jnl + 1;
++				}
++				jevFifoLen = strlen(jstart);
++				memmove(jevFifoBuf, jstart, jevFifoLen + 1);
++			}
++		}
++
+ 		processInput();
+ 
++		if (jevPendingDump) {
++			jevPendingDump = false;
++			_keyPressed.keycode = Common::KEYCODE_F10;
++			_keyPressed.ascii = 0;
++			warning("JEV HARNESS: F10 dump");
++		}
++
++		if (_jevKeyN > 0) {
++			_keyPressed.keycode = (Common::KeyCode)_jevKeyKc[0];
++			_keyPressed.ascii = _jevKeyAscii[0];
++			const int jasc = _jevKeyAscii[0];
++			if (jasc > 0 && jasc < 512 && _jevKeyDownN < 8) {
++				_keyDownMap[jasc] = true;
++				_jevKeyDownAsc[_jevKeyDownN] = jasc;
++				_jevKeyDownLeft[_jevKeyDownN] = _jevKeyHoldFrames[0] > 0 ? _jevKeyHoldFrames[0] : 3;
++				_jevKeyDownN++;
++			}
++			for (int jk = 1; jk < _jevKeyN; jk++) {
++				_jevKeyKc[jk - 1] = _jevKeyKc[jk];
++				_jevKeyAscii[jk - 1] = _jevKeyAscii[jk];
++				_jevKeyHoldFrames[jk - 1] = _jevKeyHoldFrames[jk];
++			}
++			_jevKeyHoldFrames[_jevKeyN - 1] = 0;
++			_jevKeyN--;
++		} else if (_jevPendingKey != 0 || _jevPendingAscii != 0) {
++			_keyPressed.keycode = (Common::KeyCode)_jevPendingKey;
++			_keyPressed.ascii = _jevPendingAscii;
++			_jevPendingKey = 0;
++			_jevPendingAscii = 0;
++		}
++
++		// Release injected keys again, so the scripts see a real press and not a stuck key.
++		for (int jk = 0; jk < _jevKeyDownN; jk++) {
++			if (--_jevKeyDownLeft[jk] <= 0) {
++				_keyDownMap[_jevKeyDownAsc[jk]] = false;
++				if (_jevKeyDownAsc[jk] >= 'a' && _jevKeyDownAsc[jk] <= 'z')
++					_keyDownMap[toupper(_jevKeyDownAsc[jk])] = false;
++				_jevKeyDownAsc[jk] = _jevKeyDownAsc[_jevKeyDownN - 1];
++				_jevKeyDownLeft[jk] = _jevKeyDownLeft[_jevKeyDownN - 1];
++				_jevKeyDownN--;
++				jk--;
++			}
++		}
++
++		// HD DEBUG: force left-click to start game, then right-click to close inventory
++		if (_game.version == 8 && _hdDebugDumpCount > 0) {
++			static int clickFrame = 0;
++			clickFrame++;
++			// Left-click at frame 50 to dismiss difficulty selection (room 87)
++			// Use _leftBtnPressed directly since room scripts check this, not _mouseAndKeyboardStat
++			// Also force load save slot 1 to skip room 87 entirely
++			if (clickFrame == 50) {
++				_userPut = 120;
++				_leftBtnPressed = 3; // pressed + clicked flags
++				_mouseAndKeyboardStat = MBS_LEFT_CLICK;
++				// Force-load save slot 1 (tentakelvilla save -> room 14)
++				if (ConfMan.hasKey("save_slot")) {
++					requestLoad(ConfMan.getInt("save_slot"));
++					warning("HD DEBUG: requestLoad(%d) from injection", ConfMan.getInt("save_slot"));
++				} else {
++					requestLoad(1);
++					warning("HD DEBUG: requestLoad(1) from injection (default)");
++				}
++				warning("HD DEBUG: Forced LEFT_CLICK for V8 at frame 50 (_userPut=%d _leftBtnPressed=%d)", _userPut, _leftBtnPressed);
++			}
++			// Right-click at frame 150 to close inventory (well after game start + cutscenes)
++			// Also enable dumps from this point on
++			if (clickFrame == 150) {
++				// Force _userPut positive so checkExecVerbs processes the click
++				_userPut = 120;
++				_mouseAndKeyboardStat = MBS_RIGHT_CLICK;
++				// Enable dumps to capture the aftermath
++				_hdDebugDumpCount = 3;
++				warning("HD DEBUG: Forced MBS_RIGHT_CLICK for V8 at frame 150 (_userPut=%d)", _userPut);
++			}
++		}
++
+ 		// Additionally, v8 runs checkExecVerbs() at the end of processInput()...
+ 		if (_game.version == 8) {
++			// JEV HARNESS: keep the cursor where the harness wants it (hover), then apply a
++			// pending click at that spot. checkExecVerbs() below turns it into an action.
++			if (_jevMouseX >= 0) {
++				_mouse.x = _jevMouseX;
++				_mouse.y = _jevMouseY;
++				_userPut = 120;
++			}
++			if (_jevPendingClick != 0) {
++				_mouse.x = _jevClickX;
++				_mouse.y = _jevClickY;
++				_userPut = 120;
++				if (_jevPendingClick == 1) {
++					_leftBtnPressed = 3;
++					_mouseAndKeyboardStat = MBS_LEFT_CLICK;
++				} else {
++					_rightBtnPressed = 3;
++					_mouseAndKeyboardStat = MBS_RIGHT_CLICK;
++				}
++				_jevPendingClick = 0;
++				_jevClickRelease = 4;
++			}
++			// Loslassen nachstellen: ohne das bleibt die Maustaste im Spiel gedrueckt
++			// (VAR_RIGHTBTN_HOLD steht im ganzen Lauf auf 1).
++			if (_jevClickRelease > 0 && --_jevClickRelease == 0) {
++				_leftBtnPressed = 0;
++				_rightBtnPressed = 0;
++			}
+ 			checkExecVerbs();
+ 
++			// JEV HARNESS: pending gotoact, fire once the ego arrived (or after ~6 s).
++			if (jevGotoObj > 0) {
++				jevGotoTicks++;
++				if (VAR_EGO != 0xFF && _actors && VAR(VAR_EGO) > 0 && VAR(VAR_EGO) < _numActors) {
++					const Common::Point jgp = _actors[VAR(VAR_EGO)]->getPos();
++					const int jdx = jgp.x - jevGotoX, jdy = jgp.y - jevGotoY;
++					if (jdx * jdx + jdy * jdy < 900 || jevGotoTicks > 200) {
++						warning("JEV HARNESS: SENTENCE verb=%d obj=%d (after goto, dist2=%d)", jevGotoVerb, jevGotoObj, jdx * jdx + jdy * jdy);
++						doSentence(jevGotoVerb, jevGotoObj, 0);
++						jevGotoObj = 0;
++						jevGotoTicks = 0;
++					}
++				} else {
++					jevGotoObj = 0;
++				}
++			}
++
+ 			// Also, saving is performed here in v8; this is important when saving
+ 			// the thumbnail, which would otherwise miss blastObjects/Texts on the bitmap.
+ 			scummLoop_handleSaveLoad();
+@@ -3321,6 +4087,68 @@
+ 	} else {
+ 		walkActors();
+ 		moveCamera();
++	// Aufnahmeantrieb: Kamera direkt nach moveCamera() setzen, vor dem Zeichnen (HD_SCROLL_TEST). Im Renderpfad
++	// gesetzt, zeichnete die 8-Bit-Ebene noch das alte Fenster, waehrend die HD-Komposition
++	// schon das neue las: die Aufnahme zeigte zwei Fenster und wich ueber 42 Prozent des
++	// ganzen Bildes ab (Raum 40). Hier steht der Sprung vor dem Zeichnen, damit beide
++	// Ebenen dasselbe Fenster zeigen. Ohne HD_SCROLL_TEST passiert nichts.
++	if (getenv("HD_SCROLL_TEST")) {
++		const int maxCam = MAX(0, (int)_roomWidth - _screenWidth);
++		const int maxCamY = MAX(0, (int)_roomHeight - _screenHeight);
++		const char *panZiel = getenv("HD_JUMP_ROOM");
++		const bool panHier = !panZiel || atoi(panZiel) <= 0 || atoi(panZiel) == (int)_currentRoom;
++		if (panHier) {
++			const char *holdEnv = getenv("HD_SCROLL_HOLD");
++			const int holdShots = holdEnv ? atoi(holdEnv) : 0;
++			if (holdShots > 0) {
++				const char *stepEnv = getenv("HD_SCROLL_STEP");
++				const int step = MAX(8, stepEnv ? atoi(stepEnv) : 160);
++				const int nx = maxCam / step + 1;
++				const int ny = (maxCamY > 0) ? maxCamY / step + 1 : 1;
++				const int idx = MIN(nx * ny - 1, (int)_hdSeqWritten / holdShots);
++				const int px = MIN(maxCam, (idx % nx) * step) + _screenWidth / 2;
++				const int py = ((maxCamY > 0) ? MIN(maxCamY, (idx / nx) * step) : 0) + _screenHeight / 2;
++				setCameraAt(px, py);
++				// setCameraAt setzt nur die Waagerechte; im Rasterpfad kam die Senkrechte
++				// deshalb nie an und die Kamera blieb auf ihrer Spielposition. Hier beide
++				// Achsen setzen, damit HD_SCROLL_HOLD eine senkrechte Messfahrt erlaubt.
++				camera._cur.x = camera._dest.x = px;
++				camera._cur.y = camera._dest.y = py;
++				camera._follows = 0;
++				_cameraIsFrozen = true;	// moveCamera steigt vorher aus (camera.cpp:294)
++			} else {
++				// Schwenk: 4 Pixel je Schleifendurchlauf, oder je HD_PAN_MS aus der Spielzeit.
++				// Aus der Spielzeit, weil die Zahl der Kompositionen von der Rechenzeit abhaengt
++				// und die Kamera damit von Lauf zu Lauf woanders stand. Mit HD_FIXED_DELTA ist
++				// die Spielzeit eine reine Funktion der Durchlaufnummer.
++				static int panSchritt = 0;
++				const char *panMsEnv = getenv("HD_PAN_MS");
++				int schritt;
++				if (getenv("HD_PAN_SHOT")) {
++					// Schwenk an die Zahl der geschriebenen Aufnahmen binden: Aufnahme k steht
++					// damit in jedem Lauf an derselben Kamerastelle, unabhaengig davon, wann die
++					// HD-Ebene den Raum uebernommen hat. Nur so lassen sich zwei Laeufe
++					// Stelle fuer Stelle vergleichen (vorher: null gemeinsame Fenster).
++					// 4 Pixel je Aufnahme reichen bei 36 Aufnahmen nicht ueber einen Raum. HD_SCROLL_STEP
++					// sagt, wie weit je Aufnahme gerueckt wird (Vorgabe 40 px), damit eine Serie alle
++					// Kamerafenster des Raums abdeckt.
++					const char *pstepEnv = getenv("HD_SCROLL_STEP");
++					const int pstep = MAX(4, pstepEnv ? atoi(pstepEnv) : 40);
++					schritt = MIN(200, ((int)_hdSeqWritten * pstep) / 4);
++				} else if (panMsEnv && atoi(panMsEnv) > 0) {
++					const int perMs = MAX(1, atoi(panMsEnv));
++					schritt = MIN(200, MAX(0, _hdGameMs - _hdCaptureArmTime) / perMs);
++				} else {
++					schritt = MIN(200, panSchritt++);
++				}
++				setCameraAt(MIN(maxCam, schritt * 4 + 100), camera._cur.y);
++				if (maxCamY > 0)
++					camera._cur.y = camera._dest.y = MIN(maxCamY, schritt * 4 + 100);
++				camera._follows = 0;
++				_cameraIsFrozen = true;
++			}
++		}
++	}
+ 		updateObjectStates();
+ 		if (_game.version > 3)
+ 			displayDialog();
+@@ -3360,6 +4188,20 @@
+ 	// by exactly one frame.
+ 	if (_game.version == 7 && !isFTDOSDemo) {
+ 		processInput();
++
++		// HD DEBUG: force right-click to close inventory (after processInput to bypass skipVideo)
++		if (_hdDebugDumpCount > 0) {
++			static int clickFrame = 0;
++			clickFrame++;
++			// Force right-click at frame 310 (well after game startup)
++			// This sets _mouseAndKeyboardStat AFTER processInput() has already run,
++			// so V7 _skipVideo override won't overwrite it.
++			if (clickFrame == 310) {
++				_mouseAndKeyboardStat = MBS_RIGHT_CLICK;
++				warning("HD DEBUG: Forced MBS_RIGHT_CLICK at frame 310 (post-processInput)");
++			}
++		}
++
+ 		checkExecVerbs();
+ 	}
+ 
+@@ -4197,15 +5039,26 @@
+ 
+ #ifdef ENABLE_SCUMM_7_8
+ void ScummEngine_v7::scummLoop_handleSound() {
++	// Zwischensequenz gezielt abspielen (HD_SMUSH_TEST=<name>): der Videopfad hat bisher
++	// kein Messmittel. scummLoop_handleSound laeuft in jeder Schleife, play() blockiert bis
++	// zum Ende der Sequenz, die Bilder schreibt HD_SMUSH_DUMP (smush_player.cpp).
++	if (const char *smushTest = getenv("HD_SMUSH_TEST")) {
++		static int rahmen = 0;
++		if (++rahmen == 20) {
++			warning("hd_trace: HD_SMUSH_TEST=%s", smushTest);
++			_splayer->play(smushTest, _smushFrameRate ? _smushFrameRate : 12);
++			warning("hd_trace: HD_SMUSH_TEST=%s beendet", smushTest);
++			if (getenv("HD_SMUSH_TEST_EXIT"))
++				_system->quit();
++		}
++	}
++
+ 	ScummEngine_v6::scummLoop_handleSound();
+ 	if (_imuseDigital) {
+ 		_imuseDigital->flushTracks();
+ 		_imuseDigital->refreshScripts();
+ 	}
+ 
+-	if (_game.id == GID_REBEL1 || _game.id == GID_REBEL2)
+-		return;
+-
+ 	_splayer->setChanFlag(0, VAR(VAR_VOICE_MODE) != 0);
+ 	_splayer->setChanFlag(2, VAR(VAR_VOICE_MODE) != 2);
+ }

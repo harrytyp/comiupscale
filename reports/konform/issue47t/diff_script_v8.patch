@@ -1,0 +1,180 @@
+--- reports/konform/issue47t/upstream/engines/scumm/script_v8.cpp	2026-12-09 04:18:46.126905778 +0000
++++ scummvm/fork/engines/scumm/script_v8.cpp	2026-12-09 01:19:27.007675072 +0000
+@@ -19,6 +19,9 @@
+  *
+  */
+ 
++// getenv fuer den env-gated INVOPEN-Trace (#53h) erlauben, wie script_v6.cpp.
++#define FORBIDDEN_SYMBOL_ALLOW_ALL
++
+ #include "common/config-manager.h"
+ #include "common/system.h"
+ 
+@@ -39,6 +42,10 @@
+ 
+ namespace Scumm {
+ 
++static inline bool hdInvTraceScript(int n) {
++	return n == 32 || n == 38 || n == 45 || n == 46 || n == 50 || n == 52;
++}
++
+ #define OPCODE(i, x)	_opcodes[i]._OPCODE(ScummEngine_v8, x)
+ 
+ void ScummEngine_v8::setupOpcodes() {
+@@ -260,6 +267,13 @@
+ }
+ 
+ int ScummEngine_v8::readVar(uint var) {
++	// JEV HARNESS: trace small-variable reads, so the play loop can find the variable the game
++	// itself uses (for example the one that carries the selected verb).
++	if (_jevOpcodeTrace > 0 && var < 200)
++		hdPrintf("JEV VARREAD: var=%u script=%d off=%ld", var, _currentScript, (long)(_scriptPointer - _scriptOrgPointer));
++	const bool invTrace = getenv("HD_TRACE_INVOPEN") &&
++		((_currentScript != 0xFF && hdInvTraceScript(vm.slot[_currentScript].number)) || var == VAR_INVENTORY_SCRIPT);
++	const uint invOrigVar = var;
+ 	debugC(DEBUG_VARS, "readvar(%d)", var);
+ 
+ 	// The following action re-enables the song at the beginning of Part 3,
+@@ -271,19 +285,28 @@
+ 
+ 	if (!(var & 0xF0000000)) {
+ 		assertRange(0, var, _numVariables - 1, "variable");
+-		return _scummVars[var];
++		const int v = _scummVars[var];
++		if (invTrace)
++			hdPrintf("INVOPEN READ var=%u val=%d room=%d frame=%d", invOrigVar, v, _currentRoom, _hdFrameCount);
++		return v;
+ 	}
+ 
+ 	if (var & 0x80000000) {
+ 		var &= 0x7FFFFFFF;
+ 		assertRange(0, var, _numBitVariables - 1, "bit variable (reading)");
+-		return (_bitVars[var >> 3] & (1 << (var & 7))) ? 1 : 0;
++		const int v = (_bitVars[var >> 3] & (1 << (var & 7))) ? 1 : 0;
++		if (invTrace)
++			hdPrintf("INVOPEN READ var=%u val=%d room=%d frame=%d", invOrigVar, v, _currentRoom, _hdFrameCount);
++		return v;
+ 	}
+ 
+ 	if (var & 0x40000000) {
+ 		var &= 0xFFFFFFF;
+ 		assertRange(0, var, 25, "local variable (reading)");
+-		return vm.localvar[_currentScript][var];
++		const int v = vm.localvar[_currentScript][var];
++		if (invTrace)
++			hdPrintf("INVOPEN READ var=%u val=%d room=%d frame=%d", invOrigVar, v, _currentRoom, _hdFrameCount);
++		return v;
+ 	}
+ 
+ 	error("Illegal varbits (r)");
+@@ -292,6 +315,9 @@
+ 
+ void ScummEngine_v8::writeVar(uint var, int value) {
+ 	debugC(DEBUG_VARS, "writeVar(%d, %d)", var, value);
++	const bool invTrace = getenv("HD_TRACE_INVOPEN") &&
++		((_currentScript != 0xFF && hdInvTraceScript(vm.slot[_currentScript].number)) || var == VAR_INVENTORY_SCRIPT);
++	const uint invOrigVar = var;
+ 
+ 	if (!(var & 0xF0000000)) {
+ 		assertRange(0, var, _numVariables - 1, "variable (writing)");
+@@ -310,7 +336,12 @@
+ 			}
+ 		}
+ 
++		const int invOld = _scummVars[var];
+ 		_scummVars[var] = value;
++		if (invTrace)
++			hdPrintf("INVOPEN WRITE var=%u old=%d new=%d script=%d room=%d frame=%d",
++				invOrigVar, invOld, value,
++				(_currentScript != 0xFF) ? vm.slot[_currentScript].number : -1, _currentRoom, _hdFrameCount);
+ 
+ 		if ((_varwatch == (int)var) || (_varwatch == 0)) {
+ 			if (_currentScript == 0xFF)
+@@ -331,6 +362,10 @@
+ 			_bitVars[var >> 3] |= (1 << (var & 7));
+ 		else
+ 			_bitVars[var >> 3] &= ~(1 << (var & 7));
++		if (invTrace)
++			hdPrintf("INVOPEN WRITE var=%u new=%d script=%d room=%d frame=%d bit=1",
++				invOrigVar, value,
++				(_currentScript != 0xFF) ? vm.slot[_currentScript].number : -1, _currentRoom, _hdFrameCount);
+ 		return;
+ 	}
+ 
+@@ -338,6 +373,10 @@
+ 		var &= 0xFFFFFFF;
+ 		assertRange(0, var, 25, "local variable (writing)");
+ 		vm.localvar[_currentScript][var] = value;
++		if (invTrace)
++			hdPrintf("INVOPEN WRITE var=%u new=%d script=%d room=%d frame=%d local=1",
++				invOrigVar, value,
++				(_currentScript != 0xFF) ? vm.slot[_currentScript].number : -1, _currentRoom, _hdFrameCount);
+ 		return;
+ 	}
+ 
+@@ -624,6 +663,10 @@
+ 		int y = pop();
+ 		int x = pop();
+ 
++		if (_hdScale > 1) {
++			x *= _hdScale;
++			y *= _hdScale;
++		}
+ 		_system->warpMouse(x, y);
+ 		}
+ 		break;
+@@ -705,6 +748,13 @@
+ void ScummEngine_v8::o8_roomOps() {
+ 	byte subOp = fetchScriptByte();
+ 	int a, b, c, d, e;
++	if (getenv("HD_TRACE_EFFEKT")) {
++		int hdSlot = _currentScript;
++		int hdScript = (hdSlot != 0xFF) ? vm.slot[hdSlot].number : -1;
++		long hdOff = (hdSlot != 0xFF) ? (long)(_scriptPointer - _scriptOrgPointer - 1) : -1;
++		hdPrintf("EFFEKT roomOps script=%d off=%ld room=%d frame=%d subop=0x%02x",
++		         hdScript, hdOff, _currentRoom, _hdFrameCount, subOp);
++	}
+ 
+ 	switch (subOp) {
+ 	case SO_ROOM_PALETTE:		// Set room palette
+@@ -1067,6 +1117,13 @@
+ 
+ void ScummEngine_v8::o8_startVideo() {
+ 	int len = resStrLen(_scriptPointer);
++	if (getenv("HD_TRACE_EFFEKT")) {
++		int hdSlot = _currentScript;
++		int hdScript = (hdSlot != 0xFF) ? vm.slot[hdSlot].number : -1;
++		long hdOff = (hdSlot != 0xFF) ? (long)(_scriptPointer - _scriptOrgPointer) : -1;
++		hdPrintf("EFFEKT startVideo script=%d off=%ld room=%d frame=%d file=%s",
++		         hdScript, hdOff, _currentRoom, _hdFrameCount, (const char*)_scriptPointer);
++	}
+ 
+ 	_splayer->play((const char*)_scriptPointer, 12);
+ 
+@@ -1222,6 +1279,14 @@
+ 		break;
+ 	case 119:	// superBlastObject
+ 		enqueueObject(args[1], args[2], args[3], args[4], args[5], args[6], args[7], args[8], 0);
++		// Cache blast position for HD rendering — overrides FLOBJ (0,0) position.
++		// Nicht nur Inventar (105-274): auch die Windsaecke der Schiffskampfkarten
++		// (z. B. 832/836/842) stehen als FLOBJ auf (0,0) und werden ueber die
++		// Blast-Queue gezeichnet. Ohne ihren Eintrag setzte der Objektpfad sie auf
++		// Raumzeile 0; die Flagge erschien oben links und wanderte mit der Kamera.
++		// Shadow (mode 3) ist ausgenommen. y bleibt Raumzeile (wie enqueueObject).
++		if (args[1] > 0)
++			_inventoryHDPositions[args[1]] = Common::Point(args[2], args[3] + _screenTop);
+ 		break;
+ 
+ 	default:
+@@ -1425,6 +1490,11 @@
+ 	int y = pop();
+ 	int x = pop();
+ 	int obj = pop();
++	// Track last script drawObject call for HD debug logging
++	_hdLastScriptObj = obj;
++	_hdLastScriptX = x;
++	_hdLastScriptY = y;
++	_hdLastScriptState = state;
+ 	setObjectState(obj, state, x, y);
+ }
+ 
