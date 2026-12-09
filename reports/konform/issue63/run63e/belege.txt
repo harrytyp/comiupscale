@@ -1,0 +1,22 @@
+# Belege Issue 63e – Kandidatenpack-Lauf (Auszug)
+
+## HD-Pfad und Kandidaten-Einbindung
+WARNING: ScummEngine: HD path from game-dir sibling: /opt/data/worktrees/comi-c/reports/konform/issue63/run63e/run/hd!
+WARNING: hd_trace: HdCostumeManager: 25302 HD costume frames available!
+readlink reports/konform/issue63/run63e/run/hd -> /opt/data/worktrees/comi-c/reports/konform/issue63/run63e/hdroot
+readlink reports/konform/issue63/run63e/hdroot/costumes/LFLF_0072_AKOS_0365_aframe_0.png -> /opt/data/worktrees/comi-c/hd_candidate63/costumes/LFLF_0072_AKOS_0365_aframe_0.png
+
+## Vorher-Lauf (Produktionspack)
+WARNING: ScummEngine: HD path from game-dir sibling: /opt/data/worktrees/comi-c/reports/konform/issue63/run63e_before/run/hd!
+readlink reports/konform/issue63/run63e/../run63e_before/run/hd -> /opt/data/worktrees/comi-c/run/hd
+
+## Szene Raum 72 (Kandidatenlauf)
+F=219 ROOM CHANGE: entering room 72, 200 objects:
+F=244 DRAW kostuem actor=4 costume=0365 cel=0 hd=(1008,972) 8bit=(252,243) blit=576x624 sort=380
+F=256 DRAW kostuem actor=4 costume=0365 cel=5 hd=(1008,972) 8bit=(252,243) blit=576x624 sort=380
+F=257 ROOM CHANGE: entering room 30, 200 objects:
+
+## Szene Raum 72 (Produktionslauf, gleiche Zeitbasis)
+F=228 ROOM CHANGE: entering room 72, 200 objects:
+F=244 DRAW kostuem actor=4 costume=0365 cel=0 hd=(1008,972) 8bit=(252,243) blit=576x624 sort=380
+F=256 DRAW kostuem actor=4 costume=0365 cel=4 hd=(1008,972) 8bit=(252,243) blit=576x624 sort=380
