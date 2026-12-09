@@ -2,7 +2,7 @@
   "issue": 59,
   "title": "Visueller Glitch nach dem Ziehen der Alligator-Zunge (Raum 30)",
   "room": 30,
-  "stand": "2026-12-08, Lane B (Branch fix/lane-b59), Standardlauf sicht.sh 59 30: Raum 30 (Voodoo-Huette) ueber --boot-param=30, Sichtpaar aus EINEM Frame h00105/r00105, Korrelation 0,979 (sicher). Zungen-Trigger per Harness (FIFO) versucht, aber nicht als sichtbare Zieh-Sequenz erreicht; Aktor-/Kostuem- und Objektspur in run_zunge/state_zug2.log, state_probe2.log, state_probe3.log. Produktionspack hd/ und release/linux/saves unveraendert, kein Asset getauscht.",
+  "stand": "2026-12-08, Lane B (Branch fix/lane-b59), Standardlauf sicht.sh 59 30: Raum 30 (Voodoo-Huette) ueber --boot-param=30, Sichtpaar aus EINEM Frame h00105/r00105, Korrelation 0,979 (sicher). Zungen-Trigger per Harness (FIFO) versucht, aber nicht als sichtbare Zieh-Sequenz erreicht; Aktor-/Kostuem- und Objektspur in run_zunge/state_zug2.log, state_probe2.log, state_probe3.log. Produktionspack hd/ und release/linux/saves unveraendert, kein Asset getauscht. NACHTRAG 2026-12-09 (Branch fix/lane-c59d): Zungenzug in Raum 30 per FIFO wirklich ausgeloest (Raum 26 aus saves44/comi.s16 laden, per room 30 nach Raum 30, dann act 7 711 = Pull). Beleg: run_pull7c/run.log und hd_state.log (SENTENCE verb=7 obj=711, cutsceneDepth=1 F180..F240), Sichtpaar h00083/r00083 (F209) in zunge_8bit.png/zunge_hd.png, Messung in zunge_messung.txt. hd/ und release-Spielstaende unveraendert.",
   "findings": [
     "Sichtpaar aus Raum 30 (eigener Lauf, sicht.sh): Basis h00105.ppm/r00105.ppm, Korrelation 0,979, mittlere Differenz 17,39 (reports/sicht/59/messung.txt und ausrichtung.txt). Das Paar liegt als 8bit.png/hd.png/diff.png vor, 8bit_nativ.png ist die unskalierte 640x480-Vorlage. Der Lauf endet mit rc=124 (timeout 90 s), hat aber 200/200 h-/r-Dumps geschrieben.",
     "Raum 30 ist die Voodoo-Huette: ROOM OBJ oi=9 obj=711 name=voodoo-alligator-tongue pos=(264,120) sz=(24x40) state=0 und oi=10 obj=710 name=voodoo-alligator-object pos=(232,88) sz=(120x224) state=0. Beleg: reports/sicht/59/run_zunge/state_zug2.log (ROOM OBJ / JEV OBJSTATE).",
@@ -15,7 +15,12 @@
     "Verdacht fuer die Zieh-Flaeche: Objekt 710 (der Alligator) hat in HD keine eigene Zeichnung (state_files/layer_files leer), nur die Zunge 711 hat HD-Art. Wenn der Zug den Alligator-Zustand aendert, muss dieser aus der 8-Bit-/Hintergrundebene kommen, waehrend die HD-Zunge darueber liegt; genau dort (Alligator-Koerper plus Zunge, Spiel ca. 232,88-352,312) ist die wahrscheinliche Glitch-Flaeche. Das ist eine begruendete Kandidatenflaeche, kein gemessener Zieh-Beleg.",
     "Grenzen: Das ausgestellte Paar zeigt den Ruhezustand von Raum 30, nicht den Zieh-Moment. Der echte Zieh-Zustand (offener Alligatormund / Guybrush-Geste) wurde in der verfuegbaren Zeit nicht erreicht. Kein Fix, keine Asset-Aenderung, hd/ unangetastet.",
     "Zusatzmessung am Melder-Screenshot (Lauf 59b, reports/konform/issue59; eigener Nachlauf reproduziert die Zahlen exakt): Der Screenshot (1223x987) ist frame-weit blockig mit dominanter Blockgroesse 2 px, 27 von 285 Kacheln zeigen einen Selbstaehnlichkeits-Peak um 15-16 px (NCC bis 0,97). Dieselben Peaks liegen aber auch im Ruhezustand vor (hd 23/266, 8bit 26/266), sie sind die Wand-/Plankentextur der Voodoo-Huette. Die Zunge selbst bleibt mit NCC 0,489 (Rausch-P95 0,247) unter der Schwelle 0,75 und damit fuer einen zug-spezifischen Duplikatbefund unauffaellig; der einzige klare HD-vs-8bit-Unterschied im Bild ist der bekannte Mauszeiger. Ein Fix folgt daraus nicht, der Zieh-Moment selbst bleibt ungemessen.",
-    "Lauf 59c (Melder-Screenshot raeumlich): Der Screenshot (1223x987) ist per SIFT/RANSAC ein beschnittener, mit Faktor 0,9689 resampelter HD-Frame (1844/1916 Inliers, sichtbarer hd-Bereich x 7,7..1192,7 bei 1280) - kein 8-Bit-Fallback. Translatorische Duplikatsuche (16x16, NCC) findet Paare bis NCC 0,998 bei +/-5..16 px; dieselben Paare liegen im Ruhe-HD-Bild an derselben Stelle mit NCC ~0,99 (z. B. Screenshot A(652,546) B(646,557) Offset(-6,+11) NCC 0,998, HD A(639,532) B(633,543) NCC 0,998) und werden von einer Fenster-Skalierungs-Simulation reproduziert (NCC>=0,90: Screenshot 610 vs. Simulation 677 im Alligator-Feld) - Textur/Scaling, kein Zug-Duplikat. Aufloesungskarte (16x16 Spielpixel gegen hd_roundtrip/8bit_roundtrip): H=351 HD-nah, 8=1 (nur Mauszeiger bei Spiel (112,48)), m=49, X=76, flach=633; Zunge/Alligator HD-nah (Laplace 995/610 vs. 8bit_roundtrip 163/86). Korrektur zu 59b (uebernommen): dort wurden nur Laeufe 2..16 gezaehlt; mit Laenge 1 dominieren 1-px-Laeufe (67,0 %). Urteil: Screenshot-/Fensterartefakt, kein HD-Kompositfehler, kein Fix. Rohausgabe: reports/konform/issue59c/ausgabe_59c.txt."
+    "Lauf 59c (Melder-Screenshot raeumlich): Der Screenshot (1223x987) ist per SIFT/RANSAC ein beschnittener, mit Faktor 0,9689 resampelter HD-Frame (1844/1916 Inliers, sichtbarer hd-Bereich x 7,7..1192,7 bei 1280) - kein 8-Bit-Fallback. Translatorische Duplikatsuche (16x16, NCC) findet Paare bis NCC 0,998 bei +/-5..16 px; dieselben Paare liegen im Ruhe-HD-Bild an derselben Stelle mit NCC ~0,99 (z. B. Screenshot A(652,546) B(646,557) Offset(-6,+11) NCC 0,998, HD A(639,532) B(633,543) NCC 0,998) und werden von einer Fenster-Skalierungs-Simulation reproduziert (NCC>=0,90: Screenshot 610 vs. Simulation 677 im Alligator-Feld) - Textur/Scaling, kein Zug-Duplikat. Aufloesungskarte (16x16 Spielpixel gegen hd_roundtrip/8bit_roundtrip): H=351 HD-nah, 8=1 (nur Mauszeiger bei Spiel (112,48)), m=49, X=76, flach=633; Zunge/Alligator HD-nah (Laplace 995/610 vs. 8bit_roundtrip 163/86). Korrektur zu 59b (uebernommen): dort wurden nur Laeufe 2..16 gezaehlt; mit Laenge 1 dominieren 1-px-Laeufe (67,0 %). Urteil: Screenshot-/Fensterartefakt, kein HD-Kompositfehler, kein Fix. Rohausgabe: reports/konform/issue59c/ausgabe_59c.txt.",
+    "Zungenzug im Nachtrag ausgeloest (2026-12-09, fix/lane-c59d): Spielstand /opt/data/cache/scratch/saves44/comi.s16 (Slot 16, laedt Raum 26) geladen, per FIFO 'room 30' nach Raum 30, dann 'act 7 711'. run.log: 'JEV HARNESS: SENTENCE verb=7 obj=711'; hd_state.log F=180 bis F=240: userPut=0 cutsceneDepth=1, danach wieder 0; Ego bewegt sich F215..F227 von (309,338) nach (356,328), Kostuem 0002 wechselt cel 583/654. Damit ist der Zug als Spielhandlung belegt, nicht nur ein geladener Raum.",
+    "Warum fruehere Laeufe den Zug nicht ausloesten: Der FIFO-Befehl 'useobj' loest in diesem Fork nichts aus, weil er den Verb-Eintrag doppelt aufloest (getVerbEntrypoint(obj,verb) -> entry, danach runObjectScript(obj,entry) -> getVerbEntrypoint(obj,entry)=0). Die drei Zungen-Verben sind 6->162 (Text '... still moist', Verbname lick), 7->270 (Handlung/Cutscene, Verbname pull), 8->231 (Text 'Now that's just wrong'); nur 7 ist der Pull. 'act 7 711' geht ueber den Satzpfad und trifft Entry 270. Belege: scumm.cpp:3595ff, script.cpp:188ff und roomobj-30-711.dmp.",
+    "Zustandswechsel im Bild: In run_pull7c zeigen die 8-Bit-Frames h00081..h00088 (Spiel-F207..F214) die Zungenbewegung; die mittlere RGB-Aenderung der Zungenregion (Spiel 245,100-310,180) springt von 0,00 auf 27,43/34,08/20,77, die Alligatorregion (220,80-360,320) von 0,58 auf 22,60/19,77. Eine erste kurze Bewegung liegt bei h00049..h00051 (F175..F177, Zunge 28,99/22,53/30,25). Gewaehltes Paar wegen der groessten Frame-zu-Frame-Aenderung in der Cutscene: h00083/r00083 = Spiel-F209.",
+    "Messung des gewaehlten Paares (zunge_messung.py): HD-Quelle 2560x1920, 8-Bit 640x480, Anzeige 1280x960 (HD /2 BOX, 8bit x2 NEAREST). Im Alligator/Guybrush-Feld mittlere RGB-Differenz 30,17 (27,3 % Pixel >25), im Zungenfeld 38,50 (31,4 %); Duplikat-Peak NCC 0,693 bei dx=-24/dy=+64 (unter Schwelle 0,75), 8-Bit-Kontrolle NCC 0,734; dominante Blockgroesse 2 px; Detail (Laplace-Varianz) HD 3058 vs 8bit 2127. Das ist ein zug-sichtbarer HD/8bit-Unterschied, aber kein Duplikat ueber der Schwelle.",
+    "Einordnung/Grenzen: Der Zug ist ausgeloest und im Bild als Zungenbewegung belegt; ob der gemessene HD/8bit-Unterschied genau der gemeldete Glitch oder HD-Art ist, entscheidet die Sichtpruefung. Gemessen ist nur diese eine Cutscene in Raum 30 mit einem Paar; hd/ und Spielstaende unveraendert, kein Fix."
   ],
   "paare": [
     {
@@ -23,6 +28,12 @@
       "8bit": "8bit_alligator.png",
       "hd": "hd_alligator.png",
       "diff": "diff_alligator.png"
+    },
+    {
+      "caption": "Zungenzug Raum 30, h00083/r00083 (Spiel-F209, Verb 7 Pull, cutsceneDepth=1): Zunge/Alligator in Bewegung, HD gegen 8-Bit.",
+      "8bit": "zunge_8bit.png",
+      "hd": "zunge_hd.png",
+      "diff": "zunge_diff.png"
     }
   ],
   "questions": [
@@ -33,6 +44,20 @@
         "b) Der Alligator-Koerper: er wirkt beim Ziehen in HD verzerrt, blockig oder falsch eingefaerbt, waehrend die Zunge stimmt.",
         "c) Guybrush: seine Figur oder Geste direkt nach dem Zug ist in HD falsch, und der Alligator ist nur mitbetroffen."
       ]
+    },
+    {
+      "text": "Der Zungenzug ist jetzt ausgeloest (Frame F209, Zunge in Bewegung). Im Zug-Paar unterscheiden sich HD und 8-Bit am staerksten im Alligator/Zungen-Feld (HD 3058 vs. 8-Bit 2127 Laplace-Detail, 31 % der Zungenpixel >25). Was zeigt der Glitch bei dir in genau diesem Zug-Frame?",
+      "options": [
+        "a) Die Zunge: sie ist in HD waehrend des Zugs falsch geformt, versetzt oder doppelt, waehrend Alligator/Guybrush stimmen.",
+        "b) Alligator und Guybrush: ihr Koerper/Ueberlappung ist in HD beim Zug verzerrt oder falsch eingefaerbt, die Zunge stimmt.",
+        "c) Nur die Bewegung: HD und 8-Bit laufen beim Zug unterschiedlich schnell/weit auseinander, ohne dass eine einzelne Figur falsch aussieht."
+      ]
+    }
+  ],
+  "bilder": [
+    {
+      "datei": "zunge_folge.png",
+      "caption": "Bildfolge der Zungenbewegung, 8-Bit h00081..h00088 (Spiel-F207..F214), Ausschnitt Zunge/Alligator."
     }
   ]
 }

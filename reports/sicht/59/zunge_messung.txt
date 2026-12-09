@@ -1,0 +1,12 @@
+=== Zungenzug Raum 30, Frame h00083/r00083 (Spiel-F=209) ===
+HD 2560x1920 | 8bit 640x480 | Anzeige 1280x960 (HD /2 BOX, 8bit x2 NEAREST)
+
+Region                      Koordinaten |  MAD HD/8b   Pixel>25 |    Block  eqH/eqV |       Duplikat NCC/dx/dy | Detail HD/8b
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+alligator/guybrush      440,160-720,640 |      30.17      27.3% |    2px    0.12 | NCC 0.693 dx=-24 dy=+64 | 1955/1583
+zunge                   480,190-640,370 |      38.50      31.4% |    2px    0.11 | NCC 0.693 dx=-24 dy=+64 | 3058/2127
+  Kontrolle 8bit: Duplikat NCC 0.734 dx=-24 dy=+64 Rauschen 0.246 | Detail Laplace 2127/86
+  Detail HD Laplace 3058, Gradient 92.39; 8bit Laplace 2127, Gradient 85.63
+full                       0,0-1280,960 |      23.86      27.2% |    2px    0.21 | NCC 0.693 dx=-24 dy=+64 | 1270/884
+
+Bewertung: Duplikat/Versatz, wenn NCC>=0.75 und NCC-Rauschen>=0.25.

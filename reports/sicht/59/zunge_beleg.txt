@@ -1,0 +1,51 @@
+Issue #59 - Zungenzug ausgeloest (Raum 30)
+=========================================
+
+Lauf: reports/sicht/59/run_pull7c (Branch fix/lane-c59d)
+Save: /opt/data/cache/scratch/saves44/comi.s16 (Slot 16, laedt Raum 26), per FIFO "room 30" nach Raum 30.
+Ausloesung: FIFO "act 7 711" -> SENTENCE verb=7 obj=711. Verb 7 ist der Coin-Verb Pull; im Objekt stehen die Verbnamen lick und pull,
+der Objekt-Skript-Eintrag 270 ist der einzige der drei Zungen-Verben (6/7/8) mit Handlung statt Text.
+Hinweis: FIFO "useobj" loest in diesem Fork nichts aus, weil es den Eintrag doppelt aufloest
+(getVerbEntrypoint(...,jverb) -> jentry, danach runObjectScript(...,jentry) -> getVerbEntrypoint(...,jentry)=0).
+
+Beleg aus run_pull7c/run.log:
+  WARNING: JEV HARNESS: SENTENCE verb=7 obj=711!
+
+Beleg aus run_pull7c/hd_state.log:
+  F=178 JEV EGO: actor=1 x=228 y=343 room=30
+  F=180 F=180 JEV EGO: actor=1 x=228 y=343 room=30
+  F=180 F=180 JEV INPUT: userPut=0 cutsceneDepth=1 leftBtn=0
+  F=203 JEV EGO: actor=1 x=228 y=336 room=30
+  F=210 F=210 JEV EGO: actor=1 x=256 y=344 room=30
+  F=210 F=210 JEV INPUT: userPut=0 cutsceneDepth=1 leftBtn=0
+  F=215 JEV EGO: actor=1 x=309 y=338 room=30
+  F=227 JEV EGO: actor=1 x=356 y=328 room=30
+  F=238 JEV EGO: actor=1 x=356 y=328 room=30
+  F=240 F=240 JEV EGO: actor=1 x=356 y=328 room=30
+  F=240 F=240 JEV INPUT: userPut=1 cutsceneDepth=0 leftBtn=0
+
+Sichtbarer Zustandswechsel (8-Bit, aufeinanderfolgende Frames, mittlere RGB-Differenz):
+Phase 1 (Zunge/Alligator):
+  h00048/F174: Zunge   0.00  Alligator   0.00
+  h00049/F175: Zunge  28.99  Alligator  10.95
+  h00050/F176: Zunge  22.53  Alligator   6.03
+  h00051/F177: Zunge  30.25  Alligator  10.16
+  h00052/F178: Zunge   0.17  Alligator   5.18
+Phase 2 (Zungenbewegung, Hauptphase):
+  h00081/F207: Zunge   0.00  Alligator   0.58
+  h00082/F208: Zunge  27.43  Alligator  22.60
+  h00083/F209: Zunge  34.08  Alligator  19.77
+  h00084/F210: Zunge  20.77  Alligator  12.92
+  h00085/F211: Zunge  20.01  Alligator  15.90
+  h00086/F212: Zunge  18.44  Alligator  15.10
+  h00087/F213: Zunge  10.39  Alligator  12.00
+  h00088/F214: Zunge   6.93  Alligator  14.83
+
+Gewaehltes Paar: h00083/r00083 (Spiel-F=209), Zunge 34.08 und Alligator 19.77 = groesste
+Frame-zu-Frame-Aenderung der Zungenregion innerhalb der Cutscene F180-F240.
+
+Bilddateien: zunge_8bit.png, zunge_hd.png, zunge_diff.png, zunge_folge.png (h00081..h00088).
+Messung: zunge_messung.py -> zunge_messung.txt.
+
+Grenze: nur ein Frame-Paar und eine Cutscene in Raum 30; keine menschliche Sichtpruefung,
+kein Fix, hd/ und Spielstaende unveraendert.
