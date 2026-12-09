@@ -3234,6 +3234,17 @@ int step2_fgPixels = 0;
 					         od.obj_nr, whereIsObject(od.obj_nr), _currentRoom);
 				continue;
 			}
+			// Dasselbe fuer Objekte mit eigener Ebene (FLOBJ, fl_object_index != 0): die liefen
+			// an der Pruefung oben vorbei. Im Schatzraum (12) ist der Ring so ein Objekt, er wurde
+			// nach dem Aufnehmen weiter als HD-Textur gezeichnet, obwohl er im Inventar liegt
+			// (Issue #16). Nur der Fall "liegt im Inventar" wird verworfen, damit FLOBJs, die aus
+			// anderen Gruenden nicht WIO_ROOM sind, unveraendert bleiben.
+			if (od.fl_object_index != 0 && whereIsObject(od.obj_nr) == WIO_INVENTORY) {
+				step25_skipped++;
+				if (getenv("HD_TRACE_DRAW"))
+					hdPrintf("SKIP flobj obj=%d grund=im_inventar room=%d", od.obj_nr, _currentRoom);
+				continue;
+			}
 
 			int objRoom = _currentRoom;
 			int objState = getState(od.obj_nr);
@@ -4104,24 +4115,28 @@ int step2_fgPixels = 0;
 				numEntries++;
 				foundAnyLimb = true;
 			} else {
-				// Individual limbs: collect per-limb entries at accumulated positions
+				// Individual limbs: collect every sub-cel the 8-bit renderer painted.
+				// One AKOS limb can consist of several cels in the same frame (e.g.
+				// head and hat); using only the last one dropped the others in HD.
 				for (int li = 0; li < a->_hdNumLimbs && li < 16 && numEntries < 256; li++) {
-					int cel = a->_hdLimbCel[li];
-					if (cel <= 0) continue;
-					if (!_hdCostumeManager->hasCostume(a->_costume, cel)) {
-						step26_noHdCostume++;
-						continue;
+					for (int si = 0; si < a->_hdLimbSubCount[li] && numEntries < 256; si++) {
+						int cel = a->_hdLimbSubCel[li][si];
+						if (cel <= 0) continue;
+						if (!_hdCostumeManager->hasCostume(a->_costume, cel)) {
+							step26_noHdCostume++;
+							continue;
+						}
+						int sortKey = (int)a->getPos().y - (int)a->_layer * 2000;
+						entries[numEntries].actor = a;
+						entries[numEntries].ai = ai;
+						entries[numEntries].cel = cel;
+						entries[numEntries].limb = li;
+						entries[numEntries].drawX = a->_hdLimbSubDrawX[li][si];
+						entries[numEntries].drawY = a->_hdLimbSubDrawY[li][si];
+						entries[numEntries].sortKey = sortKey;
+						numEntries++;
+						foundAnyLimb = true;
 					}
-					int sortKey = (int)a->getPos().y - (int)a->_layer * 2000;
-					entries[numEntries].actor = a;
-					entries[numEntries].ai = ai;
-					entries[numEntries].cel = cel;
-					entries[numEntries].limb = li;
-					entries[numEntries].drawX = a->_hdLimbDrawX[li];
-					entries[numEntries].drawY = a->_hdLimbDrawY[li];
-					entries[numEntries].sortKey = sortKey;
-					numEntries++;
-					foundAnyLimb = true;
 				}
 			}
 			// Fallback: if no limb was found but costume exists, try frame 0

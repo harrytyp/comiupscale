@@ -1,0 +1,34 @@
+{
+ "issue": 61,
+ "title": "Niedrig aufgeloester Hintergrund hinter dem offenen Inventar (Raum 26)",
+ "room": 26,
+ "stand": "2026-12-08, Lane B (Branch fix/lane-b61), Merge 9fbb5513 auf main. Sichtpaar aus EINEM Frame (h00009/r00009, Raum 26, offenes Inventar, Korrelation 0,953). Das Paar stammt aus dem Messlauf der Lane, weil sicht.sh keinen Eingabepfad hat und ohne Tastendruck nur das geschlossene Inventar zeigt (dieser Versuch liegt als run_geschlossen_20261208 im Ordner).",
+ "findings": [
+  "Sichtpaar: reports/sicht/61/8bit.png und hd.png, beide 1280x960, gleicher Frame aus einem Lauf (h00009/r00009), Korrelation 0,953, mittlere Summen-Differenz 15,78, 15,8 Prozent der Pixel ueber 25.",
+  "Der Lauf ist der Messlauf der Lane fix/lane-b61 (reports/konform/issue61/run26_steps): Raum 26, Save-Slot 16, Inventar per FIFO-Kommando 'key i' geoeffnet, inv=1 im Zustandslog. Ein eigener sicht.sh-Lauf 61 26 oeffnete das Inventar nicht (sicht.sh hat keinen Tastaturpfad), sein geschlossenes Paar liegt als run_geschlossen_20261208 daneben.",
+  "Ursache (am Code belegt): Step 2 (gfx.cpp:2646) schreibt die 8-Bit-Ebene als Vordergrund ueber den HD-Hintergrund, auch im Brettbereich; Step 2.6c (gfx.cpp:5043) zeichnet das HD-Brett nur fuer Texelpixel mit Alpha >= 128. Die 14,19 Prozent durchsichtiger Randpixel des HD-Bretts (0003_inventory-bg-object_0000.png) blieben dadurch hochskaliertes 8-Bit.",
+  "Fix in 2.6c: fuer Alpha < 128 wird der HD-Hintergrund aus demselben Ausschnitt wie in Step 1 eingesetzt, aber nur wo noch der 8-Bit-Palettenwert steht; bereits gezeichnete HD-Objekte und -Kostueme bleiben dadurch stehen (28 Zeilen in scummvm/fork/engines/scumm/gfx.cpp, Merge 9fbb5513).",
+  "Messung vorher/nachher (eigene Nachrechnung mit reports/konform/issue61/analyse_61.py, Ausgabe deckungsgleich): Randflaeche 174.320 Pixel; Rand gegen HD-Hintergrund 7,32 -> 1,16, Rand exakt wie 8-Bit 99,5 -> 29,2 Prozent.",
+  "Im ausgestellten Paar (1280x960): Randpixel 177.554 (14,4 Prozent der Flaeche), davon nur 13,5 Prozent noch pixelgleich mit der 8-Bit-Ebene (Summe <= 2) und 14,0 Prozent ueber 25. Der Rand traegt also HD-Hintergrund statt einer hochskalierten 8-Bit-Kopie; der groesste Einzelunterschied ist wie in allen Paaren der HD-Cursor.",
+  "Ausschnitt 8bit_kante/hd_kante/diff_kante: obere Bildkante (0..90 px), wo der durchsichtige Brettrand auf den Raum trifft, 1:1 aus demselben Frame.",
+  "Grenzen: nur Raum 26 mit offenem Inventar gemessen, keine anderen Raeume oder Bretter; der Zustand beim Schliessen/Oeffnen waehrend einer Bewegung und andere Inventarseiten sind nicht geprueft. Produktionspack hd/ und release/linux/saves unveraendert, kein Asset getauscht."
+ ],
+ "paare": [
+  {
+   "caption": "Obere Bildkante mit Brettrand (Raum 26, offenes Inventar, gleicher Frame)",
+   "8bit": "8bit_kante.png",
+   "hd": "hd_kante.png",
+   "diff": "diff_kante.png"
+  }
+ ],
+ "questions": [
+  {
+   "text": "Der Rand des Inventarbretts zeigt jetzt den HD-Raumhintergrund statt einer hochskalierten 8-Bit-Kopie (Rand gegen HD-Hintergrund 1,16 statt 7,32). Was siehst du im Build hinter dem offenen Inventar?",
+   "options": [
+    "a) Ueberall in HD: der Hintergrund hinter dem Brett ist scharf, auch an Kanten und Ecken.",
+    "b) Nur der Brettrand ist besser, aber andere Stellen hinter dem Inventar bleiben niedrig aufgeloest.",
+    "c) Unveraendert: der Hintergrund hinter dem Inventar ist in Raum 26 weiter pixelig."
+   ]
+  }
+ ]
+}

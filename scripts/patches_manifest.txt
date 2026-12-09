@@ -1,0 +1,18 @@
+# Aenderungspakete fuer scripts/install.sh --holen
+#
+# Format je Zeile (Pipe-getrennt):
+#   Version | Dateiname | URL | Groesse in Bytes | sha256 des ZIP
+#
+# Ein Aenderungspaket enthaelt nur die Dateien, die sich gegenueber dem vorigen
+# Stand geaendert haben, im Aufbau hd/... plus SHA256SUMS im Wurzelverzeichnis.
+# scripts/patch_apply.sh laedt es, prueft die Summen und legt die Dateien ueber
+# die vorhandene Installation. Angewendete Pakete stehen in <ziel>/hd/.patches,
+# damit sie nicht zweimal geladen werden.
+#
+# Neue Aenderung:
+#   1. Datei(en) im Release-Verzeichnis ersetzen.
+#   2. python3 scripts/make_patch.py /tmp/x.zip <pfad/relativ/zum/hd> ...
+#   3. gh release upload <tag> /tmp/x.zip (Tag passend zum Inhalt)
+#   4. Zeile hier eintragen, mit Groesse und sha256 aus der Ausgabe von make_patch.py
+hd_assets_v1.0.8|hd_patch_v1.0.8.zip|https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.8/hd_patch_v1.0.8.zip|9244|fe22a3e5c624491532e2f252da25bc9048faf2a241df141ac861f92383995456
+hd_assets_v1.0.9|hd_patch_v1.0.9.zip|https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.9/hd_patch_v1.0.9.zip|31416497|2677cabeec353596ced39acb02c4cda7418e1a78ebe602a7d9076a121442ed91

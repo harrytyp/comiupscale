@@ -217,11 +217,23 @@ if [ "$PRUEFEN" -eq 1 ] || [ "$HOLEN" -eq 1 ]; then
         QUIET=1
         pruefe_alles
         QUIET=0
+        # Grosse Pakete nur holen, wenn etwas fehlt. --aktualisieren heisst: nichts Grosses
+        # nachladen, nur die Aenderungspakete anwenden (das ist der Sinn des Updaters).
         if [ "$FEHLT" -eq 0 ]; then
-            echo "Alles vorhanden, nichts zu holen."
-            exit 0
+            echo "Alle Bausteine vorhanden."
+        elif [ "$AKTUALISIEREN" -eq 1 ]; then
+            echo "Fehlende Bausteine werden bei --aktualisieren nicht nachgeladen."
+        else
+            hole_pakete
         fi
-        hole_pakete
+        # Kleine Aenderungen kommen als eigene Pakete dazu (scripts/patches_manifest.txt).
+        # Sie werden IMMER angewendet, auch wenn sonst alles vorhanden ist; angewendete
+        # Pakete stehen in <ziel>/hd/.patches und werden nicht zweimal geladen.
+        if [ -f "$ROOT/scripts/patches_manifest.txt" ]; then
+            echo "== Aenderungspakete"
+            bash "$ROOT/scripts/patch_apply.sh" "$ZIEL/hd" "$ROOT/scripts/patches_manifest.txt" \
+                 $([ "$TROCKEN" -eq 1 ] && echo --trocken) || exit 1
+        fi
         echo "== Pruefung nach dem Holen"
         pruefe_alles
         exit $([ "$FEHLT" -eq 0 ] && echo 0 || echo 1)

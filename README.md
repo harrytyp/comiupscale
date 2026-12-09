@@ -73,6 +73,10 @@ bash scripts/install.sh --holen --ziel ~/COMI-HD
 The wizard does the same thing: `python setup.py`, choose **express**, and it calls that installer,
 so a single click is enough. `--trocken` shows the plan without downloading anything.
 
+Small fixes ship as change packages (`scripts/patches_manifest.txt`): only the files that actually
+changed, usually a few kilobytes. The installer applies them over an existing `hd/` and remembers
+them in `hd/.patches`, so a texture update no longer pulls the full pack again.
+
 | Package | Release | Contents | Size |
 |---------|---------|----------|-----:|
 | `hd_assets_part1.zip` | [hd_assets_v1.0.7](https://github.com/harrytyp/comiupscale/releases/tag/hd_assets_v1.0.7) | backgrounds, objects, object layers, fonts, `object_map.json` | 880 MB |
@@ -416,6 +420,7 @@ comiupscale/
 | [`docs/v8-rendering-pipeline.md`](docs/v8-rendering-pipeline.md) | COMI V8 Rendering Pipeline: FLOBJs, AKOS, Verb-System, HD-Compositing |
 | [`docs/HD_MANIFEST_SPEC.md`](docs/HD_MANIFEST_SPEC.md) | HD manifest format for custom asset mapping |
 | [`docs/TEXTURE_MASK_PIPELINE.md`](docs/TEXTURE_MASK_PIPELINE.md) | Texture pipeline and the object mask: where the mask lives, the rule that separates mask from artwork, the fix step and its verification |
+| [`docs/RELEASE-PROCESS.md`](docs/RELEASE-PROCESS.md) | How texture updates ship: change packages, checksums, verification, and why full packs are not rebuilt for a few files |
 | [`setup.sh`](setup.sh) | Quick setup script (downloads binary + assets) |
 
 ---
