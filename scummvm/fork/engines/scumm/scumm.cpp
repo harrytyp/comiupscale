@@ -3634,6 +3634,13 @@ void ScummEngine::scummLoop(int delta) {
 						_jevOpcodeTrace = jevInt(jp);
 						_jevTraceScript = jevInt(jp);
 						hdPrintf("JEV HARNESS: traceops count=%d script=%d", _jevOpcodeTrace, _jevTraceScript);
+					} else if (jevPrefix(jp, "runscript")) {
+						jp += 9;
+						int jn = jevInt(jp);
+						if (jn > 0) {
+							warning("JEV HARNESS: RUNSCRIPT %d room=%d", jn, _currentRoom);
+							runScript(jn, 0, 0, nullptr);
+						}
 					} else if (jevPrefix(jp, "scriptdump")) {
 						// Turn ScummVM's own opcode trace on/off: shows exactly what a script does.
 						jp += 10;

@@ -1,0 +1,27 @@
+    C++      engines/scumm/scumm.o
+../engines/scumm/scumm.cpp: In member function ‘void Scumm::ScummEngine::jevPollFifoVideo()’:
+../engines/scumm/scumm.cpp:3202:45: warning: array subscript has type ‘char’ [-Wchar-subscripts]
+ 3202 |                                 _keyDownMap[*jp] = true;
+      |                                             ^~~
+../engines/scumm/scumm.cpp: In member function ‘virtual void Scumm::ScummEngine::scummLoop(int)’:
+../engines/scumm/scumm.cpp:3371:27: warning: unused variable ‘spielzeit’ [-Wunused-variable]
+ 3371 |                 const int spielzeit = (VAR_TIMER_TOTAL != 0xFF) ? (int)VAR(VAR_TIMER_TOTAL) : frames * 10;
+      |                           ^~~~~~~~~
+../engines/scumm/scumm.cpp:3639:53: warning: declaration of ‘jn’ shadows a previous local [-Wshadow]
+ 3639 |                                                 int jn = jevInt(jp);
+      |                                                     ^~
+../engines/scumm/scumm.cpp:3529:33: note: shadowed declaration is here
+ 3529 |                         ssize_t jn = read(jevFifoFd, jevFifoBuf + jevFifoLen, sizeof(jevFifoBuf) - jevFifoLen - 1);
+      |                                 ^~
+../engines/scumm/scumm.cpp:3674:53: warning: declaration of ‘jn’ shadows a previous local [-Wshadow]
+ 3674 |                                                 int jn = jevInt(jp), jval = jevInt(jp);
+      |                                                     ^~
+../engines/scumm/scumm.cpp:3529:33: note: shadowed declaration is here
+ 3529 |                         ssize_t jn = read(jevFifoFd, jevFifoBuf + jevFifoLen, sizeof(jevFifoBuf) - jevFifoLen - 1);
+      |                                 ^~
+    AR       engines/scumm/libscumm.a
+    RANLIB   engines/scumm/libscumm.a
+    C++      base/version.o
+    AR       base/libbase.a
+    RANLIB   base/libbase.a
+    LINK     scummvm

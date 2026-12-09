@@ -1,0 +1,48 @@
+    C++      engines/scumm/palette.o
+    C++      engines/scumm/playback.o
+    C++      engines/scumm/resource.o
+    C++      engines/scumm/room.o
+    C++      engines/scumm/saveload.o
+    C++      engines/scumm/script_v0.o
+    C++      engines/scumm/script_v2.o
+    C++      engines/scumm/script_v3.o
+    C++      engines/scumm/script_v5.o
+    C++      engines/scumm/script_v6.o
+    C++      engines/scumm/script.o
+    C++      engines/scumm/scumm.o
+../engines/scumm/scumm.cpp: In member function ‘void Scumm::ScummEngine::jevPollFifoVideo()’:
+../engines/scumm/scumm.cpp:3202:45: warning: array subscript has type ‘char’ [-Wchar-subscripts]
+ 3202 |                                 _keyDownMap[*jp] = true;
+      |                                             ^~~
+../engines/scumm/scumm.cpp: In member function ‘virtual void Scumm::ScummEngine::scummLoop(int)’:
+../engines/scumm/scumm.cpp:3371:27: warning: unused variable ‘spielzeit’ [-Wunused-variable]
+ 3371 |                 const int spielzeit = (VAR_TIMER_TOTAL != 0xFF) ? (int)VAR(VAR_TIMER_TOTAL) : frames * 10;
+      |                           ^~~~~~~~~
+../engines/scumm/scumm.cpp:3667:53: warning: declaration of ‘jn’ shadows a previous local [-Wshadow]
+ 3667 |                                                 int jn = jevInt(jp), jval = jevInt(jp);
+      |                                                     ^~
+../engines/scumm/scumm.cpp:3529:33: note: shadowed declaration is here
+ 3529 |                         ssize_t jn = read(jevFifoFd, jevFifoBuf + jevFifoLen, sizeof(jevFifoBuf) - jevFifoLen - 1);
+      |                                 ^~
+    C++      engines/scumm/sound.o
+../engines/scumm/sound.cpp: In member function ‘void Scumm::Sound::startTalkSound(uint32, uint32, int, Audio::SoundHandle*)’:
+../engines/scumm/sound.cpp:479:13: warning: unused variable ‘size’ [-Wunused-variable]
+  479 |         int size = 0;
+      |             ^~~~
+    C++      engines/scumm/string.o
+    C++      engines/scumm/vars.o
+    C++      engines/scumm/verbs.o
+../engines/scumm/verbs.cpp: In member function ‘void Scumm::ScummEngine::drawVerbBitmap(int, int, int)’:
+../engines/scumm/verbs.cpp:1302:29: warning: unused variable ‘state’ [-Wunused-variable]
+ 1302 |                         int state = 0;
+      |                             ^~~~~
+    C++      engines/scumm/string_v7.o
+    C++      engines/scumm/script_v8.o
+    C++      engines/scumm/imuse_digi/dimuse_engine.o
+    C++      engines/scumm/insane/insane.o
+    AR       engines/scumm/libscumm.a
+    RANLIB   engines/scumm/libscumm.a
+    C++      base/version.o
+    AR       base/libbase.a
+    RANLIB   base/libbase.a
+    LINK     scummvm

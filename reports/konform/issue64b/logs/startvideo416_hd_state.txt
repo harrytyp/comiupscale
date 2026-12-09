@@ -1,0 +1,23 @@
+1827:F=230 hdperf: lade kostuem akos=2 frame=532 ms=14 w=0 h=0 call=intern cache=kalt
+1828:F=230 EFFEKT runScript n=56 room=30 frame=230
+1829:F=230 EFFEKT runObjectScript obj=706 entry=94 room=30 frame=230
+1830:F=230 step2info: useClean=1 cleanValid=1 hdRoom=30 curRoom=30 xstart=0 vorlageAusschnitt=0 userPut=0
+1833:F=231 hdperf: lade kostuem akos=2 frame=533 ms=13 w=0 h=0 call=intern cache=kalt
+1834:F=231 EFFEKT startVideo script=416 off=636 room=30 frame=231 file=zap010.san
+1835:F=231 EFFEKT runScript n=7 room=30 frame=231
+1836:F=231 EFFEKT roomOps script=416 off=839 room=30 frame=231 subop=0x58
+1837:F=231 EFFEKT darkenPalette script=416 off=840 room=30 frame=231 a=255 b=255 c=255 d=24 e=229
+1838:F=231 EFFEKT roomOps script=416 off=866 room=30 frame=231 subop=0x58
+1839:F=231 EFFEKT darkenPalette script=416 off=867 room=30 frame=231 a=255 b=255 c=255 d=230 e=255
+1840:F=231 EFFEKT runScript n=56 room=30 frame=231
+1841:F=231 EFFEKT runObjectScript obj=706 entry=94 room=30 frame=231
+1842:F=231 step2info: useClean=1 cleanValid=1 hdRoom=30 curRoom=30 xstart=0 vorlageAusschnitt=0 userPut=1
+1843:F=231 hdperf: lade kostuem akos=399 frame=11 ms=7 w=0 h=0 call=render cache=kalt
+1844:F=231 hdperf: lade kostuem akos=399 frame=37 ms=8 w=0 h=0 call=render cache=kalt
+1847:F=232 hdperf: lade kostuem akos=399 frame=0 ms=7 w=0 h=0 call=intern cache=kalt
+1848:F=232 EFFEKT runScript n=56 room=30 frame=232
+1849:F=232 EFFEKT runObjectScript obj=706 entry=94 room=30 frame=232
+1850:F=232 step2info: useClean=1 cleanValid=1 hdRoom=30 curRoom=30 xstart=0 vorlageAusschnitt=0 userPut=1
+3056:F=416 EFFEKT runScript n=56 room=30 frame=416
+3057:F=416 EFFEKT runObjectScript obj=706 entry=94 room=30 frame=416
+3058:F=416 step2info: useClean=1 cleanValid=1 hdRoom=30 curRoom=30 xstart=0 vorlageAusschnitt=0 userPut=1
