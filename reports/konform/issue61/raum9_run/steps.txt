@@ -1,0 +1,14 @@
+Stufenbeleg aus dem Tint-Lauf (HD_DUMP_STEPS=1, HD_DUMP_FULL=1, HD_TINT_8BIT=1),
+jeweils im Brettbereich 2560x1888 (Brett-Asset an Position 0,0):
+
+Stufe              Magenta im Brett    davon im transparenten Rand
+1_hintergrund                     0    0
+2_vordergrund             4.833.280    697.280  (100,0% des Randes; ganze Brettflaeche)
+3_objekte                   695.370    695.370  (99,7% des Randes)
+4_kostueme (Endbild)        675.868    675.868  (96,9% des Randes)
+
+Der 8-Bit-Anteil entsteht also in Step 2 (Vordergrund). Step 2.6c deckt nur
+Alpha >= 128 des HD-Bretts ab; der durchsichtige Rand bleibt auf dem
+Step-2-Wert stehen. VORHER (b71c6522) und NACHHER (20f2fd23) sind unter
+HD_TINT_8BIT=1 pixelgleich, weil die Tintfarbe den Palettenvergleich in
+gfx.cpp:5077 umgeht.

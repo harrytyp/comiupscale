@@ -1,0 +1,7 @@
+Kontrolle ohne HD_TINT_8BIT (gleiche Szene, Rand des HD-Bretts, Alpha<128):
+Binär           Rand vs HD-Bg   Rand vs 8-Bit(x4)
+VORHER b71c6522        8,57              0,53   -> Rand ist 8-Bit
+NACHHER 20f2fd23       0,65              8,45   -> Rand ist HD-Hintergrund
+Mit HD_TINT_8BIT=1: VORHER und NACHHER identisch 675.868 Magenta-px (96,93% des Randes),
+weil der Palettenvergleich gfx.cpp:5077 (dstRow == 8-Bit-Palettenwert) gegen die
+Tintfarbe 0xFFFF00FF nicht greift.
