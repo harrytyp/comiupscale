@@ -1,0 +1,37 @@
+{
+  "issue": 32,
+  "title": "Schwert im Schwierigkeitsbildschirm (Raum 87): mit aktuellem Cursorpfad HD oder noch 8-Bit?",
+  "room": 87,
+  "stand": "fix/lane-a32v von origin/main de6f0266 (2026-12-09); Binary ueber build-lane.sh gebaut (rc=0), Sichtpaar mit sicht.sh 32d 87 (rc=124 nach der Dump-Sammlung, h=200 r=200, Paar h00000/r00000, Korrelation 0.969). Keine Code-, Asset- oder hd/-Aenderung.",
+  "findings": [
+    "Das Schwert ist Objekt 1366 (easyhard-choice-object) in Raum 87 mit den Zustaenden 0/1 (hd/object_map.json:11320-11346); im Lauf ist es aber ein RAUMobjekt mit fl=0, state=0 an pos=(112,88) sz=(360x64) und wird bei state=0 vom 8-Bit-Engine als unsichtbar uebersprungen.",
+    "Der neue Cursorzweig cursor.cpp:834-838 wird fuer das Schwert nie erreicht: in keinem Cursortrace des Laufs tritt img=1366 auf (nur img=105 und img=257); im archivierten Raum-87-Lauf vom 07.12. ebenso (nur img=105/257/108, obj=1366 dort ausschliesslich als ROOM OBJ fl=0 state=0). Der Zweig hat also mit dem sichtbaren Schwert nichts zu tun.",
+    "Das sichtbare Schwert steckt bereits im HD-Hintergrund hd/backgrounds/0087_easyhard.png: der Crop (32,1248) 1440x256 stimmt mit hd/objects/0087_easyhard-choice-object_0001.png mit mittlerer RGB-Differenz 0.719 ueberein; im hd.png (2x) liegt dieselbe Flaeche bei (16,624) 720x128 und traegt 4,5-mal so viele Kanten (Schwelle 32: 0.0166 gegen 0.0036) wie die 8-Bit-Referenz.",
+    "Damit ist das Schwert im aktuellen Build HD, aber ueber den Hintergrund, nicht ueber cursor.cpp; die alte Annahme 'Schwert ist ein Cursor-/Verb-Element' trifft fuer diesen Stand nicht zu.",
+    "Offen: ob der vom Melder gesehene 8-Bit-Eindruck die andere (state-0-)Schwertposition betrifft, laesst sich ohne dessen Mausposition/Screenshot-Zustand nicht entscheiden."
+  ],
+  "paare": [
+    {
+      "caption": "Raum 87 (Schwierigkeitsbildschirm), Paar h00000/r00000 aus einem Lauf: HD-Komposit gegen 8-Bit-Referenz",
+      "8bit": "8bit.png",
+      "hd": "hd.png",
+      "diff": "diff.png"
+    }
+  ],
+  "bilder": [
+    {
+      "datei": "schwert_hd_vs_8bit.png",
+      "caption": "Schwertrechteck in doppelter Groesse: links HD-Komposit, rechts 8-Bit-Referenz (HD hat 4,5x mehr Kanten bei Schwelle 32)"
+    }
+  ],
+  "questions": [
+    {
+      "text": "Im aktuellen Build de6f0266 ist das sichtbare Schwert in Raum 87 HD (steckt im HD-Hintergrund), der Cursorzweig wird dafuer nicht aufgerufen. Wie soll ich weitermachen?",
+      "options": [
+        "a) Issue schliessen: das Schwert ist im aktuellen Build bereits HD, die alte Cursor-Annahme war falsch.",
+        "b) Offen halten und im eigenen Build einen Screenshot mit sichtbarer Mausposition nachliefern, falls dort eine andere Schwertposition 8-Bit erscheint.",
+        "c) Gezielt die zweite (state-0-)Schwertposition untersuchen, statt den sichtbaren Hintergrund-Crop zu bewerten."
+      ]
+    }
+  ]
+}

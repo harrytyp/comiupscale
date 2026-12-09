@@ -1,0 +1,47 @@
+basis=h00000.ppm/r00000.ppm
+korrelation=0.969
+abweichung_pixel=187753
+
+== Statischer Befund (Quelltext) ==
+Schwertobjekt: hd/object_map.json:11320-11346 Eintrag "1366" name=easyhard-choice-object,
+Raum 87, states [0,1], Dateien hd/objects/0087_easyhard-choice-object_0000.png/_0001.png.
+cursor.cpp:834-838 akzeptiert ein Objekt als HD-Cursor nur, wenn setCursorFromImg(img,room,idx)
+mit hasObject(img,hdRoom,0|1) aufgerufen wird; hdRoom ist room oder getObjectRoom(img)
+(object.cpp:337-340, _objectRoomTable[obj]).
+Im gesamten Sichtlauf wird setCursorFromImg fuer das Schwert aber nie aufgerufen:
+der Cursortrace kennt nur CURSOR_SET img=105 und img=257, kein img=1366; im archivierten
+Raum-87-Lauf vom 07.12. ebenso (nur img=105/257/108, obj=1366 erscheint dort ausschliesslich
+als ROOM OBJ mit fl=0 state=0). Der Trace-Lauf selbst wurde nicht aufbewahrt, deshalb stehen
+hier keine Zaehlungen. Der neue Cursorzweig greift daher fuer das Schwert nicht.
+Grund: 1366 ist ein RAUMobjekt, kein Cursor:
+hd_state.log F=0 "ROOM OBJ: oi=9 obj=1366 fl=0 state=0 pos=(112,88) sz=(360x64)
+name=easyhard-choice-object"; state=0 heisst im 8-Bit-Engine unsichtbar, deshalb wird 1366
+in step2.5 gar nicht erst gezeichnet (weder HD noch 8-Bit).
+
+== Sichtbar ist das Schwert als Teil des HD-Hintergrunds ==
+Das sichtbare Schwert steckt bereits in hd/backgrounds/0087_easyhard.png:
+Crop (x=32,y=1248,w=1440,h=256) gegen hd/objects/0087_easyhard-choice-object_0001.png,
+mittlere absolute RGB-Differenz = 0.719 (Skala 0..255).
+Im hd.png (Komposit, 2x-Downscale) liegt dieselbe Flaeche bei (x=16,y=624,w=720,h=128):
+gegen das auf 720x128 skalierte Asset 0001 mittlere absolute RGB-Differenz = 0.996.
+Die 8-Bit-Referenz an derselben Stelle (8bit.png) hat gegen das Asset eine mittlere
+absolute RGB-Summen-Differenz von 12.003 und 90.45 % deckende Pixel (Summe <= 25).
+
+== Kanten/Schaerfe im Schwertrechteck (SD 8,312 360x64 -> hd.png 16,624 720x128) ==
+Nachbarabstand-Schwelle t: Kantenanteil (|dH|+|dV|)/2
+  t=16 : hd=0.0442  8bit=0.0307  (Faktor 1.44)
+  t=32 : hd=0.0166  8bit=0.0036  (Faktor 4.54)
+  t=64 : hd=0.0015  8bit=0.0000
+  t=128: hd=0.0000  8bit=0.0000  (in dieser ruhigen Flaeche gibt es keine so harten Kanten)
+Korrelation hd/8bit im Rechteck = 0.973.
+Das HD-Bild traegt also die 4,5-fache Kantendichte (t=32) des 8-Bit-Bildes und stimmt
+pixelgenau mit dem HD-Asset ueberein: das Schwert ist HD.
+
+== Fazit ==
+Ja, das Schwert im Schwierigkeitsbildschirm (Raum 87) wird mit origin/main de6f0266 als
+HD-Kunst gezeichnet, aber nicht ueber den Cursorzweig cursor.cpp:834, sondern weil die
+Schwertkunst (state-1-Asset 0001) bereits im HD-Hintergrund 0087_easyhard.png liegt.
+Der Cursorzweig wird fuer 1366 nie aufgerufen; als Raumobjekt ist 1366 bei state=0 unsichtbar.
+Ob der vom Melder gesehene 8-Bit-Eindruck die andere (state-0-)Schwertposition betrifft,
+laesst sich mit diesem Stand nicht entscheiden: dafuer muesste der Melder die Mausposition
+zum Screenshot nachliefern.
