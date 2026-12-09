@@ -1,0 +1,15 @@
+# Belege Issue 63d, Lauf run63d/act (Auszug aus hd_state.log)
+
+F=243 ROOM CHANGE: entering room 72, 200 objects:
+F=243 ACTORS i=4 num=80 costume=0365 room=72 number=4 visible=1 dup=0
+F=243 DRAW kostuem actor=4 costume=0365 cel=5 hd=(1008,972) 8bit=(252,243) blit=576x624 sort=380
+F=255 DRAW kostuem actor=4 costume=0365 cel=0 hd=(1008,972) 8bit=(252,243) blit=576x624 sort=380
+F=256 DRAW kostuem actor=4 costume=0365 cel=0 hd=(1008,972) 8bit=(252,243) blit=576x624 sort=380
+F=283 ROOM CHANGE: entering room 30, 200 objects:
+F=243 JEV INV: count=1 objs=707
+F=344 JEV OBJSTATE: obj=707 name=voodoo-pin-object pos=(392,328) sz=(16x40) where=0 untouch=1
+
+# Aufnahme-/Frame-Zuordnung (dumps/frames.txt, Auszug)
+00081 frame=244 arm=0 t=1220
+00085 frame=256 arm=0 t=1280
+00093 frame=280 arm=0 t=1400

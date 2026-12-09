@@ -110,11 +110,79 @@ Lane: `/opt/data/worktrees/comi-c`, Branch `fix/lane-c63d`, Basis `origin/main`.
 Ziel: den Pin in Raum 30 tatsaechlich aufnehmen, die Folgeszene mit Mort ausloesen
 und ein Frame-Paar (HD-Komposit + 8-Bit-Referenz) desselben Frames sichern. Kein Codefix.
 
-Vorgehen (Geruest, Zahlen folgen nach der Messung):
-- Ego per `walk`/`gotoact` in Reichweite des Pins bringen, dann Verb aus dem
-  Objekt-Skript (via `entry`/`traceops`/`scriptdump`) feuern.
-- Zustand mit `save`/`load` reproduzierbar halten, Saves unter
-  `reports/konform/issue63/saves/` kopieren.
-- Bei laufender Szene `dump` pro Frame, `HD_DUMP_REF=1` fuer die 8-Bit-Seite.
+Vorgehen und Reproduktion (Branch `fix/lane-c63d`, Basis `origin/main` `8ad03c3b`):
 
-Ergebnis: _offen_ (wird nach der Messung ersetzt).
+- Raum 30 per `--boot-param=30`, FIFO wie im Briefing. `run63d/run_entry.sh` fragt
+  `entry 707 v` fuer v=1..160 ab. Liefert einen Objekt-Einstieg fuer die Verben
+  **5 -> 369, 6 -> 179, 7 -> 335, 8 -> 278, 47 -> 587, 49 -> 352, 91 -> 137**
+  (alle anderen 0, `where=1`).
+- `run63d/run_act.sh` schickt der Reihe nach `act 5 707` bis `act 8 707`. **`act 7 707`
+  nimmt den Pin auf**: Logzeile `F=243 JEV INV: count=1 objs=707`; der naechste
+  `JEV OBJSTATE: obj=707` (F=344) meldet `where=0 untouch=1`. Damit ist Verb 7 das
+  Aufnehmen; die frueheren `useobj`-Versuche scheiterten nur, weil sie das Laufen
+  zum Objekt ueberspringen.
+- Die Folgeszene startet direkt danach: `F=243 ROOM CHANGE: entering room 72`,
+  `F=243 ACTORS i=4 ... costume=0365 room=72 ... visible=1`,
+  `F=243 DRAW kostuem actor=4 costume=0365 cel=5 hd=(1008,972) 8bit=(252,243) blit=576x624 sort=380`.
+  Mort bleibt bis `F=282` sichtbar (Cels u. a. 5,3,11,0,1,6,7,2,4), bei
+  `F=283 ROOM CHANGE: entering room 30` endet die Szene. Kein Save/load noetig.
+
+## Frame-Paar (Szene, nicht Raum-72-Ersatz)
+
+`HD_DUMP_SEQ` schreibt hoechstens 200 Bilder, jedes dritte Composit. Die Szene
+F=243..282 liegt daher in den Aufnahmen `h00081`..`h00093` (`frames.txt`:
+`00081 frame=244`, `00085 frame=256`, `00093 frame=280`). Gewaehlt wurde
+**F=256, Mort-Cel 0** (dieselbe Cel wie die Pack-Analyse):
+
+```
+reports/konform/issue63/run63d/scene/h_scene_f256.ppm   HD-Komposit 1280x960
+reports/konform/issue63/run63d/scene/r_scene_f256.ppm   8-Bit-Referenz 640x480
+```
+
+Messbefehl (eigenes Skript, liest nur die beiden PPMs):
+
+```
+/opt/data/local/comi-hd-repo/venv/bin/python reports/konform/issue63/run63d/measure_scene.py
+HD  (1280x960): box=288x312@504,486 weiss=7105 px (7.91% der Box) groesste=7104 bbox=(54,138) 114x99
+8bit(640x480): box=144x156@252,243 weiss=0 px (0.00% der Box) groesste=0 bbox=(0,0) 0x0
+```
+
+Reiner Weiss-Begriff: alle drei Kanaele >= 250, gezaehlt in der Mort-Box
+(`hd=(1008,972)/2`, `blit=576x624` -> 288x312 im h-PPM; 8 Bit entsprechend 144x156).
+Im HD-Bild sitzt ein zusammenhaengender **weisser Block 114x99 px** im Oberkoerper,
+in der 8-Bit-Referenz desselben Frames ist **kein** reiner Weiss-Pixel vorhanden.
+Bild: `reports/konform/issue63/BILD_63d_mort_weissblock.png` (HD links, 8 Bit x2 rechts,
+roter Rahmen = Weissblock).
+
+## Ursache: Weissblock steckt in der HD-Textur
+
+Pack-Analyse der 12 PNGs zu AKOS 0365 (nur lesend,
+`/opt/data/local/comi-hd-repo/venv/bin/python reports/konform/issue63/analyze_63c.py`):
+
+```
+AKOS_0365: 12 Frames, jeder Frame weiss ~28800 px,
+           groesste zusammenhaengende Flaeche ~28740 px, bbox=(108,274) 228x201, fill=0.627
+AKOS_0363: 104 Frames, weiss=0
+```
+
+Der Weissblock ist in **allen 12** AKOS-0365-Frames identisch gebacken
+(228x201 in der 576x624-Textur, /2 = 114x100.5). Das deckt sich exakt mit der
+114x99-Bbox im gerenderten HD-Bild. AKOS 0363 (Mort in Raum 72) hat keinen
+reinen Weiss-Pixel. Der Zeichenweg ist damit als Ursache ausgeschlossen: der
+Fehler kommt aus dem HD-Kostuem-Pack, nicht aus Maske/Alpha/Reihenfolge.
+
+## Urteil 63d
+
+Ursache belegt: Mort erscheint in der Nach-Pin-Szene (Raum 72, AKOS 0365) mit einem
+flachen reinweissen Rechteck im Oberkoerper. Das Rechteck ist in der HD-Textur
+AKOS_0365 aller 12 Frames enthalten; die 8-Bit-Referenz desselben Frames zeigt es
+nicht. Kein Code geaendert.
+
+## Grenzen 63d
+
+- Gemessen ist ein Frame-Paar (F=256, Cel 0); die uebrigen Szenen-Cels wurden nur
+  ueber das Log (Cels 0..11) und die Textur (alle 12 Frames mit Weissblock) belegt.
+- Der Weissbegriff ist hart (alle Kanaele >= 250); weiche Grau-/Alpha-Kanten zaehlen
+  nicht mit. Die Bbox-Vergleichbarkeit Textur/Render ist davon unabhaengig.
+- Die Szene wurde mit `act 7 707` per Harness ausgeloest, nicht ueber einen Save;
+  ein Save war fuer die Messung nicht noetig.
