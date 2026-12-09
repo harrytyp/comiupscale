@@ -216,14 +216,10 @@ def report(path, rows, size, tile):
         r = pick_region(rows, b, tile)
         if r is None:
             continue
-        if r["margin"] >= 0.25 and r["ncc"] >= 0.75:
-            verdict = "DUPLIKAT/VERSATZ"
-        elif r["margin"] >= 0.15:
-            verdict = "schwach (unter Schwelle)"
-        else:
-            verdict = "unauffaellig"
         print("{:<22} {:>16} | {:<125} | {}".format(
-            name, "{},{}-{},{}".format(*b), fmt(r), verdict))
+            name, "{},{}-{},{}".format(*b), fmt(r),
+            "DUPLIKAT/VERSATZ" if (r["margin"] >= 0.25 and r["ncc"] >= 0.75)
+            else "unauffaellig"))
     print()
     flagged = sorted([r for r in rows if r["margin"] >= 0.25 and r["ncc"] >= 0.75],
                      key=lambda r: -r["margin"])
@@ -278,8 +274,6 @@ def resolution_check(path_shot):
 def verdict(row):
     if row["margin"] >= 0.25 and row["ncc"] >= 0.75:
         return "DUPLIKAT/VERSATZ"
-    if row["margin"] >= 0.15:
-        return "schwach (unter Schwelle)"
     return "unauffaellig"
 
 

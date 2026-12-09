@@ -46,17 +46,17 @@ KERNZAHLEN (gleiche Regionen, Screenshot / Ruhe-HD / Ruhe-8bit)
 ---------------------------------------------------------------
 Region              Bild   Block  dx/dy     eqH/eqV   NCC/Rausch-P95   MAD/MAD-Rausch   Bewertung
 alligator/guybrush  shot     2px   +15/+3    0,14/0,08  0,864/0,466      23,5/38,8       Duplikat/Versatz
-alligator/guybrush  hd       2px   -18/+4    0,24/0,13  0,715/0,130      17,3/37,7       schwach
+alligator/guybrush  hd       2px   -18/+4    0,24/0,13  0,715/0,130      17,3/37,7       unauffaellig
 alligator/guybrush  8bit     2px   -15/+3    0,12/0,07  0,774/0,145      15,6/36,9       Duplikat/Versatz
 zunge               shot     2px   -14/-15   0,14/0,15  0,489/0,247      40,7/50,9       unauffaellig
 zunge               hd       2px   +15/-1    0,16/0,16  0,532/0,305      23,5/38,4       unauffaellig
 zunge               8bit     2px   +15/-2    0,07/0,07  0,584/0,329      22,5/37,1       unauffaellig
-wand-textur         shot     2px   -2/+15    0,11/0,17  0,600/0,381      22,0/35,1       Szene-Textur
-wand-textur         hd       2px   +10/-16   0,09/0,10  0,637/0,443      23,3/37,3       Szene-Textur
-wand-textur         8bit     2px   +14/-24   0,09/0,11  0,700/0,490      22,6/35,6       Szene-Textur
+wand-textur         shot     2px   -2/+15    0,11/0,17  0,600/0,381      22,0/35,1       unauffaellig
+wand-textur         hd       2px   +10/-16   0,09/0,10  0,637/0,443      23,3/37,3       unauffaellig
+wand-textur         8bit     2px   +14/-24   0,09/0,11  0,700/0,490      22,6/35,6       unauffaellig
 cursor (bekannt)    shot     2px   -37/+49   0,14/0,14  0,266/0,159      22,5/23,3       unauffaellig
-cursor (bekannt)    hd       2px   -64/+38   0,18/0,19  0,532/0,291      22,9/27,9       schwach
-cursor (bekannt)    8bit     2px   -37/+47   0,08/0,08  0,324/0,170      21,9/23,7       schwach
+cursor (bekannt)    hd       2px   -64/+38   0,18/0,19  0,532/0,291      22,9/27,9       unauffaellig
+cursor (bekannt)    8bit     2px   -37/+47   0,08/0,08  0,324/0,170      21,9/23,7       unauffaellig
 
 Aufloesungsvergleich Screenshot vs. ausgerichtete Referenz (MAD, kleiner=aehnlicher):
 - alligator/guybrush: HD 90,52 / 8bit 92,98  -> HD (Unterschied = Zug selbst)
@@ -70,7 +70,8 @@ EINORDNUNG / GRENZEN
 --------------------
 - Die starken Peaks (ca. 16 px) sind identisch im Ruhepaar vorhanden; sie sind
   die wiederkehrende Wand-/Plankenstruktur der Voodoo-Huette und kein Beleg
-  fuer ein Duplikat durch das Ziehen.
+  fuer ein Duplikat durch das Ziehen; wand-textur ist deshalb als
+  unauffaellig gefuehrt.
 - Der Bereich mit den groessten Referenzabweichungen (Screenshot vs. Ruhe-HD)
   ist das erwartete Spielgeschehen nach dem Zug (Alligator/Guybrush,
   Screenshot 413,183-728,709); ein zusaetzlicher Blockgroessen- oder
