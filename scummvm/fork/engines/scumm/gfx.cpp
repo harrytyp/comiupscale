@@ -4271,6 +4271,42 @@ int step2_fgPixels = 0;
 				schattenKopie.copyFrom(*hdCostumeSurfPtr);
 			const Graphics::Surface &hdCostumeSurf = hdCostumeOwn ? hdCostumeScratch
 				: (istSchatten ? schattenKopie : *hdCostumeSurfPtr);
+			// #41x: Alpha an einer Koerperstelle der geladenen HD-Flaeche. Ab der Mitte
+			// nach aussen die erste Zeile mit einem gedeckten Punkt nehmen, dort den
+			// mittleren gedeckten Punkt. Nur mit HD_TRACE_DRAW, damit der Normallauf
+			// unberuehrt bleibt.
+			const bool hdTraceDraw41x = getenv("HD_TRACE_DRAW") != nullptr;
+			auto sampleHdAlpha = [&](const Graphics::Surface &s, int &bx, int &by) -> int {
+				const int y0 = s.h / 2;
+				for (int r = 0; r < s.h; r++) {
+					const int py = (r & 1) ? y0 + (r + 1) / 2 : y0 - r / 2;
+					if (py < 0 || py >= s.h)
+						continue;
+					int xa = 0, xb = s.w - 1;
+					if (rowFirst && rowLast && py < spanRows && rowFirst[py] <= rowLast[py]) {
+						xa = rowFirst[py];
+						xb = rowLast[py];
+					}
+					const uint32 *row = (const uint32 *)s.getBasePtr(0, py);
+					const int mid = (xa + xb) / 2;
+					for (int o = 0; o <= xb - xa; o++) {
+						const int qx = mid + ((o & 1) ? (o + 1) / 2 : -(o / 2));
+						if (qx < xa || qx > xb)
+							continue;
+						const int av = (row[qx] >> 24) & 0xFF;
+						if (av > 0) {
+							bx = qx;
+							by = py;
+							return av;
+						}
+					}
+				}
+				bx = by = -1;
+				return 0;
+			};
+			int hdTraceBodyX = -1, hdTraceBodyY = -1, hdTraceAlphaOrig = -1;
+			if (hdTraceDraw41x && hdCostumeSurf.w > 0 && hdCostumeSurf.h > 0)
+				hdTraceAlphaOrig = sampleHdAlpha(hdCostumeSurf, hdTraceBodyX, hdTraceBodyY);
 			uint32 hdShT0 = g_system->getMillis();
 			if (istSchatten) {
 				// Abdunkeln: RGB auf knapp die Haelfte, Deckkraft auf 150/255. Damit wirkt die
@@ -4302,6 +4338,23 @@ int step2_fgPixels = 0;
 					         hdShSum / hdShN, hdShN);
 					hdShSum = 0; hdShN = 0;
 				}
+			}
+
+			if (hdTraceDraw41x) {
+				int hdTraceAlphaBody = hdTraceAlphaOrig;
+				if (hdTraceBodyX >= 0 && hdTraceBodyY >= 0 && hdTraceBodyY < hdCostumeSurf.h &&
+				    hdTraceBodyX < hdCostumeSurf.w) {
+					const uint32 *row = (const uint32 *)hdCostumeSurf.getBasePtr(0, hdTraceBodyY);
+					hdTraceAlphaBody = (row[hdTraceBodyX] >> 24) & 0xFF;
+				}
+				const char *hdTraceBranch = istSchatten ? "schatten"
+					: (hdTraceAlphaBody == 255 ? "normal"
+					: (hdTraceAlphaBody > 0 ? "alpha" : "alpha0"));
+				hdPrintf("TRACE41 actor=%d number=%d akos=%04d cel=%d shadowMode=%d sichtbar=%d layer=%d "
+				         "alphaBody=%d alphaOrig=%d body=(%d,%d) surf=%dx%d branch=%s",
+				         ai, (int)a->_number, (int)a->_costume, cel, (int)a->_shadowMode,
+				         (int)(a->_visible ? 1 : 0), (int)a->_layer, hdTraceAlphaBody, hdTraceAlphaOrig,
+				         hdTraceBodyX, hdTraceBodyY, (int)hdCostumeSurf.w, (int)hdCostumeSurf.h, hdTraceBranch);
 			}
 
 			// Validate surface
