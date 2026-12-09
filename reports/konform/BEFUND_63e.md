@@ -153,3 +153,17 @@ Farben der uebrigen Cels sind daher angenaehert.
   ist deshalb bei F=244 (beide cel 0) gefuehrt.
 - Produktionspack und `costumes_backup*` sind unveraendert; der Kandidat liegt
   ausschliesslich unter `hd_candidate63/` und `reports/konform/issue63/run63e/`.
+
+## Korrektur (Orchestrator, 09.12.)
+
+Die Spalte "Block nachher" zaehlt nur Weiss-Pixel innerhalb der ersetzten
+Region; sie ist damit per Konstruktion 0 und kein zweiter Messwert. Eigene
+Nachzaehlung der Kandidatenframes (Weiss = alle Kanaele >= 250 und Alpha > 0):
+im ganzen Frame bleiben 60-85 Weiss-Pixel, und alle liegen innerhalb der
+Block-Boundingbox von 228x230 bzw. 228x225. Die groesste zusammenhaengende
+Weissflaeche misst 5-22 px (4er-Zusammenhang), nicht 0. Die Aussage "Block
+selbst 0 Weiss-Pixel" gilt also nur fuer die ersetzte Maske; im Frame bleiben
+kleine Sprenkel bis 22 px. Die entscheidende Zahl ist davon nicht betroffen:
+im gerenderten Bild (Mort-Box 288x312 @504,486) faellt Weiss von 7105 auf 0
+bzw. von 7104 auf 1 Pixel, weil die Sprenkel beim Herunterskalieren unter die
+Schwelle fallen.
