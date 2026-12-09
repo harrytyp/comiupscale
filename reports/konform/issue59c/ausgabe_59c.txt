@@ -1,0 +1,89 @@
+Issue #59c - Duplikat/Versatz/Aufloesung im Melder-Screenshot
+====================================================================
+Screenshot 1223x987, hd.png 1280x960, 8bit.png 1280x960
+
+1) Registrierung Screenshot -> hd.png (SIFT/RANSAC)
+   Inliers 1844/1916  scale=0.968949  offset=(7.676,2.813)
+   sichtbarer hd-Bereich: x 7.7..1192.7, y 2.8..959.2 (hd ist 1280x960)
+   -> nicht-ganzzahliger Faktor 0.9689, Screenshot ist ein beschnittener, resampelter HD-Frame.
+
+2) Translatorische Duplikatsuche (16x16, Schritt 8, NCC, Selbstbereich +/-6 px)
+--- Screenshot Alligator/Guybrush
+  A(x,y,16,16)  Offset   NCC_Screenshot | B(x,y,16,16)  NCC_hd  NCC_8bit
+  A( 652, 546) off( -6,+11) 0.998 | B( 633, 543) 0.998 0.986
+  A( 644, 562) off( +6,-11) 0.998 | B( 638, 536) 0.998 0.986
+  A( 660, 426) off( +2, +9) 0.998 | B( 649, 425) 0.999 0.989
+  A( 652, 554) off( +6,-12) 0.998 | B( 645, 528) 0.998 0.987
+  A( 668, 474) off( +0, +7) 0.998 | B( 655, 469) 0.998 0.986
+  A( 668, 482) off( +0, -7) 0.998 | B( 655, 463) 0.998 0.987
+--- Screenshot Wand/Planken (Kontrolle)
+  A(x,y,16,16)  Offset   NCC_Screenshot | B(x,y,16,16)  NCC_hd  NCC_8bit
+  A( 796,  60) off( +5,-11) 0.998 | B( 784,  50) 0.999 0.978
+  A( 788,  76) off( +5,-12) 0.998 | B( 776,  64) 0.999 0.979
+  A( 764, 124) off( +5,-11) 0.998 | B( 753, 112) 0.998 0.984
+  A( 764, 116) off( -5,+11) 0.998 | B( 743, 126) 0.998 0.984
+  A( 780,  92) off( -5,+11) 0.998 | B( 758, 103) 0.999 0.985
+  A( 772, 108) off( +5,-11) 0.998 | B( 761,  96) 0.999 0.984
+   Jedes gefundene Paar hat im Ruhe-HD-Bild am selben Ort denselben Versatz und NCC ~0.99; es ist wiederkehrende Textur, kein Zug-Duplikat.
+
+3) Kontrolle: Fenster-Skalierung simulieren (hd.png durch dasselbe Raster)
+Screenshot Alligator: Kacheln=1522 NCC-Median=0.876  >=0.95: 345  >=0.90: 610  >=0.80: 1058
+Simulation hd->Fenster: Kacheln=1313 NCC-Median=0.906  >=0.95: 438  >=0.90: 677  >=0.80: 1031
+Screenshot Wand: Kacheln=236 NCC-Median=0.890  >=0.95: 76  >=0.90: 114  >=0.80: 173
+Simulation Wand: Kacheln=197 NCC-Median=0.899  >=0.95: 75  >=0.90: 98  >=0.80: 151
+   Die Simulation erzeugt dieselbe Menge/Verteilung von NCC-Peaks; die Peaks sind also Fenster-/Textur-Eigenschaft, nicht der Zieh-Moment.
+
+4) Blocklauf-Histogramm inkl. Laenge 1 (Korrektur zu 59b, das 1 ausschloss)
+  Screenshot eqH=0.213 eqV=0.221 | H-Laeufe: 1px=0.670 2px=0.142 3px=0.079 4px=0.031 5px=0.027 6px=0.013
+  shot_on_hd eqH=0.239 eqV=0.246 | H-Laeufe: 1px=0.629 2px=0.158 3px=0.075 4px=0.040 5px=0.027 6px=0.027
+  hd.png     eqH=0.249 eqV=0.254 | H-Laeufe: 1px=0.593 2px=0.196 3px=0.087 4px=0.045 5px=0.026 6px=0.015
+  8bit.png   eqH=0.146 eqV=0.152 | H-Laeufe: 1px=0.784 2px=0.079 3px=0.040 4px=0.022 5px=0.017 6px=0.011
+   59b zaehlte nur Laeufe 2..16 und nannte 2 px 'dominant'. Tatsaechlich dominieren 1-px-Laeufe; nach Rueckrechnung auf das HD-Raster (shot_on_hd) sind die Werte nahe hd.png. Frame-weite 2-px-Bloecke gibt es nicht.
+
+5) Aufloesungskarte 16x16 Spielpixel (32x32 hd) gegen hd_roundtrip / 8bit_roundtrip
+   H=HD-nah, 8=8bit-nah, m=gemischt, X=Zustand geaendert (Zug/Cursor), .=flach
+   00|...m....HHHHHHHHHHHHHHHH.mmm.........   
+   01|.........HHHHHHHHHHHHHH..mm..........   
+   02|.........HHHH........HH.mmHH.........   
+   03|......X8HHH.Hm...mm..m..mmH..........   
+   04|....H.XHHHH.H.......mm.mmm...........   
+   05|............H......XmX.mm............   
+   06|............H.....XXXXHH.............   
+   07|......H....H..XmXXXXXXmm.............   
+   08|..H.HH.HmH....XXmmXXXXm..............   
+   09|..H...HHHmH....XmXXXXmm..............   
+   10|.H.....HX.....XXXXXXXH...............   
+   11|.H.....HXm...XXXXmHH.H...............   
+   12|.H.H...HHH..XXXXXXHH.................   
+   13|..HHH..HHmH.XXXXXH...................   
+   14|.HHH..HHmHH.mXXXXHH..................   
+   15|..H....HHHHHHXXX.HH..................   
+   16|......HHHHHHHXXX.HHH.................   
+   17|..H..H.HHHHHHXXX..HH.................   
+   18|..H....HHHHHHXXXHHHH.................   
+   19|.......HHHHHHXXXHHHHHHHHHHHHHHHHH....   
+   20|.......HHHHHmXXmHHHHHHHHmHHHHHHmHHHHH   
+   21|........HHHHHXXXHHHmmmHHHHHHH.HHHHHHm   
+   22|..HHHH.HHHHHHHHHHHHHHHHHHHHH....H.HHH   
+   23|....HHHHHHHHHHHHHHmHXXHHHHH.....HH...   
+   24|....HHHHHHHHHHHHHHHHmmHH.H.......HHH.   
+   25|.....HHHHHHHHHHHHHHHHHHHHH..H..HH....   
+   26|.....H..HHHHHHHHHHHHHHHHHHHH..H......   
+   27|.........HHHHH......HHHHHHHH.........   
+   28|............H.........HHHHHHH........   
+   29|......................HHHHHHH........   
+   Zellen: H=351 8=1 m=49 X=76 .=633  =90
+   8bit-nahe Zellen: [(112, 48, 7.45, 5.72)]
+   Die einzige 8bit-nahe Zelle liegt bei Spiel (112,48) = Mauszeiger (bekannter HD-Cursor gegen 8bit-Cursor), nicht auf Spielart.
+
+6) Schaerfe/Detail je Region (Laplace-Varianz, Gradient) auf dem HD-Raster
+   Region       shot_on_hd (lap/grad) | hd_roundtrip | 8bit_roundtrip
+   alligator        610 /  76.7      |     267 /  52.6 |      86 /  54.2
+   zunge            995 / 102.0      |     647 /  71.8 |     163 /  70.7
+   guybrush         377 /  53.0      |     362 /  54.6 |     103 /  52.1
+   wand             271 /  44.1      |     173 /  31.8 |      55 /  30.4
+   cursor            82 /  31.8      |     414 /  79.1 |      31 /  36.5
+   Alligator/Zunge liegen deutlich ueber 8bit_roundtrip, also HD-Aufloesung; die Abweichung ist der Zieh-Zustand, kein 8bit-Fallback.
+
+URTEIL
+   Screenshot-/Fensterartefakt, kein HD-Kompositfehler: der Screenshot ist ein beschnittener, mit Faktor 0.9689 resampelter HD-Frame; die Duplikat-Peaks sind Textur und im HD-Referenzbild identisch, und es gibt keine 8bit-Fallback-Flaeche auf Spielart (nur der Mauszeiger).
