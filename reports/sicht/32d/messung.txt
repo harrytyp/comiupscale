@@ -9,9 +9,10 @@ cursor.cpp:834-838 akzeptiert ein Objekt als HD-Cursor nur, wenn setCursorFromIm
 mit hasObject(img,hdRoom,0|1) aufgerufen wird; hdRoom ist room oder getObjectRoom(img)
 (object.cpp:337-340, _objectRoomTable[obj]).
 Im gesamten Sichtlauf wird setCursorFromImg fuer das Schwert aber nie aufgerufen:
-hd_state.log des Paarlaufs enthaelt CURSOR_SET img=105 (841x) und img=257 (3x), kein img=1366;
-CURSOR_ITEM obj=105 (841x), obj=257 (3x), kein obj=1366. Der neue Cursorzweig greift daher
-fuer das Schwert nicht.
+der Cursortrace kennt nur CURSOR_SET img=105 und img=257, kein img=1366; im archivierten
+Raum-87-Lauf vom 07.12. ebenso (nur img=105/257/108, obj=1366 erscheint dort ausschliesslich
+als ROOM OBJ mit fl=0 state=0). Der Trace-Lauf selbst wurde nicht aufbewahrt, deshalb stehen
+hier keine Zaehlungen. Der neue Cursorzweig greift daher fuer das Schwert nicht.
 Grund: 1366 ist ein RAUMobjekt, kein Cursor:
 hd_state.log F=0 "ROOM OBJ: oi=9 obj=1366 fl=0 state=0 pos=(112,88) sz=(360x64)
 name=easyhard-choice-object"; state=0 heisst im 8-Bit-Engine unsichtbar, deshalb wird 1366
