@@ -1,6 +1,77 @@
-basis=h00091.ppm/r00091.ppm
-korrelation=0.942
-abweichung_pixel=155374
-brett_deckung_hd=0.0065
-brett_deckung_8bit=0.0066
-hinweis=Inventar in Raum 9 geschlossen (kein RENDER obj=114); Brettflaeche daher nicht offen messbar
+Sichtpaar #37, OFFENES Inventar, gleicher Frame
+================================================
+Basis   : h00003.ppm / r00003.ppm (Frame 00003, Lauf-frame=51, Spielzeit t=95)
+Quelle  : reports/sicht/37/run_b37o/dumps (HD_DUMP_DIV=1, HD_DUMP_FULL=1, HD_DUMP_REF=1)
+Korrelation : 0.954
+Abweichung_Pixel : 727858 (Summen-Differenz > 25 im 2560x1920-Bild)
+Mittlere Differenz : 15.14
+
+Laufbeleg
+---------
+Raum        : 9 (per FIFO "room 9"; Save laedt zuerst Raum 26)
+Save        : Slot 16 (comi.s16 aus reports/konform/issue61/raum9_run/saves,
+              identischer Spielstand wie in #61; Gegenstaende im Inventar)
+FIFO        : "room 9" -> "key i" -> (12 s warten) -> "dump"
+Zustand     : FRAMESTATE inv=1, room=9; Brettobjekt obj=114 aktiv (INVBOARD overlay)
+Frames      : 00000-00002 geschlossen, 00003-00014 offen und untereinander pixelgleich.
+Gewaehlt    : 00003 (erster offener Frame; 00004-00014 sind pixelgleich, mean diff 0.000).
+Build       : origin/main 563c68f2, scummvm/fork/build-x11, Bau ueber build-lane.sh.
+
+Brettflaeche gegen HD-Brett-Textur
+----------------------------------
+Textur  : hd/objects/0003_inventory-bg-object_0000.png, 2560x1888, Position (0,0)
+Deckend (Alpha>=128): 4.136.000 px (85.57 %), durchsichtig: 697.280 px (14.43 %)
+Summen-Abweichung |HD-Frame - Textur| je Pixel (RGB-Summe, 0..765)
+
+Bereich                         mittlere Abw.   Median   Anteil > 40
+Deckende Brettflaeche gesamt         4.82          0.0       2.38 %
+  davon ausserhalb Inventarsymbole   0.24          0.0       0.08 %  <- HD-Brett 1:1
+  davon in den 5 Symbolboxen        53.04          0.0      26.71 %  (Symbole, erwartet)
+Durchsichtiger Brettrand            88.20         68.0      92.18 %  (vgl. Hintergrund unten)
+Gesamte Brettregion (2560x1888)     16.85          0.0      15.34 %
+
+Rand gegen HD-Raumhintergrund hd/backgrounds/bg_0009.png:
+  mittlere Abw. 1.32, Median 0.0, Anteil > 40 = 0.66 %
+  (Rand zeigt also HD-Raum, keine hochskalierte 8-Bit-Kopie.)
+Vergleich Kandidat 1: Brettflaeche gegen hochskaliertes 8-Bit (r00003, LANCZOS):
+  deckend mittlere Abw. 15.64, Median 7.0, > 40 = 8.52 % — deutlich schlechter als
+  die 0.24 der Textur ausserhalb der Symbole.
+
+Wo liegen die Pixel > 40?
+  98.630 deckende Pixel ueber 40 gesamt; 95.717 (97.05 %) in den 5 Inventarsymbol-
+  boxen (Objekte 120/231/118/124/165), 2.913 (2.95 %) im HD-Cursorbereich
+  (mpos 104,56 -> HD 280,124); ausserhalb von Symbolen und Cursor: 0.
+  Keine Abweichung stammt von einem Raumobjekt.
+
+Objektliste hd_state.log (JEV OBJSTATE, offenes Inventar, F=96; Zustand ab F=51 statisch)
+-------------------------------------------------------------------------------------------
+Inventar/Brett (where=4):
+  obj=114 inventory-bg-object       sz=(640x472)  (HD-Textur 2560x1888)
+  obj=115/116 increment/decrement-inventory-arrow
+  obj=105 system-cursor-icon
+  obj=188/189 dialog-decrement/increment-icon
+Inventarsymbole (where=4, INV-BLAST art=inv, HD sz 320x224):
+  obj=120 two-balloons  @ (100,180)
+  obj=231 pirate-literature @ (190,180)
+  obj=118 skeleton-arm  @ (280,180)
+  obj=124 nickel-bag    @ (370,180)
+  obj=165 voodoo-pin    @ (460,180)
+Raum 9 (where=1, liegen UNTER dem deckenden Brett):
+  obj=275 cannon-treasure-door (432,112, 136x232), obj=284 cannon-door-keyhole,
+  obj=286/287/288/289/276/277/278/282 unnamed, obj=280 hook-object where=-1,
+  obj=279 ramrod-object where=-1
+Nach dem Brett-Overlay (F=51) zeichnet der Renderer nur INV-BLAST der fuenf
+Inventarsymbole und CURSOR_HD obj=105. Kein Raumobjekt wird ueber das Brett gelegt.
+
+Entscheidung der beiden Kandidaten
+----------------------------------
+Kandidat 1 (8-Bit-Overlay hochskaliert) nicht belegt: die deckende Brettflaeche
+  ausserhalb der Symbole stimmt mit 0.24 mittlerer Abweichung / Median 0 exakt mit
+  der HD-Textur ueberein; das hochskalierte 8-Bit-Bild liegt bei 15.64. Der
+  durchsichtige Rand zeigt mit 1.32 HD-Raumhintergrund (bg_0009), nicht 8-Bit.
+Kandidat 2 (HD-Raumobjekt ueber dem Overlay) nicht belegt: kein Raumobjekt wird
+  nach dem Overlay gezeichnet; alle Pixel ueber 40 liegen in den Inventarsymbolen
+  oder am HD-Cursor.
+Der gemeldete Glitch ist in diesem Frame also weder auf Kandidat 1 noch auf
+Kandidat 2 zurueckzufuehren. Die sichtbaren Unterschiede gegen die Brett-Textur
+sind die regulaer gezeichneten HD-Inventarsymbole und der Cursor.
