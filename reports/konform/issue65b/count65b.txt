@@ -1,0 +1,5 @@
+8bit      panel=354633 bbox=(88, 1279, 728, 1503) blue=17355 bbox=(416, 763, 812, 947)
+HD alt    panel=254713 bbox=(88, 1279, 728, 1503) blue=5540 bbox=(416, 479, 812, 958)  (reports/sicht/65/hd.png, ohne Fix)
+HD neu    panel=674860 bbox=(84, 1279, 728, 1503) blue=48697 bbox=(416, 763, 812, 1219)  (mit Fix 6dda1b39)
+Diff>30 HD alt gegen 8bit: 666622 px bbox x0-2559 y0-1887, x>=1280: 377256
+Diff>30 HD neu gegen 8bit: 453198 px bbox x16-1275 y549-1547, x>=1280: 0
