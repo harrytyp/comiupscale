@@ -1,0 +1,41 @@
+{
+  "issue": 51,
+  "title": "Weisser Nebelschleier in Raum 13 noch im Bild?",
+  "room": 13,
+  "stand": "2026-12-10, origin/main 69a7dca5, Build ueber build-lane.sh rc=0 (keine Ausgabe, Binary aktuell), Produktionspack hd/ unveraendert (git status hd leer). Sichtpaar aus einem Lauf (sicht.sh 51s 13, Basis h00018.ppm/r00018.ppm, Korrelation 0,989), Messung in reports/sicht/51s/messung.py mit Ausgabe messung.txt.",
+  "findings": [
+    "Am selben Fenster (608,455)-(736,591) wie im Bericht vom 05.12. liegt der weisse Schleier im heutigen HD-Bild nicht mehr vor: RGB-Mittel (dort als Luma berichtet) HD 84,54 gegen 8-Bit 84,66 (Differenz -0,13), Luma 601 HD 93,83 gegen 94,91; das Altpaar reports/sicht/51/ ergibt in derselben Rechnung 111,37 gegen 85,36 (Differenz +26,01, publiziert 111,4 gegen 85,4).",
+    "Der Anteil neutraler heller Pixel (R,G,B alle > 200) im Fenster betraegt heute HD 0,011 % gegen 8-Bit 0,276 %, waehrend das Altpaar mit gleicher Definition nachgerechnet 2,683 % gegen 0,276 % ergibt (publiziert waren 9,0 % gegen 3,0 % mit anderer Schwelle).",
+    "Der groesste zusammenhaengende Cluster neutraler heller Pixel im ganzen HD-Bild hat 10667 Pixel (BBox (861,151)-(1279,241), RGB-Mittel HD 229,79 gegen 8-Bit 229,10, Abweichung +0,69); das ist die helle Szenerie oben rechts, die in beiden Bildern steht, im Nebel-Fenster selbst sind es nur 2 Pixel.",
+    "Ueber alle 179 Frames desselben Laufs (scan_window.csv) ist die Fenster-Differenz nie positiv (Maximum -0,13 bei Frame 2); der Frame mit groesstem mittlerem Betrag der HD/8-Bit-Differenz im Fenster ist Frame 8 (4,62; Fenster-RGB-Mittel HD 86,56 gegen 8-Bit 87,19, neutrale helle Pixel 0,006 % gegen 0,276 %) und liegt als nebel.png bei.",
+    "Grenze: Die Roh-Dumps liegen nur als Scan-Aufzeichnung scan_window.csv und als nebel_*.png vor, weil das geteilte SEQ-Verzeichnis durch parallele Laeufe ersetzt wird (messung.py prueft das Basis-Dump gegen das Paar und faellt sonst auf die Aufzeichnung zurueck); zum zeitlichen Flimmern, das Sie am 10.12. gemeldet haben, macht ein Einzelpaar keine Aussage, gemessen ist nur der weisse Schleier."
+  ],
+  "bilder": [
+    {
+      "datei": "hd.png",
+      "caption": "HD-Bild Raum 13 aus dem heutigen Lauf (h00018.ppm), unverändert aus sicht.sh."
+    },
+    {
+      "datei": "8bit.png",
+      "caption": "8-Bit-Bild desselben Frames (r00018.ppm), auf HD-Groesse skaliert."
+    },
+    {
+      "datei": "diff.png",
+      "caption": "Differenz HD gegen 8-Bit aus sicht.sh (rot = groessere Abweichung)."
+    },
+    {
+      "datei": "nebel.png",
+      "caption": "Staerkster Vergleichsframe desselben Laufs, Frame 8 (h00008.ppm/r00008.ppm, groesster mittlerer Betrag der HD/8-Bit-Differenz im Fenster 4,62): links HD, rechts 8-Bit, Messfenster (608,455)-(736,591) rot. Dort HD-RGB-Mittel 86,56 gegen 8-Bit 87,19."
+    }
+  ],
+  "questions": [
+    {
+      "text": "Sehen Sie in Ihrem Build mit dem heutigen Pack in Raum 13 (Plunder-Island-Karte, Sumpf-Fleck im roten Fenster in nebel.png) noch einen weissen Schleier ueber dem Sumpf, oder ist nur noch das von Ihnen gemeldete Flimmern sichtbar?",
+      "options": [
+        "a) Schleier weg: Im Sumpf-Fleck ist kein weisser Schleier mehr zu sehen (allenfalls bleibt das Flimmern), weiter mit dem Flimmern als eigenem Punkt.",
+        "b) Schleier weiterhin sichtbar: Bitte Stelle (Frame/Zeit) und einen Screenshot aus Ihrem Build nennen, dann wird genau diese Stelle nachgemessen.",
+        "c) Weder Schleier noch Flimmern sichtbar: Fuer Raum 13 ist der Punkt aus Ihrer Sicht erledigt."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+basis=h00018.ppm/r00018.ppm
+korrelation=0.989
+messstelle=Fenster (608,455)-(736,591) wie Bericht 05.12., Bilder 1280x960
+fenster_rgbmittel_hd=84.54 fenster_rgbmittel_8bit=84.66 diff=-0.13 (RGB-Mittel = 'Luma' des 05.12.-Berichts)
+fenster_luma601_hd=93.83 fenster_luma601_8bit=94.91 diff=-1.07
+fenster_neutral_hell_hd=0.011% fenster_neutral_hell_8bit=0.276% (R,G,B alle >200)
+fenster_meanrgb_hd=63.8/112.3/77.5 8bit=63.9/114.5/75.7
+groesster_cluster_ganzes_hd_bild: 10667 Pixel, bbox=(861, 151, 1279, 241), RGB-Mittel HD=229.79 8bit=229.10 Abweichung=+0.69
+groesster_cluster_im_fenster: 2 Pixel, bbox=(608, 549, 609, 549), RGB-Mittel HD=222.17 8bit=207.33 Abweichung=+14.83
+altpaar_51_fenster_rgbmittel_hd=111.37 8bit=85.36 diff=+26.01
+altpaar_51_fenster_neutral_hell_hd=2.683% 8bit=0.276% (gleiche Definition >200 nachgerechnet)
+scan_frames=179 quelle=scan_window.csv (Scan-Aufzeichnung dieses Laufs; SEQ-Dumps fehlen oder gehoeren zu anderem Lauf)
+scan_max_fenster_diff=-0.13 bei Frame 2 (kein Frame positiv, wenn max negativ)
+scan_max_meanabsdiff=4.62 bei Frame 8 diff=-0.63 neut_hd=0.006% neut_8bit=0.276%
+nebel_frame=8 (h00008.ppm/r00008.ppm, groesster meanabs im Fenster)
+nebel_fenster_rgbmittel_hd=86.56 8bit=87.19 diff=-0.63
+nebel_fenster_neutral_hell_hd=0.006% 8bit=0.276%
+nebel_groesster_cluster_ganzes_hd_bild: 10667 Pixel, bbox=(861, 151, 1279, 241), RGB-Mittel HD=229.79 8bit=229.10 Abweichung=+0.69
+nebel_groesster_cluster_im_fenster: 1 Pixel, bbox=(608, 549, 608, 549), RGB-Mittel HD=221.67 8bit=210.00 Abweichung=+11.67
