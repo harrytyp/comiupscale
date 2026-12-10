@@ -19,6 +19,8 @@
  *
  */
 
+// Issue #65f: HD_GUI_OVER_HD env check in showMainMenu (common/forbidden.h).
+#define FORBIDDEN_SYMBOL_EXCEPTION_getenv
 #include "scumm/scumm.h"
 #include "scumm/scumm_v2.h"
 #include "scumm/scumm_v4.h"
@@ -2505,6 +2507,12 @@ void ScummEngine::showMainMenu() {
 	}
 
 	_menuPage = GUI_PAGE_MAIN;
+	// Issue #65f: With HD_GUI_OVER_HD=1 the flag must stand before the first
+	// menu draw (drawMainMenuControls -> drawDirtyScreenParts), otherwise
+	// that first composite frame cannot know the menu is open (see #65d).
+	// The existing assignment below (_mainMenuIsActive = true) stays.
+	if (::getenv("HD_GUI_OVER_HD"))
+		_mainMenuIsActive = true;
 	setUpMainMenuControls();
 	drawMainMenuControls();
 

@@ -596,7 +596,12 @@ void ScummEngine::drawDirtyScreenParts() {
 	// Issue #65: While the original main menu or the CoMI quit prompt is open, the
 	// 8-bit frame already holds the GUI on top of the scene. Compositing HD here
 	// would paint HD objects/costumes over that GUI surface, so stay 8-bit.
-	if (_hdScale > 1 && _hdBackgroundSurface.getPixels() && !_mainMenuIsActive && !_comiQuitMenuIsOpen) {
+	// Issue #65f: With HD_GUI_OVER_HD=1 the composite runs anyway and replays
+	// the open GUI rectangle at the end of renderHDComposite (step 2.6e),
+	// after HD objects/costumes, so the GUI ends up on top. Without the env
+	// variable this gate is unchanged.
+	const bool hdGuiOverHd = getenv("HD_GUI_OVER_HD") != nullptr;
+	if (_hdScale > 1 && _hdBackgroundSurface.getPixels() && (hdGuiOverHd || (!_mainMenuIsActive && !_comiQuitMenuIsOpen))) {
 		// Maus fuer den Test setzen: HD_MOUSE_AT="x,y", optional HD_MOUSE_AT2="x,y" ab Frame 5.
 		if (const char *hdMA = getenv("HD_MOUSE_AT")) {
 			static int hdFrameNo = 0;
@@ -5201,6 +5206,83 @@ int step2_fgPixels = 0;
 				         (int)hdInvItemDraws.size(), step26dDrawn);
 		}
 		hdInvBoardDeferred = false;
+	}
+	// Step 2.6e (Issue #65f, only HD_GUI_OVER_HD=1): Replay the open original
+	// GUI over the HD composite after steps 2.5/2.6/2.6b, without the
+	// hdAlphaMask exception of step 2.6b (gfx.cpp:5099), which is what let
+	// the HD cannon cover the menu/quit prompt in #65e. Rectangles are the
+	// ones the engine itself drew into the VirtScreen:
+	// - main menu: GUI_CTRL_OUTER_BOX from setUpMainMenuControls
+	//   (v6 setup inherited by v8, gfx_gui.cpp:3928ff; rect stored by
+	//   setUpInternalGUIControl, gfx_gui.cpp:683ff)
+	// - quit prompt: main box from queryQuit (gfx_gui.cpp:951-969:
+	//   anchor 320-boxWidth/2,190 to boxWidth/2+319, effY 280 from y=-90),
+	//   boxWidth recomputed with the same formula/charset as there.
+	// Source mapping and scaling are exactly step 2's: viewport pixel
+	// (sx,sy) is read from vs->getBasePtr(sdX+sx, sy+sdTop) and fills
+	// [sx*hdW/visW,(sx+1)*hdW/visW) x [sy*hdH/visH,(sy+1)*hdH/visH).
+	// Runs before step 2.7 fonts and the step 2.9 cursor, so those stay
+	// on top. Without HD_GUI_OVER_HD this block never runs.
+	if (getenv("HD_GUI_OVER_HD") && (_mainMenuIsActive || _comiQuitMenuIsOpen) && _hdComposite.getPixels()) {
+		struct HdGuiRect { int x0, y0, x1, y1; };
+		HdGuiRect guiRects[2];
+		int guiRectCount = 0;
+		if (_mainMenuIsActive) {
+			const InternalGUIControl &outer = _internalGUIControls[GUI_CTRL_OUTER_BOX];
+			if (outer.relativeCenterX != -1) {
+				guiRects[guiRectCount++] = {outer.relativeCenterX, outer.relativeCenterY, outer.xPos, outer.yPos};
+			}
+		}
+		if (_comiQuitMenuIsOpen) {
+			char msgLabelPtr[512];
+			convertMessageToString((const byte *)getGUIString(gsQuitPrompt), (byte *)msgLabelPtr, sizeof(msgLabelPtr));
+			int oldId = _charset->getCurID();
+			_charset->setCurID(1);
+			int boxWidth = ((getGUIStringWidth(msgLabelPtr) + 32) & 0xFFF0) + 8;
+			if (boxWidth <= 400)
+				boxWidth = 400;
+			if (oldId)
+				_charset->setCurID(oldId);
+			guiRects[guiRectCount++] = {_screenWidth / 2 - boxWidth / 2, 190,
+			                            _screenWidth / 2 - 1 + boxWidth / 2, 280};
+		}
+		uint32 palGui[256];
+		for (int pi = 0; pi < 256; pi++) {
+			palGui[pi] = _currentPalette[pi * 3 + 0]
+				| (_currentPalette[pi * 3 + 1] << 8)
+				| (_currentPalette[pi * 3 + 2] << 16)
+				| (0xFF << 24);
+		}
+		const int compStrideGui = _hdComposite.pitch / 4;
+		uint32 *compBaseGui = (uint32 *)_hdComposite.getPixels();
+		int guiPixels = 0;
+		for (int ri = 0; ri < guiRectCount; ri++) {
+			const int rx0 = MAX(0, guiRects[ri].x0), rx1 = MIN(guiRects[ri].x1, visX - 1);
+			const int ry0 = MAX(0, guiRects[ri].y0), ry1 = MIN(guiRects[ri].y1, MIN(visH - 1, (int)vs->h - 1 - sdTop));
+			for (int sy = ry0; sy <= ry1; sy++) {
+				const int hdY0 = (int)((int64)sy * hdH / visH), hdY1 = (int)((int64)(sy + 1) * hdH / visH);
+				const uint8 *srcRow = (const uint8 *)vs->getBasePtr(sdX, sy + sdTop);
+				for (int sx = rx0; sx <= rx1; sx++) {
+					const uint8 curPix = srcRow[sx];
+					if (curPix == 255)
+						continue;	// step 2 transparent sentinel
+					const int hdX0 = (int)((int64)sx * hdW / visW), hdX1 = (int)((int64)(sx + 1) * hdW / visW);
+					const uint32 color = palGui[curPix];
+					for (int dy = hdY0; dy < hdY1; dy++) {
+						uint32 *dst = compBaseGui + hdX0 + dy * compStrideGui;
+						for (int dx = hdX0; dx < hdX1; dx++)
+							dst[dx - hdX0] = color;
+					}
+					guiPixels++;
+				}
+			}
+		}
+		if (_hdFrameCount % 30 == 0) {
+			hdPrintf("step2.6e gui-over-hd: rects=%d menu=%d prompt=%d pixels=%d firstRect=(%d,%d)-(%d,%d)",
+			         guiRectCount, _mainMenuIsActive ? 1 : 0, _comiQuitMenuIsOpen ? 1 : 0, guiPixels,
+			         guiRectCount > 0 ? guiRects[0].x0 : -1, guiRectCount > 0 ? guiRects[0].y0 : -1,
+			         guiRectCount > 0 ? guiRects[0].x1 : -1, guiRectCount > 0 ? guiRects[0].y1 : -1);
+		}
 	}
 	// Verb-Coin nach dem HD-Inventarbrett (Spiegel von processUpperActors).
 	drawCostumeEntries(true);
