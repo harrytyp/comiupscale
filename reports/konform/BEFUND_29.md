@@ -1,4 +1,135 @@
-# BEFUND 29 – Schatten unter Figuren sind braun statt transparent
+# BEFUND 29 – Messlauf 2026-12-10 (Lane comi-b, nur Messung, kein Fix)
+
+**Frage:** (a) Teil des Costumes, (b) separates Objekt oder (c) Engine-Effekt –
+und hat die ausgelieferte HD-Schattentextur Alpha?
+
+**Antwort mit Belegen:** Der Schatten ist **(a) im Kostüm-Cel enthalten UND
+(c) als Engine-Effekt gerendert** – er ist kein separates Objekt und keine
+eigene Textur. Die HD-Textur trägt die Schattenfläche als **deckendes Braun
+(0,00 % transparent)**; was im HD-Bild vor der Braunfläche schützt, ist eine
+Sonderbehandlung in der Engine (Brown-Skip + ShadowBlend), die bereits im
+Basis-Branch steckt (Commit `d6f3039b`). Reine Costume-Alpha kann mit dem
+ausgelieferten Pack nicht funktionieren, weil die Schattenfläche gar kein
+Alpha<255 enthält (Zahl unten).
+
+## 1. Wie COMI den Schauschatten zeichnet (Code)
+
+- Der Akteur bekommt `_shadowMode = 3`; der Renderer erhält die
+  Schattentabelle: `scummvm/fork/engines/scumm/actor.cpp:2649-2651`
+  (`bcr->_shadowMode = _shadowMode; bcr->_shadowTable = _vm->_shadowPalette;`).
+- Im AKOS-Zeichner (`base-costume.cpp:348-370`, `_shadowMode == 3`, Nicht-16bit):
+  Schattenpunkte sind Palettenindizes `pcolor < 8`; es gilt
+  `pcolor = (pcolor << 8) + *dst; pcolor = _shadowTable[pcolor];`
+  (`base-costume.cpp:367-370`). `*dst` ist der **Hintergrundindex im
+  Zielpuffer** – der Schatten ist also eine abgedunkelte Kopie des Bodens,
+  keine eigene Farbe. Die Deckkraft kommt aus der Schattenpalette, nicht aus
+  Alpha. (Für HE≥90 ersetzt `xmap[]` den Pfad, `base-costume.cpp:361-366`;
+  COMI ist davon nicht betroffen.)
+- **Kein separates Objekt:** Der Blast-Pfad setzt `bdd.shadowMode = eo->mode`
+  aus dem Objekt-Modus (`object.cpp:1939-1943`) – das betrifft Blast-Objekte,
+  nicht den Akteur-Schatten. Im Messlauf Raum 44 ist die Blast-Spur leer:
+  `grep -ac BLAST_DUMP reports/konform/issue29/run_alt/hd_state.log` → `0`.
+- Logzeile des Laufs (Raumwahl unten): `F=0 JEV EGO: actor=1 x=366 y=300 room=44`
+  (in `reports/konform/issue29/run_alt/hd_state.log`). Die detailliertere
+  `AKTEUR ... schatten=%d`-Zeile (`gfx.cpp:4063-4066`, Format mit
+  `_shadowMode`) ist hinter `HD_SPY` gegated und schreibt in einen
+  globalen Pfad (`gfx.cpp:4058-4060`) – in diesem Lauf nicht aktiviert;
+  **offen**: `schatten=3` im Log nicht direkt reproduziert, nur über Codepfad.
+
+## 2. Ausgelieferte HD-Textur: Alpha-Anteil der Schattenfläche
+
+Es gibt **keine separate Schattentextur**: `ls run/game/hd/costumes | grep -ci shadow` → `0`.
+Der Schatten steckt im Guybrush-Cel `LFLF_0001_AKOS_0002_aframe_22.png`.
+Nachrechenbar mit `python3 reports/konform/issue29/count29.py`:
+
+```
+LFLF_0001_AKOS_0002_aframe_22.png mode=RGBA size=332x856 total=284192
+  alpha0=110360 (38,83%) alpha255=152060 alphaMitte=21772
+  braunPraedikat(Farbe)=21140 davon alpha255=19896 alpha0=0 alphaMitte=1244
+  -> transparenter Anteil in Braunflaeche: 0,00% ; deckend: 94,12%
+  braun+deckend letzte64Zeilen=14127 oberesDrittel=97
+```
+
+Das Braun-Prädikat ist der Farbwertebereich der Engine selbst
+(`140<=R<=205, 30<=G<=80, B<=15`, `gfx.cpp:4682`). Befund: Die
+Schatten-Braunfläche (21140 px) enthält **0 transparente Pixel**; 94,12 %
+sind voll deckend. Das Braun sitzt an den Füßen: 14127 der deckenden
+Braunpixel liegen in den letzten 64 Zeilen, nur 97 im oberen Drittel –
+der Farbtest fängt also nicht primär Haar. `aframe_0` ebenso:
+15762 Braunpixel, 1 transparent (0,01 %), 92,28 % deckend. Die Textur als
+Ganze hat zwar 38,83 % Alpha-0 (Hintergrund des Rects), die
+Schattenfläche selbst aber keine.
+
+## 3. HD-Bild heute: Engine-Sonderbehandlung statt Textur-Alpha
+
+Zwei Pfade in `gfx.cpp` (Basisstand inkl. `d6f3039b`, hier **nicht** neu
+eingebaut, nur gemessen):
+
+1. **Brown-Skip** (`gfx.cpp:4671-4688`): Bei `_shadowMode == 3` wird ein
+   deckender Braunpunkt (Prädikat wie oben) im Fußbereich
+   (`maskY >= shadowMinY`, `gfx.cpp:4394`) **nicht geschrieben**; der
+   darunterliegende 8-Bit-Schatten bleibt stehen, Alpha-Maske wird gesetzt.
+   Zähler `step26_shadow++`.
+2. **ShadowBlend** (`gfx.cpp:4759ff`): Für Alpha-0-Punkte, bei denen
+   `_shadowPalette[(stufe<<8)+cleanP] == curP` exakt gilt, wird der
+   HD-Hintergrund mit dem gemessenen Abdunklungsverhältnis dunkler. Schalter:
+   `HD_NO_SHADOWBLEND=1` (`gfx.cpp:4559`, `keinShadowBlend`).
+
+Folge für die Entscheidungsfrage: Der 8-Bit-Originalweg ist Engine-
+Compositing (c). Der HD-Weg ist es heute ebenfalls (1)+(2) – die Textur
+liefert nur noch die Trigger-Fläche. Ein Wechsel zu reiner Costume-Alpha
+würde den Pack neu extrahieren müssen (Schattenfläche auf Alpha<255 mit
+Abdunklungsfaktor), weil ausgeliefert 0,00 % der Fläche transparent ist.
+
+## 4. Messlauf Raum 44 (begründete Raumwahl + Zahlen)
+
+Raum 44: Guybrush steht statisch auf `x=366,y=300` (Logzeile §1), Füße auf
+hellem Mauerwerk – Schattenfläche und ihre Abdunklung sind im engen
+Ausschnitt sichtbar (Paarbild). Lauf über
+`reports/konform/issue29/run29.sh` (HD_FIXED_DELTA=20, Frames 20–100,
+HD_DUMP_DIR lane-lokal; der globale Dump-Ordner existierte in dieser
+Umgebung nicht). Zwei Läufe, sonst identisch: `run_current/` und
+`run_alt/` (mit `HD_NO_SHADOWBLEND=1`).
+
+Nachrechenbar mit `python3 reports/konform/issue29/measure29.py` und
+`python3 reports/konform/issue29/pair29.py`:
+
+```
+Frame 20/40/60 (statisch): alt-vs-aktuell Diff = 1902 Pixel, identisch in allen 3 Frames
+  Diff-Schwerpunkt Frame40: 1899/1902 Pixel in den x-Bins 500..699, y550..649 (3 Ausreisser x900..1089)
+Enges Fenster x590..700 y560..640 (Frame40):
+  HD aktuell   Mittel (184,8/149,4/78,9)  Luma 151,9
+  HD alt       Mittel (187,9/152,5/80,9)  Luma 154,9
+  8-Bit        Mittel (194,7/164,2/80,9)  Luma 163,8 (Fenster per Seitenverhältnis skaliert, Naeherung)
+Frames 80/100: Diff waechst auf 40677/42412 (Akteur animiert) -> aus der Statik-Aussage ausgeschlossen
+```
+
+Paarbild (NEAREST ×4, beschriftet): `reports/konform/issue29/paar_schatten_raum44_eng.png`
+– oben 8-Bit-Original, Mitte HD alt, unten HD aktuell. Sichtbar: dunkler
+Schattenfleck unter den Füßen in allen drei Ständen; HD alt vs. aktuell
+unterscheiden sich nur in den 1902 Diff-Pixeln (Abdunklung des
+HD-Hintergrunds statt 8-Bit-Rest). Die harten Rechteckkanten der
+Schattenfläche sind im HD-Stand sichtbar (Crop-Grenze, gleiche
+Defektklasse wie #22/#24) – Zahl dazu: s. Textur §2 (21140 Braunpixel,
+0 transparent); die Kantenform ist keine Alpha-Frage, sondern die
+Rechteckgrenze der extrahierten Fläche.
+
+## 5. Offene Punkte
+
+- `schatten=3`-Logzeile im HD-Log (`AKTEUR`/`ALPHASPY`) in diesem Lauf wegen
+  `HD_SPY`-Gating/Globalpfad nicht mitgeloggt – Beleg steht über Codepfad
+  (`actor.cpp:2649`, `base-costume.cpp:348ff`) statt Logzeile.
+- Brown-Skip lässt den **8-Bit**-Schatten stehen (`gfx.cpp:4678ff`-Pfad);
+  ob das bei allen Kostümen/Frames die 94,12 %-Braunfläche abdeckt, ist
+  nicht flächendeckend gezählt (nur AKOS_0002 cel 22/0). Zähler
+  `step26_shadow`/`a0schatten` (`gfx.cpp:4904`-Format) wären der nächste
+  Beleg – braucht einen `HD_SPY`-Lauf.
+- 8-Bit-Fenster-Luma ist wegen 594-vs-1280-Breite skaliert genähert;
+  die HD-alt/aktuell-Differenz (1902 px, ΔLuma −3,0) ist exakt.
+
+---
+
+# BEFUND 29 – Schatten unter Figuren sind braun statt transparent (Vorbefund, Fix d6f3039b)
 
 **Ergebnis:** In Raum 44 (Strand mit Kanone) ist der Schatten unter Guybrush ein
 **Kostuem-Schatten** (`_shadowMode == 3`), kein Blast-Objekt. Im 8-Bit-Bild ist er
