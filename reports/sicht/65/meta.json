@@ -3,21 +3,31 @@
   "title": "Graphical glitches in the exit menu",
   "room": 9,
   "findings": [
-    "Sichtpaar Quit-Rueckfrage Raum 9 (Save-Slot 3, per measure65.sh: setvar 65 109, Taste m, Klick Quit): 8bit.png ohne HD-Komposit (HD_OFF_UNTIL=999999) gegen hd.png (HD-Komposit), beide quit_prompt.png 2560x1920 am Fenster (0,0). Alle Pixel mit Kanal-Differenz >30 (467399) liegen in x16-1275 y796-1547 (Spiel x4-318 y199-386); x>=1280 hat 0 solcher Pixel.",
-    "(a) Prompt-Texte vorhanden und in beiden Bildern gleich stark (Farbe 255,210,82, Wortboxen aus dem 8-Bit-Bild): Spiel 4010/4010 px (x831-1023 y827-912), wirklich 5373/5373, beenden? 5715/5715, Ja 1483/1483 (x847-912 y991-1076), Nein 3425/3425 px (8bit/HD). Kein fehlender Prompt-Text im Paar.",
-    "Menueflaeche/Kanone links: Die blasse Menueflaeche (255,238,123) zaehlt im 8-Bit-Bild 502124 px (x84-1279 y728-1503), im HD-Bild nur 254713 px; die blauen Balken (24,64,213) sinken von 30990 px (x416-763 y812-1219) auf 5540 px (x416-479 y812-958). Im HD-Bild liegt die Kanone ueber dieser Menueflaeche (Differenzbbox oben, diff.png), im 8-Bit-Bild ist die Flaeche frei.",
-    "(b) Weisser Balken rechts: 0 Pixel mit allen Kanaelen >=240 in x1900-2559 y700-1149 in beiden Bildern; die rechte Bildseite ist ab x1280 abweichungsfrei (0 Pixel mit Differenz >30). Kein weisser Balken im Paar messbar.",
-    "(c) Transparenz der Frage: Die Prompt-Innenflaeche x1850-2049 y780-819 ist in beiden Bildern einfarbig (156,113,41) (max. Differenz 0). Die Promptfarbe im Rechteck x480-2079 y760-1123 sinkt im HD-Bild von 357913 auf 302627 px, weil die Kanone die linke Promptflaeche verdeckt - kein Transparenzunterschied in der Innenflaeche.",
-    "(d) Gruener Fleck unten mittig: 0 Pixel saettiges Gruen (G>=100, G-R>=40, G-B>=40) im unteren Mitteldrittel x853-1707 y1440-1919 in beiden Bildern. Die Gruen-Masken der unteren Bildhaelfte sind in beiden Bildern identisch (517 px) - gruene Pixel sind Hintergrundtextur, kein HD-Alleinunterschied."
+    "Zwischenstand (kein Erfolg): Der Ja/Nein-Prompt wurde mit dem Fix in 6 HD-Laeufen (Raum 9, Save 3, DISPLAY :99) nicht erreicht, daher kein neues 8bit.png/hd.png-Paar und kein 8-Bit-Gegenlauf. Prompt-Erkennung (255,210,82): in allen Menuebildern nur 2 px statt 20008 px im Archiv-Promptpaar (archive/sicht65-vor-fix/). Details und alle Klickversuche: messung.txt.",
+    "Klick-Geometrie (gfx_gui.cpp v6-Setup, v8 erbt v7->v6): Play x232-292 y[yC+7, yC+11+lh], Quit x232-292 y[yC+22, yC+26+lh], yC=240 aus den Slider-Baendern (y203/217/231). Gemessen traf y272-282 den Play-Button (Menue schloss, z.B. probe_272.png: Prompttext 7769 px = Objektlabel 'kleiner Pirat', Menueflaeche 0 px). Die rechnerische Quit-Alleinzone y283-297 (x=262) wurde mit XTest-Einzel-, Doppel- (Screenshot erst danach) und Langklicks (0,9 s) sowie mit y284-304 in Mehrfachversuchen nicht getroffen (Menue blieb offen); FIFO-Klicks sind im modalen Menue codebedingt wirkungslos (jevPollFifoVideo behandelt nur key, scumm.cpp:3154ff), Ctrl+Q im Spiel loeste ebenfalls keinen Prompt aus. Naechster Klickpunkt: y=285, x=262, Einzelklick nach Mausbewegung weg-und-zurueck.",
+    "(a) Fehlende Texte: Promptstufe mit Fix nicht gemessen (kein Prompt). Im erreichten Menuebild run_hd/probe_284.png: Prompttext-Farbe nur 2 px, Menue-Buttontexte im Bereich x232-292 weiterhin nicht sichtbar (leere Flaeche) - wie im Archivstand. Im Archiv-Promptpaar vor dem Fix waren alle Prompt-Worte in 8bit/HD gleich vorhanden (Spiel 4010/4010, wirklich 5373/5373, beenden? 5715/5715, Ja 1483/1483, Nein 3425/3425 px).",
+    "(b) Weisser Artefakt rechts: 0 px Near-white (alle Kanaele >=240) in x1900-2559, y700-1149 in run_hd/probe_284.png, run_hd/probe_272.png und beiden Archivbildern (8bit/hd vor Fix). Im Archivpaar zudem 0 px mit Differenz >30 fuer x>=1280.",
+    "(c) Transparenz der Frage: Mit Fix nicht gemessen (Prompt nicht erreicht). Im Archivpaar vor dem Fix ist die Prompt-Innenflaeche x1850-2049, y780-819 in beiden Bildern einfarbig (156,113,41), max. Differenz 0; die Promptfarbe im Rechteck sinkt im HD-Altbild von 357913 auf 302627 px, weil die HD-Kanone die linke Promptflaeche verdeckt.",
+    "(d) Gruener Artefakt unten mittig: 0 px saettiges Gruen (G>=100, G-R>=40, G-B>=40) im unteren Mitteldrittel x853-1707, y1440-1919 in probe_284.png, probe_272.png und beiden Archivbildern. Die Gruen-Masken der unteren Bildhaelfte zaehlen 505 px (Proben) bzw. 517 px (Archivpaar, in beiden Archivbildern identisch)."
   ],
   "questions": [
     {
-      "text": "Im Paar ist nur links die HD-Kanone ueber der Menueflaeche sichtbar (Prompt-Texte, rechte Seite und Prompt-Innenflaeche sind pixelgleich gemessen). Welcher Befund entspricht deinem Glitch im Exit-Menue zuerst?",
+      "text": "Der Prompt wurde trotz gerechneter Quit-Zone (y283-297, x262) nicht erreicht: Play traf y272-282 zuverlaessig, Quit-Klicks in der Zone blieben wirkungslos, FIFO-Klicks sind im Menue codebedingt unbehandelt, Ctrl+Q loeste keinen Prompt aus. Wie soll der naechste Versuch laufen?",
       "options": [
-        "a) Die Kanone ueber der Menueflaeche links (HD-Objekt liegt ueber Menue/Prompt, blaue Balken und Menueflaeche verdeckt) - diese Ueberlagerung zuerst pruefen.",
-        "b) Weisser Balken rechts oder Transparenz der Frage - bei dir sichtbar, in diesem Paar ab x1280 aber pixelgleich (0 Abweichungen); dann braucht es deinen Frame/Moment.",
-        "c) Gruener Fleck unten mittig oder fehlende Menue-Texte - bei dir sichtbar, in diesem Paar aber 0 gruene Pixel im unteren Mitteldrittel und alle Prompt-Worte vorhanden; dann bitte diesen Zustand reproduzieren."
+        "a) Klickregistrierung im modalen Menue zuerst im Code klaeren (warum Einzelklicks bei y283-304 nicht ankommen, Slider-Drag-Schleife / msDown-Arbeitspfad in input.cpp:534ff pruefen) und dann mit y=285 erneut messen.",
+        "b) Prompt ueber einen anderen verlaesslichen Ausloeser erreichen (z.B. WM_QUIT/SDL_QUIT statt Ctrl+Q, oder Quit aus dem Spielmenue per Skriptpfad) und den Prompt damit fotografieren, Klick-Geometrie nur als Beleg behalten.",
+        "c) Die Menue-Stufe aus den vorliegenden Proben (probe_284.png Menue offen, probe_272.png Menue zu nach Play) als ausreichenden Nachweis fuer den Fix akzeptieren und die Promptstufe hiermit schliessen."
       ]
+    }
+  ],
+  "bilder": [
+    {
+      "datei": "run_hd/probe_284.png",
+      "caption": "HD mit Fix, Hauptmenue offen nach XTest-Klick (262,284): kein Prompt (Prompttext 2 px, Menueflaeche 372046 px, blaue Balken 17355 px)"
+    },
+    {
+      "datei": "run_hd/probe_272.png",
+      "caption": "Nach XTest-Klick (262,272) = Play-Button: Menue zu, Spielbild mit Objektlabel 'kleiner Pirat' (255,210,82: 7769 px, Menueflaeche 0 px) - belegt den Play-Treffer bei y272 (weitere Play-Treffer y274-282 in messung.txt)"
     }
   ]
 }

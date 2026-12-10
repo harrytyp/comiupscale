@@ -1,20 +1,76 @@
-Sichtpaar #65 Quit-Rueckfrage Raum 9 (Save 3, setvar 65 109, Taste m, Klick Quit)
-Quellen: reports/konform/issue65/vorher_8bit/quit_prompt.png / reports/konform/issue65/vorher_hd/quit_prompt.png
-Fensterbereich (0, 0, 2560, 1920), beide Bilder (2560, 1920) (exakt gleich gross)
+Zwischenstand #65c (Teilbefund, KEIN Erfolg): Quit-Prompt mit Fix NICHT erreicht.
+Branch fix/lane-65c, DISPLAY :99, Save-Slot 3 / Raum 9, INI reports/konform/issue65b/scummvm_issue65.ini
+(confirm_exit=true; release/linux/scummvm_video.ini hat kein confirm_exit -> kein Prompt, s. gfx_gui.cpp:896).
+Treiber: reports/sicht/65/run_prompt65.py (Vorlage reports/konform/issue65b/measure65.sh).
 
-Diff >30 (max. Kanaldifferenz): 467399 Pixel, bbox x16-1275 y796-1547
-  Spielkoordinaten (/4): x4-318 y199-386
-  davon x>=1280: 0 Pixel
-Diff >10: 485570 Pixel von 4915200
-(a) Text 'Spiel' bbox x831-1023 y827-912: 8bit 4010 px, HD 4010 px (Farbe 255,210,82)
-(a) Text 'wirklich' bbox x1056-1367 y827-912: 8bit 5373 px, HD 5373 px (Farbe 255,210,82)
-(a) Text 'beenden?' bbox x1400-1727 y827-912: 8bit 5715 px, HD 5715 px (Farbe 255,210,82)
-(a) Text 'Ja' bbox x847-912 y991-1076: 8bit 1483 px, HD 1483 px (Farbe 255,210,82)
-(a) Text 'Nein' bbox x1591-1764 y991-1076: 8bit 3425 px, HD 3425 px (Farbe 255,210,82)
-Menueflaeche Farbe (255,238,123): 8bit 502124 px bbox x84-1279 y728-1503, HD 254713 px bbox x88-1279 y728-1503
-Blaue Balken Farbe (24,64,213): 8bit 30990 px bbox x416-763 y812-1219, HD 5540 px bbox x416-479 y812-958
-(c) Prompt-Innenflaeche x1850-2049 y780-819: 8bit Mittel [156. 113.  41.], HD Mittel [156. 113.  41.], Farben 8bit 1 / HD 1, max. Differenz 0
-    Promptfarbe (156,113,41) im Rechteck x480-2079 y760-1123: 8bit 357913 px, HD 302627 px
-(b) Near-white (>=240 alle Kanaele) x1900-2559 y700-1149: 8bit 0 px None, HD 0 px None
-(d) Saettigtes Gruen (G>=100, G-R>=40, G-B>=40) unteres Mitteldrittel x853-1707 y1440-1919: 8bit 0 px, HD 0 px
-    Gruen-Maske untere Bildhaelfte y>=960: 8bit 517 px, HD 517 px, Masken identisch: True
+Geometrie (gerechnet, gfx_gui.cpp, ScummEngine_v6::setUpMainMenuControls, v8 erbt v7->v6):
+  Play:  x 232-292, y [yConstantV6+7,  yConstantV6+11+lh]   (gfx_gui.cpp:4141-4154)
+  Quit:  x 232-292, y [yConstantV6+22, yConstantV6+26+lh]   (gfx_gui.cpp:4156-4170)
+  Hit-Test: getInternalGUIControlFromCoordinates (:863), Play (id12) vor Quit (id13).
+  yConstantV6=240 (Slider-Baender im Menuebild bei Spiel-y 203/217/231 = yC-39/-25/-11;
+  Text-Speed-Slider-Fuellung y273-304). Play-Treffer bis y=282 gemessen (s.u.) ->
+  Play-Unterkante 282, Quit-Alleinzone y283-297 (15 px), Mitte x=262, y~290.
+  Prompt-Erkennung: Farbe (255,210,82) >15000 px UND Menueflaeche vorhanden.
+  (Echter Prompt lt. Archivpaar: 20008 px; Objekttext nach Play-Schluss: 7769 px.)
+
+Klickversuche (alle HD, Fix aktiv, ein Prozess je Lauf, pgrep vorher leer):
+  Lauf A FIFO-"click 262 y" (y=288,284,292,280,296,276,300,272,304):
+    alle ohne Wirkung, Panel 354848 unveraendert, Prompttext 2 px.
+    Grund im Code: Im modalen Menue liest nur jevPollFifoVideo (scumm.cpp:3154ff)
+    die FIFO und behandelt ausschliesslich "key"; "click"-Zeilen werden nur
+    zurueck in den Puffer gelegt (jkeep), nie im Menue verarbeitet.
+  Lauf B XTest-Einzelklicks (xtest.py click, 0,08 s down) y=288,284,292,280,296,276,283,300,272,304:
+    nur y=272 traf: Play (Menue zu, Panel 0, Prompttext 7769 = Objektlabel
+    "kleiner Pirat" im Spielbild, run_hd/probe_272.png). Uebrige ohne Wirkung.
+  Lauf C XTest-Doppelklicks (2x, 0,4 s Abstand, Screenshot danach) y=280,276,284,274,288,278,282:
+    y=274,276,278,280,282 = Play (Menue schloss jeweils, Wiedereroeffnung per FIFO "key m").
+    y=284,288: Menue blieb offen (Panel ~376050). Nicht unterscheidbar, ob Fehlschuss
+    oder Prompt durch den 2. Klick wieder schloss (Prompt-Loop: jeder Linksklick
+    schliesst, gfx_gui.cpp:1050-1063, ctrlId==0 -> Beenden, sonst zurueck ins Menue).
+  Lauf D XTest-Langklicks (0,9 s down, einzeln) y=284,288,290,286: alle ohne Wirkung.
+  Lauf E XTest-Einzelklicks y=284x5,288x2,286x2 sowie y=292,292,296,296,300,300,304,304,290,290:
+    alle ohne Wirkung (Panel unveraendert).
+  Lauf F Ctrl+Q im Spiel (XTest keydown Control_L / key q / keyup, Menue zu):
+    kein Prompt (Prompttext 2 px). EVENT_QUIT-Pfad input.cpp:320ff braucht
+    !_mainMenuIsActive; XTest-Ctrl+Q loest hier keinen Prompt aus.
+
+Belegzahlen (nachrechenbar, Definitionen wie measure_sicht65.py):
+  Befehl: python3 -c mit PIL/numpy (Zaehlen von (255,210,82), (255,238,123),
+  (24,64,213), Near-white >=240 in x1900-2559/y700-1149,
+  saettigtes Gruen G>=100,G-R>=40,G-B>=40 in x853-1707/y1440-1919)
+  run_hd/probe_284.png (Menue offen nach Klick 262,284):
+    Prompttext 2 px, Menueflaeche 372046 px, blaue Balken 17355 px, weiss-rechts 0 px, gruen-mittig-unten 0 px
+  run_hd/probe_272.png (nach Klick 262,272 = Play, Menue zu):
+    Prompttext 7769 px (Objektlabel), Menueflaeche 0 px, blaue Balken 0 px, weiss-rechts 0 px, gruen-mittig-unten 0 px
+  Archivpaar VOR Fix (archive/sicht65-vor-fix/, Prompt erreicht, s. dortige messung.txt):
+    Prompttexte 8bit/HD je 20008 px; Menueflaeche 502124 -> 254713 px; blaue Balken 30990 -> 5540 px;
+    weiss-rechts 0/0 px; saettigtes Gruen unteres Mitteldrittel 0/0 px; Prompt-Innenflaeche
+    x1850-2049/y780-819 in beiden einfarbig (156,113,41), max. Differenz 0.
+
+Zu den vier Issue-Symptomen (Prompt-Stufe mit Fix mangels erreichtem Prompt NICHT gemessen):
+  (a) Fehlende Texte: Im erreichten Menuebild (probe_284) Prompttext-Farbe nur 2 px (kein Prompt);
+      im Archiv-Promptpaar waren alle Wortboxen in 8bit/HD gleich (Spiel 4010/4010, wirklich
+      5373/5373, beenden? 5715/5715, Ja 1483/1483, Nein 3425/3425). Menue-Buttontexte im
+      Menuebild weiterhin nicht sichtbar (Flache x232-292 leer) - unveraendert zum Archivstand.
+  (b) Weisser Artefakt rechts: 0 px Near-white (x1900-2559, y700-1149) in probe_284,
+      probe_272 und beiden Archivbildern; x>=1280 im Archivpaar diff-frei (0 px Diff>30).
+  (c) Transparenz der Frage: Nicht messbar, Prompt mit Fix nicht erreicht. Archivpaar:
+      Innenflaeche einfarbig (156,113,41) in beiden (max. Diff 0) -> dort kein
+      Transparenzunterschied; Promptflaeche im HD-Altbild durch Kanone verdeckt
+      (357913 -> 302627 px Promptfarbe im Rechteck x480-2079/y760-1123).
+  (d) Gruener Artefakt unten mittig: 0 px saettigtes Gruen im unteren Mitteldrittel in
+      probe_284, probe_272 und beiden Archivbildern (Gruenmaske untere Haelfte:
+      505 px in den Proben, 517 px im Archivpaar, je Bildpaar identisch).
+
+Naechster Klickpunkt: y=285 (Mitte der Quit-Alleinzone 283-297, x=262) mit EINZELNEM
+XTest-Klick nach Mausbewegung weg-und-zurueck (Bewegungsereignis vor dem Klick),
+Screenshot danach vor jedem weiteren Klick. Falls auch das nicht registriert:
+Registrierung im modalen Menue direkt pruefen (waitForBannerInput/msDown vs.
+msClicked, input.cpp:534ff COMI-Workaround; Slider-Drag-Schleife gfx_gui.cpp:2572ff
+haelt bei gedrueckter Taste evtl. fest). FIFO-Klicks im Menue sind codebedingt
+wirkungslos (s. Lauf A) und nicht als Naechstversuch geeignet.
+
+Altes Sichtpaar (ohne Fix) wurde nach archive/sicht65-vor-fix/ verschoben (8bit.png,
+hd.png, diff.png, messung.txt, meta.json, index.html), nicht geloescht.
+Es gibt in diesem Zwischenstand kein neues 8bit.png/hd.png-Paar (kein 8-Bit-Lauf
+mit Prompt gefahren, kein Prompt im HD-Lauf erreicht).
