@@ -1,0 +1,20 @@
+Sichtpaar #65 Quit-Rueckfrage Raum 9 (Save 3, setvar 65 109, Taste m, Klick Quit)
+Quellen: reports/konform/issue65/vorher_8bit/quit_prompt.png / reports/konform/issue65/vorher_hd/quit_prompt.png
+Fensterbereich (0, 0, 2560, 1920), beide Bilder (2560, 1920) (exakt gleich gross)
+
+Diff >30 (max. Kanaldifferenz): 467399 Pixel, bbox x16-1275 y796-1547
+  Spielkoordinaten (/4): x4-318 y199-386
+  davon x>=1280: 0 Pixel
+Diff >10: 485570 Pixel von 4915200
+(a) Text 'Spiel' bbox x831-1023 y827-912: 8bit 4010 px, HD 4010 px (Farbe 255,210,82)
+(a) Text 'wirklich' bbox x1056-1367 y827-912: 8bit 5373 px, HD 5373 px (Farbe 255,210,82)
+(a) Text 'beenden?' bbox x1400-1727 y827-912: 8bit 5715 px, HD 5715 px (Farbe 255,210,82)
+(a) Text 'Ja' bbox x847-912 y991-1076: 8bit 1483 px, HD 1483 px (Farbe 255,210,82)
+(a) Text 'Nein' bbox x1591-1764 y991-1076: 8bit 3425 px, HD 3425 px (Farbe 255,210,82)
+Menueflaeche Farbe (255,238,123): 8bit 502124 px bbox x84-1279 y728-1503, HD 254713 px bbox x88-1279 y728-1503
+Blaue Balken Farbe (24,64,213): 8bit 30990 px bbox x416-763 y812-1219, HD 5540 px bbox x416-479 y812-958
+(c) Prompt-Innenflaeche x1850-2049 y780-819: 8bit Mittel [156. 113.  41.], HD Mittel [156. 113.  41.], Farben 8bit 1 / HD 1, max. Differenz 0
+    Promptfarbe (156,113,41) im Rechteck x480-2079 y760-1123: 8bit 357913 px, HD 302627 px
+(b) Near-white (>=240 alle Kanaele) x1900-2559 y700-1149: 8bit 0 px None, HD 0 px None
+(d) Saettigtes Gruen (G>=100, G-R>=40, G-B>=40) unteres Mitteldrittel x853-1707 y1440-1919: 8bit 0 px, HD 0 px
+    Gruen-Maske untere Bildhaelfte y>=960: 8bit 517 px, HD 517 px, Masken identisch: True
