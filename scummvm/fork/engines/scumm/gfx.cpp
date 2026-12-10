@@ -593,7 +593,10 @@ void ScummEngine::drawDirtyScreenParts() {
 	}
 
 	// HD composite: replace system buffer with native-resolution 32-bit composite
-	if (_hdScale > 1 && _hdBackgroundSurface.getPixels()) {
+	// Issue #65: While the original main menu or the CoMI quit prompt is open, the
+	// 8-bit frame already holds the GUI on top of the scene. Compositing HD here
+	// would paint HD objects/costumes over that GUI surface, so stay 8-bit.
+	if (_hdScale > 1 && _hdBackgroundSurface.getPixels() && !_mainMenuIsActive && !_comiQuitMenuIsOpen) {
 		// Maus fuer den Test setzen: HD_MOUSE_AT="x,y", optional HD_MOUSE_AT2="x,y" ab Frame 5.
 		if (const char *hdMA = getenv("HD_MOUSE_AT")) {
 			static int hdFrameNo = 0;
