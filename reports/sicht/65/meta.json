@@ -3,31 +3,31 @@
   "title": "Graphical glitches in the exit menu",
   "room": 9,
   "findings": [
-    "Zwischenstand (kein Erfolg): Der Ja/Nein-Prompt wurde mit dem Fix in 6 HD-Laeufen (Raum 9, Save 3, DISPLAY :99) nicht erreicht, daher kein neues 8bit.png/hd.png-Paar und kein 8-Bit-Gegenlauf. Prompt-Erkennung (255,210,82): in allen Menuebildern nur 2 px statt 20008 px im Archiv-Promptpaar (archive/sicht65-vor-fix/). Details und alle Klickversuche: messung.txt.",
-    "Klick-Geometrie (gfx_gui.cpp v6-Setup, v8 erbt v7->v6): Play x232-292 y[yC+7, yC+11+lh], Quit x232-292 y[yC+22, yC+26+lh], yC=240 aus den Slider-Baendern (y203/217/231). Gemessen traf y272-282 den Play-Button (Menue schloss, z.B. probe_272.png: Prompttext 7769 px = Objektlabel 'kleiner Pirat', Menueflaeche 0 px). Die rechnerische Quit-Alleinzone y283-297 (x=262) wurde mit XTest-Einzel-, Doppel- (Screenshot erst danach) und Langklicks (0,9 s) sowie mit y284-304 in Mehrfachversuchen nicht getroffen (Menue blieb offen); FIFO-Klicks sind im modalen Menue codebedingt wirkungslos (jevPollFifoVideo behandelt nur key, scumm.cpp:3154ff), Ctrl+Q im Spiel loeste ebenfalls keinen Prompt aus. Naechster Klickpunkt: y=285, x=262, Einzelklick nach Mausbewegung weg-und-zurueck.",
-    "(a) Fehlende Texte: Promptstufe mit Fix nicht gemessen (kein Prompt). Im erreichten Menuebild run_hd/probe_284.png: Prompttext-Farbe nur 2 px, Menue-Buttontexte im Bereich x232-292 weiterhin nicht sichtbar (leere Flaeche) - wie im Archivstand. Im Archiv-Promptpaar vor dem Fix waren alle Prompt-Worte in 8bit/HD gleich vorhanden (Spiel 4010/4010, wirklich 5373/5373, beenden? 5715/5715, Ja 1483/1483, Nein 3425/3425 px).",
-    "(b) Weisser Artefakt rechts: 0 px Near-white (alle Kanaele >=240) in x1900-2559, y700-1149 in run_hd/probe_284.png, run_hd/probe_272.png und beiden Archivbildern (8bit/hd vor Fix). Im Archivpaar zudem 0 px mit Differenz >30 fuer x>=1280.",
-    "(c) Transparenz der Frage: Mit Fix nicht gemessen (Prompt nicht erreicht). Im Archivpaar vor dem Fix ist die Prompt-Innenflaeche x1850-2049, y780-819 in beiden Bildern einfarbig (156,113,41), max. Differenz 0; die Promptfarbe im Rechteck sinkt im HD-Altbild von 357913 auf 302627 px, weil die HD-Kanone die linke Promptflaeche verdeckt.",
-    "(d) Gruener Artefakt unten mittig: 0 px saettiges Gruen (G>=100, G-R>=40, G-B>=40) im unteren Mitteldrittel x853-1707, y1440-1919 in probe_284.png, probe_272.png und beiden Archivbildern. Die Gruen-Masken der unteren Bildhaelfte zaehlen 505 px (Proben) bzw. 517 px (Archivpaar, in beiden Archivbildern identisch)."
+    "Stand #65g (Prompt-Stufe mit gemergtem Fix gemessen): HD-Lauf mit HD_GUI_OVER_HD=1 (Fix eed9fc81 auf aa5af311, Schritt 2.6e in renderHDComposite), Treiber run_rapid65.py hd, Klick y=288 x=262 (wie run_rapid65f.py), Raum 9 Save 3 DISPLAY :99. markers: MENU prompttext=2 panel=562317, HELD 2/562013, MOVE0 prompttext=20008 panel=323460, PROMPT_FOUND. Eigene Zaehlung hd.png (2560x1920): Prompt (255,210,82) 20008 px Bbox x696-1764 y530-1076, Menueflaeche (255,238,123) 323460 px Bbox x84-1279 y728-1503, Blau (24,64,213) 38112 px Bbox x416-763 y812-1203. Gegen #65f unveraendert (20008/323172/38112, Menueflaeche +288 px). Details: messung.txt (Abschnitt #65g).",
+    "8bit-Seite FEHLT (kein neues 8bit.png, Archivbild bewusst nicht uebernommen): Treiber-Lauf 8bit mit empty_hd (2x): prompttext=0 panel=0, Bild fast schwarz/nur Garble oben links - ohne Backgroundsurface greift das Composite-Gatter gfx.cpp:599 nie, nur unskalierte Streifen werden kopiert. Variante mit echtem Pack (Laufverzeichnis hd/ als Symlink-Farm, Treiber unveraendert): Menue praesentiert (364419 px), Prompt nach Quit-Klick+Moves weiterhin 2 px (Gate-First-Frame eingefroren, Blau 17355 px y812-947). Codegrund: HD_OFF_UNTIL greift fuer COMI v8 nicht, weil ScummEngine_v8::setupScummVars (vars.cpp:496ff) VAR_TIMER_TOTAL nie setzt (0xFF), Bedingung gfx.cpp:2117 damit immer falsch; reines 8-Bit ohne HD-Pack ist mit diesem Binary nicht praesentierbar (hd_path leer wird verworfen, Sibling-Fallback scumm.cpp:1029ff, Scale immer 4). Alle Laeufe/Zahlen: messung.txt #65g (8a-8d).",
+    "(a) Fehlende Texte: Im neuen HD-Promptbild ist der Prompttext (255,210,82) mit 20008 px vollstaendig vorhanden (Wortboxen wie im Archivpaar: Spiel 4010, wirklich 5373, beenden? 5715, Ja 1483, Nein 3425 px, je 8bit/HD im Archiv gleich). Im Menuebild desselben Laufs (run_rapid_hd/menu.png, ohne Prompt): Prompttext 2 px, Menueflaeche 562317 px, Blau 77856 px - Menue ohne Prompt sauber und vollstaendig praesentiert.",
+    "(b) Weisser Artefakt rechts: 0 px Near-white (alle Kanaele >=240) in x1900-2559, y700-1149 in hd.png (Prompt) und im 8bit-Varianten-Menuebild (Lauf 8c). Kein weisser Balken im neuen HD-Bild messbar.",
+    "(c) Transparenz der Frage: Prompt-Innenflaeche x1850-2049, y780-819 in hd.png einfarbig (156,113,41), genau 1 Farbe - keine Transparenz im neuen HD-Promptbild. 8bit-Gegenmessung fehlt (Archivwert vor Fix: ebenfalls einfarbig, max. Differenz 0).",
+    "(d) Gruener Artefakt unten mittig: 0 px saettiges Gruen (G>=100, G-R>=40, G-B>=40) im unteren Mitteldrittel x853-1707, y1440-1919 in hd.png und im Menuebild desselben Laufs; Gruenmaske untere Haelfte 504 px (hd.png) bzw. 505 px (Menuebild) - Hintergrundtextur, kein neuer HD-Alleinunterschied."
   ],
   "questions": [
     {
-      "text": "Der Prompt wurde trotz gerechneter Quit-Zone (y283-297, x262) nicht erreicht: Play traf y272-282 zuverlaessig, Quit-Klicks in der Zone blieben wirkungslos, FIFO-Klicks sind im Menue codebedingt unbehandelt, Ctrl+Q loeste keinen Prompt aus. Wie soll der naechste Versuch laufen?",
+      "text": "Die HD-Promptstufe ist mit dem gemergten Fix gemessen (Prompt 20008 px, Menueflaeche 323460 px in hd.png), aber die 8bit-Seite des Paars fehlt: der Treiber-8bit-Lauf praesentiert mit diesem Binary keinen Prompt (empty_hd: 0 px/schwarz; echtes Pack: Gate-First-Frame, Prompt 2 px; HD_OFF_UNTIL ist fuer COMI v8 wirkungslos, weil VAR_TIMER_TOTAL nie gesetzt wird). Wie soll die 8bit-Seite nachgeliefert werden?",
       "options": [
-        "a) Klickregistrierung im modalen Menue zuerst im Code klaeren (warum Einzelklicks bei y283-304 nicht ankommen, Slider-Drag-Schleife / msDown-Arbeitspfad in input.cpp:534ff pruefen) und dann mit y=285 erneut messen.",
-        "b) Prompt ueber einen anderen verlaesslichen Ausloeser erreichen (z.B. WM_QUIT/SDL_QUIT statt Ctrl+Q, oder Quit aus dem Spielmenue per Skriptpfad) und den Prompt damit fotografieren, Klick-Geometrie nur als Beleg behalten.",
-        "c) Die Menue-Stufe aus den vorliegenden Proben (probe_284.png Menue offen, probe_272.png Menue zu nach Play) als ausreichenden Nachweis fuer den Fix akzeptieren und die Promptstufe hiermit schliessen."
+        "a) HD-Bild als Prompt-Nachweis akzeptieren und die 8bit-Seite aus dem Archivpaar vor dem Fix (Prompt 20008 px, Menueflaeche 502124 px) als Vergleich behalten - kein neuer 8bit-Lauf noetig, da der Fix nur den HD-Pfad aendert.",
+        "b) Echten 8bit-Lauf erst im Code ermoeglichen (HD_OFF_UNTIL fuer v8 reparieren, z.B. Fallback auf Frame-Zaehler wenn VAR_TIMER_TOTAL==0xFF, oder HD-Skalierung abschaltbar machen) und das Paar danach mit dem Treiber neu fotografieren.",
+        "c) 8bit-Seite mit einem Binary ohne HD-Pack fotografieren (natives 640x480-Fenster, auf 2560x1920 skaliert als 8bit.png uebernehmen) - gleicher Save/Raum/Klick, aber andere Praesentation als der HD-Lauf."
       ]
     }
   ],
   "bilder": [
     {
-      "datei": "run_hd/probe_284.png",
-      "caption": "HD mit Fix, Hauptmenue offen nach XTest-Klick (262,284): kein Prompt (Prompttext 2 px, Menueflaeche 372046 px, blaue Balken 17355 px)"
+      "datei": "hd.png",
+      "caption": "HD mit gemergtem Fix (HD_GUI_OVER_HD=1, #65g), Quit-Prompt offen: Prompttext (255,210,82) 20008 px Bbox x696-1764 y530-1076, Menueflaeche (255,238,123) 323460 px, blaue Balken (24,64,213) 38112 px Bbox x416-763 y812-1203"
     },
     {
-      "datei": "run_hd/probe_272.png",
-      "caption": "Nach XTest-Klick (262,272) = Play-Button: Menue zu, Spielbild mit Objektlabel 'kleiner Pirat' (255,210,82: 7769 px, Menueflaeche 0 px) - belegt den Play-Treffer bei y272 (weitere Play-Treffer y274-282 in messung.txt)"
+      "datei": "8bit.png",
+      "caption": "FEHLT: Treiber-8bit-Lauf praesentiert keinen Prompt (empty_hd: 0 px, schwarz/Garble; echtes Pack: 2 px, Gate-First-Frame) - kein neues 8bit.png erzeugt, Archivbild nicht uebernommen. Begruendung und Zahlen in findings und messung.txt (#65g, Laeufe 8a-8d)"
     }
   ]
 }
