@@ -74,3 +74,73 @@ Altes Sichtpaar (ohne Fix) wurde nach archive/sicht65-vor-fix/ verschoben (8bit.
 hd.png, diff.png, messung.txt, meta.json, index.html), nicht geloescht.
 Es gibt in diesem Zwischenstand kein neues 8bit.png/hd.png-Paar (kein 8-Bit-Lauf
 mit Prompt gefahren, kein Prompt im HD-Lauf erreicht).
+
+---
+#65g (2026-12-10, Lane comi-c, Branch fix/lane-c65g auf origin/main aa5af311, Fix eed9fc81):
+Prompt-Stufe mit gemergtem Fix (HD_GUI_OVER_HD=1, Schritt 2.6e) im HD-Lauf GEMESSEN.
+8bit-Lauf mit Treiber run_rapid65.py erzeugt weiterhin KEIN praesentiertes Promptbild
+(s.u. Beleg + Codegrund, daher kein neues 8bit.png; kein Archivbild als 8bit.png ausgegeben).
+
+Aufruf (jeweils pgrep -a scummvm leer, DISPLAY=:99 xdpyinfo ok, ein Prozess je Lauf):
+  HD_GUI_OVER_HD=1 python3 reports/sicht/65/run_rapid65.py hd
+  env -u HD_GUI_OVER_HD python3 reports/sicht/65/run_rapid65.py 8bit   (2x, s.u.)
+Treiber unveraendert (Klick y=288 x=262 wie run_rapid65f.py, move-only nach Up).
+markers (run_rapid_hd/markers.txt): MENU prompttext=2 panel=562317,
+HELD prompttext=2 panel=562013, MOVE0 prompttext=20008 panel=323460, PROMPT_FOUND move0 y=288.
+
+Eigene Farbzaehlung (PIL/numpy, 2560x1920, exakte Farben):
+  hd.png (Prompt, NEU):
+    Prompt (255,210,82) 20008 px, Bbox x696-1764 y530-1076
+    Menueflaeche (255,238,123) 323460 px, Bbox x84-1279 y728-1503
+    Blau (24,64,213) 38112 px, Bbox x416-763 y812-1203
+    Prompt-Innenflaeche x1850-2049/y780-819 einfarbig (156,113,41), 1 Farbe
+    Near-white x1900-2559/y700-1149 0 px; saett. Gruen x853-1707/y1440-1919 0 px
+    (Gruenmaske untere Haelfte 504 px)
+  run_rapid_hd/menu.png (Menue ohne Prompt, gleicher Lauf):
+    Prompt 2 px, Menueflaeche 562317 px (x84-1279 y728-1503),
+    Blau 77856 px (x416-763 y812-1203), Near-white rechts 0 px, Gruen unten-mittig 0 px
+  Vergleich #65f (BEFUND_65f.md): Prompt 20008 px, Menueflaeche 323172 px, Blau 38112 px
+    Bbox x416-763 y812-1203 -> Prompt/Blau identisch, Menueflaeche +288 px (323460).
+  Archiv 8bit VOR Fix (384bfe36, nur Vergleich, NICHT als neues 8bit.png uebernommen):
+    Prompt 20008 px, Menueflaeche 502124 px, Blau 30990 px (x416-763 y812-1219).
+
+8bit-Versuche (#65g, alle ohne HD_GUI_OVER_HD, Raum 9 Save 3):
+  Lauf 8a/8b Treiber wie vorgegeben (hd -> empty_hd):
+    MENU/HELD/MOVE0-7 prompttext=0 panel=0, kein 8bit.png (rc=1).
+    Bilder fast schwarz, nur Garble x0-255/y0-127 (run_rapid_8bit/menu.png der Laeufe 8a/8b
+    wurde durch Lauf 8c ueberschrieben; markers.txt der Folder zeigt die 0-Werte).
+    Grund: empty_hd -> kein Background (_hdBackgroundSurface leer) -> Composite-Gatter
+    gfx.cpp:599 nie aktiv; ohne Composite werden nur unskalierte 8-Bit-Streifen in den
+    2560-Buffer kopiert (s. BEFUND_65d, Zusatzlauf ohne HD-Pack: Zaehlungen 0).
+  Lauf 8c wie 8a, aber RUN/hd als Symlink-Farm auf das echte Pack (Treiber-Code unveraendert,
+    Laufverzeichnis hd/ ist ein Directory, der Treiber-Symlinkpfad faellt damit aus):
+    MENU prompttext=2 panel=364419, MOVE0-7 prompttext=2 panel=364115..364499,
+    Blau 17355 px Bbox x416-763 y812-947, Near-white 0, Gruen unten-mittig 0.
+    Bild = eingefrorener Gate-First-Frame (Menue offen, Kanone darueber), Prompt NICHT
+    praesentiert (2 px statt 20008). Kein 8bit.png daraus erzeugt (waere HD-Gatebild, kein 8-Bit).
+    Grund im Code: HD_OFF_UNTIL=2000000000 (Treiber) greift fuer COMI v8 nicht, weil
+    ScummEngine_v8::setupScummVars (vars.cpp:496ff) VAR_TIMER_TOTAL nie setzt (bleibt 0xFF);
+    Bedingung gfx.cpp:2117 (VAR_TIMER_TOTAL != 0xFF) ist damit immer falsch, das Composite
+    laeuft und wird vom Menue-Gatter (gfx.cpp:599, ohne HD_GUI_OVER_HD) eingefroren.
+    Reines 8-Bit ohne HD-Pack ist mit diesem Binary ebenfalls nicht praesentierbar:
+    hd_path leer wird von ConfMan verworfen, Sibling-Fallback setzt immer einen HD-Pfad
+    (scumm.cpp:1029ff), _hdScale bleibt 4 (hd_asset_manager.cpp:51), HD-Modus immer aktiv.
+  Lauf 8d (explorativ, verworfen): INI-Kopie mit hd_path= + window_maximized=false,
+    Klicks unskaliert (262,288): Fenster 2560x1920 (HD per Sibling), Menu panel=359672,
+    Prompt 2 px - Klicks treffen Quit bei falscher Skalierung nicht. Nicht weiter verfolgt.
+
+Zu den vier Issue-Symptomen (Prompt-Stufe #65g, HD-Bild; 8bit-Vergleich fehlt, s.o.):
+  (a) Fehlende Texte: Im neuen HD-Promptbild Prompttext (255,210,82) 20008 px vollstaendig
+      vorhanden (Wortboxen wie Archiv: Spiel/wirklich/beenden?/Ja/Nein, Bbox s.o.);
+      Menueflaeche 323460 px. Kein fehlender Prompt-Text im HD-Bild.
+  (b) Weisser Artefakt rechts: 0 px Near-white (>=240 alle Kanaele) x1900-2559/y700-1149
+      in hd.png und run_rapid_8bit/menu.png (Lauf 8c).
+  (c) Transparenz der Frage: Prompt-Innenflaeche x1850-2049/y780-819 in hd.png einfarbig
+      (156,113,41), 1 Farbe -> keine Transparenz im HD-Promptbild. 8bit-Vergleich fehlt
+      (Archivwert: dort ebenfalls einfarbig, max. Diff 0).
+  (d) Gruener Artefakt unten mittig: 0 px saettiges Gruen (G>=100,G-R>=40,G-B>=40)
+      x853-1707/y1440-1919 in hd.png, run_rapid_hd/menu.png und Lauf-8c-Bildern;
+      Gruenmaske untere Haelfte 504 px (hd.png) / 505 px (Menuebilder).
+
+Offen: neues 8bit.png-Paarbild (Treiber-8bit praesentiert mit aa5af311-Binary keinen Prompt,
+s. 8a-8d). HD-Promptstufe ist mit den obigen Zahlen gemessen; 8bit-Seite des Paars fehlt.
