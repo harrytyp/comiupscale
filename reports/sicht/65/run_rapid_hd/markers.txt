@@ -1,0 +1,15 @@
+1796932757.656 START mode=hd pid=546926 grid y240..320 step4 x=262 HD_OFF_UNTIL=-
+1796932768.701 WID=0x200015
+1796932776.706 MENU prompttext=2 panel=364386
+1796932778.228 DOWN y=288
+1796932780.583 HELD prompttext=2 panel=364181 alive=True
+1796932780.887 UP released -> move-only prompt presentation test
+1796932783.426 MOVE0 to=(262,288) alive=True prompttext=2 panel=364181
+1796932785.870 MOVE1 to=(200,255) alive=True prompttext=2 panel=364466
+1796932788.490 MOVE2 to=(300,255) alive=True prompttext=2 panel=364082
+1796932791.084 MOVE3 to=(262,288) alive=True prompttext=2 panel=364181
+1796932793.731 MOVE4 to=(150,200) alive=True prompttext=2 panel=364466
+1796932796.217 MOVE5 to=(350,200) alive=True prompttext=2 panel=364466
+1796932798.673 MOVE6 to=(262,255) alive=True prompttext=2 panel=364466
+1796932801.320 MOVE7 to=(262,288) alive=True prompttext=2 panel=364181
+1796932801.320 RESULT ok_y=None
