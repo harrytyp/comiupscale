@@ -1,0 +1,23 @@
+{
+  "issue": 65,
+  "title": "Graphical glitches in the exit menu",
+  "room": 9,
+  "findings": [
+    "Sichtpaar Quit-Rueckfrage Raum 9 (Save-Slot 3, per measure65.sh: setvar 65 109, Taste m, Klick Quit): 8bit.png ohne HD-Komposit (HD_OFF_UNTIL=999999) gegen hd.png (HD-Komposit), beide quit_prompt.png 2560x1920 am Fenster (0,0). Alle Pixel mit Kanal-Differenz >30 (467399) liegen in x16-1275 y796-1547 (Spiel x4-318 y199-386); x>=1280 hat 0 solcher Pixel.",
+    "(a) Prompt-Texte vorhanden und in beiden Bildern gleich stark (Farbe 255,210,82, Wortboxen aus dem 8-Bit-Bild): Spiel 4010/4010 px (x831-1023 y827-912), wirklich 5373/5373, beenden? 5715/5715, Ja 1483/1483 (x847-912 y991-1076), Nein 3425/3425 px (8bit/HD). Kein fehlender Prompt-Text im Paar.",
+    "Menueflaeche/Kanone links: Die blasse Menueflaeche (255,238,123) zaehlt im 8-Bit-Bild 502124 px (x84-1279 y728-1503), im HD-Bild nur 254713 px; die blauen Balken (24,64,213) sinken von 30990 px (x416-763 y812-1219) auf 5540 px (x416-479 y812-958). Im HD-Bild liegt die Kanone ueber dieser Menueflaeche (Differenzbbox oben, diff.png), im 8-Bit-Bild ist die Flaeche frei.",
+    "(b) Weisser Balken rechts: 0 Pixel mit allen Kanaelen >=240 in x1900-2559 y700-1149 in beiden Bildern; die rechte Bildseite ist ab x1280 abweichungsfrei (0 Pixel mit Differenz >30). Kein weisser Balken im Paar messbar.",
+    "(c) Transparenz der Frage: Die Prompt-Innenflaeche x1850-2049 y780-819 ist in beiden Bildern einfarbig (156,113,41) (max. Differenz 0). Die Promptfarbe im Rechteck x480-2079 y760-1123 sinkt im HD-Bild von 357913 auf 302627 px, weil die Kanone die linke Promptflaeche verdeckt - kein Transparenzunterschied in der Innenflaeche.",
+    "(d) Gruener Fleck unten mittig: 0 Pixel saettiges Gruen (G>=100, G-R>=40, G-B>=40) im unteren Mitteldrittel x853-1707 y1440-1919 in beiden Bildern. Die Gruen-Masken der unteren Bildhaelfte sind in beiden Bildern identisch (517 px) - gruene Pixel sind Hintergrundtextur, kein HD-Alleinunterschied."
+  ],
+  "questions": [
+    {
+      "text": "Im Paar ist nur links die HD-Kanone ueber der Menueflaeche sichtbar (Prompt-Texte, rechte Seite und Prompt-Innenflaeche sind pixelgleich gemessen). Welcher Befund entspricht deinem Glitch im Exit-Menue zuerst?",
+      "options": [
+        "a) Die Kanone ueber der Menueflaeche links (HD-Objekt liegt ueber Menue/Prompt, blaue Balken und Menueflaeche verdeckt) - diese Ueberlagerung zuerst pruefen.",
+        "b) Weisser Balken rechts oder Transparenz der Frage - bei dir sichtbar, in diesem Paar ab x1280 aber pixelgleich (0 Abweichungen); dann braucht es deinen Frame/Moment.",
+        "c) Gruener Fleck unten mittig oder fehlende Menue-Texte - bei dir sichtbar, in diesem Paar aber 0 gruene Pixel im unteren Mitteldrittel und alle Prompt-Worte vorhanden; dann bitte diesen Zustand reproduzieren."
+      ]
+    }
+  ]
+}
