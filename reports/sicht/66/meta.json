@@ -1,0 +1,33 @@
+{
+  "issue": 66,
+  "title": "SD-Hintergrund-Flackern beim Erscheinen der Voodoo Lady (Raum 30)",
+  "room": 30,
+  "stand": "Eigener Lauf run_sicht66 mit HD_66_FIX=1, 918 Frames",
+  "fix": "gfx.cpp:2579 (Maskenschleife ueberspringt Objekt 114 bei HD_66_FIX=1), auf main gemergt (3866af16), Binary-Check: strings .../scummvm | grep -c HD_66_FIX = 1",
+  "findings": [
+    "Ursache: Objekt 114 (Inventarbrett, 640x472) wird in der Maskenschleife von renderHDComposite (scummvm/fork/engines/scumm/gfx.cpp:2579) nicht erkannt, weil seine HD-Textur nur fuer Raum 3 existiert. Die Sichtbarkeitsprobe (>25%-Schwelle, gfx.cpp:2579-Kommentar) stuft das geschlossene Brett als sichtbar ein, wenn fremde Flaechen wie die Dialogbox beim Erscheinen der Voodoo Lady ein Viertel des Schirms bedecken (heal=25) - die Maske malt dann fuer einen Frame den ganzen Hintergrund in SD. Nachweis run4/hd66.log: 66MASK frame=605/608 obj=114, fgPct=98.33, maskPx=302080.",
+    "Vorher (run4, ohne Fix): 2 SD-Hintergrund-Frames in 923 Aufnahmen - Dumps 605 und 608, fg 98,3 % (measure66.py run4 --all: frames=923 sd_bg_frames=2 [(606,605),(609,608)]; Details reports/konform/BEFUND_66.md). Vorher-Bild darunter: vorher_glitch.png (Kopie aus reports/konform/issue66/bilder/vorher_glitch_h00605.png).",
+    "Eigener Lauf (run_sicht66, HD_66_FIX=1, --boot-param=30): frames=918 sd_bg_frames(diffHR_bg<0.1)=0 [] (python3 reports/konform/issue66/measure66.py run_sicht66 --all). Uebergangsframe Dump 191 (measure66 frame 192: fg 24,6 %, diffHR_bg 5.83, Hintergrund HD; hd66.log frame 191: heal=25, mask=0, kein 66MASK) - die Voodoo Lady sitzt im Stuhl, der Dialog startet kurz danach (JEV SAY ab F=207 in hd_state.log). In diesem Lauf blieb die Erscheinung danach bestehen: nach act 7 710 weiterhin fg 24,6 %/heal=25 ohne Maske (hd66.log frame 480), Hintergrund HD.",
+    "Sichtpaar aus demselben Lauf, Dump 191 (h00191.ppm/r00191.ppm): Korrelation 0.983 (sicher), mittlere Differenz 18,86 (Aufbereitung wie autopilot/sicht.sh: Korrelationssuche, Ausschnitt, r per LANCZOS auf h-Groesse). Der Fix ist env-gated (gfx.cpp:2579, nur bei HD_66_FIX=1); ohne die Variable ist das Verhalten unveraendert."
+  ],
+  "questions": [
+    {
+      "text": "Das Flickern (SD-Hintergrund beim Stuhl-Dialog-Uebergang) ist im eigenen Lauf mit HD_66_FIX=1 nicht mehr aufgetreten (0 SD-Frames in 918, Uebergangsframe mit HD-Hintergrund). Wie soll es weitergehen?",
+      "options": [
+        "Flicker ist weg, Fix so lassen und standardmaessig aktivieren (Issue schliessen).",
+        "Fix passt, aber die allgemeine Maskenprobe (25-%-Schwelle, fremde Grossflaechen wie die Dialogbox) soll grundsaetzlich angegangen werden.",
+        "Flicker ist beim Melder noch zu sehen, neuer Lauf an genau dieser Stelle."
+      ]
+    }
+  ],
+  "bilder": [
+    {
+      "datei": "vorher_glitch.png",
+      "caption": "Vorher (run4, Dump 605, fg 98,3 %): Voodoo Lady im Stuhl, Hintergrund faellt auf die SD-Ebene zurueck (Objekt-114-Maske)"
+    },
+    {
+      "datei": "hd.png",
+      "caption": "Eigener Lauf mit HD_66_FIX=1, Uebergangsframe Dump 191 (measure66 frame 192, fg 24,6 %, diffHR_bg 5.83): Voodoo Lady im Stuhl, Hintergrund HD, Dialogstart danach (JEV SAY F=207)"
+    }
+  ]
+}
