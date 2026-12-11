@@ -8,6 +8,7 @@ Upscale-Venv (Pillow/numpy):
   /opt/data/local/comi-hd-repo/.venv-upscale/bin/python \
       reports/konform/issue36/measure_issue36.py
 """
+import sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 import numpy as np
@@ -104,7 +105,63 @@ def make_compare(rows, region, scale, out_path, title):
     print(f'geschrieben: {out_path} ({canvas.width}x{canvas.height})')
 
 
+def strict_yellow_mask(a):
+    return ((np.abs(a[:, :, 0] - 255) <= 10) & (np.abs(a[:, :, 1] - 211) <= 10)
+            & (np.abs(a[:, :, 2] - 83) <= 10))
+
+
+def box_stats(path, region):
+    x0, y0, x1, y1 = region
+    a = load_rgb(path)[y0:y1, x0:x1]
+    strict = strict_yellow_mask(a)
+    broad = yellow_mask(a)
+    ys, xs = np.nonzero(broad)
+    bbox = ((int(xs.min()) + x0, int(xs.max()) + x0,
+             int(ys.min()) + y0, int(ys.max()) + y0) if len(xs) else None)
+    return {'strict': int(strict.sum()), 'broad': int(broad.sum()), 'bbox': bbox,
+            'area': (x1 - x0) * (y1 - y0)}
+
+
+def pair_raum77(hd_path, off_h_path, off_r_path):
+    """Kriterium 2 (Auftrag #36h): HD-Dump + 8-Bit-Referenz (hdfontoff), gleicher Frame."""
+    box = (180, 60, 1000, 220)
+    hd = box_stats(hd_path, box)
+    off_h = box_stats(off_h_path, box)
+    off_r = box_stats(off_r_path, (90, 30, 500, 110))
+    print(f'Raum77 HD   {hd_path}')
+    print(f'  Kasten {box}: strict(255,211,83 tol10)={hd["strict"]} '
+          f'({100 * hd["strict"] / hd["area"]:.3f}% der Kastenflaeche {hd["area"]})')
+    print(f'  broad={hd["broad"]} bbox={hd["bbox"]}')
+    print(f'Raum77 8bit {off_h_path} (hdfontoff, HD-Dump)')
+    print(f'  Kasten {box}: strict={off_h["strict"]} broad={off_h["broad"]} bbox={off_h["bbox"]}')
+    print(f'Raum77 8bit {off_r_path} (SD-Referenz, Kasten (90,30)-(500,110))')
+    print(f'  broad={off_r["broad"]} x4={off_r["broad"] * 4} strict={off_r["strict"]} x4={off_r["strict"] * 4}')
+    ref = off_r['broad'] * 4
+    print(f'  Textpixel HD broad={hd["broad"]} gegen 8bit-x4={ref}: '
+          f'Verhaeltnis={hd["broad"] / max(1, ref):.4f} Abweichung={100 * (hd["broad"] - ref) / max(1, ref):+.2f}%')
+    print(f'  strict-Ueberschuss HD-8bitx4={hd["strict"] - ref}px '
+          f'({100 * (hd["strict"] - ref) / (1280 * 960):.4f}% der 1280x960-Bildflaeche)')
+
+
+def pair_raum87(hd_path, off_h_path):
+    """Kriterium 3 (Auftrag #36h), Region wie BEFUND_36FONT: (400,180)-(1200,620)."""
+    region = (400, 180, 1200, 620)
+    hd = box_stats(hd_path, region)
+    off = box_stats(off_h_path, region)
+    print(f'Raum87 HD {hd_path}: strict={hd["strict"]} broad={hd["broad"]}')
+    print(f'Raum87 8bit {off_h_path}: strict={off["strict"]} broad={off["broad"]}')
+    excess = hd['broad'] - off['broad']
+    print(f'  Mehr-Text HD-8bit={excess}px ({100 * excess / (1280 * 960):.4f}% der '
+          f'1280x960-Bildflaeche), Verhaeltnis={hd["broad"] / max(1, off["broad"]):.4f}')
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == '--raum77':
+        pair_raum77(sys.argv[2], sys.argv[3], sys.argv[4])
+        return
+    if len(sys.argv) > 1 and sys.argv[1] == '--raum87':
+        pair_raum87(sys.argv[2], sys.argv[3])
+        return
     print('=== Font-Sheets ===')
     for tag, d in [('IST/Paket (veraltet)', STALE_FONTS), ('KANDIDAT (Manifest)', CAND_FONTS)]:
         print(tag, d)

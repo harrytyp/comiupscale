@@ -1,0 +1,43 @@
+Issue #36h Messung (Produktions-Fonts, Binary scummvm/fork/build-x11/scummvm, Branch fix/lane-c36h ab origin/main 3866af16)
+
+== Font-Sheets Produktion (/opt/data/local/comi-hd-repo/hd/fonts) ==
+FONT0: 3584x3584 cell=224 alpha0..255 alpha255=0.004 alpha0=0.958 Zelle-o(111) deckend=0.012
+FONT1: 3584x3584 cell=224 alpha0..255 alpha255=0.015 alpha0=0.948 Zelle-o(111) deckend=0.032
+FONT2: 3584x3584 cell=224 alpha0..255 alpha255=0.015 alpha0=0.948 Zelle-o(111) deckend=0.032
+FONT3: 3584x3584 cell=224 alpha0..255 alpha255=0.003 alpha0=0.965 Zelle-o(111) deckend=0.007
+FONT4: 3584x3584 cell=224 alpha0..255 alpha255=0.015 alpha0=0.930 Zelle-o(111) deckend=0.026
+Zelle 32 (Leerzeichen): alpha>128-Anteil 0.000 in FONT0..4 (leere Zelle)
+
+== Raum77 Kriterium2: HD run77_final/dumps/h00010.ppm (frame=31) vs 8bit runs dumps_off h00010+r00010 (frame=31) ==
+frames.txt HD: 00010 frame=31 arm=0 t=155 | OFF: 00010 frame=31 arm=0 t=155
+Raum77 HD   /opt/data/worktrees/comi-c/reports/konform/issue36/run77_final/dumps/h00010.ppm
+  Kasten (180, 60, 1000, 220): strict(255,211,83 tol10)=2208 (1.683% der Kastenflaeche 131200)
+  broad=2208 bbox=(182, 457, 94, 135)
+Raum77 8bit /opt/data/worktrees/comi-c/reports/konform/issue36/run77_c36h/dumps_off/h00010.ppm (hdfontoff, HD-Dump)
+  Kasten (180, 60, 1000, 220): strict=2188 broad=2188 bbox=(182, 457, 94, 135)
+Raum77 8bit /opt/data/worktrees/comi-c/reports/konform/issue36/run77_c36h/dumps_off/r00010.ppm (SD-Referenz, Kasten (90,30)-(500,110))
+  broad=547 x4=2188 strict=547 x4=2188
+  Textpixel HD broad=2208 gegen 8bit-x4=2188: Verhaeltnis=1.0091 Abweichung=+0.91%
+  strict-Ueberschuss HD-8bitx4=20px (0.0016% der 1280x960-Bildflaeche)
+
+== Raum87: HD run87_c36h/dumps/h00001.ppm (frame=4) vs 8bit run87_off/dumps/h00001.ppm (frame=4) ==
+frames.txt HD: 00001 frame=4 arm=0 t=20 | OFF: 00001 frame=4 arm=0 t=20
+Raum87 HD /opt/data/worktrees/comi-c/reports/konform/issue36/run87_c36h/dumps/h00001.ppm: strict=9791 broad=9791
+Raum87 8bit /opt/data/worktrees/comi-c/reports/konform/issue36/run87_off/dumps/h00001.ppm: strict=9724 broad=9724
+  Mehr-Text HD-8bit=67px (0.0055% der 1280x960-Bildflaeche), Verhaeltnis=1.0069
+
+== step2.7 Logzeilen ==
+Raum77 run77_final/hd_state_raum77.log:
+F=0 step2.7 fonts: chars=22 glyphs=22 drawn=19 fontMgr=1
+F=30 step2.7 fonts: chars=22 glyphs=22 drawn=19 fontMgr=1
+F=60 step2.7 fonts: chars=22 glyphs=22 drawn=19 fontMgr=1
+F=90 step2.7 fonts: chars=22 glyphs=22 drawn=19 fontMgr=1
+F=120 step2.7 fonts: chars=22 glyphs=22 drawn=19 fontMgr=1
+Raum87 run87_c36h/hd_state_raum87.log:
+F=0 step2.7 fonts: chars=147 glyphs=147 drawn=130 fontMgr=1
+F=30 step2.7 fonts: chars=147 glyphs=147 drawn=130 fontMgr=1
+F=60 step2.7 fonts: chars=147 glyphs=147 drawn=130 fontMgr=1
+F=90 step2.7 fonts: chars=147 glyphs=147 drawn=130 fontMgr=1
+F=120 step2.7 fonts: chars=147 glyphs=147 drawn=130 fontMgr=1
+F=150 step2.7 fonts: chars=147 glyphs=147 drawn=130 fontMgr=1
+Raum77 8bit (hdfontoff) step2.7-Zeilen in run77_c36h/hd_state_raum77_off.log: 0
