@@ -2,16 +2,34 @@
   "issue": 67,
   "title": "Hand hinter dem Ruecken (Raum 19)",
   "room": 19,
+  "fix": "gfx.cpp:4200ff stabiler Sortierlauf, auf main gemergt (4c8eb65b), Build 17:42",
   "findings": [
     "Schauspieler Mitte (Akteur 2, Kostuem 0101), haltender Arm = Glied 3, Cel 127 (63x37). HD vorher F=0: [6,127,1,5,4] - Handcel (Position 1) vor Koerpercel 1 (Position 2), daher hinter dem Torso verdeckt. 8-Bit F=0: [1,5,4,6,127] - Handcel Position 4, nach dem Koerper, vorne.",
-    "Ueber alle Frames: HD vorher 880/880 Frames Handcel vor Koerpercel; 8-Bit 880/880 danach; HD nach Fix 887/887 danach (0 vorher). Ursache: alter Sortierloop gfx.cpp:4200ff war nicht stabil und verwuerfelte Glieder mit gleichem sortKey; Fix = stabiler Bubble-Sort (nur Nachbarn).",
-    "Handflaeche (Texturraum Cel 127, F=0): Haut 246 -> 5183 px sichtbar, Arm+Hand+Skript opak 5777 -> 18800 px. Komposit h00000 (1280x960, Cel-127-Box): Haut-orange 642 -> 1839 px. Messung: python3 reports/konform/issue67/measure_67.py, Details reports/konform/BEFUND_67.md."
+    "Ueber alle Frames: HD vorher 880/880 Frames Handcel vor Koerpercel; 8-Bit 880/880 danach; HD nach Fix 887/887 danach (0 vorher). Ursache: alle Glieder eines Akteurs haben denselben sortKey (Position y minus Layer), und der alte Sortierloop tauschte nicht Nachbarn, sondern i gegen j ueber beliebige Abstaende - damit wurde die Sammelreihenfolge li/si (die 8-Bit-Malreihenfolge) verwuerfelt. Fix = stabiler Bubble-Sort, nur Nachbarn, nur bei echtem >.",
+    "Handflaeche (Texturraum Cel 127, F=0): Haut 246 -> 5183 px sichtbar, Arm+Hand+Skript opak 5777 -> 18800 px. Im Kompositfenster x454-580 y372-452: Haut-orange 642 vor dem Fix, 1665 nach dem Fix, 8-Bit-Referenz desselben Frames 1308 px; Skript-Beige 738 -> 1249 px (8-Bit 1531). Messung: python3 reports/konform/issue67/measure_67.py, Details reports/konform/BEFUND_67.md.",
+    "Neues Sichtpaar aus dem Repo-Build mit Fix: Raum 19, h00006/r00006, Korrelation 0.967 (sicher), mittlere Differenz 18,59."
+  ],
+  "questions": [
+    {
+      "text": "Hand und Skript stehen jetzt vor dem Koerper (Haut-orange 642 vor dem Fix, 1665 danach, 8-Bit 1308). Passt die Stelle so?",
+      "options": [
+        "Ja, passt so - Issue kann geschlossen werden.",
+        "Nein: Kante, Halo oder Groesse am Arm stimmen noch nicht - neuer Lauf an genau dieser Stelle.",
+        "Reihenfolge stimmt, aber ein anderer Aktor oder Raum zeigt dieselbe Verschiebung - dort weitersuchen."
+      ]
+    }
+  ],
+  "paare": [
+    {
+      "caption": "Raum 19, Schauspieler, Arm mit Skript, 4x NAECHSTER Nachbar (Fenster x454-580 y372-452)",
+      "8bit": "hand_8bit.png",
+      "hd": "hand_hd.png"
+    }
   ],
   "bilder": [
     {
       "datei": "ausschnitt.png",
       "caption": "Raum 19, Schauspieler (Akteur 2, Kostuem 0101), NEAREST-Ausschnitt Frame 1: HD vorher (Hand/Skript hinter dem Torso verdeckt) | HD nachher (Hand vor dem Koerper) | 8-Bit-Referenz desselben Frames"
     }
-  ],
-  "questions": []
+  ]
 }
