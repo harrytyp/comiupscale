@@ -2567,6 +2567,17 @@ void ScummEngine::renderHDComposite() {
 			// (Rechteck unten aus x_pos/y_pos und Groesse)
 			if (mod.obj_nr == 0)
 				continue;
+			// Issue #66 (HD_66_FIX=1): the fullscreen inventory board (obj 114,
+			// 640x472) must never fill this mask. Its HD lookup here uses the
+			// current room, but the board asset exists only as room 3, so the
+			// lookup always misses outside room 3; the generic >25% visibility
+			// probe then passes whenever unrelated content (e.g. the dialog
+			// box after the Voodoo Lady appears in room 30) covers a quarter
+			// of the screen, and step 2 paints the whole rect in 8-bit for
+			// that frame. The board itself is drawn by the dedicated deferred
+			// paths (2.6c, blast queue), not by this mask.
+			if (getenv("HD_66_FIX") && mod.obj_nr == 114)
+				continue;
 			// Ein Raumobjekt, das nicht mehr im Raum liegt (z.B. ins Inventar aufgenommen),
 			// darf keine 8-Bit-Maske mehr bekommen. Sonst zwingt die Maske den alten
 			// Objektkasten als 8-Bit-Vordergrund ueber das HD-Bild (Issue #16: der
@@ -2614,6 +2625,19 @@ void ScummEngine::renderHDComposite() {
 						hdPrintf("MASKE obj=%d verworfen sichtbar=%d/%d p=(%d,%d) sz=%dx%d",
 						         mod.obj_nr, sichtbar, geprueft, rx, ry, mod.width, mod.height);
 					continue;
+				}
+			}
+			// Issue #66: per-frame trace of every object that actually fills the mask.
+			if (getenv("HD_TRACE_66")) {
+				static FILE *f66m = nullptr;
+				if (!f66m)
+					f66m = fopen("hd66.log", "a");
+				if (f66m) {
+					fprintf(f66m, "66MASK frame=%d room=%d obj=%d state=%d pack=%d rx=%d ry=%d w=%d h=%d fl=%d\n",
+					        (int)_hdFrameCount, _currentRoom, mod.obj_nr, mod.state,
+					        hdPackState(mod.state & 0xF), rx, ry, mod.width, mod.height,
+					        (int)mod.fl_object_index);
+					fflush(f66m);
 				}
 			}
 			// HD_SPY=1: welches Objekt die Maske fuellt (Nummer, Groesse, Lage).
@@ -2846,6 +2870,23 @@ int step2_fgPixels = 0;
 			        hdFgRegionX(), hdFgRegionY(), hdFgRegionW(), hdFgRegionH(),
 			        sdX, (_hdCurrentRoom == _currentRoom && _hdCleanValid) ? 1 : 0);
 			fclose(rf);
+		}
+	}
+	// Issue #66: per-frame trace of the step2 foreground decision + clean-template state.
+	if (getenv("HD_TRACE_66")) {
+		static FILE *f66 = nullptr;
+		if (!f66)
+			f66 = fopen("hd66.log", "a");
+		if (f66) {
+			fprintf(f66, "66A frame=%d room=%d fg=%d fgPct=%.2f mask=%d maskPx=%ld heal=%d clean=%d hdRoom=%d cleanX=%d sdL=%d sdT=%d cam=%d,%d userPut=%d bg=%dx%d inv=%d mouse=%d,%d\n",
+			        (int)_hdFrameCount, _currentRoom, step2_fgPixels,
+			        100.0 * step2_fgPixels / MAX(1, visW * visH), hdMissingRects, hdMaskPx,
+			        hdHealPct, (_hdCurrentRoom == _currentRoom && _hdCleanValid) ? 1 : 0,
+			        _hdCurrentRoom, _hdCleanXStart, sdLeft, sdTop,
+			        (int)camera._cur.x, (int)camera._cur.y, (int)_userPut,
+			        (int)_hdBackgroundSurface.w, (int)_hdBackgroundSurface.h,
+			        _hdInventoryOpen ? 1 : 0, _mouse.x, _mouse.y);
+			fflush(f66);
 		}
 	}
 	{
@@ -5639,6 +5680,47 @@ int step2_fgPixels = 0;
 		}
 	}
 
+	// Issue #66: final composite vs HD background in a pure-background sample
+	// (game x 8..120, y 8..72). Mismatch ~100% means an SD layer painted over
+	// the HD background in this frame, whichever step did it.
+	if (getenv("HD_TRACE_66")) {
+		static FILE *f66b = nullptr;
+		if (!f66b)
+			f66b = fopen("hd66.log", "a");
+		if (f66b && _hdBackgroundSurface.getPixels() && _hdComposite.getPixels()) {
+			const int sc = MAX(1, (int)_hdScale);
+			const int bBpp = _hdBackgroundSurface.format.bytesPerPixel;
+			int bn = 0, bdiff = 0;
+			for (int gy = 8; gy < 72; gy += 2) {
+				for (int gx = 8; gx < 120; gx += 2) {
+					const int hx = gx * sc, hy = gy * sc;
+					const int bx = srcBgX + hx, by = srcBgY + hy;
+					if (hx < 0 || hy < 0 || hx >= _hdComposite.w || hy >= _hdComposite.h ||
+						bx < 0 || by < 0 || bx >= _hdBackgroundSurface.w || by >= _hdBackgroundSurface.h)
+						continue;
+					const uint32 cp = *(const uint32 *)_hdComposite.getBasePtr(hx, hy);
+					uint32 bp;
+					if (bBpp == 4) {
+						bp = *(const uint32 *)_hdBackgroundSurface.getBasePtr(bx, by);
+					} else {
+						const byte *bs = (const byte *)_hdBackgroundSurface.getBasePtr(bx, by);
+						bp = (uint32)bs[0] | ((uint32)bs[1] << 8) | ((uint32)bs[2] << 16) | 0xFF000000u;
+					}
+					const int dr = (int)(cp & 0xFF) - (int)(bp & 0xFF);
+					const int dg = (int)((cp >> 8) & 0xFF) - (int)((bp >> 8) & 0xFF);
+					const int db = (int)((cp >> 16) & 0xFF) - (int)((bp >> 16) & 0xFF);
+					if (dr > 16 || dr < -16 || dg > 16 || dg < -16 || db > 16 || db < -16)
+						bdiff++;
+					bn++;
+				}
+			}
+			fprintf(f66b, "66B frame=%d room=%d bgDiff=%d bgN=%d bgDiffPct=%.2f\n",
+			        (int)_hdFrameCount, _currentRoom, bdiff, bn,
+			        bn ? 100.0 * bdiff / bn : 0.0);
+			fflush(f66b);
+		}
+	}
+
 	// Step 3: Copy the entire HD composite to the system buffer
 	// Clamp to screen dimensions to avoid assertion failure on small displays
 	uint32 hdUpT0 = g_system->getMillis();
@@ -5918,7 +6000,10 @@ int step2_fgPixels = 0;
 			// (Raum 40, zwei von fuenf Laeufen am 22.11.).
 			nimm = _hdCurrentRoom == _currentRoom && hdSeqTick++ % 3 == 0;
 		}
-		if (nimm && hdSeqNo < 200) {
+		// Issue #66: HD_DUMP_MAX hebt die 200er-Grenze fuer dichte Aufnahmen
+		// (HD_CAPTURE_STEP=1) an; ohne die Variable bleibt es bei 200.
+		static int hdDumpMax = getenv("HD_DUMP_MAX") ? atoi(getenv("HD_DUMP_MAX")) : 200;
+		if (nimm && hdSeqNo < hdDumpMax) {
 			char spath[512], rpath[512];
 			snprintf(spath, sizeof(spath), "%s/h%05d.ppm", hdSeqDir, hdSeqNo);
 			snprintf(rpath, sizeof(rpath), "%s/r%05d.ppm", hdSeqDir, hdSeqNo);
