@@ -2576,7 +2576,7 @@ void ScummEngine::renderHDComposite() {
 			// of the screen, and step 2 paints the whole rect in 8-bit for
 			// that frame. The board itself is drawn by the dedicated deferred
 			// paths (2.6c, blast queue), not by this mask.
-			if (getenv("HD_66_FIX") && mod.obj_nr == 114)
+			if (getenv("HD_66_FIX") && getenv("HD_66_FIX")[0] == '1' && mod.obj_nr == 114)
 				continue;
 			// Ein Raumobjekt, das nicht mehr im Raum liegt (z.B. ins Inventar aufgenommen),
 			// darf keine 8-Bit-Maske mehr bekommen. Sonst zwingt die Maske den alten
