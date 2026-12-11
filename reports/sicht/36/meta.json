@@ -1,0 +1,24 @@
+{
+  "issue": 36,
+  "title": "HD-Text ueber HD-Objekt (Raum 77 SAY, #36h)",
+  "room": 77,
+  "findings": [
+    "Raum 77 SAY 'oberes Ende der Klippe', Frame 31 (seq00010): HD-Textpixel (broad gelb) 2208 gegen 8-Bit x4 2188 (+0,91 %), gleiche BBox (182,457,94,135). Strict-Gelb (255,211,83 tol10) HD 2208 = 1,683 % der Box (180,60)-(1000,220) - das sind die Glyphenstriche in der Referenzfarbe selbst (8-Bit strict 2188), keine Rechteckfuellung (Ueberschuss nur +20 px).",
+    "step2.7 Raum 77 (5 Zeilen): chars=22 glyphs=22 drawn=19 - 3 Leerzeichen als leere Zellen (hd_font_manager.cpp:234), alle 19 sichtbaren Glyphen gezeichnet. Raum 87 Titel: chars=147 glyphs=147 drawn=130, HD 9791 gegen 8-Bit 9724 (+67 px = 0,0055 % des Bildes). Details: reports/konform/BEFUND_36h.md, Messung reports/konform/issue36/messung_c36h.txt."
+  ],
+  "questions": [
+    {
+      "text": "HD-SAY-Zeile in Raum 77 lesbar ohne gelbe Rechtecke, Textstaerke +0,91 % gegen 8-Bit. Passt die Stelle so?",
+      "options": [
+        "Ja, passt so - Issue kann geschlossen werden.",
+        "Nein: Textbild/Groesse/Farbe an dieser Stelle noch falsch - neuer Lauf an genau dieser Stelle."
+      ]
+    }
+  ],
+  "bilder": [
+    {
+      "datei": "ausschnitt.png",
+      "caption": "Raum 77 SAY 'oberes Ende der Klippe', Kasten (180,60)-(1000,220), 2x NEAREST, Frame 31: oben 8-Bit (hdfontoff), unten HD mit Produktions-Fonts"
+    }
+  ]
+}
