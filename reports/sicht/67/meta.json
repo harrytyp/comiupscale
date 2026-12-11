@@ -1,0 +1,17 @@
+{
+  "issue": 67,
+  "title": "Hand hinter dem Ruecken (Raum 19)",
+  "room": 19,
+  "findings": [
+    "Schauspieler Mitte (Akteur 2, Kostuem 0101), haltender Arm = Glied 3, Cel 127 (63x37). HD vorher F=0: [6,127,1,5,4] - Handcel (Position 1) vor Koerpercel 1 (Position 2), daher hinter dem Torso verdeckt. 8-Bit F=0: [1,5,4,6,127] - Handcel Position 4, nach dem Koerper, vorne.",
+    "Ueber alle Frames: HD vorher 880/880 Frames Handcel vor Koerpercel; 8-Bit 880/880 danach; HD nach Fix 887/887 danach (0 vorher). Ursache: alter Sortierloop gfx.cpp:4200ff war nicht stabil und verwuerfelte Glieder mit gleichem sortKey; Fix = stabiler Bubble-Sort (nur Nachbarn).",
+    "Handflaeche (Texturraum Cel 127, F=0): Haut 246 -> 5183 px sichtbar, Arm+Hand+Skript opak 5777 -> 18800 px. Komposit h00000 (1280x960, Cel-127-Box): Haut-orange 642 -> 1839 px. Messung: python3 reports/konform/issue67/measure_67.py, Details reports/konform/BEFUND_67.md."
+  ],
+  "bilder": [
+    {
+      "datei": "ausschnitt.png",
+      "caption": "Raum 19, Schauspieler (Akteur 2, Kostuem 0101), NEAREST-Ausschnitt Frame 1: HD vorher (Hand/Skript hinter dem Torso verdeckt) | HD nachher (Hand vor dem Koerper) | 8-Bit-Referenz desselben Frames"
+    }
+  ],
+  "questions": []
+}
