@@ -4198,12 +4198,19 @@ int step2_fgPixels = 0;
 		}
 
 		// Bubble sort by sortKey (same as original engine — stable, works for <100 objects)
-		for (int j = 0; j < numEntries; j++) {
-			for (int i = 0; i < numEntries; i++) {
-				if (entries[i].sortKey > entries[j].sortKey) {
+		// #67: Der fruehere Doppelloop (Tausch i<->j bei jedem groesseren Schluessel)
+		// war nicht stabil: Eintraege mit gleichem sortKey (alle Glieder eines
+		// Akteurs, gfx.cpp:4147) wurden dabei gegen andere Akteure vertauscht und
+		// in der Figur verwuerfelt. Die Sammelreihenfolge (li,si) ist die
+		// 8-Bit-Malreihenfolge (base-costume.cpp:55, akos.cpp:335ff), also nur
+		// benachbarte Eintraege tauschen und nur bei echtem ">" — dann bleibt die
+		// Reihenfolge innerhalb gleicher sortKey erhalten.
+		for (int j = numEntries; j > 0; j--) {
+			for (int i = 0; i < j - 1; i++) {
+				if (entries[i].sortKey > entries[i + 1].sortKey) {
 					HdCostumeEntry tmp = entries[i];
-					entries[i] = entries[j];
-					entries[j] = tmp;
+					entries[i] = entries[i + 1];
+					entries[i + 1] = tmp;
 				}
 			}
 		}
