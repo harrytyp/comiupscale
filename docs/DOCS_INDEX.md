@@ -84,6 +84,7 @@ Documents capturing project state, audit findings, and progress tracking.
 | 20 | `docs/STATUS.md` | **Project status report (2026-05-26)** — what works (HD backgrounds, objects, costumes, fonts, builds), what's broken (HD videos, sword cursor, object culling, flickering), build details, known issues with root causes and priorities. | → `docs/BUILD.md` → `docs/TECHNICAL_REPORT.md` → `docs/PLAN_QUALITY_FIX.md` | **Active** |
 | 21 | `docs/AUDIT_SUMMARY.md` | **Full repository audit (2026-07-01)** — scope covers docs, scripts, patches, config. Finds: doc proliferation (7 of 14 active), script version proliferation (6 versions of `add_object_alpha`), orphaned config (`config/paths.yaml`), patch redundancy, build artifacts in tree. Priority actions listed. | → `docs/SCRIPT_INVENTORY.md` → `docs/REPO_STRUCTURE.md` → `docs/AGENTS.md` | **Active** |
 | 22 | `docs/SCRIPT_INVENTORY.md` | _(also listed in Pipeline above)_ Script inventory generated from audit. | → `docs/AUDIT_SUMMARY.md` | **Active** |
+| 23 | `reports/konform/BEFUND_EBENEN1.md` | **COMI E1 (2026-12-12):** HD composite moved behind UI (verbs/text) and 2.6b alpha-mask exception lifted, behind `HD_EBENEN_FIX` (default off); measured with rooms 19/30 sight pairs, regress green, text criterion in strong form still open (idle frames, no covered talk text). | → `reports/sicht/ebenen1/` → `scummvm/fork/engines/scumm/gfx.cpp:587` | **Active** |
 
 ---
 
