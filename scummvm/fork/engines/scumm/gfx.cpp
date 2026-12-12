@@ -577,11 +577,21 @@ void ScummEngine::drawDirtyScreenParts() {
 			              _hdBackgroundSurface.getPixels() ? 1 : 0,
 			              _hdInventoryOpen ? 1 : 0, _hdCaptureArmed ? 1 : 0, (int)_hdSeqWritten);
 	}
-	// Update verbs
-	updateDirtyScreen(kVerbVirtScreen);
+	// HD_EBENEN_FIX (Etappe 1): HD composite behind the UI instead of over
+	// it. New order: main scene, HD composite, then verb/text virtual
+	// screens on top. Inside the composite, step 2.6b likewise drops its
+	// alpha-mask exception when the switch is on, so 8-bit UI/content
+	// stamps over HD objects too (actor bounding-box protection stays).
+	// Switch off (default) keeps the original order exactly:
+	// verbs, text, main scene, HD composite.
+	const bool hdEbenenFix = getenv("HD_EBENEN_FIX") != nullptr;
+	if (!hdEbenenFix) {
+		// Update verbs
+		updateDirtyScreen(kVerbVirtScreen);
 
-	// Update the conversation area (at the top of the screen)
-	updateDirtyScreen(kTextVirtScreen);
+		// Update the conversation area (at the top of the screen)
+		updateDirtyScreen(kTextVirtScreen);
+	}
 
 	// Update game area ("stage")
 	if (camera._last.x != camera._cur.x || (_game.version >= 7 && (camera._cur.y != camera._last.y))) {
@@ -638,6 +648,14 @@ void ScummEngine::drawDirtyScreenParts() {
 			         hdCompSum / hdCompN, hdCompMax, hdCompN);
 			hdCompSum = 0; hdCompMax = 0; hdCompN = 0;
 		}
+	}
+	if (hdEbenenFix) {
+		// HD_EBENEN_FIX: verb/text bands on top of the HD composite (they
+		// were skipped before the main scene blit above). Without the
+		// switch this block never runs and the order stays verb, text,
+		// main, HD.
+		updateDirtyScreen(kVerbVirtScreen);
+		updateDirtyScreen(kTextVirtScreen);
 	}
 	// Issue #53l: In einem Lauf ohne HD-Pack wird renderHDComposite() nie
 	// aufgerufen, dann erreicht auch der hdPrintf-Puffer die Datei nie. Mit
@@ -5068,6 +5086,13 @@ int step2_fgPixels = 0;
 				| (0xFF << 24);
 		}
 
+		// HD_EBENEN_FIX: drop the hdAlphaMask exception below so the 8-bit
+		// diff (UI/content over the clean background) also stamps over HD
+		// objects/costumes. The actor bounding-box protection stays, so an
+		// actor's own 8-bit rest still does not paint over its HD costume.
+		// Read once per frame here, never per pixel.
+		const bool hdEbenenFix26b = getenv("HD_EBENEN_FIX") != nullptr;
+
 		// Build actor bounding box mask (P2: static buffer, no calloc per frame)
 		const int bboxMaskSize = visW * visH;
 		static byte *actorBBoxMask = nullptr;
@@ -5149,7 +5174,7 @@ int step2_fgPixels = 0;
 					uint32 *dstRow = (uint32 *)_hdComposite.getBasePtr(dx_start, dy);
 					int maskOff = dy * hdW;
 					for (int dx = dx_start; dx < dx_end; dx++) {
-						if (hdAlphaMask[maskOff + dx])
+						if (hdAlphaMask[maskOff + dx] && !hdEbenenFix26b)
 							continue;
 						dstRow[dx - dx_start] = rgba;
 						wroteAny = true;
