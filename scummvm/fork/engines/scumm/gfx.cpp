@@ -163,7 +163,8 @@ enum HdDebugBit2 : uint64 {
 	kHdDbgNoRing = 1ull << 48,
 	kHdDbgNoShadowBlend = 1ull << 49,
 	kHdDbgAlphaSpy = 1ull << 50,
-	kHdDbgNoRest8 = 1ull << 51
+	kHdDbgNoRest8 = 1ull << 51,
+	kHdDbgLayerModel = 1ull << 52
 };
 
 struct HdDebugFlag {
@@ -223,15 +224,12 @@ static const HdDebugFlag hdDebugFlags[] = {
 	{ kHdDbgNoRing, "HD_NO_RING" },
 	{ kHdDbgNoShadowBlend, "HD_NO_SHADOWBLEND" },
 	{ kHdDbgAlphaSpy, "HD_ALPHA_SPY" },
-	{ kHdDbgNoRest8, "HD_NO_REST8" }
+	{ kHdDbgNoRest8, "HD_NO_REST8" },
+	{ kHdDbgLayerModel, "HD_LAYER_MODEL" }
 };
 
-// M2 (docs/MASKEN-MODELL.md, Etappe 2): der eine Migrationsschalter. Einmal
-// gelesen wie die HD_DEBUG-Maske; kein weiterer neuer Name. Default aus.
-static bool hdLayerModelOn() {
-	static const bool an = getenv("HD_LAYER_MODEL") != nullptr;
-	return an;
-}
+// M2b: der Migrationsschalter ist jetzt Bit 52 der HD_DEBUG-Maske (s. o. in
+// Enum und Tabelle); hdLayerModelOn() unten liest nur noch die gebaute Maske.
 
 // Die eine Alpha-Regel, einzige Stelle: maske8 = 255, wo die 8-Bit-Ebene den
 // Punkt gegen die saubere Vorlage schon belegt, sonst 0; hdAlpha = Alpha der
@@ -249,23 +247,32 @@ static uint64 hdDebugMaskBuild() {
 	if (const char *v = getenv("HD_DEBUG"))
 		mask |= (uint64)strtoul(v, nullptr, 0);
 	for (const HdDebugFlag &f : hdDebugFlags) {
-		// HD_LAYER_MODEL an: die sieben Alpha-Sonderfaelle der Gruppe 2a werden
-		// gar nicht erst gesetzt, also auch nicht gefragt. Ihre Wirkung geht
-		// in der Regel auf (hdLayerAlpha + Schritt 2.6/rest8 in renderHDComposite).
-		if (hdLayerModelOn() &&
-		    (f.bit == kHdDbgMaskAlle || f.bit == kHdDbgNoMaskw || f.bit == kHdDbgNoRest8 ||
-		     f.bit == kHdDbgNoA0Restore || f.bit == kHdDbgNoRing || f.bit == kHdDbgNoShadowBlend ||
-		     f.bit == kHdDbgClip8Bit))
-			continue;
 		if (getenv(f.name))
 			mask |= f.bit;
 	}
+	// M2b: Layer-Modell an (Bit 52, aus der HD_DEBUG-Zahl oder dem Namen in der
+	// Tabelle oben): die sieben Alpha-Sonderfaelle der Gruppe 2a werden nicht
+	// gesetzt, also auch nicht gefragt. Ihre Wirkung geht in der Regel auf
+	// (hdLayerAlpha + Schritt 2.6/rest8 in renderHDComposite). Die Maske ist
+	// hier noch im Aufbau, darum wird das Bit direkt geprueft statt ueber
+	// hdLayerModelOn()/hdDbg() (die erst die fertige Maske lesen).
+	if (mask & kHdDbgLayerModel)
+		mask &= ~(uint64)(kHdDbgMaskAlle | kHdDbgNoMaskw | kHdDbgNoRest8 |
+		                  kHdDbgNoA0Restore | kHdDbgNoRing | kHdDbgNoShadowBlend |
+		                  kHdDbgClip8Bit);
 	return mask;
 }
 
 static bool hdDbg(uint64 bit) {
 	static const uint64 mask = hdDebugMaskBuild();
 	return (mask & bit) != 0;
+}
+
+// M2b (docs/MASKEN-MODELL.md, Etappe 2): der eine Migrationsschalter, jetzt
+// Bit 52 der HD_DEBUG-Maske statt eines eigenen Lesewegs. Einmal gebaut wie
+// alle Bits; Default aus (ohne das Bit kein Sichtverhalten geaendert).
+static bool hdLayerModelOn() {
+	return hdDbg(kHdDbgLayerModel);
 }
 
 struct HdEnvValues {
