@@ -109,8 +109,8 @@ static const int8 shake_positions[NUM_SHAKE_POSITIONS] = {
 // pro Pixel, Objekt oder Opcode im Zeichenweg.
 enum HdDebugBit : uint32 {
 	kHdDbgTraceSkip = 1u << 0,
-	kHdDbgEbenenFix = 1u << 1,
-	kHdDbgGuiOverHd = 1u << 2,
+	// Bits 1 und 2 sind mit M3 (Etappe 3, Reihenfolge aus Layer-IDs)
+	// entfallen; sie werden nicht neu vergeben und nicht umnummeriert.
 	kHdDbgLogFlush = 1u << 3,
 	kHdDbgFgDirty = 1u << 4,
 	kHdDbgSuppressCursor = 1u << 5,
@@ -174,8 +174,6 @@ struct HdDebugFlag {
 
 static const HdDebugFlag hdDebugFlags[] = {
 	{ kHdDbgTraceSkip, "HD_TRACE_SKIP" },
-	{ kHdDbgEbenenFix, "HD_EBENEN_FIX" },
-	{ kHdDbgGuiOverHd, "HD_GUI_OVER_HD" },
 	{ kHdDbgLogFlush, "HD_LOG_FLUSH" },
 	{ kHdDbgFgDirty, "HD_FG_DIRTY" },
 	{ kHdDbgSuppressCursor, "HD_SUPPRESS_CURSOR" },
@@ -273,6 +271,32 @@ static bool hdDbg(uint64 bit) {
 // alle Bits; Default aus (ohne das Bit kein Sichtverhalten geaendert).
 static bool hdLayerModelOn() {
 	return hdDbg(kHdDbgLayerModel);
+}
+
+// M3 (docs/MASKEN-MODELL.md Etappe 3): die sieben Layer-IDs, feste
+// Nummern, aufsteigende Zeichenreihenfolge. Die Nummer ist die einzige
+// Wahrheit fuer die Reihenfolge; SCHRIFT (60) bleibt die Obergrenze,
+// es kommt keine Schicht darueber.
+enum HdLayerId {
+	kHdLayerCleanBg = 0,
+	kHdLayerScene8Bit = 10,
+	kHdLayerActors = 20,
+	kHdLayerHdObjekte = 30,
+	kHdLayerUi = 40,
+	kHdLayerCursor = 50,
+	kHdLayerSchrift = 60
+};
+
+// Die eine Ableitung der Zeichenreihenfolge (Etappe 3): UI (40) liegt
+// ueber HD_OBJEKTE (30). Sie ersetzt die beiden frueheren Einzelschalter
+// fuer Verb/Text hinter dem HD-Komposit, den 8-Bit-Stempel in Schritt
+// 2.6b und die GUI-Wiederholung in Schritt 2.6e samt der Komposit-
+// Sperre bei offenem Menue. SCHRIFT (60) steht ueber beiden und wird
+// hier nicht angefasst (Schritt 2.7). Mit HD_LAYER_MODEL aus bleibt die
+// alte Reihenfolge exakt stehen (Default aus, bis die Sichtpaare
+// gesehen sind). Einzige Stelle; gfx_gui.cpp fragt dieselbe Ableitung.
+bool hdLayerUiOverHd() {
+	return hdLayerModelOn() && kHdLayerUi > kHdLayerHdObjekte;
 }
 
 struct HdEnvValues {
@@ -821,15 +845,14 @@ void ScummEngine::drawDirtyScreenParts() {
 			              _hdBackgroundSurface.getPixels() ? 1 : 0,
 			              _hdInventoryOpen ? 1 : 0, _hdCaptureArmed ? 1 : 0, (int)_hdSeqWritten);
 	}
-	// HD_EBENEN_FIX (Etappe 1): HD composite behind the UI instead of over
-	// it. New order: main scene, HD composite, then verb/text virtual
-	// screens on top. Inside the composite, step 2.6b likewise drops its
-	// alpha-mask exception when the switch is on, so 8-bit UI/content
-	// stamps over HD objects too (actor bounding-box protection stays).
-	// Switch off (default) keeps the original order exactly:
-	// verbs, text, main scene, HD composite.
-	const bool hdEbenenFix = hdDbg(kHdDbgEbenenFix);
-	if (!hdEbenenFix) {
+	// M3 (Etappe 3): die Reihenfolge kommt aus den Layer-IDs, abgeleitet
+	// an der einen Stelle hdLayerUiOverHd (UI 40 ueber HD_OBJEKTE 30).
+	// An: Hauptbild, HD-Komposit, dann Verb/Text. Im Komposit faellt
+	// Schritt 2.6b dann seine hdAlphaMask-Ausnahme, sodass der
+	// 8-Bit-Stempel auch ueber HD-Objekte geht (Actor-BBox-Schutz bleibt).
+	// Aus (Default): alte Reihenfolge exakt: Verb, Text, Hauptbild, HD.
+	const bool hdUiOverHd = hdLayerUiOverHd();
+	if (!hdUiOverHd) {
 		// Update verbs
 		updateDirtyScreen(kVerbVirtScreen);
 
@@ -850,12 +873,12 @@ void ScummEngine::drawDirtyScreenParts() {
 	// Issue #65: While the original main menu or the CoMI quit prompt is open, the
 	// 8-bit frame already holds the GUI on top of the scene. Compositing HD here
 	// would paint HD objects/costumes over that GUI surface, so stay 8-bit.
-	// Issue #65f: With HD_GUI_OVER_HD=1 the composite runs anyway and replays
-	// the open GUI rectangle at the end of renderHDComposite (step 2.6e),
-	// after HD objects/costumes, so the GUI ends up on top. Without the env
-	// variable this gate is unchanged.
-	const bool hdGuiOverHd = hdDbg(kHdDbgGuiOverHd);
-	if (_hdScale > 1 && _hdBackgroundSurface.getPixels() && (hdGuiOverHd || (!_mainMenuIsActive && !_comiQuitMenuIsOpen))) {
+	// Issue #65f / M3: Liegt UI (40) ueber HD_OBJEKTE (30), laeuft das
+	// Komposit trotzdem und spielt das offene GUI-Rechteck am Ende von
+	// renderHDComposite (Schritt 2.6e) nach den HD-Objekten wieder auf,
+	// sodass die GUI oben landet. Ohne Layer-Modell bleibt diese
+	// Sperre unveraendert.
+	if (_hdScale > 1 && _hdBackgroundSurface.getPixels() && (hdUiOverHd || (!_mainMenuIsActive && !_comiQuitMenuIsOpen))) {
 		// Maus fuer den Test setzen: HD_MOUSE_AT="x,y", optional HD_MOUSE_AT2="x,y" ab Frame 5.
 		if (const char *hdMA = hdEnvValues().mouseAt) {
 			static int hdFrameNo = 0;
@@ -876,8 +899,8 @@ void ScummEngine::drawDirtyScreenParts() {
 		renderHDComposite();
 		// Der Systemcursor muss nach jedem HD-Neuaufbau neu gezeichnet werden. Sonst bleibt das
 		// alte Cursorbild als Rest stehen, bis sich das Cursor-Bild selbst aendert (Issue #35).
-		// E2: Kill-Schalter HD_CURSOR_FIX_OFF entfernt (Messung Raum 19, HD_EBENEN_FIX=1:
-		// an/aus 0 px im Dump); das Neuzeichnen selbst bleibt Standard-Verhalten.
+		// E2: Kill-Schalter HD_CURSOR_FIX_OFF entfernt (Messung Raum 19,
+		// UI ueber HD an/aus 0 px im Dump); das Neuzeichnen bleibt Standard.
 		if (CursorMan.isVisible()) {
 			CursorMan.showMouse(false);
 			CursorMan.showMouse(true);
@@ -895,11 +918,11 @@ void ScummEngine::drawDirtyScreenParts() {
 			hdCompSum = 0; hdCompMax = 0; hdCompN = 0;
 		}
 	}
-	if (hdEbenenFix) {
-		// HD_EBENEN_FIX: verb/text bands on top of the HD composite (they
-		// were skipped before the main scene blit above). Without the
-		// switch this block never runs and the order stays verb, text,
-		// main, HD.
+	if (hdUiOverHd) {
+		// M3: Verb/Text-Baender ueber dem HD-Komposit (UI 40 ueber
+		// HD_OBJEKTE 30; oben vor dem Hauptbild uebersprungen). Ohne
+		// Layer-Modell laeuft der Block nie: Reihenfolge Verb, Text,
+		// Hauptbild, HD. SCHRIFT (60) bleibt im Komposit (2.7) oben.
 		updateDirtyScreen(kVerbVirtScreen);
 		updateDirtyScreen(kTextVirtScreen);
 	}
@@ -2330,7 +2353,7 @@ void ScummEngine::renderHDComposite() {
 	struct HdActorFlags {
 		bool spy, traceDraw, noRowspan, noClipmask, maskSpy, clip8;
 		bool keinA0Restore, keineMaske, ringAn, keinShadowBlend, alphaSpy;
-		bool noRest8, ebenenFix, traceActors, traceMissing, layerModel;
+		bool noRest8, uiOverHd, traceActors, traceMissing, layerModel;
 		int spanMargin, clip8Tol;
 	};
 	static const HdActorFlags actorFlags = [] {
@@ -2365,7 +2388,9 @@ void ScummEngine::renderHDComposite() {
 		f.spanMargin = hdEnvValues().spanMargin;
 		f.clip8Tol = hdEnvValues().clip8Tol;
 		f.alphaSpy = hdDbg(kHdDbgAlphaSpy);
-		f.ebenenFix = hdDbg(kHdDbgEbenenFix);
+		// M3: Reihenfolge aus der Layer-ID (UI 40 ueber HD_OBJEKTE 30),
+		// eine Ableitung fuer 2.6b und 2.6e statt zweier Schalter.
+		f.uiOverHd = hdLayerUiOverHd();
 		f.traceActors = hdDbg(kHdDbgTraceActors);
 		f.traceMissing = hdDbg(kHdDbgTraceMissing);
 		return f;
@@ -5422,12 +5447,12 @@ int step2_fgPixels = 0;
 				| (0xFF << 24);
 		}
 
-		// HD_EBENEN_FIX: drop the hdAlphaMask exception below so the 8-bit
-		// diff (UI/content over the clean background) also stamps over HD
-		// objects/costumes. The actor bounding-box protection stays, so an
-		// actor's own 8-bit rest still does not paint over its HD costume.
-		// Read once per frame here, never per pixel.
-		const bool hdEbenenFix26b = actorFlags.ebenenFix;
+		// M3: UI (40) ueber HD_OBJEKTE (30): die hdAlphaMask-Ausnahme
+		// unten faellt, der 8-Bit-Diff stempelt auch ueber HD-Objekte/
+		// -Kostueme. Der Actor-BBox-Schutz bleibt, der eigene
+		// 8-Bit-Rest malt nicht ueber das eigene HD-Kostuem.
+		// Einmal je Bild gelesen (Cel-Flags), nie je Pixel.
+		const bool hdUiOverHd26b = actorFlags.uiOverHd;
 
 		// Build actor bounding box mask (P2: static buffer, no calloc per frame)
 		const int bboxMaskSize = visW * visH;
@@ -5510,7 +5535,7 @@ int step2_fgPixels = 0;
 					uint32 *dstRow = (uint32 *)_hdComposite.getBasePtr(dx_start, dy);
 					int maskOff = dy * hdW;
 					for (int dx = dx_start; dx < dx_end; dx++) {
-						if (hdAlphaMask[maskOff + dx] && !hdEbenenFix26b)
+						if (hdAlphaMask[maskOff + dx] && !hdUiOverHd26b)
 							continue;
 						dstRow[dx - dx_start] = rgba;
 						wroteAny = true;
@@ -5616,7 +5641,8 @@ int step2_fgPixels = 0;
 		}
 		hdInvBoardDeferred = false;
 	}
-	// Step 2.6e (Issue #65f, only HD_GUI_OVER_HD=1): Replay the open original
+	// Step 2.6e (Issue #65f, M3: nur bei UI 40 ueber HD_OBJEKTE 30):
+	// Replay the open original
 	// GUI over the HD composite after steps 2.5/2.6/2.6b, without the
 	// hdAlphaMask exception of step 2.6b (gfx.cpp:5099), which is what let
 	// the HD cannon cover the menu/quit prompt in #65e. Rectangles are the
@@ -5631,8 +5657,8 @@ int step2_fgPixels = 0;
 	// (sx,sy) is read from vs->getBasePtr(sdX+sx, sy+sdTop) and fills
 	// [sx*hdW/visW,(sx+1)*hdW/visW) x [sy*hdH/visH,(sy+1)*hdH/visH).
 	// Runs before step 2.7 fonts and the step 2.9 cursor, so those stay
-	// on top. Without HD_GUI_OVER_HD this block never runs.
-	if (hdDbg(kHdDbgGuiOverHd) && (_mainMenuIsActive || _comiQuitMenuIsOpen) && _hdComposite.getPixels()) {
+	// on top. Ohne Layer-Modell laeuft dieser Block nie.
+	if (actorFlags.uiOverHd && (_mainMenuIsActive || _comiQuitMenuIsOpen) && _hdComposite.getPixels()) {
 		struct HdGuiRect { int x0, y0, x1, y1; };
 		HdGuiRect guiRects[2];
 		int guiRectCount = 0;
