@@ -90,10 +90,22 @@ public:
 	/** Returns true if HD object mode is active. */
 	bool isEnabled() const { return _enabled; }
 
+	// M4 (Gruppe 3, docs/MASKEN-MODELL.md Etappe 4): Einzelfall-Attribute je
+	// Objekt aus object_map.json, additiv und optional. Fehlendes Feld =
+	// bisheriges Default-Verhalten, d. h. zeichnen und Schwelle 35 (der
+	// feste Wert, der frueher hinter einer Umgebungsvariable stand).
+	// Setzen tut ein neuer Sonderfall nur noch einen Eintrag in
+	// config/object_map.json (Felder "suppress" und "treffer_min" auf
+	// Objektebene), keinen neuen Schalter im Zeichenweg.
+	bool isSuppressed(int obj_nr) const;
+	int objectTrefferMin(int obj_nr) const;	// -1 = kein Feld gesetzt
+
 private:
 	struct ObjectInfo {
 		Common::String name;
 		Common::HashMap<int, Common::List<int>> roomStates; // room → [states]
+		bool suppress = false;	// M4: Objekt in HD nicht zeichnen
+		int trefferMin = -1;		// M4: Schwelle "im Original verdeckt"; -1 = Default 35 in gfx.cpp
 	};
 
 	struct TextureCacheEntry {

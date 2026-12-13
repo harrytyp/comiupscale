@@ -194,6 +194,21 @@ bool HdObjectManager::init(const Common::String &hdPath) {
 		ObjectInfo info;
 		info.name = name;
 
+		// M4: optionale additive Felder je Objekt (Default: zeichnen, keine
+		// eigene Schwelle). Bestehende Felder werden nicht umgedeutet.
+		if (Common::JSONValue *supVal = entryVal->child("suppress")) {
+			if (supVal->isBool())
+				info.suppress = supVal->asBool();
+			else if (supVal->isIntegerNumber())
+				info.suppress = supVal->asIntegerNumber() != 0;
+		}
+		if (Common::JSONValue *tmVal = entryVal->child("treffer_min")) {
+			if (tmVal->isIntegerNumber())
+				info.trefferMin = (int)tmVal->asIntegerNumber();
+			else if (tmVal->isNumber())
+				info.trefferMin = (int)tmVal->asNumber();
+		}
+
 		Common::JSONValue *roomsVal = entryVal->child("rooms");
 		if (roomsVal && roomsVal->isObject()) {
 			const Common::JSONObject &rooms = roomsVal->asObject();
@@ -220,6 +235,16 @@ bool HdObjectManager::init(const Common::String &hdPath) {
 	_enabled = true;
 	debug(1, "HdObjectManager: Loaded %d object mappings from %s", _objectMap.size(), mapPath.toString('/').c_str());
 	return true;
+}
+
+bool HdObjectManager::isSuppressed(int obj_nr) const {
+	const Common::HashMap<int, ObjectInfo>::const_iterator it = _objectMap.find(obj_nr);
+	return it != _objectMap.end() && it->_value.suppress;
+}
+
+int HdObjectManager::objectTrefferMin(int obj_nr) const {
+	const Common::HashMap<int, ObjectInfo>::const_iterator it = _objectMap.find(obj_nr);
+	return it == _objectMap.end() ? -1 : it->_value.trefferMin;
 }
 
 bool HdObjectManager::hasObject(int obj_nr, int room, int state) const {
