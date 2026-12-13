@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-ROOT = Path("/opt/data/worktrees/comi-c")
+ROOT = Path(__file__).resolve().parents[3]  # E9: lane-lokal statt fest comi-c (Binary/INI/Dest aus dieser Lane)
 MODE = sys.argv[1]
 assert MODE in ("hd", "8bit")
 Y0, Y1, YS = (240, 320, 4)

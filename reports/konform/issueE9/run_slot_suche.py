@@ -36,7 +36,9 @@ def run_slot(slot: int):
     for name in ("game", "hd"):
         link = run / name
         target = Path("/opt/data/local/comi-hd-repo") / name
-        if link.is_symlink() or not link.exists():
+        if link.is_symlink():
+            link.unlink()
+        if not link.exists():
             link.symlink_to(target, target_is_directory=True)
     logpath = run / "run.log"
     env = dict(os.environ)
