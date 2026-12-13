@@ -152,11 +152,12 @@ def step_upscale(cfg, progress):
     # ── Costumes (batch RealESRGAN) ──
     task_co = progress.add_task("  [bold]Costumes[/]", total=25_304)
     esrgan = _p("tools", "realesrgan-ncnn-vulkan-v0.2.0-windows", "realesrgan-ncnn-vulkan.exe")
-    task_co = progress.add_task("  [bold]Costumes[/]", total=25304)
+    # Same models path as config/upscale/*.sh (MODELS_DIR there).
+    models_dir = _p("tools", "realesrgan-ncnn-vulkan-v0.2.0-windows", "models")
     src = _p("assets", "extracted", "COMI", "costumes")
     dst = _p("assets", "upscaled", "costumes")
 
-    if os.path.exists(esrgan) and os.path.isdir(src):
+    if os.path.exists(esrgan) and os.path.isdir(src) and os.path.isdir(models_dir):
         os.makedirs(dst, exist_ok=True)
         ui.info("Batch upscaling costumes — this will take a while...")
         result = subprocess.run(
@@ -170,6 +171,9 @@ def step_upscale(cfg, progress):
             ui.success(f"Costumes: {done_co} upscaled")
         else:
             ui.warn(f"Costume upscale may have errors (exit {result.returncode})")
+    elif not os.path.isdir(models_dir):
+        ui.warn("Costume upscale skipped — models directory missing at %s" % models_dir)
+        progress.update(task_co, completed=0)
     else:
         ui.warn("Costume upscale skipped — missing tools or source")
         progress.update(task_co, completed=0)
@@ -222,6 +226,7 @@ def step_alpha_bleed(cfg, progress):
 
     keyfill = bool(cfg["alpha"].get("keyfill", True))
     key_distance = int(cfg["alpha"].get("key_distance", 20))
+    key_transparent = bool(cfg["alpha"].get("key_transparent", True))
     if keyfill and backend != "local":
         ui.warn("Keyfill runs in the local backend only - %s uses the plain bleed" % backend)
     groups = [
