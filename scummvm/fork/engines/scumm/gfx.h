@@ -31,6 +31,12 @@ namespace Scumm {
 
 class ScummEngine;
 
+// M3 (docs/MASKEN-MODELL.md Etappe 3): einzige Ableitung der
+// UI-ueber-HD-Reihenfolge aus den Layer-IDs (UI 40 ueber HD_OBJEKTE 30),
+// definiert in gfx.cpp hinter HD_LAYER_MODEL. Auch gfx_gui.cpp fragt
+// nur diese Ableitung, keinen eigenen Schalter.
+bool hdLayerUiOverHd();
+
 /*
  *  Bitmap compression algorithm labels
  */

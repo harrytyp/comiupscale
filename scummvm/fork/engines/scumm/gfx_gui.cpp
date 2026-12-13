@@ -19,8 +19,8 @@
  *
  */
 
-// Issue #65f: HD_GUI_OVER_HD env check in showMainMenu (common/forbidden.h).
-#define FORBIDDEN_SYMBOL_EXCEPTION_getenv
+// M3: die UI-ueber-HD-Ableitung (hdLayerUiOverHd, gfx.h/gfx.cpp) wird
+// in showMainMenu unten gefragt statt eines eigenen Env-Lesewegs.
 #include "scumm/scumm.h"
 #include "scumm/scumm_v2.h"
 #include "scumm/scumm_v4.h"
@@ -2507,11 +2507,12 @@ void ScummEngine::showMainMenu() {
 	}
 
 	_menuPage = GUI_PAGE_MAIN;
-	// Issue #65f: With HD_GUI_OVER_HD=1 the flag must stand before the first
-	// menu draw (drawMainMenuControls -> drawDirtyScreenParts), otherwise
-	// that first composite frame cannot know the menu is open (see #65d).
-	// The existing assignment below (_mainMenuIsActive = true) stays.
-	if (::getenv("HD_GUI_OVER_HD"))
+	// Issue #65f / M3: Liegt UI (40) ueber HD_OBJEKTE (30), muss das Flag
+	// vor dem ersten Menue-Zeichnen stehen (drawMainMenuControls ->
+	// drawDirtyScreenParts), sonst kennt der erste Komposit-Frame das
+	// offene Menue nicht (siehe #65d). Die spaetere Zuweisung
+	// (_mainMenuIsActive = true) bleibt.
+	if (hdLayerUiOverHd())
 		_mainMenuIsActive = true;
 	setUpMainMenuControls();
 	drawMainMenuControls();
