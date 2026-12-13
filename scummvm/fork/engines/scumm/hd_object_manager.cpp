@@ -246,6 +246,7 @@ bool HdObjectManager::hasObject(int obj_nr, int room, int state) const {
 }
 
 bool HdObjectManager::loadObject(int obj_nr, int room, int state, Graphics::Surface &dest) {
+	static const bool hdSpy = getenv("HD_SPY") != nullptr;
 	const uint64 hdOmT0 = hdOmUsNow();
 	if (!_enabled)
 		return false;
@@ -254,7 +255,7 @@ bool HdObjectManager::loadObject(int obj_nr, int room, int state, Graphics::Surf
 	if (it == _objectMap.end()) {
 		// Objekt ist gar nicht im Verzeichnis der HD-Assets: es wurde nie extrahiert.
 		// Das ist die Klasse "HD-Textur fehlt" — belegt im Code, mit Nummer und Raum.
-		if (getenv("HD_SPY")) {
+		if (hdSpy) {
 			FILE *mf = fopen("/opt/data/projects/comi-hd/work/dumps/hd_missing.log", "a");
 			if (mf) {
 				fprintf(mf, "NOMAP room=%d obj=%d state=%d\n", room, obj_nr, state);
@@ -350,7 +351,7 @@ bool HdObjectManager::loadObject(int obj_nr, int room, int state, Graphics::Surf
 	} else {
 		// HD_SPY=1: fehlende Objekt-Textur mit Pfad mitschreiben. Damit ist die Klasse
 		// "HD-Textur fehlt" im Code belegt und nicht im Bild gesucht.
-		if (getenv("HD_SPY")) {
+		if (hdSpy) {
 			FILE *mf = fopen("/opt/data/projects/comi-hd/work/dumps/hd_missing.log", "a");
 			if (mf) {
 				fprintf(mf, "MISSING room=%d name=%s state=%d pfad=%s\n",

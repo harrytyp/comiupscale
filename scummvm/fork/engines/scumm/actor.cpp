@@ -48,7 +48,8 @@ byte Actor::kInvalidBox = 0;
 // Issue #47e: dieselbe, eng begrenzte Actor-Spur fuer den 8-Bit-Zeichenweg.
 // Nur die Fenster F=14..40 und F=95..130, nur Akteure 18..30, nur mit HD_TRACE_ACTORS=1.
 static bool hdTraceActorWindow(ScummEngine *vm) {
-	if (!getenv("HD_TRACE_ACTORS"))
+	static const bool hdTraceActors = getenv("HD_TRACE_ACTORS") != nullptr;
+	if (!hdTraceActors)
 		return false;
 	const int f = vm->_hdFrameCount;
 	return (f >= 14 && f <= 40) || (f >= 95 && f <= 359);
@@ -188,7 +189,8 @@ void ActorHE::initActor(int mode) {
 
 void Actor::initActor(int mode) {
 
-	if (getenv("HD_TRACE_ACTORS")) {
+	static const bool hdTraceActors = getenv("HD_TRACE_ACTORS") != nullptr;
+	if (hdTraceActors) {
 		FILE *hdAktF = fopen("hd_state.log", "a");
 		if (hdAktF) {
 			fprintf(hdAktF, "INITACTOR i=%d mode=%d old=%04d room=%d t=%u\n",
@@ -2567,10 +2569,12 @@ void ScummEngine::processUpperActors() {
 void Actor::drawActorCostume(bool hitTestMode) {
 	// Diagnose: HD_NO_ACTORS zeichnet keine Figuren in die 8-Bit-Ebene (Gegenprobe zu
 	// HD_NO_OBJECTS, siehe object.cpp).
-	if (!hitTestMode && getenv("HD_NO_ACTORS"))
+	static const bool hdNoActors = getenv("HD_NO_ACTORS") != nullptr;
+	static const bool hdSpy = getenv("HD_SPY") != nullptr;
+	if (!hitTestMode && hdNoActors)
 		return;
 	// HD_SPY=1: welches Kostuem wird in 8 Bit gezeichnet (AKOS, Bild)?
-	if (getenv("HD_SPY")) {
+	if (hdSpy) {
 		FILE *sf = fopen("/opt/data/projects/comi-hd/work/dumps/hd_spy.log", "a");
 		if (sf) {
 			fprintf(sf, "AKOS nr=%d frame=%d x=%d y=%d\n",
@@ -3737,7 +3741,8 @@ void ActorHE::setActorCostume(int c) {
 void Actor::setActorCostume(int c) {
 	int i;
 
-	if (getenv("HD_TRACE_ACTORS")) {
+	static const bool hdTraceActors = getenv("HD_TRACE_ACTORS") != nullptr;
+	if (hdTraceActors) {
 		FILE *hdAktF = fopen("hd_state.log", "a");
 		if (hdAktF) {
 			fprintf(hdAktF, "SETCOSTUME i=%d old=%04d new=%04d room=%d visible=%d t=%u\n",

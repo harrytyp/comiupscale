@@ -670,6 +670,8 @@ void ScummEngine::hdResetObjectDrawStamps() {
 }
 
 void ScummEngine::drawObject(int obj, int scrollType) {
+	static const bool hdSpy = getenv("HD_SPY") != nullptr;
+	static const bool hdTraceDraw = getenv("HD_TRACE_DRAW") != nullptr;
 	// Diagnose: HD_NO_OBJECTS zeichnet keine Objekte in die 8-Bit-Ebene. Damit laesst sich
 	// messen, welchen Anteil die Objekte am sichtbaren 8-Bit-Rest haben, statt es aus
 	// Koordinatenkaesten zu schliessen.
@@ -688,7 +690,7 @@ void ScummEngine::drawObject(int obj, int scrollType) {
 	// HD-Hintergrund fuer den Raum vorliegt.
 	if (_hdAssetManager && _hdAssetManager->isEnabled() && _hdCurrentRoom == _currentRoom &&
 	    _hdBackgroundSurface.getPixels() && od.width >= _screenWidth && od.height >= _screenHeight) {
-		if (getenv("HD_SPY")) {
+		if (hdSpy) {
 			FILE *vf = fopen("/opt/data/projects/comi-hd/work/dumps/hd_fullcover.log", "a");
 			if (vf) {
 				fprintf(vf, "SKIP room=%d obj=%d w=%d h=%d\n", _currentRoom, od.obj_nr, od.width, od.height);
@@ -701,7 +703,7 @@ void ScummEngine::drawObject(int obj, int scrollType) {
 	// HD_SPY=1 schreibt mit, WELCHE 8-Bit-Textur gezeichnet wird: Objektnummer, Zustand,
 	// Lage und Groesse. Damit laesst sich eine fehlende HD-Textur im Code benennen, statt
 	// sie im Bild zu suchen.
-	if (getenv("HD_SPY")) {
+	if (hdSpy) {
 		FILE *sf = fopen("/opt/data/projects/comi-hd/work/dumps/hd_spy.log", "a");
 		if (sf) {
 			fprintf(sf, "OBJ nr=%d state=%d x=%d y=%d w=%d h=%d\n",
@@ -751,7 +753,7 @@ void ScummEngine::drawObject(int obj, int scrollType) {
 	// Ab hier wird wirklich gezeichnet: Aufruf stempeln, damit die HD-Objektschicht
 	// dieselbe Reihenfolge benutzt (letzter Aufruf liegt oben).
 	hdStampObjectDraw(obj);
-	if (getenv("HD_TRACE_DRAW"))
+	if (hdTraceDraw)
 		hdPrintf("8BITDRAW oi=%d nr=%d state=%d", obj, od.obj_nr, od.state & 0xF);
 
 	x = 0xFFFF;
@@ -1863,6 +1865,7 @@ void ScummEngine_v6::drawBlastObjects() {
 }
 
 void ScummEngine_v6::drawBlastObject(BlastObject *eo) {
+	static const bool hdTraceDraw = getenv("HD_TRACE_DRAW") != nullptr;
 	VirtScreen *vs;
 	const byte *bomp, *ptr;
 	int objnum;
@@ -1890,7 +1893,7 @@ void ScummEngine_v6::drawBlastObject(BlastObject *eo) {
 	// Spur fuer #44: Blast-Objekte (BOMP) werden gezeichnet, tauchen aber in keiner
 	// 8BITDRAW-Zeile auf. Ohne diese Zeile ist nicht belegbar, welches Objekt eine
 	// Stelle im Bild malt. Nur mit HD_TRACE_DRAW.
-	if (getenv("HD_TRACE_DRAW"))
+	if (hdTraceDraw)
 		hdPrintf("BLAST obj=%d img=%d x=%d y=%d w=%d h=%d where=%d",
 			eo->number, eo->image, eo->rect.left, eo->rect.top,
 			eo->rect.right - eo->rect.left, eo->rect.bottom - eo->rect.top,
