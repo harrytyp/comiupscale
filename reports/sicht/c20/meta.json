@@ -1,0 +1,23 @@
+{
+ "issue": 20,
+ "title": "Raum 33 (danjrbch) Nachmessung auf ab5ea780: Massstab 4, Korrelation 0.948",
+ "room": 33,
+ "stand": "2026-12-13, HEAD ab5ea780 (origin/main). Lauf: autopilot/sicht.sh c20 33, Paar h00003.ppm/r00003.ppm.",
+ "findings": [
+  "Log: 'HD: loaded bg for room 33 (4800x1920) scale=4 (room 1200x480)' — scale=4, bg=4800x1920, room=1200x480.",
+  "Log: 'HD DEBUG: frame=30 bg=4800x1920 screen=640x480 comp=2560x1920' — Komposit 2560x1920 = 640x480 * 4, nicht groesser, kein 8x.",
+  "Gleicher Frame (h00003/r00003): Korrelation HD/8-Bit = 0.948 (messung.txt), Schwelle 0.8, vorherige Messung 0.903. Abweichende Pixel (>25): 93002.",
+  "Massstab kommt aus bg/room (scummvm/fork/engines/scumm/room.cpp:424, Kommentar ab :411); alte Formel bg/screenWidth (=7) nur noch in git show a969258c.",
+  "harness/regress.py gegen baseline.json: Exit 0 (33 Baseline, 38 jetzt, keine Regression).",
+  "gfx.cpp getenv-Treffer unveraendert 17. Kein Code-Fix, keine Asset-Aenderung in diesem Lauf."
+ ],
+ "questions": [
+  {
+   "text": "Raum 33 auf ab5ea780: scale=4, bg=4800x1920, comp=2560x1920, Korrelation 0.948. Soll #20 damit geschlossen werden?",
+   "options": [
+    "Ja, mit diesen Zahlen schliessen (closes #20).",
+    "Nein, offen lassen und Gegenwert als Befund festhalten."
+   ]
+  }
+ ]
+}
