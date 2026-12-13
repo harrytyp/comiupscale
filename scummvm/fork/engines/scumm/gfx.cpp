@@ -100,6 +100,217 @@ static const int8 shake_positions[NUM_SHAKE_POSITIONS] = {
 	0, 1, 2, 1, 0, 2, 3, 1
 };
 
+// M1 (MASKEN-MODELL Etappe 1): Die HD-Schalter werden genau einmal gelesen.
+// Boolean-Schalter stehen als Bit in der HD_DEBUG-Maske; die einzelnen Namen
+// bleiben als Bitnummern erhalten, die bisherigen Sichtlaeufe setzen weiter
+// die Einzelvariable (z. B. HD_TRACE_INVBOARD=1). HD_DEBUG zusaetzlich als
+// Zahl (dezimal/hex) erlaubt, dieselben Bits direkt zu setzen. Wert-Schalter
+// (Pfade, Zahlen) stehen einmalig im HdEnvValues-Cache. Kein Env-Zugriff mehr
+// pro Pixel, Objekt oder Opcode im Zeichenweg.
+enum HdDebugBit : uint32 {
+	kHdDbgTraceSkip = 1u << 0,
+	kHdDbgEbenenFix = 1u << 1,
+	kHdDbgGuiOverHd = 1u << 2,
+	kHdDbgLogFlush = 1u << 3,
+	kHdDbgFgDirty = 1u << 4,
+	kHdDbgSuppressCursor = 1u << 5,
+	kHdDbgTraceCursor = 1u << 6,
+	kHdDbgCursorNearest = 1u << 7,
+	kHdDbgDumpSteps = 1u << 8,
+	kHdDbgDumpFull = 1u << 9,
+	kHdDbgTraceAnim = 1u << 10,
+	kHdDbgTraceMissing = 1u << 11,
+	kHdDbgStateLogOff = 1u << 12,
+	kHdDbgScrollTest = 1u << 13,
+	kHdDbgDumpRef = 1u << 14,
+	kHdDbgNoActorMap = 1u << 15,
+	kHdDbgMaskAlle = 1u << 16,
+	kHdDbgTrace66 = 1u << 17,
+	kHdDbgTraceInvBoard = 1u << 18,
+	kHdDbgHealSkipInv = 1u << 19,
+	kHdDbgRefreshAlways = 1u << 20,
+	kHdDbgLegacyCamx = 1u << 21,
+	kHdDbgTraceActors = 1u << 22,
+	kHdDbgTraceObj = 1u << 23,
+	kHdDbgDumpMask = 1u << 24,
+	kHdDbgActorRoomGate = 1u << 25,
+	kHdDbgTraceLimbs = 1u << 26,
+	kHdDbgCursorHold = 1u << 27,
+	kHdDbgSdCursorOnly = 1u << 28,
+	kHdDbgTraceCursorRgb = 1u << 29,
+	kHdDbgAutoShots = 1u << 30,
+	kHdDbgDumpBg = 1u << 31
+};
+
+// Rest der Boolean-Schalter ab Bit 32 (gleiche uint64-Maske).
+enum HdDebugBit2 : uint64 {
+	kHdDbgDumpClean = 1ull << 32,
+	kHdDbgTraceArm = 1ull << 33,
+	kHdDbgDumpSeq = 1ull << 34,
+	kHdDbgCaptureInv = 1ull << 35,
+	kHdDbgDumpCursor = 1ull << 36,
+	kHdDbgPfFest = 1ull << 37,
+	kHdDbgTraceEffekt = 1ull << 38,
+	kHdDbgTint8Bit = 1ull << 39,
+	kHdDbgSpy = 1ull << 40,
+	kHdDbgTraceDraw = 1ull << 41,
+	kHdDbgNoRowspan = 1ull << 42,
+	kHdDbgNoClipmask = 1ull << 43,
+	kHdDbgMaskSpy = 1ull << 44,
+	kHdDbgClip8Bit = 1ull << 45,
+	kHdDbgNoA0Restore = 1ull << 46,
+	kHdDbgNoMaskw = 1ull << 47,
+	kHdDbgNoRing = 1ull << 48,
+	kHdDbgNoShadowBlend = 1ull << 49,
+	kHdDbgAlphaSpy = 1ull << 50,
+	kHdDbgNoRest8 = 1ull << 51
+};
+
+struct HdDebugFlag {
+	uint64 bit;
+	const char *name;
+};
+
+static const HdDebugFlag hdDebugFlags[] = {
+	{ kHdDbgTraceSkip, "HD_TRACE_SKIP" },
+	{ kHdDbgEbenenFix, "HD_EBENEN_FIX" },
+	{ kHdDbgGuiOverHd, "HD_GUI_OVER_HD" },
+	{ kHdDbgLogFlush, "HD_LOG_FLUSH" },
+	{ kHdDbgFgDirty, "HD_FG_DIRTY" },
+	{ kHdDbgSuppressCursor, "HD_SUPPRESS_CURSOR" },
+	{ kHdDbgTraceCursor, "HD_TRACE_CURSOR" },
+	{ kHdDbgCursorNearest, "HD_CURSOR_NEAREST" },
+	{ kHdDbgDumpSteps, "HD_DUMP_STEPS" },
+	{ kHdDbgDumpFull, "HD_DUMP_FULL" },
+	{ kHdDbgTraceAnim, "HD_TRACE_ANIM" },
+	{ kHdDbgTraceMissing, "HD_TRACE_MISSING" },
+	{ kHdDbgStateLogOff, "HD_STATE_LOG_OFF" },
+	{ kHdDbgScrollTest, "HD_SCROLL_TEST" },
+	{ kHdDbgDumpRef, "HD_DUMP_REF" },
+	{ kHdDbgNoActorMap, "HD_NO_ACTORMAP" },
+	{ kHdDbgMaskAlle, "HD_MASK_ALLE" },
+	{ kHdDbgTrace66, "HD_TRACE_66" },
+	{ kHdDbgTraceInvBoard, "HD_TRACE_INVBOARD" },
+	{ kHdDbgHealSkipInv, "HD_HEAL_SKIP_INV" },
+	{ kHdDbgRefreshAlways, "HD_REFRESH_ALWAYS" },
+	{ kHdDbgLegacyCamx, "HD_LEGACY_CAMX" },
+	{ kHdDbgTraceActors, "HD_TRACE_ACTORS" },
+	{ kHdDbgTraceObj, "HD_TRACE_OBJ" },
+	{ kHdDbgDumpMask, "HD_DUMP_MASK" },
+	{ kHdDbgActorRoomGate, "HD_ACTOR_ROOM_GATE" },
+	{ kHdDbgTraceLimbs, "HD_TRACE_LIMBS" },
+	{ kHdDbgCursorHold, "HD_CURSOR_HOLD" },
+	{ kHdDbgSdCursorOnly, "HD_SD_CURSOR_ONLY" },
+	{ kHdDbgTraceCursorRgb, "HD_TRACE_CURSOR_RGB" },
+	{ kHdDbgAutoShots, "HD_AUTO_SHOTS" },
+	{ kHdDbgDumpBg, "HD_DUMP_BG" },
+	{ kHdDbgDumpClean, "HD_DUMP_CLEAN" },
+	{ kHdDbgTraceArm, "HD_TRACE_ARM" },
+	{ kHdDbgDumpSeq, "HD_DUMP_SEQ" },
+	{ kHdDbgCaptureInv, "HD_CAPTURE_INV" },
+	{ kHdDbgDumpCursor, "HD_DUMP_CURSOR" },
+	{ kHdDbgPfFest, "HD_PF_FEST" },
+	{ kHdDbgTraceEffekt, "HD_TRACE_EFFEKT" },
+	{ kHdDbgTint8Bit, "HD_TINT_8BIT" },
+	{ kHdDbgSpy, "HD_SPY" },
+	{ kHdDbgTraceDraw, "HD_TRACE_DRAW" },
+	{ kHdDbgNoRowspan, "HD_NO_ROWSPAN" },
+	{ kHdDbgNoClipmask, "HD_NO_CLIPMASK" },
+	{ kHdDbgMaskSpy, "HD_MASK_SPY" },
+	{ kHdDbgClip8Bit, "HD_CLIP_8BIT" },
+	{ kHdDbgNoA0Restore, "HD_NO_A0RESTORE" },
+	{ kHdDbgNoMaskw, "HD_NO_MASKW" },
+	{ kHdDbgNoRing, "HD_NO_RING" },
+	{ kHdDbgNoShadowBlend, "HD_NO_SHADOWBLEND" },
+	{ kHdDbgAlphaSpy, "HD_ALPHA_SPY" },
+	{ kHdDbgNoRest8, "HD_NO_REST8" }
+};
+
+static uint64 hdDebugMaskBuild() {
+	uint64 mask = 0;
+	if (const char *v = getenv("HD_DEBUG"))
+		mask |= (uint64)strtoul(v, nullptr, 0);
+	for (const HdDebugFlag &f : hdDebugFlags) {
+		if (getenv(f.name))
+			mask |= f.bit;
+	}
+	return mask;
+}
+
+static bool hdDbg(uint64 bit) {
+	static const uint64 mask = hdDebugMaskBuild();
+	return (mask & bit) != 0;
+}
+
+struct HdEnvValues {
+	const char *mouseAt;
+	const char *mouseAt2;
+	const char *traceFg;
+	const char *stateOffset;
+	const char *offUntil;
+	const char *dumpAt;
+	const char *pfSet;
+	const char *pfRoomWindow;
+	const char *objQueue;
+	const char *objTrefferMin;
+	const char *suppressObj;
+	const char *verifyObjects;
+	const char *cursorObj;
+	const char *captureFrame;
+	const char *captureTime;
+	const char *dumpDir;
+	const char *dumpDiv;
+	int pfEntryAsync;
+	int pfAsync;
+	int captureStep;
+	int captureMs;
+	int captureSkipMs;
+	int dumpMax;
+	int spanMargin;
+	int clip8Tol;
+};
+
+static const HdEnvValues &hdEnvValues() {
+	static const HdEnvValues werte = [] {
+		HdEnvValues v{};
+		v.mouseAt = getenv("HD_MOUSE_AT");
+		v.mouseAt2 = getenv("HD_MOUSE_AT2");
+		v.traceFg = getenv("HD_TRACE_FG");
+		v.stateOffset = getenv("HD_STATE_OFFSET");
+		v.offUntil = getenv("HD_OFF_UNTIL");
+		v.dumpAt = getenv("HD_DUMP_AT");
+		v.pfSet = getenv("HD_PF_SET");
+		v.pfRoomWindow = getenv("HD_PF_ROOM_WINDOW");
+		v.objQueue = getenv("HD_OBJ_QUEUE");
+		v.objTrefferMin = getenv("HD_OBJ_TREFFER_MIN");
+		v.suppressObj = getenv("HD_SUPPRESS_OBJ");
+		v.verifyObjects = getenv("HD_VERIFY_OBJECTS");
+		v.cursorObj = getenv("HD_CURSOR_OBJ");
+		v.captureFrame = getenv("HD_CAPTURE_FRAME");
+		v.captureTime = getenv("HD_CAPTURE_TIME");
+		v.dumpDir = getenv("HD_DUMP_DIR");
+		v.dumpDiv = getenv("HD_DUMP_DIV");
+		const char *pfEntryAsync = getenv("HD_PF_ENTRY_ASYNC");
+		v.pfEntryAsync = pfEntryAsync ? atoi(pfEntryAsync) : 0;
+		const char *pfAsync = getenv("HD_PF_ASYNC");
+		v.pfAsync = pfAsync ? atoi(pfAsync) : 32;
+		const char *captureStep = getenv("HD_CAPTURE_STEP");
+		v.captureStep = captureStep ? atoi(captureStep) : 3;
+		const char *captureMs = getenv("HD_CAPTURE_MS");
+		v.captureMs = captureMs ? atoi(captureMs) : 45;
+		const char *captureSkipMs = getenv("HD_CAPTURE_SKIP_MS");
+		v.captureSkipMs = captureSkipMs ? atoi(captureSkipMs) : 0;
+		const char *dumpMax = getenv("HD_DUMP_MAX");
+		v.dumpMax = dumpMax ? atoi(dumpMax) : 200;
+		const char *spanMargin = getenv("HD_SPAN_MARGIN");
+		v.spanMargin = spanMargin ? atoi(spanMargin) : 1;
+		const char *clip8Tol = getenv("HD_CLIP8_TOL");
+		v.clip8Tol = clip8Tol ? atoi(clip8Tol) : 1;
+		return v;
+	}();
+	return werte;
+}
+
 /**
  * The following structs define four basic fades/transitions used by
  * transitionEffect(), each looking differently to the user.
@@ -568,7 +779,7 @@ void ScummEngine::drawDirtyScreenParts() {
 	// Spur fuer Raeume ohne ein einziges Bild (HD_TRACE_SKIP=1). Beantwortet die Frage,
 	// ob die Zeichenstufe ueberhaupt laeuft: ohne diese Zeile wird entweder gar nicht
 	// gezeichnet oder die HD-Komposition faellt an der Bedingung unten aus.
-	if (getenv("HD_TRACE_SKIP")) {
+	if (hdDbg(kHdDbgTraceSkip)) {
 		static int n = 0;
 		n++;
 		if (n == 1 || n % 30 == 0)
@@ -584,7 +795,7 @@ void ScummEngine::drawDirtyScreenParts() {
 	// stamps over HD objects too (actor bounding-box protection stays).
 	// Switch off (default) keeps the original order exactly:
 	// verbs, text, main scene, HD composite.
-	const bool hdEbenenFix = getenv("HD_EBENEN_FIX") != nullptr;
+	const bool hdEbenenFix = hdDbg(kHdDbgEbenenFix);
 	if (!hdEbenenFix) {
 		// Update verbs
 		updateDirtyScreen(kVerbVirtScreen);
@@ -610,14 +821,14 @@ void ScummEngine::drawDirtyScreenParts() {
 	// the open GUI rectangle at the end of renderHDComposite (step 2.6e),
 	// after HD objects/costumes, so the GUI ends up on top. Without the env
 	// variable this gate is unchanged.
-	const bool hdGuiOverHd = getenv("HD_GUI_OVER_HD") != nullptr;
+	const bool hdGuiOverHd = hdDbg(kHdDbgGuiOverHd);
 	if (_hdScale > 1 && _hdBackgroundSurface.getPixels() && (hdGuiOverHd || (!_mainMenuIsActive && !_comiQuitMenuIsOpen))) {
 		// Maus fuer den Test setzen: HD_MOUSE_AT="x,y", optional HD_MOUSE_AT2="x,y" ab Frame 5.
-		if (const char *hdMA = getenv("HD_MOUSE_AT")) {
+		if (const char *hdMA = hdEnvValues().mouseAt) {
 			static int hdFrameNo = 0;
 			int hx = 0, hy = 0;
 			if (sscanf(hdMA, "%d,%d", &hx, &hy) == 2) {
-				if (const char *hdMB = getenv("HD_MOUSE_AT2")) {
+				if (const char *hdMB = hdEnvValues().mouseAt2) {
 					int hx2 = 0, hy2 = 0;
 					if (hdFrameNo >= 5 && sscanf(hdMB, "%d,%d", &hx2, &hy2) == 2) {
 						hx = hx2; hy = hy2;
@@ -663,7 +874,7 @@ void ScummEngine::drawDirtyScreenParts() {
 	// aufgerufen, dann erreicht auch der hdPrintf-Puffer die Datei nie. Mit
 	// HD_LOG_FLUSH wird er hier einmal pro Bild geschrieben; mit HD bleibt es
 	// beim bisherigen Pfad (Puffer ist dort bereits geleert).
-	if (getenv("HD_LOG_FLUSH") && !_hdDebugLog.empty()) {
+	if (hdDbg(kHdDbgLogFlush) && !_hdDebugLog.empty()) {
 		if (!_hdLogFile)
 			_hdLogFile = fopen("hd_state.log", "a");
 		if (_hdLogFile) {
@@ -732,7 +943,7 @@ void ScummEngine::updateDirtyScreen(VirtScreenNumber slot) {
 			_hdDirtyBot[i] = vs->bdirty[i];
 		}
 		_hdDirtyValid = true;
-		if (getenv("HD_FG_DIRTY") && _hdFrameCount % 30 == 0) {
+		if (hdDbg(kHdDbgFgDirty) && _hdFrameCount % 30 == 0) {
 			int belegt = 0, flaeche = 0;
 			for (int i = 0; i < nStr; i++)
 				if (vs->bdirty[i] > vs->tdirty[i]) { belegt++; flaeche += vs->bdirty[i] - vs->tdirty[i]; }
@@ -1323,7 +1534,7 @@ void ScummEngine::redrawBGAreas() {
 	// bleibt die Vorlage unveraendert und wird nur per hdShiftCleanBackground(x/y)
 	// mitgefuehrt.
 	// HD_REFRESH_ALWAYS=1 stellt das alte Verhalten fuer den A/B-Vergleich wieder her.
-	static const bool refreshAlways = getenv("HD_REFRESH_ALWAYS") != nullptr;
+	static const bool refreshAlways = hdDbg(kHdDbgRefreshAlways);
 	if (bgRedrawn || refreshAlways)
 		hdRefreshCleanBackground();
 }
@@ -1571,12 +1782,12 @@ static void hdDrawCursorInto(Graphics::Surface *surf, int k, int mx, int my) {
 	{ static int hit = 0; if (++hit % 30 == 1) warning("CURSORDUMP: da w=%d h=%d bpp=%d pal=%d vis=%d", cw, ch, bpp, pal ? 1 : 0, (int)CursorMan.isVisible()); }
 	if (!px || !cw || !ch || k < 1)
 		return;
-	if (getenv("HD_SUPPRESS_CURSOR"))
+	if (hdDbg(kHdDbgSuppressCursor))
 		return;
 	const int ox = (mx - hsx) * k;
 	const int oy = (my - hsy) * k;
-	const bool traceCur = getenv("HD_TRACE_CURSOR") != nullptr;
-	const bool nearest = getenv("HD_CURSOR_NEAREST") != nullptr;
+	const bool traceCur = hdDbg(kHdDbgTraceCursor);
+	const bool nearest = hdDbg(kHdDbgCursorNearest);
 	long traceN = 0, traceSum = 0, traceDark = 0;
 
 	if (traceCur) {
@@ -1799,13 +2010,13 @@ static void hdDumpMaskPlanes(ScummEngine *vm, int visW, int visH) {
 // Debug: einen Zwischenstand des Composites ablegen, um zu sehen, welcher Zeichenschritt den
 // Hintergrund uebermalt. Nur mit HD_DUMP_STEPS=1 aktiv.
 static void hdDumpStep(Graphics::Surface *surf, const char *name) {
-	if (!getenv("HD_DUMP_STEPS"))
+	if (!hdDbg(kHdDbgDumpSteps))
 		return;
 	// HD_DUMP_FULL=1 legt die Stufen in voller Aufloesung ab (2560x1920 statt 1280x960).
 	// Die 2x2-Mittelung verschiebt Kanten um bis zu einen halben 8-Bit-Punkt und macht aus
 	// einem einzelnen verdeckten Punkt einen "geaenderten". Fuer Zaehlungen an
 	// Maskenkanten (Figur ueber Mauer) ist die volle Aufloesung noetig.
-	const int step = getenv("HD_DUMP_FULL") ? 1 : 2;
+	const int step = hdDbg(kHdDbgDumpFull) ? 1 : 2;
 	char path[128];
 	snprintf(path, sizeof(path), "/opt/data/projects/comi-hd/work/dumps/hd_step_%s.ppm", name);
 	hdWriteCompositeShotScaled(surf, path, step);
@@ -1870,7 +2081,7 @@ int ScummEngine::hdWindowLeft() const {
 		links = kameraLinks;
 	else if (ABS(kameraLinks - xstartPixel) <= 2)
 		links = kameraLinks;
-	static const bool hdLegacyCamx = getenv("HD_LEGACY_CAMX") != nullptr;
+	static const bool hdLegacyCamx = hdDbg(kHdDbgLegacyCamx);
 	if (hdLegacyCamx)
 		links = xstartPixel;
 	return links;
@@ -1897,7 +2108,7 @@ void ScummEngine::hdRefreshCleanBackground(const char *grund) {
 	// aendert. Bei einer Aufnahme aus einem Bild mit Figuren/Animationen ist das die
 	// Kontamination, die der Vordergrundtest spaeter als 8-Bit-Vordergrund sieht.
 	int changed = 0;
-	if (getenv("HD_TRACE_ANIM")) {
+	if (hdDbg(kHdDbgTraceAnim)) {
 		for (int y = 0; y < visH; y++) {
 			const byte *src = (const byte *)vs->getBasePtr(refLeft, y + refTop);
 			const byte *alt = (const byte *)_hdCleanBackground.getBasePtr(0, y);
@@ -1995,7 +2206,7 @@ static void hdSkipReason(const char *grund) {
 // HD_TRACE_ANIM=1: Spuren fuer die Frage, wer die 8-Bit-Ebene animiert (Raumhintergrund,
 // Raumobjekt, Zeichen-Warteschlange). Nur mit der Variable aktiv.
 static void hdAnimLog(const char *fmt, ...) {
-	if (!getenv("HD_TRACE_ANIM"))
+	if (!hdDbg(kHdDbgTraceAnim))
 		return;
 	FILE *f = fopen("/opt/data/projects/comi-hd/work/dumps/hd_anim.log", "a");
 	if (!f)
@@ -2023,7 +2234,7 @@ static void hdParseFgRegion() {
 	if (init)
 		return;
 	init = 1;
-	const char *v = getenv("HD_TRACE_FG");
+	const char *v = hdEnvValues().traceFg;
 	if (!v || !*v)
 		return;
 	if (sscanf(v, "%d,%d,%d,%d", &hdFgRegion.x, &hdFgRegion.y, &hdFgRegion.w, &hdFgRegion.h) == 4 &&
@@ -2045,7 +2256,7 @@ static void hdSkipReasonf(const char *fmt, ...) {
 // Issue #47e: dieselbe, eng begrenzte Actor-Spur fuer den HD-Zeichenweg.
 // Nur die Fenster F=14..40 und F=95..130, nur Akteure 18..30, nur mit HD_TRACE_ACTORS=1.
 static bool hdTraceActorWindow(ScummEngine *vm) {
-	static const bool hdTraceActors = getenv("HD_TRACE_ACTORS") != nullptr;
+	static const bool hdTraceActors = hdDbg(kHdDbgTraceActors);
 	if (!hdTraceActors)
 		return false;
 	const int f = vm->_hdFrameCount;
@@ -2069,7 +2280,7 @@ int ScummEngine::hdPackState(int objState) const {
 		return 0;
 	static int aus = -1;
 	if (aus < 0) {
-		const char *v = getenv("HD_STATE_OFFSET");
+		const char *v = hdEnvValues().stateOffset;
 		aus = (v && *v && atoi(v) == 0) ? 1 : 0;
 	}
 	if (aus || _game.version != 8 || objState == 0)
@@ -2090,32 +2301,27 @@ void ScummEngine::renderHDComposite() {
 		int spanMargin, clip8Tol;
 	};
 	static const HdActorFlags actorFlags = [] {
-		auto flag = [](const char *name) { return getenv(name) != nullptr; };
-		auto zahl = [](const char *name, int vorgabe) {
-			const char *v = getenv(name);
-			return v ? atoi(v) : vorgabe;
-		};
 		HdActorFlags f;
-		f.spy = flag("HD_SPY");
-		f.traceDraw = flag("HD_TRACE_DRAW");
-		f.noRowspan = flag("HD_NO_ROWSPAN");
-		f.noClipmask = flag("HD_NO_CLIPMASK");
-		f.maskSpy = flag("HD_MASK_SPY");
-		f.clip8 = flag("HD_CLIP_8BIT");
-		f.keinA0Restore = flag("HD_NO_A0RESTORE");
-		f.keineMaske = flag("HD_NO_MASKW");
-		f.ringAn = !flag("HD_NO_RING");
-		f.keinShadowBlend = flag("HD_NO_SHADOWBLEND");
-		f.spanMargin = zahl("HD_SPAN_MARGIN", 1);
-		f.clip8Tol = zahl("HD_CLIP8_TOL", 1);
-		f.alphaSpy = flag("HD_ALPHA_SPY");
-		f.noRest8 = flag("HD_NO_REST8");
-		f.ebenenFix = flag("HD_EBENEN_FIX");
-		f.traceActors = flag("HD_TRACE_ACTORS");
-		f.traceMissing = getenv("HD_TRACE_MISSING") != nullptr;
+		f.spy = hdDbg(kHdDbgSpy);
+		f.traceDraw = hdDbg(kHdDbgTraceDraw);
+		f.noRowspan = hdDbg(kHdDbgNoRowspan);
+		f.noClipmask = hdDbg(kHdDbgNoClipmask);
+		f.maskSpy = hdDbg(kHdDbgMaskSpy);
+		f.clip8 = hdDbg(kHdDbgClip8Bit);
+		f.keinA0Restore = hdDbg(kHdDbgNoA0Restore);
+		f.keineMaske = hdDbg(kHdDbgNoMaskw);
+		f.ringAn = !hdDbg(kHdDbgNoRing);
+		f.keinShadowBlend = hdDbg(kHdDbgNoShadowBlend);
+		f.spanMargin = hdEnvValues().spanMargin;
+		f.clip8Tol = hdEnvValues().clip8Tol;
+		f.alphaSpy = hdDbg(kHdDbgAlphaSpy);
+		f.noRest8 = hdDbg(kHdDbgNoRest8);
+		f.ebenenFix = hdDbg(kHdDbgEbenenFix);
+		f.traceActors = hdDbg(kHdDbgTraceActors);
+		f.traceMissing = hdDbg(kHdDbgTraceMissing);
 		return f;
 	}();
-	if (!getenv("HD_STATE_LOG_OFF")) {
+	if (!hdDbg(kHdDbgStateLogOff)) {
 		static FILE *hdStateFile = nullptr;
 		if (!hdStateFile)
 			hdStateFile = fopen("hd_state.log", "a");
@@ -2171,7 +2377,7 @@ void ScummEngine::renderHDComposite() {
 	// HD-Komposition kostet je Bild das Vielfache der 8-Bit-Ausgabe; ohne sie laeuft die
 	// Spielzeit im selben Wall-Clock-Takt viel weiter. Der Spielzustand aendert sich nicht,
 	// nur die Darstellung, ab der Aufnahme ist HD wieder an.
-	if (const char *aus = getenv("HD_OFF_UNTIL")) {
+	if (const char *aus = hdEnvValues().offUntil) {
 		const int bis = atoi(aus);
 		if (bis > 0 && VAR_TIMER_TOTAL != 0xFF && (int)VAR(VAR_TIMER_TOTAL) < bis) {
 			hdSkipReason("hd_off_until");
@@ -2269,7 +2475,7 @@ void ScummEngine::renderHDComposite() {
 				}
 			}
 			const bool boardMuster = (invObj > 0) && inCnt > 0 && inDiff * 2 > inCnt;
-			if (getenv("HD_TRACE_INVBOARD") || getenv("HD_HEAL_SKIP_INV")) {
+			if (hdDbg(kHdDbgTraceInvBoard) || hdDbg(kHdDbgHealSkipInv)) {
 				FILE *hf = fopen("/opt/data/projects/comi-hd/work/dumps/hd_heal.log", "a");
 				if (hf) {
 					fprintf(hf, "heal? geprueft=%d anders=%d (%.1f%%) top=%d cTop=%d invVerb=%d draw=%d objState=%d stamp=%d nr=%u in=%d/%d out=%d/%d skipEnv=%d\n",
@@ -2277,7 +2483,7 @@ void ScummEngine::renderHDComposite() {
 					        (int)_screenTop, cTop, invVerbSlot, _hdVerbDrawCount,
 					        (invObj > 0) ? (int)_objs[invObj].state : -1, invStamp,
 					        (unsigned)_hdObjDrawNr, inDiff, inCnt, outDiff, outCnt,
-					        getenv("HD_HEAL_SKIP_INV") ? 1 : 0);
+					        hdDbg(kHdDbgHealSkipInv) ? 1 : 0);
 					fclose(hf);
 				}
 			}
@@ -2387,7 +2593,7 @@ void ScummEngine::renderHDComposite() {
 	// zeigte zwei verschiedene Fenster und wich ueber 42 Prozent des ganzen Bildes ab
 	// (Raum 40). Hier bleibt nur, was die Oberflaeche betrifft, die das Raumskript im
 	// Sprunglauf nicht abschaltet.
-	if (getenv("HD_SCROLL_TEST"))
+	if (hdDbg(kHdDbgScrollTest))
 		_userPut = 0;
 	// Eine Quelle fuer den Fensteranfang, fuer Hintergrund und Vordergrund gleich.
 	const int sdLeft = hdWindowLeft();
@@ -2441,7 +2647,7 @@ void ScummEngine::renderHDComposite() {
 			(int)vs->w, (int)vs->h, (int)vs->pitch);
 
 	if (visW <= 0 || visH <= 0) {
-		if (getenv("HD_TRACE_SKIP"))
+		if (hdDbg(kHdDbgTraceSkip))
 			hdSkipReasonf("vis leer visW=%d visH=%d room=%d", visW, visH, _currentRoom);
 		return;
 	}
@@ -2455,7 +2661,7 @@ void ScummEngine::renderHDComposite() {
 	auto hdDumpNow = [this]() -> bool {
 		static int schwelle = -2;
 		if (schwelle == -2) {
-			const char *v = getenv("HD_DUMP_AT");
+			const char *v = hdEnvValues().dumpAt;
 			schwelle = v ? atoi(v) : -1;
 		}
 		if (schwelle < 0)
@@ -2467,7 +2673,7 @@ void ScummEngine::renderHDComposite() {
 		return (int)_hdFrameCount == schwelle;
 	};
 
-	if (getenv("HD_DUMP_REF") && (int)vs->w > sdX && (int)vs->h > 0) {
+	if (hdDbg(kHdDbgDumpRef) && (int)vs->w > sdX && (int)vs->h > 0) {
 		int dumpW = MIN(visW, (int)vs->w - sdX);
 		int dumpH = MIN(visH, (int)vs->h);
 		if (dumpW > 0 && dumpH > 0)
@@ -2586,7 +2792,7 @@ void ScummEngine::renderHDComposite() {
 	// kleinste Akteursindex gewinnt; beide Leser in Schritt 2.6 pruefen die
 	// 8-Bit-Silhouette (hdFg8Map) selbst, ein Eintrag ausserhalb wird nicht gelesen
 	// (nachgeprueft an gfx.cpp:3694 und :3753).
-	if (!getenv("HD_NO_ACTORMAP")) {
+	if (!hdDbg(kHdDbgNoActorMap)) {
 		for (int ai = (int)_numActors - 1; ai >= 1; ai--) {
 			const Actor *ac = _actors[ai];
 			if (!ac || !ac->isInCurrentRoom() || ac->_costume == 0)
@@ -2676,7 +2882,7 @@ void ScummEngine::renderHDComposite() {
 			// 114) hat rund 640 sichtbare Pixel, offen sechsstellig; unter einem Viertel
 			// gilt es als nicht sichtbar. Ohne diese Pruefung deckt die Maske den ganzen
 			// Bildschirm, weil die deklarierte Groesse 640x472 ist.
-			if (!getenv("HD_MASK_ALLE") && _hdCleanValid && _hdCleanBackground.getPixels() &&
+			if (!hdDbg(kHdDbgMaskAlle) && _hdCleanValid && _hdCleanBackground.getPixels() &&
 			    _hdCleanBackground.w == visW && _hdCleanBackground.h == visH) {
 				int sichtbar = 0, geprueft = 0;
 				for (int y = MAX(0, ry); y < MIN(visH, ry + mod.height); y += 4) {
@@ -2696,7 +2902,7 @@ void ScummEngine::renderHDComposite() {
 				}
 			}
 			// Issue #66: per-frame trace of every object that actually fills the mask.
-			if (getenv("HD_TRACE_66")) {
+			if (hdDbg(kHdDbgTrace66)) {
 				static FILE *f66m = nullptr;
 				if (!f66m)
 					f66m = fopen("hd66.log", "a");
@@ -2811,7 +3017,7 @@ int step2_fgPixels = 0;
 				if (isForeground) {
 					static int fgDirty = -1;
 					if (fgDirty < 0)
-						fgDirty = getenv("HD_FG_DIRTY") ? 1 : 0;
+						fgDirty = hdDbg(kHdDbgFgDirty) ? 1 : 0;
 					if (fgDirty) {
 						const int strip = sx >> 3;
 						const int vy = sy + sdTop;
@@ -2870,7 +3076,7 @@ int step2_fgPixels = 0;
 					// exakt sichtbar und zaehlbar, wo noch 8-Bit-Grafik im Bild steht — ohne
 					// Schaetzung, ohne statistisches Mass. Standardverfahren fuer fehlende
 					// Texturen (Signalfarbe) und fuer Deckungsmessungen (Instrumentierung).
-					static const bool tint8 = getenv("HD_TINT_8BIT") != nullptr;
+					static const bool tint8 = hdDbg(kHdDbgTint8Bit);
 					uint32 color = tint8 ? 0xFFFF00FFu : palFg[curPix];
 					if (tint8) {
 						// Quelle bestimmen: liegt an dieser Stelle eine Figur, ein Objekt oder
@@ -2941,7 +3147,7 @@ int step2_fgPixels = 0;
 		}
 	}
 	// Issue #66: per-frame trace of the step2 foreground decision + clean-template state.
-	if (getenv("HD_TRACE_66")) {
+	if (hdDbg(kHdDbgTrace66)) {
 		static FILE *f66 = nullptr;
 		if (!f66)
 			f66 = fopen("hd66.log", "a");
@@ -3201,12 +3407,12 @@ int step2_fgPixels = 0;
 					// A/B aus Aufgabe 11 Schritt 11: HD_PF_SET=<n> laedt beim Raumeintritt
 					// bis zu n noch fehlende Cels der Figur gebatcht in vier Threads vor,
 					// statt nur 8 Rahmen. Ohne den Schalter unveraendert.
-					const char *pfSetEnv = getenv("HD_PF_SET");
+					const char *pfSetEnv = hdEnvValues().pfSet;
 					const int pfSet = pfSetEnv ? atoi(pfSetEnv) : 0;
 					// A/B aus Aufgabe 11 Schritt 17: dieselben acht Rahmen, aber im
 					// Hintergrund-Worker (Weg (b) aus Schritt 12) statt im ersten Bild.
 					// Der Wert ist die Zahl der Cels, 0 schaltet den Schalter ab.
-					static const int pfEntryAsync = getenv("HD_PF_ENTRY_ASYNC") ? atoi(getenv("HD_PF_ENTRY_ASYNC")) : 0;
+					static const int pfEntryAsync = hdEnvValues().pfEntryAsync;
 					if (pfSet > 0) {
 						const uint64 pfT0 = hdUsNow();
 						const int n = _hdCostumeManager->preloadCostumeSet(a->_costume, pfSet);
@@ -3229,7 +3435,7 @@ int step2_fgPixels = 0;
 						// weil diese Bilder knapp ausserhalb des 8-Bild-Vorlaufs lagen.
 						// HD_PF_ROOM_WINDOW=0 stellt fuer die A/B-Messung den alten
 						// 8-Bild-Vorlauf wieder her.
-						const char *pwEnv = getenv("HD_PF_ROOM_WINDOW");
+						const char *pwEnv = hdEnvValues().pfRoomWindow;
 						const int pwVoraus = pwEnv ? atoi(pwEnv) : 48;
 						if (pwVoraus <= 0) {
 							prewarmCostumes += _hdCostumeManager->preloadCostumeRange(a->_costume, maxCel + 1, maxCel + 8);
@@ -3280,7 +3486,7 @@ int step2_fgPixels = 0;
 		// (hdStampObjectDraw, object.cpp); hier wird nach diesem Stempel aufsteigend
 		// komponiert. Der zuletzt gezeichnete Eintrag liegt oben, genau wie in 8 Bit.
 		static Common::Array<int> hdObjOrder;
-		const char *hdQueueEnv = getenv("HD_OBJ_QUEUE");
+		const char *hdQueueEnv = hdEnvValues().objQueue;
 		const bool hdAlteOrdnung = hdQueueEnv && *hdQueueEnv && atoi(hdQueueEnv) == 0;
 		hdObjOrder.clear();
 		if (hdAlteOrdnung) {
@@ -3554,7 +3760,7 @@ int step2_fgPixels = 0;
 				// Brett ohne Spielereingabe erscheinen. Deshalb hier - konsistent
 				// zu den Inventarsymbolen unten - zusaetzlich inventoryActive.
 				if (od.obj_nr == 114 && od.fl_object_index != 0) {
-					if (getenv("HD_TRACE_INVBOARD"))
+					if (hdDbg(kHdDbgTraceInvBoard))
 						hdPrintf("INVBOARD obj114 vis=%d sw=%d sh=%d need=%d invActive=%d invOpen=%d room=%d userPut=%d frame=%d",
 						         visiblePixels, sw, sh, sw * sh / 4, inventoryActive ? 1 : 0,
 						         _hdInventoryOpen ? 1 : 0, _currentRoom, _userPut, (int)_hdFrameCount);
@@ -3728,7 +3934,7 @@ int step2_fgPixels = 0;
 				// sich eine Lockerung messen laesst statt zu raten. Vorgabe unveraendert 35.
 				static int trefferMin = -1;
 				if (trefferMin < 0) {
-					const char *vm = getenv("HD_OBJ_TREFFER_MIN");
+					const char *vm = hdEnvValues().objTrefferMin;
 					trefferMin = (vm && *vm) ? atoi(vm) : 35;
 				}
 				if (proben >= 8 && treffer * 100 / proben < trefferMin) {
@@ -3759,7 +3965,7 @@ int step2_fgPixels = 0;
 				         od.obj_nr, objRoom, objState, (int)hdX, (int)hdY, xPos, yPos,
 				         hdObjW, hdObjH, (int)hdObjSurfPtr->w, (int)hdObjSurfPtr->h,
 				         od.fl_object_index);
-			if (getenv("HD_TRACE_OBJ") && ox1 > 280 && ox0 < 600 && oy1 > 124 && oy0 < 352) {
+			if (hdDbg(kHdDbgTraceObj) && ox1 > 280 && ox0 < 600 && oy1 > 124 && oy0 < 352) {
 				long n = 0, sum = 0, dark = 0;
 				for (int my = oy0; my < oy1; my++) {
 					uint32 *srcRow = (uint32 *)hdObjSurfPtr->getBasePtr(0, my - (int)hdY);
@@ -3779,7 +3985,7 @@ int step2_fgPixels = 0;
 				         n ? sum / n : -1L, n ? dark * 100 / n : -1L);
 			}
 			{
-				const char *sup = getenv("HD_SUPPRESS_OBJ");
+				const char *sup = hdEnvValues().suppressObj;
 				if (sup && *sup && atoi(sup) == od.obj_nr) {
 					hdPrintf("OBJSUPPRESS pfad=raum obj=%d room=%d state=%d", od.obj_nr, objRoom, objState);
 					continue;
@@ -3852,7 +4058,7 @@ int step2_fgPixels = 0;
 			{
 				static int hdVerifyObjects = -1;
 				if (hdVerifyObjects < 0) {
-					const char *v = getenv("HD_VERIFY_OBJECTS");
+					const char *v = hdEnvValues().verifyObjects;
 					hdVerifyObjects = (v && *v) ? atoi(v) : 0;
 				}
 				if (hdVerifyObjects) {
@@ -3943,7 +4149,7 @@ int step2_fgPixels = 0;
 						hdInvBoardDeferred = true;
 					}
 				}
-				if (getenv("HD_TRACE_INVBOARD"))
+				if (hdDbg(kHdDbgTraceInvBoard))
 					hdPrintf("INVBOARD signal obj114 blastIdx=%d room=%d state=%d surf=%d deferred=%d pos=(%d,%d) frame=%d",
 					         hdInvBoardBlastIdx, boardRoom, boardState, hdInvBoardSurf ? 1 : 0,
 					         hdInvBoardDeferred ? 1 : 0, hdInvBoardX, hdInvBoardY, (int)_hdFrameCount);
@@ -4028,7 +4234,7 @@ int step2_fgPixels = 0;
 			const int ox0 = MAX<int>(0, (int)hdX), ox1 = MIN<int>((int)hdW, (int)hdX + hdObjW);
 			if (oy0 >= oy1 || ox0 >= ox1)
 				continue;
-			if (getenv("HD_TRACE_OBJ") && ox1 > 280 && ox0 < 600 && oy1 > 124 && oy0 < 352) {
+			if (hdDbg(kHdDbgTraceObj) && ox1 > 280 && ox0 < 600 && oy1 > 124 && oy0 < 352) {
 				long n = 0, sum = 0, dark = 0;
 				for (int my = oy0; my < oy1; my++) {
 					uint32 *srcRow = (uint32 *)hdObjSurfPtr->getBasePtr(ox0 - (int)hdX, my - (int)hdY);
@@ -4048,7 +4254,7 @@ int step2_fgPixels = 0;
 				         n ? sum / n : -1L, n ? dark * 100 / n : -1L);
 			}
 			{
-				const char *sup = getenv("HD_SUPPRESS_OBJ");
+				const char *sup = hdEnvValues().suppressObj;
 				if (sup && *sup && atoi(sup) == obj_nr) {
 					hdPrintf("OBJSUPPRESS pfad=blast obj=%d room=%d state=%d", obj_nr, objRoom, objState);
 					continue;
@@ -4081,7 +4287,7 @@ int step2_fgPixels = 0;
 				obj_nr, inventar ? "inv" : "raum", objRoom, (int)eo.image, objState, eo.mode,
 				blastX, blastY, step25b_loaded, step25b_skipped, hdObjW, hdObjH);
 		}
-		if (getenv("HD_TRACE_INVBOARD") && (hdInvBoardBlastIdx >= 0 || _hdFrameCount % 30 == 0))
+		if (hdDbg(kHdDbgTraceInvBoard) && (hdInvBoardBlastIdx >= 0 || _hdFrameCount % 30 == 0))
 			hdPrintf("INVBOARD blast obj114 idx=%d count=%d room=%d frame=%d",
 			         hdInvBoardBlastIdx, blastCount, _currentRoom, (int)_hdFrameCount);
 		// Debug: dump ALL blast entries every 30 frames (including skipped/non-inventory)
@@ -4101,7 +4307,7 @@ int step2_fgPixels = 0;
 
 	if (hdDumpNow())
 		hdDumpStep(&_hdComposite, "3_objekte");
-	if (hdDumpNow() && getenv("HD_DUMP_MASK") && _gdi->_numZBuffer > 0)
+	if (hdDumpNow() && hdDbg(kHdDbgDumpMask) && _gdi->_numZBuffer > 0)
 		hdDumpMaskPlanes(this, visW, visH);
 	uint32 hd26T0 = g_system->getMillis();
 	// Step 2.6: Overlay HD costume textures on top of composite
@@ -4195,7 +4401,7 @@ int step2_fgPixels = 0;
 			// #47u: A/B-Schalter fuer die Vermutung, dass die HD-Sammelschleife
 			// Akteure aus einem anderen Raum mit veralteten _hdRelX/_hdRelY
 			// aufnimmt. Nur mit HD_ACTOR_ROOM_GATE=1 wird uebersprungen.
-			static const bool hdActorRoomGate = getenv("HD_ACTOR_ROOM_GATE") != nullptr;
+			static const bool hdActorRoomGate = hdDbg(kHdDbgActorRoomGate);
 			if (hdActorRoomGate && a->_room != _currentRoom) {
 				step26_skipped++;
 				continue;
@@ -4219,7 +4425,7 @@ int step2_fgPixels = 0;
 
 			// Spur fuer #44: welche Cels liefert die Limb-Erkennung fuer diesen Akteur?
 			// Nur mit HD_TRACE_DRAW, damit der Normallauf unberuehrt bleibt.
-			if (actorFlags.traceDraw && getenv("HD_TRACE_LIMBS")) {
+			if (actorFlags.traceDraw && hdDbg(kHdDbgTraceLimbs)) {
 				char celBuf[96];
 				int pos = 0;
 				celBuf[0] = '\0';
@@ -5250,7 +5456,7 @@ int step2_fgPixels = 0;
 	// Issue #52c: Das deferred Brett nur zeichnen, wenn das 8-Bit-Brett in
 	// diesem Bild wirklich in der Blast-Queue lag (dort gezeichnet wurde).
 	if (hdInvBoardDeferred && hdInvBoardSurf && hdInvBoardInBlast) {
-		if (getenv("HD_TRACE_INVBOARD"))
+		if (hdDbg(kHdDbgTraceInvBoard))
 			hdPrintf("INVBOARD overlay deferred=1 surf=%dx%d pos=(%d,%d) room=%d frame=%d",
 			         (int)hdInvBoardSurf->w, (int)hdInvBoardSurf->h, hdInvBoardX, hdInvBoardY,
 			         _currentRoom, (int)_hdFrameCount);
@@ -5346,7 +5552,7 @@ int step2_fgPixels = 0;
 	// [sx*hdW/visW,(sx+1)*hdW/visW) x [sy*hdH/visH,(sy+1)*hdH/visH).
 	// Runs before step 2.7 fonts and the step 2.9 cursor, so those stay
 	// on top. Without HD_GUI_OVER_HD this block never runs.
-	if (getenv("HD_GUI_OVER_HD") && (_mainMenuIsActive || _comiQuitMenuIsOpen) && _hdComposite.getPixels()) {
+	if (hdDbg(kHdDbgGuiOverHd) && (_mainMenuIsActive || _comiQuitMenuIsOpen) && _hdComposite.getPixels()) {
 		struct HdGuiRect { int x0, y0, x1, y1; };
 		HdGuiRect guiRects[2];
 		int guiRectCount = 0;
@@ -5524,15 +5730,15 @@ int step2_fgPixels = 0;
 	// When an inventory item is dragged (setCursorFromImg fired with obj_nr > 105),
 	// render its HD texture at the cursor position with hotspot offset.
 	// MUST be last rendering step (before copy to screen) to appear on top of everything.
-	if (!_hdCursorObject && _hdLastCursorObject > 0 && getenv("HD_CURSOR_HOLD"))
+	if (!_hdCursorObject && _hdLastCursorObject > 0 && hdDbg(kHdDbgCursorHold))
 		_hdCursorObject = _hdLastCursorObject;
-	if (const char *hdCO = getenv("HD_CURSOR_OBJ")) {
+	if (const char *hdCO = hdEnvValues().cursorObj) {
 		int v = atoi(hdCO);
 		if (v > 0) _hdCursorObject = v;
 	}
 	// Messschalter: die Cursorflaeche aus CursorMan statt des HD-Objekts zeichnen.
 	// Damit laesst sich hdDrawCursorInto ohne Inventarobjekt pruefen.
-	if (getenv("HD_SD_CURSOR_ONLY"))
+	if (hdDbg(kHdDbgSdCursorOnly))
 		_hdCursorObject = 0;
 	// Ladecursor beenden, sobald der HD-Hintergrund des Raums steht. Die Sanduhr (257) gehoert
 	// in die Ladezeit; bleibt sie danach stehen, liegt sie ueber der fertigen Szene (Issue #35).
@@ -5668,7 +5874,7 @@ int step2_fgPixels = 0;
 	// Cursorflaeche. Nur mit HD_TRACE_CURSOR_RGB=1, sonst keine Wirkung.
 	// Zeigt Cursorobjekt, getState/hdPackState (die der HD-Zweig benutzt) und
 	// den von setCursorFromImg gemerkten Bildindex (_hdCursorImage) getrennt.
-	if (getenv("HD_TRACE_CURSOR_RGB") && _hdComposite.getPixels()) {
+	if (hdDbg(kHdDbgTraceCursorRgb) && _hdComposite.getPixels()) {
 		int traceObj = _hdCursorObject;
 		// Issue #48b: fuer den Systemcursor 105 zeigt die Spur den Bildindex,
 		// aus dem der gezeichnete Pack-Zustand kommt (siehe Zeichenzweig oben).
@@ -5758,7 +5964,7 @@ int step2_fgPixels = 0;
 	// Issue #66: final composite vs HD background in a pure-background sample
 	// (game x 8..120, y 8..72). Mismatch ~100% means an SD layer painted over
 	// the HD background in this frame, whichever step did it.
-	if (getenv("HD_TRACE_66")) {
+	if (hdDbg(kHdDbgTrace66)) {
 		static FILE *f66b = nullptr;
 		if (!f66b)
 			f66b = fopen("hd66.log", "a");
@@ -5896,12 +6102,12 @@ int step2_fgPixels = 0;
 		warning("HD DEBUG: frame=%d bg=%dx%d screen=%dx%d comp=%dx%d autoshots=%d",
 		        _hdFrameCount, _hdBackgroundSurface.w, _hdBackgroundSurface.h,
 		        _screenWidth, _screenHeight, _hdComposite.w, _hdComposite.h,
-		        getenv("HD_AUTO_SHOTS") ? 1 : 0);
+		        hdDbg(kHdDbgAutoShots) ? 1 : 0);
 	// Debug: fuer die Videoaufnahme einen gleichmaessigen Schwenk ueber den Kameraweg fahren.
 	// Kamerafahrt fuer die Videoaufnahme liegt jetzt oben bei der Berechnung von camX/camY.
 	// Debug: die geladene Hintergrundflaeche einmal ablegen, um zu sehen, welche Datei die
 	// Engine fuer den Raum wirklich haelt (nur mit HD_DUMP_BG=1).
-	if (getenv("HD_DUMP_BG")) {
+	if (hdDbg(kHdDbgDumpBg)) {
 		static bool bgDumped = false;
 		if (!bgDumped && _hdBackgroundSurface.getPixels()) {
 			bgDumped = true;
@@ -5911,7 +6117,7 @@ int step2_fgPixels = 0;
 		}
 	}
 	// Debug: die Vergleichsvorlage einmal ablegen (HD_DUMP_CLEAN=1).
-	if (getenv("HD_DUMP_CLEAN")) {
+	if (hdDbg(kHdDbgDumpClean)) {
 		// Je Raum einmal statt nur einmal im Lauf: sonst entsteht die Aufnahme fuer
 		// Raum 87 (Titelszene) und der angefragte Raum bleibt ohne Beleg.
 		static int cleanDumpedRoom = -1;
@@ -5935,7 +6141,7 @@ int step2_fgPixels = 0;
 		}
 	}
 	// Debug: fuer die Pruefung scrollender Raeume jeden Frame mitschreiben (Echtzeit-Video).
-	if (getenv("HD_AUTO_SHOTS") && _hdBackgroundSurface.w > _screenWidth) {
+	if (hdDbg(kHdDbgAutoShots) && _hdBackgroundSurface.w > _screenWidth) {
 		static int hdAutoNo = 0;
 		if (hdAutoNo == 0)
 			warning("HD_AUTO_SHOTS: aktiv, bg=%dx%d screen=%dx%d raum=%d",
@@ -5979,7 +6185,7 @@ int step2_fgPixels = 0;
 	// gegen die SD-Engine stellen laesst.
 	// Spur, warum trotz HD_DUMP_SEQ kein Bild entsteht: offenes Inventar ist der stille
 	// Ausstieg (der Sprung per boot-param laesst die Oberflaeche offen).
-	if (getenv("HD_TRACE_SKIP") && getenv("HD_DUMP_SEQ") && _hdInventoryOpen && _hdCaptureArmed) {
+	if (hdDbg(kHdDbgTraceSkip) && hdDbg(kHdDbgDumpSeq) && _hdInventoryOpen && _hdCaptureArmed) {
 		static int m = 0;
 		if (m++ % 30 == 0)
 			hdSkipReasonf("capture-skip inv=1 frame=%d room=%d comp=%dx%d",
@@ -5990,7 +6196,7 @@ int step2_fgPixels = 0;
 	// aufgenommen, damit sich der Inventarzustand ueberhaupt messen laesst.
 	static int hdCapInv = -1;
 	if (hdCapInv < 0)
-		hdCapInv = getenv("HD_CAPTURE_INV") ? 1 : 0;
+		hdCapInv = hdDbg(kHdDbgCaptureInv) ? 1 : 0;
 	// Aufgabe 5a: Aufnahme an einen Frame-Zaehler ab Raumeintritt binden statt an "jedes
 	// dritte komponierte Bild" (HD_CAPTURE_FRAME=1). Anker ist _hdCaptureArmFrame, also die
 	// Bildnummer beim startScene des Zielraums. Mit HD_FIXED_DELTA ist die Spielzeit dann
@@ -6007,18 +6213,18 @@ int step2_fgPixels = 0;
 	static int hdCapMs = 0;          // Abstand im Zeit-Takt in ms Spielzeit
 	static int hdCapLastK = -1;      // zuletzt aufgenommener Zeitabschnitt
 	if (hdCapFrame < 0) {
-		const char *capFrame = getenv("HD_CAPTURE_FRAME");
-		const char *capTime = getenv("HD_CAPTURE_TIME");
+		const char *capFrame = hdEnvValues().captureFrame;
+		const char *capTime = hdEnvValues().captureTime;
 		hdCapFrame = (capFrame && *capFrame && strcmp(capFrame, "0") != 0) ? 1 : 0;
 		hdCapTime = (capTime && *capTime && strcmp(capTime, "0") != 0) ? 1 : 0;
-		hdCapStep = getenv("HD_CAPTURE_STEP") ? atoi(getenv("HD_CAPTURE_STEP")) : 3;
+		hdCapStep = hdEnvValues().captureStep;
 		if (hdCapStep < 1)
 			hdCapStep = 1;
-		hdCapMs = getenv("HD_CAPTURE_MS") ? atoi(getenv("HD_CAPTURE_MS")) : 45;
+		hdCapMs = hdEnvValues().captureMs;
 		if (hdCapMs < 1)
 			hdCapMs = 1;
 	}
-	if (getenv("HD_TRACE_ARM") && getenv("HD_DUMP_SEQ")) {
+	if (hdDbg(kHdDbgTraceArm) && hdDbg(kHdDbgDumpSeq)) {
 		static int hdArmTrace = 0, hdArmLast = -1;
 		const int hdArmState = (_hdCaptureArmed ? 1 : 0) * 16
 		                     + (_hdInventoryOpen ? 1 : 0) * 8
@@ -6031,10 +6237,10 @@ int step2_fgPixels = 0;
 			        _hdCurrentRoom, _hdComposite.w, _hdComposite.h, (int)_hdSeqWritten);
 		hdArmLast = hdArmState;
 	}
-	if (getenv("HD_DUMP_SEQ") && (hdCapInv || !_hdInventoryOpen) && _hdCaptureArmed) {
+	if (hdDbg(kHdDbgDumpSeq) && (hdCapInv || !_hdInventoryOpen) && _hdCaptureArmed) {
 		// Zielordner fuer die Bildfolge. HD_DUMP_DIR ist in docs/DEBUG-FEATURES.md
 		// dokumentiert; ohne die Variable bleibt der bisherige globale Pfad.
-		const char *hdSeqDir = getenv("HD_DUMP_DIR");
+		const char *hdSeqDir = hdEnvValues().dumpDir;
 		if (!hdSeqDir || !*hdSeqDir)
 			hdSeqDir = "/opt/data/projects/comi-hd/work/dumps/hd_seq";
 		static int hdSeqNo = 0, hdSeqTick = 0;
@@ -6052,7 +6258,7 @@ int step2_fgPixels = 0;
 				// (Raum 40: 5 von 12 Aufnahmen bei 250 ms Takt).
 				static int hdCapSkip = -1;
 				if (hdCapSkip < 0)
-					hdCapSkip = getenv("HD_CAPTURE_SKIP_MS") ? atoi(getenv("HD_CAPTURE_SKIP_MS")) : 0;
+					hdCapSkip = hdEnvValues().captureSkipMs;
 				if (t < 0 || t < hdCapSkip) {
 					nimm = false;
 				} else {
@@ -6077,7 +6283,7 @@ int step2_fgPixels = 0;
 		}
 		// Issue #66: HD_DUMP_MAX hebt die 200er-Grenze fuer dichte Aufnahmen
 		// (HD_CAPTURE_STEP=1) an; ohne die Variable bleibt es bei 200.
-		static int hdDumpMax = getenv("HD_DUMP_MAX") ? atoi(getenv("HD_DUMP_MAX")) : 200;
+		static int hdDumpMax = hdEnvValues().dumpMax;
 		if (nimm && hdSeqNo < hdDumpMax) {
 			char spath[512], rpath[512];
 			snprintf(spath, sizeof(spath), "%s/h%05d.ppm", hdSeqDir, hdSeqNo);
@@ -6086,11 +6292,11 @@ int step2_fgPixels = 0;
 			// Texturen 1:1 beurteilen lassen. Ohne die Variable bleibt es beim halben Mass.
 			static int hdDumpDiv = -1;
 			if (hdDumpDiv < 0) {
-				const char *dv = getenv("HD_DUMP_DIV");
+				const char *dv = hdEnvValues().dumpDiv;
 				hdDumpDiv = (dv && atoi(dv) > 0) ? atoi(dv) : 2;
 			}
 			const bool geschrieben = hdWriteCompositeShotScaled(&_hdComposite, spath, hdDumpDiv);
-			if (getenv("HD_DUMP_CURSOR")) {
+			if (hdDbg(kHdDbgDumpCursor)) {
 				Graphics::Surface mitCursor;
 				mitCursor.copyFrom(_hdComposite);
 				hdDrawCursorInto(&mitCursor, 4, _mouse.x, _mouse.y);
@@ -6287,12 +6493,12 @@ int step2_fgPixels = 0;
 		// danach, damit hat jeder sichtbare Akteur auch in einem Bild ohne Restzeit noch ein
 		// Cel geladen (Raum 85: 85 ms Nachladung nach 250 ms Komposition, also 335 ms Runde).
 		// HD_PF_FEST=1 stellt das alte Verhalten zum Nachmessen wieder her (auch ohne Restzeit).
-		static const bool pfFest = getenv("HD_PF_FEST") != nullptr;
+		static const bool pfFest = hdDbg(kHdDbgPfFest);
 		// Weg (b) aus Aufgabe 11: ein Hintergrund-Worker dekodiert die naechsten Cels,
 		// unabhaengig vom Bildtakt. Im kalten Raum ist die Restzeit null, der Vorlauf
 		// stand dort bisher still und der Zeichenweg dekodierte jedes Cel selbst.
 		// HD_PF_ASYNC=<n> Cels je Auftrag, 0 schaltet den Worker ab (A/B).
-		static const int pfAsync = getenv("HD_PF_ASYNC") ? atoi(getenv("HD_PF_ASYNC")) : 32;
+		static const int pfAsync = hdEnvValues().pfAsync;
 		// Fertige Hintergrund-Cels eintragen (nur Cache-Eintraege, kein Dekode). Die Wirkung
 		// steht in der Zeile "kostuemzugriffe": Dekodes im Zeichenweg, Raum 84 98 -> 12.
 		if (_hdCostumeManager && _hdCostumeManager->isEnabled())
@@ -9880,7 +10086,7 @@ void Gdi::writeRoomColor(byte *dst, byte color) const {
 #pragma mark -
 
 #define HD_TRACE_EFFECT(what, a, b, c, d) do { \
-	if (getenv("HD_TRACE_EFFEKT")) { \
+	if (hdDbg(kHdDbgTraceEffekt)) { \
 		int hdSlot = _currentScript; \
 		int hdScript = (hdSlot != 0xFF) ? vm.slot[hdSlot].number : -1; \
 		long hdOff = (hdSlot != 0xFF) ? (long)(_scriptPointer - _scriptOrgPointer) : -1; \
