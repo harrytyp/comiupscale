@@ -2587,16 +2587,12 @@ void ScummEngine::renderHDComposite() {
 			// (Rechteck unten aus x_pos/y_pos und Groesse)
 			if (mod.obj_nr == 0)
 				continue;
-			// E2: Schalter HD_66_FIX entfernt (Messung Raum 30, HD_EBENEN_FIX=1:
-			// an/aus ohne zuordenbare Pixeldifferenz, s. BEFUND_EBENEN2). Das
-			// Inventarbrett (obj 114) wird von den dedizierten deferred Pfaden
-			// (2.6c, Blast-Queue) gezeichnet, nicht von dieser Maske; die
-			// >25%-Sichtbarkeits-Sonde unten verwirft das geschlossene Brett.
-			// E4: Guard wieder eingesetzt - im Dialogfall (Raum 30, Stuhlende)
-			// streift die Sonde die 25%-Schwelle dauerhaft (456 SD-Frames in
-			// 900, 66MASK obj=114, s. BEFUND_ISSUES4). Nur bei HD_66_FIX=1.
-			if (getenv("HD_66_FIX") && getenv("HD_66_FIX")[0] == '1' && mod.obj_nr == 114)
-				continue;
+			// Das Inventarbrett (obj 114) wird von den dedizierten deferred Pfaden
+			// (2.6c, Blast-Queue) gezeichnet, nicht von dieser Maske. Es rutschte
+			// trotzdem durch: fl_object_index=3 nahm es von der Raum-Regel unten
+			// aus, und die HD-Pruefung fragte nur den aktuellen Raum, waehrend
+			// sein HD-Bild in Raum 3 liegt (s. Alt-Raum-Pruefung nach der
+			// HD-Abfrage, #66: 456 SD-Frames in 900).
 			// Ein Raumobjekt, das nicht mehr im Raum liegt (z.B. ins Inventar aufgenommen),
 			// darf keine 8-Bit-Maske mehr bekommen. Sonst zwingt die Maske den alten
 			// Objektkasten als 8-Bit-Vordergrund ueber das HD-Bild (Issue #16: der
@@ -2614,6 +2610,20 @@ void ScummEngine::renderHDComposite() {
 				         getObjectImage(getOBIMFromObjectData(mod), mod.state & 0xF) ? 1 : 0);
 			if (_hdObjectManager->getObjectSurface(mod.obj_nr, _currentRoom, hdPackState(mod.state & 0xF)))
 				continue;
+			// FLOBJs (fl_object_index != 0), deren HD-Bild unter einem anderen
+			// Raum liegt (Inventar: Brett 114 und Symbole in Raum 3), zeichnet
+			// Schritt 2.5 ueber dieselbe Alternativraum-Suche bzw. die deferred
+			// Inventarpfade - sie sind keine Objekte ohne HD-Bild und brauchen
+			// keine SD-Maske. Vorher fehlte diese Pruefung hier, sodass das
+			// geschlossene Brett im Dialogfall (Raum 30, >25% Bilddifferenz)
+			// als Vollbild-Maske den Hintergrund auf SD zog (#66).
+			if (mod.fl_object_index != 0) {
+				const int altRoom = _hdObjectManager->findObjectRoom(mod.obj_nr);
+				if (altRoom >= 0 && altRoom != _currentRoom &&
+				    (_hdObjectManager->hasObject(mod.obj_nr, altRoom, hdPackState(mod.state & 0xF)) ||
+				     _hdObjectManager->hasObject(mod.obj_nr, altRoom, 0)))
+					continue;
+			}
 			// Hat das Objekt in den Spieldaten ueberhaupt ein Bild? Viele OBIM tragen nur einen
 			// Kopf; ScummVM zeichnet sie dann nicht, sie sind Teil des Raumbilds und die
 			// HD-Ebene deckt sie bereits ab. Eine Maske darauf erzeugt einen falschen Rest
