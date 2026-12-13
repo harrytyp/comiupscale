@@ -2592,6 +2592,11 @@ void ScummEngine::renderHDComposite() {
 			// Inventarbrett (obj 114) wird von den dedizierten deferred Pfaden
 			// (2.6c, Blast-Queue) gezeichnet, nicht von dieser Maske; die
 			// >25%-Sichtbarkeits-Sonde unten verwirft das geschlossene Brett.
+			// E4: Guard wieder eingesetzt - im Dialogfall (Raum 30, Stuhlende)
+			// streift die Sonde die 25%-Schwelle dauerhaft (456 SD-Frames in
+			// 900, 66MASK obj=114, s. BEFUND_ISSUES4). Nur bei HD_66_FIX=1.
+			if (getenv("HD_66_FIX") && getenv("HD_66_FIX")[0] == '1' && mod.obj_nr == 114)
+				continue;
 			// Ein Raumobjekt, das nicht mehr im Raum liegt (z.B. ins Inventar aufgenommen),
 			// darf keine 8-Bit-Maske mehr bekommen. Sonst zwingt die Maske den alten
 			// Objektkasten als 8-Bit-Vordergrund ueber das HD-Bild (Issue #16: der

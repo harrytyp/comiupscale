@@ -1,0 +1,22 @@
+{
+  "issue": "issues4-46-ohnehd",
+  "title": "Raum 25 Banjo-Szene: gleiche Bruchstelle ohne und mit HD-Pack (#46/#27)",
+  "room": 25,
+  "stand": "origin/main 61f733f6, Lane-Binary. Aufnahme ohne HD-Pack: Fensterbild 640x480, HD-Verzeichnis nicht vorhanden (HD deaktiviert, Log run2.log: object_map.json not found). 8bit.png=ohne-HD-Fensterbild (1280, NEAREST aus 640), hd.png=mit-HD-Komposit h00000 (1280x960), Kamera x=344 in beiden.",
+  "findings": [
+    "Gleiche Bruchstelle in beiden Bildern: ja. Vertikale Naht bei x=592 (1280er Massstab): ohne HD 578/960 Zeilen mit |RGB-Sprung|>75 (Spaltenmittel 216.8), mit HD 436/960 (107.8). Guybrush steht in beiden Bildern rechts der Naht in der Mitte.",
+    "Ohne HD: Banjo-Spieler links in korrekten Farben, rechts verrauschter Wolkenhintergrund; mit HD: Spieler links farbverschoben (Mittel-RGB links 107.7/110.9/87.8 ohne gegen 168.5/189.5/149.0 mit), rechte Wolkenhaelfte geglaettet (Graukorrelation rechts 0.581).",
+    "Nachweis: messung.txt in diesem Ordner; Zahlen an den hier liegenden 8bit.png/hd.png nachrechenbar (Nahtspalte 591->592).",
+    "Grenze: Boot-Param-Eintritt in Raum 25 (kein Normalspiel-Eintritt). Ob der Sprung die Szene erst bricht, prueft diese Aufnahme nicht - sie prueft nur ohne/mit HD an derselben Stelle."
+  ],
+  "questions": [
+    {
+      "text": "Die Naht (x=592) und Guybrush in der Mitte stehen in beiden Bildern (ohne 578, mit 436 von 960 Zeilen). #46 sagt: auch im Original kaputt. Wie soll es weitergehen?",
+      "options": [
+        "a) Belegt: #46 als Beobachtung schliessen (kein HD-Portfehler an dieser Stelle), #27 damit als gegenstandslos mit schliessen.",
+        "b) Widerlegt: #27 bleibt offen, die Szene soll auch im Sprung-Eintritt korrekt werden.",
+        "c) Erst Normalspiel-Eintritt in Raum 25 pruefen (ohne Sprung), dann entscheiden."
+      ]
+    }
+  ]
+}
