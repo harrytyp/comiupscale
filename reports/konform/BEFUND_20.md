@@ -99,3 +99,41 @@ aus dem Engine-Dump (`HD_DUMP_SEQ=1`) verwendet.
 - `reports/konform/issue20/room44_ist/`
 - `reports/konform/issue20/paare/` (ausgewaehlte Paare als PNG)
 - `reports/sicht/20/` (hd.png, 8bit.png, diff.png, messung.txt, meta.json, index.html)
+
+## Nachmessung 2026-12-13 auf `ab5ea780` (origin/main)
+
+Ein Lauf, nur Raum 33, nur #20 (Auftrag c20, #26 nicht angefasst):
+
+```
+bash /opt/data/projects/comi-hd/autopilot/sicht.sh c20 33
+-> Paar h00003.ppm/r00003.ppm Korrelation 0.948 -> sicher
+```
+
+Logzeilen (`reports/konform/issue20/c20_ab5ea780/run.log`):
+
+```
+WARNING: HD: loaded bg for room 33 (4800x1920) scale=4 (room 1200x480)!
+WARNING: HD DEBUG: frame=30 bg=4800x1920 screen=640x480 comp=2560x1920 autoshots=0!
+```
+
+Zahlen gegen die vorher festgelegten Schwellen:
+
+| Zahl | Gemessen | Schwelle | Urteil |
+|---|---|---|---|
+| scale | 4 | = 4 | ok |
+| bg | 4800x1920 | 4800x1920 | ok |
+| comp | 2560x1920 (= 640x480 * 4) | <= 2560x1920 | ok |
+| Korrelation 8-Bit/HD, Frame 00003 | 0.948 | >= 0.8 | ok |
+| `harness/regress.py` (gegen `baseline.json`) | Exit 0, keine Regression | Exit 0 | ok |
+
+Ausrichtung: gleicher Frame `h00003.ppm`/`r00003.ppm`, Korrelation 0.948,
+mittlere Differenz 12.43, abweichende Pixel 93002 (`messung.txt`).
+Massstab weiterhin aus `bg/room`, `scummvm/fork/engines/scumm/room.cpp:424`
+(Kommentar ab :411); `gfx.cpp`-`getenv(`-Treffer unveraendert 17.
+Kein Code-Fix, keine Asset-Aenderung.
+
+Belege dieser Nachmessung:
+
+- `reports/konform/issue20/c20_ab5ea780/` (hd.png, 8bit.png, 8bit_nativ.png, diff.png, messung.txt, ausrichtung.txt, run.log)
+- `reports/sicht/c20/` (hd.png, 8bit.png, diff.png, messung.txt, meta.json, index.html, volle Aufloesung)
+- Dumps des besten Paars: `_measure_archive/c20_ab5ea780/` (h00003.ppm, r00003.ppm, cam.txt, frames.txt)
