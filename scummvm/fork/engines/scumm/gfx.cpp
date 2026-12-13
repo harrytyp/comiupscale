@@ -1870,7 +1870,8 @@ int ScummEngine::hdWindowLeft() const {
 		links = kameraLinks;
 	else if (ABS(kameraLinks - xstartPixel) <= 2)
 		links = kameraLinks;
-	if (getenv("HD_LEGACY_CAMX"))
+	static const bool hdLegacyCamx = getenv("HD_LEGACY_CAMX") != nullptr;
+	if (hdLegacyCamx)
 		links = xstartPixel;
 	return links;
 }
@@ -2044,7 +2045,8 @@ static void hdSkipReasonf(const char *fmt, ...) {
 // Issue #47e: dieselbe, eng begrenzte Actor-Spur fuer den HD-Zeichenweg.
 // Nur die Fenster F=14..40 und F=95..130, nur Akteure 18..30, nur mit HD_TRACE_ACTORS=1.
 static bool hdTraceActorWindow(ScummEngine *vm) {
-	if (!getenv("HD_TRACE_ACTORS"))
+	static const bool hdTraceActors = getenv("HD_TRACE_ACTORS") != nullptr;
+	if (!hdTraceActors)
 		return false;
 	const int f = vm->_hdFrameCount;
 	return (f >= 14 && f <= 40) || (f >= 95 && f <= 359);
@@ -2084,7 +2086,7 @@ void ScummEngine::renderHDComposite() {
 	struct HdActorFlags {
 		bool spy, traceDraw, noRowspan, noClipmask, maskSpy, clip8;
 		bool keinA0Restore, keineMaske, ringAn, keinShadowBlend, alphaSpy;
-		bool noRest8, ebenenFix;
+		bool noRest8, ebenenFix, traceActors, traceMissing;
 		int spanMargin, clip8Tol;
 	};
 	static const HdActorFlags actorFlags = [] {
@@ -2109,6 +2111,8 @@ void ScummEngine::renderHDComposite() {
 		f.alphaSpy = flag("HD_ALPHA_SPY");
 		f.noRest8 = flag("HD_NO_REST8");
 		f.ebenenFix = flag("HD_EBENEN_FIX");
+		f.traceActors = flag("HD_TRACE_ACTORS");
+		f.traceMissing = getenv("HD_TRACE_MISSING") != nullptr;
 		return f;
 	}();
 	if (!getenv("HD_STATE_LOG_OFF")) {
@@ -2126,7 +2130,7 @@ void ScummEngine::renderHDComposite() {
 
 	// Issue #47c: echte Actor-Slots je Bild ausgeben, damit sich "neuer Slot" von
 	// "HD-Geist" unterscheiden laesst. Nur mit HD_TRACE_ACTORS=1, sonst kein Aufwand.
-	if (getenv("HD_TRACE_ACTORS")) {
+	if (actorFlags.traceActors) {
 		for (int ai = 0; ai < _numActors; ai++) {
 			Actor *a = _actors[ai];
 			if (!a)
@@ -2637,7 +2641,7 @@ void ScummEngine::renderHDComposite() {
 			// HD_TRACE_MISSING=1: jeden Kandidaten nennen. Ohne diese Zeile war nicht zu
 			// sehen, warum ein Objekt ohne HD-Bild keine Maske bekommt (Raum 70: die
 			// blasse Figur steht im 8-Bit-Bild, aber in keiner HD-Stufe).
-			if (getenv("HD_TRACE_MISSING"))
+			if (actorFlags.traceMissing)
 				hdPrintf("MASKE? obj=%d state=%d p=(%d,%d) sz=%dx%d hd=%d bild=%d",
 				         mod.obj_nr, mod.state, mod.x_pos - sdLeft, mod.y_pos - sdTop,
 				         mod.width, mod.height,
@@ -2685,7 +2689,7 @@ void ScummEngine::renderHDComposite() {
 					}
 				}
 				if (geprueft > 0 && sichtbar * 4 < geprueft) {
-					if (getenv("HD_TRACE_MISSING"))
+					if (actorFlags.traceMissing)
 						hdPrintf("MASKE obj=%d verworfen sichtbar=%d/%d p=(%d,%d) sz=%dx%d",
 						         mod.obj_nr, sichtbar, geprueft, rx, ry, mod.width, mod.height);
 					continue;
@@ -2705,7 +2709,7 @@ void ScummEngine::renderHDComposite() {
 				}
 			}
 			// HD_SPY=1: welches Objekt die Maske fuellt (Nummer, Groesse, Lage).
-			if (getenv("HD_SPY")) {
+			if (actorFlags.spy) {
 				FILE *of = fopen("/opt/data/projects/comi-hd/work/dumps/hd_maskobj.log", "a");
 				if (of) {
 					fprintf(of, "MASKE obj=%d w=%d h=%d rx=%d ry=%d state=%d fl=%d vis=%dx%d\n",
@@ -2724,7 +2728,7 @@ void ScummEngine::renderHDComposite() {
 			hdMissingRects++;
 		}
 	}
-	if (getenv("HD_TRACE_MISSING"))
+	if (actorFlags.traceMissing)
 		hdPrintf("OBJ OHNE HD: raum=%d objekte=%d", _currentRoom, hdMissingRects);
 
 int step2_fgPixels = 0;
@@ -2823,7 +2827,7 @@ int step2_fgPixels = 0;
 				// HD_SPY: je Pixel ein getenv zu fragen kostet messbar (Raum 85: 75.019
 				// Vordergrundpixel, je Aufruf ein Durchlauf durch die Umgebung). Einmal
 				// lesen statt je Pixel.
-				static const bool hdSpy = getenv("HD_SPY") != nullptr;
+				static const bool hdSpy = actorFlags.spy;
 				if (isForeground && hdSpy) {
 					static int fgSpy = 0;
 					if (fgSpy < 20) {
@@ -3299,7 +3303,7 @@ int step2_fgPixels = 0;
 		// fiel mit Bildern ohne Zeichnen zusammen, dadurch stand in der Spur nie eine
 		// Reihenfolge neben den 8BITDRAW-Zeilen desselben Bildes.
 		static uint32 hdOrderTraceNr = 0;
-		if (getenv("HD_TRACE_DRAW") && _hdObjDrawNr != hdOrderTraceNr) {
+		if (actorFlags.traceDraw && _hdObjDrawNr != hdOrderTraceNr) {
 			hdOrderTraceNr = _hdObjDrawNr;
 			Common::String ord;
 			for (uint k = 0; k < hdObjOrder.size(); k++) {
@@ -3342,7 +3346,7 @@ int step2_fgPixels = 0;
 			// (Issue #16).
 			if (od.fl_object_index == 0 && whereIsObject(od.obj_nr) != WIO_ROOM) {
 				step25_skipped++;
-				if (getenv("HD_TRACE_DRAW"))
+				if (actorFlags.traceDraw)
 					hdPrintf("SKIP raumobj obj=%d grund=nicht_im_raum where=%d room=%d",
 					         od.obj_nr, whereIsObject(od.obj_nr), _currentRoom);
 				continue;
@@ -3354,7 +3358,7 @@ int step2_fgPixels = 0;
 			// anderen Gruenden nicht WIO_ROOM sind, unveraendert bleiben.
 			if (od.fl_object_index != 0 && whereIsObject(od.obj_nr) == WIO_INVENTORY) {
 				step25_skipped++;
-				if (getenv("HD_TRACE_DRAW"))
+				if (actorFlags.traceDraw)
 					hdPrintf("SKIP flobj obj=%d grund=im_inventar room=%d", od.obj_nr, _currentRoom);
 				continue;
 			}
@@ -3411,7 +3415,7 @@ int step2_fgPixels = 0;
 			// are meant to replace the entire background, not to be
 			// rendered as standalone object overlays.
 			if (hdObjSurfPtr->w >= _hdBackgroundSurface.w && hdObjSurfPtr->h >= _hdBackgroundSurface.h && od.fl_object_index == 0) {
-				if (getenv("HD_TRACE_DRAW"))
+				if (actorFlags.traceDraw)
 					hdPrintf("SKIP raumobj obj=%d grund=ebenenbild surf=%dx%d bg=%dx%d room=%d",
 					         od.obj_nr, (int)hdObjSurfPtr->w, (int)hdObjSurfPtr->h,
 					         (int)_hdBackgroundSurface.w, (int)_hdBackgroundSurface.h, _currentRoom);
@@ -3728,7 +3732,7 @@ int step2_fgPixels = 0;
 					trefferMin = (vm && *vm) ? atoi(vm) : 35;
 				}
 				if (proben >= 8 && treffer * 100 / proben < trefferMin) {
-					if (getenv("HD_TRACE_DRAW"))
+					if (actorFlags.traceDraw)
 						hdPrintf("SKIP obj=%d verdeckt (Treffer %d von %d)", od.obj_nr, treffer, proben);
 					continue;
 				}
@@ -3750,7 +3754,7 @@ int step2_fgPixels = 0;
 			// "DRAW objekt" (Inventar/Blast), deshalb war bei einem Raumobjekt nicht zu
 			// trennen, ob es gar nicht gezeichnet wurde oder falsch. Mit dieser Zeile
 			// steht je Bild das endgueltige HD-Rechteck neben dem 8-Bit-Rechteck.
-			if (getenv("HD_TRACE_DRAW"))
+			if (actorFlags.traceDraw)
 				hdPrintf("DRAW raumobj obj=%d room=%d state=%d hd=(%d,%d) 8bit=(%d,%d) sz=%dx%d surf=%dx%d fl=%d",
 				         od.obj_nr, objRoom, objState, (int)hdX, (int)hdY, xPos, yPos,
 				         hdObjW, hdObjH, (int)hdObjSurfPtr->w, (int)hdObjSurfPtr->h,
@@ -4013,7 +4017,7 @@ int step2_fgPixels = 0;
 				continue;
 			}
 			step25b_loaded++;
-			if (getenv("HD_TRACE_DRAW"))
+			if (actorFlags.traceDraw)
 				hdPrintf("DRAW objekt obj=%d hd=(%d,%d) 8bit=(%d,%d) sz=(%dx%d)", obj_nr,
 				         (int)hdX, (int)hdY, (int)(hdX / scale), (int)(hdY / scale), hdObjW, hdObjH);
 			// Auf den sichtbaren Teil begrenzen. Ein negativer Startpunkt schreibt sonst
@@ -4167,7 +4171,7 @@ int step2_fgPixels = 0;
 		for (int ai = 0; ai < _numActors && numEntries < 256; ai++) {
 			Actor *a = _actors[ai];
 			const int aiEntriesBefore = numEntries;
-			if (getenv("HD_SPY") && a) {
+			if (actorFlags.spy && a) {
 				// Welche Akteure erreichen den Sammelschritt, und mit welchen Daten? Ohne diese
 				// Zeile war nicht zu sehen, warum ein Akteur mit vorhandenem HD-Kostuem keinen
 				// Eintrag bekommt (Raum 86: 16 Kostueme vorhanden, 2 Eintraege).
@@ -4215,7 +4219,7 @@ int step2_fgPixels = 0;
 
 			// Spur fuer #44: welche Cels liefert die Limb-Erkennung fuer diesen Akteur?
 			// Nur mit HD_TRACE_DRAW, damit der Normallauf unberuehrt bleibt.
-			if (getenv("HD_TRACE_DRAW") && getenv("HD_TRACE_LIMBS")) {
+			if (actorFlags.traceDraw && getenv("HD_TRACE_LIMBS")) {
 				char celBuf[96];
 				int pos = 0;
 				celBuf[0] = '\0';
@@ -4369,7 +4373,7 @@ int step2_fgPixels = 0;
 			if (!s26Geladen) {
 				// Diagnose: hasCostume() sagt "vorhanden", das Laden scheitert trotzdem — dann
 				// bleibt die Figur in 8 Bit, ohne dass irgendwo etwas auffaellt.
-				if (getenv("HD_SPY")) {
+				if (actorFlags.spy) {
 					FILE *lf = fopen("/opt/data/projects/comi-hd/work/dumps/hd_costume_loadfail.log", "a");
 					if (lf) {
 						fprintf(lf, "LOADFAIL akos=%d cel=%d actor=%d room=%d shadow=%d\n",
@@ -4395,7 +4399,7 @@ int step2_fgPixels = 0;
 			// nach aussen die erste Zeile mit einem gedeckten Punkt nehmen, dort den
 			// mittleren gedeckten Punkt. Nur mit HD_TRACE_DRAW, damit der Normallauf
 			// unberuehrt bleibt.
-			const bool hdTraceDraw41x = getenv("HD_TRACE_DRAW") != nullptr;
+			const bool hdTraceDraw41x = actorFlags.traceDraw;
 			auto sampleHdAlpha = [&](const Graphics::Surface &s, int &bx, int &by) -> int {
 				const int y0 = s.h / 2;
 				for (int r = 0; r < s.h; r++) {

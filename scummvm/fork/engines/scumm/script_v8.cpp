@@ -271,7 +271,8 @@ int ScummEngine_v8::readVar(uint var) {
 	// itself uses (for example the one that carries the selected verb).
 	if (_jevOpcodeTrace > 0 && var < 200)
 		hdPrintf("JEV VARREAD: var=%u script=%d off=%ld", var, _currentScript, (long)(_scriptPointer - _scriptOrgPointer));
-	const bool invTrace = getenv("HD_TRACE_INVOPEN") &&
+	static const bool hdTraceInvOpen = getenv("HD_TRACE_INVOPEN") != nullptr;
+	const bool invTrace = hdTraceInvOpen &&
 		((_currentScript != 0xFF && hdInvTraceScript(vm.slot[_currentScript].number)) || var == VAR_INVENTORY_SCRIPT);
 	const uint invOrigVar = var;
 	debugC(DEBUG_VARS, "readvar(%d)", var);
@@ -315,7 +316,8 @@ int ScummEngine_v8::readVar(uint var) {
 
 void ScummEngine_v8::writeVar(uint var, int value) {
 	debugC(DEBUG_VARS, "writeVar(%d, %d)", var, value);
-	const bool invTrace = getenv("HD_TRACE_INVOPEN") &&
+	static const bool hdTraceInvOpen = getenv("HD_TRACE_INVOPEN") != nullptr;
+	const bool invTrace = hdTraceInvOpen &&
 		((_currentScript != 0xFF && hdInvTraceScript(vm.slot[_currentScript].number)) || var == VAR_INVENTORY_SCRIPT);
 	const uint invOrigVar = var;
 

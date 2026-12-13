@@ -1073,6 +1073,7 @@ int ScummEngine::findVerbAtPos(int x, int y) const {
 
 #ifdef ENABLE_SCUMM_7_8
 void ScummEngine_v7::drawVerb(int verb, int mode, Common::TextToSpeechManager::Action ttsAction) {
+	static const bool hdTraceDraw = getenv("HD_TRACE_DRAW") != nullptr;
 	VerbSlot *vs;
 
 	if (!verb)
@@ -1083,7 +1084,7 @@ void ScummEngine_v7::drawVerb(int verb, int mode, Common::TextToSpeechManager::A
 	// HD mod: any verb drawing means the verb screen is active
 	if (_hdObjectManager && _hdObjectManager->isEnabled() && vs->curmode && vs->verbid) {
 		_hdVerbScreenTimestamp = _hdFrameCount;
-		if (getenv("HD_TRACE_DRAW") || _hdFrameCount <= 600)
+		if (hdTraceDraw || _hdFrameCount <= 600)
 			hdPrintf("drawVerb CALL: verb=%d curmode=%d type=%d hd_obj_nr=%d",
 				verb, vs->curmode, vs->type, vs->hd_obj_nr);
 	}
@@ -1286,8 +1287,9 @@ void ScummEngine::drawVerbBitmap(int verb, int x, int y) {
 	byte *obim;
 	uint32 size;
 
+	static const bool hdTraceDraw = getenv("HD_TRACE_DRAW") != nullptr;
 	// Debug: trace every drawVerbBitmap call
-	if (getenv("HD_TRACE_DRAW") || _hdFrameCount <= 30)
+	if (hdTraceDraw || _hdFrameCount <= 30)
 		hdPrintf("drawVerbBitmap CALL: verb=%d x=%d y=%d hd_obj_nr=%d hd_room=%d type=%d",
 			verb, x, y, vst->hd_obj_nr, vst->hd_room, vst->type);
 

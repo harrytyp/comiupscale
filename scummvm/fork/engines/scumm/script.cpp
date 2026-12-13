@@ -574,7 +574,8 @@ void ScummEngine::executeScript() {
 }
 
 void ScummEngine::executeOpcode(byte i) {
-	if (getenv("HD_TRACE_INVOPEN") && _currentScript != 0xFF && hdInvTraceScript(vm.slot[_currentScript].number))
+	static const bool hdTraceInvOpen = getenv("HD_TRACE_INVOPEN") != nullptr;
+	if (hdTraceInvOpen && _currentScript != 0xFF && hdInvTraceScript(vm.slot[_currentScript].number))
 		hdPrintf("INVOPEN OP slot=%d off=%ld op=%02x %s room=%d frame=%d",
 			_currentScript, (long)(_scriptPointer - _scriptOrgPointer - 1), i, getOpcodeDesc(i),
 			_currentRoom, _hdFrameCount);
