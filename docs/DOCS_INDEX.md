@@ -31,6 +31,7 @@ Documents describing system architecture, engine modifications, and design decis
 | 5 | `docs/HD_MANIFEST_SPEC.md` | **`hd_manifest.json` format specification** — manifest structure, directory convention (no-manifest mode), background asset mapping table (all 40 rooms with HD dimensions), manifest generator script reference. | → `docs/FORK_PLAN.md` → `scripts/hd_manifest_gen.py` | **Active** |
 | 6 | `docs/PLAN.md` | **Original project plan** — strategy, why-not-reimport analysis, phases (1–5), asset inventory (38,689 PNGs), key decisions (4× scale, anime model, external HD assets). **Superseded by FORK_PLAN.md and actual implementation.** | → `docs/FORK_PLAN.md` → `docs/PATH_A_ANALYSIS.md` | **Stale** |
 | 7 | `config/paths.yaml` | **Path configuration YAML** — defines project directory layout paths. **Orphaned:** no script reads this file; `scripts/paths.py` is the active path resolver. | → `scripts/paths.py` | **Stale** |
+| 8 | `docs/MASKEN-MODELL.md` | **Mask and layer model** — seven layer IDs (0 `CLEAN_BG` … 60 `SCHRIFT`), one alpha rule, and the four groups of `getenv` switches it replaces (79 names, 124 calls in `gfx.cpp`), with the migration stages and their success numbers. Decided direction: no new per-case switches. | → `docs/RENDER-RULES.md` → `scummvm/fork/engines/scumm/gfx.cpp` | **Active** |
 
 ---
 

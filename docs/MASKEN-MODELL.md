@@ -47,6 +47,21 @@ Layer-ID. Ein Vergleich pro Pixel, nicht einer pro Objekt und Schalter.
 Obergrenze bleibt `SCHRIFT` bei 60. Es kommt **keine Schicht darueber**, auch
 keine fuers Debuggen oder fuer Sonderraeume.
 
+## Verhaeltnis zu `docs/RENDER-RULES.md`
+
+`docs/RENDER-RULES.md` bleibt gueltig und geht vor. Zwei Regeln, die auch im
+Modell stehen muessen:
+
+- Regel 1, Gegenstaende ausserhalb des Raums werden nicht gezeichnet
+  (`gfx.cpp:2214` Maske, `:2877` HD-Textur). Im Modell heisst das: das Objekt
+  bekommt keine Layer-Freigabe, es wandert nicht in `HD_OBJEKTE`.
+- Regel 2, ein Schatten dunkelt ab und malt keine eigene Flaeche
+  (`gfx.cpp:3682` ff., `_shadowMode == 1`). Im Modell ist der Schatten eine
+  Alpha-Operation auf `CLEAN_BG`, kein Layer.
+
+Das Modell ersetzt keine dieser Regeln, es nimmt ihnen die Sonderabfragen.
+
+
 ## Was das Modell abloest, Gruppe fuer Gruppe
 
 Summe der Gruppen: 79 Namen, 124 Aufrufe.
