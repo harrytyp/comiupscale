@@ -130,7 +130,7 @@ enum HdDebugBit : uint32 {
 	// Bit 19 mit M4 entfallen (Gruppe 3); nicht neu vergeben.
 	kHdDbgRefreshAlways = 1u << 20,
 	// Bit 21 mit M4 entfallen (Gruppe 3); nicht neu vergeben.
-	kHdDbgTraceActors = 1u << 22,
+	// Bit 22 (HD_TRACE_ACTORS) mit M5 in gfx.h (HdDbgBitExt); nicht neu vergeben.
 	kHdDbgTraceObj = 1u << 23,
 	kHdDbgDumpMask = 1u << 24,
 	kHdDbgActorRoomGate = 1u << 25,
@@ -145,15 +145,14 @@ enum HdDebugBit : uint32 {
 // Rest der Boolean-Schalter ab Bit 32 (gleiche uint64-Maske).
 enum HdDebugBit2 : uint64 {
 	kHdDbgDumpClean = 1ull << 32,
-	kHdDbgTraceArm = 1ull << 33,
+	// Bit 33 (HD_TRACE_ARM) mit M5 in gfx.h (HdDbgBitExt); nicht neu vergeben.
 	kHdDbgDumpSeq = 1ull << 34,
 	kHdDbgCaptureInv = 1ull << 35,
 	kHdDbgDumpCursor = 1ull << 36,
 	// Bit 37 mit M4 entfallen (Gruppe 3); nicht neu vergeben.
-	kHdDbgTraceEffekt = 1ull << 38,
+	// Bit 38 (HD_TRACE_EFFEKT) mit M5 in gfx.h (HdDbgBitExt); nicht neu vergeben.
 	kHdDbgTint8Bit = 1ull << 39,
-	kHdDbgSpy = 1ull << 40,
-	kHdDbgTraceDraw = 1ull << 41,
+	// Bits 40 (HD_SPY) und 41 (HD_TRACE_DRAW) mit M5 in gfx.h (HdDbgBitExt).
 	kHdDbgNoRowspan = 1ull << 42,
 	kHdDbgNoClipmask = 1ull << 43,
 	kHdDbgMaskSpy = 1ull << 44,
@@ -165,6 +164,8 @@ enum HdDebugBit2 : uint64 {
 	kHdDbgAlphaSpy = 1ull << 50,
 	kHdDbgNoRest8 = 1ull << 51,
 	kHdDbgLayerModel = 1ull << 52
+	// Bits 53..57 mit M5 in gfx.h (HdDbgBitExt): HD_NO_OBJECTS,
+	// HD_NO_ACTORS, HD_TRACE_INVKEY, HD_TRACE_INVOPEN, HD_TRACE_INVVERBS.
 };
 
 struct HdDebugFlag {
@@ -216,7 +217,12 @@ static const HdDebugFlag hdDebugFlags[] = {
 	{ kHdDbgNoShadowBlend, "HD_NO_SHADOWBLEND" },
 	{ kHdDbgAlphaSpy, "HD_ALPHA_SPY" },
 	{ kHdDbgNoRest8, "HD_NO_REST8" },
-	{ kHdDbgLayerModel, "HD_LAYER_MODEL" }
+	{ kHdDbgLayerModel, "HD_LAYER_MODEL" },
+	{ kHdDbgNoObjects, "HD_NO_OBJECTS" },
+	{ kHdDbgNoActors, "HD_NO_ACTORS" },
+	{ kHdDbgTraceInvKey, "HD_TRACE_INVKEY" },
+	{ kHdDbgTraceInvOpen, "HD_TRACE_INVOPEN" },
+	{ kHdDbgTraceInvVerbs, "HD_TRACE_INVVERBS" }
 };
 
 // M2b: der Migrationsschalter ist jetzt Bit 52 der HD_DEBUG-Maske (s. o. in
@@ -257,6 +263,12 @@ static uint64 hdDebugMaskBuild() {
 static bool hdDbg(uint64 bit) {
 	static const uint64 mask = hdDebugMaskBuild();
 	return (mask & bit) != 0;
+}
+
+// M5: derselbe gebaute Maskenwert, offen fuer Aufrufer ausserhalb von
+// gfx.cpp. Kein eigener getenv-Leseweg, kein zweiter Cache.
+bool hdDbgBit(uint64 bit) {
+	return hdDbg(bit);
 }
 
 // M2b (docs/MASKEN-MODELL.md, Etappe 2): der eine Migrationsschalter, jetzt

@@ -43,12 +43,12 @@ static inline bool hdInvTraceScript(int n) {
 
 /* Start executing script 'script' with the given parameters */
 void ScummEngine::runScript(int script, bool freezeResistant, bool recursive, int *lvarptr, int cycle) {
-	if (getenv("HD_TRACE_EFFEKT"))
+	if (hdDbgBit(kHdDbgTraceEffekt))
 		hdPrintf("EFFEKT runScript n=%d room=%d frame=%d", script, _currentRoom, _hdFrameCount);
 	// JEV HARNESS: script starts, for tracing what a click triggers.
 	if (getenv("JEV_NO_DEBUGGER") && _jevOpcodeTrace > 0)
 		hdPrintf("JEV RUNSCRIPT n=%d room=%d", script, _currentRoom);
-	if (getenv("HD_TRACE_INVOPEN"))
+	if (hdDbgBit(kHdDbgTraceInvOpen))
 		hdPrintf("INVOPEN runScript n=%d global=%d numGlobal=%d room=%d frame=%d",
 			script, (script < _numGlobalScripts) ? 1 : 0, _numGlobalScripts, _currentRoom, _hdFrameCount);
 	ScriptSlot *s;
@@ -122,7 +122,7 @@ void ScummEngine::runScript(int script, bool freezeResistant, bool recursive, in
 }
 
 void ScummEngine::runObjectScript(int object, int entry, bool freezeResistant, bool recursive, int *vars, int slot, int cycle) {
-	if (getenv("HD_TRACE_EFFEKT"))
+	if (hdDbgBit(kHdDbgTraceEffekt))
 		hdPrintf("EFFEKT runObjectScript obj=%d entry=%d room=%d frame=%d", object, entry, _currentRoom, _hdFrameCount);
 	// JEV HARNESS: trace verb execution so the harness can see whether a clicked or
 	// requested action actually reaches the game's per-object scripts.
@@ -574,7 +574,7 @@ void ScummEngine::executeScript() {
 }
 
 void ScummEngine::executeOpcode(byte i) {
-	static const bool hdTraceInvOpen = getenv("HD_TRACE_INVOPEN") != nullptr;
+	static const bool hdTraceInvOpen = hdDbgBit(kHdDbgTraceInvOpen);
 	if (hdTraceInvOpen && _currentScript != 0xFF && hdInvTraceScript(vm.slot[_currentScript].number))
 		hdPrintf("INVOPEN OP slot=%d off=%ld op=%02x %s room=%d frame=%d",
 			_currentScript, (long)(_scriptPointer - _scriptOrgPointer - 1), i, getOpcodeDesc(i),
@@ -953,7 +953,7 @@ void ScummEngine::stopObjectCode() {
 }
 
 void ScummEngine::runInventoryScript(int i) {
-	if (getenv("HD_TRACE_INVKEY"))
+	if (hdDbgBit(kHdDbgTraceInvKey))
 		hdPrintf("INVKEY call i=%d var=%d room=%d", i,
 			(VAR_INVENTORY_SCRIPT == 0xFF) ? -1 : VAR(VAR_INVENTORY_SCRIPT), _currentRoom);
 	if (VAR(VAR_INVENTORY_SCRIPT)) {

@@ -591,12 +591,12 @@ void ScummEngine::checkExecVerbs() {
 	int i, over;
 	VerbSlot *vs;
 
-	if (getenv("HD_TRACE_INVKEY"))
+	if (hdDbgBit(kHdDbgTraceInvKey))
 		hdPrintf("INVKEY exec entry mks=%d userPut=%d room=%d ver=%d",
 			_mouseAndKeyboardStat, _userPut, _currentRoom, _game.version);
 
 	if (_userPut <= 0 || _mouseAndKeyboardStat == 0) {
-		if (getenv("HD_TRACE_INVKEY"))
+		if (hdDbgBit(kHdDbgTraceInvKey))
 			hdPrintf("INVKEY exec skip reason=userPutOrMks userPut=%d mks=%d room=%d",
 				_userPut, _mouseAndKeyboardStat, _currentRoom);
 		return;
@@ -673,7 +673,7 @@ void ScummEngine::checkExecVerbs() {
 		}
 
 		// Generic keyboard input
-		if (getenv("HD_TRACE_INVKEY")) {
+		if (hdDbgBit(kHdDbgTraceInvKey)) {
 			const int hdVerbScript = (VAR_VERB_SCRIPT == 0xFF) ? -1 : VAR(VAR_VERB_SCRIPT);
 			hdPrintf("INVKEY input area=%d val=%d mode=1 script=%d room=%d path=key",
 				kKeyClickArea, _mouseAndKeyboardStat, hdVerbScript, _currentRoom);
@@ -692,7 +692,7 @@ void ScummEngine::checkExecVerbs() {
 		VirtScreen *zone = findVirtScreen(_mouse.y);
 		// Fixes bug #2773: "MANIACNES: Crash on click in speechtext-area"
 		if (!zone) {
-			if (getenv("HD_TRACE_INVKEY"))
+			if (hdDbgBit(kHdDbgTraceInvKey))
 				hdPrintf("INVKEY exec skip reason=noZone mks=%d x=%d y=%d room=%d",
 					_mouseAndKeyboardStat, _mouse.x, _mouse.y, _currentRoom);
 			return;
@@ -704,7 +704,7 @@ void ScummEngine::checkExecVerbs() {
 		over = findVerbAtPos(_mouse.x, _mouse.y);
 		if (over != 0) {
 			// Verb was clicked
-			if (getenv("HD_TRACE_INVKEY")) {
+			if (hdDbgBit(kHdDbgTraceInvKey)) {
 				const int hdVerbScript = (VAR_VERB_SCRIPT == 0xFF) ? -1 : VAR(VAR_VERB_SCRIPT);
 				hdPrintf("INVKEY input area=%d val=%d mode=%d script=%d room=%d path=mouseVerb zone=%d over=%d",
 					kVerbClickArea, _verbs[over].verbid, code, hdVerbScript, _currentRoom, zone->number, over);
@@ -713,7 +713,7 @@ void ScummEngine::checkExecVerbs() {
 		} else {
 			// Scene was clicked
 			const int hdArea = (zone->number == kMainVirtScreen) ? kSceneClickArea : kVerbClickArea;
-			if (getenv("HD_TRACE_INVKEY")) {
+			if (hdDbgBit(kHdDbgTraceInvKey)) {
 				const int hdVerbScript = (VAR_VERB_SCRIPT == 0xFF) ? -1 : VAR(VAR_VERB_SCRIPT);
 				hdPrintf("INVKEY input area=%d val=0 mode=%d script=%d room=%d path=mouseScene zone=%d x=%d y=%d",
 					hdArea, code, hdVerbScript, _currentRoom, zone->number, _mouse.x, _mouse.y);
@@ -778,7 +778,7 @@ void ScummEngine_v2::checkExecVerbs() {
 		if (object != -1) {
 			object = findInventory(_scummVars[VAR_EGO], object + 1 + _inventoryOffset);
 			if (object > 0) {
-				if (getenv("HD_TRACE_INVKEY"))
+				if (hdDbgBit(kHdDbgTraceInvKey))
 					hdPrintf("INVKEY input area=%d val=%d mode=0 script=4 room=%d path=v2keyInventory",
 						kInventoryClickArea, object, _currentRoom);
 				runInputScript(kInventoryClickArea, object, 0);
@@ -804,7 +804,7 @@ void ScummEngine_v2::checkExecVerbs() {
 			// Click into V2 inventory
 			int object = checkV2Inventory(_mouse.x, _mouse.y);
 			if (object > 0) {
-				if (getenv("HD_TRACE_INVKEY"))
+				if (hdDbgBit(kHdDbgTraceInvKey))
 					hdPrintf("INVKEY input area=%d val=%d mode=0 script=4 room=%d path=v2clickInventory",
 						kInventoryClickArea, object, _currentRoom);
 				runInputScript(kInventoryClickArea, object, 0);
@@ -1073,7 +1073,7 @@ int ScummEngine::findVerbAtPos(int x, int y) const {
 
 #ifdef ENABLE_SCUMM_7_8
 void ScummEngine_v7::drawVerb(int verb, int mode, Common::TextToSpeechManager::Action ttsAction) {
-	static const bool hdTraceDraw = getenv("HD_TRACE_DRAW") != nullptr;
+	static const bool hdTraceDraw = hdDbgBit(kHdDbgTraceDraw);
 	VerbSlot *vs;
 
 	if (!verb)
@@ -1277,7 +1277,7 @@ void ScummEngine::drawVerbBitmap(int verb, int x, int y) {
 	// Issue #53l: Inventarobjekte sind Verben mit saveid != 0. Ohne HD-Pack
 	// liefert nur diese Spur ihre tatsaechlichen Bildschirm-Rechtecke, damit
 	// die Klickpunkte nicht geraten werden muessen.
-	if (getenv("HD_TRACE_INVVERBS") && vst->saveid)
+	if (hdDbgBit(kHdDbgTraceInvVerbs) && vst->saveid)
 		hdPrintf("INVVERB verb=%d saveid=%d x=%d y=%d rect=%d,%d,%d,%d type=%d curmode=%d",
 			verb, vst->saveid, x, y, vst->curRect.left, vst->curRect.top,
 			vst->curRect.right, vst->curRect.bottom, vst->type, vst->curmode);
@@ -1287,7 +1287,7 @@ void ScummEngine::drawVerbBitmap(int verb, int x, int y) {
 	byte *obim;
 	uint32 size;
 
-	static const bool hdTraceDraw = getenv("HD_TRACE_DRAW") != nullptr;
+	static const bool hdTraceDraw = hdDbgBit(kHdDbgTraceDraw);
 	// Debug: trace every drawVerbBitmap call
 	if (hdTraceDraw || _hdFrameCount <= 30)
 		hdPrintf("drawVerbBitmap CALL: verb=%d x=%d y=%d hd_obj_nr=%d hd_room=%d type=%d",
