@@ -2076,6 +2076,41 @@ int ScummEngine::hdPackState(int objState) const {
 }
 
 void ScummEngine::renderHDComposite() {
+	// E6: Die 19 Aufrufe des Akteurspfads (17 Zeilen, HD_SPY dreimal,
+	// die beiden atoi-Zeilen je zweimal) liefen je Akteur und Frame. Sie
+	// werden einmal gelesen - beim ersten Aufruf dieser Funktion, danach
+	// nur noch als Felder. Kein Name und keine Vorgabe aendert sich; die
+	// beiden atoi-Werte behalten ihre Vorgabe 1.
+	struct HdActorFlags {
+		bool spy, traceDraw, noRowspan, noClipmask, maskSpy, clip8;
+		bool keinA0Restore, keineMaske, ringAn, keinShadowBlend, alphaSpy;
+		bool noRest8, ebenenFix;
+		int spanMargin, clip8Tol;
+	};
+	static const HdActorFlags actorFlags = [] {
+		auto flag = [](const char *name) { return getenv(name) != nullptr; };
+		auto zahl = [](const char *name, int vorgabe) {
+			const char *v = getenv(name);
+			return v ? atoi(v) : vorgabe;
+		};
+		HdActorFlags f;
+		f.spy = flag("HD_SPY");
+		f.traceDraw = flag("HD_TRACE_DRAW");
+		f.noRowspan = flag("HD_NO_ROWSPAN");
+		f.noClipmask = flag("HD_NO_CLIPMASK");
+		f.maskSpy = flag("HD_MASK_SPY");
+		f.clip8 = flag("HD_CLIP_8BIT");
+		f.keinA0Restore = flag("HD_NO_A0RESTORE");
+		f.keineMaske = flag("HD_NO_MASKW");
+		f.ringAn = !flag("HD_NO_RING");
+		f.keinShadowBlend = flag("HD_NO_SHADOWBLEND");
+		f.spanMargin = zahl("HD_SPAN_MARGIN", 1);
+		f.clip8Tol = zahl("HD_CLIP8_TOL", 1);
+		f.alphaSpy = flag("HD_ALPHA_SPY");
+		f.noRest8 = flag("HD_NO_REST8");
+		f.ebenenFix = flag("HD_EBENEN_FIX");
+		return f;
+	}();
 	if (!getenv("HD_STATE_LOG_OFF")) {
 		static FILE *hdStateFile = nullptr;
 		if (!hdStateFile)
@@ -4443,7 +4478,7 @@ int step2_fgPixels = 0;
 			}
 
 			// Validate surface
-			if (getenv("HD_SPY")) {
+			if (actorFlags.spy) {
 				// Deckungsmessung: HD-Flaeche gegen die Flaeche, die die Engine als Figur fuehrt.
 				FILE *bf = fopen("/opt/data/projects/comi-hd/work/dumps/hd_cost_bounds.log", "a");
 				if (bf) {
@@ -4559,7 +4594,7 @@ int step2_fgPixels = 0;
 			hdActorDrawn[ai & 0xFF] = 1;
 			if (hdTraceFirstDraw && hdTraceActorWindow(this) && a->_number >= 18 && a->_number <= 30)
 				hdTraceActorHCWrite(this, a, "-");
-			if (getenv("HD_TRACE_DRAW"))
+			if (actorFlags.traceDraw)
 				hdPrintf("DRAW kostuem actor=%d costume=%04d cel=%d hd=(%d,%d) 8bit=(%d,%d) blit=%dx%d sort=%d",
 				         ai, a->_costume, cel, (int)hdCX, (int)hdCY, (int)(hdCX / scale), (int)(hdCY / scale),
 				         blitW, blitH, entries[ei].sortKey);
@@ -4575,7 +4610,7 @@ int step2_fgPixels = 0;
 			// Die Texturen sind Vollbildaufnahmen: die Figur belegt darin oft nur ein
 			// Zwanzigstel, die Schleife lief aber ueber alle 4,9 Mio Punkte je Figur und
 			// Bild. HD_NO_ROWSPAN=1 stellt den alten vollen Durchlauf fuer den A/B her.
-			const bool haveSpans = getenv("HD_NO_ROWSPAN") == nullptr &&
+			const bool haveSpans = !actorFlags.noRowspan &&
 				rowFirst && rowLast && spanRows >= hdCostumeSurf.h &&
 				hdCostumeSurf.w > 0 && blitW > 0;
 			Common::Array<int> srcCols;
@@ -4593,7 +4628,7 @@ int step2_fgPixels = 0;
 			// der Fuss der Figur steht vor der Steinmauer). Geprueft wird je Bildpunkt
 			// dieselbe Maske wie dort; getroffen heisst: Punkt weglassen, damit die
 			// Mauer bzw. der 8-Bit-Vordergrund darunter stehen bleibt.
-			const byte clipZ = getenv("HD_NO_CLIPMASK") ? 0 : a->getClipZPlane();
+			const byte clipZ = actorFlags.noClipmask ? 0 : a->getClipZPlane();
 			Common::Array<int> maskOfs;
 			Common::Array<byte> maskBit;
 			// Adressierung wie drawBomp (bomp.cpp:251 bis 255): Maschinenbyte ist
@@ -4609,7 +4644,7 @@ int step2_fgPixels = 0;
 			// ScummEngine::getMaskBuffer und die neue wie drawBomp) und zaehlt, wo sie
 			// sich unterscheiden. Damit ist die Groesse des alten Versatzes je Bild
 			// messbar, ohne zwei Laeufe mit gleichem Bildinhalt zu brauchen.
-			const bool maskSpy = getenv("HD_MASK_SPY") != nullptr;
+			const bool maskSpy = actorFlags.maskSpy;
 			Common::Array<int> maskAltOfs;
 			if (clipZ) {
 				maskOfs.resize(blitW);
@@ -4632,27 +4667,27 @@ int step2_fgPixels = 0;
 			// sie nicht, und das HD-Kostuem malt dort seine eigenen Randpunkte ueber das
 			// Mauerwerk. HD_CLIP8_TOL ist die Toleranz in 8-Bit-Punkten (Standard 1), damit
 			// ein Punkt Versatz zwischen Cel und Textur die Silhouette nicht aushoehlt.
-			const bool clip8 = getenv("HD_CLIP_8BIT") != nullptr;
+			const bool clip8 = actorFlags.clip8;
 			// Diagnose (Backlog 11): die beiden Schreibpfade einzeln abschaltbar, um ihren
 			// Anteil an den Punkten zu messen. Vorgabe: beide an, Bild unveraendert.
-			const bool keinA0Restore = getenv("HD_NO_A0RESTORE") != nullptr;
-			const bool keineMaske = getenv("HD_NO_MASKW") != nullptr;
-			const bool ringAn = getenv("HD_NO_RING") == nullptr;
+			const bool keinA0Restore = actorFlags.keinA0Restore;
+			const bool keineMaske = actorFlags.keineMaske;
+			const bool ringAn = actorFlags.ringAn;
 			// HD_NO_SHADOWBLEND stand als getenv() im Bildpunktpfad und wurde fuer
 			// jeden durchsichtigen Punkt einer Vollbildtextur erneut ausgewertet.
 			// Einmal je Eintrag reicht; das Ergebnis aendert das Bild nicht.
-			const bool keinShadowBlend = getenv("HD_NO_SHADOWBLEND") != nullptr;
+			const bool keinShadowBlend = actorFlags.keinShadowBlend;
 			const int bgBpp = _hdBackgroundSurface.format.bytesPerPixel;
 			const int bgBreite = (int)_hdBackgroundSurface.w;
-			const int spanRand = getenv("HD_SPAN_MARGIN") ? atoi(getenv("HD_SPAN_MARGIN")) : 1;
-			const int clip8Tol = getenv("HD_CLIP8_TOL") ? atoi(getenv("HD_CLIP8_TOL")) : 1;
+			const int spanRand = actorFlags.spanMargin;
+			const int clip8Tol = actorFlags.clip8Tol;
 			int geclippt8 = 0;
 			const int hdDstStride = _hdComposite.pitch / 4;
 			uint32 *hdDstBase = (uint32 *)_hdComposite.getBasePtr(blitX, blitY);
 			// HD_ALPHA_SPY: zaehlt je Kostuem, was mit den Bildpunkten passiert, deren
 			// Quelldatei Alpha 0 hat. Das ist die Gegenprobe zur Frage, ob der
 			// Alpha-Kanal ueberhaupt ausgewertet wird.
-			const bool alphaSpy = getenv("HD_ALPHA_SPY") != nullptr;
+			const bool alphaSpy = actorFlags.alphaSpy;
 			int spyA0 = 0, spyA0Bg = 0, spyA0Keep = 0, spyA0Hd = 0, spyA0Shadow = 0, spyOpak = 0, spyHalb = 0;
 			const uint64 s26T2 = hdUsNow();
 			s26PrepUs += s26T2 - s26T1;
@@ -4932,7 +4967,7 @@ int step2_fgPixels = 0;
 			// HD-Hintergrund wiederhergestellt. Dieselben Bedingungen wie im Zweig
 			// alpha == 0 oben: nichts wiederherstellen, was hinter einer Maske steht
 			// oder wo schon eine HD-Ebene liegt.
-			if (haveSpans && !getenv("HD_NO_REST8") && hdFg8Map && hdActorMap && _hdCleanValid && _hdBackgroundSurface.getPixels()) {
+			if (haveSpans && !actorFlags.noRest8 && hdFg8Map && hdActorMap && _hdCleanValid && _hdBackgroundSurface.getPixels()) {
 				const int y8a = MAX(0, blitY / scale);
 				const int y8b = MIN(visH, (blitY + blitH + scale - 1) / scale);
 				const int x8a = MAX(0, blitX / scale);
@@ -4992,7 +5027,7 @@ int step2_fgPixels = 0;
 				}
 			}
 
-			if (getenv("HD_SPY") && (geclippt > 0 || spyAltSichtbar > 0 || spyAltVerdeckt > 0)) {
+			if (actorFlags.spy && (geclippt > 0 || spyAltSichtbar > 0 || spyAltVerdeckt > 0)) {
 				if (maskSpy)
 					hdPrintf("CLIP kostuem ai=%d akos=%d cel=%d z=%d geclippt=%d von %d sil8=%d alt_sichtbar=%d alt_verdeckt=%d",
 					         ai, (int)a->_costume, cel, (int)clipZ, geclippt, blitW * blitH,
@@ -5055,7 +5090,7 @@ int step2_fgPixels = 0;
 			for (int ei = 0; ei < numEntries; ei++) {
 				Actor *ea = entries[ei].actor;
 				int64 hdEX = (int64)(ea->getPos().x + entries[ei].drawX) * hdW / MAX(1, visW);
-			if (getenv("HD_SPY")) {
+			if (actorFlags.spy) {
 				// Doppel-Asset-Diagnose: 8-Bit-Position, Versatz und HD-Zielposition nebeneinander.
 				FILE *pf = fopen("/opt/data/projects/comi-hd/work/dumps/hd_place.log", "a");
 				if (pf) {
@@ -5102,7 +5137,7 @@ int step2_fgPixels = 0;
 		// objects/costumes. The actor bounding-box protection stays, so an
 		// actor's own 8-bit rest still does not paint over its HD costume.
 		// Read once per frame here, never per pixel.
-		const bool hdEbenenFix26b = getenv("HD_EBENEN_FIX") != nullptr;
+		const bool hdEbenenFix26b = actorFlags.ebenenFix;
 
 		// Build actor bounding box mask (P2: static buffer, no calloc per frame)
 		const int bboxMaskSize = visW * visH;
