@@ -226,11 +226,37 @@ static const HdDebugFlag hdDebugFlags[] = {
 	{ kHdDbgNoRest8, "HD_NO_REST8" }
 };
 
+// M2 (docs/MASKEN-MODELL.md, Etappe 2): der eine Migrationsschalter. Einmal
+// gelesen wie die HD_DEBUG-Maske; kein weiterer neuer Name. Default aus.
+static bool hdLayerModelOn() {
+	static const bool an = getenv("HD_LAYER_MODEL") != nullptr;
+	return an;
+}
+
+// Die eine Alpha-Regel, einzige Stelle: maske8 = 255, wo die 8-Bit-Ebene den
+// Punkt gegen die saubere Vorlage schon belegt, sonst 0; hdAlpha = Alpha der
+// HD-Kontur (0..255). Ergebnis alpha = max(maske8, hdAlpha * (1 - maske8)) als
+// Decke des Punktes in 0..255: die 8-Bit-Decke gewinnt, wo sie existiert,
+// ausserhalb wirkt nur die HD-Decke. Gelesen wird sie in Schritt 2.6 je Punkt
+// (dort ist Clean-Differenz und Besitzer bekannt). Der Schatten ist kein
+// Layer (docs/RENDER-RULES.md Regel 2) und wird nicht ueber maske8 entschieden.
+static inline int hdLayerAlpha(int maske8, int hdAlpha) {
+	return MAX(maske8, hdAlpha * (255 - maske8) / 255);
+}
+
 static uint64 hdDebugMaskBuild() {
 	uint64 mask = 0;
 	if (const char *v = getenv("HD_DEBUG"))
 		mask |= (uint64)strtoul(v, nullptr, 0);
 	for (const HdDebugFlag &f : hdDebugFlags) {
+		// HD_LAYER_MODEL an: die sieben Alpha-Sonderfaelle der Gruppe 2a werden
+		// gar nicht erst gesetzt, also auch nicht gefragt. Ihre Wirkung geht
+		// in der Regel auf (hdLayerAlpha + Schritt 2.6/rest8 in renderHDComposite).
+		if (hdLayerModelOn() &&
+		    (f.bit == kHdDbgMaskAlle || f.bit == kHdDbgNoMaskw || f.bit == kHdDbgNoRest8 ||
+		     f.bit == kHdDbgNoA0Restore || f.bit == kHdDbgNoRing || f.bit == kHdDbgNoShadowBlend ||
+		     f.bit == kHdDbgClip8Bit))
+			continue;
 		if (getenv(f.name))
 			mask |= f.bit;
 	}
@@ -2297,7 +2323,7 @@ void ScummEngine::renderHDComposite() {
 	struct HdActorFlags {
 		bool spy, traceDraw, noRowspan, noClipmask, maskSpy, clip8;
 		bool keinA0Restore, keineMaske, ringAn, keinShadowBlend, alphaSpy;
-		bool noRest8, ebenenFix, traceActors, traceMissing;
+		bool noRest8, ebenenFix, traceActors, traceMissing, layerModel;
 		int spanMargin, clip8Tol;
 	};
 	static const HdActorFlags actorFlags = [] {
@@ -2307,15 +2333,31 @@ void ScummEngine::renderHDComposite() {
 		f.noRowspan = hdDbg(kHdDbgNoRowspan);
 		f.noClipmask = hdDbg(kHdDbgNoClipmask);
 		f.maskSpy = hdDbg(kHdDbgMaskSpy);
-		f.clip8 = hdDbg(kHdDbgClip8Bit);
-		f.keinA0Restore = hdDbg(kHdDbgNoA0Restore);
-		f.keineMaske = hdDbg(kHdDbgNoMaskw);
-		f.ringAn = !hdDbg(kHdDbgNoRing);
-		f.keinShadowBlend = hdDbg(kHdDbgNoShadowBlend);
+		// M2: HD_LAYER_MODEL an heisst, die sieben Alpha-Sonderfaelle werden
+		// nicht abgefragt. Die Regel (hdLayerAlpha, Schritt 2.6 und rest8)
+		// setzt ihre Werte so, wie sie ohne die Schalter (Default aus) waren:
+		// kein Silhouetten-Schnitt, Alpha-0-Punkte stellen HD-Hintergrund
+		// wieder her, eigene 8-Bit-Reste gelten nicht als Inhalt darunter,
+		// Schatten dunkelt ab, die Alpha-Maske wird gesetzt, rest8 laeuft.
+		f.layerModel = hdLayerModelOn();
+		if (f.layerModel) {
+			f.clip8 = false;
+			f.keinA0Restore = false;
+			f.keineMaske = false;
+			f.ringAn = true;
+			f.keinShadowBlend = false;
+			f.noRest8 = false;
+		} else {
+			f.clip8 = hdDbg(kHdDbgClip8Bit);
+			f.keinA0Restore = hdDbg(kHdDbgNoA0Restore);
+			f.keineMaske = hdDbg(kHdDbgNoMaskw);
+			f.ringAn = !hdDbg(kHdDbgNoRing);
+			f.keinShadowBlend = hdDbg(kHdDbgNoShadowBlend);
+			f.noRest8 = hdDbg(kHdDbgNoRest8);
+		}
 		f.spanMargin = hdEnvValues().spanMargin;
 		f.clip8Tol = hdEnvValues().clip8Tol;
 		f.alphaSpy = hdDbg(kHdDbgAlphaSpy);
-		f.noRest8 = hdDbg(kHdDbgNoRest8);
 		f.ebenenFix = hdDbg(kHdDbgEbenenFix);
 		f.traceActors = hdDbg(kHdDbgTraceActors);
 		f.traceMissing = hdDbg(kHdDbgTraceMissing);
@@ -2882,7 +2924,9 @@ void ScummEngine::renderHDComposite() {
 			// 114) hat rund 640 sichtbare Pixel, offen sechsstellig; unter einem Viertel
 			// gilt es als nicht sichtbar. Ohne diese Pruefung deckt die Maske den ganzen
 			// Bildschirm, weil die deklarierte Groesse 640x472 ist.
-			if (!hdDbg(kHdDbgMaskAlle) && _hdCleanValid && _hdCleanBackground.getPixels() &&
+			// M2: mit HD_LAYER_MODEL laeuft die Sichtbarkeitspruefung immer
+			// (Regel-Default); HD_MASK_ALLE wird dann nicht abgefragt.
+			if ((actorFlags.layerModel || !hdDbg(kHdDbgMaskAlle)) && _hdCleanValid && _hdCleanBackground.getPixels() &&
 			    _hdCleanBackground.w == visW && _hdCleanBackground.h == visH) {
 				int sichtbar = 0, geprueft = 0;
 				for (int y = MAX(0, ry); y < MIN(visH, ry + mod.height); y += 4) {
@@ -4887,6 +4931,12 @@ int step2_fgPixels = 0;
 			// jeden durchsichtigen Punkt einer Vollbildtextur erneut ausgewertet.
 			// Einmal je Eintrag reicht; das Ergebnis aendert das Bild nicht.
 			const bool keinShadowBlend = actorFlags.keinShadowBlend;
+			// M2-Regel (hdLayerAlpha): im Layer-Modell setzt jeder gemalte
+			// Punkt die Alpha-Maske; HD_NO_MASKW wird dann nicht abgefragt.
+			// Fuer hdAlpha > 0 ist die Regel-Decke ohnehin > 0, fuer
+			// hdAlpha == 0 entscheidet sie im Alpha-0-Zweig unten.
+			const bool layerModel = actorFlags.layerModel;
+			const bool setztMaske = layerModel || !keineMaske;
 			const int bgBpp = _hdBackgroundSurface.format.bytesPerPixel;
 			const int bgBreite = (int)_hdBackgroundSurface.w;
 			const int spanRand = actorFlags.spanMargin;
@@ -4979,7 +5029,7 @@ int step2_fgPixels = 0;
 							geclippt++;
 						continue;
 					}
-					if (clip8) {
+					if (!layerModel && clip8) {
 						// Silhouette der 8-Bit-Ebene: nur malen, wo der 8-Bit-Zeichner selbst
 						// etwas gemalt hat (Toleranz clip8Tol Punkte ringsum).
 						const int sx8 = maskX / scale;
@@ -5010,7 +5060,7 @@ int step2_fgPixels = 0;
 						const uint8 sg = (pix >> 8) & 0xFF;
 						const uint8 sb = (pix >> 16) & 0xFF;
 						if (sr >= 140 && sr <= 205 && sg >= 30 && sg <= 80 && sb <= 15) {
-							if (!keineMaske)
+							if (setztMaske)
 								hdAlphaMask[maskY * hdW + maskX] = 1;
 							step26_shadow++;
 							continue;
@@ -5025,7 +5075,7 @@ int step2_fgPixels = 0;
 						// Gemessen in Raum 44: 25.264 solche Punkte je Bild.
 						spyOpak++;
 						dstRow[ox] = pix;
-						if (!keineMaske)
+						if (setztMaske)
 							hdAlphaMask[maskY * hdW + maskX] = 1;
 					} else if (alpha > 0) {
 						spyHalb++;
@@ -5045,14 +5095,14 @@ int step2_fgPixels = 0;
 							(((sg * alpha + dg * (255 - alpha)) / 255) << 8) |
 							(((sb * alpha + db * (255 - alpha)) / 255) << 16) |
 							(0xFF << 24);
-						if (!keineMaske)
+						if (setztMaske)
 							hdAlphaMask[maskY * hdW + maskX] = 1;
 					} else {
 						// alpha == 0: check if something is behind (HD object or
 						// earlier z-sorted HD costume). If so, preserve it.
 						// Otherwise, restore HD background to prevent 8-bit artifacts.
 						spyA0++;
-						if (!keinA0Restore && maskX >= 0 && maskX < hdW && maskY >= 0 && maskY < hdH) {
+						if ((layerModel || !keinA0Restore) && maskX >= 0 && maskX < hdW && maskY >= 0 && maskY < hdH) {
 							if (maskDst[ox] == 0) {
 								// Liegt darunter 8-Bit-Vordergrund (Figur, Objekt), bleibt er
 								// stehen. Sonst wird eine Figur, die unter einem durchsichtigen
@@ -5094,7 +5144,7 @@ int step2_fgPixels = 0;
 								// den HD-Hintergrund angewendet. Damit bleibt der Schatten
 								// transparent und traegt keine eigene Farbe.
 								bool shadowApplied = false;
-								if (!keinShadowBlend && havePair && _shadowPalette &&
+								if ((layerModel || !keinShadowBlend) && havePair && _shadowPalette &&
 								    maskY >= shadowMinY && curP != cleanP &&
 								    (besitzer == (byte)ai || besitzer == (byte)255)) {
 									int shadowLevel = -1;
@@ -5128,7 +5178,7 @@ int step2_fgPixels = 0;
 											           | (((dg * k) / 255) << 8)
 											           | (((db * k) / 255) << 16)
 											           | (0xFFu << 24);
-											if (!keineMaske)
+											if (setztMaske)
 												maskDst[ox] = 1;
 											spyA0Shadow++;
 											step26_shadow++;
@@ -5138,6 +5188,26 @@ int step2_fgPixels = 0;
 								}
 								if (shadowApplied) {
 									// Schon als transparente Abdunklung gezeichnet.
+									// Regel 2 (RENDER-RULES): Schatten dunkelt ab, malt nichts Eigenes.
+								} else if (layerModel) {
+									// M2-Regel an dieser einen Stelle: maske8 ist die
+									// Clean-Differenz dieses Punktes, hdAlpha ist hier 0.
+									// alpha = max(maske8, 0) = maske8. Die 8-Bit-Decke
+									// gewinnt nur, wenn sie fremd ist (Besitzer != ai);
+									// der eigene Rest ist dieselbe Figur und wird vom
+									// HD-Kostuem abgeloest (HD-Hintergrund zurueck).
+									// Damit sind HD_NO_A0RESTORE und HD_NO_RING ersetzt.
+									const int maske8 = (havePair && curP != cleanP) ? 255 : 0;
+									if (hdLayerAlpha(maske8, 0) == 255 && besitzer != (byte)ai) {
+										spyA0Keep++;
+									} else {
+										const int bgRX = MIN(maskX + camX, bgBreite - 1);
+										const byte *bgPix = bgZeile + (size_t)bgRX * bgBpp;
+										dstRow[ox] = bgPix[0] | (bgPix[1] << 8) | (bgPix[2] << 16) | (0xFF << 24);
+										if (setztMaske)
+											maskDst[ox] = 1;
+										spyA0Bg++;
+									}
 								} else if (!foregroundBelow) {
 									// Nothing behind → restore HD background
 									// Senkrecht gehoert der Kameraversatz ebenfalls dazu. Ohne ihn
@@ -5146,7 +5216,7 @@ int step2_fgPixels = 0;
 									const int bgRX = MIN(maskX + camX, bgBreite - 1);
 									const byte *bgPix = bgZeile + (size_t)bgRX * bgBpp;
 									dstRow[ox] = bgPix[0] | (bgPix[1] << 8) | (bgPix[2] << 16) | (0xFF << 24);
-									if (!keineMaske)
+									if (setztMaske)
 										maskDst[ox] = 1;
 									spyA0Bg++;
 								} else {
@@ -5177,7 +5247,10 @@ int step2_fgPixels = 0;
 			// HD-Hintergrund wiederhergestellt. Dieselben Bedingungen wie im Zweig
 			// alpha == 0 oben: nichts wiederherstellen, was hinter einer Maske steht
 			// oder wo schon eine HD-Ebene liegt.
-			if (haveSpans && !actorFlags.noRest8 && hdFg8Map && hdActorMap && _hdCleanValid && _hdBackgroundSurface.getPixels()) {
+			// M2: rest8 ist die Regel auf Blockebene (eigene 8-Bit-Reste ohne
+			// HD-Decke zurueck auf den HD-Hintergrund); HD_NO_REST8 wird mit
+			// HD_LAYER_MODEL nicht abgefragt.
+			if (haveSpans && (actorFlags.layerModel || !actorFlags.noRest8) && hdFg8Map && hdActorMap && _hdCleanValid && _hdBackgroundSurface.getPixels()) {
 				const int y8a = MAX(0, blitY / scale);
 				const int y8b = MIN(visH, (blitY + blitH + scale - 1) / scale);
 				const int x8a = MAX(0, blitX / scale);
