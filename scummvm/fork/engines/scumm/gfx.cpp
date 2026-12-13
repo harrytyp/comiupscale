@@ -113,9 +113,9 @@ enum HdDebugBit : uint32 {
 	// entfallen; sie werden nicht neu vergeben und nicht umnummeriert.
 	kHdDbgLogFlush = 1u << 3,
 	kHdDbgFgDirty = 1u << 4,
-	kHdDbgSuppressCursor = 1u << 5,
+	// Bit 5 mit M4 entfallen (Gruppe 4); nicht neu vergeben.
 	kHdDbgTraceCursor = 1u << 6,
-	kHdDbgCursorNearest = 1u << 7,
+	// Bit 7 mit M4 entfallen (Gruppe 4); nicht neu vergeben.
 	kHdDbgDumpSteps = 1u << 8,
 	kHdDbgDumpFull = 1u << 9,
 	kHdDbgTraceAnim = 1u << 10,
@@ -127,16 +127,16 @@ enum HdDebugBit : uint32 {
 	kHdDbgMaskAlle = 1u << 16,
 	kHdDbgTrace66 = 1u << 17,
 	kHdDbgTraceInvBoard = 1u << 18,
-	kHdDbgHealSkipInv = 1u << 19,
+	// Bit 19 mit M4 entfallen (Gruppe 3); nicht neu vergeben.
 	kHdDbgRefreshAlways = 1u << 20,
-	kHdDbgLegacyCamx = 1u << 21,
+	// Bit 21 mit M4 entfallen (Gruppe 3); nicht neu vergeben.
 	kHdDbgTraceActors = 1u << 22,
 	kHdDbgTraceObj = 1u << 23,
 	kHdDbgDumpMask = 1u << 24,
 	kHdDbgActorRoomGate = 1u << 25,
 	kHdDbgTraceLimbs = 1u << 26,
-	kHdDbgCursorHold = 1u << 27,
-	kHdDbgSdCursorOnly = 1u << 28,
+	// Bit 27 mit M4 entfallen (Gruppe 4); nicht neu vergeben.
+	// Bit 28 mit M4 entfallen (Gruppe 4); nicht neu vergeben.
 	kHdDbgTraceCursorRgb = 1u << 29,
 	kHdDbgAutoShots = 1u << 30,
 	kHdDbgDumpBg = 1u << 31
@@ -149,7 +149,7 @@ enum HdDebugBit2 : uint64 {
 	kHdDbgDumpSeq = 1ull << 34,
 	kHdDbgCaptureInv = 1ull << 35,
 	kHdDbgDumpCursor = 1ull << 36,
-	kHdDbgPfFest = 1ull << 37,
+	// Bit 37 mit M4 entfallen (Gruppe 3); nicht neu vergeben.
 	kHdDbgTraceEffekt = 1ull << 38,
 	kHdDbgTint8Bit = 1ull << 39,
 	kHdDbgSpy = 1ull << 40,
@@ -176,9 +176,7 @@ static const HdDebugFlag hdDebugFlags[] = {
 	{ kHdDbgTraceSkip, "HD_TRACE_SKIP" },
 	{ kHdDbgLogFlush, "HD_LOG_FLUSH" },
 	{ kHdDbgFgDirty, "HD_FG_DIRTY" },
-	{ kHdDbgSuppressCursor, "HD_SUPPRESS_CURSOR" },
 	{ kHdDbgTraceCursor, "HD_TRACE_CURSOR" },
-	{ kHdDbgCursorNearest, "HD_CURSOR_NEAREST" },
 	{ kHdDbgDumpSteps, "HD_DUMP_STEPS" },
 	{ kHdDbgDumpFull, "HD_DUMP_FULL" },
 	{ kHdDbgTraceAnim, "HD_TRACE_ANIM" },
@@ -190,16 +188,12 @@ static const HdDebugFlag hdDebugFlags[] = {
 	{ kHdDbgMaskAlle, "HD_MASK_ALLE" },
 	{ kHdDbgTrace66, "HD_TRACE_66" },
 	{ kHdDbgTraceInvBoard, "HD_TRACE_INVBOARD" },
-	{ kHdDbgHealSkipInv, "HD_HEAL_SKIP_INV" },
 	{ kHdDbgRefreshAlways, "HD_REFRESH_ALWAYS" },
-	{ kHdDbgLegacyCamx, "HD_LEGACY_CAMX" },
 	{ kHdDbgTraceActors, "HD_TRACE_ACTORS" },
 	{ kHdDbgTraceObj, "HD_TRACE_OBJ" },
 	{ kHdDbgDumpMask, "HD_DUMP_MASK" },
 	{ kHdDbgActorRoomGate, "HD_ACTOR_ROOM_GATE" },
 	{ kHdDbgTraceLimbs, "HD_TRACE_LIMBS" },
-	{ kHdDbgCursorHold, "HD_CURSOR_HOLD" },
-	{ kHdDbgSdCursorOnly, "HD_SD_CURSOR_ONLY" },
 	{ kHdDbgTraceCursorRgb, "HD_TRACE_CURSOR_RGB" },
 	{ kHdDbgAutoShots, "HD_AUTO_SHOTS" },
 	{ kHdDbgDumpBg, "HD_DUMP_BG" },
@@ -208,7 +202,6 @@ static const HdDebugFlag hdDebugFlags[] = {
 	{ kHdDbgDumpSeq, "HD_DUMP_SEQ" },
 	{ kHdDbgCaptureInv, "HD_CAPTURE_INV" },
 	{ kHdDbgDumpCursor, "HD_DUMP_CURSOR" },
-	{ kHdDbgPfFest, "HD_PF_FEST" },
 	{ kHdDbgTraceEffekt, "HD_TRACE_EFFEKT" },
 	{ kHdDbgTint8Bit, "HD_TINT_8BIT" },
 	{ kHdDbgSpy, "HD_SPY" },
@@ -300,25 +293,14 @@ bool hdLayerUiOverHd() {
 }
 
 struct HdEnvValues {
-	const char *mouseAt;
-	const char *mouseAt2;
 	const char *traceFg;
 	const char *stateOffset;
-	const char *offUntil;
 	const char *dumpAt;
-	const char *pfSet;
-	const char *pfRoomWindow;
-	const char *objQueue;
-	const char *objTrefferMin;
-	const char *suppressObj;
 	const char *verifyObjects;
-	const char *cursorObj;
 	const char *captureFrame;
 	const char *captureTime;
 	const char *dumpDir;
 	const char *dumpDiv;
-	int pfEntryAsync;
-	int pfAsync;
 	int captureStep;
 	int captureMs;
 	int captureSkipMs;
@@ -330,27 +312,14 @@ struct HdEnvValues {
 static const HdEnvValues &hdEnvValues() {
 	static const HdEnvValues werte = [] {
 		HdEnvValues v{};
-		v.mouseAt = getenv("HD_MOUSE_AT");
-		v.mouseAt2 = getenv("HD_MOUSE_AT2");
 		v.traceFg = getenv("HD_TRACE_FG");
 		v.stateOffset = getenv("HD_STATE_OFFSET");
-		v.offUntil = getenv("HD_OFF_UNTIL");
 		v.dumpAt = getenv("HD_DUMP_AT");
-		v.pfSet = getenv("HD_PF_SET");
-		v.pfRoomWindow = getenv("HD_PF_ROOM_WINDOW");
-		v.objQueue = getenv("HD_OBJ_QUEUE");
-		v.objTrefferMin = getenv("HD_OBJ_TREFFER_MIN");
-		v.suppressObj = getenv("HD_SUPPRESS_OBJ");
 		v.verifyObjects = getenv("HD_VERIFY_OBJECTS");
-		v.cursorObj = getenv("HD_CURSOR_OBJ");
 		v.captureFrame = getenv("HD_CAPTURE_FRAME");
 		v.captureTime = getenv("HD_CAPTURE_TIME");
 		v.dumpDir = getenv("HD_DUMP_DIR");
 		v.dumpDiv = getenv("HD_DUMP_DIV");
-		const char *pfEntryAsync = getenv("HD_PF_ENTRY_ASYNC");
-		v.pfEntryAsync = pfEntryAsync ? atoi(pfEntryAsync) : 0;
-		const char *pfAsync = getenv("HD_PF_ASYNC");
-		v.pfAsync = pfAsync ? atoi(pfAsync) : 32;
 		const char *captureStep = getenv("HD_CAPTURE_STEP");
 		v.captureStep = captureStep ? atoi(captureStep) : 3;
 		const char *captureMs = getenv("HD_CAPTURE_MS");
@@ -879,28 +848,17 @@ void ScummEngine::drawDirtyScreenParts() {
 	// sodass die GUI oben landet. Ohne Layer-Modell bleibt diese
 	// Sperre unveraendert.
 	if (_hdScale > 1 && _hdBackgroundSurface.getPixels() && (hdUiOverHd || (!_mainMenuIsActive && !_comiQuitMenuIsOpen))) {
-		// Maus fuer den Test setzen: HD_MOUSE_AT="x,y", optional HD_MOUSE_AT2="x,y" ab Frame 5.
-		if (const char *hdMA = hdEnvValues().mouseAt) {
-			static int hdFrameNo = 0;
-			int hx = 0, hy = 0;
-			if (sscanf(hdMA, "%d,%d", &hx, &hy) == 2) {
-				if (const char *hdMB = hdEnvValues().mouseAt2) {
-					int hx2 = 0, hy2 = 0;
-					if (hdFrameNo >= 5 && sscanf(hdMB, "%d,%d", &hx2, &hy2) == 2) {
-						hx = hx2; hy = hy2;
-					}
-				}
-				g_system->warpMouse(hx, hy);
-			}
-			hdFrameNo++;
-		}
+		// M4: Die Maus fuer Messungen wird ueber den SICHT_CMD-Kanal gesetzt
+		// (Befehl gmove in scumm.cpp setzt _mouse.x/_mouse.y), nicht mehr per
+		// Umgebungsvariable im Zeichenweg.
 
 		uint32 hdCompT0 = g_system->getMillis();
 		renderHDComposite();
 		// Der Systemcursor muss nach jedem HD-Neuaufbau neu gezeichnet werden. Sonst bleibt das
 		// alte Cursorbild als Rest stehen, bis sich das Cursor-Bild selbst aendert (Issue #35).
-		// E2: Kill-Schalter HD_CURSOR_FIX_OFF entfernt (Messung Raum 19,
-		// UI ueber HD an/aus 0 px im Dump); das Neuzeichnen bleibt Standard.
+		// E2/M4: Das Neuzeichnen des Systemcursors nach jedem HD-Neuaufbau
+		// bleibt unbedingt Standard (Messung Raum 19: 0 px im Dump); ein
+		// Abschalter dafuer existiert nicht mehr.
 		if (CursorMan.isVisible()) {
 			CursorMan.showMouse(false);
 			CursorMan.showMouse(true);
@@ -1838,12 +1796,12 @@ static void hdDrawCursorInto(Graphics::Surface *surf, int k, int mx, int my) {
 	{ static int hit = 0; if (++hit % 30 == 1) warning("CURSORDUMP: da w=%d h=%d bpp=%d pal=%d vis=%d", cw, ch, bpp, pal ? 1 : 0, (int)CursorMan.isVisible()); }
 	if (!px || !cw || !ch || k < 1)
 		return;
-	if (hdDbg(kHdDbgSuppressCursor))
-		return;
 	const int ox = (mx - hsx) * k;
 	const int oy = (my - hsy) * k;
 	const bool traceCur = hdDbg(kHdDbgTraceCursor);
-	const bool nearest = hdDbg(kHdDbgCursorNearest);
+	// M4 (Gruppe 4): der Cursor (Layer 50) wird immer mit der skalierten,
+	// alpha-gewichteten Fassung gezeichnet; der fruehere Nearest-Nachbar-
+	// Zweig war ein Messschalter mit Default aus und ist entfernt.
 	long traceN = 0, traceSum = 0, traceDark = 0;
 
 	if (traceCur) {
@@ -1878,71 +1836,32 @@ static void hdDrawCursorInto(Graphics::Surface *surf, int k, int mx, int my) {
 		}
 	}
 
-	if (nearest) {
-		for (int y = 0; y < ch; ++y) {
-			for (int x = 0; x < cw; ++x) {
-				uint32 col = 0;
-				bool skip = false;
-				if (bpp >= 4) {
-					col = ((const uint32 *)px)[y * cw + x];
-				} else {
-					const byte idx = px[y * cw + x];
-					if (mask) {
-						if (!mask[y * cw + x])
-							skip = true;
-					} else if ((int)idx == key) {
-						skip = true;
-					}
-					if (!skip && pal) {
-						const int ci = (idx - pstart) * 3;
-						col = (uint32)pal[ci] | ((uint32)pal[ci + 1] << 8) | ((uint32)pal[ci + 2] << 16) | (0xFFu << 24);
-					} else if (!skip) {
-						col = 0xFF00FFu;
-					}
-				}
-				if (skip)
-					continue;
-				for (int dy = 0; dy < k; ++dy) {
-					const int ty = oy + y * k + dy;
-					if (ty < 0 || ty >= surf->h)
-						continue;
-					uint32 *row = (uint32 *)surf->getBasePtr(0, ty);
-					for (int dx = 0; dx < k; ++dx) {
-						const int tx = ox + x * k + dx;
-						if (tx >= 0 && tx < surf->w)
-							row[tx] = col;
-					}
-				}
-			}
-		}
-	} else {
-		HdCursorScaleCache &c = s_hdCursorScale;
-		const uint32 hash = hdCursorHash(px, mask, pal, cw, ch, bpp, pstart, pcount);
-		if (!c.ready || c.hash != hash || c.k != k || c.cw != cw || c.ch != ch || c.bpp != bpp)
-			hdBuildScaledCursor(px, mask, pal, cw, ch, bpp, key, pstart, pcount, k);
-		const int ow = c.w, oh = c.h;
-		for (int y = 0; y < oh; ++y) {
-			const int ty = oy + y;
-			if (ty < 0 || ty >= surf->h)
+	HdCursorScaleCache &c = s_hdCursorScale;
+	const uint32 hash = hdCursorHash(px, mask, pal, cw, ch, bpp, pstart, pcount);
+	if (!c.ready || c.hash != hash || c.k != k || c.cw != cw || c.ch != ch || c.bpp != bpp)
+		hdBuildScaledCursor(px, mask, pal, cw, ch, bpp, key, pstart, pcount, k);
+	const int ow = c.w, oh = c.h;
+	for (int y = 0; y < oh; ++y) {
+		const int ty = oy + y;
+		if (ty < 0 || ty >= surf->h)
+			continue;
+		uint32 *row = (uint32 *)surf->getBasePtr(0, ty);
+		for (int x = 0; x < ow; ++x) {
+			const int tx = ox + x;
+			if (tx < 0 || tx >= surf->w)
 				continue;
-			uint32 *row = (uint32 *)surf->getBasePtr(0, ty);
-			for (int x = 0; x < ow; ++x) {
-				const int tx = ox + x;
-				if (tx < 0 || tx >= surf->w)
-					continue;
-				const uint32 sp = c.pixels[y * ow + x];
-				const int a = (sp >> 24) & 0xFF;
-				if (!a)
-					continue;
-				if (a >= 255) {
-					row[tx] = sp;
-				} else {
-					const uint32 d = row[tx];
-					const int r = ((sp & 0xFF) * a + (d & 0xFF) * (255 - a)) / 255;
-					const int g = (((sp >> 8) & 0xFF) * a + ((d >> 8) & 0xFF) * (255 - a)) / 255;
-					const int b = (((sp >> 16) & 0xFF) * a + ((d >> 16) & 0xFF) * (255 - a)) / 255;
-					row[tx] = (uint32)r | ((uint32)g << 8) | ((uint32)b << 16) | (0xFFu << 24);
-				}
+			const uint32 sp = c.pixels[y * ow + x];
+			const int a = (sp >> 24) & 0xFF;
+			if (!a)
+				continue;
+			if (a >= 255) {
+				row[tx] = sp;
+			} else {
+				const uint32 d = row[tx];
+				const int r = ((sp & 0xFF) * a + (d & 0xFF) * (255 - a)) / 255;
+				const int g = (((sp >> 8) & 0xFF) * a + ((d >> 8) & 0xFF) * (255 - a)) / 255;
+				const int b = (((sp >> 16) & 0xFF) * a + ((d >> 16) & 0xFF) * (255 - a)) / 255;
+				row[tx] = (uint32)r | ((uint32)g << 8) | ((uint32)b << 16) | (0xFFu << 24);
 			}
 		}
 	}
@@ -2137,9 +2056,8 @@ int ScummEngine::hdWindowLeft() const {
 		links = kameraLinks;
 	else if (ABS(kameraLinks - xstartPixel) <= 2)
 		links = kameraLinks;
-	static const bool hdLegacyCamx = hdDbg(kHdDbgLegacyCamx);
-	if (hdLegacyCamx)
-		links = xstartPixel;
+	// M4 (Gruppe 3): die Kammer-Rechnung oben (Kamera links) ist die einzige;
+	// der fruehere Schalter zurueck auf xstart war ein Messschalter (Default aus).
 	return links;
 }
 
@@ -2447,17 +2365,10 @@ void ScummEngine::renderHDComposite() {
 
 	_hdInventoryOpen = false;
 
-	// Bis zum Aufnahmezeitpunkt nur 8-Bit zeichnen (HD_OFF_UNTIL=<jiffies>). Die
-	// HD-Komposition kostet je Bild das Vielfache der 8-Bit-Ausgabe; ohne sie laeuft die
-	// Spielzeit im selben Wall-Clock-Takt viel weiter. Der Spielzustand aendert sich nicht,
-	// nur die Darstellung, ab der Aufnahme ist HD wieder an.
-	if (const char *aus = hdEnvValues().offUntil) {
-		const int bis = atoi(aus);
-		if (bis > 0 && VAR_TIMER_TOTAL != 0xFF && (int)VAR(VAR_TIMER_TOTAL) < bis) {
-			hdSkipReason("hd_off_until");
-			return;
-		}
-	}
+	// M4 (Gruppe 3): HD wird nicht mehr per Umgebungsvariable bis zu einem
+	// Spielzeitpunkt abgeschaltet. Sichtpaare 8-Bit/HD entstehen aus den
+	// r-/h-Dumps desselben Laufs (Verfahren M2/M3) oder aus getrennten
+	// Laeufen ohne HD-Assets.
 
 	// Prozent der Stichproben, in denen die Vergleichsvorlage nicht mehr zum Bildschirm
 	// passt (Heilungspruefung weiter unten). -1 = in diesem Bild nicht geprueft. Wird je
@@ -2488,7 +2399,7 @@ void ScummEngine::renderHDComposite() {
 	// (sweep10_healfix_scroll.csv). Ein richtiger Fix muss die Vorlage im Zeichenablauf
 	// erneuern (room.cpp nach drawRoomObjects) oder aus einer Aufnahme ohne Figuren.
 	// Issue #53ab: Das offene Inventarbrett wird immer aus der Heilaufnahme
-	// ausgenommen. Vorher hing das an HD_HEAL_SKIP_INV; ohne den Schalter kopierte
+	// ausgenommen. Frueher hing das an einem Schalter; ohne ihn kopierte
 	// die Heilung in Raum 29 das Brett in die Vorlage, obj114 galt danach als
 	// unsichtbar (vis=0) und der verzoegerte HD-Overlay wurde nie scharf. Der
 	// Zeichenweg bleibt unveraendert, die #52-Sperre (nur mit Blast-Treffer)
@@ -2549,15 +2460,14 @@ void ScummEngine::renderHDComposite() {
 				}
 			}
 			const bool boardMuster = (invObj > 0) && inCnt > 0 && inDiff * 2 > inCnt;
-			if (hdDbg(kHdDbgTraceInvBoard) || hdDbg(kHdDbgHealSkipInv)) {
+			if (hdDbg(kHdDbgTraceInvBoard)) {
 				FILE *hf = fopen("/opt/data/projects/comi-hd/work/dumps/hd_heal.log", "a");
 				if (hf) {
-					fprintf(hf, "heal? geprueft=%d anders=%d (%.1f%%) top=%d cTop=%d invVerb=%d draw=%d objState=%d stamp=%d nr=%u in=%d/%d out=%d/%d skipEnv=%d\n",
+					fprintf(hf, "heal? geprueft=%d anders=%d (%.1f%%) top=%d cTop=%d invVerb=%d draw=%d objState=%d stamp=%d nr=%u in=%d/%d out=%d/%d\n",
 					        geprueft, anders, 100.0 * anders / MAX(1, geprueft),
 					        (int)_screenTop, cTop, invVerbSlot, _hdVerbDrawCount,
 					        (invObj > 0) ? (int)_objs[invObj].state : -1, invStamp,
-					        (unsigned)_hdObjDrawNr, inDiff, inCnt, outDiff, outCnt,
-					        hdDbg(kHdDbgHealSkipInv) ? 1 : 0);
+					        (unsigned)_hdObjDrawNr, inDiff, inCnt, outDiff, outCnt);
 					fclose(hf);
 				}
 			}
@@ -3480,28 +3390,12 @@ int step2_fgPixels = 0;
 							prewarmCostumes++;
 						}
 					}
-					// A/B aus Aufgabe 11 Schritt 11: HD_PF_SET=<n> laedt beim Raumeintritt
-					// bis zu n noch fehlende Cels der Figur gebatcht in vier Threads vor,
-					// statt nur 8 Rahmen. Ohne den Schalter unveraendert.
-					const char *pfSetEnv = hdEnvValues().pfSet;
-					const int pfSet = pfSetEnv ? atoi(pfSetEnv) : 0;
-					// A/B aus Aufgabe 11 Schritt 17: dieselben acht Rahmen, aber im
-					// Hintergrund-Worker (Weg (b) aus Schritt 12) statt im ersten Bild.
-					// Der Wert ist die Zahl der Cels, 0 schaltet den Schalter ab.
-					static const int pfEntryAsync = hdEnvValues().pfEntryAsync;
-					if (pfSet > 0) {
-						const uint64 pfT0 = hdUsNow();
-						const int n = _hdCostumeManager->preloadCostumeSet(a->_costume, pfSet);
-						hdPrintf("hdperf: vorladesatz akos=%d cels=%d ms=%d deckel=%d",
-						         a->_costume, n, (int)((hdUsNow() - pfT0) / 1000), pfSet);
-						prewarmCostumes += n;
-					} else if (pfEntryAsync > 0) {
-						const uint64 pfT0 = hdUsNow();
-						const int n = _hdCostumeManager->requestAsync(a->_costume, maxCel + 1, pfEntryAsync);
-						hdPrintf("hdperf: vorlade_async akos=%d cels=%d ms=%d ziel=%d",
-						         a->_costume, n, (int)((hdUsNow() - pfT0) / 1000), pfEntryAsync);
-						prewarmCostumes += n;
-					} else {
+					// M4 (Gruppe 3): Beim Raumeintritt gilt fest der Raumfenster-
+					// Vorlauf unten (8 zurueck, 48 voraus). Die beiden A/B-Zweige
+					// aus Aufgabe 11 (gebatcht in Threads bzw. Hintergrund-Worker
+					// beim Eintritt) hatten Default aus und sind entfernt; die
+					// Decke von 48 war schon die Vorgabe ohne Schalter.
+					{
 						// Issue #14: statt nur der naechsten 8 Bilder den ganzen
 						// Animationsausschnitt um das aktuelle Cel vorbereiten (8 zurueck,
 						// 48 voraus, gedeckelt). Der Satz laeuft mehrfaeddig ueber
@@ -3509,13 +3403,8 @@ int step2_fgPixels = 0;
 						// mehr im Renderpfad. Vorher ruckelte Raum 10 bei F=1 mit 119 ms
 						// kalter Cels (akos=45 frame=5 83 ms, akos=35 frame=4 36 ms),
 						// weil diese Bilder knapp ausserhalb des 8-Bild-Vorlaufs lagen.
-						// HD_PF_ROOM_WINDOW=0 stellt fuer die A/B-Messung den alten
-						// 8-Bild-Vorlauf wieder her.
-						const char *pwEnv = hdEnvValues().pfRoomWindow;
-						const int pwVoraus = pwEnv ? atoi(pwEnv) : 48;
-						if (pwVoraus <= 0) {
-							prewarmCostumes += _hdCostumeManager->preloadCostumeRange(a->_costume, maxCel + 1, maxCel + 8);
-						} else {
+						const int pwVoraus = 48;
+						{
 							const int pwFrom = MAX(0, maxCel - 8);
 							const int pwTo = maxCel + pwVoraus;
 							prewarmCostumes += _hdCostumeManager->preloadCostumeRange(a->_costume, pwFrom, pwTo);
@@ -3552,8 +3441,9 @@ int step2_fgPixels = 0;
 
 		// V8 (COMI): objects drawn in reverse ID order — highest ID = behind, lowest ID = front
 		// Match the original engine (object.cpp line 640-643) for correct z-ordering.
-		// Diese Ordnung gilt nur noch als Rueckfall (HD_OBJ_QUEUE=0) und fuer Objekte,
-		// die in diesem Bild nicht gezeichnet wurden.
+		// M4 (Gruppe 3): Die Ordnung aus den Zeichenstempeln gilt fest; die
+		// alte Rueckfall-Ordnung (hoher Index hinten) bleibt nur noch der
+		// Gleichstand bei Objekten, die in diesem Bild nicht gezeichnet wurden.
 		//
 		// Regulaer gilt: die 8-Bit-Engine sortiert Objekte nicht nach Index, sondern
 		// zeichnet sie in der Reihenfolge ihrer Zeichen-Aufrufe — Raumobjekte in
@@ -3562,25 +3452,18 @@ int step2_fgPixels = 0;
 		// (hdStampObjectDraw, object.cpp); hier wird nach diesem Stempel aufsteigend
 		// komponiert. Der zuletzt gezeichnete Eintrag liegt oben, genau wie in 8 Bit.
 		static Common::Array<int> hdObjOrder;
-		const char *hdQueueEnv = hdEnvValues().objQueue;
-		const bool hdAlteOrdnung = hdQueueEnv && *hdQueueEnv && atoi(hdQueueEnv) == 0;
 		hdObjOrder.clear();
-		if (hdAlteOrdnung) {
-			for (int oi = _numLocalObjects - 1; oi > 0; oi--)
-				hdObjOrder.push_back(oi);
-		} else {
-			hdObjOrder.resize(_numLocalObjects);
-			for (int oi = 0; oi < _numLocalObjects; oi++)
-				hdObjOrder[oi] = oi;
-			Common::sort(hdObjOrder.begin(), hdObjOrder.end(),
-				[this](int a, int b) {
-					const uint32 sa = (a > 0 && a < _hdObjDrawCap) ? _hdObjDrawStamp[a] : 0;
-					const uint32 sb = (b > 0 && b < _hdObjDrawCap) ? _hdObjDrawStamp[b] : 0;
-					if (sa != sb)
-						return sa < sb;   // frueher gezeichnet = weiter hinten
-					return a > b;         // nie gezeichnet: alte Ordnung, hoher Index hinten
-				});
-		}
+		hdObjOrder.resize(_numLocalObjects);
+		for (int oi = 0; oi < _numLocalObjects; oi++)
+			hdObjOrder[oi] = oi;
+		Common::sort(hdObjOrder.begin(), hdObjOrder.end(),
+			[this](int a, int b) {
+				const uint32 sa = (a > 0 && a < _hdObjDrawCap) ? _hdObjDrawStamp[a] : 0;
+				const uint32 sb = (b > 0 && b < _hdObjDrawCap) ? _hdObjDrawStamp[b] : 0;
+				if (sa != sb)
+					return sa < sb;   // frueher gezeichnet = weiter hinten
+				return a > b;         // nie gezeichnet: alte Ordnung, hoher Index hinten
+			});
 		// Nur in Bildern mit Zeichenaufrufen spuruen (und dann jedes): der 20-Bilder-Takt
 		// fiel mit Bildern ohne Zeichnen zusammen, dadurch stand in der Spur nie eine
 		// Reihenfolge neben den 8BITDRAW-Zeilen desselben Bildes.
@@ -3595,8 +3478,8 @@ int step2_fgPixels = 0;
 				ord += Common::String::format("%d=%d/%d ", oi2, _objs[oi2].obj_nr,
 					(int)((oi2 < _hdObjDrawCap) ? _hdObjDrawStamp[oi2] : 0));
 			}
-			hdPrintf("QORDER room=%d alt=%d nr=%u reihenfolge=%s", _currentRoom,
-				hdAlteOrdnung ? 1 : 0, (unsigned)_hdObjDrawNr, ord.c_str());
+			hdPrintf("QORDER room=%d alt=0 nr=%u reihenfolge=%s", _currentRoom,
+				(unsigned)_hdObjDrawNr, ord.c_str());
 		}
 		for (uint hoi = 0; hoi < hdObjOrder.size(); hoi++) {
 			const int oi = hdObjOrder[hoi];
@@ -4006,13 +3889,11 @@ int step2_fgPixels = 0;
 							treffer++;
 					}
 				}
-				// Schwelle fuer "Objekt im Original verdeckt" env-steuerbar machen, damit
-				// sich eine Lockerung messen laesst statt zu raten. Vorgabe unveraendert 35.
-				static int trefferMin = -1;
-				if (trefferMin < 0) {
-					const char *vm = hdEnvValues().objTrefferMin;
-					trefferMin = (vm && *vm) ? atoi(vm) : 35;
-				}
+				// Schwelle fuer "Objekt im Original verdeckt": Attribut je Objekt in
+				// object_map.json (treffer_min); ohne Feld gilt die Vorgabe 35.
+				int trefferMin = _hdObjectManager ? _hdObjectManager->objectTrefferMin(od.obj_nr) : -1;
+				if (trefferMin < 0)
+					trefferMin = 35;
 				if (proben >= 8 && treffer * 100 / proben < trefferMin) {
 					if (actorFlags.traceDraw)
 						hdPrintf("SKIP obj=%d verdeckt (Treffer %d von %d)", od.obj_nr, treffer, proben);
@@ -4061,8 +3942,7 @@ int step2_fgPixels = 0;
 				         n ? sum / n : -1L, n ? dark * 100 / n : -1L);
 			}
 			{
-				const char *sup = hdEnvValues().suppressObj;
-				if (sup && *sup && atoi(sup) == od.obj_nr) {
+				if (_hdObjectManager && _hdObjectManager->isSuppressed(od.obj_nr)) {
 					hdPrintf("OBJSUPPRESS pfad=raum obj=%d room=%d state=%d", od.obj_nr, objRoom, objState);
 					continue;
 				}
@@ -4330,8 +4210,7 @@ int step2_fgPixels = 0;
 				         n ? sum / n : -1L, n ? dark * 100 / n : -1L);
 			}
 			{
-				const char *sup = hdEnvValues().suppressObj;
-				if (sup && *sup && atoi(sup) == obj_nr) {
+				if (_hdObjectManager && _hdObjectManager->isSuppressed(obj_nr)) {
 					hdPrintf("OBJSUPPRESS pfad=blast obj=%d room=%d state=%d", obj_nr, objRoom, objState);
 					continue;
 				}
@@ -5836,16 +5715,11 @@ int step2_fgPixels = 0;
 	// When an inventory item is dragged (setCursorFromImg fired with obj_nr > 105),
 	// render its HD texture at the cursor position with hotspot offset.
 	// MUST be last rendering step (before copy to screen) to appear on top of everything.
-	if (!_hdCursorObject && _hdLastCursorObject > 0 && hdDbg(kHdDbgCursorHold))
-		_hdCursorObject = _hdLastCursorObject;
-	if (const char *hdCO = hdEnvValues().cursorObj) {
-		int v = atoi(hdCO);
-		if (v > 0) _hdCursorObject = v;
-	}
-	// Messschalter: die Cursorflaeche aus CursorMan statt des HD-Objekts zeichnen.
-	// Damit laesst sich hdDrawCursorInto ohne Inventarobjekt pruefen.
-	if (hdDbg(kHdDbgSdCursorOnly))
-		_hdCursorObject = 0;
+	// M4 (Gruppe 4): Kein Mess-Eingriff mehr in die Cursor-Objektwahl.
+	// Es gilt fest: ist kein HD-Cursorobjekt gesetzt, wird unten die
+	// CursorMan-Flaeche gezeichnet; ist eines gesetzt (Spiel/Skript), das
+	// HD-Objekt. Halten des letzten Objekts, Erzwingen eines Objekts und
+	// Erzwingen der SD-Flaeche waren Messschalter mit Default aus.
 	// Ladecursor beenden, sobald der HD-Hintergrund des Raums steht. Die Sanduhr (257) gehoert
 	// in die Ladezeit; bleibt sie danach stehen, liegt sie ueber der fertigen Szene (Issue #35).
 	if (_hdCursorObject == 257 && _hdCurrentRoom == _currentRoom && _hdBackgroundSurface.getPixels()) {
@@ -6598,18 +6472,19 @@ int step2_fgPixels = 0;
 		// Reihenfolge: Vorgabe prueft die Restzeit VOR dem Laden. Vorher stand die Pruefung
 		// danach, damit hat jeder sichtbare Akteur auch in einem Bild ohne Restzeit noch ein
 		// Cel geladen (Raum 85: 85 ms Nachladung nach 250 ms Komposition, also 335 ms Runde).
-		// HD_PF_FEST=1 stellt das alte Verhalten zum Nachmessen wieder her (auch ohne Restzeit).
-		static const bool pfFest = hdDbg(kHdDbgPfFest);
+		// M4 (Gruppe 3): festes Budget-Verhalten ohne Messschalter. Es gilt
+		// nur die Restzeit des Bildes; das alte Fest-Budget (auch ohne
+		// Restzeit laden) ist entfernt.
 		// Weg (b) aus Aufgabe 11: ein Hintergrund-Worker dekodiert die naechsten Cels,
 		// unabhaengig vom Bildtakt. Im kalten Raum ist die Restzeit null, der Vorlauf
 		// stand dort bisher still und der Zeichenweg dekodierte jedes Cel selbst.
-		// HD_PF_ASYNC=<n> Cels je Auftrag, 0 schaltet den Worker ab (A/B).
-		static const int pfAsync = hdEnvValues().pfAsync;
+		// Fest: 32 Cels je Auftrag (das war schon die Vorgabe ohne Schalter).
+		const int pfAsync = 32;
 		// Fertige Hintergrund-Cels eintragen (nur Cache-Eintraege, kein Dekode). Die Wirkung
 		// steht in der Zeile "kostuemzugriffe": Dekodes im Zeichenweg, Raum 84 98 -> 12.
 		if (_hdCostumeManager && _hdCostumeManager->isEnabled())
 			_hdCostumeManager->pumpAsync();
-		bool pfBudget = pfFest || pfSliceMs > 0;
+		bool pfBudget = pfSliceMs > 0;
 		if (_hdCostumeManager && _hdCostumeManager->isEnabled()) {
 			for (int ai = 0; ai < _numActors; ai++) {
 				Actor *a = _actors[ai];
@@ -6622,7 +6497,7 @@ int step2_fgPixels = 0;
 					if (cel <= 0)
 						continue;
 					if (!_hdCostumeManager->isFrameCached(a->_costume, cel)) {
-						if (!pfFest && _system->getMillis() - pfStart >= pfSliceMs) {
+						if (_system->getMillis() - pfStart >= pfSliceMs) {
 							pfBudget = false;
 							break;
 						}
