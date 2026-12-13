@@ -1,0 +1,18 @@
+{
+  "issue": "text-bit52-r9hover-an",
+  "title": "COMI #36 Raum 9 Inventar Hover Slot1, nur Bit 52 an",
+  "room": 9,
+  "findings": [
+    "Wie r9hover-aus, nur Bit 52 an. h00020: identisch 0,936 / 744659 / 0,151501; Textband A/B 0 px, step2.7 13/13/13.",
+    "Verdeckte Textpixel an = 0; aus ebenfalls 0 (Text laeuft ueber Schritt 2.7/SCHRIFT 60, nicht ueber UI 40)."
+  ],
+  "questions": [
+    {
+      "text": "#36 mit Bit 52 neu belegt: Dialogtext Raum19 und Inventar-/Hovertext Raum9 sind in beiden Stellungen sichtbar (A/B-Diff im Textband 0), die E2-1365px sind HD-gegen-8Bit-Glyphenform (fontoff-Kontrolle exakt 1365). Soll #36 damit geschlossen werden?",
+      "options": [
+        "a) Ja, schliessen (erst nach deiner Antwort).",
+        "b) Nein, offen lassen - Verb-Textpfad (UI) ist in diesen Szenen nicht ausgeuebt (verb=0x0, SAY laeuft ueber Schritt 2.7)."
+      ]
+    }
+  ]
+}
