@@ -632,7 +632,9 @@ void ScummEngine::drawDirtyScreenParts() {
 		renderHDComposite();
 		// Der Systemcursor muss nach jedem HD-Neuaufbau neu gezeichnet werden. Sonst bleibt das
 		// alte Cursorbild als Rest stehen, bis sich das Cursor-Bild selbst aendert (Issue #35).
-		if (!getenv("HD_CURSOR_FIX_OFF") && CursorMan.isVisible()) {
+		// E2: Kill-Schalter HD_CURSOR_FIX_OFF entfernt (Messung Raum 19, HD_EBENEN_FIX=1:
+		// an/aus 0 px im Dump); das Neuzeichnen selbst bleibt Standard-Verhalten.
+		if (CursorMan.isVisible()) {
 			CursorMan.showMouse(false);
 			CursorMan.showMouse(true);
 		}
@@ -2585,17 +2587,11 @@ void ScummEngine::renderHDComposite() {
 			// (Rechteck unten aus x_pos/y_pos und Groesse)
 			if (mod.obj_nr == 0)
 				continue;
-			// Issue #66 (HD_66_FIX=1): the fullscreen inventory board (obj 114,
-			// 640x472) must never fill this mask. Its HD lookup here uses the
-			// current room, but the board asset exists only as room 3, so the
-			// lookup always misses outside room 3; the generic >25% visibility
-			// probe then passes whenever unrelated content (e.g. the dialog
-			// box after the Voodoo Lady appears in room 30) covers a quarter
-			// of the screen, and step 2 paints the whole rect in 8-bit for
-			// that frame. The board itself is drawn by the dedicated deferred
-			// paths (2.6c, blast queue), not by this mask.
-			if (getenv("HD_66_FIX") && getenv("HD_66_FIX")[0] == '1' && mod.obj_nr == 114)
-				continue;
+			// E2: Schalter HD_66_FIX entfernt (Messung Raum 30, HD_EBENEN_FIX=1:
+			// an/aus ohne zuordenbare Pixeldifferenz, s. BEFUND_EBENEN2). Das
+			// Inventarbrett (obj 114) wird von den dedizierten deferred Pfaden
+			// (2.6c, Blast-Queue) gezeichnet, nicht von dieser Maske; die
+			// >25%-Sichtbarkeits-Sonde unten verwirft das geschlossene Brett.
 			// Ein Raumobjekt, das nicht mehr im Raum liegt (z.B. ins Inventar aufgenommen),
 			// darf keine 8-Bit-Maske mehr bekommen. Sonst zwingt die Maske den alten
 			// Objektkasten als 8-Bit-Vordergrund ueber das HD-Bild (Issue #16: der
