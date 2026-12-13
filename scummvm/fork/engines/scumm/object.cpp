@@ -670,12 +670,12 @@ void ScummEngine::hdResetObjectDrawStamps() {
 }
 
 void ScummEngine::drawObject(int obj, int scrollType) {
-	static const bool hdSpy = getenv("HD_SPY") != nullptr;
-	static const bool hdTraceDraw = getenv("HD_TRACE_DRAW") != nullptr;
+	static const bool hdSpy = hdDbgBit(kHdDbgSpy);
+	static const bool hdTraceDraw = hdDbgBit(kHdDbgTraceDraw);
 	// Diagnose: HD_NO_OBJECTS zeichnet keine Objekte in die 8-Bit-Ebene. Damit laesst sich
 	// messen, welchen Anteil die Objekte am sichtbaren 8-Bit-Rest haben, statt es aus
 	// Koordinatenkaesten zu schliessen.
-	if (getenv("HD_NO_OBJECTS"))
+	if (hdDbgBit(kHdDbgNoObjects))
 		return;
 	if (_skipDrawObject)
 		return;
@@ -1865,7 +1865,7 @@ void ScummEngine_v6::drawBlastObjects() {
 }
 
 void ScummEngine_v6::drawBlastObject(BlastObject *eo) {
-	static const bool hdTraceDraw = getenv("HD_TRACE_DRAW") != nullptr;
+	static const bool hdTraceDraw = hdDbgBit(kHdDbgTraceDraw);
 	VirtScreen *vs;
 	const byte *bomp, *ptr;
 	int objnum;
@@ -1881,7 +1881,7 @@ void ScummEngine_v6::drawBlastObject(BlastObject *eo) {
 
 	// Issue #53l: Inventarobjekte liegen als Blast-Objekte (where=4) im
 	// Zeichenpuffer. Ohne HD-Pack liefert diese Spur ihre echten Rechtecke.
-	if (getenv("HD_TRACE_INVVERBS") && whereIsObject(eo->number) == 4)
+	if (hdDbgBit(kHdDbgTraceInvVerbs) && whereIsObject(eo->number) == 4)
 		hdPrintf("INVVERB blast obj=%d x=%d y=%d w=%d h=%d image=%d",
 			eo->number, eo->rect.left, eo->rect.top,
 			eo->rect.right - eo->rect.left, eo->rect.bottom - eo->rect.top, eo->image);

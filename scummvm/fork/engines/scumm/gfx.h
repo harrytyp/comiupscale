@@ -37,6 +37,29 @@ class ScummEngine;
 // nur diese Ableitung, keinen eigenen Schalter.
 bool hdLayerUiOverHd();
 
+// M5 (docs/MASKEN-MODELL.md): die HD_DEBUG-Bits, die auch ausserhalb von
+// gfx.cpp gefragt werden (object/actor/verbs/script/room.cpp). Die Nummern
+// sind dieselben wie frueher in den privaten Enums in gfx.cpp und stehen
+// jetzt nur hier. Bits 53..57 (M5) sind die fuenf Namen, die vorher nur die
+// fuenf Dateien selbst per getenv lasen; es kommt kein neuer Name dazu.
+enum HdDbgBitExt : uint64 {
+	kHdDbgTraceActors = 1ull << 22,
+	kHdDbgTraceArm = 1ull << 33,
+	kHdDbgTraceEffekt = 1ull << 38,
+	kHdDbgSpy = 1ull << 40,
+	kHdDbgTraceDraw = 1ull << 41,
+	kHdDbgNoObjects = 1ull << 53,
+	kHdDbgNoActors = 1ull << 54,
+	kHdDbgTraceInvKey = 1ull << 55,
+	kHdDbgTraceInvOpen = 1ull << 56,
+	kHdDbgTraceInvVerbs = 1ull << 57
+};
+
+// M5: der eine Leseweg auf die gebaute HD_DEBUG-Maske fuer Aufrufer
+// ausserhalb von gfx.cpp (Definition in gfx.cpp neben hdDbg()). Kein
+// zweiter getenv-Leseweg und kein zweiter Cache in den Aufrufern.
+bool hdDbgBit(uint64 bit);
+
 /*
  *  Bitmap compression algorithm labels
  */

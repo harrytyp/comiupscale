@@ -337,7 +337,7 @@ void ScummEngine::loadHdBackgroundForRoom(int room) {
 		_hdEntryStartMs = g_system->getMillis();
 	}
 	if (_hdAssetManager->isEnabled()) {
-		const bool hdTraceArm = getenv("HD_TRACE_ARM") != nullptr;
+		const bool hdTraceArm = hdDbgBit(kHdDbgTraceArm);
 		const char *hdTraceZielStr = getenv("HD_CAPTURE_ROOM");
 		if (!hdTraceZielStr)
 			hdTraceZielStr = getenv("HD_JUMP_ROOM");
