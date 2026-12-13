@@ -1,0 +1,21 @@
+{
+  "issue": "ebenen15-aus",
+  "title": "COMI #15 Inventar offen Raum 9, HD_DEBUG=0 (alte Ebenen-Reihenfolge)",
+  "room": 9,
+  "findings": [
+    "Ein Lauf, offenes Inventar in Raum 9 (Save Slot 16, FIFO room 9, key i; FRAMESTATE inv=1), Lane-Binary aus 45d76253 (=Baum origin/main 667cac14). Sichtweg sicht.sh/boot-param oeffnet das Brett nicht (inv meldet invScript=0, inv=0 in allen Frames, gemessen); deshalb der #37-Weg mit Save 16.",
+    "Paar h00004/r00004 (erster offener Frame): Korrelation 0,954, abweichung_pixel 727863, diff_share 0,148084.",
+    "Brett-Ueberdeckung: deckende Brettflaeche 4136000 px (HD-Textur 0003_inventory-bg 2560x1888 bei (0,0)). Pixel mit Summenabweichung >40 gegen die Textur: gesamt 98630, ausserhalb der fuenf Symbolboxen 2913 (alle in der Cursorbox 280,124 320x224), ausserhalb Symbole+Cursor 0 px, mittlere Abweichung dort exakt 0,0.",
+    "harness/regress.py nach diesem Lauf: Exit 0, keine Regression (33 Baseline, 38 jetzt)."
+  ],
+  "questions": [
+    {
+      "text": "Das offene Inventar zeigt im A-Lauf (alte Reihenfolge) keinen Spielwelt-HD-Uebergriff auf dem Brett (0 px ausserhalb Symbole/Cursor). Passt das zu deinem Screenshot #15, oder zeigt er eine andere Szene (z. B. geschlossenes Inventar mit blutenden Symbolen)?",
+      "options": [
+        "a) Szene stimmt: #15 offenes Inventar ist nicht die Ebenen-Reihenfolge.",
+        "b) Anderer Zustand: bitte Raum/Szene aus dem Screenshot nennen.",
+        "c) Glitch sitzt an Symbolen/Cursor, nicht am Brett."
+      ]
+    }
+  ]
+}
