@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -147,10 +148,21 @@ def save_done(done: dict) -> None:
     DONE.write_text(json.dumps(done, indent=1, ensure_ascii=False) + "\n")
 
 
+def gh_bin() -> str:
+    """`gh` finden: PATH zuerst, sonst ~/.local/bin (liegt in dieser Umgebung
+    ausserhalb des PATH mancher Shells). Ist auch dort nichts, bleibt es bei
+    "gh" und der Aufruf scheitert unten mit Klartext statt einer erfundenen Liste."""
+    found = shutil.which("gh")
+    if found:
+        return found
+    candidate = Path.home() / ".local" / "bin" / "gh"
+    return str(candidate) if candidate.exists() else "gh"
+
+
 def fetch_open_issues() -> list[tuple[int, str]]:
     """Offene GitHub-Issues zur Laufzeit holen. Scheitert `gh`, klar abbrechen,
     statt eine Liste zu erfinden."""
-    cmd = ["gh", "issue", "list", "--repo", "harrytyp/comiupscale",
+    cmd = [gh_bin(), "issue", "list", "--repo", "harrytyp/comiupscale",
            "--state", "open", "--limit", "100", "--json", "number,title"]
     try:
         out = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True, timeout=120)
@@ -201,7 +213,7 @@ def build_queue(done: dict | None = None) -> list[int]:
 
 def issue(n: int) -> tuple[str, str]:
     out = subprocess.run(
-        ["gh", "issue", "view", str(n), "--json", "title,body"],
+        [gh_bin(), "issue", "view", str(n), "--json", "title,body"],
         cwd=REPO, capture_output=True, text=True, timeout=120,
     )
     if out.returncode != 0:
@@ -211,7 +223,7 @@ def issue(n: int) -> tuple[str, str]:
 
 
 def gh(args: list[str]) -> subprocess.CompletedProcess:
-    return subprocess.run(["gh", *args], cwd=REPO, capture_output=True, text=True, timeout=120)
+    return subprocess.run([gh_bin(), *args], cwd=REPO, capture_output=True, text=True, timeout=120)
 
 
 def other_opencode_active() -> list[str]:
