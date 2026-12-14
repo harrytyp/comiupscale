@@ -123,3 +123,93 @@ Hash `fb2e9864f6c6`) unterschiedliche Hennen-Inhalte zeigen
 (HD_FIXED_DELTA / Zeit-Takt, `gfx.cpp:6208`-`:6221`) doch innerhalb
 1,2x bleibt. Kein zweiter Umbau in diesem Auftrag; Sicht-HTML ist
 Teil des Bestanden-Pfades und faellt hier weg.
+
+## 7. Nachtrag: Zeit-Takt-Messung, Determinismus nicht erreicht, #41 entschieden
+
+Dieser Nachtrag erledigt die in Abschnitt 6 offene Frage. Es wurde genau
+eine neue Messvariante gefahren (keine dritte), danach kein Code committet.
+
+**Variante (nur vorhandene Variablen, kein neuer `getenv`-Schalter):**
+`HD_CAPTURE_TIME=1 HD_CAPTURE_MS=15 HD_FIXED_DELTA=5`, bei `an`/`anfix`
+zusaetzlich `HD_LAYER_MODEL=1`, Szenario unveraendert
+(`run_melder41.sh`: Save `comi.s14`, `room 9` nach F=60, `room 14` nach
+F=90, Ende F=200). `HD_CAPTURE_TIME` waehlt den Zeit-Zweig
+(`gfx.cpp:6240`, `t = _hdGameMs - _hdCaptureArmTime` in `gfx.cpp:6246`,
+Abschnitt `k = t / hdCapMs` in `gfx.cpp:6257`; Variablen
+`gfx.cpp:331`-`:339`); Anker ist der erste Raum-14-Eintritt
+(`room.cpp:382`-`:384`). `HD_FIXED_DELTA=5` setzt den Zeitschritt fest
+(`scumm.cpp:3230`-`:3234`, `_hdGameMs += delta` in `scumm.cpp:3460`)
+und haelt die alte Kadenz von 15 ms je 3 Frames. Laeufe:
+`_measure_archive/huhn41/zeit_aus`, `zeit_an`, `zeit_anfix` (je 62
+h- und 46 r-Dateien). Messung wie in Abschnitt 2 fest, aber mit der
+Boxliste des `zeit_aus`-Laufs (`measure_huhn41.py:95`,`:104`,
+`--hd-state _measure_archive/huhn41/zeit_aus/hd_state.log`), Labels
+`zeit_aus_fest`/`zeit_an_fest`/`zeit_anfix_fest`
+(`reports/konform/issue41/huhn41/huhn41_zeit_*_fest.csv`,
+`messung_zeit_*_fest.txt`). `frames.txt` ist in allen drei Laeufen
+identisch (md5 `3f8b22e5ef6806a2a196e14d958941eb`, wie im Vorlauf:
+Frame 15+3k, `t`=15k, `arm=14`).
+
+**Kriterium 1 verletzt – `henR` ist auch im Zeit-Takt nicht eine Zahl**
+(36 messbare Frames; Summen der Vorlauf-Basis in Klammern, andere
+Boxliste, daher nur innerhalb einer Basis vergleichbar):
+
+| Lauf (Zeit-Takt, feste Boxen) | henHD | henR | corr Mittel/Min |
+|---|---|---|---|
+| `zeit_aus` | 718935 | **144134** (40319) | 0.9472 / 0.9393 |
+| `zeit_an` | 1268 | **70944** (39076) | 0.9753 / 0.9750 |
+| `zeit_anfix` | 415449 | **144465** (50767) | 0.9675 / 0.9659 |
+
+`an` weicht um den Faktor ~2 von `aus`/`anfix` ab, obwohl `frames.txt`
+identisch ist. Belegt an den eigenen DRAW-Zeilen bei Frame 105
+(`hd_state.log` je Lauf): `zeit_aus` 9 Hennen (u. a. `a30/c0069/cel3`
+bei `hd=(712,428)` sort=186, `a20/c0067/cel0` bei `hd=(548,432)`
+sort=108), `zeit_an` nur 6 (keine Zeichnung an diesen beiden
+Positionen), `zeit_anfix` 8 (`a29/c0069/cel3` an derselben
+sort=186-Position wie `aus`, `a20/c0067/cel3` bei `hd=(464,188)`).
+Kein Kostuem 0070 bei Frame 105 in einem der drei Zeit-Laeufe
+(Vorlauf `melder_aus`: `a21/c0070/cel7` `hd=(936,496)`). Auch der
+zweite Raum-14-Eintritt schwankt: `ROOM CHANGE` F=92 bei `aus`,
+F=91 bei `an`/`anfix` (FIFO-Steuerung in `run_melder41.sh` per
+Polling auf `F=`, JEV `room` in `scumm.cpp:3556`-`:3564`), der
+Aufnahmeanker bleibt aber der erste Eintritt (`arm=14`). Als
+Zufallsquelle kommt die zeitbasiert geseedete Skript-Zufallszahl in
+Frage (`scummvm/fork/common/random.cpp:42`-`:53`,
+`generateNewSeed` aus Systemzeit + Millisekunden, solange kein
+`random_seed` in der Config steht; Aufruf u. a.
+`script_v6.cpp:1728`-`:1770`) – ob die Hennen-Zuordnung daraus kommt,
+ist hier nicht dekompiliert bewiesen; belegt ist die
+Laufabhaengigkeit der DRAW-Zeilen bei identischem `frames.txt`/`t`.
+Keine weitere Variante (kein `random_seed`-Config-Versuch, keine
+dritte Aufnahmeart) gefahren. `r` kommt weiterhin aus der
+8-Bit-`vs`-Flaeche ab `sdX` (`gfx.cpp:6310`-`:6314`).
+
+**Die vier Zahlen fuer `anfix` auf dieser Zeit-Basis** (36 messbare
+Frames, feste Boxen aus `zeit_aus`):
+
+| Kriterium | Gefordert | `zeit_anfix` gemessen | Urteil |
+|---|---|---|---|
+| (a) `0070_hd` Shot 30 | >= 400 (von 609) | **0** (kein 0070 in der `zeit_aus`-Boxliste bei Frame 105; die 609 stammten aus `melder_aus` `a21/c0070`) | nicht bestanden / auf dieser Basis nicht vorhanden |
+| (b) Summe Huhn-HD <= 1,2 x Summe Huhn-8-Bit | <= 1,2 | **415449 / 144465 = 2,8758** (Vorlauf fest: 77197 / 50767 = 1,5206) | nicht bestanden |
+| (c) `corr_hd_r` Mittel / Minimum | >= 0,9700 / kein Frame < 0,9600 | **0,9675 / 0,9659**, 0 Frames < 0,9600 | Mittel nicht bestanden |
+| (d) einfarbiger/leerer h-Dump | keiner | **0** von 62 (kein `mean<1`, kein `std=0`; kleinstes Mittel 40,206) | bestanden |
+
+**Entscheidung, ein Satz zum Schliessen von #41:** #41 wird geschlossen:
+Der Zeit-Takt macht `henR` nicht deterministisch (144134 / 70944 /
+144465 bei identischem `frames.txt`), und `anfix` bleibt mit 2,8758x
+(Vorlauf fest-boxig 1,5206x) statt <= 1,2x, `corr` 0,9675/0,9659,
+`0070` Shot 30 auf Zeit-Basis 0 und 0 leeren h-Dumps – kein Code,
+der Patch bleibt Archiv.
+
+**Code/Waechter:** Der Kandidat wurde fuer `zeit_anfix` genau einmal
+unveraendert aus `_measure_archive/huhn41/kandidat-a0.patch`
+angewendet (hinter `HD_LAYER_MODEL`, `gfx.cpp:220` Bit 52), danach
+mit `git checkout` zurueckgenommen; `git diff` auf `gfx.cpp` ist
+leer, die Binary wurde auf HEAD zurueckgebaut. `grep -o getenv
+scummvm/fork/engines/scumm/gfx.cpp | wc -l` = **21** vor und nach.
+`python3 /opt/data/projects/comi-hd/harness/regress.py
+/opt/data/projects/comi-hd/harness/baseline.json`: `Faelle: 33
+Baseline, 38 jetzt, 5 neu` / `keine Regression`, Exit 0.
+`abdeckung.py`: 790 fehlend bei 982 `hd/objects`, unveraendert.
+Sicht-HTML faellt im Nicht-bestanden-Pfad weg (Abschnitt 6); der
+Score bewegt sich nur um #41, `hd_objekte`/`luecken` bleiben.

@@ -1,12 +1,15 @@
-# #41 Huhn Alpha-0: Messbasis offen, Kandidat zurueckgenommen
-- Frage: Warum wandert `henR` auch mit fester Boxliste 40319/39076/50767?
-  (`reports/konform/BEFUND_41huhn.md` Abschnitt 2)
-- Boxen fest: `measure_huhn41.py:95,:104` mit `--hd-state melder_aus/hd_state.log`
-  fuer alle drei Laeufe; `frames.txt` identisch (Shot 30 = Frame 105).
-- r-Bilder weichen trotzdem ab (Shot 30, 0070-Box r: 609/608/779);
-  `r` aus 8-Bit-`vs` ab `sdX`: `gfx.cpp:6326`-`:6330`.
-- Flaeche anfix fest: 77197 HD / 50767 r = 1,5206 > 1,2 (`gfx.cpp:5126`-`:5141`
-  Kandidatenstand, Patch `_measure_archive/huhn41/kandidat-a0.patch`).
-- Zum Entscheiden noetig: deterministische Folge (Zeit-Takt/FIXED_DELTA,
-  `gfx.cpp:6208`-`:6221`) mit gleichem `henR` in drei Laeufen, dann Patch neu messen.
-- Bis dahin kein Code committet, kein zweiter Ansatz in diesem Auftrag.
+# #41 Huhn Alpha-0: entschieden, kein Code committet
+- Zeit-Takt `HD_CAPTURE_TIME=1 HD_CAPTURE_MS=15 HD_FIXED_DELTA=5`
+  (aus/an/anfix, `gfx.cpp:6240`, `gfx.cpp:331`-`:339`): `frames.txt`
+  identisch je Lauf (md5 `3f8b22e5ef6806a2a196e14d958941eb`).
+- `henR` fest (Boxen `zeit_aus`): 144134 / 70944 / 144465, also nicht
+  eine Zahl; eigene DRAW-Zeilen F105 je Lauf verschieden (Akteur/
+  Kostuem/Cel), kein 0070 bei F105 in den Zeit-Laeufen, zweiter
+  Raum-14-Eintritt F92 (`aus`) gegen F91 (`an`/`anfix`).
+- `anfix` Zeit-Basis: 0070 Shot 30 = 0, HD/R 415449/144465 = 2,8758,
+  corr 0,9675/0,9659, 0/62 leere h-Dumps. Vorlauf fest: 1,5206x.
+- Kein Code (`git diff` leer), `getenv` 21, `regress.py` Exit 0,
+  Abdeckung 790/982; Patch bleibt
+  `_measure_archive/huhn41/kandidat-a0.patch`.
+- #41 mit diesen Zahlen geschlossen (`BEFUND_41huhn.md` Abschnitt 7);
+  keine weitere Messvariante in diesem Auftrag.
