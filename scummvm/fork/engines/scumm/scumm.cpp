@@ -3129,6 +3129,11 @@ namespace {
 	char jevFifoBuf[512];
 	size_t jevFifoLen = 0;
 	bool jevPendingDump = false;
+	// Raumsprung aus der FIFO: nur vermerkt, ausgefuehrt wird er in
+	// scummLoop vor der Akteurszeichnung (nach den Skripten), sobald
+	// die vermerkte gerade _hdFrameCount-Stufe erreicht ist.
+	int jevPendingRoom = 0;
+	int jevPendingRoomFrame = -1;
 	// gotoact: walk to a point first, run the sentence once the ego is there (or after a
 	// timeout). A verb only does something when the actor stands close to the object.
 	int jevGotoX = 0, jevGotoY = 0, jevGotoVerb = 0, jevGotoObj = 0, jevGotoTicks = 0;
@@ -3557,11 +3562,20 @@ void ScummEngine::scummLoop(int delta) {
 						jp += 5;
 						const int ziel = jevInt(jp);
 						if (ziel > 0) {
-							_actors[VAR(VAR_EGO)]->_room = ziel;
-							_sound->stopAllSounds();
-							startScene(ziel, nullptr, 0);
-							_fullRedraw = true;
-							warning("JEV HARNESS: ROOM %d", ziel);
+							// Nicht sofort springen: Die Ausfuehrung laeuft vor
+							// scummLoop_handleDrawing() unten, nach den
+							// Skripten dieses Durchlaufs, und zwar erst an
+							// der naechsten geraden _hdFrameCount-Stufe.
+							// Das sendende Skript pollt F= im Log (Flush am
+							// Frameende), das Kommando wird daher im
+							// Durchlauf N+1 oder N+2 gelesen; sofortige
+							// Ausfuehrung liesse die RNG-Position des
+							// Eintrittsskripts davon abhaengen, ob es vor
+							// oder nach dem Skript-111-Zug des
+							// Grenzdurchlaufs gelesen wurde (BEFUND_DET3).
+							jevPendingRoom = ziel;
+							jevPendingRoomFrame = (_hdFrameCount & 1) ? _hdFrameCount + 1 : _hdFrameCount;
+							warning("JEV HARNESS: ROOM %d queued for frame %d", ziel, jevPendingRoomFrame);
 						}
 					} else if (jevPrefix(jp, "rclick")) {
 						jp += 6;
@@ -4152,6 +4166,63 @@ load_game:
 		updateObjectStates();
 		if (_game.version > 3)
 			displayDialog();
+
+		// JEV-Raumsprung hier ausfuehren: nach den Skripten dieses
+		// Durchlaufs, aber vor Zeichenwarteschlange, Akteurszeichnung
+		// und Render. FIFO noch einmal lesen, damit auch Kommandos
+		// ankommen, die nach dem fruehen Lesen oben aber vor diesem
+		// Punkt eintrafen; sie werden im selben Durchlauf wirksam
+		// statt einen Durchlauf spaeter (BEFUND_DET3). Zeilen, die
+		// kein "room" sind, bleiben fuer das fruehe Lesen im
+		// naechsten Durchlauf im Puffer.
+		if (jevFifoFd >= 0) {
+			const ssize_t jn2 = read(jevFifoFd, jevFifoBuf + jevFifoLen, sizeof(jevFifoBuf) - jevFifoLen - 1);
+			if (jn2 > 0) {
+				jevFifoLen += (size_t)jn2;
+				jevFifoBuf[jevFifoLen] = 0;
+				char jkeep2[512];
+				size_t jkeepLen2 = 0;
+				char *jstart2 = jevFifoBuf;
+				char *jnl2;
+				while ((jnl2 = strchr(jstart2, '\n')) != nullptr) {
+					*jnl2 = 0;
+					if (jevPrefix(jstart2, "room")) {
+						const char *jp2 = jstart2 + 5;
+						const int ziel2 = jevInt(jp2);
+						if (ziel2 > 0) {
+							jevPendingRoom = ziel2;
+							jevPendingRoomFrame = (_hdFrameCount & 1) ? _hdFrameCount + 1 : _hdFrameCount;
+						}
+					} else {
+						const size_t jl2 = strlen(jstart2);
+						if (jkeepLen2 + jl2 + 1 < sizeof(jkeep2)) {
+							memcpy(jkeep2 + jkeepLen2, jstart2, jl2);
+							jkeepLen2 += jl2;
+							jkeep2[jkeepLen2++] = '\n';
+						}
+					}
+					jstart2 = jnl2 + 1;
+				}
+				const size_t jt2 = strlen(jstart2);
+				if (jkeepLen2 + jt2 + 1 < sizeof(jkeep2)) {
+					memcpy(jkeep2 + jkeepLen2, jstart2, jt2);
+					jkeepLen2 += jt2;
+				}
+				memcpy(jevFifoBuf, jkeep2, jkeepLen2);
+				jevFifoLen = jkeepLen2;
+				jevFifoBuf[jevFifoLen] = 0;
+			}
+		}
+		if (jevPendingRoom > 0 && _hdFrameCount >= jevPendingRoomFrame) {
+			const int ziel = jevPendingRoom;
+			jevPendingRoom = 0;
+			jevPendingRoomFrame = -1;
+			_actors[VAR(VAR_EGO)]->_room = ziel;
+			_sound->stopAllSounds();
+			startScene(ziel, nullptr, 0);
+			_fullRedraw = true;
+			warning("JEV HARNESS: ROOM %d", ziel);
+		}
 
 		scummLoop_handleDrawing();
 
