@@ -1,0 +1,62 @@
+{
+ "issue": "wasser28",
+ "title": "COMI #28 Wasser Raum 40/41, Fix aktiv (HD_DEBUG=0) + Gegenprobe Bit20",
+ "room": 40,
+ "stand": "2026-12-14, Lane c5f38a87, Binary fork/build-x11",
+ "findings": [
+  "Raum 40 heute (Fix aktiv): measure_refresh bgareas=63 strip=3 refresh=3, refresh_bg_ohne_strip=0, changed_ohne_strip_summe=0 px (alte Reihe vorher: 1941854 px).",
+  "Raum 41 heute (Fix aktiv): bgareas=284 strip=17 refresh=17, refresh_bg_ohne_strip=0, changed_ohne_strip_summe=0 px (alte Reihe: 3499197 -> 0).",
+  "Gegenprobe Raum 40 mit HD_DEBUG=1048576 (Bit20 HD_REFRESH_ALWAYS, altes Verhalten): bgareas=458 strip=60 refresh=458, refresh_bg_ohne_strip=398, changed_ohne_strip_summe=6608242 px (>200 Schwelle = Messung empfindlich, alte Fehlerform in einem Lauf sichtbar).",
+  "Sicht: Raum-40-Paar h00070/r00070 Korrelation 0.975; h70->h71 heute nur kleine Aenderung, in der Gegenprobe dagegen gross (Zahlen je Lauf in messung_wasser28.txt). Zwei native r-Frames je Raum (r00070/r00071) unten zum Vergleich. Gegenprobe-Paar ist ein HD-Ausschnitt (r 296 px breit, Versatz 0 = beste Korrelation), wie in sicht.sh zugeschnitten.",
+  "Fix: gfx.cpp:1562-1566 - hdRefreshCleanBackground nur bei bgRedrawn oder refreshAlways (Bit20); ohne Streifenzeichnung bleibt die Vorlage unveraendert und wird nur verschoben."
+ ],
+ "questions": [
+  {
+   "text": "Wasser in Raum 40/41 heute ohne die 8-Bit-Flacker-Flecken (0 px), Gegenprobe Bit20 zeigt 6608242 px - #28 damit schliessen?",
+   "options": [
+    "a) Ja: Gespraechsstand/Issue-Kommentar steht, #28 geschlossen (23 -> 22 offene Issues).",
+    "b) Nein: Im Bild unten ist noch Wasserflackern sichtbar - Zahl nennen, Issue bleibt offen."
+   ]
+  }
+ ],
+ "paare": [
+  {
+   "caption": "Raum 41 heute, Fix aktiv (HD_DEBUG=0), h00070/r00070",
+   "8bit": "raum41_8bit.png",
+   "hd": "raum41_hd.png",
+   "diff": "raum41_diff.png"
+  },
+  {
+   "caption": "Gegenprobe Raum 40, Bit20 an (HD_DEBUG=1048576 = altes Verhalten), h00070/r00070 HD-Ausschnitt - Kontrast",
+   "8bit": "gegenprobe40_8bit.png",
+   "hd": "gegenprobe40_hd.png",
+   "diff": "gegenprobe40_diff.png"
+  }
+ ],
+ "bilder": [
+  {
+   "datei": "raum40_r00070_nativ.png",
+   "caption": "Raum 40 heute: 8-Bit-Referenz r00070 (nativ 640x480)"
+  },
+  {
+   "datei": "raum40_r00071_nativ.png",
+   "caption": "Raum 40 heute: 8-Bit-Referenz r00071 (naechster Dump, gleicher Stand)"
+  },
+  {
+   "datei": "raum40_h00071.png",
+   "caption": "Raum 40 heute, Fix aktiv: HD h00071 (Folgeframe zu h00070 oben)"
+  },
+  {
+   "datei": "raum41_r00070_nativ.png",
+   "caption": "Raum 41 heute: 8-Bit-Referenz r00070 (nativ)"
+  },
+  {
+   "datei": "raum41_r00071_nativ.png",
+   "caption": "Raum 41 heute: 8-Bit-Referenz r00071 (naechster Dump, gleicher Stand)"
+  },
+  {
+   "datei": "gegenprobe40_h00071.png",
+   "caption": "Gegenprobe Raum 40 Bit20: HD h00071 (Folgeframe - Flackern gegen h00070 im Kontrastpaar)"
+  }
+ ]
+}
