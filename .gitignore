@@ -141,3 +141,18 @@ game/
 # Build keine lauffaehige Windows-Bibliothek (Issue #32)
 !release/windows/SDL2.dll
 !release/windows/zlib1.dll
+
+# Lane-Saeuberung 2026-12-14: Rohdumps/Messordner aus dem Index-Sichtbaum halten
+# (Dateien bleiben liegen, Belegpfade alter Berichte bleiben gueltig)
+*.ppm
+reports/**/dumps/
+_measure_archive/
+reports/**/dumps*/
+reports/**/seq/
+reports/**/run*
+reports/**/probe*
+reports/**/shot*
+reports/**/before*/
+reports/**/after*/
+reports/**/experiments/
+reports/**/preview*
