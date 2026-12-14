@@ -1,0 +1,42 @@
+{
+  "mode": "probe",
+  "return": true,
+  "wall_seconds": 4.62,
+  "selected": {
+    "objects": [],
+    "objects_layers": [],
+    "costumes": [
+      "LFLF_0001_AKOS_0001_aframe_0.png",
+      "LFLF_0001_AKOS_0001_aframe_1.png",
+      "LFLF_0001_AKOS_0001_aframe_2.png"
+    ]
+  },
+  "calls": [
+    {
+      "src": "/opt/data/worktrees/comi-b/cache/scratch/bleed43raum/probe/assets/extracted/COMI/costumes",
+      "dst": "/opt/data/worktrees/comi-b/cache/scratch/bleed43raum/probe/assets/upscaled/costumes_bleed",
+      "stats": {
+        "files": 3,
+        "written": 3,
+        "skipped": 0,
+        "alpha_diff": 0,
+        "filled": 7307,
+        "seconds": 4.589897155761719,
+        "backend": "local",
+        "model_path": "/opt/data/local/comi-hd-repo/models/RealESRGAN_x4plus_anime_6B.pth"
+      },
+      "wall_seconds": 4.59
+    }
+  ],
+  "outputs": {
+    "objects_bleed": [],
+    "objects_layers_bleed": [],
+    "costumes_bleed": [
+      "LFLF_0001_AKOS_0001_aframe_0.png",
+      "LFLF_0001_AKOS_0001_aframe_1.png",
+      "LFLF_0001_AKOS_0001_aframe_2.png"
+    ]
+  },
+  "model": "/opt/data/local/comi-hd-repo/models/RealESRGAN_x4plus_anime_6B.pth",
+  "cfg_edge": "bleed"
+}

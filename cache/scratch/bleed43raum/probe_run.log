@@ -1,0 +1,58 @@
+source: /opt/data/projects/comi-hd/work/extract-fix/costumes/LFLF_0001_AKOS_0001_aframe_0.png -> /opt/data/worktrees/comi-b/cache/scratch/bleed43raum/probe/assets/extracted/COMI/costumes/LFLF_0001_AKOS_0001_aframe_0.png
+source: /opt/data/projects/comi-hd/work/extract-fix/costumes/LFLF_0001_AKOS_0001_aframe_1.png -> /opt/data/worktrees/comi-b/cache/scratch/bleed43raum/probe/assets/extracted/COMI/costumes/LFLF_0001_AKOS_0001_aframe_1.png
+source: /opt/data/projects/comi-hd/work/extract-fix/costumes/LFLF_0001_AKOS_0001_aframe_2.png -> /opt/data/worktrees/comi-b/cache/scratch/bleed43raum/probe/assets/extracted/COMI/costumes/LFLF_0001_AKOS_0001_aframe_2.png
+selected: {"objects": [], "objects_layers": [], "costumes": ["LFLF_0001_AKOS_0001_aframe_0.png", "LFLF_0001_AKOS_0001_aframe_1.png", "LFLF_0001_AKOS_0001_aframe_2.png"]}
+model: /opt/data/local/comi-hd-repo/models/RealESRGAN_x4plus_anime_6B.pth exists: True
+  ! Alpha bleed skipped for objects - missing 1x source or 4x alpha reference
+  ! Alpha bleed skipped for objects_layers - missing 1x source or 4x alpha 
+reference
+TASK:   Bleed + upscale (costumes)... total= 100
+Loading RealESRGAN RealESRGAN_x4plus_anime_6B from /opt/data/local/comi-hd-repo/models/RealESRGAN_x4plus_anime_6B.pthLoading RealESRGAN RealESRGAN_x4plus_anime_6B from /opt/data/local/comi-hd-repo/models/RealESRGAN_x4plus_anime_6B.pth
+
+Model loaded! 4.5M params on cpu
+Model loaded! 4.5M params on cpu
+CALL: {"src": "/opt/data/worktrees/comi-b/cache/scratch/bleed43raum/probe/assets/extracted/COMI/costumes", "dst": "/opt/data/worktrees/comi-b/cache/scratch/bleed43raum/probe/assets/upscaled/costumes_bleed", "stats": {"files": 3, "written": 3, "skipped": 0, "alpha_diff": 0, "filled": 7307, "seconds": 4.589897155761719, "backend": "local", "model_path": "/opt/data/local/comi-hd-repo/models/RealESRGAN_x4plus_anime_6B.pth"}, "wall_seconds": 4.59}
+  ✓ costumes: 3 written, 0 skipped, 0 alpha pixels differ
+{
+  "mode": "probe",
+  "return": true,
+  "wall_seconds": 4.62,
+  "selected": {
+    "objects": [],
+    "objects_layers": [],
+    "costumes": [
+      "LFLF_0001_AKOS_0001_aframe_0.png",
+      "LFLF_0001_AKOS_0001_aframe_1.png",
+      "LFLF_0001_AKOS_0001_aframe_2.png"
+    ]
+  },
+  "calls": [
+    {
+      "src": "/opt/data/worktrees/comi-b/cache/scratch/bleed43raum/probe/assets/extracted/COMI/costumes",
+      "dst": "/opt/data/worktrees/comi-b/cache/scratch/bleed43raum/probe/assets/upscaled/costumes_bleed",
+      "stats": {
+        "files": 3,
+        "written": 3,
+        "skipped": 0,
+        "alpha_diff": 0,
+        "filled": 7307,
+        "seconds": 4.589897155761719,
+        "backend": "local",
+        "model_path": "/opt/data/local/comi-hd-repo/models/RealESRGAN_x4plus_anime_6B.pth"
+      },
+      "wall_seconds": 4.59
+    }
+  ],
+  "outputs": {
+    "objects_bleed": [],
+    "objects_layers_bleed": [],
+    "costumes_bleed": [
+      "LFLF_0001_AKOS_0001_aframe_0.png",
+      "LFLF_0001_AKOS_0001_aframe_1.png",
+      "LFLF_0001_AKOS_0001_aframe_2.png"
+    ]
+  },
+  "model": "/opt/data/local/comi-hd-repo/models/RealESRGAN_x4plus_anime_6B.pth",
+  "cfg_edge": "bleed"
+}
+DONE_PROBE

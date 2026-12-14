@@ -1,0 +1,70 @@
+{
+  "mode": "raum",
+  "return": true,
+  "wall_seconds": 23.43,
+  "selected": {
+    "objects": [
+      "0009_cannon-door-keyhole_0000.png",
+      "0009_cannon-treasure-door_0000.png",
+      "0009_hook-object_0000.png",
+      "0009_ramrod-object_0000.png"
+    ],
+    "objects_layers": [
+      "0009_cannon-door-keyhole_0000.png",
+      "0009_cannon-treasure-door_0000.png",
+      "0009_hook-object_0000.png",
+      "0009_ramrod-object_0000.png"
+    ],
+    "costumes": [],
+    "costumes_note": "LFLF_0009_AKOS_0025/0026/0028 in extract-fix/costumes: 0 Dateien"
+  },
+  "calls": [
+    {
+      "src": "/opt/data/worktrees/comi-b/cache/scratch/bleed43raum/raum/assets/extracted/COMI/IMAGES/objects",
+      "dst": "/opt/data/worktrees/comi-b/cache/scratch/bleed43raum/raum/assets/upscaled/objects_bleed",
+      "stats": {
+        "files": 4,
+        "written": 4,
+        "skipped": 0,
+        "alpha_diff": 948,
+        "filled": 7630,
+        "seconds": 12.186243534088135,
+        "backend": "local",
+        "model_path": "/opt/data/local/comi-hd-repo/models/RealESRGAN_x4plus_anime_6B.pth"
+      },
+      "wall_seconds": 12.19
+    },
+    {
+      "src": "/opt/data/worktrees/comi-b/cache/scratch/bleed43raum/raum/assets/extracted/COMI/IMAGES/objects_layers",
+      "dst": "/opt/data/worktrees/comi-b/cache/scratch/bleed43raum/raum/assets/upscaled/objects_layers_bleed",
+      "stats": {
+        "files": 4,
+        "written": 4,
+        "skipped": 0,
+        "alpha_diff": 856,
+        "filled": 1196298,
+        "seconds": 11.201086282730103,
+        "backend": "local",
+        "model_path": "/opt/data/local/comi-hd-repo/models/RealESRGAN_x4plus_anime_6B.pth"
+      },
+      "wall_seconds": 11.2
+    }
+  ],
+  "outputs": {
+    "objects_bleed": [
+      "0009_cannon-door-keyhole_0000.png",
+      "0009_cannon-treasure-door_0000.png",
+      "0009_hook-object_0000.png",
+      "0009_ramrod-object_0000.png"
+    ],
+    "objects_layers_bleed": [
+      "0009_cannon-door-keyhole_0000.png",
+      "0009_cannon-treasure-door_0000.png",
+      "0009_hook-object_0000.png",
+      "0009_ramrod-object_0000.png"
+    ],
+    "costumes_bleed": []
+  },
+  "model": "/opt/data/local/comi-hd-repo/models/RealESRGAN_x4plus_anime_6B.pth",
+  "cfg_edge": "bleed"
+}
