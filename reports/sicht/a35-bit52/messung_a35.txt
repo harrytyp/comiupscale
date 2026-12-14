@@ -1,0 +1,35 @@
+CURSOR_HD gmove-Treffer aus=90 an=101
+aus erste: F=39 CURSOR_HD obj=105 mpos=(320,100) hotspot=(34,25) imgPos=(286,75) hdPos=(1144,300) sz=(320x224) src=(0,0) dst=(1144,300)
+aus letzte: F=128 CURSOR_HD obj=105 mpos=(320,100) hotspot=(34,25) imgPos=(286,75) hdPos=(1144,300) sz=(320x224) src=(0,0) dst=(1144,300)
+an  erste: F=39 CURSOR_HD obj=105 mpos=(320,100) hotspot=(34,25) imgPos=(286,75) hdPos=(1144,300) sz=(320x224) src=(0,0) dst=(1144,300)
+an  letzte: F=139 CURSOR_HD obj=105 mpos=(320,100) hotspot=(34,25) imgPos=(286,75) hdPos=(1144,300) sz=(320x224) src=(0,0) dst=(1144,300)
+Messbox (Hand+32px) x1220..1347 y332..471 px=17920
+Assetbox gesamt x1144..1463 y300..523
+Dump-Indizes gesamt=22 nach_gmove_beidseitig=19
+h00003 rAB_exakt=29 AB75_box=2780 AB75_asset=2780 AB75_global=32503 mittel_aus=40.83 mittel_an=40.62
+h00004 rAB_exakt=0 AB75_box=0 AB75_asset=0 AB75_global=20703 mittel_aus=40.82 mittel_an=40.62
+h00005 rAB_exakt=0 AB75_box=0 AB75_asset=0 AB75_global=20703 mittel_aus=40.82 mittel_an=40.62
+h00006 rAB_exakt=0 AB75_box=0 AB75_asset=0 AB75_global=20712 mittel_aus=40.81 mittel_an=40.62
+h00007 rAB_exakt=0 AB75_box=0 AB75_asset=0 AB75_global=20947 mittel_aus=40.86 mittel_an=40.65
+h00008 rAB_exakt=0 AB75_box=0 AB75_asset=0 AB75_global=20947 mittel_aus=40.86 mittel_an=40.65
+h00009 rAB_exakt=0 AB75_box=0 AB75_asset=0 AB75_global=20947 mittel_aus=40.86 mittel_an=40.65
+h00010 rAB_exakt=0 AB75_box=0 AB75_asset=0 AB75_global=20703 mittel_aus=40.82 mittel_an=40.62
+h00011 rAB_exakt=0 AB75_box=0 AB75_asset=0 AB75_global=20712 mittel_aus=40.81 mittel_an=40.62
+h00012 rAB_exakt=0 AB75_box=0 AB75_asset=0 AB75_global=20703 mittel_aus=40.82 mittel_an=40.62
+h00013 rAB_exakt=0 AB75_box=0 AB75_asset=0 AB75_global=20712 mittel_aus=40.81 mittel_an=40.62
+h00014 rAB_exakt=17 AB75_box=0 AB75_asset=0 AB75_global=21193 mittel_aus=40.85 mittel_an=40.65
+h00015 rAB_exakt=0 AB75_box=0 AB75_asset=0 AB75_global=20947 mittel_aus=40.86 mittel_an=40.65
+h00016 rAB_exakt=0 AB75_box=0 AB75_asset=0 AB75_global=20947 mittel_aus=40.86 mittel_an=40.65
+h00017 rAB_exakt=0 AB75_box=0 AB75_asset=0 AB75_global=20712 mittel_aus=40.81 mittel_an=40.62
+h00018 rAB_exakt=447 AB75_box=0 AB75_asset=0 AB75_global=22433 mittel_aus=40.81 mittel_an=40.62
+h00019 rAB_exakt=29 AB75_box=0 AB75_asset=0 AB75_global=21038 mittel_aus=40.82 mittel_an=40.62
+h00020 rAB_exakt=0 AB75_box=0 AB75_asset=0 AB75_global=20947 mittel_aus=40.86 mittel_an=40.65
+h00021 rAB_exakt=0 AB75_box=0 AB75_asset=0 AB75_global=20947 mittel_aus=40.86 mittel_an=40.65
+
+Frames mit r identisch (exakt 0): 15 von 19
+AB75_box ueber gematchte Frames: min=0 max=0 erster=0
+PAAR h00004 aus: diff_share=0.162999 abweichung=801172 korr_grau_ersatz=0.932
+PAAR h00004 aus: asset_alpha255=2768 h_folgt_asset_bis25=1456 anteil=0.5260
+PAAR h00004 an: diff_share=0.149341 abweichung=734042 korr_grau_ersatz=0.933
+PAAR h00004 an: asset_alpha255=2768 h_folgt_asset_bis25=1456 anteil=0.5260
+WAHL Paar h00004/r00004: AB75_box=0 AB75_asset=0 AB75_global=20703
