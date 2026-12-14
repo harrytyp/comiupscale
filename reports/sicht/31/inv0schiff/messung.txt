@@ -1,0 +1,14 @@
+inv0schiff Raum41: basis=h060.ppm/r060.ppm (F60, cam320, gleicher Frame, harness/start_room_inv0.sh 41, Lane-Binary scummvm/fork/build-x11, invActive nur 0, 21 Frames Raum 41)
+bild h=1280x960 r=640x480 (h=2x Bildschirm), nicht schwarz: 99.97% Pixel >10
+korrelation=0.9749
+diff_rgb_summe_gt25_gesamt=11806 von 1228800 (0.961%), gt40=8411 (0.684%), mittel_rgb_summe=7.57
+issue_fenster_h_x1120-1280_y80-320: gt25=0 von 38400, max=16, mittel=6.40
+oben_rechts_h_x922-1279_y0-479: max=16, gt40=0 von 171840
+schiff_hd_fg_gt60: area=32251 box=(58,273)-(215,593) 158x321
+schiff_8bit_fg_gt60: area=7909 box_r=(29,137)-(107,296) 79x160 = h-box (58,274)-(215,593)
+schiff_flaechen_gt2000: HD=1 (groesste) gegen 8-Bit=1 an gleicher (2x-)Box -> 1/1
+fg_hd_gt2000_alle: area=32251 box=(58,273)-(215,593); area=3949 box=(40,796)-(125,913)
+fg_8bit_gt500r_alle (=gt2000h): area=7909 box_r=(29,137)-(107,296); area=972 box_r=(20,399)-(62,456)
+fg_oben_rechts: HD=0px, 8-Bit=0px (r-Ausschnitt x461..639,y0..239)
+diff_zusammenhaenge_gt40_min200: area=1815 box=(101,481)-(210,593); area=1054 box=(97,273)-(178,347); area=1039 box=(57,464)-(136,593); area=810 box=(194,94)-(225,131); area=734 box=(63,318)-(130,462)
+draw_objekt_im_log=0 (grep -c 'DRAW objekt' _measure_archive/inv0/raum41/hd_state.log), frames_raum41=21 (s044..s064_cam320), blast_dump=F60 obj=837 pos=(8,639) img=8 (1 Zeile)
