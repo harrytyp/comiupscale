@@ -5050,7 +5050,7 @@ int step2_fgPixels = 0;
 								// (Raum 44 mit HD_TINT_8BIT: 342 Magenta-Punkte, 96 Prozent
 								// davon in der Figur). Fremder Inhalt (andere Figur, Objekt
 								// ohne HD-Bild) bleibt weiterhin stehen.
-								const byte besitzer = (ringAn && sx8 >= 0 && sx8 < visW) ? actorRow8[sx8] : (byte)255;
+								const byte besitzer = (zeile8Ok && ringAn && sx8 >= 0 && sx8 < visW) ? actorRow8[sx8] : (byte)255;
 								if (besitzer == (byte)ai) {
 									step26_ring++;
 									foregroundBelow = false;
