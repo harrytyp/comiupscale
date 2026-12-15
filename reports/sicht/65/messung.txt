@@ -144,3 +144,48 @@ Zu den vier Issue-Symptomen (Prompt-Stufe #65g, HD-Bild; 8bit-Vergleich fehlt, s
 
 Offen: neues 8bit.png-Paarbild (Treiber-8bit praesentiert mit aa5af311-Binary keinen Prompt,
 s. 8a-8d). HD-Promptstufe ist mit den obigen Zahlen gemessen; 8bit-Seite des Paars fehlt.
+
+---
+#65h (2026-12-15, Lane comi-b, Branch fix/65acht auf origin/main f9600ff7):
+8-Bit-Seite des Sichtpaars nachgeliefert; HD-Erkennung prueft jetzt HD-Inhalt
+(nicht nur ein existierendes Verzeichnis), kein neuer getenv-Schalter.
+
+Code (nur scummvm/fork/engines/scumm/hd_asset_manager.cpp, HDAssetManager::setHDPath):
+  Vorher: jedes existierende hd/-Verzeichnis (auch leer, z.B. empty_hd) galt als
+    HD aktiv; ScummEngine::init setzte _hdScale=4, ohne Backgroundsurface blieb der
+    Composite-Gatter aus -> 8-Bit-Lauf mit leerem hd/ ergab 0 px / schwarz mit Garble.
+  Nachher: nach scanBackgrounds() wird bei _bgFiles.empty() der Pfad geleert und HD
+    bleibt aus; _hdScale bleibt 1, Systemgroesse 640x480. Mit echtem Pack (_bgFiles
+    nicht leer) ist der Pfad unveraendert.
+  grep -c getenv scummvm/fork/engines/scumm/gfx.cpp = 21 (unveraendert, kein neues -D).
+
+Vorher (Binary ohne Fix, Treiber 8bit mit empty_hd):
+  MENU/HELD/MOVE0-7 prompttext=0 panel=0, Bild fast schwarz mit Garble oben links.
+
+Nachher (Binary mit Fix, 8bit, hd -> empty_hd, Log ohne "HD mode ENABLED"/2560-Init):
+  Aufruf: env -u HD_GUI_OVER_HD python3 reports/sicht/65/run_rapid65.py 8bit
+    (Fenster nach Start per XResizeWindow auf 2560x1920 fuer den unveraenderten
+     Treiber-Koordinatenweg screen=spiel*4; Engine-Puffer bleibt 640x480, SDL nearest).
+  markers (run_rapid_8bit/markers.txt): MENU prompttext=0 panel=807072,
+    HELD prompttext=0 panel=804970, MOVE0 prompttext=17840 panel=570906,
+    PROMPT_FOUND move0 y=288, RESULT ok_y=288, RC=0.
+  Eigene Farbzaehlung reports/sicht/65/8bit.png (2560x1920):
+    Prompt (255,210,82) 17840 px, Bbox x832-1763 y828-1075
+    Menueflaeche (255,238,123) 570906 px, Bbox x84-1279 y728-1503
+    Blau (24,64,213) 43680 px, Bbox x416-763 y812-1219
+    Prompt-Innenflaeche x1850-2049/y780-819 einfarbig (156,113,41), 1 Farbe
+    Near-white x1900-2559/y700-1149 0 px; saett. Gruen x853-1707/y1440-1919 0 px
+    (Gruenmaske untere Haelfte 0 px); Nicht-Schwarz-Anteil 97,79 % (kein schwarzes/
+    vergarbtes Bild).
+
+Kontrolle HD (Binary mit Fix, echtes hd/, aktuelles main-Verhalten):
+  Aufruf: HD_LAYER_MODEL=1 env -u HD_GUI_OVER_HD python3 reports/sicht/65/run_rapid65.py hd
+    (#65g nutzte HD_GUI_OVER_HD=1 auf aa5af311; M3 auf main fuehrt dasselbe ueber Bit 52).
+  markers: MENU prompttext=2 panel=692628, MOVE0 prompttext=20008 panel=453268,
+    PROMPT_FOUND move0 y=288.
+  Eigene Farbzaehlung hd.png (Kontrolllauf, nicht als Paarbild uebernommen):
+    Prompt (255,210,82) 20008 px, Bbox x696-1764 y530-1076 (gleich #65g)
+    Menueflaeche 453268 px, Bbox x84-1279 y728-1503
+    Blau 39200 px, Bbox x416-763 y812-1219
+    (Menue/Blau-Wechsel gegen #65g stammt aus M3-Layer-Modell auf main, nicht aus #65h;
+     Pfad mit _bgFiles nicht leer nimmt den unveraenderten Weg.)
