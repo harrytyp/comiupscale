@@ -2274,6 +2274,160 @@ int ScummEngine::hdPackState(int objState) const {
 	return objState - 1;
 }
 
+// Issue #64: SMUSH-Videobilder sind nativ 640x480. Im HD-Betrieb wurden sie bisher
+// per Nachbarvervielfachung auf 2560x1920 gestreckt und blieben dadurch als
+// 8-Bit-Hochskalierung sichtbar. Diese Funktion skaliert sie im selben HD-Mass wie
+// den Hintergrund: Lanczos3 auf hdW x hdH, danach eine maessige Unscharf-Maske,
+// damit die Videokanten nicht in 4x4-Bloecken zerfallen. Kein neuer Schalter.
+static double hdLanczos3(double x) {
+	const double pi = 3.14159265358979323846;
+	double ax = x < 0 ? -x : x;
+	if (ax < 0.000001)
+		return 1.0;
+	if (ax >= 3.0)
+		return 0.0;
+	return (sin(pi * x) / (pi * x)) * (sin(pi * x / 3.0) / (pi * x / 3.0));
+}
+
+void hdScaleSmushFrame(const byte *src, int srcStride, int srcW, int srcH,
+                       const byte *pal, uint32 *dst, int hdW, int hdH) {
+	if (!src || !pal || !dst || srcW <= 0 || srcH <= 0 || hdW <= 0 || hdH <= 0)
+		return;
+	static uint32 *hbuf = nullptr;
+	static int hbufCap = 0;
+	static uint32 *blurH = nullptr;
+	static int blurCap = 0;
+	static int *colSums = nullptr;
+	static int colCap = 0;
+	const int hNeeded = hdW * srcH;
+	if (hbufCap < hNeeded) {
+		free(hbuf);
+		hbuf = (uint32 *)malloc((size_t)hNeeded * 4);
+		hbufCap = hbuf ? hNeeded : 0;
+	}
+	const int bNeeded = hdW * hdH;
+	if (blurCap < bNeeded) {
+		free(blurH);
+		blurH = (uint32 *)malloc((size_t)bNeeded * 4);
+		blurCap = blurH ? bNeeded : 0;
+	}
+	if (colCap < hdW * 3) {
+		free(colSums);
+		colSums = (int *)malloc((size_t)hdW * 3 * sizeof(int));
+		colCap = colSums ? hdW * 3 : 0;
+	}
+	if (!hbuf || !blurH || !colSums)
+		return;
+
+	// Waagerecht: indizierte Quelle ueber die Videopalette in RGB wandeln.
+	for (int y = 0; y < srcH; y++) {
+		const byte *row = src + (size_t)y * srcStride;
+		uint32 *out = hbuf + (size_t)y * hdW;
+		for (int x = 0; x < hdW; x++) {
+			const double sx = ((x + 0.5) * srcW / hdW) - 0.5;
+			const int x0 = (int)floor(sx);
+			double sum[3] = { 0.0, 0.0, 0.0 };
+			double wsum = 0.0;
+			for (int k = -2; k <= 3; k++) {
+				const double w = hdLanczos3(sx - (x0 + k));
+				if (w == 0.0)
+					continue;
+				const int xi = CLIP(x0 + k, 0, srcW - 1);
+				const byte p = row[xi];
+				sum[0] += w * pal[p * 3 + 0];
+				sum[1] += w * pal[p * 3 + 1];
+				sum[2] += w * pal[p * 3 + 2];
+				wsum += w;
+			}
+			const int r = wsum != 0.0 ? CLIP((int)(sum[0] / wsum + 0.5), 0, 255) : 0;
+			const int g = wsum != 0.0 ? CLIP((int)(sum[1] / wsum + 0.5), 0, 255) : 0;
+			const int b = wsum != 0.0 ? CLIP((int)(sum[2] / wsum + 0.5), 0, 255) : 0;
+			out[x] = (uint32)r | ((uint32)g << 8) | ((uint32)b << 16);
+		}
+	}
+	// Senkrecht: auf die HD-Hoehe des Hintergrunds.
+	for (int y = 0; y < hdH; y++) {
+		const double sy = ((y + 0.5) * srcH / hdH) - 0.5;
+		const int y0 = (int)floor(sy);
+		double w[6];
+		int yi[6];
+		double wsum = 0.0;
+		for (int k = -2; k <= 3; k++) {
+			w[k + 2] = hdLanczos3(sy - (y0 + k));
+			yi[k + 2] = CLIP(y0 + k, 0, srcH - 1);
+			wsum += w[k + 2];
+		}
+		uint32 *out = dst + (size_t)y * hdW;
+		for (int x = 0; x < hdW; x++) {
+			double sum[3] = { 0.0, 0.0, 0.0 };
+			for (int t = 0; t < 6; t++) {
+				if (w[t] == 0.0)
+					continue;
+				const uint32 p = hbuf[(size_t)yi[t] * hdW + x];
+				sum[0] += w[t] * (p & 0xFF);
+				sum[1] += w[t] * ((p >> 8) & 0xFF);
+				sum[2] += w[t] * ((p >> 16) & 0xFF);
+			}
+			const int r = wsum != 0.0 ? CLIP((int)(sum[0] / wsum + 0.5), 0, 255) : 0;
+			const int g = wsum != 0.0 ? CLIP((int)(sum[1] / wsum + 0.5), 0, 255) : 0;
+			const int b = wsum != 0.0 ? CLIP((int)(sum[2] / wsum + 0.5), 0, 255) : 0;
+			out[x] = (uint32)r | ((uint32)g << 8) | ((uint32)b << 16) | 0xFF000000u;
+		}
+	}
+	// Unscharf-Maske (Box 9x9, Staerke 1.5): erhaelt die Kanten der HD-Skalierung.
+	const int R = 4;
+	const int side = 2 * R + 1;
+	for (int y = 0; y < hdH; y++) {
+		const uint32 *in = dst + (size_t)y * hdW;
+		uint32 *out = blurH + (size_t)y * hdW;
+		int sr = 0, sg = 0, sb = 0;
+		for (int x = -R; x <= R; x++) {
+			const uint32 p = in[CLIP(x, 0, hdW - 1)];
+			sr += p & 0xFF; sg += (p >> 8) & 0xFF; sb += (p >> 16) & 0xFF;
+		}
+		for (int x = 0; x < hdW; x++) {
+			out[x] = (uint32)(sr / side) | ((uint32)(sg / side) << 8) | ((uint32)(sb / side) << 16);
+			const uint32 po = in[CLIP(x - R, 0, hdW - 1)];
+			const uint32 pi = in[CLIP(x + R + 1, 0, hdW - 1)];
+			sr += (int)(pi & 0xFF) - (int)(po & 0xFF);
+			sg += (int)((pi >> 8) & 0xFF) - (int)((po >> 8) & 0xFF);
+			sb += (int)((pi >> 16) & 0xFF) - (int)((po >> 16) & 0xFF);
+		}
+	}
+	memset(colSums, 0, (size_t)hdW * 3 * sizeof(int));
+	for (int y = -R; y <= R; y++) {
+		const uint32 *row = blurH + (size_t)CLIP(y, 0, hdH - 1) * hdW;
+		for (int x = 0; x < hdW; x++) {
+			const uint32 p = row[x];
+			colSums[x * 3 + 0] += p & 0xFF;
+			colSums[x * 3 + 1] += (p >> 8) & 0xFF;
+			colSums[x * 3 + 2] += (p >> 16) & 0xFF;
+		}
+	}
+	for (int y = 0; y < hdH; y++) {
+		uint32 *out = dst + (size_t)y * hdW;
+		for (int x = 0; x < hdW; x++) {
+			const uint32 p = out[x];
+			const int orr = p & 0xFF, og = (p >> 8) & 0xFF, ob = (p >> 16) & 0xFF;
+			const int br = colSums[x * 3 + 0] / side;
+			const int bg = colSums[x * 3 + 1] / side;
+			const int bb = colSums[x * 3 + 2] / side;
+			const int r = CLIP((int)(orr + 1.5 * (orr - br)), 0, 255);
+			const int g = CLIP((int)(og + 1.5 * (og - bg)), 0, 255);
+			const int b = CLIP((int)(ob + 1.5 * (ob - bb)), 0, 255);
+			out[x] = (uint32)r | ((uint32)g << 8) | ((uint32)b << 16) | 0xFF000000u;
+		}
+		const uint32 *rold = blurH + (size_t)CLIP(y - R, 0, hdH - 1) * hdW;
+		const uint32 *rnew = blurH + (size_t)CLIP(y + R + 1, 0, hdH - 1) * hdW;
+		for (int x = 0; x < hdW; x++) {
+			const uint32 po = rold[x], pn = rnew[x];
+			colSums[x * 3 + 0] += (int)(pn & 0xFF) - (int)(po & 0xFF);
+			colSums[x * 3 + 1] += (int)((pn >> 8) & 0xFF) - (int)((po >> 8) & 0xFF);
+			colSums[x * 3 + 2] += (int)((pn >> 16) & 0xFF) - (int)((po >> 16) & 0xFF);
+		}
+	}
+}
+
 void ScummEngine::renderHDComposite() {
 	// E6: Die 19 Aufrufe des Akteurspfads (17 Zeilen, HD_SPY dreimal,
 	// die beiden atoi-Zeilen je zweimal) liefen je Akteur und Frame. Sie
