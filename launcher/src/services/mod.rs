@@ -2,6 +2,7 @@ pub mod archive;
 pub mod components;
 pub mod download;
 pub mod game;
+pub mod install;
 pub mod json;
 pub mod lock;
 pub mod manifest;
