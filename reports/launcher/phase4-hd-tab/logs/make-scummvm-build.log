@@ -1,0 +1,8 @@
+    C++      gui/editgamedialog.o
+    C++      gui/launcher.o
+    AR       gui/libgui.a
+    RANLIB   gui/libgui.a
+    C++      base/version.o
+    AR       base/libbase.a
+    RANLIB   base/libbase.a
+    LINK     scummvm

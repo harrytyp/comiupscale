@@ -26,6 +26,7 @@
 #include "common/error.h"
 #include "common/array.h"
 #include "common/debug-channels.h"
+#include "common/str.h"
 
 #include "engines/achievements.h"
 #include "engines/game.h"
@@ -67,6 +68,13 @@ class OptionsContainerWidget;
  * Per-game extra GUI options structure.
  * Currently, this can only be used for options with checkboxes.
  */
+struct HdGameSettings {
+	bool enabled = true;
+	bool hqMusic = true;
+	Common::String hdPath;
+	Common::String resolvedHdPath;
+};
+
 struct ExtraGuiOption {
 	const char *label;         /*!< Option label, e.g. "Fullscreen mode". */
 	const char *tooltip;       /*!< Option tooltip shown when the mouse cursor hovers over it. */
@@ -409,6 +417,21 @@ public:
 	 * @param target  Name of a config manager target.
 	 */
 	virtual GUI::OptionsContainerWidget *buildEngineOptionsWidget(GUI::GuiObject *boss, const Common::String &name, const Common::String &target) const;
+
+	/**
+	 * Return true and fill @p settings when the target supports the HD settings tab.
+	 */
+	virtual bool getHdSettings(const Common::String &target, HdGameSettings &settings) const;
+
+	/**
+	 * Store HD settings for the target in the configuration.
+	 */
+	virtual void saveHdSettings(const Common::String &target, const HdGameSettings &settings) const;
+
+	/**
+	 * Return a status message for the HD pack at @p hdPath.
+	 */
+	virtual Common::String checkHdPack(const Common::String &hdPath) const;
 
 	/**
 	 * MetaEngine feature flags.

@@ -41,6 +41,9 @@ class ScummMetaEngine : public MetaEngine {
 	void registerDefaultSettings(const Common::String &) const override;
 
 	GUI::OptionsContainerWidget *buildEngineOptionsWidget(GUI::GuiObject *boss, const Common::String &name, const Common::String &target) const override;
+	bool getHdSettings(const Common::String &target, HdGameSettings &settings) const override;
+	void saveHdSettings(const Common::String &target, const HdGameSettings &settings) const override;
+	Common::String checkHdPack(const Common::String &hdPath) const override;
 
 	Common::KeymapArray initKeymaps(const char *target) const override;
 

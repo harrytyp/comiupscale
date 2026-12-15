@@ -69,6 +69,7 @@ protected:
 	void setupGraphicsTab() override;
 
 	void addGameControls(GuiObject *boss, const Common::String &prefix, const Common::String &description);
+	void loadHdSettings();
 
 	EditTextWidget *_descriptionWidget;
 	DomainEditTextWidget *_domainWidget;
@@ -93,6 +94,15 @@ protected:
 
 	ScrollContainerWidget *_gameContainer;
 	OptionsContainerWidget *_engineOptions;
+
+	const MetaEngine *_metaEngine = nullptr;
+	bool _hasHdTab = false;
+	CheckboxWidget *_hdEnabledCheckbox = nullptr;
+	CheckboxWidget *_hqMusicCheckbox = nullptr;
+	EditTextWidget *_hdPathWidget = nullptr;
+	ButtonWidget *_hdPathClearButton = nullptr;
+	StaticTextWidget *_hdStatusLabel = nullptr;
+	Common::String _hdResolvedPath;
 };
 
 } // End of namespace GUI
