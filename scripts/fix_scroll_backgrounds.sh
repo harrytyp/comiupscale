@@ -47,7 +47,7 @@ import sys, os, glob, shutil
 src, root = sys.argv[1], sys.argv[2]
 files = sorted(glob.glob(src + "/*.png"))
 n = 0
-for rel in ("release/linux/hd", "release/linux/game/hd", "release/windows/hd", "scummvm/fork/hd"):
+for rel in ("release/linux/hd",):
     dst_dir = os.path.join(root, rel, "backgrounds")
     for p in files:
         shutil.copyfile(p, os.path.join(dst_dir, os.path.basename(p)))

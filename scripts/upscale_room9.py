@@ -5,8 +5,8 @@ import sys, os, glob, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from upscale_esrgan import upscale_image
 
-SRC = '/opt/data/local/comi-hd-final/hd/costumes'  # already HD, no upscale needed
-DST = '/opt/data/local/comi-hd-final/hd/costumes'
+SRC = '/opt/data/local/comi-hd-repo/release/linux/hd/costumes'  # already HD, no upscale needed
+DST = '/opt/data/local/comi-hd-repo/release/linux/hd/costumes'
 
 os.makedirs(DST, exist_ok=True)
 

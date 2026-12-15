@@ -36,7 +36,7 @@ import sys, os, shutil
 from PIL import Image
 src, root = sys.argv[1], sys.argv[2]
 print("  neue Groesse:", Image.open(src).size)
-for rel in ("release/linux/hd", "release/linux/game/hd", "release/windows/hd", "scummvm/fork/hd"):
+for rel in ("release/linux/hd",):
     dst = os.path.join(root, rel, "backgrounds", "0025_banjo.png")
     if os.path.exists(dst):
         shutil.copyfile(dst, dst + ".prev")

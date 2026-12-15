@@ -20,7 +20,7 @@ set -euo pipefail
 # ── Configuration ────────────────────────────────────────────────────────────
 SCUMMVM_BIN="/opt/data/local/comi-hd-repo/scummvm/fork/scummvm"
 BUILD_DIR="/opt/data/local/scummvm-build"
-GAME_DIR="/opt/data/local/comi-hd-final"
+GAME_DIR="/opt/data/local/comi-hd-repo/release/linux/game"
 REPO_DIR="/opt/data/local/comi-hd-repo"
 HD_DIR="$GAME_DIR/hd"
 DEBUG_DIR="$BUILD_DIR/debug"

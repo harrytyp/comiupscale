@@ -23,7 +23,7 @@ set -euo pipefail
 
 # ---- Configuration ---------------------------------------------------------
 PROJECT_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-GAME_DIR="$PROJECT_ROOT/comi-hd-final"
+GAME_DIR="$PROJECT_ROOT/release/linux/game"
 RESOURCE_DIR="$GAME_DIR/RESOURCE"
 NUTCRACKER="$PROJECT_ROOT/tools/nutcracker-Windows_X64/nutcracker.exe"
 NUTCRACKER_SRC="$PROJECT_ROOT/../nutcracker_src"

@@ -3,8 +3,8 @@
 import sys, os, numpy as np
 from PIL import Image
 
-BG_PATH = '/opt/data/local/comi-hd-final/hd/backgrounds/bg_0009.png'
-COSTUME_DIR = '/opt/data/local/comi-hd-final/hd/costumes'
+BG_PATH = '/opt/data/local/comi-hd-repo/release/linux/hd/backgrounds/bg_0009.png'
+COSTUME_DIR = '/opt/data/local/comi-hd-repo/release/linux/hd/costumes'
 
 # Load HD background
 bg = Image.open(BG_PATH).convert('RGBA')
@@ -52,6 +52,6 @@ px = (bg.width - guybrush.width) // 2
 py = bg.height - guybrush.height - 50
 canvas.paste(guybrush, (px, py), guybrush)
 
-out_path = '/opt/data/local/comi-hd-final/hd/room9_proof.png'
+out_path = '/opt/data/local/comi-hd-repo/release/linux/hd/room9_proof.png'
 canvas.save(out_path)
 print(f'\nProof image saved: {out_path} (MEDIA:{out_path})')

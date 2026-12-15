@@ -16,8 +16,7 @@ COUNT=$(ls -1 "$SRC"/*.png 2>/dev/null | wc -l)
 echo "Neu skalierte Objekttexturen: $COUNT"
 [ "$COUNT" -lt 300 ] && { echo "Zu wenige Ergebnisse, Abbruch."; exit 1; }
 
-for dest in "$ROOT/release/linux/hd/objects" "$ROOT/release/linux/game/hd/objects" \
-            "$ROOT/release/windows/hd/objects" "$ROOT/scummvm/fork/hd/objects"; do
+for dest in "$ROOT/release/linux/hd/objects"; do
   [ -d "$dest" ] || { echo "Zielordner fehlt: $dest"; exit 1; }
   # Nur Dateien ersetzen, die es in der Installation schon gibt. Das Roharchiv enthaelt mehr
   # Objekte als das Spiel ausliefert (1365 gegen 600), und neue Dateien ungefragt dazuzulegen

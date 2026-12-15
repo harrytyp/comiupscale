@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PY=/opt/hermes/.venv/bin/python
 ZIP=/opt/data/dist/comi-original-assets.zip
 
-for pair in "release/linux/hd" "release/linux/game/hd" "release/windows/hd" "scummvm/fork/hd"; do
+for pair in "release/linux/hd"; do
   echo "=== $pair/objects_layers"
   "$PY" "$ROOT/scripts/fix_mask_alpha.py" \
         --hd "$ROOT/$pair/objects_layers" \
@@ -15,6 +15,6 @@ for pair in "release/linux/hd" "release/linux/game/hd" "release/windows/hd" "scu
         --object-hd "$ROOT/$pair/objects" --apply 2>&1 | tail -2
 done
 echo "=== Integritaet ==="
-for pair in "release/linux/hd" "release/linux/game/hd" "release/windows/hd" "scummvm/fork/hd"; do
+for pair in "release/linux/hd"; do
   "$PY" "$ROOT/scripts/check_texture_integrity.py" "$ROOT/$pair/objects_layers" 2>&1 | tail -1
 done

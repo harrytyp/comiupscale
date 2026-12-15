@@ -38,10 +38,10 @@ echo "=== Einsetzen (alle vier Kopien, alte Fassung in den Backup-Ordner) ==="
 "$PY" - "$WORK/out" "$ROOT" <<'PYEOF'
 import sys, os, glob, shutil, time
 src, root = sys.argv[1], sys.argv[2]
-backup = "/opt/data/backups/comi-hd-bg-%s" % time.strftime("%Y%m%d-%H%M%S")
+backup = "/opt/data/tmp/comi-hd-bg-%s" % time.strftime("%Y%m%d-%H%M%S")
 os.makedirs(backup, exist_ok=True)
 files = sorted(glob.glob(src + "/*.png"))
-for rel in ("release/linux/hd", "release/linux/game/hd", "release/windows/hd", "scummvm/fork/hd"):
+for rel in ("release/linux/hd",):
     dst_dir = os.path.join(root, rel, "backgrounds")
     for p in files:
         base = os.path.basename(p)

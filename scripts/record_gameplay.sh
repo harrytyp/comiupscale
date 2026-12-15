@@ -9,7 +9,7 @@ REPO_DIR="$(dirname "$SCRIPT_DIR")"
 DUMPS_DIR="$REPO_DIR/dumps"
 BUILD_DIR="$REPO_DIR/scummvm/fork/build-linux"
 SCUMMVM="$BUILD_DIR/scummvm"
-GAME_PATH="/opt/data/local/comi-hd-final"
+GAME_PATH="/opt/data/local/comi-hd-repo/release/linux/game"
 
 mkdir -p "$DUMPS_DIR"
 

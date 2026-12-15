@@ -7,18 +7,12 @@ BASE=/opt/data/local/comi-hd-repo
 S="$BASE/scripts/add_object_alpha_v7.py"
 PY="${JEV_PY:-/opt/hermes/.venv/bin/python}"   # muss numpy + PIL haben
 TS="${1:-$(date +%Y%m%d-%H%M%S)}"
-BKROOT="/opt/data/backups/comi-hd-magenta-$TS"
+BKROOT="/opt/data/tmp/comi-hd-magenta-$TS"
 LOG="/tmp/magenta_fix_$TS.log"
 : > "$LOG"
 DIRS=(
   release/linux/hd/objects
-  release/linux/game/hd/objects
-  release/windows/hd/objects
-  scummvm/fork/hd/objects
   release/linux/hd/objects_layers
-  release/linux/game/hd/objects_layers
-  release/windows/hd/objects_layers
-  scummvm/fork/hd/objects_layers
 )
 for d in "${DIRS[@]}"; do
   echo "=== $d" >> "$LOG"

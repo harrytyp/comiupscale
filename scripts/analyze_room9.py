@@ -13,7 +13,7 @@ from nutcracker.sputm.preset import sputm
 from nutcracker.sputm.index import read_dobj_v8
 from nutcracker.kernel2.element import Element
 
-gameres = open_game_resource('/opt/data/local/comi-hd-final/COMI.LA0')
+gameres = open_game_resource('/opt/data/local/comi-hd-repo/release/linux/game/COMI.LA0')
 root = gameres.read_resources()
 
 # Find DOBJ
