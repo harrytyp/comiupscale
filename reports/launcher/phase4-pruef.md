@@ -104,8 +104,9 @@ Exit `0` (Log `reports/launcher/phase4-pruef/logs/hdtab-an-19-run.log`). Belege:
   `reports/launcher/phase4-pruef/logs/hdtab-an-19-frames.txt`: Frames 20, 40, 60, 80 (`arm=0`, t=400..1600 ms).
   Gewaehltes Paar: Frame 80 (`h00003`/`r00003`). HD-Dump `1280x960` = 1.228.800 Pixel,
   **189.757 eindeutige Farben** (RGB-Mittel 102,99/61,95/29,54); 8-Bit-Referenz `r00003`
-  `640x480`, 222 Farben. HD gegen 8-Bit-Referenz (Vollaufloesung): 233.433 Pixel =
-  19,00 % mit RGB-Summe > 25, Korrelation 0,982.
+`640x480`, 222 Farben. HD gegen 8-Bit-Referenz (Vollaufloesung, 8-Bit auf 1280x960
+skaliert): 233.433 Pixel = 19,00 % mit RGB-Summe > 25; Korrelation der auf 640x480
+skalierten HD-Aufnahme gegen die 8-Bit-Referenz 0,982.
 - Bilder in `reports/launcher/phase4-pruef/bilder/`: `hdtab-aus-19-8bit.png`,
   `hdtab-an-19-hd.png`, `hdtab-an-19-ref-8bit.png`, `hdtab-paar-diff.png` (rot = >25).
 
