@@ -1211,6 +1211,10 @@ void SmushPlayer::unpause() {
 	}
 }
 
+// Issue #64: HD-Skalierung des SMUSH-Videobildes (Implementierung in gfx.cpp).
+void hdScaleSmushFrame(const byte *src, int srcStride, int srcW, int srcH,
+                       const byte *pal, uint32 *dst, int hdW, int hdH);
+
 // Ein angezeigtes Zwischensequenz-Bild als PPM ablegen (nur mit HD_SMUSH_DUMP=<verzeichnis>).
 // Der Videopfad ist der einzige Bereich ohne Aufnahmemoeglichkeit (gfx.cpp schreibt waehrend
 // SMUSH bewusst keine Bilder). Beide Zweige liefern RGBA: der MP4-Zweig von ffmpeg, der
@@ -1444,7 +1448,8 @@ void SmushPlayer::play(const char *filename, int32 speed, int32 offset, int32 st
 						if (_vm->_macScreen) {
 							_vm->mac_drawBufferToScreen(_dst, frameWidth, 0, 0, frameWidth, frameHeight);
 						} else if (_vm->_hdScale > 1) {
-							// HD mode: scale the SMUSH frame to fill the HD screen
+							// Issue #64: Videobild im HD-Mass des Hintergrunds ueber denselben
+							// Skalierungspfad (Lanczos3 + Unscharf-Maske) statt 4x Nachbar.
 							int hdW = _vm->_screenWidth * _vm->_hdScale;
 							int hdH = _vm->_screenHeight * _vm->_hdScale;
 							int needed = hdW * hdH;
@@ -1453,20 +1458,8 @@ void SmushPlayer::play(const char *filename, int32 speed, int32 offset, int32 st
 								_hdScaleBufferSize = _hdScaleBuffer ? needed : 0;
 							}
 							if (_hdScaleBuffer) {
-								for (int dy = 0; dy < hdH; dy++) {
-									int sy = dy * frameHeight / hdH;
-									sy = CLIP(sy, 0, frameHeight - 1);
-									uint32 *dstRow = _hdScaleBuffer + dy * hdW;
-									for (int dx = 0; dx < hdW; dx++) {
-										int sx = dx * frameWidth / hdW;
-										sx = CLIP(sx, 0, frameWidth - 1);
-										uint8 p = _dst[sy * _width + sx];
-										uint8 r = _pal[p * 3 + 0];
-										uint8 g = _pal[p * 3 + 1];
-										uint8 b = _pal[p * 3 + 2];
-										dstRow[dx] = r | (g << 8) | (b << 16) | (0xFF << 24);
-									}
-								}
+								hdScaleSmushFrame(_dst, _width, frameWidth, frameHeight, _pal,
+								                  _hdScaleBuffer, hdW, hdH);
 								_vm->_system->copyRectToScreen(_hdScaleBuffer, hdW * 4, 0, 0, hdW, hdH);
 								if (hdDumpDir)
 									hdSmushPPM(hdDumpDir, hdDumpNr++, (const byte *)_hdScaleBuffer, hdW, hdH);
