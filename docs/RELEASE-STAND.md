@@ -6,7 +6,7 @@ SHA-256 `0e06571d0c10249e7fa5765952b7658c7febec2e56aa4e25807f677a3df57a4c`.
 | Punkt | Ergebnis |
 |-------|----------|
 | Objektebenen | 144 von 234 waren eine reine 4x-Kopie der 1x-Leinwand, jetzt durch das Modell |
-| Alpha | 53.686 Pixel abweichend zur alten Fassung, Formfehler 0, Sicherung unter `/opt/data/backups/layers-20261207` |
+| Alpha | 53.686 Pixel abweichend zur alten Fassung, Formfehler 0, Sicherung geloescht |
 | Schluesselfarbe | Paletteneintraege der Maskenfarben sind vor dem Upscale transparent (#44) |
 | Inhalt | backgrounds, objects, objects_layers, fonts, object_map.json |
 | Kostueme | unveraendert aus v1.0.4, Teile 2 bis 4 |

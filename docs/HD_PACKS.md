@@ -13,7 +13,7 @@ fehlt oder unvollstaendig ist, und das sagen statt still in 8 Bit zu fallen.
 - Kein Rust-Rewrite der Pipeline. Extraktion (NUTcracker) und Upscaling (RealESRGAN/torch) bleiben
   Python. Eine Neuimplementierung kostet Monate und aendert am Ergebnis nichts.
 - Kein zweiter Updater. ScummVM ist die Oberflaeche, die der Spieler ohnehin sieht.
-- Keine Aenderung an `comi-hd-final/` (ausgelieferte Assets) und kein Veroeffentlichen ohne Freigabe.
+- Keine Aenderung an `release/linux/hd/` (verbindliche Asset-Ablage) und kein Veroeffentlichen ohne Freigabe.
 
 ## Pack-Format
 
