@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Compass rose">
+  <g fill="none" stroke="#D9A84E" stroke-width="4">
+    <circle cx="128" cy="128" r="104"/>
+    <circle cx="128" cy="128" r="82" stroke="#F4E6C8" stroke-width="2"/>
+  </g>
+  <g fill="#D9A84E">
+    <path d="M128 18 L148 108 L128 128 L108 108 Z"/>
+    <path d="M238 128 L148 148 L128 128 L148 108 Z" fill="#F4E6C8"/>
+    <path d="M128 238 L108 148 L128 128 L148 148 Z" fill="#5B3520"/>
+    <path d="M18 128 L108 108 L128 128 L108 148 Z"/>
+  </g>
+  <g fill="#123B4F" stroke="#D9A84E" stroke-width="2">
+    <path d="M128 62 L138 118 L128 128 L118 118 Z"/>
+    <path d="M194 128 L138 138 L128 128 L138 118 Z"/>
+    <path d="M128 194 L118 138 L128 128 L138 138 Z"/>
+    <path d="M62 128 L118 118 L128 128 L118 138 Z"/>
+  </g>
+  <circle cx="128" cy="128" r="10" fill="#D9A84E" stroke="#0B2533" stroke-width="3"/>
+</svg>
