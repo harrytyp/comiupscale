@@ -1,0 +1,7 @@
+[0;34m[INFO][0m  Missing build dependencies, installing them now (this asks for sudo once)...
+[INFO]  Paketmanager: apt
+[INFO]  apt-get update
+Reading package lists...
+E: Could not open lock file /var/lib/apt/lists/lock - open (13: Permission denied)
+E: Unable to lock directory /var/lib/apt/lists/
+build/build-all.sh: line 94: error: command not found
