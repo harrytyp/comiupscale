@@ -7,7 +7,11 @@ publish = false
 
 [dependencies]
 flate2 = "1"
+sha2 = "0.10"
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider"] }
 rune = { git = "https://github.com/anomalyco/rune", rev = "10bb7a6ce9b1091a23865652ffe6fefdb19ce8fd", default-features = false, features = ["embedded-fonts", "json"] }
+
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
 
 [patch.crates-io]
 wgpu = { git = "https://github.com/anomalyco/rune", rev = "10bb7a6ce9b1091a23865652ffe6fefdb19ce8fd" }
