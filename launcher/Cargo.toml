@@ -1,0 +1,15 @@
+[package]
+name = "comi-hd-launcher"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+[dependencies]
+rune = { git = "https://github.com/anomalyco/rune", rev = "10bb7a6ce9b1091a23865652ffe6fefdb19ce8fd", default-features = false, features = ["embedded-fonts", "json"] }
+
+[patch.crates-io]
+wgpu = { git = "https://github.com/anomalyco/rune", rev = "10bb7a6ce9b1091a23865652ffe6fefdb19ce8fd" }
+wgpu-hal = { git = "https://github.com/anomalyco/rune", rev = "10bb7a6ce9b1091a23865652ffe6fefdb19ce8fd" }
+naga = { git = "https://github.com/anomalyco/rune", rev = "10bb7a6ce9b1091a23865652ffe6fefdb19ce8fd" }
+parley_engine = { git = "https://github.com/anomalyco/rune", rev = "10bb7a6ce9b1091a23865652ffe6fefdb19ce8fd" }
