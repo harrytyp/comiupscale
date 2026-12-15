@@ -63,6 +63,7 @@
 #include "scumm/hd_object_manager.h"
 #include "scumm/hd_costume_manager.h"
 #include "scumm/hd_font_manager.h"
+#include "scumm/hd_settings.h"
 #include "scumm/imuse/imuse.h"
 #include "scumm/imuse_digi/dimuse_engine.h"
 #include "scumm/smush/smush_player.h"
@@ -1005,61 +1006,61 @@ Common::Error ScummEngine::init() {
 
 		const Common::FSNode gameDataDir(ConfMan.getPath("path"));
 
-	// ── Resolve HD path ─────────────────────────────────────────
-	// Priority: 1) active domain, 2) explicit comi/comi-de,
-	//           3) sibling "hd" directory of game dir (one-up + /hd)
-	Common::String hdPath;
-	Common::String domain = ConfMan.getActiveDomainName();
+	ConfMan.registerDefault("hd_enabled", true);
+	ConfMan.registerDefault("hq_music", true);
 
-	// Helper: check a domain and log result
-	auto tryDomain = [&](const Common::String &d) -> bool {
-		if (d.empty() || !ConfMan.hasKey("hd_path", d))
-			return false;
-		hdPath = hdPathString(ConfMan.get("hd_path", d));
-		warning("ScummEngine: HD path from config domain '%s': %s", d.c_str(), hdPath.c_str());
-		return true;
-	};
+	// ── Resolve HD settings ─────────────────────────────────────
+	// hd_enabled=false disables all HD loading. Path priority:
+	// 1) active domain, 2) comi, 3) comi-de, 4) sibling "hd".
+	HdResolvedConfig hdConfig = resolveHdConfig(
+		ConfMan.getActiveDomainName(),
+		ConfMan,
+		gameDataDir.getPath().toString('/'));
 
-	if (!tryDomain(domain) && !tryDomain("comi") && !tryDomain("comi-de")) {
-		// Compute HD as sibling directory of game data
-		// e.g. game = "/path/to/game/" → hd = "/path/to/hd/"
-		Common::Path parent = gameDataDir.getPath().getParent();
-		if (parent.empty())
-			parent = Common::Path(".");   // bare name → sibling is current directory
-		hdPath = parent.appendComponent("hd").toString('/');
-		warning("ScummEngine: HD path from game-dir sibling: %s", hdPath.c_str());
-	}
-	_hdAssetManager->setHDPath(hdPath);
-	_hdObjectManager->init(hdPath);
-	_hdCostumeManager->init(hdPath);
-	_hdFontManager->init(hdPath);
+	_hqMusic = hdConfig.hqMusic;
 
-	// Issue #19: CD-quality music replacement. Enabled by default; the
-	// external check is defensive (any failure falls back to the bundle).
-	// (ConfMan domain keys are not reliably loaded in this fork, so the
-	// config flag is not consulted here.)
-	_hqMusic = true;
+	if (!hdConfig.enabled) {
+		warning("ScummEngine: HD mode disabled (hd_enabled=false), starting in 8-bit");
+	} else {
+		Common::String hdPath = hdConfig.hdPath;
+		Common::FSNode hdDirNode(hdPathFromString(hdPath));
+		if (hdPath.empty()) {
+			warning("ScummEngine: HD mode enabled but no HD path resolved, starting in 8-bit");
+		} else if (!hdDirNode.exists() || !hdDirNode.isDirectory()) {
+			warning("ScummEngine: HD mode enabled but HD directory not found: %s, starting in 8-bit", hdPath.c_str());
+		} else {
+			warning("ScummEngine: HD path from %s: %s", hdConfig.source.c_str(), hdPath.c_str());
+			_hdAssetManager->setHDPath(hdPath);
+			if (_hdAssetManager->isEnabled()) {
+				_hdObjectManager->init(hdPath);
+				_hdCostumeManager->init(hdPath);
+				_hdFontManager->init(hdPath);
+			} else {
+				warning("ScummEngine: HD directory %s has no usable backgrounds, starting in 8-bit", hdPath.c_str());
+			}
+		}
 
-	if (_hdAssetManager->isEnabled()) {
-		_hdScale = _hdAssetManager->getScale();
-		warning("HD mode enabled, scale=%d, path=%s", _hdScale, hdPath.c_str());
+		if (_hdAssetManager->isEnabled()) {
+			_hdScale = _hdAssetManager->getScale();
+			warning("HD mode enabled, scale=%d, path=%s", _hdScale, hdPath.c_str());
 
-		_hdDebugDumpCount = 0; // no auto-injection, user plays normally
+			_hdDebugDumpCount = 0; // no auto-injection, user plays normally
 
-		// Preload test pattern (room 0)
-		_hdBackgroundSurface.free();
-		if (_hdAssetManager->loadBackground(0, _hdBackgroundSurface)) {
-			_hdCurrentRoom = 0;
-			_hdScale = MAX(1, _hdBackgroundSurface.w / _screenWidth);
-			_hdAssetManager->setScale(_hdScale);
-			warning("HD: preloaded bg_0000 (%dx%d) scale=%d",
-				_hdBackgroundSurface.w, _hdBackgroundSurface.h, _hdScale);
+			// Preload test pattern (room 0)
+			_hdBackgroundSurface.free();
+			if (_hdAssetManager->loadBackground(0, _hdBackgroundSurface)) {
+				_hdCurrentRoom = 0;
+				_hdScale = MAX(1, _hdBackgroundSurface.w / _screenWidth);
+				_hdAssetManager->setScale(_hdScale);
+				warning("HD: preloaded bg_0000 (%dx%d) scale=%d",
+					_hdBackgroundSurface.w, _hdBackgroundSurface.h, _hdScale);
 
-			// Re-init screen at HD resolution so the OpenGL backend
-			// allocates a texture large enough for copyRectToScreen.
-			_system->beginGFXTransaction();
-			_system->initSize(_hdBackgroundSurface.w, _hdBackgroundSurface.h, &_hdBackgroundSurface.format);
-			_system->endGFXTransaction();
+				// Re-init screen at HD resolution so the OpenGL backend
+				// allocates a texture large enough for copyRectToScreen.
+				_system->beginGFXTransaction();
+				_system->initSize(_hdBackgroundSurface.w, _hdBackgroundSurface.h, &_hdBackgroundSurface.format);
+				_system->endGFXTransaction();
+			}
 		}
 	}
 
