@@ -1,0 +1,43 @@
+warning: associated constant `ALL` is never used
+  --> src/app.rs:95:15
+   |
+94 | impl Stage {
+   | ---------- associated constant in this implementation
+95 |     pub const ALL: [Stage; 5] = [
+   |               ^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `comi-hd-launcher` (bin "comi-hd-launcher") generated 1 warning
+    Finished `test` profile [unoptimized] target(s) in 1.02s
+     Running unittests src/main.rs (/opt/data/cache/rune-target-launcher/debug/build/comi-hd-launcher/5a9bfad45d367ca9/out/comi_hd_launcher-5a9bfad45d367ca9)
+
+running 11 tests
+test tests::parses_gui_default_and_selftest ... ok
+test tests::parses_dump_tree_defaults_and_custom_values ... ok
+test tests::parses_headless_with_required_options ... ok
+test tests::rejects_bad_headless_and_size_arguments ... ok
+test theme::tests::palette_has_required_color_families ... ok
+test theme::tests::style_tokens_are_complete_and_consistent ... ok
+test theme::tests::svg_ornaments_are_own_drawings_with_svg_root ... ok
+test theme::tests::theme_contrast ... ok
+test theme::tests::fonts_load_and_have_licenses ... ok
+test tests::view_builds_non_empty_element_tree ... ok
+test tests::every_screen_state_and_size_fits_without_overlap ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 23.54s
+
+     Running tests/smoke.rs (/opt/data/cache/rune-target-launcher/debug/build/comi-hd-launcher/b75176f240a3c4ce/out/smoke-b75176f240a3c4ce)
+
+running 1 test
+test smoke_selftest_tree_and_headless_png ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.13s
+
+     Running tests/snapshots.rs (/opt/data/cache/rune-target-launcher/debug/build/comi-hd-launcher/fd826c251a3e912f/out/snapshots-fd826c251a3e912f)
+
+running 1 test
+test snapshots_match_with_pixel_tolerance ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.52s
+

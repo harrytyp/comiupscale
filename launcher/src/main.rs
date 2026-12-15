@@ -7,113 +7,45 @@ use std::path::{Path, PathBuf};
 use std::process::Command as ProcessCommand;
 
 use rune::render::{Gpu, OFFSCREEN_FORMAT, Offscreen, Renderer, write_png};
-use rune::{AppSpec, Cx, El, Env, Runtime, col, el, text};
+use rune::{Env, Runtime};
 
+mod app;
+mod screens;
 mod theme;
 
 const DEFAULT_SIZE: (u32, u32) = (640, 400);
 const WINDOW_TITLE: &str = "COMI HD Launcher";
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-enum Page {
-    Home,
-}
-
-impl Page {
-    fn parse(value: &str) -> Result<Self, String> {
-        match value {
-            "home" => Ok(Self::Home),
-            other => Err(format!("unknown page {other:?}; supported pages: home")),
-        }
-    }
-
-    fn id(self) -> &'static str {
-        match self {
-            Self::Home => "home",
-        }
-    }
-
-    fn title(self) -> &'static str {
-        match self {
-            Self::Home => "Overview",
-        }
-    }
-}
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 enum Command {
     Gui,
     Selftest,
     Headless {
-        page: Page,
+        page: app::Page,
+        stage: app::Stage,
         size: (u32, u32),
         out: PathBuf,
     },
     DumpTree {
-        page: Page,
+        page: app::Page,
+        stage: app::Stage,
         size: (u32, u32),
         out: Option<PathBuf>,
     },
     Help,
 }
 
-#[derive(Default)]
-struct State {
-    page: Page,
-}
-
-impl Default for Page {
-    fn default() -> Self {
-        Self::Home
-    }
-}
-
-fn app_spec() -> AppSpec<State> {
-    let mut spec = AppSpec::new(WINDOW_TITLE, (640.0, 400.0), State::default, view);
+fn app_spec() -> rune::AppSpec<app::State> {
+    let mut spec = rune::AppSpec::new(WINDOW_TITLE, (640.0, 400.0), app::State::default, app::view);
     spec.fonts = theme::FONT_BYTES;
     spec.families = theme::FONT_FAMILIES;
+    spec.poll = Some(app::poll);
     spec
 }
 
-fn runtime(state: State, size: (f32, f32)) -> Runtime<State> {
+fn runtime(state: app::State, size: (f32, f32)) -> Runtime<app::State> {
     let text = rune::text::TextSystem::for_window(theme::FONT_BYTES, theme::FONT_FAMILIES);
-    Runtime::with_text(state, view, size, Env::new(true, 1.0), text)
-}
-
-fn view(s: &State, _: &mut Cx<State>) -> El {
-    let p = theme::palette();
-    let heading = text(WINDOW_TITLE)
-        .key("title")
-        .font(theme::display_style(20.0, 600.0))
-        .color(p.brass);
-    let page_label = text(s.page.title())
-        .key("page-title")
-        .font(theme::body_style(14.0, 400.0))
-        .color(p.parchment_dim);
-    let play_style = theme::button_style();
-    let play = theme::apply_button(
-        el()
-            .key("play-button")
-            .role("button")
-            .label("Play")
-            .focusable(true)
-            .size(180.0, 44.0),
-    )
-    .child(
-        text("Play")
-            .font(play_style.font)
-            .color(play_style.text),
-    );
-    col()
-        .key("app")
-        .w_full()
-        .h_full()
-        .center()
-        .gap(theme::SPACE_4)
-        .fill(p.ocean_deep)
-        .child(heading)
-        .child(page_label)
-        .child(play)
+    Runtime::with_text(state, app::view, size, Env::new(true, 1.0), text)
 }
 
 fn parse_size(value: &str) -> Result<(u32, u32), String> {
@@ -153,6 +85,7 @@ where
     let mut headless = false;
     let mut dump_tree = false;
     let mut page: Option<String> = None;
+    let mut state: Option<String> = None;
     let mut size: Option<(u32, u32)> = None;
     let mut out: Option<PathBuf> = None;
     let mut i = 0;
@@ -167,6 +100,13 @@ where
                     .get(i)
                     .ok_or_else(|| "--page requires a value".to_owned())?;
                 page = Some(value.clone());
+            }
+            "--state" => {
+                i += 1;
+                let value = args
+                    .get(i)
+                    .ok_or_else(|| "--state requires a value".to_owned())?;
+                state = Some(value.clone());
             }
             "--size" => {
                 i += 1;
@@ -191,32 +131,33 @@ where
         return Err("--headless and --dump-tree cannot be combined".to_owned());
     }
     if !headless && !dump_tree {
-        if page.is_some() || size.is_some() || out.is_some() {
-            return Err("without --headless or --dump-tree no page/size/out option is accepted"
+        if page.is_some() || state.is_some() || size.is_some() || out.is_some() {
+            return Err("without --headless or --dump-tree no page/state/size/out option is accepted"
                 .to_owned());
         }
         return Ok(Command::Gui);
     }
 
-    let page = Page::parse(page.as_deref().unwrap_or("home"))?;
+    let page = app::Page::parse(page.as_deref().unwrap_or("home"))?;
+    let stage = app::Stage::parse(state.as_deref().unwrap_or("empty"))?;
     let size = size.unwrap_or(DEFAULT_SIZE);
 
     if headless {
         let out = out.ok_or_else(|| "--headless requires --out <png>".to_owned())?;
-        return Ok(Command::Headless { page, size, out });
+        return Ok(Command::Headless { page, stage, size, out });
     }
 
-    Ok(Command::DumpTree { page, size, out })
+    Ok(Command::DumpTree { page, stage, size, out })
 }
 
 fn usage() -> &'static str {
-    "Usage:\n  comi-hd-launcher\n  comi-hd-launcher --selftest\n  comi-hd-launcher --headless --page home --size WxH --out <png>\n  comi-hd-launcher --dump-tree [--page home] [--size WxH] [--out <file>]"
+    "Usage:\n  comi-hd-launcher\n  comi-hd-launcher --selftest\n  comi-hd-launcher --headless --page <home|setup|packs|upscaler|extras|settings|update> [--state <empty|running|error|success|disabled>] [--size WxH] --out <png>\n  comi-hd-launcher --dump-tree [--page <id>] [--state <id>] [--size WxH] [--out <file>]"
 }
 
 fn selftest() -> Result<(), String> {
     let _ = parse_args(["--selftest".to_owned()])?;
     let mut rt = runtime(
-        State::default(),
+        app::State::demo(app::Page::Home, app::Stage::Empty),
         (DEFAULT_SIZE.0 as f32, DEFAULT_SIZE.1 as f32),
     );
     rt.frame(0.0);
@@ -224,13 +165,15 @@ fn selftest() -> Result<(), String> {
     if elements.is_empty() {
         return Err("selftest failed: element tree is empty".to_owned());
     }
-    let has_play = elements.iter().any(|e| e.key.as_deref() == Some("play-button"));
-    if !has_play {
-        return Err("selftest failed: play-button missing from element tree".to_owned());
+    let has = |key: &str| elements.iter().any(|e| e.key.as_deref() == Some(key));
+    for key in ["nav-home", "nav-setup", "nav-settings", "play-button"] {
+        if !has(key) {
+            return Err(format!("selftest failed: {key} missing from element tree"));
+        }
     }
     println!(
         "selftest ok: page={} elements={}",
-        Page::Home.id(),
+        app::Page::Home.id(),
         elements.len()
     );
     Ok(())
@@ -274,20 +217,29 @@ fn ensure_vulkan_driver() {
     }
 }
 
-fn render_headless(page: Page, size: (u32, u32), out: &Path) -> Result<(), String> {
+fn render_headless(
+    page: app::Page,
+    stage: app::Stage,
+    size: (u32, u32),
+    out: &Path,
+) -> Result<(), String> {
     ensure_vulkan_driver();
     let gpu = Gpu::headless();
     let mut renderer = Renderer::new(&gpu.device, OFFSCREEN_FORMAT);
     let target = Offscreen::new(&gpu.device, size.0, size.1);
-    let mut rt = runtime(State { page }, (size.0 as f32, size.1 as f32));
+    let mut rt = runtime(
+        app::State::demo(page, stage),
+        (size.0 as f32, size.1 as f32),
+    );
     rt.frame(0.0);
     renderer.render_runtime_to_offscreen(&gpu.device, &gpu.queue, &target, &mut rt);
     let rgba = target.read(&gpu.device);
     write_png(out, size.0, size.1, &rgba)
         .map_err(|e| format!("failed to write {}: {e}", out.display()))?;
     println!(
-        "headless ok: page={} size={}x{} out={}",
+        "headless ok: page={} state={} size={}x{} out={}",
         page.id(),
+        stage.id(),
         size.0,
         size.1,
         out.display()
@@ -303,8 +255,16 @@ fn escape_tree_text(value: &str) -> String {
         .replace('"', "\\\"")
 }
 
-fn dump_tree(page: Page, size: (u32, u32), out: Option<&Path>) -> Result<(), String> {
-    let mut rt = runtime(State { page }, (size.0 as f32, size.1 as f32));
+fn dump_tree(
+    page: app::Page,
+    stage: app::Stage,
+    size: (u32, u32),
+    out: Option<&Path>,
+) -> Result<(), String> {
+    let mut rt = runtime(
+        app::State::demo(page, stage),
+        (size.0 as f32, size.1 as f32),
+    );
     rt.frame(0.0);
     let elements = rt.elements();
     if elements.is_empty() {
@@ -312,8 +272,16 @@ fn dump_tree(page: Page, size: (u32, u32), out: Option<&Path>) -> Result<(), Str
     }
 
     let mut output = String::new();
-    writeln!(output, "page {} {}x{} elements={}", page.id(), size.0, size.1, elements.len())
-        .expect("write to String");
+    writeln!(
+        output,
+        "page {} state {} {}x{} elements={}",
+        page.id(),
+        stage.id(),
+        size.0,
+        size.1,
+        elements.len()
+    )
+    .expect("write to String");
     for (index, element) in elements.iter().enumerate() {
         write!(
             output,
@@ -326,6 +294,9 @@ fn dump_tree(page: Page, size: (u32, u32), out: Option<&Path>) -> Result<(), Str
             element.rect[3]
         )
         .expect("write to String");
+        if element.disabled {
+            write!(output, "\tdisabled").expect("write to String");
+        }
         if let Some(key) = &element.key {
             write!(output, "\tkey={key}").expect("write to String");
         }
@@ -345,7 +316,13 @@ fn dump_tree(page: Page, size: (u32, u32), out: Option<&Path>) -> Result<(), Str
         }
         fs::write(path, output)
             .map_err(|e| format!("failed to write {}: {e}", path.display()))?;
-        println!("tree ok: page={} elements={} out={}", page.id(), elements.len(), path.display());
+        println!(
+            "tree ok: page={} state={} elements={} out={}",
+            page.id(),
+            stage.id(),
+            elements.len(),
+            path.display()
+        );
     } else {
         print!("{output}");
     }
@@ -355,13 +332,18 @@ fn dump_tree(page: Page, size: (u32, u32), out: Option<&Path>) -> Result<(), Str
 fn run(command: Command) -> Result<(), Box<dyn Error>> {
     match command {
         Command::Gui => {
-            rune::run(app_spec());
+            app_spec()
+                .with_state(app::State::default())
+                .on_window_geometry(app::on_window_geometry)
+                .run();
             Ok(())
         }
         Command::Selftest => selftest().map_err(Into::into),
-        Command::Headless { page, size, out } => render_headless(page, size, &out).map_err(Into::into),
-        Command::DumpTree { page, size, out } => {
-            dump_tree(page, size, out.as_deref()).map_err(Into::into)
+        Command::Headless { page, stage, size, out } => {
+            render_headless(page, stage, size, &out).map_err(Into::into)
+        }
+        Command::DumpTree { page, stage, size, out } => {
+            dump_tree(page, stage, size, out.as_deref()).map_err(Into::into)
         }
         Command::Help => {
             println!("{}", usage());
@@ -413,9 +395,28 @@ mod tests {
             ]))
             .unwrap(),
             Command::Headless {
-                page: Page::Home,
+                page: app::Page::Home,
+                stage: app::Stage::Empty,
                 size: (640, 400),
                 out: PathBuf::from("out.png"),
+            }
+        );
+        assert_eq!(
+            parse_args(args(&[
+                "--headless",
+                "--page",
+                "setup",
+                "--state",
+                "error",
+                "--out",
+                "x.png"
+            ]))
+            .unwrap(),
+            Command::Headless {
+                page: app::Page::Setup,
+                stage: app::Stage::Error,
+                size: DEFAULT_SIZE,
+                out: PathBuf::from("x.png"),
             }
         );
     }
@@ -424,6 +425,7 @@ mod tests {
     fn rejects_bad_headless_and_size_arguments() {
         assert!(parse_args(args(&["--headless", "--page", "home", "--size", "640x400"])).is_err());
         assert!(parse_args(args(&["--headless", "--page", "other", "--out", "x.png"])).is_err());
+        assert!(parse_args(args(&["--headless", "--page", "home", "--state", "bogus", "--out", "x.png"])).is_err());
         assert!(parse_args(args(&["--headless", "--page", "home", "--size", "0x10", "--out", "x.png"])).is_err());
         assert!(parse_args(args(&["--headless", "--page", "home", "--size", "wide", "--out", "x.png"])).is_err());
         assert!(parse_args(args(&["--bogus"])).is_err());
@@ -434,15 +436,17 @@ mod tests {
         assert_eq!(
             parse_args(args(&["--dump-tree"])).unwrap(),
             Command::DumpTree {
-                page: Page::Home,
+                page: app::Page::Home,
+                stage: app::Stage::Empty,
                 size: DEFAULT_SIZE,
                 out: None,
             }
         );
         assert_eq!(
-            parse_args(args(&["--dump-tree", "--size", "320x200", "--out", "tree.txt"])).unwrap(),
+            parse_args(args(&["--dump-tree", "--page", "settings", "--state", "success", "--size", "320x200", "--out", "tree.txt"])).unwrap(),
             Command::DumpTree {
-                page: Page::Home,
+                page: app::Page::Settings,
+                stage: app::Stage::Success,
                 size: (320, 200),
                 out: Some(PathBuf::from("tree.txt")),
             }
@@ -451,11 +455,86 @@ mod tests {
 
     #[test]
     fn view_builds_non_empty_element_tree() {
-        let mut rt = runtime(State::default(), (640.0, 400.0));
+        let mut rt = runtime(app::State::demo(app::Page::Home, app::Stage::Success), (640.0, 400.0));
         rt.frame(0.0);
         let elements = rt.elements();
         assert!(!elements.is_empty());
         assert!(elements.iter().any(|e| e.key.as_deref() == Some("play-button")));
         assert!(elements.iter().any(|e| e.text.as_deref() == Some(WINDOW_TITLE)));
+    }
+
+    fn check_page(page: app::Page, stage: app::Stage, size: (u32, u32)) {
+        let (w, h) = (size.0 as f32, size.1 as f32);
+        let mut rt = runtime(app::State::demo(page, stage), (w, h));
+        rt.frame(0.0);
+        let els = rt.elements();
+        let tag = format!("{} {} {}x{}", page.id(), stage.id(), size.0, size.1);
+        for p in app::Page::ALL {
+            assert!(
+                els.iter().any(|e| e.key.as_deref() == Some(p.nav_key())),
+                "{tag}: nav key {} missing",
+                p.nav_key()
+            );
+        }
+        if page == app::Page::Home {
+            assert!(
+                els.iter().any(|e| e.key.as_deref() == Some("play-button")),
+                "{tag}: play-button missing"
+            );
+        }
+        for e in &els {
+            if e.path.contains("log-scroll") {
+                continue;
+            }
+            assert!(!e.text_cut, "{tag}: text cut at {}: {:?}", e.path, e.text);
+            let [x, y, ew, eh] = e.rect;
+            assert!(
+                x >= -1.0 && y >= -1.0 && x + ew <= w + 1.0 && y + eh <= h + 1.0,
+                "{tag}: {} outside window rect={:?}",
+                e.path,
+                e.rect
+            );
+            if e.role == "text" {
+                assert!(
+                    e.visible[2] > 0.0 && e.visible[3] > 0.0,
+                    "{tag}: text invisible at {}: {:?}",
+                    e.path,
+                    e.text
+                );
+            }
+        }
+        for i in 0..els.len() {
+            for j in i + 1..els.len() {
+                if els[i].parent.is_none() || els[i].parent != els[j].parent {
+                    continue;
+                }
+                let a = els[i].rect;
+                let b = els[j].rect;
+                if a[2] <= 0.5 || a[3] <= 0.5 || b[2] <= 0.5 || b[3] <= 0.5 {
+                    continue;
+                }
+                let ox = (a[0] + a[2]).min(b[0] + b[2]) - a[0].max(b[0]);
+                let oy = (a[1] + a[3]).min(b[1] + b[3]) - a[1].max(b[1]);
+                assert!(
+                    ox <= 0.5 || oy <= 0.5,
+                    "{tag}: siblings overlap: {} {:?} vs {} {:?}",
+                    els[i].path,
+                    a,
+                    els[j].path,
+                    b
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn every_screen_state_and_size_fits_without_overlap() {
+        for page in app::Page::ALL {
+            for stage in app::Stage::ALL {
+                for size in [(1280, 800), (390, 844)] {
+                    check_page(page, stage, size);
+                }
+            }
+        }
     }
 }

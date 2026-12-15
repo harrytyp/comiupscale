@@ -1,0 +1,562 @@
+//! Screens: one builder per page, each rendered in the five demo stages.
+
+use rune::{El, ScrollSpec, col, el, row, text};
+
+use crate::app::{Page, Stage, State};
+use crate::theme;
+
+pub struct ScreenSpec {
+    pub subtitle: &'static str,
+    pub primary: &'static str,
+    pub empty: &'static str,
+    pub running: &'static str,
+    pub error: &'static str,
+    pub success: &'static str,
+    pub disabled: &'static str,
+    pub steps: [&'static str; 4],
+    pub logs: [&'static str; 10],
+    pub details: [(&'static str, &'static str); 2],
+}
+
+impl ScreenSpec {
+    pub fn message(&self, stage: Stage) -> &'static str {
+        match stage {
+            Stage::Empty => self.empty,
+            Stage::Running => self.running,
+            Stage::Error => self.error,
+            Stage::Success => self.success,
+            Stage::Disabled => self.disabled,
+        }
+    }
+}
+
+const SETUP: ScreenSpec = ScreenSpec {
+    subtitle: "Spielordner wählen und COMI HD in einem Zug installieren.",
+    primary: "Jetzt installieren",
+    empty: "Noch kein Spielordner gewählt. Wähle den COMI-Ordner und starte die Express-Installation.",
+    running: "Installation läuft: Schritt 2 von 4.",
+    error: "Der Hash des HD-Pakets stimmt nicht. Der Download wurde verworfen, es bleibt kein beschädigter Stand zurück.",
+    success: "COMI HD ist installiert und startklar.",
+    disabled: "Installation gesperrt: Das Spiel läuft gerade.",
+    steps: ["Spielordner prüfen", "Engine laden", "HD-Paket laden", "Pack prüfen"],
+    logs: [
+        "[00:00:01] Spielordner geprüft: COMI.LA0 bis LA2, RESOURCE, MUSIC, SOUND gefunden",
+        "[00:00:01] Engine v0.0.75 ist bereits vorhanden",
+        "[00:00:02] HD-Paket 1.0.11: 1,8 GB, 3 Teile",
+        "[00:00:02] Download Teil 1 von 3 gestartet",
+        "[00:00:19] Teil 1 geladen (612 MB), SHA-256 geprüft",
+        "[00:00:20] Download Teil 2 von 3 gestartet",
+        "[00:00:38] Teil 2 geladen (612 MB), SHA-256 geprüft",
+        "[00:00:39] Download Teil 3 von 3 gestartet",
+        "[00:00:52] Teil 3 geladen (576 MB), SHA-256 geprüft",
+        "[00:00:53] Pack geprüft, hd.json geschrieben, 1.204 Bausteine",
+    ],
+    details: [("Spielordner", "/games/COMI"), ("HD-Paket", "hd_assets_v1.0.11")],
+};
+
+const PACKS: ScreenSpec = ScreenSpec {
+    subtitle: "Basis-Paket, Patches und Bausteine des HD-Packs.",
+    primary: "Fehlende Pakete laden",
+    empty: "Kein HD-Paket installiert. Die Basis und alle Patches fehlen noch.",
+    running: "Patch-Kette läuft: Patch 3 von 4 wird angewendet.",
+    error: "SHA256SUMS passt nicht zum entpackten Paket. Der Lauf wurde abgebrochen.",
+    success: "Alle Bausteine sind vollständig, die Patch-Kette ist angewendet.",
+    disabled: "Pakete gesperrt: Die Engine wird gerade aktualisiert.",
+    steps: ["Basis-Paket prüfen", "Patches sortieren", "Patch-Kette anwenden", "hd.json schreiben"],
+    logs: [
+        "[00:00:01] Basis-Paket 1.0.11 gefunden",
+        "[00:00:01] 4 Patches in der Kette: 1.0.7, 1.0.9, 1.0.10, 1.0.11",
+        "[00:00:02] Patch 1.0.7 angewendet (12 Dateien)",
+        "[00:00:02] Patch 1.0.9 angewendet (31 Dateien)",
+        "[00:00:03] Patch 1.0.10 angewendet (48 Dateien)",
+        "[00:00:03] Patch 1.0.11 gefunden, 64 Dateien",
+        "[00:00:04] SHA256SUMS entpackt: 2.048 Einträge",
+        "[00:00:04] Prüfung der Bausteine: Hintergründe, Objekte, Kostüme, Fonts",
+        "[00:00:05] hd.json geschrieben: Version 1.0.11, 1.204 Bausteine",
+        "[00:00:05] Zweiter Lauf: 0 Patches anzuwenden",
+    ],
+    details: [("Basis", "hd_assets_v1.0.11"), ("Patches", "4 angewendet")],
+};
+
+const UPSCALER: ScreenSpec = ScreenSpec {
+    subtitle: "Eigene HD-Assets aus den Originaldaten erzeugen (Full-Lauf).",
+    primary: "Full-Lauf starten",
+    empty: "Noch kein Lauf gestartet. Python, NUTcracker und RealESRGAN werden bei Bedarf geladen.",
+    running: "Full-Lauf läuft: Schritt 3 von 4 (Alpha-Bleed), 42 % geschafft.",
+    error: "Nicht genug Plattenplatz: Der Lauf braucht 12 GB, frei sind 4,1 GB.",
+    success: "Full-Lauf beendet: 2.204 Texturen, 1.187 Hintergründe, hd.json geschrieben.",
+    disabled: "Upscaler gesperrt: keine Vulkan-fähige GPU gefunden.",
+    steps: ["Extrahieren", "Hochskalieren", "Alpha-Bleed", "Ausliefern"],
+    logs: [
+        "[00:00:01] Vorflug: Vulkan-Gerät gefunden, 6,2 GB RAM frei",
+        "[00:00:01] Plattenplatz: 48 GB frei, Lauf braucht 12 GB",
+        "[00:00:02] Extraktion der Kostüme gestartet (NUTcracker)",
+        "[00:01:12] 2.204 Kostüm-Zellen zerlegt",
+        "[00:01:13] Hochskalieren gestartet (RealESRGAN NCNN Vulkan)",
+        "[00:14:40] 640 von 1.187 Hintergründen hochskaliert",
+        "[00:42:10] 1.187 von 1.187 Hintergründen hochskaliert",
+        "[00:42:11] Alpha-Bleed Modell geladen",
+        "[00:58:02] Alpha-Bleed fertig, 2.204 Texturen übernommen",
+        "[00:58:03] Deploy: 14.921 Dateien nach hd/ geschrieben",
+    ],
+    details: [("Modus", "Full-Lauf"), ("Ziel", "hd/")],
+};
+
+const EXTRAS: ScreenSpec = ScreenSpec {
+    subtitle: "4K-Videos, Musik-Import und eigene HD-Pakete.",
+    primary: "Videos laden",
+    empty: "Keine Extras installiert. 4K-Videos und Musik-Import sind noch offen.",
+    running: "Video-Download läuft: Datei 2 von 3, 38 % geladen.",
+    error: "Netz nicht erreichbar. Die Video-Liste konnte nicht geladen werden.",
+    success: "Extras fertig: 3 Videos in hd/videos, Musik-Import konvertiert 68 Cues.",
+    disabled: "Extras gesperrt: Auf Android gibt es keinen lokalen Video-Download.",
+    steps: ["Video-Liste holen", "4K-Video laden", "Datei prüfen", "Ziel prüfen"],
+    logs: [
+        "[00:00:01] Video-Liste von archive.org geholt: 3 Einträge",
+        "[00:00:02] Intro: 1,2 GB, 3840x2160",
+        "[00:00:02] Piratey Show: 2,1 GB, 3840x2160",
+        "[00:00:03] Ende: 1,8 GB, 3840x2160",
+        "[00:00:04] Intro gestartet, bereits vorhandene Datei übersprungen",
+        "[00:00:30] Piratey Show zu 38 % geladen",
+        "[00:00:31] Teildatei .part bleibt bei Abbruch liegen",
+        "[00:01:02] Piratey Show geladen, Größe geprüft",
+        "[00:01:03] Ende geladen, Größe geprüft",
+        "[00:01:04] Musik-Import: 68 Cues konvertiert",
+    ],
+    details: [("Videos", "hd/videos"), ("Musik", "68 Cues")],
+};
+
+const SETTINGS: ScreenSpec = ScreenSpec {
+    subtitle: "HD-Grafik, CD-Musik und HD-Pfad für COMI.",
+    primary: "Einstellungen speichern",
+    empty: "Noch keine Einstellungen gesetzt. HD-Grafik und CD-Musik sind standardmäßig an.",
+    running: "Einstellungen werden gespeichert und die Engine prüft den HD-Pfad.",
+    error: "Der HD-Pfad existiert nicht oder enthält keine hd.json.",
+    success: "Einstellungen gespeichert: HD-Grafik an, CD-Musik an, HD-Pfad gültig.",
+    disabled: "Einstellungen gesperrt: ScummVM läuft gerade für dieses Spiel.",
+    steps: ["Werte lesen", "HD-Pfad prüfen", "hd.json lesen", "In scummvm.ini schreiben"],
+    logs: [
+        "[00:00:01] hd_enabled=true",
+        "[00:00:01] hq_music=true",
+        "[00:00:01] hd_path=release/linux/hd",
+        "[00:00:02] hd.json gelesen: Version 1.0.11",
+        "[00:00:02] Basisordner vorhanden: backgrounds, objects, costumes, fonts",
+        "[00:00:03] Status: 1.204 Bausteine vollständig",
+        "[00:00:03] scummvm.ini gelesen: Domain comi",
+        "[00:00:04] Schalter HD und CD-Musik geschrieben",
+        "[00:00:04] Prüfung: HD-Pack gültig, 0 Lücken",
+        "[00:00:05] Nächster Start nutzt HD-Grafik",
+    ],
+    details: [("HD-Grafik", "an"), ("CD-Musik", "an")],
+};
+
+const UPDATE: ScreenSpec = ScreenSpec {
+    subtitle: "Launcher und Engine auf dem neuesten Stand halten.",
+    primary: "Nach Updates suchen",
+    empty: "Noch nicht nach Updates gesucht.",
+    running: "Update-Prüfung läuft, Release-Metadaten werden gelesen.",
+    error: "GitHub ist nicht erreichbar und im Cache liegt keine aktuelle Liste.",
+    success: "Alles aktuell: Launcher 0.1.0, Engine v0.0.75, HD-Paket 1.0.11.",
+    disabled: "Update gesperrt: Das Spiel läuft. Erst beenden, dann aktualisieren.",
+    steps: ["Updates abfragen", "Dateihashes vergleichen", "Neue Dateien laden", "Tausch mit Rollback"],
+    logs: [
+        "[00:00:01] Release-Liste abgerufen: 2 neuere Einträge",
+        "[00:00:01] Engine v0.0.75 installiert, v0.0.76 verfügbar",
+        "[00:00:02] Dateihashes der Engine verglichen: 3 von 14 Dateien neu",
+        "[00:00:02] HD-Paket 1.0.11 ist aktuell",
+        "[00:00:03] Download Engine-Binary: 64 MB",
+        "[00:00:12] SHA-256 der Engine-Binary geprüft",
+        "[00:00:12] Unveränderte DLLs aus dem Cache übernommen",
+        "[00:00:13] Staging neben der Installation vorbereitet",
+        "[00:00:14] Tausch: alte Dateien gesichert, neue aktiv",
+        "[00:00:15] Rollback-Datei geschrieben, Neustart erfolgreich",
+    ],
+    details: [("Launcher", "0.1.0 → 0.1.1"), ("Engine", "v0.0.75 → v0.0.76")],
+};
+
+pub fn spec(page: Page) -> &'static ScreenSpec {
+    match page {
+        Page::Setup => &SETUP,
+        Page::Packs => &PACKS,
+        Page::Upscaler => &UPSCALER,
+        Page::Extras => &EXTRAS,
+        Page::Settings => &SETTINGS,
+        Page::Update => &UPDATE,
+        Page::Home => &SETTINGS,
+    }
+}
+
+pub fn screen(page: Page, stage: Stage, compact: bool) -> El {
+    match page {
+        Page::Home => home(stage, compact),
+        _ => page_screen(page, stage, compact),
+    }
+}
+
+fn title_block(title: &str, subtitle: &str, compact: bool) -> El {
+    let p = theme::palette();
+    col()
+        .key("page-head")
+        .grow(1.0)
+        .gap(theme::SPACE_1)
+        .child(
+            text(title)
+                .key("page-title")
+                .font(theme::display_style(if compact { 20.0 } else { 24.0 }, 600.0))
+                .color(p.brass),
+        )
+        .child(
+            text(subtitle)
+                .key("page-subtitle")
+                .font(theme::body_style(if compact { 13.0 } else { 14.0 }, 400.0))
+                .color(p.parchment_dim)
+                .wrap(),
+        )
+}
+
+fn badge(stage: Stage) -> El {
+    let p = theme::palette();
+    let color = match stage {
+        Stage::Empty => p.muted,
+        Stage::Running => p.brass,
+        Stage::Error => p.parchment,
+        Stage::Success => p.tropic_light,
+        Stage::Disabled => p.muted,
+    };
+    let fill = match stage {
+        Stage::Error => p.rum,
+        Stage::Success => p.tropic_dark,
+        _ => p.ocean,
+    };
+    el()
+        .key("status-badge")
+        .role("status")
+        .fill(fill)
+        .radius(theme::RADIUS_PILL)
+        .border(1.0, color)
+        .px(theme::SPACE_3)
+        .py(theme::SPACE_1)
+        .child(
+            text(stage.badge())
+                .key("status-badge-text")
+                .font(theme::body_style(13.0, 600.0))
+                .color(color),
+        )
+}
+
+fn action_button(label: &str, key: &str, disabled: bool, compact: bool) -> El {
+    let s = theme::button_style();
+    let text_el = text(label.to_owned())
+        .font(theme::body_style(if compact { 14.0 } else { 15.0 }, 600.0))
+        .color(if disabled { theme::palette().muted } else { s.text });
+    let mut button = theme::apply_button(
+        el()
+            .key(key)
+            .role("button")
+            .label(label)
+            .focusable(!disabled)
+            .disabled(disabled)
+            .size(if compact { 200.0 } else { 220.0 }, 44.0),
+    )
+    .child(text_el);
+    if !disabled {
+        button = button.on_press(primary_action);
+    }
+    if disabled {
+        button = button
+            .fill(theme::palette().ocean)
+            .border(1.0, theme::palette().ocean_light);
+    }
+    button
+}
+
+fn primary_action(s: &mut State) {
+    s.stage = match s.stage {
+        Stage::Running | Stage::Disabled => s.stage,
+        _ => Stage::Running,
+    };
+}
+
+fn percent(stage: Stage) -> f32 {
+    match stage {
+        Stage::Empty => 0.0,
+        Stage::Running => 0.4,
+        Stage::Error => 0.45,
+        Stage::Success => 1.0,
+        Stage::Disabled => 0.0,
+    }
+}
+
+fn step_marker(index: usize, stage: Stage) -> &'static str {
+    match stage {
+        Stage::Empty | Stage::Disabled => "offen",
+        Stage::Running => match index {
+            0 => "fertig",
+            1 => "läuft",
+            _ => "offen",
+        },
+        Stage::Error => match index {
+            0 => "fertig",
+            1 => "Fehler",
+            _ => "offen",
+        },
+        Stage::Success => "fertig",
+    }
+}
+
+fn progress(stage: Stage, steps: &[&str; 4]) -> El {
+    let p = theme::palette();
+    let frac = percent(stage);
+    let label = format!("{} %", (frac * 100.0).round() as i32);
+    let head = row()
+        .key("progress-head")
+        .w_full()
+        .justify_between()
+        .items_center()
+        .child(
+            text("Fortschritt")
+                .key("progress-title")
+                .font(theme::body_style(13.0, 600.0))
+                .color(p.parchment),
+        )
+        .child(
+            text(label)
+                .key("progress-label")
+                .font(theme::body_style(13.0, 600.0))
+                .color(p.brass),
+        );
+    let fill = if frac > 0.0 {
+        theme::apply_progress_fill(el().key("progress-fill").w_frac(frac))
+    } else {
+        el().key("progress-fill").w(0.0).h(theme::progress_style().height)
+    };
+    let track = theme::apply_progress_track(el().key("progress-track").w_full())
+        .child(fill);
+    let mut step_els = Vec::new();
+    for (i, step) in steps.iter().enumerate() {
+        step_els.push(
+            text(format!("{}. {}: {}", i + 1, step, step_marker(i, stage)))
+                .key(format!("step-{i}"))
+                .font(theme::body_style(13.0, 400.0))
+                .color(if i == 1 && stage == Stage::Running {
+                    p.brass
+                } else {
+                    p.parchment_dim
+                })
+                .wrap(),
+        );
+    }
+    let step_list = col().key("step-list").w_full().gap(2.0).children(step_els);
+    col()
+        .key("progress")
+        .w_full()
+        .gap(theme::SPACE_2)
+        .child(head)
+        .child(track)
+        .child(step_list)
+}
+
+fn log_window(spec: &ScreenSpec, compact: bool) -> El {
+    let p = theme::palette();
+    let mut lines = Vec::new();
+    for (i, line) in spec.logs.iter().enumerate() {
+        lines.push(
+            text(*line)
+                .key(format!("log-line-{i}"))
+                .font(theme::body_style(12.0, 400.0))
+                .color(p.parchment_dim),
+        );
+    }
+    let view = col()
+        .key("log-scroll")
+        .w_full()
+        .h(if compact { 120.0 } else { 130.0 })
+        .scroll(ScrollSpec::default())
+        .gap(2.0)
+        .children(lines);
+    theme::apply_card(
+        col()
+            .key("log-card")
+            .w_full()
+            .gap(theme::SPACE_2)
+            .child(
+                text("Log")
+                    .key("log-title")
+                    .font(theme::body_style(13.0, 600.0))
+                    .color(p.parchment),
+            )
+            .child(view),
+    )
+}
+
+fn details(spec: &ScreenSpec) -> El {
+    let p = theme::palette();
+    let mut rows = Vec::new();
+    for (name, value) in spec.details {
+        rows.push(text(format!("{name}: {value}"))
+            .font(theme::body_style(13.0, 400.0))
+            .color(p.parchment_dim)
+            .wrap());
+    }
+    col()
+        .key("details")
+        .w_full()
+        .gap(2.0)
+        .children(rows)
+}
+
+fn page_screen(page: Page, stage: Stage, compact: bool) -> El {
+    let spec = spec(page);
+    let p = theme::palette();
+    let message = spec.message(stage);
+
+    let head = row()
+        .key("screen-head")
+        .w_full()
+        .gap(theme::SPACE_3)
+        .items_start()
+        .flex_wrap()
+        .child(title_block(page.title(), spec.subtitle, compact))
+        .child(badge(stage));
+
+    let state_card = theme::apply_card(
+        col()
+            .key("state-card")
+            .w_full()
+            .gap(theme::SPACE_2)
+            .child(
+                text(message)
+                    .key("state-message")
+                    .font(theme::body_style(if compact { 13.0 } else { 14.0 }, 400.0))
+                    .color(p.parchment)
+                    .wrap(),
+            )
+            .child(details(spec)),
+    );
+
+    let primary_disabled = matches!(stage, Stage::Running | Stage::Disabled);
+    let primary_label = match stage {
+        Stage::Error => "Erneut versuchen",
+        _ => spec.primary,
+    };
+    let mut actions = row().key("actions").gap(theme::SPACE_3).flex_wrap();
+    actions = actions.child(action_button(primary_label, "action-button", primary_disabled, compact));
+    if stage == Stage::Running {
+        let s = theme::button_style();
+        let cancel = el()
+            .key("cancel-button")
+            .role("button")
+            .label("Abbrechen")
+            .focusable(true)
+            .on_press(|s: &mut State| s.stage = Stage::Empty)
+            .fill(p.ocean)
+            .radius(s.radius)
+            .border(1.0, p.ocean_light)
+            .px(theme::SPACE_4)
+            .py(s.padding_y)
+            .child(
+                text("Abbrechen")
+                    .font(theme::body_style(if compact { 14.0 } else { 15.0 }, 600.0))
+                    .color(p.parchment),
+            );
+        actions = actions.child(cancel);
+    }
+
+    let show_progress = !matches!(stage, Stage::Empty);
+    let show_log = !matches!(stage, Stage::Empty | Stage::Disabled);
+
+    let mut body = col()
+        .key("screen")
+        .w_full()
+        .grow(1.0)
+        .gap(theme::SPACE_3)
+        .child(head)
+        .child(state_card);
+    if show_progress {
+        body = body.child(progress(stage, &spec.steps));
+    }
+    if show_log {
+        body = body.child(log_window(spec, compact));
+    }
+    body = body.child(actions);
+    body
+}
+
+fn home(stage: Stage, compact: bool) -> El {
+    let p = theme::palette();
+    let s = theme::button_style();
+    let play_disabled = stage == Stage::Disabled;
+    let mut play = theme::apply_button(
+        el()
+            .key("play-button")
+            .role("button")
+            .label("Spielen")
+            .focusable(!play_disabled)
+            .disabled(play_disabled)
+            .size(if compact { 200.0 } else { 240.0 }, 52.0),
+    )
+    .child(
+        text("Spielen")
+            .font(theme::display_style(if compact { 18.0 } else { 20.0 }, 600.0))
+            .color(if play_disabled { p.muted } else { s.text }),
+    );
+    if !play_disabled {
+        play = play.on_press(|_s: &mut State| {});
+    } else {
+        play = play.fill(p.ocean).border(1.0, p.ocean_light);
+    }
+
+    let hero = theme::apply_card(
+        col()
+            .key("hero")
+            .w_full()
+            .gap(theme::SPACE_3)
+            .items_center()
+            .child(
+                text("COMI HD")
+                    .key("hero-title")
+                    .font(theme::display_style(if compact { 30.0 } else { 38.0 }, 700.0))
+                    .color(p.brass),
+            )
+            .child(
+                text("The Curse of Monkey Island mit hochauflösenden Grafiken und CD-Musik.")
+                    .key("hero-subtitle")
+                    .font(theme::body_style(if compact { 13.0 } else { 15.0 }, 400.0))
+                    .color(p.parchment_dim)
+                    .wrap(),
+            )
+            .child(play)
+            .child(badge(stage)),
+    );
+
+    let mut status_rows = Vec::new();
+    for (name, value) in [("HD-Paket", "1.0.11"), ("Engine", "v0.0.75"), ("Reiter", "Einstellungen, dann HD")] {
+        status_rows.push(
+            text(format!("{name}: {value}"))
+                .font(theme::body_style(13.0, 400.0))
+                .color(p.parchment_dim)
+                .wrap(),
+        );
+    }
+    let status = theme::apply_card(
+        col()
+            .key("home-status")
+            .w_full()
+            .gap(theme::SPACE_2)
+            .child(
+                text("Status")
+                    .key("home-status-title")
+                    .font(theme::body_style(13.0, 600.0))
+                    .color(p.parchment),
+            )
+            .children(status_rows),
+    );
+
+    col()
+        .key("screen")
+        .w_full()
+        .grow(1.0)
+        .gap(theme::SPACE_4)
+        .child(hero)
+        .child(status)
+}
