@@ -11,6 +11,7 @@ use rune::{Env, Runtime};
 
 mod app;
 mod screens;
+mod services;
 mod theme;
 
 const DEFAULT_SIZE: (u32, u32) = (640, 400);
