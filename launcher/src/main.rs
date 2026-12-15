@@ -10,6 +10,7 @@ use rune::render::{Gpu, OFFSCREEN_FORMAT, Offscreen, Renderer, write_png};
 use rune::{Env, Runtime};
 
 mod app;
+mod platform;
 mod screens;
 mod services;
 mod theme;

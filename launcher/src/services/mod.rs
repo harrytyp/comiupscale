@@ -1,6 +1,7 @@
 pub mod archive;
 pub mod components;
 pub mod download;
+pub mod engine;
 pub mod game;
 pub mod install;
 pub mod json;
