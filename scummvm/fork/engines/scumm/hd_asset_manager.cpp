@@ -69,10 +69,14 @@ void HDAssetManager::setHDPath(const Common::String &path) {
 		_hdPath.clear();
 		return;
 	}
-	warning("HDAssetManager: HD mode ENABLED at %s", _hdPath.c_str());
-
 	// Scan backgrounds directory for room→filename mapping
 	scanBackgrounds();
+	if (_bgFiles.empty()) {
+		debug(1, "HDAssetManager: HD directory has no backgrounds, HD mode disabled");
+		_hdPath.clear();
+		return;
+	}
+	warning("HDAssetManager: HD mode ENABLED at %s", _hdPath.c_str());
 }
 
 void HDAssetManager::scanBackgrounds() {

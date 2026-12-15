@@ -8,18 +8,10 @@
     "(a) Fehlende Texte: Im neuen HD-Promptbild ist der Prompttext (255,210,82) mit 20008 px vollstaendig vorhanden (Wortboxen wie im Archivpaar: Spiel 4010, wirklich 5373, beenden? 5715, Ja 1483, Nein 3425 px, je 8bit/HD im Archiv gleich). Im Menuebild desselben Laufs (run_rapid_hd/menu.png, ohne Prompt): Prompttext 2 px, Menueflaeche 562317 px, Blau 77856 px - Menue ohne Prompt sauber und vollstaendig praesentiert.",
     "(b) Weisser Artefakt rechts: 0 px Near-white (alle Kanaele >=240) in x1900-2559, y700-1149 in hd.png (Prompt) und im 8bit-Varianten-Menuebild (Lauf 8c). Kein weisser Balken im neuen HD-Bild messbar.",
     "(c) Transparenz der Frage: Prompt-Innenflaeche x1850-2049, y780-819 in hd.png einfarbig (156,113,41), genau 1 Farbe - keine Transparenz im neuen HD-Promptbild. 8bit-Gegenmessung fehlt (Archivwert vor Fix: ebenfalls einfarbig, max. Differenz 0).",
-    "(d) Gruener Artefakt unten mittig: 0 px saettiges Gruen (G>=100, G-R>=40, G-B>=40) im unteren Mitteldrittel x853-1707, y1440-1919 in hd.png und im Menuebild desselben Laufs; Gruenmaske untere Haelfte 504 px (hd.png) bzw. 505 px (Menuebild) - Hintergrundtextur, kein neuer HD-Alleinunterschied."
+    "(d) Gruener Artefakt unten mittig: 0 px saettiges Gruen (G>=100, G-R>=40, G-B>=40) im unteren Mitteldrittel x853-1707, y1440-1919 in hd.png und im Menuebild desselben Laufs; Gruenmaske untere Haelfte 504 px (hd.png) bzw. 505 px (Menuebild) - Hintergrundtextur, kein neuer HD-Alleinunterschied.",
+    "Stand #65h (2026-12-15, Lane comi-b, Branch fix/65acht auf origin/main f9600ff7): 8bit.png nachgeliefert. Fix in hd_asset_manager.cpp: setHDPath verwirft leeres hd/ (keine Backgrounds nach scanBackgrounds), _hdScale bleibt 1, Systemgroesse 640x480. 8-Bit-Lauf (empty_hd, Treiber run_rapid65.py 8bit, Fenster fuer den 4x-Koordinatenweg auf 2560x1920 skaliert; Engine-Puffer 640x480): markers MENU panel=807072, MOVE0 prompttext=17840 panel=570906, PROMPT_FOUND y=288. Eigene Zaehlung 8bit.png (2560x1920): Prompttext (255,210,82) 17840 px Bbox x832-1763 y828-1075, Menueflaeche (255,238,123) 570906 px Bbox x84-1279 y728-1503, Blau (24,64,213) 43680 px Bbox x416-763 y812-1219; Prompt-Innenflaeche x1850-2049/y780-819 einfarbig (156,113,41); Near-white rechts 0 px; saettiges Gruen unten-mittig 0 px; Nicht-Schwarz-Anteil 97,79 %. HD-Kontrolle mit Fix (echtes hd/, HD_LAYER_MODEL=1): Prompttext 20008 px Bbox x696-1764 y530-1076 wie #65g, Menue 453268 px, Blau 39200 px (M3-Layer-Modell auf main); getenv in gfx.cpp bleibt 21. Details: messung.txt #65h, BEFUND_65h.md."
   ],
-  "questions": [
-    {
-      "text": "Die HD-Promptstufe ist mit dem gemergten Fix gemessen (Prompt 20008 px, Menueflaeche 323460 px in hd.png), aber die 8bit-Seite des Paars fehlt: der Treiber-8bit-Lauf praesentiert mit diesem Binary keinen Prompt (empty_hd: 0 px/schwarz; echtes Pack: Gate-First-Frame, Prompt 2 px; HD_OFF_UNTIL ist fuer COMI v8 wirkungslos, weil VAR_TIMER_TOTAL nie gesetzt wird). Wie soll die 8bit-Seite nachgeliefert werden?",
-      "options": [
-        "a) HD-Bild als Prompt-Nachweis akzeptieren und die 8bit-Seite aus dem Archivpaar vor dem Fix (Prompt 20008 px, Menueflaeche 502124 px) als Vergleich behalten - kein neuer 8bit-Lauf noetig, da der Fix nur den HD-Pfad aendert.",
-        "b) Echten 8bit-Lauf erst im Code ermoeglichen (HD_OFF_UNTIL fuer v8 reparieren, z.B. Fallback auf Frame-Zaehler wenn VAR_TIMER_TOTAL==0xFF, oder HD-Skalierung abschaltbar machen) und das Paar danach mit dem Treiber neu fotografieren.",
-        "c) 8bit-Seite mit einem Binary ohne HD-Pack fotografieren (natives 640x480-Fenster, auf 2560x1920 skaliert als 8bit.png uebernehmen) - gleicher Save/Raum/Klick, aber andere Praesentation als der HD-Lauf."
-      ]
-    }
-  ],
+  "questions": [],
   "bilder": [
     {
       "datei": "hd.png",
@@ -27,7 +19,8 @@
     },
     {
       "datei": "8bit.png",
-      "caption": "FEHLT: Treiber-8bit-Lauf praesentiert keinen Prompt (empty_hd: 0 px, schwarz/Garble; echtes Pack: 2 px, Gate-First-Frame) - kein neues 8bit.png erzeugt, Archivbild nicht uebernommen. Begruendung und Zahlen in findings und messung.txt (#65g, Laeufe 8a-8d)"
+      "caption": "8-Bit nach Fix (#65h, Raum 9 Save 3, Treiber run_rapid65.py 8bit mit empty_hd, Fenster 2560x1920): Prompttext (255,210,82) 17840 px Bbox x832-1763 y828-1075, Menueflaeche (255,238,123) 570906 px, blaue Balken (24,64,213) 43680 px - kein schwarzes/vergarbtes Bild"
     }
-  ]
+  ],
+  "stand": "2026-12-15 (#65h)"
 }
