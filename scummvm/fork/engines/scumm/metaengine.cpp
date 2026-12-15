@@ -36,6 +36,7 @@
 #include "backends/keymapper/standard-actions.h"
 
 #include "scumm/he/intern_he.h"
+#include "scumm/hd_settings.h"
 #include "scumm/scumm_v0.h"
 #include "scumm/scumm_v8.h"
 #include "scumm/dialogs.h"
@@ -696,6 +697,35 @@ GUI::OptionsContainerWidget *ScummMetaEngine::buildEngineOptionsWidget(GUI::GuiO
 		return new Scumm::ScummGameOptionsWidget(boss, name, target, engineOptions);
 
 	return MetaEngine::buildEngineOptionsWidget(boss, name, target);
+}
+
+bool ScummMetaEngine::getHdSettings(const Common::String &target, HdGameSettings &settings) const {
+	if (!Scumm::isComiHdDomain("scumm", ConfMan.get("gameid", target)))
+		return false;
+
+	Scumm::HdSettingsValues loaded = Scumm::loadHdSettings(target, ConfMan);
+	settings.enabled = loaded.hdEnabled;
+	settings.hqMusic = loaded.hqMusic;
+	settings.hdPath = loaded.hdPath;
+
+	Scumm::HdResolvedConfig resolved = Scumm::resolveHdConfig(target, ConfMan, ConfMan.getPath("path", target).toString('/'));
+	settings.resolvedHdPath = resolved.hdPath;
+	return true;
+}
+
+void ScummMetaEngine::saveHdSettings(const Common::String &target, const HdGameSettings &settings) const {
+	if (!Scumm::isComiHdDomain("scumm", ConfMan.get("gameid", target)))
+		return;
+
+	Scumm::HdSettingsValues values;
+	values.hdEnabled = settings.enabled;
+	values.hqMusic = settings.hqMusic;
+	values.hdPath = settings.hdPath;
+	Scumm::saveHdSettings(target, ConfMan, values);
+}
+
+Common::String ScummMetaEngine::checkHdPack(const Common::String &hdPath) const {
+	return Scumm::checkHdPack(hdPath).message;
 }
 
 static const ExtraGuiOption comiObjectLabelsOption = {

@@ -57,6 +57,28 @@ struct HdResolvedConfig {
 	Common::String source;
 };
 
+struct HdSettingsValues {
+	bool hdEnabled = true;
+	bool hqMusic = true;
+	Common::String hdPath;
+};
+
+/**
+ * Liefert true fuer die COMI-HD-Domains (Engine scumm, Spiel comi).
+ */
+bool isComiHdDomain(const Common::String &engineId, const Common::String &gameId);
+
+/**
+ * Liest die Rohwerte fuer den GUI-Tab aus der Domain (Defaults: true/true/leer).
+ */
+HdSettingsValues loadHdSettings(const Common::String &domain, const Common::ConfigManager &conf);
+
+/**
+ * Schreibt die Rohwerte in die Domain. Ein leerer hdPath entfernt den Schluessel,
+ * damit die bisherige Pfadaufloesung greift.
+ */
+void saveHdSettings(const Common::String &domain, Common::ConfigManager &conf, const HdSettingsValues &values);
+
 /**
  * Loest hd_enabled (Default true), hq_music (Default true) und hd_path
  * (Reihenfolge: aktive Domain, comi, comi-de, Geschwisterordner hd) auf.

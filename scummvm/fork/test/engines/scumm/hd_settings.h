@@ -180,6 +180,90 @@ public:
 		ConfMan.removeGameDomain(domain);
 	}
 
+	void test_domain_detection() {
+		TS_ASSERT(Scumm::isComiHdDomain("scumm", "comi"));
+		TS_ASSERT(!Scumm::isComiHdDomain("scumm", "monkey"));
+		TS_ASSERT(!Scumm::isComiHdDomain("agos", "comi"));
+	}
+
+	void test_load_settings_defaults() {
+		const Common::String domain("hd_ui_settings_defaults");
+		ConfMan.addGameDomain(domain);
+
+		Scumm::HdSettingsValues values = Scumm::loadHdSettings(domain, ConfMan);
+		TS_ASSERT_EQUALS(values.hdEnabled, true);
+		TS_ASSERT_EQUALS(values.hqMusic, true);
+		TS_ASSERT_EQUALS(values.hdPath, Common::String(""));
+
+		ConfMan.setBool("hd_enabled", false, domain);
+		ConfMan.setBool("hq_music", false, domain);
+		ConfMan.set("hd_path", "/from/config/hd", domain);
+
+		values = Scumm::loadHdSettings(domain, ConfMan);
+		TS_ASSERT_EQUALS(values.hdEnabled, false);
+		TS_ASSERT_EQUALS(values.hqMusic, false);
+		TS_ASSERT_EQUALS(values.hdPath, Common::String("/from/config/hd"));
+
+		ConfMan.removeGameDomain(domain);
+	}
+
+	void test_save_settings_writes_domain() {
+		const Common::String domain("hd_ui_settings_save");
+		const Common::String other("hd_ui_settings_other");
+		ConfMan.addGameDomain(domain);
+		ConfMan.addGameDomain(other);
+
+		Scumm::HdSettingsValues values;
+		values.hdEnabled = false;
+		values.hqMusic = false;
+		values.hdPath = "/saved/hd";
+		Scumm::saveHdSettings(domain, ConfMan, values);
+
+		TS_ASSERT(ConfMan.hasKey("hd_enabled", domain));
+		TS_ASSERT(ConfMan.hasKey("hq_music", domain));
+		TS_ASSERT(ConfMan.hasKey("hd_path", domain));
+		TS_ASSERT_EQUALS(ConfMan.getBool("hd_enabled", domain), false);
+		TS_ASSERT_EQUALS(ConfMan.getBool("hq_music", domain), false);
+		TS_ASSERT_EQUALS(ConfMan.get("hd_path", domain), Common::String("/saved/hd"));
+		TS_ASSERT(!ConfMan.hasKey("hd_path", other));
+
+		values.hdEnabled = true;
+		values.hdPath.clear();
+		Scumm::saveHdSettings(domain, ConfMan, values);
+		TS_ASSERT(!ConfMan.hasKey("hd_path", domain));
+		TS_ASSERT(ConfMan.hasKey("hd_enabled", domain));
+		TS_ASSERT(ConfMan.hasKey("hq_music", domain));
+
+		Scumm::HdResolvedConfig resolved = Scumm::resolveHdConfig(domain, ConfMan, "/games/comi");
+		TS_ASSERT_EQUALS(resolved.hdPath, Common::String("/games/hd"));
+		TS_ASSERT_EQUALS(resolved.source, Common::String("sibling"));
+
+		ConfMan.removeGameDomain(domain);
+		ConfMan.removeGameDomain(other);
+	}
+
+	void test_ui_status_message_temp_folder() {
+		const Common::String root = tempRoot("ui");
+		TS_ASSERT(makeDir(root));
+		TS_ASSERT(makeDir(root + "/backgrounds"));
+		TS_ASSERT(makeDir(root + "/objects"));
+		TS_ASSERT(writeTextFile(root + "/backgrounds/bg_0000.png", "x"));
+		TS_ASSERT(writeTextFile(root + "/objects/obj_0000.png", "x"));
+		TS_ASSERT(writeTextFile(root + "/hd.json",
+			"{\"schema\":1,\"name\":\"ui-pack\",\"version\":\"3.0.0\"}"));
+
+		Scumm::HdPackStatus status = Scumm::checkHdPack(root);
+		TS_ASSERT(status.valid);
+		TS_ASSERT(status.message.contains("HD pack OK"));
+		TS_ASSERT(status.message.contains("3.0.0"));
+
+		Scumm::HdPackStatus missing = Scumm::checkHdPack(root + "/missing");
+		TS_ASSERT(!missing.valid);
+		TS_ASSERT(!missing.message.empty());
+
+		cleanupPack(root, true);
+	}
+
 	void test_status_valid_pack() {
 		const Common::String root = tempRoot("valid");
 		TS_ASSERT(makeDir(root));

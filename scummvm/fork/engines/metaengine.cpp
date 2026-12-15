@@ -462,6 +462,17 @@ GUI::OptionsContainerWidget *MetaEngine::buildEngineOptionsWidget(GUI::GuiObject
 	return new GUI::ExtraGuiOptionsWidget(boss, name, target, engineOptions);
 }
 
+bool MetaEngine::getHdSettings(const Common::String &target, HdGameSettings &settings) const {
+	return false;
+}
+
+void MetaEngine::saveHdSettings(const Common::String &target, const HdGameSettings &settings) const {
+}
+
+Common::String MetaEngine::checkHdPack(const Common::String &hdPath) const {
+	return Common::String();
+}
+
 bool MetaEngine::removeSaveState(const char *target, int slot) const {
 	if (!hasFeature(kSavesUseExtendedFormat))
 		return false;

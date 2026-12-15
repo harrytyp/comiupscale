@@ -42,6 +42,7 @@
 #include "gui/fluidsynth-dialog.h"
 #include "gui/themebrowser.h"
 #include "gui/massadd.h"
+#include "gui/editgamedialog.h"
 #include "gui/options.h"
 #include "gui/widgets/tab.h"
 #include "gui/launcher.h"
@@ -83,6 +84,24 @@ void loopThroughTabs(GUI::Dialog &dialog, const Common::String &lang, Graphics::
 			Common::String suffix = Common::String::format("-%d-%dx%d-%s.png", tabNo + 1, g_system->getOverlayWidth(), g_system->getOverlayHeight(), lang.c_str());
 			tabWidget->setActiveTab(tabNo);
 			handleSimpleDialog(dialog, name + suffix, surf);
+		}
+	}
+	dialog.close();
+}
+
+void loopThroughEditGameTabs(EditGameDialog &dialog, const Common::String &lang, Graphics::Surface surf, const Common::String &name) {
+	dialog.open();
+	dialog.reflowLayout();
+
+	Widget *widget = dialog.findWidget((uint32)kTabWidget);
+	if (widget) {
+		TabWidget *tabWidget = (TabWidget *)widget;
+		for (int tabNo = 0; tabNo < tabWidget->getTabCount(); tabNo++) {
+			Common::String suffix = Common::String::format("-%d-%dx%d-overlay%dx%d-%s.png", tabNo + 1, g_system->getWidth(), g_system->getHeight(), g_system->getOverlayWidth(), g_system->getOverlayHeight(), lang.c_str());
+			tabWidget->setActiveTab(tabNo);
+			g_gui.redrawFull();
+			g_system->grabOverlay(surf);
+			saveGUISnapshot(surf, name + suffix);
 		}
 	}
 	dialog.close();
@@ -154,6 +173,13 @@ void dumpDialogs(const Common::String &message, const Common::String &lang) {
 	LauncherSimple launcherDialog("Launcher");
 	GUI::GlobalOptionsDialog globalOptionsDialog(&launcherDialog);
 	loopThroughTabs(globalOptionsDialog, lang, surf, "GlobalOptionDialog");
+
+	// EditGameDialog for each configured game domain
+	const Common::ConfigManager::DomainMap &domains = ConfMan.getGameDomains();
+	for (const auto &domain : domains) {
+		GUI::EditGameDialog editGameDialog(domain._key);
+		loopThroughEditGameTabs(editGameDialog, lang, surf, "EditGameDialog-" + Common::String(domain._key));
+	}
 
 	// LauncherDialog
 #if 0

@@ -78,6 +78,9 @@ enum {
 	kCmdSaveBrowser = 'PSAV',
 	kCmdSavePathClear = 'PSAC',
 	kCmdCheckIntegrity = 'PCHI',
+	kCmdHdBrowser = 'PHDB',
+	kCmdHdCheck = 'PHDC',
+	kCmdHdPathClear = 'PHDX',
 
 	kGraphicsTabContainerReflowCmd = 'gtcr'
 };
@@ -317,6 +320,38 @@ EditGameDialog::EditGameDialog(const Common::String &domain)
 	_savePathClearButton = addClearButton(tab, "GameOptions_Paths.SavePathClearButton", kCmdSavePathClear);
 
 	//
+	// 8b) The HD settings tab (only for COMI domains)
+	//
+	if (enginePlugin) {
+		const MetaEngine &metaEngine = enginePlugin->get<MetaEngine>();
+		HdGameSettings hdSettings;
+		if (metaEngine.getHdSettings(_domain, hdSettings)) {
+			_metaEngine = &metaEngine;
+			_hasHdTab = true;
+			_hdResolvedPath = hdSettings.resolvedHdPath;
+
+			tab->addTab(_("HD"), "GameOptions_HD");
+
+			_hdEnabledCheckbox = new CheckboxWidget(tab, "GameOptions_HD.HdEnabledCheckbox", _("Enable HD graphics"), _("Use the HD asset pack if available"));
+			_hdEnabledCheckbox->setState(hdSettings.enabled);
+
+			_hqMusicCheckbox = new CheckboxWidget(tab, "GameOptions_HD.HqMusicCheckbox", _("Use CD music"), _("Use CD-quality music from the HD pack"));
+			_hqMusicCheckbox->setState(hdSettings.hqMusic);
+
+			new ButtonWidget(tab, "GameOptions_HD.HdPath", _("HD Path:"), _("Directory containing the HD asset pack"), kCmdHdBrowser);
+			_hdPathWidget = new EditTextWidget(tab, "GameOptions_HD.HdPathText", Common::U32String(hdSettings.hdPath), _("Directory containing the HD asset pack; empty uses automatic detection"));
+			_hdPathClearButton = addClearButton(tab, "GameOptions_HD.HdPathClearButton", kCmdHdPathClear);
+
+			_hdStatusLabel = new StaticTextWidget(tab, "GameOptions_HD.HdStatus", _("HD pack status not checked"), _("Status of the HD asset pack"));
+			Common::String status = metaEngine.checkHdPack(_hdResolvedPath);
+			if (!status.empty())
+				_hdStatusLabel->setLabel(status);
+
+			new ButtonWidget(tab, "GameOptions_HD.HdCheck", _("Check HD Pack"), _("Check the HD asset pack at the selected path"), kCmdHdCheck);
+		}
+	}
+
+	//
 	// 9) The Achievements & The Statistics tabs
 	//
 	if (enginePlugin) {
@@ -462,6 +497,8 @@ void EditGameDialog::open() {
 		_engineOptions->load();
 	}
 
+	loadHdSettings();
+
 	const Common::Platform platform = Common::parsePlatform(ConfMan.get("platform", _domain));
 
 	if (ConfMan.hasKey("platform", _domain)) {
@@ -525,11 +562,37 @@ void EditGameDialog::apply() {
 	else
 		ConfMan.set("platform", Common::getPlatformCode(platform), _domain);
 
+	if (_hasHdTab && _metaEngine) {
+		HdGameSettings hdSettings;
+		hdSettings.enabled = _hdEnabledCheckbox->getState();
+		hdSettings.hqMusic = _hqMusicCheckbox->getState();
+		hdSettings.hdPath = Common::convertFromU32String(_hdPathWidget->getEditString());
+		_metaEngine->saveHdSettings(_domain, hdSettings);
+	}
+
 	if (_engineOptions) {
 		_engineOptions->save();
 	}
 
 	OptionsDialog::apply();
+}
+
+void EditGameDialog::loadHdSettings() {
+	if (!_hasHdTab || !_metaEngine)
+		return;
+
+	HdGameSettings hdSettings;
+	if (!_metaEngine->getHdSettings(_domain, hdSettings))
+		return;
+
+	_hdEnabledCheckbox->setState(hdSettings.enabled);
+	_hqMusicCheckbox->setState(hdSettings.hqMusic);
+	_hdPathWidget->setEditString(Common::U32String(hdSettings.hdPath));
+	_hdResolvedPath = hdSettings.resolvedHdPath;
+
+	Common::String status = _metaEngine->checkHdPack(_hdResolvedPath);
+	if (!status.empty())
+		_hdStatusLabel->setLabel(status);
 }
 
 void EditGameDialog::handleCommand(CommandSender *sender, uint32 cmd, uint32 data) {
@@ -639,6 +702,37 @@ void EditGameDialog::handleCommand(CommandSender *sender, uint32 cmd, uint32 dat
 	case kCmdExtraPathClear:
 		_extraPathWidget->setLabel(Common::Path());
 		break;
+
+	case kCmdHdBrowser:
+	{
+		BrowserDialog browser(_("Select directory with HD assets"), true);
+		if (browser.runModal() > 0) {
+			Common::FSNode dir(browser.getResult());
+			_hdPathWidget->setEditString(Common::U32String(dir.getPath().toString('/')));
+			g_gui.scheduleTopDialogRedraw();
+		}
+		g_gui.scheduleTopDialogRedraw();
+		break;
+	}
+
+	case kCmdHdPathClear:
+		_hdPathWidget->setEditString(Common::U32String());
+		g_gui.scheduleTopDialogRedraw();
+		break;
+
+	case kCmdHdCheck:
+	{
+		if (_metaEngine) {
+			Common::String path = Common::convertFromU32String(_hdPathWidget->getEditString());
+			if (path.empty())
+				path = _hdResolvedPath;
+			Common::String status = _metaEngine->checkHdPack(path);
+			if (!status.empty())
+				_hdStatusLabel->setLabel(status);
+			g_gui.scheduleTopDialogRedraw();
+		}
+		break;
+	}
 
 	case kCmdSavePathClear:
 		_savePathWidget->setLabel(Common::Path());

@@ -1527,6 +1527,35 @@
 		</layout>
 	</dialog>
 
+	<dialog name = 'GameOptions_HD' overlays = 'Dialog.GameOptions.TabWidget' shading = 'dim'>
+		<layout type = 'vertical' padding = '8, 8, 8, 8' spacing = '4'>
+			<widget name = 'HdEnabledCheckbox'
+					type = 'Checkbox'
+			/>
+			<widget name = 'HqMusicCheckbox'
+					type = 'Checkbox'
+			/>
+			<layout type = 'horizontal' padding = '0, 0, 0, 0' spacing = '16' align = 'center'>
+				<widget name = 'HdPath'
+						type = 'Button'
+				/>
+				<widget name = 'HdPathText'
+						height = 'Globals.Line.Height'
+				/>
+				<widget name = 'HdPathClearButton'
+						height = 'Globals.Line.Height'
+						width = 'Globals.Line.Height'
+				/>
+			</layout>
+			<widget name = 'HdStatus'
+					height = 'Globals.Line.Height'
+			/>
+			<widget name = 'HdCheck'
+					type = 'Button'
+			/>
+		</layout>
+	</dialog>
+
 	<dialog name = 'GlobalMenu' overlays = 'screen_center'>
 		<layout type = 'vertical' padding = '2, 2, 2, 6' align = 'center' spacing='0'>
 			<widget name = 'Title'

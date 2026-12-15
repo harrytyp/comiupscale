@@ -81,6 +81,30 @@ HdResolvedConfig resolveHdConfig(const HdConfigValues &values) {
 	return result;
 }
 
+bool isComiHdDomain(const Common::String &engineId, const Common::String &gameId) {
+	return engineId.equalsIgnoreCase("scumm") && gameId.equalsIgnoreCase("comi");
+}
+
+HdSettingsValues loadHdSettings(const Common::String &domain, const Common::ConfigManager &conf) {
+	HdSettingsValues values;
+	values.hdEnabled = readConfigBool(conf, "hd_enabled", domain, true);
+	values.hqMusic = readConfigBool(conf, "hq_music", domain, true);
+	if (!domain.empty() && conf.hasKey("hd_path", domain))
+		values.hdPath = conf.get("hd_path", domain);
+	return values;
+}
+
+void saveHdSettings(const Common::String &domain, Common::ConfigManager &conf, const HdSettingsValues &values) {
+	if (domain.empty())
+		return;
+	conf.setBool("hd_enabled", values.hdEnabled, domain);
+	conf.setBool("hq_music", values.hqMusic, domain);
+	if (values.hdPath.empty())
+		conf.removeKey("hd_path", domain);
+	else
+		conf.set("hd_path", values.hdPath, domain);
+}
+
 HdResolvedConfig resolveHdConfig(const Common::String &domain, const Common::ConfigManager &conf, const Common::String &gameDir) {
 	HdConfigValues values;
 	values.activeDomain = domain;
