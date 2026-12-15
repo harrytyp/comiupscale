@@ -1,0 +1,67 @@
+use std::fs;
+use std::path::PathBuf;
+use std::process::Command;
+
+fn binary() -> &'static str {
+    env!("CARGO_BIN_EXE_comi-hd-launcher")
+}
+
+#[test]
+fn smoke_selftest_tree_and_headless_png() {
+    let selftest = Command::new(binary())
+        .arg("--selftest")
+        .output()
+        .expect("run --selftest");
+    assert!(
+        selftest.status.success(),
+        "selftest failed: {}",
+        String::from_utf8_lossy(&selftest.stderr)
+    );
+    let stdout = String::from_utf8_lossy(&selftest.stdout);
+    assert!(stdout.contains("selftest ok"), "unexpected selftest output: {stdout}");
+
+    let tree = Command::new(binary())
+        .arg("--dump-tree")
+        .output()
+        .expect("run --dump-tree");
+    assert!(
+        tree.status.success(),
+        "dump-tree failed: {}",
+        String::from_utf8_lossy(&tree.stderr)
+    );
+    let tree_stdout = String::from_utf8_lossy(&tree.stdout);
+    assert!(tree_stdout.contains("play-button"), "tree missing play-button: {tree_stdout}");
+    assert!(tree_stdout.lines().count() > 1, "tree output is empty");
+
+    let out = std::env::temp_dir().join(format!(
+        "comi-hd-launcher-smoke-{}.png",
+        std::process::id()
+    ));
+    let _ = fs::remove_file(&out);
+    let headless = Command::new(binary())
+        .args([
+            "--headless",
+            "--page",
+            "home",
+            "--size",
+            "640x400",
+            "--out",
+        ])
+        .arg(&out)
+        .output()
+        .expect("run --headless");
+    assert!(
+        headless.status.success(),
+        "headless failed: {}",
+        String::from_utf8_lossy(&headless.stderr)
+    );
+    let bytes = fs::read(&out).expect("headless PNG exists");
+    assert!(bytes.len() > 8, "PNG too small: {} bytes", bytes.len());
+    assert_eq!(&bytes[..8], b"\x89PNG\r\n\x1a\n", "not a PNG signature");
+    assert_eq!(
+        (u32::from_be_bytes(bytes[16..20].try_into().unwrap()), u32::from_be_bytes(bytes[20..24].try_into().unwrap())),
+        (640, 400),
+        "unexpected PNG dimensions"
+    );
+    let _ = fs::remove_file(PathBuf::from(&out));
+}
