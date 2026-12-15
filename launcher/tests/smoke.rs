@@ -65,3 +65,54 @@ fn smoke_selftest_tree_and_headless_png() {
     );
     let _ = fs::remove_file(PathBuf::from(&out));
 }
+
+
+#[test]
+fn logs_page_headless_png_and_tree_nodes() {
+    let tree = Command::new(binary())
+        .args(["--dump-tree", "--page", "logs", "--state", "success"])
+        .output()
+        .expect("run logs dump-tree");
+    assert!(
+        tree.status.success(),
+        "logs dump-tree failed: {}",
+        String::from_utf8_lossy(&tree.stderr)
+    );
+    let tree_stdout = String::from_utf8_lossy(&tree.stdout);
+    for key in [
+        "nav-logs",
+        "report-save-button",
+        "issue-open-button",
+        "state-message",
+        "log-line-0",
+    ] {
+        assert!(tree_stdout.contains(key), "logs tree missing {key}: {tree_stdout}");
+    }
+
+    let out = std::env::temp_dir().join(format!(
+        "comi-hd-launcher-logs-smoke-{}.png",
+        std::process::id()
+    ));
+    let _ = fs::remove_file(&out);
+    let headless = Command::new(binary())
+        .args([
+            "--headless",
+            "--page",
+            "logs",
+            "--state",
+            "success",
+            "--out",
+        ])
+        .arg(&out)
+        .output()
+        .expect("run logs --headless");
+    assert!(
+        headless.status.success(),
+        "logs headless failed: {}",
+        String::from_utf8_lossy(&headless.stderr)
+    );
+    let bytes = fs::read(&out).expect("logs PNG exists");
+    assert!(bytes.len() > 0, "logs PNG empty");
+    assert_eq!(&bytes[..8], b"\x89PNG\r\n\x1a\n", "not a PNG signature");
+    let _ = fs::remove_file(PathBuf::from(&out));
+}

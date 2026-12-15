@@ -15,10 +15,11 @@ pub enum Page {
     Extras,
     Settings,
     Update,
+    Logs,
 }
 
 impl Page {
-    pub const ALL: [Page; 7] = [
+    pub const ALL: [Page; 8] = [
         Page::Home,
         Page::Setup,
         Page::Packs,
@@ -26,6 +27,7 @@ impl Page {
         Page::Extras,
         Page::Settings,
         Page::Update,
+        Page::Logs,
     ];
 
     pub fn parse(value: &str) -> Result<Self, String> {
@@ -37,8 +39,9 @@ impl Page {
             "extras" => Ok(Self::Extras),
             "settings" => Ok(Self::Settings),
             "update" => Ok(Self::Update),
+            "logs" => Ok(Self::Logs),
             other => Err(format!(
-                "unknown page {other:?}; supported pages: home, setup, packs, upscaler, extras, settings, update"
+                "unknown page {other:?}; supported pages: home, setup, packs, upscaler, extras, settings, update, logs"
             )),
         }
     }
@@ -52,6 +55,7 @@ impl Page {
             Self::Extras => "extras",
             Self::Settings => "settings",
             Self::Update => "update",
+            Self::Logs => "logs",
         }
     }
 
@@ -64,6 +68,7 @@ impl Page {
             Self::Extras => "Extras",
             Self::Settings => "Einstellungen",
             Self::Update => "Update",
+            Self::Logs => "Logs",
         }
     }
 
@@ -76,6 +81,7 @@ impl Page {
             Self::Extras => "nav-extras",
             Self::Settings => "nav-settings",
             Self::Update => "nav-update",
+            Self::Logs => "nav-logs",
         }
     }
 }
@@ -312,8 +318,14 @@ fn back_button(compact: bool) -> El {
 
 fn nav_row(current: Page, compact: bool) -> El {
     let tab = theme::tab_style();
+    let logs_nav = current == Page::Logs;
+    let nav_px = if logs_nav { 8.0 } else { tab.padding_x };
+    let nav_gap = if logs_nav { 4.0 } else { theme::SPACE_2 };
     let mut items = Vec::new();
     for page in Page::ALL {
+        if page == Page::Logs && !logs_nav {
+            continue;
+        }
         let active = page == current;
         let fill = if active { tab.active_fill } else { tab.inactive_fill };
         let color = if active { tab.active_text } else { tab.inactive_text };
@@ -326,7 +338,7 @@ fn nav_row(current: Page, compact: bool) -> El {
             .fill(fill)
             .radius(tab.radius)
             .border(tab.border_width, tab.border)
-            .px(tab.padding_x)
+            .px(nav_px)
             .py(tab.padding_y)
             .child(
                 text(page.title())
@@ -341,7 +353,7 @@ fn nav_row(current: Page, compact: bool) -> El {
     row()
         .key("nav")
         .w_full()
-        .gap(theme::SPACE_2)
+        .gap(nav_gap)
         .flex_wrap()
         .children(items)
 }
