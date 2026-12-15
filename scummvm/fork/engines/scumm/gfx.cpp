@@ -2299,6 +2299,9 @@ void hdScaleSmushFrame(const byte *src, int srcStride, int srcW, int srcH,
 	static int blurCap = 0;
 	static int *colSums = nullptr;
 	static int colCap = 0;
+	static int *hIdx = nullptr, *vIdx = nullptr;
+	static float *hW = nullptr, *vW = nullptr;
+	static int hwCap = 0, vwCap = 0;
 	const int hNeeded = hdW * srcH;
 	if (hbufCap < hNeeded) {
 		free(hbuf);
@@ -2316,65 +2319,95 @@ void hdScaleSmushFrame(const byte *src, int srcStride, int srcW, int srcH,
 		colSums = (int *)malloc((size_t)hdW * 3 * sizeof(int));
 		colCap = colSums ? hdW * 3 : 0;
 	}
-	if (!hbuf || !blurH || !colSums)
+	if (hwCap < hdW) {
+		free(hIdx); free(hW);
+		hIdx = (int *)malloc((size_t)hdW * 6 * sizeof(int));
+		hW = (float *)malloc((size_t)hdW * 6 * sizeof(float));
+		hwCap = (hIdx && hW) ? hdW : 0;
+	}
+	if (vwCap < hdH) {
+		free(vIdx); free(vW);
+		vIdx = (int *)malloc((size_t)hdH * 6 * sizeof(int));
+		vW = (float *)malloc((size_t)hdH * 6 * sizeof(float));
+		vwCap = (vIdx && vW) ? hdH : 0;
+	}
+	if (!hbuf || !blurH || !colSums || !hIdx || !hW || !vIdx || !vW)
 		return;
 
-	// Waagerecht: indizierte Quelle ueber die Videopalette in RGB wandeln.
+	for (int x = 0; x < hdW; x++) {
+		const double sx = ((x + 0.5) * srcW / hdW) - 0.5;
+		const int x0 = (int)floor(sx);
+		double sum = 0.0;
+		for (int k = 0; k < 6; k++) {
+			const double w = hdLanczos3(sx - (x0 + k - 2));
+			hW[x * 6 + k] = (float)w;
+			sum += w;
+		}
+		if (sum == 0.0)
+			sum = 1.0;
+		for (int k = 0; k < 6; k++) {
+			hW[x * 6 + k] = (float)(hW[x * 6 + k] / sum);
+			hIdx[x * 6 + k] = CLIP(x0 + k - 2, 0, srcW - 1);
+		}
+	}
+	for (int y = 0; y < hdH; y++) {
+		const double sy = ((y + 0.5) * srcH / hdH) - 0.5;
+		const int y0 = (int)floor(sy);
+		double sum = 0.0;
+		for (int k = 0; k < 6; k++) {
+			const double w = hdLanczos3(sy - (y0 + k - 2));
+			vW[y * 6 + k] = (float)w;
+			sum += w;
+		}
+		if (sum == 0.0)
+			sum = 1.0;
+		for (int k = 0; k < 6; k++) {
+			vW[y * 6 + k] = (float)(vW[y * 6 + k] / sum);
+			vIdx[y * 6 + k] = CLIP(y0 + k - 2, 0, srcH - 1);
+		}
+	}
+
 	for (int y = 0; y < srcH; y++) {
 		const byte *row = src + (size_t)y * srcStride;
 		uint32 *out = hbuf + (size_t)y * hdW;
 		for (int x = 0; x < hdW; x++) {
-			const double sx = ((x + 0.5) * srcW / hdW) - 0.5;
-			const int x0 = (int)floor(sx);
-			double sum[3] = { 0.0, 0.0, 0.0 };
-			double wsum = 0.0;
-			for (int k = -2; k <= 3; k++) {
-				const double w = hdLanczos3(sx - (x0 + k));
-				if (w == 0.0)
+			float r = 0.0f, g = 0.0f, b = 0.0f;
+			const int *xi = hIdx + x * 6;
+			const float *ww = hW + x * 6;
+			for (int k = 0; k < 6; k++) {
+				const float w = ww[k];
+				if (w == 0.0f)
 					continue;
-				const int xi = CLIP(x0 + k, 0, srcW - 1);
-				const byte p = row[xi];
-				sum[0] += w * pal[p * 3 + 0];
-				sum[1] += w * pal[p * 3 + 1];
-				sum[2] += w * pal[p * 3 + 2];
-				wsum += w;
+				const byte p = row[xi[k]];
+				r += w * pal[p * 3 + 0];
+				g += w * pal[p * 3 + 1];
+				b += w * pal[p * 3 + 2];
 			}
-			const int r = wsum != 0.0 ? CLIP((int)(sum[0] / wsum + 0.5), 0, 255) : 0;
-			const int g = wsum != 0.0 ? CLIP((int)(sum[1] / wsum + 0.5), 0, 255) : 0;
-			const int b = wsum != 0.0 ? CLIP((int)(sum[2] / wsum + 0.5), 0, 255) : 0;
-			out[x] = (uint32)r | ((uint32)g << 8) | ((uint32)b << 16);
+			out[x] = (uint32)CLIP((int)(r + 0.5f), 0, 255)
+			       | ((uint32)CLIP((int)(g + 0.5f), 0, 255) << 8)
+			       | ((uint32)CLIP((int)(b + 0.5f), 0, 255) << 16);
 		}
 	}
-	// Senkrecht: auf die HD-Hoehe des Hintergrunds.
 	for (int y = 0; y < hdH; y++) {
-		const double sy = ((y + 0.5) * srcH / hdH) - 0.5;
-		const int y0 = (int)floor(sy);
-		double w[6];
-		int yi[6];
-		double wsum = 0.0;
-		for (int k = -2; k <= 3; k++) {
-			w[k + 2] = hdLanczos3(sy - (y0 + k));
-			yi[k + 2] = CLIP(y0 + k, 0, srcH - 1);
-			wsum += w[k + 2];
-		}
 		uint32 *out = dst + (size_t)y * hdW;
+		const int *yi = vIdx + y * 6;
+		const float *ww = vW + y * 6;
 		for (int x = 0; x < hdW; x++) {
-			double sum[3] = { 0.0, 0.0, 0.0 };
-			for (int t = 0; t < 6; t++) {
-				if (w[t] == 0.0)
+			float r = 0.0f, g = 0.0f, b = 0.0f;
+			for (int k = 0; k < 6; k++) {
+				const float w = ww[k];
+				if (w == 0.0f)
 					continue;
-				const uint32 p = hbuf[(size_t)yi[t] * hdW + x];
-				sum[0] += w[t] * (p & 0xFF);
-				sum[1] += w[t] * ((p >> 8) & 0xFF);
-				sum[2] += w[t] * ((p >> 16) & 0xFF);
+				const uint32 p = hbuf[(size_t)yi[k] * hdW + x];
+				r += w * (p & 0xFF);
+				g += w * ((p >> 8) & 0xFF);
+				b += w * ((p >> 16) & 0xFF);
 			}
-			const int r = wsum != 0.0 ? CLIP((int)(sum[0] / wsum + 0.5), 0, 255) : 0;
-			const int g = wsum != 0.0 ? CLIP((int)(sum[1] / wsum + 0.5), 0, 255) : 0;
-			const int b = wsum != 0.0 ? CLIP((int)(sum[2] / wsum + 0.5), 0, 255) : 0;
-			out[x] = (uint32)r | ((uint32)g << 8) | ((uint32)b << 16) | 0xFF000000u;
+			out[x] = (uint32)CLIP((int)(r + 0.5f), 0, 255)
+			       | ((uint32)CLIP((int)(g + 0.5f), 0, 255) << 8)
+			       | ((uint32)CLIP((int)(b + 0.5f), 0, 255) << 16) | 0xFF000000u;
 		}
 	}
-	// Unscharf-Maske (Box 9x9, Staerke 1.5): erhaelt die Kanten der HD-Skalierung.
 	const int R = 4;
 	const int side = 2 * R + 1;
 	for (int y = 0; y < hdH; y++) {
@@ -2386,7 +2419,7 @@ void hdScaleSmushFrame(const byte *src, int srcStride, int srcW, int srcH,
 			sr += p & 0xFF; sg += (p >> 8) & 0xFF; sb += (p >> 16) & 0xFF;
 		}
 		for (int x = 0; x < hdW; x++) {
-			out[x] = (uint32)(sr / side) | ((uint32)(sg / side) << 8) | ((uint32)(sb / side) << 16);
+			out[x] = (uint32)((sr * 7282) >> 16) | ((uint32)((sg * 7282) >> 16) << 8) | ((uint32)((sb * 7282) >> 16) << 16);
 			const uint32 po = in[CLIP(x - R, 0, hdW - 1)];
 			const uint32 pi = in[CLIP(x + R + 1, 0, hdW - 1)];
 			sr += (int)(pi & 0xFF) - (int)(po & 0xFF);
@@ -2409,9 +2442,9 @@ void hdScaleSmushFrame(const byte *src, int srcStride, int srcW, int srcH,
 		for (int x = 0; x < hdW; x++) {
 			const uint32 p = out[x];
 			const int orr = p & 0xFF, og = (p >> 8) & 0xFF, ob = (p >> 16) & 0xFF;
-			const int br = colSums[x * 3 + 0] / side;
-			const int bg = colSums[x * 3 + 1] / side;
-			const int bb = colSums[x * 3 + 2] / side;
+			const int br = (colSums[x * 3 + 0] * 7282) >> 16;
+			const int bg = (colSums[x * 3 + 1] * 7282) >> 16;
+			const int bb = (colSums[x * 3 + 2] * 7282) >> 16;
 			const int r = CLIP((int)(orr + 1.5 * (orr - br)), 0, 255);
 			const int g = CLIP((int)(og + 1.5 * (og - bg)), 0, 255);
 			const int b = CLIP((int)(ob + 1.5 * (ob - bb)), 0, 255);
