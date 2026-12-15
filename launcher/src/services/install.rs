@@ -2,15 +2,14 @@
 //! HD-Pack pruefen, State und scummvm.ini schreiben.
 
 use std::collections::{BTreeMap, BTreeSet};
-use std::fmt::Write as _;
 use std::fs;
-use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 
 use super::archive::{self, Limits};
 use super::components::{self, Component, ComponentSpec, Feature};
 use super::download::{self, sha256_file, DownloadOptions};
+use super::engine;
 use super::game::{self, normalize_display};
 use super::lock::Lock;
 use super::manifest::{self, Asset, EngineRelease, HdPackage, HdPackages, PackageKind, ReleaseManifest};
@@ -419,87 +418,8 @@ fn extract_engine_archive(archive_path: &Path, engine_dir: &Path) -> Result<(), 
     result
 }
 
-fn write_text_atomic(path: &Path, text: &str) -> Result<(), String> {
-    if let Some(parent) = path.parent().filter(|p| !p.as_os_str().is_empty()) {
-        fs::create_dir_all(parent)
-            .map_err(|e| format!("cannot create {}: {e}", parent.display()))?;
-    }
-    let name = path
-        .file_name()
-        .and_then(|n| n.to_str())
-        .ok_or_else(|| format!("bad path {}", path.display()))?;
-    let tmp = path.with_file_name(format!("{name}.tmp"));
-    {
-        let mut file = fs::File::create(&tmp)
-            .map_err(|e| format!("cannot create {}: {e}", tmp.display()))?;
-        file.write_all(text.as_bytes())
-            .map_err(|e| format!("cannot write {}: {e}", tmp.display()))?;
-        file.sync_all()
-            .map_err(|e| format!("cannot sync {}: {e}", tmp.display()))?;
-    }
-    fs::rename(&tmp, path).map_err(|e| {
-        let _ = fs::remove_file(&tmp);
-        format!("cannot rename {} to {}: {e}", tmp.display(), path.display())
-    })
-}
-
-const MANAGED_KEYS: [&str; 3] = ["hd_enabled", "hd_path", "hq_music"];
-
 pub fn render_scummvm_ini(existing: &str, hd_path: &str) -> String {
-    let managed = [
-        ("hd_enabled", "true"),
-        ("hd_path", hd_path),
-        ("hq_music", "true"),
-    ];
-    let mut out = String::new();
-    let mut in_comi = false;
-    let mut seen_comi = false;
-    for line in existing.lines() {
-        let trimmed = line.trim();
-        if trimmed.starts_with('[') && trimmed.ends_with(']') && trimmed.len() >= 2 {
-            let section = trimmed[1..trimmed.len() - 1].trim();
-            if in_comi {
-                for (key, value) in managed {
-                    let _ = writeln!(out, "{key}={value}");
-                }
-            }
-            in_comi = section.eq_ignore_ascii_case("comi");
-            if in_comi {
-                seen_comi = true;
-            }
-            out.push_str(line);
-            out.push('\n');
-            continue;
-        }
-        if in_comi {
-            if let Some((key, _)) = line.split_once('=') {
-                let key = key.trim();
-                if MANAGED_KEYS
-                    .iter()
-                    .any(|managed_key| key.eq_ignore_ascii_case(managed_key))
-                {
-                    continue;
-                }
-            }
-        }
-        out.push_str(line);
-        out.push('\n');
-    }
-    if in_comi {
-        for (key, value) in managed {
-            let _ = writeln!(out, "{key}={value}");
-        }
-    }
-    if !seen_comi {
-        if !out.is_empty() && !out.ends_with("\n\n") {
-            out.push('\n');
-        }
-        out.push_str("[comi]\n");
-        for (key, value) in managed {
-            let _ = writeln!(out, "{key}={value}");
-        }
-    }
-    out
+    engine::render_scummvm_ini(existing, hd_path)
 }
 
 pub fn install_express(
@@ -726,18 +646,7 @@ pub fn install_express_with(
     progress(Phase::State, 0, 0);
 
     progress(Phase::Ini, 0, 0);
-    let existing_ini = match fs::read_to_string(&req.scummvm_ini) {
-        Ok(text) => text,
-        Err(err) if err.kind() == std::io::ErrorKind::NotFound => String::new(),
-        Err(err) => {
-            return Err(format!(
-                "cannot read {}: {err}",
-                req.scummvm_ini.display()
-            ))
-        }
-    };
-    let ini_text = render_scummvm_ini(&existing_ini, &hd_path);
-    write_text_atomic(&req.scummvm_ini, &ini_text)?;
+    engine::write_scummvm_ini(&req.scummvm_ini, &hd_path)?;
     progress(Phase::Ini, 0, 0);
     progress(Phase::Done, 0, 0);
 
@@ -758,7 +667,7 @@ pub fn install_express_with(
 mod tests {
     use super::*;
     use std::collections::BTreeMap;
-    use std::io::{BufRead, BufReader};
+    use std::io::{BufRead, BufReader, Write};
     use std::net::{TcpListener, TcpStream};
     use std::sync::mpsc;
     use std::thread;
