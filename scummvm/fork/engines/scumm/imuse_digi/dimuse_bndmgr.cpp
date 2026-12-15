@@ -463,7 +463,7 @@ int32 BundleMgr::readFile(const char *name, int32 size, byte **comp_final, bool 
 	// played directly through the mixer (see ImuseDigiSndMgr). Here we keep
 	// the iMUSE track silent by returning 0 bytes, so the original IMX
 	// music doesn't play on top of the external CD-quality stream.
-	if (_vm && _vm->_hqMusic) {
+	if (_vm && _vm->_hqMusic && _vm->_hdAssetManager && !_vm->_hdAssetManager->getHDPath().empty()) {
 		bool mapped = false;
 		for (int i = 0; i < kExtMusicTableSize && !mapped; i++)
 			if (scumm_stricmp(kExtMusicTable[i].cue, name) == 0)

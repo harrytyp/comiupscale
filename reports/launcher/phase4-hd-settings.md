@@ -11,7 +11,8 @@
 - Neu: `scummvm/fork/engines/scumm/hd_settings.h`
 - Neu: `scummvm/fork/engines/scumm/hd_settings.cpp`
 - Geändert: `scummvm/fork/engines/scumm/module.mk` (`hd_settings.o`)
-- Geändert: `scummvm/fork/engines/scumm/scumm.cpp` (Defaults, Helper-Nutzung, `_hqMusic` aus Config, 8-Bit-Fallback mit Warnung)
+- Geändert: `scummvm/fork/engines/scumm/scumm.cpp` (Defaults, Helper-Nutzung, `_hqMusic` aus Config, 8-Bit-Fallback mit Warnung; `hd_enabled=false` loggt nur `debug(1)`)
+- Geändert: `scummvm/fork/engines/scumm/imuse_digi/dimuse_bndmgr.cpp` und `dimuse_sndmgr.cpp` (CD-Musik nur bei `_hqMusic=true` und aktivem HD-Pfad; `hd_enabled=false`/`hq_music=false` lassen die Originalmusik unangetastet)
 - Neu: `scummvm/fork/test/engines/scumm/hd_settings.h`
 - Geändert: `scummvm/fork/test/module.mk` (Scumm-Testblock, `libscumm.a`; `cxxtestgen` über `python3` aufgerufen, weil das eingecheckte Skript CRLF-Shebang hat)
 - Bericht/Logs: `reports/launcher/phase4-hd-settings.md`, `reports/launcher/logs/phase4-make-test.log`, `reports/launcher/logs/phase4-make-scummvm.log`

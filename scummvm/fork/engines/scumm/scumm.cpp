@@ -1020,7 +1020,7 @@ Common::Error ScummEngine::init() {
 	_hqMusic = hdConfig.hqMusic;
 
 	if (!hdConfig.enabled) {
-		warning("ScummEngine: HD mode disabled (hd_enabled=false), starting in 8-bit");
+		debug(1, "ScummEngine: HD mode disabled (hd_enabled=false), starting in 8-bit");
 	} else {
 		Common::String hdPath = hdConfig.hdPath;
 		Common::FSNode hdDirNode(hdPathFromString(hdPath));
