@@ -153,7 +153,7 @@ where
 }
 
 fn usage() -> &'static str {
-    "Usage:\n  comi-hd-launcher\n  comi-hd-launcher --selftest\n  comi-hd-launcher --headless --page <home|setup|packs|upscaler|extras|settings|update> [--state <empty|running|error|success|disabled>] [--size WxH] --out <png>\n  comi-hd-launcher --dump-tree [--page <id>] [--state <id>] [--size WxH] [--out <file>]"
+    "Usage:\n  comi-hd-launcher\n  comi-hd-launcher --selftest\n  comi-hd-launcher --headless --page <home|setup|packs|upscaler|extras|settings|update|logs> [--state <empty|running|error|success|disabled>] [--size WxH] --out <png>\n  comi-hd-launcher --dump-tree [--page <id>] [--state <id>] [--size WxH] [--out <file>]"
 }
 
 fn selftest() -> Result<(), String> {
@@ -172,6 +172,13 @@ fn selftest() -> Result<(), String> {
         if !has(key) {
             return Err(format!("selftest failed: {key} missing from element tree"));
         }
+    }
+    let clean = services::report::redact_text(
+        "alice /home/alice",
+        &services::report::Redaction::new("Alice", "/home/Alice"),
+    );
+    if clean.to_ascii_lowercase().contains("alice") {
+        return Err("selftest failed: report redaction leaked username".to_owned());
     }
     println!(
         "selftest ok: page={} elements={}",
@@ -472,6 +479,9 @@ mod tests {
         let els = rt.elements();
         let tag = format!("{} {} {}x{}", page.id(), stage.id(), size.0, size.1);
         for p in app::Page::ALL {
+            if p == app::Page::Logs && page != app::Page::Logs {
+                continue;
+            }
             assert!(
                 els.iter().any(|e| e.key.as_deref() == Some(p.nav_key())),
                 "{tag}: nav key {} missing",

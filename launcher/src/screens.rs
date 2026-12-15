@@ -174,6 +174,33 @@ const UPDATE: ScreenSpec = ScreenSpec {
     details: [("Launcher", "0.1.0 → 0.1.1"), ("Engine", "v0.0.75 → v0.0.76")],
 };
 
+const LOGS: ScreenSpec = ScreenSpec {
+    subtitle: "Logs sammeln, redigieren und als ZIP fuer den Bug-Report verpacken.",
+    primary: "Report speichern",
+    empty: "Noch kein Report gebaut. Fehlende Logquellen blockieren den Report nicht.",
+    running: "Report wird gebaut: Logquellen werden gesammelt und Pfade redigiert.",
+    error: "Report konnte nicht gespeichert werden. Die Logquellen bleiben lesbar.",
+    success: "Report bereit: comi-hd-report-<Datum>.zip, Issue-URL vorausgefuellt.",
+    disabled: "Report gesperrt: Die Engine laeuft gerade und schreibt Logs.",
+    steps: ["Logquellen sammeln", "Pfade redigieren", "ZIP mit Datum bauen", "Issue-URL fuellen"],
+    logs: [
+        "[00:00:01] Launcher-Log gelesen",
+        "[00:00:01] Pipeline-Log gelesen",
+        "[00:00:01] hd_state.log gelesen",
+        "[00:00:02] Engine-Log gelesen",
+        "[00:00:02] Benutzername und Home-Pfad ersetzt",
+        "[00:00:02] UNC-Pfad ersetzt",
+        "[00:00:02] Fehlende Quellen werden nur gelistet",
+        "[00:00:03] Systeminfo erzeugt",
+        "[00:00:03] ZIP comi-hd-report-<Datum>.zip gebaut",
+        "[00:00:03] Issue-URL fuer harrytyp/comiupscale vorbereitet",
+    ],
+    details: [
+        ("Logquellen", "Launcher, Pipeline, hd_state, Engine, Systeminfo"),
+        ("Grenze", "64 KiB je Log, 512 KiB ZIP"),
+    ],
+};
+
 pub fn spec(page: Page) -> &'static ScreenSpec {
     match page {
         Page::Setup => &SETUP,
@@ -182,6 +209,7 @@ pub fn spec(page: Page) -> &'static ScreenSpec {
         Page::Extras => &EXTRAS,
         Page::Settings => &SETTINGS,
         Page::Update => &UPDATE,
+        Page::Logs => &LOGS,
         Page::Home => &SETTINGS,
     }
 }
@@ -189,6 +217,7 @@ pub fn spec(page: Page) -> &'static ScreenSpec {
 pub fn screen(page: Page, stage: Stage, compact: bool) -> El {
     match page {
         Page::Home => home(stage, compact),
+        Page::Logs => logs(stage, compact),
         _ => page_screen(page, stage, compact),
     }
 }
@@ -559,4 +588,110 @@ fn home(stage: Stage, compact: bool) -> El {
         .gap(theme::SPACE_4)
         .child(hero)
         .child(status)
+}
+
+
+fn report_button(label: &str, key: &str, compact: bool) -> El {
+    let p = theme::palette();
+    let s = theme::button_style();
+    theme::apply_button(
+        el()
+            .key(key)
+            .role("button")
+            .label(label)
+            .focusable(true)
+            .size(if compact { 200.0 } else { 220.0 }, 44.0)
+            .on_press(|_s: &mut State| {}),
+    )
+    .child(
+        text(label)
+            .font(theme::body_style(if compact { 14.0 } else { 15.0 }, 600.0))
+            .color(s.text),
+    )
+    .border(1.5, p.brass_dark)
+}
+
+fn logs(stage: Stage, compact: bool) -> El {
+    let p = theme::palette();
+    let spec = &LOGS;
+    let message = spec.message(stage);
+
+    let actions = row()
+        .key("actions")
+        .gap(theme::SPACE_3)
+        .flex_wrap()
+        .child(report_button("Report speichern", "report-save-button", compact))
+        .child(report_button("Issue öffnen", "issue-open-button", compact));
+
+    if compact {
+        return col()
+            .key("screen")
+            .w_full()
+            .grow(1.0)
+            .gap(theme::SPACE_2)
+            .child(
+                text(message)
+                    .key("state-message")
+                    .font(theme::body_style(13.0, 400.0))
+                    .color(p.parchment)
+                    .wrap(),
+            )
+            .child(log_window(spec, compact))
+            .child(actions);
+    }
+
+    let head = row()
+        .key("screen-head")
+        .w_full()
+        .gap(theme::SPACE_3)
+        .items_start()
+        .flex_wrap()
+        .child(title_block("Logs", spec.subtitle, compact))
+        .child(badge(stage));
+
+    let state_card = theme::apply_card(
+        col()
+            .key("state-card")
+            .w_full()
+            .gap(theme::SPACE_2)
+            .child(
+                text(message)
+                    .key("state-message")
+                    .font(theme::body_style(if compact { 13.0 } else { 14.0 }, 400.0))
+                    .color(p.parchment)
+                    .wrap(),
+            )
+            .child(details(spec))
+            .child(
+                text(format!(
+                    "ZIP: comi-hd-report-<Datum>.zip | Grenze: {} KiB je Log, {} KiB ZIP",
+                    crate::services::report::MAX_LOG_BYTES / 1024,
+                    crate::services::report::MAX_REPORT_BYTES / 1024
+                ))
+                .key("report-limit")
+                .font(theme::body_style(12.0, 400.0))
+                .color(p.parchment_dim)
+                .wrap(),
+            )
+            .child(
+                text(format!(
+                    "Issue-URL: https://github.com/{}/issues/new",
+                    crate::services::report::ISSUE_REPO
+                ))
+                .key("issue-url-preview")
+                .font(theme::body_style(12.0, 400.0))
+                .color(p.parchment_dim)
+                .wrap(),
+            ),
+    );
+
+    col()
+        .key("screen")
+        .w_full()
+        .grow(1.0)
+        .gap(theme::SPACE_3)
+        .child(head)
+        .child(state_card)
+        .child(log_window(spec, compact))
+        .child(actions)
 }
