@@ -24,6 +24,7 @@ MODULE_OBJS := \
 	gfx.o \
 	hd_asset_manager.o \
 	hd_costume_manager.o \
+	hd_settings.o \
 	hd_font_manager.o \
 	hd_object_manager.o \
 	hd_video_player.o \
