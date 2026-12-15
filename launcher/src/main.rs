@@ -6,9 +6,10 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command as ProcessCommand;
 
-use rune::tok::{self, type_};
 use rune::render::{Gpu, OFFSCREEN_FORMAT, Offscreen, Renderer, write_png};
 use rune::{AppSpec, Cx, El, Env, Runtime, col, el, text};
+
+mod theme;
 
 const DEFAULT_SIZE: (u32, u32) = (640, 400);
 const WINDOW_TITLE: &str = "COMI HD Launcher";
@@ -68,34 +69,48 @@ impl Default for Page {
 }
 
 fn app_spec() -> AppSpec<State> {
-    AppSpec::new(WINDOW_TITLE, (640.0, 400.0), State::default, view)
+    let mut spec = AppSpec::new(WINDOW_TITLE, (640.0, 400.0), State::default, view);
+    spec.fonts = theme::FONT_BYTES;
+    spec.families = theme::FONT_FAMILIES;
+    spec
+}
+
+fn runtime(state: State, size: (f32, f32)) -> Runtime<State> {
+    let text = rune::text::TextSystem::for_window(theme::FONT_BYTES, theme::FONT_FAMILIES);
+    Runtime::with_text(state, view, size, Env::new(true, 1.0), text)
 }
 
 fn view(s: &State, _: &mut Cx<State>) -> El {
-    let t = tok::theme(true);
+    let p = theme::palette();
     let heading = text(WINDOW_TITLE)
         .key("title")
-        .font(type_::TITLE)
-        .color(t.text);
+        .font(theme::display_style(20.0, 600.0))
+        .color(p.brass);
     let page_label = text(s.page.title())
         .key("page-title")
-        .color(t.text);
-    let play = el()
-        .key("play-button")
-        .role("button")
-        .label("Play")
-        .focusable(true)
-        .size(180.0, 44.0)
-        .radius(8.0)
-        .fill(t.knob)
-        .child(text("Play").color(t.bg));
+        .font(theme::body_style(14.0, 400.0))
+        .color(p.parchment_dim);
+    let play_style = theme::button_style();
+    let play = theme::apply_button(
+        el()
+            .key("play-button")
+            .role("button")
+            .label("Play")
+            .focusable(true)
+            .size(180.0, 44.0),
+    )
+    .child(
+        text("Play")
+            .font(play_style.font)
+            .color(play_style.text),
+    );
     col()
         .key("app")
         .w_full()
         .h_full()
         .center()
-        .gap(16.0)
-        .fill(t.bg)
+        .gap(theme::SPACE_4)
+        .fill(p.ocean_deep)
         .child(heading)
         .child(page_label)
         .child(play)
@@ -200,11 +215,9 @@ fn usage() -> &'static str {
 
 fn selftest() -> Result<(), String> {
     let _ = parse_args(["--selftest".to_owned()])?;
-    let mut rt = Runtime::new(
+    let mut rt = runtime(
         State::default(),
-        view,
         (DEFAULT_SIZE.0 as f32, DEFAULT_SIZE.1 as f32),
-        Env::new(true, 1.0),
     );
     rt.frame(0.0);
     let elements = rt.elements();
@@ -266,12 +279,7 @@ fn render_headless(page: Page, size: (u32, u32), out: &Path) -> Result<(), Strin
     let gpu = Gpu::headless();
     let mut renderer = Renderer::new(&gpu.device, OFFSCREEN_FORMAT);
     let target = Offscreen::new(&gpu.device, size.0, size.1);
-    let mut rt = Runtime::new(
-        State { page },
-        view,
-        (size.0 as f32, size.1 as f32),
-        Env::new(true, 1.0),
-    );
+    let mut rt = runtime(State { page }, (size.0 as f32, size.1 as f32));
     rt.frame(0.0);
     renderer.render_runtime_to_offscreen(&gpu.device, &gpu.queue, &target, &mut rt);
     let rgba = target.read(&gpu.device);
@@ -296,12 +304,7 @@ fn escape_tree_text(value: &str) -> String {
 }
 
 fn dump_tree(page: Page, size: (u32, u32), out: Option<&Path>) -> Result<(), String> {
-    let mut rt = Runtime::new(
-        State { page },
-        view,
-        (size.0 as f32, size.1 as f32),
-        Env::new(true, 1.0),
-    );
+    let mut rt = runtime(State { page }, (size.0 as f32, size.1 as f32));
     rt.frame(0.0);
     let elements = rt.elements();
     if elements.is_empty() {
@@ -448,7 +451,7 @@ mod tests {
 
     #[test]
     fn view_builds_non_empty_element_tree() {
-        let mut rt = Runtime::new(State::default(), view, (640.0, 400.0), Env::new(true, 1.0));
+        let mut rt = runtime(State::default(), (640.0, 400.0));
         rt.frame(0.0);
         let elements = rt.elements();
         assert!(!elements.is_empty());
