@@ -306,6 +306,8 @@ void ImuseDigiSndMgr::tryPlayExternalMusic(SoundDesc *sound, const char *soundNa
 	// Only once per open (guard against re-entry)
 	if (sound->extPlaying)
 		return;
+	if (!_vm || !_vm->_hqMusic)
+		return;
 
 	// Look up the cue in the music table
 	const char *ostBase = nullptr;
