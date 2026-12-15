@@ -4,10 +4,11 @@ use std::error::Error;
 use std::fmt::Write as _;
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::process::Command as ProcessCommand;
 
 use rune::tok::{self, type_};
-use rune::tooling::HeadlessStepperConfig;
-use rune::{App, AppSpec, Cx, El, Env, Runtime, col, el, text};
+use rune::render::{Gpu, OFFSCREEN_FORMAT, Offscreen, Renderer, write_png};
+use rune::{AppSpec, Cx, El, Env, Runtime, col, el, text};
 
 const DEFAULT_SIZE: (u32, u32) = (640, 400);
 const WINDOW_TITLE: &str = "COMI HD Launcher";
@@ -222,25 +223,65 @@ fn selftest() -> Result<(), String> {
     Ok(())
 }
 
-fn render_headless(page: Page, size: (u32, u32), out: &Path) -> Result<(), String> {
-    let mut spec = app_spec();
-    spec.size = (size.0 as f32, size.1 as f32);
-    let state = State { page };
-    let app = App::new(spec).with_state(state);
-    let config = HeadlessStepperConfig {
-        size: Some((size.0 as f32, size.1 as f32)),
-        dark: true,
-        ..HeadlessStepperConfig::default()
+fn ensure_vulkan_driver() {
+    if std::env::var_os("VK_ICD_FILENAMES").is_some()
+        || std::env::var_os("VK_DRIVER_FILES").is_some()
+    {
+        return;
+    }
+    let has_icd_dir = ["/etc/vulkan/icd.d", "/usr/share/vulkan/icd.d"]
+        .iter()
+        .any(|dir| {
+            Path::new(dir)
+                .read_dir()
+                .map(|mut entries| entries.next().is_some())
+                .unwrap_or(false)
+        });
+    if has_icd_dir {
+        return;
+    }
+    let candidates = [
+        "/usr/lib/chromium/vk_swiftshader_icd.json",
+        "/usr/lib/x86_64-linux-gnu/vulkan/icd.d/lvp_icd.x86_64.json",
+    ];
+    let Some(icd) = candidates.iter().find(|path| Path::new(path).is_file()) else {
+        return;
     };
-    let mut stepper = app.headless_stepper(config)?;
-    let (frame, _timings) = stepper.step_and_read_rgba()?;
-    rune::render::write_png(out, frame.width, frame.height, &frame.bytes)
+    let Ok(exe) = std::env::current_exe() else {
+        return;
+    };
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    match ProcessCommand::new(exe)
+        .args(args)
+        .env("VK_ICD_FILENAMES", icd)
+        .status()
+    {
+        Ok(status) => std::process::exit(status.code().unwrap_or(1)),
+        Err(_) => {}
+    }
+}
+
+fn render_headless(page: Page, size: (u32, u32), out: &Path) -> Result<(), String> {
+    ensure_vulkan_driver();
+    let gpu = Gpu::headless();
+    let mut renderer = Renderer::new(&gpu.device, OFFSCREEN_FORMAT);
+    let target = Offscreen::new(&gpu.device, size.0, size.1);
+    let mut rt = Runtime::new(
+        State { page },
+        view,
+        (size.0 as f32, size.1 as f32),
+        Env::new(true, 1.0),
+    );
+    rt.frame(0.0);
+    renderer.render_runtime_to_offscreen(&gpu.device, &gpu.queue, &target, &mut rt);
+    let rgba = target.read(&gpu.device);
+    write_png(out, size.0, size.1, &rgba)
         .map_err(|e| format!("failed to write {}: {e}", out.display()))?;
     println!(
         "headless ok: page={} size={}x{} out={}",
         page.id(),
-        frame.width,
-        frame.height,
+        size.0,
+        size.1,
         out.display()
     );
     Ok(())
