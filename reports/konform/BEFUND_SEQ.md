@@ -84,3 +84,75 @@ Streifen-Vektor (Median je 16-Zeilen-Streifen, 30 Streifen):
 Naechster Schritt: Kontrollschwelle in `seq_metrics.py:105-110` gegen die
 BEFUND_WASSER28-Trace-Zahl klaeren (geeignete Raum-40-Folge/Phase oder
 HD-Rand-/Animationsfilter), danach S2 #41 Huhn mit dem Flimmer-Mass messen.
+
+## 2026-12-15 S1b: Kontrolle Raum 40 nicht bestanden, Thema gesperrt (Abbruch)
+
+Branch `seq-kontrolle` von `origin/main` `5e16bae7`. Kein Code in `gfx.cpp`,
+kein neuer `getenv`-Schalter (`grep -c getenv scummvm/fork/engines/scumm/gfx.cpp`
+= 21), Score unveraendert 14 / 982 / 0. Die vorhandenen Folgen wurden
+nach `_measure_archive/seq_kontrolle_alt/` gesichert (nichts geloescht);
+alle neuen Versuchsaufnahmen liegen unter
+`_measure_archive/seq_kontrolle_versuche/`.
+
+### Aufruf
+
+```
+python3 harness/seq_metrics.py /opt/data/local/comi-hd-repo/reports/sicht/seq-40
+python3 harness/seq_metrics.py /opt/data/local/comi-hd-repo/reports/sicht/seq-40bit20
+python3 harness/seq_metrics.py /opt/data/local/comi-hd-repo/reports/sicht/seq-14
+```
+
+### Zahlen mit unveraendertem Mass
+
+| Lauf | Frames | `flicker_px` Summe | `flicker_px` Maximum | Soll |
+|---|---:|---:|---:|---|
+| `seq-40` Standard | 34 | **7100** | 604 | <= 20 |
+| `seq-40bit20` `HD_DEBUG=1048576` | 34 | **2790** | 604 | > 200 |
+| `seq-14` (#41) | 33 | **83634** | 3529 | - |
+
+### Warum kein Filter die Sollwerte auf dieser Folge liefert
+
+Offene Stelle bleibt `harness/seq_metrics.py:105-110` (`same_r` und
+`flicker = ((delta > 25) & same_r).sum()`). Auf den vorhandenen Folgen ist
+die Bit20-Flickermenge fast vollstaendig in der Standard-Menge enthalten:
+Summen 7100 (Standard) bzw. 2790 (Bit20), gemeinsame Pixel-Frames 2766,
+nur Bit20 24, nur Standard 4334. Jeder punktweise Filter auf `(h[i-1], h[i],
+r[i-1], r[i])` zaehlt die gemeinsamen Ereignisse in beiden Laeufen gleich;
+Bit20 braucht > 200, Standard muesste <= 20 bleiben, dafuer reichen die 24
+Bit20-eigenen Pixel nicht. Geprueft wurden Einschraenkungen auf stabile
+8-Bit-Kanten (`grad(r) > 25`, auch > 60/100/200), 3-Frame-stabile Kanten,
+Flachbereiche, Rahmen ohne `h`-Naehe zu `r` (`non_non`), Rueckkehr-Muster,
+Schwellen 25..150 und volle 2x-Aufloesung: Standard blieb stets groesser
+als Bit20 bzw. ueber 20 (z. B. Kante `grad(r)>25`: 2658 vs. 1806;
+`non_non`: 426 vs. 422; 3-Frame-Kante: 1512 vs. 682).
+
+Gegenproben mit neuen, deterministischen Raum-40-Aufnahmen (alle ueber
+`autopilot/sicht.sh`, `HD_FIXED_DELTA=5`, `random-seed=12345`):
+- `seq-40late`/`seq-40bit20late` mit `HD_SCROLL_TEST=1 HD_CAM_FREEZE=1`
+  (ruhige Kamera, `HD_CAPTURE_TIME=1`, 33 Frames): Standard 4428, Bit20
+  4428 — `h` bytegleich, `redrawBGAreas` wird ohne Kamerabewegung nicht
+  aufgerufen, Bit20 wirkt nicht.
+- `seq-40frozent2`/`seq-40bit20frozent2` ab Save16 (35 Frames, gleiche
+  `r`-Folge): 2326 vs. 2395, `h` bytegleich.
+- `seq-40pant`/`seq-40bit20pant` ab Save16 (35 Frames): 2368 vs. 2368,
+  `h` bytegleich.
+- `seq-40pany`/`seq-40bit20pany` mit horizontalem Testantrieb (38 Frames,
+  gleiche `r`-Folge): 6019 vs. 6179; Bit20 hat hier nur 55 Pixel-Frames
+  exklusiv, Standard-Fehler aus Kamera-/HD-Bewegung ueberwiegen.
+
+Damit ist die Kontrolle Raum 40 mit dem Sequenz-Pruefstand **gesperrt**:
+die Ursache liegt nicht in einem zu breiten Filter allein, sondern in der
+vorliegenden Bildfolge (Standard zeigt 8-Bit-Fallback-Flecken staerker als
+Bit20; Bit20 zeigt in `seq-40` weniger statt mehr Wechsel). Die frueheren
+Waechter bleiben gruen: derselbe Ordner zweimal ergibt bytegleiches CSV
+(`seq-40` md5 `d3a8b62879290f1996c2dac435efc98b`, `seq-14` md5
+`f429c8f900ce6be8f7194ae91a55e483`), `regress.py` Exit 0
+(`33 Baseline, 38 jetzt, 5 neu (19, 30, 65, 66, 67), keine Regression`).
+`seq-14` bleibt beim alten Mass bei Summe 83634 / Maximum 3529; #41-Flimmern
+ist mit diesem Mass sichtbar (Zahl, kein Urteil).
+
+Naechster Schritt: Eine Raum-40-Folge aufnehmen, in der die Kamera stillsteht
+und `redrawBGAreas` ohne Streifenzeichnung durch animierte Raumobjekte
+ausgeloest wird, oder die Messung auf die `hd_anim.log`-Groesse
+`changed_ohne_strip` (`measure_refresh.py`) stuetzen; danach Filter in
+`harness/seq_metrics.py:108-110` festlegen und S2 #41 messen.
