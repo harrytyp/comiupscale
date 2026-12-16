@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "build": {
+    "official_build": true,
+    "commit": "0123456789abcdef",
+    "ref_name": "v0.1.0",
+    "built_at": "2026-12-16T19:24:00Z"
+  },
+  "launcher": {
+    "version": "0.1.0",
+    "assets": {
+      "linux-x64": {
+        "url": "https://github.com/harrytyp/comiupscale/releases/download/v0.1.0/launcher-linux-x64",
+        "size": 27,
+        "sha256": "3dc02d1194a97614ed6d8847ee59adaa9049c6e84f52e65f1bc9b43b802f89f4"
+      },
+      "windows-x64": {
+        "url": "https://github.com/harrytyp/comiupscale/releases/download/v0.1.0/launcher-windows-x64.exe",
+        "size": 29,
+        "sha256": "b6492001493e1883640a2bc23b1340c06b8a67dbb4b490c26d81e95113f31dab"
+      },
+      "macos-arm64": {
+        "url": "https://github.com/harrytyp/comiupscale/releases/download/v0.1.0/launcher-macos-arm64",
+        "size": 29,
+        "sha256": "21dc26e7a153cf0b85c8cdef7388dde906daf710ce9af7900417a827f625cc89"
+      }
+    },
+    "helper_assets": {
+      "linux-x64": {
+        "url": "https://github.com/harrytyp/comiupscale/releases/download/v0.1.0/update_helper-linux-x64",
+        "size": 25,
+        "sha256": "0d8cabd72c3c6ad01cb5c0175319183121a8c636961640d232a3e21ab4106e52"
+      },
+      "windows-x64": {
+        "url": "https://github.com/harrytyp/comiupscale/releases/download/v0.1.0/update_helper-windows-x64.exe",
+        "size": 27,
+        "sha256": "49371b7e4ee0bc5bd866ad2a8a2ba93b964feaa10135a1ccaa10fc6bbca0e1eb"
+      },
+      "macos-arm64": {
+        "url": "https://github.com/harrytyp/comiupscale/releases/download/v0.1.0/update_helper-macos-arm64",
+        "size": 27,
+        "sha256": "c9d8421039e75f1c93ad9e1903e5538ae3b83da296c526fdd0be529a5acd48ff"
+      }
+    }
+  },
+  "engines": [
+    {
+      "version": "v0.0.75",
+      "assets": {
+        "linux-x64": {
+          "url": "https://github.com/harrytyp/comiupscale/releases/download/v0.1.0/comi-hd-engine-linux-x64.zip",
+          "size": 25,
+          "sha256": "706fc7c143d8fd64e0b4d86b305eddf4498270c8a5a3bcab14b69a41e1e00abe"
+        },
+        "windows-x64": {
+          "url": "https://github.com/harrytyp/comiupscale/releases/download/v0.1.0/comi-hd-engine-windows-x64.zip",
+          "size": 27,
+          "sha256": "202becf482e79d1de6c26504fcca3b96b96a8c68bc41974d5e1534de2a443343"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/harrytyp/comiupscale/releases/download/v0.1.0/comi-hd-engine-macos-arm64.zip",
+          "size": 27,
+          "sha256": "8d2bb6c0109943be7ac7f798524d43b03d9a544ae8fd198a9b40aa5c1792c7ed"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,319 @@
+#!/usr/bin/env python3
+"""Generate the HD version catalog (`hd_versions.json`) from GitHub releases.
+
+The catalog format is documented in `launcher/src/services/catalog.rs` and
+checked by `tests/test_release_catalog.py`. HD releases (`hd_assets_v*`) become
+versions. Their recipes are built from `scripts/patches_manifest.txt`; every
+recipe package is checked against the matching release asset (URL, size,
+SHA-256). Versions without a complete recipe/asset chain stay visible with
+`complete: false`.
+
+Release input: `--releases PATH` reads a GitHub API release list from a fixture
+file (offline tests). Without it, the GitHub API is queried through `gh api`
+(or urllib with GITHUB_TOKEN as a fallback).
+
+Usage:
+  python3 scripts/generate_release_catalog.py --releases tests/data/github_releases_fixture.json --output hd_versions.json
+  python3 scripts/generate_release_catalog.py --output hd_versions.json
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_RECIPE = ROOT / "scripts" / "patches_manifest.txt"
+DEFAULT_OUTPUT = ROOT / "hd_versions.json"
+DEFAULT_REPO = "harrytyp/comiupscale"
+
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+SHA_RE = re.compile(r"^[0-9a-f]{64}$")
+HD_TAG_RE = re.compile(r"^hd_assets_v(\d+(?:\.\d+)+)$")
+ENGINE_TAG_RE = re.compile(r"^v(\d+(?:\.\d+)+)$")
+
+
+def parse_version(text: str) -> tuple[int, ...]:
+    core = text.strip()
+    if core.startswith(("v", "V")):
+        core = core[1:]
+    return tuple(int(part) for part in core.split("."))
+
+
+def parse_recipe(path: Path) -> list[dict]:
+    entries = []
+    with open(path, encoding="utf-8") as fh:
+        for number, raw in enumerate(fh, 1):
+            line = raw.strip()
+            if not line or line.startswith("#"):
+                continue
+            parts = [part.strip() for part in line.split("|")]
+            if len(parts) != 5:
+                raise SystemExit(f"{path}:{number}: expected 5 pipe-separated fields")
+            tag, filename, url, size_text, sha = parts
+            if not HD_TAG_RE.match(tag):
+                raise SystemExit(f"{path}:{number}: invalid recipe tag {tag!r}")
+            if not url.startswith(("https://", "http://")):
+                raise SystemExit(f"{path}:{number}: recipe url must be http(s): {url!r}")
+            try:
+                size = int(size_text)
+            except ValueError as exc:
+                raise SystemExit(f"{path}:{number}: invalid size {size_text!r}") from exc
+            if size <= 0:
+                raise SystemExit(f"{path}:{number}: size must be positive")
+            if not SHA_RE.match(sha):
+                raise SystemExit(f"{path}:{number}: invalid sha256 {sha!r}")
+            entries.append(
+                {
+                    "tag": tag,
+                    "version": HD_TAG_RE.match(tag).group(1),
+                    "filename": filename,
+                    "url": url,
+                    "size": size,
+                    "sha256": sha,
+                }
+            )
+    return entries
+
+
+def fetch_releases(repo: str, fixture: str | None) -> list[dict]:
+    if fixture:
+        text = sys.stdin.read() if fixture == "-" else Path(fixture).read_text(encoding="utf-8")
+        data = json.loads(text)
+        if isinstance(data, dict):
+            data = data.get("releases", data)
+        if not isinstance(data, list):
+            raise SystemExit("release fixture must be a JSON list (GitHub API shape)")
+        return data
+    endpoint = f"repos/{repo}/releases?per_page=100"
+    try:
+        out = subprocess.run(
+            ["gh", "api", "--paginate", endpoint],
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout
+        # `gh api --paginate` may emit one JSON array per page; join them.
+        data = json.loads(out)
+        if not isinstance(data, list):
+            raise ValueError("gh api returned a non-list payload")
+        return data
+    except (OSError, subprocess.CalledProcessError, ValueError) as gh_err:
+        token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+        headers = {"Accept": "application/vnd.github+json", "User-Agent": "comi-release-catalog"}
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
+        req = urllib.request.Request(
+            f"https://api.github.com/repos/{repo}/releases?per_page=100", headers=headers
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=30) as response:
+                return json.loads(response.read().decode("utf-8"))
+        except Exception as http_err:
+            raise SystemExit(f"cannot read GitHub releases: gh: {gh_err}; api: {http_err}")
+
+
+def asset_sha256(asset: dict) -> str | None:
+    digest = asset.get("digest")
+    if isinstance(digest, str) and digest.lower().startswith("sha256:"):
+        value = digest.split(":", 1)[1].lower()
+        if SHA_RE.match(value):
+            return value
+    sha = asset.get("sha256")
+    if isinstance(sha, str) and SHA_RE.match(sha.lower()):
+        return sha.lower()
+    return None
+
+
+def release_asset(release: dict | None, entry: dict) -> tuple[dict | None, str | None]:
+    if release is None:
+        return None, f"release for {entry['tag']} is missing"
+    assets = release.get("assets") or []
+    if not isinstance(assets, list):
+        return None, f"release {entry['tag']} has no asset list"
+    for asset in assets:
+        if not isinstance(asset, dict):
+            continue
+        url = asset.get("browser_download_url") or asset.get("url")
+        if url == entry["url"]:
+            return asset, None
+    return None, f"recipe {entry['tag']} points to missing asset {entry['url']}"
+
+
+def verify_entry(entry: dict, releases_by_tag: dict[str, dict]) -> str | None:
+    release = releases_by_tag.get(entry["tag"])
+    asset, problem = release_asset(release, entry)
+    if problem:
+        return problem
+    if asset is None:
+        return f"recipe {entry['tag']} has no matching asset"
+    if int(asset.get("size", -1)) != entry["size"]:
+        return (
+            f"asset {entry['filename']} size mismatch: recipe={entry['size']} "
+            f"github={asset.get('size')}"
+        )
+    sha = asset_sha256(asset)
+    if sha is None:
+        return f"asset {entry['filename']} has no sha256 metadata on GitHub"
+    if sha != entry["sha256"]:
+        return f"asset {entry['filename']} sha256 mismatch: recipe={entry['sha256']} github={sha}"
+    return None
+
+
+def recipe_package(entry: dict, kind: str, patch_from: str | None) -> dict:
+    return {
+        "id": entry["tag"],
+        "kind": kind,
+        "patch_from": patch_from,
+        "package_version": entry["version"],
+        "filename": entry["filename"],
+        "url": entry["url"],
+        "size": entry["size"],
+        "sha256": entry["sha256"],
+    }
+
+
+def release_components(release: dict) -> list[str]:
+    direct = release.get("components")
+    if isinstance(direct, list):
+        items = [str(item).strip() for item in direct if str(item).strip()]
+        if items:
+            return items
+    body = str(release.get("body") or "")
+    for line in body.splitlines():
+        match = re.match(r"^\s*(?:components|komponenten|bausteine)\s*:\s*(.+)$", line, re.I)
+        if match:
+            items = [item.strip() for item in re.split(r"[,;/]", match.group(1)) if item.strip()]
+            if items:
+                return items
+    return ["backgrounds", "objects"]
+
+
+def build_catalog(releases: list[dict], recipe_entries: list[dict]) -> tuple[dict, list[str]]:
+    hd_releases: dict[str, dict] = {}
+    engine_tags: list[str] = []
+    versions: set[str] = set()
+    for release in releases:
+        if not isinstance(release, dict):
+            continue
+        tag = str(release.get("tag_name") or release.get("tag") or "").strip()
+        if HD_TAG_RE.match(tag):
+            hd_releases[tag] = release
+            versions.add(HD_TAG_RE.match(tag).group(1))
+        elif ENGINE_TAG_RE.match(tag):
+            engine_tags.append(tag)
+    recipe_by_tag = {entry["tag"]: entry for entry in recipe_entries}
+    for entry in recipe_entries:
+        versions.add(entry["version"])
+
+    warnings: list[str] = []
+    catalog_versions = []
+    ordered = sorted(versions, key=parse_version)
+    for version in ordered:
+        tag = f"hd_assets_v{version}"
+        release = hd_releases.get(tag)
+        chain = sorted(
+            [entry for entry in recipe_entries if parse_version(entry["version"]) <= parse_version(version)],
+            key=lambda item: parse_version(item["version"]),
+        )
+        recipe = []
+        complete = release is not None and bool(chain) and chain[-1]["tag"] == tag
+        for index, entry in enumerate(chain):
+            kind = "base" if index == 0 else "patch"
+            patch_from = None if index == 0 else chain[index - 1]["version"]
+            recipe.append(recipe_package(entry, kind, patch_from))
+            problem = verify_entry(entry, hd_releases)
+            if problem:
+                complete = False
+                warnings.append(f"{version}: {problem}")
+        if release is None:
+            warnings.append(f"{version}: no GitHub release {tag}; marked incomplete")
+        if complete and not any(p["kind"] == "base" for p in recipe):
+            complete = False
+            warnings.append(f"{version}: recipe has no base package")
+        if release is None:
+            date = "1970-01-01"
+            notes_url = f"https://github.com/{DEFAULT_REPO}/releases/tag/{tag}"
+            components = ["backgrounds", "objects"]
+            size = recipe[-1]["size"] if recipe else 0
+        else:
+            published = str(release.get("published_at") or release.get("created_at") or "")
+            date = published[:10]
+            if not DATE_RE.match(date):
+                date = "1970-01-01"
+            notes_url = str(release.get("html_url") or "")
+            if not notes_url.startswith(("https://", "http://")):
+                notes_url = f"https://github.com/{DEFAULT_REPO}/releases/tag/{tag}"
+            components = release_components(release)
+            own = next((entry for entry in chain if entry["tag"] == tag), None)
+            if own is not None:
+                size = own["size"]
+            else:
+                sizes = [
+                    int(asset.get("size", 0))
+                    for asset in (release.get("assets") or [])
+                    if isinstance(asset, dict) and int(asset.get("size", 0)) > 0
+                ]
+                size = max(sizes) if sizes else 0
+        if size <= 0:
+            complete = False
+            warnings.append(f"{version}: no positive asset size; marked incomplete")
+        catalog_versions.append(
+            {
+                "version": version,
+                "tag": tag,
+                "date": date,
+                "notes_url": notes_url,
+                "components": components,
+                "size": size,
+                "complete": complete,
+                "recipe": recipe,
+            }
+        )
+    # Engine tags are part of the freshness surface too; report them for CI.
+    if engine_tags:
+        print(
+            "engine releases seen: " + ", ".join(sorted(set(engine_tags), key=parse_version)),
+            file=sys.stderr,
+        )
+    return {"schema": 1, "versions": catalog_versions}, warnings
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--releases", help="GitHub API fixture JSON file ('-' for stdin); default: gh/API")
+    parser.add_argument("--recipe", default=str(DEFAULT_RECIPE), help="recipe manifest path")
+    parser.add_argument("--output", default=str(DEFAULT_OUTPUT), help="output catalog path ('-' for stdout)")
+    parser.add_argument("--repo", default=DEFAULT_REPO, help="GitHub repository owner/name")
+    parser.add_argument("--strict", action="store_true", help="exit non-zero if any version is incomplete")
+    args = parser.parse_args(argv)
+
+    releases = fetch_releases(args.repo, args.releases)
+    recipe = parse_recipe(Path(args.recipe))
+    catalog, warnings = build_catalog(releases, recipe)
+    for warning in warnings:
+        print(f"WARN: {warning}", file=sys.stderr)
+    text = json.dumps(catalog, indent=2, ensure_ascii=False) + "\n"
+    if args.output == "-":
+        sys.stdout.write(text)
+    else:
+        output = Path(args.output)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(text, encoding="utf-8")
+        complete_count = sum(1 for v in catalog["versions"] if v["complete"])
+        print(
+            f"{output}: {len(catalog['versions'])} versions, {complete_count} complete, "
+            f"{len(warnings)} warning(s)"
+        )
+    if args.strict and warnings:
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
