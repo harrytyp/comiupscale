@@ -107,15 +107,17 @@ pub enum Stage {
     Error,
     Success,
     Disabled,
+    Aborted,
 }
 
 impl Stage {
-    pub const ALL: [Stage; 5] = [
+    pub const ALL: [Stage; 6] = [
         Stage::Empty,
         Stage::Running,
         Stage::Error,
         Stage::Success,
         Stage::Disabled,
+        Stage::Aborted,
     ];
 
     pub fn parse(value: &str) -> Result<Self, String> {
@@ -125,8 +127,9 @@ impl Stage {
             "error" => Ok(Self::Error),
             "success" => Ok(Self::Success),
             "disabled" => Ok(Self::Disabled),
+            "aborted" => Ok(Self::Aborted),
             other => Err(format!(
-                "unknown state {other:?}; supported states: empty, running, error, success, disabled"
+                "unknown state {other:?}; supported states: empty, running, error, success, disabled, aborted"
             )),
         }
     }
@@ -138,6 +141,7 @@ impl Stage {
             Self::Error => "error",
             Self::Success => "success",
             Self::Disabled => "disabled",
+            Self::Aborted => "aborted",
         }
     }
 
@@ -148,6 +152,7 @@ impl Stage {
             Self::Error => "Fehler",
             Self::Success => "Fertig",
             Self::Disabled => "Gesperrt",
+            Self::Aborted => "Abgebrochen",
         }
     }
 }
@@ -322,6 +327,382 @@ pub fn engine_switch_action(s: &mut State) {
     }
 }
 
+#[derive(Clone)]
+pub struct RunHandle {
+    inner: std::sync::Arc<std::sync::Mutex<Option<crate::services::pipeline::RunningPipeline>>>,
+}
+
+impl std::fmt::Debug for RunHandle {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("RunHandle")
+    }
+}
+
+impl PartialEq for RunHandle {
+    fn eq(&self, other: &Self) -> bool {
+        std::sync::Arc::ptr_eq(&self.inner, &other.inner)
+    }
+}
+
+impl RunHandle {
+    fn new() -> Self {
+        Self {
+            inner: std::sync::Arc::new(std::sync::Mutex::new(None)),
+        }
+    }
+
+    fn start(
+        &self,
+        request: &crate::services::pipeline::BridgeRequest,
+        facts: &crate::services::pipeline::PreflightFacts,
+    ) -> Result<(), String> {
+        let mut guard = self
+            .inner
+            .lock()
+            .map_err(|_| "upscaler: Lock beschädigt.".to_owned())?;
+        if guard.is_some() {
+            return Err("upscaler: es läuft bereits ein Full-Lauf.".to_owned());
+        }
+        let run = crate::services::pipeline::start_run(request, facts)?;
+        *guard = Some(run);
+        Ok(())
+    }
+
+    fn cancel(&self) -> Result<(), String> {
+        let mut guard = self
+            .inner
+            .lock()
+            .map_err(|_| "upscaler: Lock beschädigt.".to_owned())?;
+        match guard.as_mut() {
+            Some(run) => run.cancel(),
+            None => Err("upscaler: kein laufender Full-Lauf.".to_owned()),
+        }
+    }
+
+    fn poll(&self) -> Result<Option<crate::services::pipeline::RunState>, String> {
+        let mut guard = self
+            .inner
+            .lock()
+            .map_err(|_| "upscaler: Lock beschädigt.".to_owned())?;
+        let Some(run) = guard.as_mut() else {
+            return Ok(None);
+        };
+        let finished = run.poll()?;
+        let snapshot = run.state().clone();
+        if finished.is_some() {
+            *guard = None;
+        }
+        Ok(Some(snapshot))
+    }
+
+    pub fn is_active(&self) -> bool {
+        self.inner
+            .lock()
+            .map(|guard| guard.is_some())
+            .unwrap_or(false)
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct UpscalerUi {
+    pub config: crate::services::pipeline::UpscaleConfig,
+    pub config_path: Option<std::path::PathBuf>,
+    pub config_error: Option<String>,
+    pub run: crate::services::pipeline::RunState,
+    pub preflight: Option<crate::services::pipeline::PreflightReport>,
+    pub request: crate::services::pipeline::BridgeRequest,
+    pub state_path: std::path::PathBuf,
+    pub handle: RunHandle,
+}
+
+fn demo_upscaler_logs() -> Vec<String> {
+    vec![
+        "[00:00:01] Vorflug: Vulkan-Gerät gefunden, 6,2 GB RAM frei".to_owned(),
+        "[00:00:01] Plattenplatz: 48 GB frei, Lauf braucht 12 GB".to_owned(),
+        "[00:00:02] Extraktion der Kostüme gestartet (NUTcracker)".to_owned(),
+        "[00:01:12] 2.204 Kostüm-Zellen zerlegt".to_owned(),
+        "[00:01:13] Hochskalieren gestartet (RealESRGAN NCNN Vulkan)".to_owned(),
+        "[00:14:40] 640 von 1.187 Hintergründen hochskaliert".to_owned(),
+        "[00:42:10] 1.187 von 1.187 Hintergründen hochskaliert".to_owned(),
+        "[00:42:11] Alpha-Bleed Modell geladen".to_owned(),
+        "[00:58:02] Alpha-Bleed fertig, 2.204 Texturen übernommen".to_owned(),
+        "[00:58:03] Deploy: 14.921 Dateien nach hd/ geschrieben".to_owned(),
+    ]
+}
+
+fn demo_run(stage: Stage, target: &str) -> crate::services::pipeline::RunState {
+    use crate::services::pipeline::{Event, RunPhase, RunState};
+    let mut run = RunState::ready(target.to_owned(), false);
+    run.logs = demo_upscaler_logs();
+    match stage {
+        Stage::Running => {
+            for index in 0..4 {
+                run.apply(&Event::StepStart {
+                    index,
+                    name: crate::services::pipeline::DEFAULT_STEPS[index].to_owned(),
+                    total: 13,
+                });
+                run.apply(&Event::Progress {
+                    index,
+                    fraction: 1.0,
+                });
+                run.apply(&Event::Result {
+                    index,
+                    status: "ok".to_owned(),
+                });
+            }
+            run.apply(&Event::StepStart {
+                index: 4,
+                name: "Hochskalieren".to_owned(),
+                total: 13,
+            });
+            run.apply(&Event::Progress {
+                index: 4,
+                fraction: 0.42,
+            });
+        }
+        Stage::Success => {
+            for index in 0..13 {
+                run.apply(&Event::StepStart {
+                    index,
+                    name: crate::services::pipeline::DEFAULT_STEPS[index].to_owned(),
+                    total: 13,
+                });
+                run.apply(&Event::Progress {
+                    index,
+                    fraction: 1.0,
+                });
+                run.apply(&Event::Result {
+                    index,
+                    status: "ok".to_owned(),
+                });
+            }
+            run.apply(&Event::Done {
+                status: "ok".to_owned(),
+                exit: 0,
+            });
+        }
+        Stage::Error => {
+            run.apply(&Event::StepStart {
+                index: 0,
+                name: "Hochskalieren".to_owned(),
+                total: 13,
+            });
+            run.apply(&Event::Progress {
+                index: 0,
+                fraction: 0.42,
+            });
+            run.apply(&Event::Error {
+                message: "Nicht genug Plattenplatz: Der Lauf braucht 12 GB, frei sind 4,1 GB."
+                    .to_owned(),
+                step: Some("Hochskalieren".to_owned()),
+            });
+            run.apply(&Event::Done {
+                status: "failed".to_owned(),
+                exit: 1,
+            });
+        }
+        Stage::Aborted => {
+            run.apply(&Event::StepStart {
+                index: 0,
+                name: "Extraktion".to_owned(),
+                total: 13,
+            });
+            run.apply(&Event::Progress {
+                index: 0,
+                fraction: 0.3,
+            });
+            run.apply(&Event::Done {
+                status: "aborted".to_owned(),
+                exit: 130,
+            });
+            run.resume = true;
+        }
+        Stage::Empty => {
+            run.phase = RunPhase::Ready;
+        }
+        Stage::Disabled => {
+            run.phase = RunPhase::Ready;
+        }
+    }
+    run
+}
+
+fn demo_preflight(stage: Stage) -> crate::services::pipeline::PreflightReport {
+    use crate::services::pipeline::{PreflightFacts, REQUIRED_DISK_BYTES, check_preflight};
+    let mut facts = PreflightFacts::healthy();
+    match stage {
+        Stage::Disabled => {
+            facts.vulkan_available = false;
+        }
+        Stage::Error => {
+            facts.disk_free_bytes = 4 * 1024 * 1024 * 1024 + 100 * 1024 * 1024;
+            facts.disk_required_bytes = REQUIRED_DISK_BYTES;
+        }
+        _ => {}
+    }
+    check_preflight(&facts)
+}
+
+impl UpscalerUi {
+    fn production() -> Self {
+        use crate::services::pipeline::{self, BridgeRequest, RunState};
+        let install_dir = std::env::current_exe()
+            .ok()
+            .and_then(|exe| exe.parent().map(|p| p.to_path_buf()))
+            .unwrap_or_else(|| std::path::PathBuf::from("."));
+        let cwd = std::env::current_dir().unwrap_or_else(|_| std::path::PathBuf::from("."));
+        let candidates = [
+            cwd.join("setup_wizard").join("config.yaml"),
+            cwd.join("config.yaml"),
+            install_dir.join("config.yaml"),
+        ];
+        let mut config = pipeline::UpscaleConfig::default();
+        let mut config_path = None;
+        let mut config_error = None;
+        for candidate in &candidates {
+            if candidate.is_file() {
+                config_path = Some(candidate.clone());
+                match pipeline::load_config(candidate) {
+                    Ok(loaded) => config = loaded,
+                    Err(err) => config_error = Some(err),
+                }
+                break;
+            }
+        }
+        let target_dir = if !config.install_ziel.trim().is_empty() {
+            std::path::PathBuf::from(config.install_ziel.trim())
+        } else {
+            cwd.join("hd")
+        };
+        let state_path = install_dir.join("comi-hd-state.json");
+        let script = cwd.join("setup_wizard").join("bridge.py");
+        let program = if cfg!(target_os = "windows") {
+            "python"
+        } else {
+            "python3"
+        };
+        let temp = std::env::temp_dir();
+        let request = BridgeRequest {
+            program: std::path::PathBuf::from(program),
+            args: vec![script.to_string_lossy().into_owned()],
+            config_path: config_path
+                .clone()
+                .unwrap_or_else(|| cwd.join("setup_wizard").join("config.yaml")),
+            target_dir: target_dir.clone(),
+            resume: false,
+            lock_path: temp.join("comi-hd-upscaler.lock"),
+            cancel_file: temp.join("comi-hd-upscaler.cancel"),
+            log_path: Some(state_path.with_file_name("comi-hd-upscaler.log")),
+            state_path: state_path.clone(),
+        };
+        let facts = pipeline::preflight_facts(&config, &target_dir, Vec::new());
+        let preflight = pipeline::check_preflight(&facts);
+        Self {
+            config,
+            config_path,
+            config_error,
+            run: RunState::ready(target_dir.to_string_lossy().into_owned(), false),
+            preflight: Some(preflight),
+            request,
+            state_path,
+            handle: RunHandle::new(),
+        }
+    }
+
+    fn demo(stage: Stage) -> Self {
+        use crate::services::pipeline::{BridgeRequest, RunState, UpscaleConfig};
+        let config = UpscaleConfig::default();
+        let target = "hd/";
+        let request = BridgeRequest {
+            program: std::path::PathBuf::from("python3"),
+            args: vec!["setup_wizard/bridge.py".to_owned()],
+            config_path: std::path::PathBuf::from("setup_wizard/config.yaml"),
+            target_dir: std::path::PathBuf::from(target),
+            resume: false,
+            lock_path: std::path::PathBuf::from("comi-hd-upscaler.lock"),
+            cancel_file: std::path::PathBuf::from("comi-hd-upscaler.cancel"),
+            log_path: None,
+            state_path: std::path::PathBuf::from("comi-hd-state.json"),
+        };
+        Self {
+            config,
+            config_path: Some(std::path::PathBuf::from("setup_wizard/config.yaml")),
+            config_error: None,
+            run: demo_run(stage, target),
+            preflight: Some(demo_preflight(stage)),
+            request,
+            state_path: std::path::PathBuf::from("comi-hd-state.json"),
+            handle: RunHandle::new(),
+        }
+    }
+}
+
+/// Screen action for `upscaler-start-button`: Vorflug, Lock und Bridge-Start.
+pub fn upscaler_start_action(s: &mut State) {
+    upscaler_start_impl(s, false);
+}
+
+/// Screen action for `upscaler-resume-button`: setzt am letzten Arbeitsstand an.
+pub fn upscaler_resume_action(s: &mut State) {
+    upscaler_start_impl(s, true);
+}
+
+pub fn upscaler_cancel_action(s: &mut State) {
+    match s.upscaler.handle.cancel() {
+        Ok(()) => {
+            s.upscaler.run.phase = crate::services::pipeline::RunPhase::Aborted;
+            s.upscaler.run.error = None;
+            s.stage = Stage::Aborted;
+        }
+        Err(err) => {
+            s.upscaler.run.phase = crate::services::pipeline::RunPhase::Failed;
+            s.upscaler.run.error = Some(err);
+            s.stage = Stage::Error;
+        }
+    }
+}
+
+fn upscaler_start_impl(s: &mut State, resume: bool) {
+    use crate::services::pipeline;
+    let ui = &mut s.upscaler;
+    let mut missing = Vec::new();
+    if let Some(script) = ui.request.args.first() {
+        if !std::path::Path::new(script).is_file() {
+            missing.push("Bridge (setup_wizard/bridge.py)".to_owned());
+        }
+    }
+    let facts = pipeline::preflight_facts(&ui.config, &ui.request.target_dir, missing);
+    let report = pipeline::check_preflight(&facts);
+    let ok = report.ok;
+    let message = report.message();
+    ui.preflight = Some(report);
+    if !ok {
+        ui.run.phase = pipeline::RunPhase::Failed;
+        ui.run.error = Some(message);
+        s.stage = Stage::Error;
+        return;
+    }
+    ui.request.resume = resume;
+    let _ = std::fs::remove_file(&ui.request.cancel_file);
+    match ui.handle.start(&ui.request, &facts) {
+        Ok(()) => {
+            ui.run = pipeline::RunState::ready(
+                ui.request.target_dir.to_string_lossy().into_owned(),
+                resume,
+            );
+            ui.run.phase = pipeline::RunPhase::Running;
+            ui.config_error = None;
+            s.stage = Stage::Running;
+        }
+        Err(err) => {
+            ui.run.phase = pipeline::RunPhase::Failed;
+            ui.run.error = Some(err);
+            s.stage = Stage::Error;
+        }
+    }
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct State {
     pub page: Page,
@@ -332,6 +713,7 @@ pub struct State {
     pub last_h: f32,
     pub update_notice: Option<String>,
     pub engine: EngineUi,
+    pub upscaler: UpscalerUi,
 }
 
 impl Default for State {
@@ -345,6 +727,7 @@ impl Default for State {
             last_h: 0.0,
             update_notice: load_update_notice(),
             engine: EngineUi::production(),
+            upscaler: UpscalerUi::production(),
         }
     }
 }
@@ -361,6 +744,7 @@ impl State {
             last_h: 0.0,
             update_notice: None,
             engine: EngineUi::demo(),
+            upscaler: UpscalerUi::demo(stage),
         }
     }
 }
@@ -428,6 +812,19 @@ pub fn on_window_geometry(
 
 /// Restore the remembered window size on the first frame (`AppSpec.poll`).
 pub fn poll(s: &mut State, _t: f64, tx: &mut rune::Tx) -> bool {
+    if let Ok(Some(run)) = s.upscaler.handle.poll() {
+        let phase = run.phase;
+        s.upscaler.run = run;
+        if s.page == Page::Upscaler {
+            s.stage = match phase {
+                crate::services::pipeline::RunPhase::Running => Stage::Running,
+                crate::services::pipeline::RunPhase::Success => Stage::Success,
+                crate::services::pipeline::RunPhase::Failed => Stage::Error,
+                crate::services::pipeline::RunPhase::Aborted => Stage::Aborted,
+                crate::services::pipeline::RunPhase::Ready => s.stage,
+            };
+        }
+    }
     if s.restored {
         return false;
     }
