@@ -116,3 +116,58 @@ fn logs_page_headless_png_and_tree_nodes() {
     assert_eq!(&bytes[..8], b"\x89PNG\r\n\x1a\n", "not a PNG signature");
     let _ = fs::remove_file(PathBuf::from(&out));
 }
+
+
+#[test]
+fn versions_page_headless_png_and_tree_nodes() {
+    let tree = Command::new(binary())
+        .args(["--dump-tree", "--page", "versions", "--state", "success"])
+        .output()
+        .expect("run versions dump-tree");
+    assert!(
+        tree.status.success(),
+        "versions dump-tree failed: {}",
+        String::from_utf8_lossy(&tree.stderr)
+    );
+    let tree_stdout = String::from_utf8_lossy(&tree.stdout);
+    for key in [
+        "nav-versions",
+        "version-switch-button",
+        "state-message",
+        "version-list-title",
+        "version-scroll",
+        "version-row-0",
+        "version-installed",
+        "version-selected",
+        "version-unavailable",
+    ] {
+        assert!(tree_stdout.contains(key), "versions tree missing {key}: {tree_stdout}");
+    }
+
+    let out = std::env::temp_dir().join(format!(
+        "comi-hd-launcher-versions-smoke-{}.png",
+        std::process::id()
+    ));
+    let _ = fs::remove_file(&out);
+    let headless = Command::new(binary())
+        .args([
+            "--headless",
+            "--page",
+            "versions",
+            "--state",
+            "success",
+            "--out",
+        ])
+        .arg(&out)
+        .output()
+        .expect("run versions --headless");
+    assert!(
+        headless.status.success(),
+        "versions headless failed: {}",
+        String::from_utf8_lossy(&headless.stderr)
+    );
+    let bytes = fs::read(&out).expect("versions PNG exists");
+    assert!(bytes.len() > 0, "versions PNG empty");
+    assert_eq!(&bytes[..8], b"\x89PNG\r\n\x1a\n", "not a PNG signature");
+    let _ = fs::remove_file(PathBuf::from(&out));
+}

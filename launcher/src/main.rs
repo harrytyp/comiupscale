@@ -153,7 +153,7 @@ where
 }
 
 fn usage() -> &'static str {
-    "Usage:\n  comi-hd-launcher\n  comi-hd-launcher --selftest\n  comi-hd-launcher --headless --page <home|setup|packs|upscaler|extras|settings|update|logs> [--state <empty|running|error|success|disabled>] [--size WxH] --out <png>\n  comi-hd-launcher --dump-tree [--page <id>] [--state <id>] [--size WxH] [--out <file>]"
+    "Usage:\n  comi-hd-launcher\n  comi-hd-launcher --selftest\n  comi-hd-launcher --headless --page <home|setup|packs|upscaler|extras|settings|update|logs|versions> [--state <empty|running|error|success|disabled>] [--size WxH] --out <png>\n  comi-hd-launcher --dump-tree [--page <id>] [--state <id>] [--size WxH] [--out <file>]"
 }
 
 fn selftest() -> Result<(), String> {
@@ -479,7 +479,7 @@ mod tests {
         let els = rt.elements();
         let tag = format!("{} {} {}x{}", page.id(), stage.id(), size.0, size.1);
         for p in app::Page::ALL {
-            if p == app::Page::Logs && page != app::Page::Logs {
+            if matches!(p, app::Page::Logs | app::Page::Versions) && page != p {
                 continue;
             }
             assert!(
@@ -495,7 +495,7 @@ mod tests {
             );
         }
         for e in &els {
-            if e.path.contains("log-scroll") {
+            if e.path.contains("log-scroll") || e.path.contains("version-scroll") {
                 continue;
             }
             assert!(!e.text_cut, "{tag}: text cut at {}: {:?}", e.path, e.text);

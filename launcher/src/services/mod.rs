@@ -1,4 +1,5 @@
 pub mod archive;
+pub mod catalog;
 pub mod components;
 pub mod download;
 pub mod engine;

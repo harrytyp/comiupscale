@@ -16,10 +16,11 @@ pub enum Page {
     Settings,
     Update,
     Logs,
+    Versions,
 }
 
 impl Page {
-    pub const ALL: [Page; 8] = [
+    pub const ALL: [Page; 9] = [
         Page::Home,
         Page::Setup,
         Page::Packs,
@@ -28,6 +29,7 @@ impl Page {
         Page::Settings,
         Page::Update,
         Page::Logs,
+        Page::Versions,
     ];
 
     pub fn parse(value: &str) -> Result<Self, String> {
@@ -40,8 +42,9 @@ impl Page {
             "settings" => Ok(Self::Settings),
             "update" => Ok(Self::Update),
             "logs" => Ok(Self::Logs),
+            "versions" => Ok(Self::Versions),
             other => Err(format!(
-                "unknown page {other:?}; supported pages: home, setup, packs, upscaler, extras, settings, update, logs"
+                "unknown page {other:?}; supported pages: home, setup, packs, upscaler, extras, settings, update, logs, versions"
             )),
         }
     }
@@ -56,6 +59,7 @@ impl Page {
             Self::Settings => "settings",
             Self::Update => "update",
             Self::Logs => "logs",
+            Self::Versions => "versions",
         }
     }
 
@@ -69,6 +73,7 @@ impl Page {
             Self::Settings => "Einstellungen",
             Self::Update => "Update",
             Self::Logs => "Logs",
+            Self::Versions => "Versionen",
         }
     }
 
@@ -82,6 +87,7 @@ impl Page {
             Self::Settings => "nav-settings",
             Self::Update => "nav-update",
             Self::Logs => "nav-logs",
+            Self::Versions => "nav-versions",
         }
     }
 }
@@ -318,12 +324,12 @@ fn back_button(compact: bool) -> El {
 
 fn nav_row(current: Page, compact: bool) -> El {
     let tab = theme::tab_style();
-    let logs_nav = current == Page::Logs;
-    let nav_px = if logs_nav { 8.0 } else { tab.padding_x };
-    let nav_gap = if logs_nav { 4.0 } else { theme::SPACE_2 };
+    let extra_nav = matches!(current, Page::Logs | Page::Versions);
+    let nav_px = if extra_nav { 8.0 } else { tab.padding_x };
+    let nav_gap = if extra_nav { 4.0 } else { theme::SPACE_2 };
     let mut items = Vec::new();
     for page in Page::ALL {
-        if page == Page::Logs && !logs_nav {
+        if matches!(page, Page::Logs | Page::Versions) && page != current {
             continue;
         }
         let active = page == current;
