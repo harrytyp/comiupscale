@@ -307,10 +307,10 @@ pub fn preflight(root: &Path) -> Result<Preflight, String> {
 }
 
 pub fn detect_format(bytes: &[u8]) -> Option<BinaryFormat> {
-    if bytes.len() >= 4 && &bytes[..4] == b"\x7fELF" {
+    if bytes.starts_with(b"\x7fELF") {
         return Some(BinaryFormat::Elf);
     }
-    if bytes.len() >= 2 && &bytes[..2] == b"MZ" {
+    if bytes.starts_with(b"MZ") {
         return Some(BinaryFormat::Pe);
     }
     if bytes.len() >= 4 {
