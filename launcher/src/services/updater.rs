@@ -252,6 +252,7 @@ pub struct SelectedAsset {
     pub version: String,
     pub platform_key: String,
     pub asset: Asset,
+    pub helper_asset: Option<Asset>,
     pub official_build: bool,
 }
 
@@ -961,10 +962,13 @@ fn select_launcher(
             available: available_platforms(&manifest.launcher.assets),
         });
     };
+    let helper_asset = matching_asset(&manifest.launcher.helper_assets, platform)
+        .map(|(_, helper)| helper.clone());
     Ok(SelectedAsset {
         version: manifest.launcher.version.clone(),
         platform_key: key.to_owned(),
         asset: asset.clone(),
+        helper_asset,
         official_build: manifest.launcher.official_build,
     })
 }
@@ -983,6 +987,7 @@ fn select_engine(
             version: engine.version.clone(),
             platform_key: key.to_owned(),
             asset: asset.clone(),
+            helper_asset: None,
             official_build: engine.official_build,
         });
     }
@@ -1053,4 +1058,510 @@ pub fn check_update(options: &CheckOptions) -> Result<UpdateCheck, UpdateError> 
 
 pub fn load_release_metadata(text: &str) -> Result<ReleaseManifest, String> {
     super::manifest::parse_release(text)
+}
+
+
+// --- Self-Update (Phase 5.2): Staging, Helfer-Uebergabe, Ergebnis -----------------
+
+use std::fs;
+use std::path::{Path, PathBuf};
+use std::process::{Child, Command};
+
+use super::download::{self, sha256_file, DownloadOptions};
+use super::lock::Lock;
+
+pub const UPDATE_STAGING_DIR: &str = ".comi-update";
+pub const UPDATE_RESULT_FILE: &str = ".comi-update-result.json";
+pub const UPDATE_STAGED_LAUNCHER: &str = "launcher.new";
+pub const UPDATE_HELPER_BASE: &str = "update_helper";
+
+/// Returns the staging directory next to the installation.
+pub fn staging_dir(install_dir: &Path) -> PathBuf {
+    install_dir.join(UPDATE_STAGING_DIR)
+}
+
+/// Returns the result file written by the helper and consumed on next startup.
+pub fn result_path(install_dir: &Path) -> PathBuf {
+    install_dir.join(UPDATE_RESULT_FILE)
+}
+
+/// Platform-specific staged helper filename (keeps the `.exe` suffix on Windows).
+pub fn staged_helper_name() -> &'static str {
+    if cfg!(windows) {
+        "update_helper.exe"
+    } else {
+        UPDATE_HELPER_BASE
+    }
+}
+
+pub fn staged_helper_path(install_dir: &Path) -> PathBuf {
+    staging_dir(install_dir).join(staged_helper_name())
+}
+
+pub fn staged_launcher_path(install_dir: &Path) -> PathBuf {
+    staging_dir(install_dir).join(UPDATE_STAGED_LAUNCHER)
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum ApplyError {
+    MissingHelperAsset {
+        platform: String,
+    },
+    InvalidAsset {
+        component: String,
+        reason: String,
+    },
+    Download {
+        component: String,
+        message: String,
+    },
+    Aborted {
+        component: String,
+        message: String,
+    },
+    HashMismatch {
+        component: String,
+        expected: String,
+        actual: String,
+    },
+    Io(String),
+    Helper(String),
+    InvalidResult(String),
+}
+
+impl ApplyError {
+    pub fn code(&self) -> &'static str {
+        match self {
+            ApplyError::MissingHelperAsset { .. } => "missing_helper_asset",
+            ApplyError::InvalidAsset { .. } => "invalid_asset",
+            ApplyError::Download { .. } => "download",
+            ApplyError::Aborted { .. } => "aborted",
+            ApplyError::HashMismatch { .. } => "hash_mismatch",
+            ApplyError::Io(_) => "io",
+            ApplyError::Helper(_) => "helper",
+            ApplyError::InvalidResult(_) => "invalid_result",
+        }
+    }
+}
+
+impl fmt::Display for ApplyError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            ApplyError::MissingHelperAsset { platform } => {
+                write!(f, "update helper asset is missing for platform {platform}")
+            }
+            ApplyError::InvalidAsset { component, reason } => {
+                write!(f, "{component}: invalid asset: {reason}")
+            }
+            ApplyError::Download { component, message } => {
+                write!(f, "{component}: download failed: {message}")
+            }
+            ApplyError::Aborted { component, message } => {
+                write!(f, "{component}: aborted: {message}")
+            }
+            ApplyError::HashMismatch {
+                component,
+                expected,
+                actual,
+            } => write!(
+                f,
+                "{component}: sha256 mismatch: expected {expected}, got {actual}"
+            ),
+            ApplyError::Io(message) => write!(f, "update staging: {message}"),
+            ApplyError::Helper(message) => write!(f, "update helper: {message}"),
+            ApplyError::InvalidResult(message) => write!(f, "update result: {message}"),
+        }
+    }
+}
+
+impl std::error::Error for ApplyError {}
+
+pub type UpdateFetch<'a> =
+    dyn FnMut(&str, &Path, u64, &str) -> Result<(), String> + 'a;
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct StageRequest {
+    pub install_dir: PathBuf,
+    pub launcher_path: PathBuf,
+    pub platform: String,
+    pub from_version: String,
+    pub to_version: String,
+    pub launcher_asset: Asset,
+    pub helper_asset: Option<Asset>,
+}
+
+impl StageRequest {
+    pub fn new(
+        install_dir: impl Into<PathBuf>,
+        launcher_path: impl Into<PathBuf>,
+        platform: impl Into<String>,
+        from_version: impl Into<String>,
+        to_version: impl Into<String>,
+        launcher_asset: Asset,
+        helper_asset: Option<Asset>,
+    ) -> Self {
+        Self {
+            install_dir: install_dir.into(),
+            launcher_path: launcher_path.into(),
+            platform: platform.into(),
+            from_version: from_version.into(),
+            to_version: to_version.into(),
+            launcher_asset,
+            helper_asset,
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct StagedUpdate {
+    pub install_dir: PathBuf,
+    pub launcher_path: PathBuf,
+    pub helper_path: PathBuf,
+    pub staged_launcher_path: PathBuf,
+    pub staging_dir: PathBuf,
+    pub result_path: PathBuf,
+    pub from_version: String,
+    pub to_version: String,
+    pub expected_sha256: String,
+}
+
+fn verify_asset_file(path: &Path, asset: &Asset) -> bool {
+    let Ok(meta) = fs::metadata(path) else {
+        return false;
+    };
+    if !meta.is_file() || meta.len() != asset.size {
+        return false;
+    }
+    sha256_file(path)
+        .map(|actual| actual == asset.sha256)
+        .unwrap_or(false)
+}
+
+#[cfg(unix)]
+fn make_executable(path: &Path) -> Result<(), String> {
+    use std::os::unix::fs::PermissionsExt;
+    let mut perms = fs::metadata(path)
+        .map_err(|e| format!("cannot stat {}: {e}", path.display()))?
+        .permissions();
+    perms.set_mode(perms.mode() | 0o755);
+    fs::set_permissions(path, perms)
+        .map_err(|e| format!("cannot mark {} executable: {e}", path.display()))
+}
+
+#[cfg(not(unix))]
+fn make_executable(_path: &Path) -> Result<(), String> {
+    Ok(())
+}
+
+fn is_abort_message(message: &str) -> bool {
+    let text = message.to_ascii_lowercase();
+    text.contains("cancel") || text.contains("abort") || text.contains("storn")
+}
+
+fn ensure_staged(
+    component: &str,
+    asset: &Asset,
+    dest: &Path,
+    fetch: &mut UpdateFetch<'_>,
+) -> Result<bool, ApplyError> {
+    asset.validate().map_err(|reason| ApplyError::InvalidAsset {
+        component: component.to_owned(),
+        reason,
+    })?;
+    if verify_asset_file(dest, asset) {
+        make_executable(dest).map_err(ApplyError::Io)?;
+        return Ok(false);
+    }
+    let file_name = dest
+        .file_name()
+        .and_then(|n| n.to_str())
+        .unwrap_or("download");
+    let tmp = dest.with_file_name(format!("{file_name}.download"));
+    let _ = fs::remove_file(&tmp);
+    if let Some(parent) = dest.parent().filter(|p| !p.as_os_str().is_empty()) {
+        fs::create_dir_all(parent).map_err(|e| {
+            ApplyError::Io(format!("cannot create {}: {e}", parent.display()))
+        })?;
+    }
+    if let Err(message) = fetch(&asset.url, &tmp, asset.size, &asset.sha256) {
+        let _ = fs::remove_file(&tmp);
+        return Err(if is_abort_message(&message) {
+            ApplyError::Aborted {
+                component: component.to_owned(),
+                message,
+            }
+        } else {
+            ApplyError::Download {
+                component: component.to_owned(),
+                message,
+            }
+        });
+    }
+    let meta = match fs::metadata(&tmp) {
+        Ok(meta) => meta,
+        Err(err) => {
+            let _ = fs::remove_file(&tmp);
+            return Err(ApplyError::Download {
+                component: component.to_owned(),
+                message: format!("downloaded file missing: {err}"),
+            });
+        }
+    };
+    if meta.len() != asset.size {
+        let len = meta.len();
+        let _ = fs::remove_file(&tmp);
+        return Err(ApplyError::Download {
+            component: component.to_owned(),
+            message: format!("size {len} does not match expected {}", asset.size),
+        });
+    }
+    let actual = sha256_file(&tmp).map_err(|e| {
+        let _ = fs::remove_file(&tmp);
+        ApplyError::Io(e)
+    })?;
+    if actual != asset.sha256 {
+        let _ = fs::remove_file(&tmp);
+        return Err(ApplyError::HashMismatch {
+            component: component.to_owned(),
+            expected: asset.sha256.clone(),
+            actual,
+        });
+    }
+    let _ = fs::remove_file(dest);
+    fs::rename(&tmp, dest).map_err(|e| {
+        let _ = fs::remove_file(&tmp);
+        ApplyError::Io(format!(
+            "cannot move {} to {}: {e}",
+            tmp.display(),
+            dest.display()
+        ))
+    })?;
+    make_executable(dest).map_err(ApplyError::Io)?;
+    Ok(true)
+}
+
+/// Stages the update helper and new launcher binary next to the installation.
+/// Both files are verified against the release manifest SHA-256; already
+/// verified staged files are reused without downloading again.
+pub fn stage_update_with(
+    req: &StageRequest,
+    fetch: &mut UpdateFetch<'_>,
+) -> Result<StagedUpdate, ApplyError> {
+    let helper_asset = req.helper_asset.as_ref().ok_or_else(|| {
+        ApplyError::MissingHelperAsset {
+            platform: req.platform.clone(),
+        }
+    })?;
+    let staging = staging_dir(&req.install_dir);
+    fs::create_dir_all(&staging)
+        .map_err(|e| ApplyError::Io(format!("cannot create {}: {e}", staging.display())))?;
+    let _lock = Lock::acquire(&staging.join("lock")).map_err(ApplyError::Io)?;
+
+    let helper_path = staged_helper_path(&req.install_dir);
+    ensure_staged("update helper", helper_asset, &helper_path, fetch)?;
+
+    let staged_launcher = staged_launcher_path(&req.install_dir);
+    ensure_staged("launcher", &req.launcher_asset, &staged_launcher, fetch)?;
+
+    Ok(StagedUpdate {
+        install_dir: req.install_dir.clone(),
+        launcher_path: req.launcher_path.clone(),
+        helper_path,
+        staged_launcher_path: staged_launcher,
+        staging_dir: staging,
+        result_path: result_path(&req.install_dir),
+        from_version: req.from_version.clone(),
+        to_version: req.to_version.clone(),
+        expected_sha256: req.launcher_asset.sha256.clone(),
+    })
+}
+
+/// Downloads via the default network transport and stages the update.
+pub fn stage_update(req: &StageRequest) -> Result<StagedUpdate, ApplyError> {
+    let opts = DownloadOptions::default();
+    let mut fetch = |url: &str, dest: &Path, size: u64, sha256: &str| {
+        download::download_to(url, dest, size, sha256, &opts, &mut |_, _| true)
+    };
+    stage_update_with(req, &mut fetch)
+}
+
+/// Starts the staged helper after waiting for the current launcher process to
+/// exit (the helper polls `wait_pid`). The caller is expected to exit promptly.
+pub fn launch_update_helper(
+    staged: &StagedUpdate,
+    wait_pid: u32,
+) -> Result<Child, ApplyError> {
+    Command::new(&staged.helper_path)
+        .arg("--launcher")
+        .arg(&staged.launcher_path)
+        .arg("--staged")
+        .arg(&staged.staged_launcher_path)
+        .arg("--staging")
+        .arg(&staged.staging_dir)
+        .arg("--result")
+        .arg(&staged.result_path)
+        .arg("--wait-pid")
+        .arg(wait_pid.to_string())
+        .arg("--from-version")
+        .arg(&staged.from_version)
+        .arg("--to-version")
+        .arg(&staged.to_version)
+        .arg("--sha256")
+        .arg(&staged.expected_sha256)
+        .spawn()
+        .map_err(|e| {
+            ApplyError::Helper(format!(
+                "cannot start update helper {}: {e}",
+                staged.helper_path.display()
+            ))
+        })
+}
+
+/// Stages and hands over to the helper in one call.
+pub fn begin_self_update_with(
+    req: &StageRequest,
+    fetch: &mut UpdateFetch<'_>,
+    wait_pid: u32,
+) -> Result<StagedUpdate, ApplyError> {
+    let staged = stage_update_with(req, fetch)?;
+    let _child = launch_update_helper(&staged, wait_pid)?;
+    Ok(staged)
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum UpdateResultStatus {
+    Applied,
+    RolledBack,
+}
+
+impl UpdateResultStatus {
+    pub fn id(self) -> &'static str {
+        match self {
+            UpdateResultStatus::Applied => "applied",
+            UpdateResultStatus::RolledBack => "rolled_back",
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct UpdateResult {
+    pub schema: u32,
+    pub status: UpdateResultStatus,
+    pub from_version: String,
+    pub to_version: String,
+    pub restored_version: String,
+    pub message: String,
+}
+
+impl UpdateResult {
+    pub fn default_message(&self) -> String {
+        match self.status {
+            UpdateResultStatus::Applied => {
+                format!("Launcher auf {} aktualisiert.", self.to_version)
+            }
+            UpdateResultStatus::RolledBack => format!(
+                "Update auf {} fehlgeschlagen; Launcher {} wiederhergestellt.",
+                self.to_version, self.restored_version
+            ),
+        }
+    }
+
+    /// Short text for the startup notice: either the new or restored version.
+    pub fn notice(&self) -> String {
+        if self.message.trim().is_empty() {
+            self.default_message()
+        } else {
+            self.message.clone()
+        }
+    }
+}
+
+pub fn parse_update_result(text: &str) -> Result<UpdateResult, ApplyError> {
+    let root = json::parse(text)
+        .map_err(|e| ApplyError::InvalidResult(format!("cannot parse: {e}")))?;
+    let schema = root
+        .num_field("schema")
+        .ok_or_else(|| ApplyError::InvalidResult("missing field `schema`".to_owned()))?;
+    if schema.fract() != 0.0 || schema != 1.0 {
+        return Err(ApplyError::InvalidResult(format!(
+            "unsupported schema {schema}"
+        )));
+    }
+    let status = match root.str_field("status") {
+        Some("applied") => UpdateResultStatus::Applied,
+        Some("rolled_back") => UpdateResultStatus::RolledBack,
+        Some(other) => {
+            return Err(ApplyError::InvalidResult(format!(
+                "unknown status {other:?}"
+            )))
+        }
+        None => {
+            return Err(ApplyError::InvalidResult(
+                "missing field `status`".to_owned(),
+            ))
+        }
+    };
+    let required = |key: &str| -> Result<String, ApplyError> {
+        root.str_field(key)
+            .map(str::to_owned)
+            .ok_or_else(|| ApplyError::InvalidResult(format!("missing field `{key}`")))
+    };
+    let from_version = required("from_version")?;
+    let to_version = required("to_version")?;
+    let restored_version = root
+        .str_field("restored_version")
+        .map(str::to_owned)
+        .unwrap_or_else(|| match status {
+            UpdateResultStatus::Applied => to_version.clone(),
+            UpdateResultStatus::RolledBack => from_version.clone(),
+        });
+    let message = root.str_field("message").unwrap_or("").to_owned();
+    let mut result = UpdateResult {
+        schema: 1,
+        status,
+        from_version,
+        to_version,
+        restored_version,
+        message,
+    };
+    if result.message.trim().is_empty() {
+        result.message = result.default_message();
+    }
+    Ok(result)
+}
+
+pub fn read_update_result(path: &Path) -> Result<Option<UpdateResult>, ApplyError> {
+    match fs::read_to_string(path) {
+        Ok(text) => parse_update_result(&text).map(Some),
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => Ok(None),
+        Err(err) => Err(ApplyError::InvalidResult(format!(
+            "cannot read {}: {err}",
+            path.display()
+        ))),
+    }
+}
+
+/// Removes stale staging after the helper has finished. Skips cleanup when a
+/// live process still holds the staging lock.
+pub fn cleanup_update_staging(install_dir: &Path) {
+    let staging = staging_dir(install_dir);
+    if !staging.exists() {
+        return;
+    }
+    let Ok(_lock) = Lock::acquire(&staging.join("lock")) else {
+        return;
+    };
+    let _ = fs::remove_dir_all(&staging);
+}
+
+/// Reads the helper result on launcher startup, removes the result file and
+/// cleans staging. Returns `None` when no update result is present.
+pub fn take_update_result(install_dir: &Path) -> Result<Option<UpdateResult>, ApplyError> {
+    let path = result_path(install_dir);
+    let result = read_update_result(&path)?;
+    if path.exists() {
+        let _ = fs::remove_file(&path);
+    }
+    cleanup_update_staging(install_dir);
+    Ok(result)
 }
