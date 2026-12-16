@@ -24,7 +24,7 @@ ausgefuehrt.
     `license`) stehen als `null`, jeder Eintrag traegt
     `"status":"unvollstaendig"`. Nichts erfunden.
 - `launcher/src/services/components.rs`:
-  - `ComponentSpec` (`:95`) um `entry_id` und `target_dir` erweitert;
+  - `ComponentSpec` (`:93`) um `entry_id` und `target_dir` erweitert;
     `component_path` (`:323`), `status` (`:330`), `status_report` (`:460`)
     nutzen den Eintrags-Schluessel bzw. das Ziel-Unterverzeichnis als
     Cache-Namespace, Fallback bleibt `component.id()`.
@@ -46,16 +46,16 @@ ausgefuehrt.
     `..`/absolute Pfade, SHA-256-Format, HTTP(S)-URLs, positive `bytes`,
     `license_required` (Default `true`) und Status-Konsistenz
     (`vollstaendig` mit fehlenden Pflichtfeldern wird abgelehnt).
-- `launcher/src/services/install.rs` (`:450`): `ComponentSpec`-Literal um
+- `launcher/src/services/install.rs` (`:457`): `ComponentSpec`-Literal um
   `entry_id: String::new()` und `target_dir: String::new()` ergaenzt, damit
   Engine-Cache-Pfad unveraendert bleibt.
 - `launcher/tests/pipeline_components.rs` (neu):
   - `production_manifest_loads_and_marks_incomplete_entries` (`:89`)
   - `wrong_hash_fails_download` (`:146`)
-  - `license_required_component_missing_fails` (`:175`)
-  - `fixture_download_lands_in_expected_target_dir` (`:215`)
-  - `offline_state_reports_missing_components` (`:286`)
-  - `incomplete_entry_is_not_silently_installable` (`:318`)
+  - `license_required_component_missing_fails` (`:177`)
+  - `fixture_download_lands_in_expected_target_dir` (`:217`)
+  - `offline_state_reports_missing_components` (`:288`)
+  - `incomplete_entry_is_not_silently_installable` (`:320`)
 
 ## Builder-Pruefung
 
