@@ -113,7 +113,7 @@ pub fn ensure_ffmpeg(
         let Some(parent) = path.parent() else {
             continue;
         };
-        if !dirs.iter().any(|dir: &PathBuf| dir == parent) {
+        if !dirs.iter().any(|dir| dir.as_path() == parent) {
             dirs.push(parent.to_path_buf());
         }
     }
