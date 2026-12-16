@@ -264,12 +264,12 @@ pub fn spec(page: Page) -> &'static ScreenSpec {
     }
 }
 
-pub fn screen(page: Page, stage: Stage, compact: bool) -> El {
+pub fn screen(page: Page, stage: Stage, compact: bool, state: &State) -> El {
     match page {
         Page::Home => home(stage, compact),
         Page::Logs => logs(stage, compact),
         Page::Versions => versions(stage, compact),
-        Page::Engine => engine(stage, compact),
+        Page::Engine => engine(stage, compact, state),
         Page::Update => update(stage, compact),
         _ => page_screen(page, stage, compact),
     }
@@ -1004,14 +1004,14 @@ fn versions(stage: Stage, compact: bool) -> El {
         .child(actions)
 }
 
-fn engine_window(compact: bool) -> El {
+fn engine_window(compact: bool, state: &State) -> El {
     let p = theme::palette();
-    let catalog = crate::services::engine_versions::demo_catalog();
+    let ui = &state.engine;
     let rows = crate::services::engine_versions::release_rows(
-        &catalog,
-        "linux",
-        Some("v0.0.75"),
-        Some("v0.0.75"),
+        &ui.catalog,
+        &ui.platform,
+        ui.installed_version.as_deref(),
+        ui.selected_version.as_deref(),
     );
     let mut items = Vec::new();
     for (i, row) in rows.iter().enumerate() {
@@ -1075,6 +1075,10 @@ fn engine_window(compact: bool) -> El {
                     .color(p.rum),
             );
         }
+        if row.selectable {
+            let version = release.version.clone();
+            item = item.on_press(move |s: &mut State| s.engine.select(&version));
+        }
         items.push(item);
     }
     let view = col()
@@ -1084,37 +1088,131 @@ fn engine_window(compact: bool) -> El {
         .scroll(ScrollSpec::default())
         .gap(3.0)
         .children(items);
+    let mut card = col()
+        .key("engine-card")
+        .w_full()
+        .gap(theme::SPACE_2)
+        .child(
+            text(format!("Engine-Builds ({})", rows.len()))
+                .key("engine-list-title")
+                .font(theme::body_style(13.0, 600.0))
+                .color(p.parchment),
+        )
+        .child(view);
+    if let Some(err) = &ui.catalog_error {
+        card = card.child(
+            text(err.clone())
+                .key("engine-catalog-error")
+                .font(theme::body_style(11.0, 400.0))
+                .color(p.rum)
+                .wrap(),
+        );
+    }
+    theme::apply_card(card)
+}
+
+fn engine_feedback(state: &State) -> Option<El> {
+    let p = theme::palette();
+    if let Some(report) = &state.engine.report {
+        return Some(engine_report_card(report, p));
+    }
+    state.engine.error.as_ref().map(|err| {
+        theme::apply_card(
+            col()
+                .key("engine-error-card")
+                .w_full()
+                .gap(theme::SPACE_1)
+                .child(
+                    text(err.clone())
+                        .key("engine-error")
+                        .font(theme::body_style(12.0, 500.0))
+                        .color(p.rum)
+                        .wrap(),
+                ),
+        )
+    })
+}
+
+fn engine_report_card(
+    report: &crate::services::engine_versions::EngineSwitchReport,
+    p: theme::Palette,
+) -> El {
+    let list = |items: &[String]| -> String {
+        if items.is_empty() {
+            "keine".to_owned()
+        } else {
+            items.join(", ")
+        }
+    };
+    let previous = report.previous_version.as_deref().unwrap_or("keine");
     theme::apply_card(
         col()
-            .key("engine-card")
+            .key("engine-report-card")
             .w_full()
-            .gap(theme::SPACE_2)
+            .gap(theme::SPACE_1)
             .child(
-                text(format!("Engine-Builds ({})", rows.len()))
-                    .key("engine-list-title")
-                    .font(theme::body_style(13.0, 600.0))
-                    .color(p.parchment),
+                text(format!(
+                    "Engine {} -> {} ({})",
+                    previous, report.version, report.platform
+                ))
+                .key("engine-report-title")
+                .font(theme::body_style(12.0, 600.0))
+                .color(p.parchment),
             )
-            .child(view),
+            .child(
+                text(format!("geladen: {}", list(&report.downloaded_files)))
+                    .key("engine-report-downloaded")
+                    .font(theme::body_style(11.0, 400.0))
+                    .color(p.parchment_dim)
+                    .wrap(),
+            )
+            .child(
+                text(format!("aus Installation: {}", list(&report.installed_files)))
+                    .key("engine-report-installed")
+                    .font(theme::body_style(11.0, 400.0))
+                    .color(p.parchment_dim)
+                    .wrap(),
+            )
+            .child(
+                text(format!("aus Cache: {}", list(&report.cached_files)))
+                    .key("engine-report-cached")
+                    .font(theme::body_style(11.0, 400.0))
+                    .color(p.parchment_dim)
+                    .wrap(),
+            )
+            .child(
+                text(format!(
+                    "Bytes: {} geladen / {} gesamt",
+                    report.download_bytes, report.total_bytes
+                ))
+                .key("engine-report-bytes")
+                .font(theme::body_style(11.0, 400.0))
+                .color(p.parchment_dim),
+            ),
     )
 }
 
-fn engine(stage: Stage, compact: bool) -> El {
+fn engine(stage: Stage, compact: bool, state: &State) -> El {
     let p = theme::palette();
     let spec = &ENGINE;
-    let message = spec.message(stage);
+    let message = state
+        .engine
+        .error
+        .as_deref()
+        .unwrap_or_else(|| spec.message(stage));
+    let feedback = engine_feedback(state);
     let actions = row()
         .key("actions")
         .gap(theme::SPACE_3)
         .flex_wrap()
-        .child(report_button(
+        .child(engine_switch_button(
             "Engine aktualisieren",
             "engine-switch-button",
             compact,
         ));
 
     if compact {
-        return col()
+        let mut screen = col()
             .key("screen")
             .w_full()
             .grow(1.0)
@@ -1126,8 +1224,11 @@ fn engine(stage: Stage, compact: bool) -> El {
                     .color(p.parchment)
                     .wrap(),
             )
-            .child(engine_window(compact))
-            .child(actions);
+            .child(engine_window(compact, state));
+        if let Some(extra) = feedback {
+            screen = screen.child(extra);
+        }
+        return screen.child(actions);
     }
 
     let head = row()
@@ -1154,15 +1255,38 @@ fn engine(stage: Stage, compact: bool) -> El {
             .child(details(spec)),
     );
 
-    col()
+    let mut screen = col()
         .key("screen")
         .w_full()
         .grow(1.0)
         .gap(theme::SPACE_3)
         .child(head)
         .child(state_card)
-        .child(engine_window(compact))
-        .child(actions)
+        .child(engine_window(compact, state));
+    if let Some(extra) = feedback {
+        screen = screen.child(extra);
+    }
+    screen.child(actions)
+}
+
+fn engine_switch_button(label: &str, key: &str, compact: bool) -> El {
+    let p = theme::palette();
+    let s = theme::button_style();
+    theme::apply_button(
+        el()
+            .key(key)
+            .role("button")
+            .label(label)
+            .focusable(true)
+            .size(if compact { 200.0 } else { 220.0 }, 44.0)
+            .on_press(crate::app::engine_switch_action),
+    )
+    .child(
+        text(label)
+            .font(theme::body_style(if compact { 14.0 } else { 15.0 }, 600.0))
+            .color(s.text),
+    )
+    .border(1.5, p.brass_dark)
 }
 fn update(stage: Stage, compact: bool) -> El {
     let p = theme::palette();
