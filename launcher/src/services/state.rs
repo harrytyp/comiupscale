@@ -122,6 +122,74 @@ fn str_list(root: &Json, key: &str) -> Result<Vec<String>, String> {
     }
 }
 
+
+pub const VIDEOS_FIELD: &str = "videos";
+
+fn parse_videos_field(root: &Json) -> Result<BTreeMap<String, String>, String> {
+    match root.get(VIDEOS_FIELD) {
+        None | Some(Json::Null) => Ok(BTreeMap::new()),
+        Some(Json::Obj(fields)) => {
+            let mut out = BTreeMap::new();
+            for (name, item) in fields {
+                match item {
+                    Json::Str(status) => {
+                        out.insert(name.clone(), status.clone());
+                    }
+                    _ => return Err(format!("state: videos.{name} must be a string")),
+                }
+            }
+            Ok(out)
+        }
+        Some(_) => Err("state: field `videos` must be an object or null".to_owned()),
+    }
+}
+
+/// Reads the optional `videos` map (name -> status) from a state document.
+/// A missing or null field counts as empty; existing state files without it stay readable.
+pub fn parse_video_status(text: &str) -> Result<BTreeMap<String, String>, String> {
+    let root = json::parse(text).map_err(|e| format!("state: {e}"))?;
+    root.fields().map_err(|e| format!("state: {e}"))?;
+    parse_videos_field(&root)
+}
+
+pub fn read_video_status(path: &Path) -> Result<BTreeMap<String, String>, String> {
+    match std::fs::read_to_string(path) {
+        Ok(text) => parse_video_status(&text),
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => Ok(BTreeMap::new()),
+        Err(err) => Err(format!("state: cannot read {}: {err}", path.display())),
+    }
+}
+
+/// Updates the optional `videos` field in an existing state file while
+/// preserving all other fields and the schema. Missing video status is empty.
+pub fn write_video_status(path: &Path, videos: &BTreeMap<String, String>) -> Result<(), String> {
+    let root = match std::fs::read_to_string(path) {
+        Ok(text) => json::parse(&text).map_err(|e| format!("state: {e}"))?,
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => {
+            let mut doc = StateDoc::fresh();
+            doc.launcher_version = env!("CARGO_PKG_VERSION").to_owned();
+            doc.hd_version = "none".to_owned();
+            to_json(&doc)
+        }
+        Err(err) => return Err(format!("state: cannot read {}: {err}", path.display())),
+    };
+    let mut fields = match root {
+        Json::Obj(fields) => fields,
+        _ => return Err("state: expected JSON object".to_owned()),
+    };
+    fields.retain(|(key, _)| key != VIDEOS_FIELD);
+    fields.push((
+        VIDEOS_FIELD.to_owned(),
+        Json::Obj(
+            videos
+                .iter()
+                .map(|(name, status)| (name.clone(), Json::Str(status.clone())))
+                .collect(),
+        ),
+    ));
+    write_json_atomic(path, &Json::Obj(fields))
+}
+
 pub fn read_state(path: &Path) -> Result<Option<StateDoc>, String> {
     match std::fs::read_to_string(path) {
         Ok(text) => parse_state(&text).map(Some),
@@ -162,7 +230,11 @@ fn to_json(doc: &StateDoc) -> Json {
 /// Writes to a sibling `.tmp` file, syncs, and renames over the target.
 pub fn write_state_atomic(path: &Path, doc: &StateDoc) -> Result<(), String> {
     validate(doc)?;
-    let json = to_json(doc).to_string();
+    write_json_atomic(path, &to_json(doc))
+}
+
+fn write_json_atomic(path: &Path, value: &Json) -> Result<(), String> {
+    let json = value.to_string();
     if let Some(parent) = path.parent().filter(|p| !p.as_os_str().is_empty()) {
         std::fs::create_dir_all(parent)
             .map_err(|e| format!("state: cannot create {}: {e}", parent.display()))?;
