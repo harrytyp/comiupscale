@@ -15,6 +15,7 @@ pub struct StateDoc {
     pub hd_path: Option<String>,
     pub components: Vec<String>,
     pub patches: Vec<String>,
+    pub official_build: bool,
 }
 
 impl StateDoc {
@@ -27,6 +28,7 @@ impl StateDoc {
             hd_path: None,
             components: Vec::new(),
             patches: Vec::new(),
+            official_build: true,
         }
     }
 }
@@ -61,6 +63,11 @@ pub fn parse_state(text: &str) -> Result<StateDoc, String> {
     if schema != SCHEMA {
         return Err(format!("state: unsupported schema {schema}, expected {SCHEMA}"));
     }
+    let official_build = match root.get("official_build") {
+        None | Some(Json::Null) => true,
+        Some(Json::Bool(flag)) => *flag,
+        Some(_) => return Err("state: field `official_build` must be a boolean".to_owned()),
+    };
     let doc = StateDoc {
         schema,
         launcher_version: field("launcher_version")?,
@@ -69,6 +76,7 @@ pub fn parse_state(text: &str) -> Result<StateDoc, String> {
         hd_path: root.str_field("hd_path").map(|s| s.to_owned()),
         components: str_list(&root, "components")?,
         patches: str_list(&root, "patches")?,
+        official_build,
     };
     validate(&doc)?;
     Ok(doc)
@@ -113,6 +121,7 @@ fn to_json(doc: &StateDoc) -> Json {
         ),
         ("components", list(&doc.components)),
         ("patches", list(&doc.patches)),
+        ("official_build", Json::Bool(doc.official_build)),
     ])
 }
 
@@ -167,6 +176,7 @@ mod tests {
             hd_path: Some("/games/COMI/hd".to_owned()),
             components: vec!["engine".to_owned(), "hd".to_owned()],
             patches: vec!["1.0.11".to_owned()],
+            official_build: true,
         }
     }
 

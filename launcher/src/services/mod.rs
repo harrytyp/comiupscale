@@ -13,3 +13,4 @@ pub mod packcheck;
 pub mod patch;
 pub mod report;
 pub mod state;
+pub mod updater;

@@ -939,6 +939,10 @@ pub fn switch_engine_with(
             .as_ref()
             .map(|d| d.patches.clone())
             .unwrap_or_default(),
+        official_build: previous_doc
+            .as_ref()
+            .map(|d| d.official_build)
+            .unwrap_or(true),
     };
     if let Err(err) = state::write_state_atomic(&req.state_path, &doc) {
         rollback_files(&req.engine_dir, &backup_dir, &applied);

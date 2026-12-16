@@ -41,18 +41,46 @@ pub fn is_sha256(value: &str) -> bool {
 pub struct ReleaseManifest {
     pub launcher: LauncherRelease,
     pub engines: Vec<EngineRelease>,
+    pub build: BuildMetadata,
+}
+
+impl ReleaseManifest {
+    pub fn official_build(&self) -> bool {
+        self.build.official_build
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct BuildMetadata {
+    pub official_build: bool,
+    pub commit: Option<String>,
+    pub ref_name: Option<String>,
+    pub built_at: Option<String>,
+}
+
+impl Default for BuildMetadata {
+    fn default() -> Self {
+        Self {
+            official_build: true,
+            commit: None,
+            ref_name: None,
+            built_at: None,
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct LauncherRelease {
     pub version: String,
     pub assets: BTreeMap<String, Asset>,
+    pub official_build: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct EngineRelease {
     pub version: String,
     pub assets: BTreeMap<String, Asset>,
+    pub official_build: bool,
 }
 
 fn field_str<'a>(value: &'a Json, key: &str, ctx: &str) -> Result<&'a str, String> {
@@ -118,9 +146,61 @@ fn check_platform_assets(what: &str, assets: &BTreeMap<String, Asset>) -> Result
     Ok(())
 }
 
+fn parse_bool_field(value: &Json, key: &str, ctx: &str) -> Result<Option<bool>, String> {
+    match value.get(key) {
+        None | Some(Json::Null) => Ok(None),
+        Some(Json::Bool(flag)) => Ok(Some(*flag)),
+        Some(_) => Err(format!("{ctx}: field `{key}` must be a boolean")),
+    }
+}
+
+fn parse_build_metadata(value: &Json, ctx: &str) -> Result<BuildMetadata, String> {
+    value.fields().map_err(|e| format!("{ctx}: {e}"))?;
+    let official_build = parse_bool_field(value, "official_build", ctx)?.unwrap_or(true);
+    let opt_str = |key: &str| -> Result<Option<String>, String> {
+        match value.get(key) {
+            None | Some(Json::Null) => Ok(None),
+            Some(Json::Str(s)) => Ok(Some(s.clone())),
+            Some(_) => Err(format!("{ctx}: field `{key}` must be a string")),
+        }
+    };
+    Ok(BuildMetadata {
+        official_build,
+        commit: opt_str("commit")?,
+        ref_name: opt_str("ref")?.or(opt_str("ref_name")?),
+        built_at: opt_str("built_at")?.or(opt_str("date")?),
+    })
+}
+
+fn parse_entry_build(
+    value: &Json,
+    ctx: &str,
+    default: &BuildMetadata,
+) -> Result<bool, String> {
+    let mut official_build = default.official_build;
+    if let Some(build) = value.get("build") {
+        build.fields().map_err(|e| format!("{ctx} build: {e}"))?;
+        if let Some(flag) = parse_bool_field(build, "official_build", &format!("{ctx} build"))? {
+            official_build = flag;
+        }
+    }
+    if let Some(flag) = parse_bool_field(value, "official_build", ctx)? {
+        official_build = flag;
+    }
+    Ok(official_build)
+}
+
 pub fn parse_release(text: &str) -> Result<ReleaseManifest, String> {
     let root = json::parse(text).map_err(|e| format!("release.json: {e}"))?;
+    root.fields().map_err(|e| format!("release.json: {e}"))?;
     parse_schema(&root, "release.json")?;
+    let mut build = match root.get("build") {
+        None | Some(Json::Null) => BuildMetadata::default(),
+        Some(value) => parse_build_metadata(value, "release.json build")?,
+    };
+    if let Some(flag) = parse_bool_field(&root, "official_build", "release.json")? {
+        build.official_build = flag;
+    }
     let launcher = root
         .get("launcher")
         .ok_or("release.json: missing field `launcher`")?;
@@ -132,6 +212,7 @@ pub fn parse_release(text: &str) -> Result<ReleaseManifest, String> {
                 .ok_or("release.json: launcher: missing field `assets`")?,
             "release.json launcher",
         )?,
+        official_build: parse_entry_build(launcher, "release.json launcher", &build)?,
     };
     if launcher.version.trim().is_empty() {
         return Err("release.json: launcher version is empty".to_owned());
@@ -157,9 +238,22 @@ pub fn parse_release(text: &str) -> Result<ReleaseManifest, String> {
             &format!("release.json engine {version}"),
         )?;
         check_platform_assets(&format!("release.json engine {version}"), &assets)?;
-        engines.push(EngineRelease { version, assets });
+        let official_build = parse_entry_build(
+            entry,
+            &format!("release.json engine {version}"),
+            &build,
+        )?;
+        engines.push(EngineRelease {
+            version,
+            assets,
+            official_build,
+        });
     }
-    Ok(ReleaseManifest { launcher, engines })
+    Ok(ReleaseManifest {
+        launcher,
+        engines,
+        build,
+    })
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]

@@ -153,6 +153,7 @@ fn fixture(tag: &str) -> Fixture {
         hd_path: Some(engine_dir.join("hd").to_string_lossy().into_owned()),
         components: vec!["backgrounds".to_owned()],
         patches: Vec::new(),
+        official_build: true,
     };
     state::write_state_atomic(&state_path, &doc).unwrap();
     Fixture {

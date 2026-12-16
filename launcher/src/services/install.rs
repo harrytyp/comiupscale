@@ -641,6 +641,7 @@ pub fn install_express_with(
         hd_path: Some(hd_path.clone()),
         components: components.clone(),
         patches: patches.clone(),
+        official_build: release.official_build() && engine_release.official_build,
     };
     state::write_state_atomic(&req.state_path, &doc)?;
     progress(Phase::State, 0, 0);
@@ -1161,6 +1162,7 @@ mod tests {
             hd_path: Some(normalize_display(&fx.target_dir)),
             components: vec!["engine".to_owned()],
             patches: Vec::new(),
+            official_build: true,
         };
         state::write_state_atomic(&fx.state_path, &old_state).unwrap();
         fs::write(&fx.ini_path, "[comi]\nhd_enabled=false\n").unwrap();
