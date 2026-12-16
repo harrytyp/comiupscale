@@ -270,8 +270,115 @@ pub fn screen(page: Page, stage: Stage, compact: bool) -> El {
         Page::Logs => logs(stage, compact),
         Page::Versions => versions(stage, compact),
         Page::Engine => engine(stage, compact),
+        Page::Update => update(stage, compact),
         _ => page_screen(page, stage, compact),
     }
+}
+
+const UPDATE_ROLLBACK_ROWS: [(&str, &str, &str); 4] = [
+    (
+        "0.1.0 · Engine v0.0.75 · 2026-12-01",
+        "rollback-status-available",
+        "verfügbar",
+    ),
+    (
+        "0.0.9 · Engine v0.0.74 · 2026-11-10",
+        "rollback-status-missing-asset",
+        "nicht ladbar: fehlendes linux-x64 Plattform-Asset",
+    ),
+    (
+        "0.0.8 · Engine v0.0.73 · 2026-10-28",
+        "rollback-status-missing-hash",
+        "nicht ladbar: SHA-256 fehlt",
+    ),
+    (
+        "0.1.1 · Engine v0.0.75 · aktuell",
+        "rollback-status-installed",
+        "installiert – bereits aktuelle Version, kein Download",
+    ),
+];
+
+fn rollback_window(stage: Stage, compact: bool) -> El {
+    let p = theme::palette();
+    let mut rows = Vec::new();
+    for (i, (detail, status_key, status)) in UPDATE_ROLLBACK_ROWS.iter().enumerate() {
+        let selectable = *status_key == "rollback-status-available";
+        rows.push(
+            col()
+                .key(format!("rollback-item-{i}"))
+                .gap(1.0)
+                .child(
+                    text(*detail)
+                        .key(format!("rollback-row-{i}"))
+                        .font(theme::body_style(12.0, 400.0))
+                        .color(if selectable { p.parchment } else { p.parchment_dim })
+                        .wrap(),
+                )
+                .child(
+                    text(*status)
+                        .key(*status_key)
+                        .font(theme::body_style(11.0, 600.0))
+                        .color(if selectable { p.tropic_light } else { p.rum })
+                        .wrap(),
+                ),
+        );
+    }
+    let state_line = match stage {
+        Stage::Running => Some((
+            "rollback-running",
+            "Rollback läuft: Launcher und Engine werden geladen, SHA-256 geprüft und getauscht. Saves und hd/audio bleiben unberührt.",
+            p.brass,
+        )),
+        Stage::Error => Some((
+            "rollback-error",
+            "Rollback-Fehler: Hash, Paket oder Plattform-Asset ungültig. Die installierte Version bleibt unverändert; Saves und hd/audio bleiben unberührt.",
+            p.parchment,
+        )),
+        Stage::Success => Some((
+            "rollback-result",
+            "Rollback-Ergebnis: Launcher 0.1.0 und Engine v0.0.75 installiert. State zeigt die alte Version; Saves und hd/audio sind bytegleich erhalten.",
+            p.tropic_light,
+        )),
+        Stage::Disabled => Some((
+            "rollback-disabled",
+            "Rollback gesperrt: Das Spiel läuft. Erst beenden, dann auf eine frühere stabile Version zurücksetzen.",
+            p.muted,
+        )),
+        Stage::Empty => Some((
+            "rollback-empty",
+            "Frühere stabile Versionen sind auswählbar. Ein Rollback tauscht nur Launcher und Engine; Nutzerdaten bleiben erhalten.",
+            p.parchment_dim,
+        )),
+    };
+    let list = col()
+        .key("rollback-scroll")
+        .w_full()
+        .h(if compact { 112.0 } else { 140.0 })
+        .scroll(ScrollSpec::default())
+        .gap(3.0)
+        .children(rows);
+    let mut card = theme::apply_card(
+        col()
+            .key("rollback-card")
+            .w_full()
+            .gap(theme::SPACE_2)
+            .child(
+                text("Rollback auf frühere Version")
+                    .key("rollback-list-title")
+                    .font(theme::body_style(13.0, 600.0))
+                    .color(p.parchment),
+            ),
+    );
+    if let Some((key, message, color)) = state_line {
+        card = card.child(
+            text(message)
+                .key(key)
+                .font(theme::body_style(if compact { 12.0 } else { 13.0 }, 500.0))
+                .color(color)
+                .wrap(),
+        );
+    }
+    card.child(list)
 }
 
 fn title_block(title: &str, subtitle: &str, compact: bool) -> El {
@@ -1057,3 +1164,83 @@ fn engine(stage: Stage, compact: bool) -> El {
         .child(engine_window(compact))
         .child(actions)
 }
+fn update(stage: Stage, compact: bool) -> El {
+    let p = theme::palette();
+    let spec = &UPDATE;
+    let message = spec.message(stage);
+    let primary_disabled = matches!(stage, Stage::Running | Stage::Disabled);
+    let primary_label = match stage {
+        Stage::Error => "Erneut versuchen",
+        _ => spec.primary,
+    };
+    let rollback_disabled = matches!(stage, Stage::Running | Stage::Disabled);
+    let rollback_label = if stage == Stage::Error {
+        "Rollback erneut versuchen"
+    } else {
+        "Rollback starten"
+    };
+    let actions = row()
+        .key("actions")
+        .gap(theme::SPACE_3)
+        .flex_wrap()
+        .child(action_button(
+            primary_label,
+            "action-button",
+            primary_disabled,
+            compact,
+        ))
+        .child(action_button(
+            rollback_label,
+            "rollback-button",
+            rollback_disabled,
+            compact,
+        ));
+    if compact {
+        return col()
+            .key("screen")
+            .w_full()
+            .grow(1.0)
+            .gap(theme::SPACE_2)
+            .child(
+                text(message)
+                    .key("state-message")
+                    .font(theme::body_style(13.0, 400.0))
+                    .color(p.parchment)
+                    .wrap(),
+            )
+            .child(rollback_window(stage, compact))
+            .child(actions);
+    }
+    let head = row()
+        .key("screen-head")
+        .w_full()
+        .gap(theme::SPACE_3)
+        .items_start()
+        .flex_wrap()
+        .child(title_block("Update", spec.subtitle, compact))
+        .child(badge(stage));
+    let state_card = theme::apply_card(
+        col()
+            .key("state-card")
+            .w_full()
+            .gap(theme::SPACE_2)
+            .child(
+                text(message)
+                    .key("state-message")
+                    .font(theme::body_style(if compact { 13.0 } else { 14.0 }, 400.0))
+                    .color(p.parchment)
+                    .wrap(),
+            )
+            .child(details(spec)),
+    );
+    col()
+        .key("screen")
+        .w_full()
+        .grow(1.0)
+        .gap(theme::SPACE_3)
+        .child(head)
+        .child(state_card)
+        .child(rollback_window(stage, compact))
+        .child(actions)
+}
+

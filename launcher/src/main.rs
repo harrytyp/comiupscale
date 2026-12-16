@@ -495,7 +495,11 @@ mod tests {
             );
         }
         for e in &els {
-            if e.path.contains("log-scroll") || e.path.contains("version-scroll") || e.path.contains("engine-scroll") {
+            if e.path.contains("log-scroll")
+                || e.path.contains("version-scroll")
+                || e.path.contains("engine-scroll")
+                || e.path.contains("rollback-scroll")
+            {
                 continue;
             }
             assert!(!e.text_cut, "{tag}: text cut at {}: {:?}", e.path, e.text);
