@@ -152,6 +152,176 @@ impl Stage {
     }
 }
 
+/// Live state for the engine version screen. The catalog and the on-disk
+/// locations come from the real installation; `switch_engine` is called by the
+/// screen action below.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct EngineUi {
+    pub catalog: crate::services::engine_versions::EngineCatalog,
+    pub catalog_error: Option<String>,
+    pub platform: String,
+    pub engine_dir: std::path::PathBuf,
+    pub cache_dir: std::path::PathBuf,
+    pub state_path: std::path::PathBuf,
+    pub installed_version: Option<String>,
+    pub selected_version: Option<String>,
+    pub report: Option<crate::services::engine_versions::EngineSwitchReport>,
+    pub error: Option<String>,
+}
+
+fn host_engine_platform() -> String {
+    if cfg!(target_os = "windows") {
+        "windows".to_owned()
+    } else if cfg!(target_os = "macos") {
+        "macos-arm64".to_owned()
+    } else {
+        "linux".to_owned()
+    }
+}
+
+impl EngineUi {
+    fn production() -> Self {
+        use crate::services::engine_versions::{self, EngineCatalog};
+        let install_dir = std::env::current_exe()
+            .ok()
+            .and_then(|exe| exe.parent().map(|p| p.to_path_buf()))
+            .unwrap_or_else(|| std::path::PathBuf::from("."));
+        let engine_dir = install_dir.clone();
+        let state_path = engine_dir.join("comi-hd-state.json");
+        let cache_dir = crate::services::components::default_cache_dir()
+            .unwrap_or_else(|| engine_dir.join("cache"));
+        let mut candidates = vec![
+            engine_versions::cache_file(&cache_dir),
+            engine_dir.join(engine_versions::CATALOG_FILE),
+        ];
+        if let Ok(cwd) = std::env::current_dir() {
+            candidates.push(cwd.join(engine_versions::CATALOG_FILE));
+        }
+        let (catalog, catalog_error) = match candidates
+            .iter()
+            .find(|path| path.is_file())
+        {
+            Some(path) => match engine_versions::load_catalog_file(path) {
+                Ok(catalog) => (catalog, None),
+                Err(err) => (
+                    EngineCatalog {
+                        schema: engine_versions::SCHEMA,
+                        releases: Vec::new(),
+                    },
+                    Some(err),
+                ),
+            },
+            None => (
+                EngineCatalog {
+                    schema: engine_versions::SCHEMA,
+                    releases: Vec::new(),
+                },
+                Some(format!(
+                    "engine catalog: no {} found",
+                    engine_versions::CATALOG_FILE
+                )),
+            ),
+        };
+        let installed_version = crate::services::state::read_state(&state_path)
+            .ok()
+            .flatten()
+            .map(|doc| doc.engine_version)
+            .filter(|v| !v.trim().is_empty());
+        let platform = host_engine_platform();
+        let selected_version = installed_version
+            .clone()
+            .filter(|v| {
+                catalog
+                    .release(v)
+                    .map(|r| r.selectable(&platform))
+                    .unwrap_or(false)
+            })
+            .or_else(|| {
+                catalog
+                    .sorted_descending()
+                    .into_iter()
+                    .find(|r| r.selectable(&platform))
+                    .map(|r| r.version.clone())
+            });
+        Self {
+            catalog,
+            catalog_error,
+            platform,
+            engine_dir,
+            cache_dir,
+            state_path,
+            installed_version,
+            selected_version,
+            report: None,
+            error: None,
+        }
+    }
+
+    fn demo() -> Self {
+        use crate::services::engine_versions;
+        Self {
+            catalog: engine_versions::demo_catalog(),
+            catalog_error: None,
+            platform: "linux".to_owned(),
+            engine_dir: std::path::PathBuf::from("engine"),
+            cache_dir: std::path::PathBuf::from("cache"),
+            state_path: std::path::PathBuf::from("engine/comi-hd-state.json"),
+            installed_version: Some("v0.0.75".to_owned()),
+            selected_version: Some("v0.0.75".to_owned()),
+            report: None,
+            error: None,
+        }
+    }
+
+    pub fn select(&mut self, version: &str) {
+        let selectable = self
+            .catalog
+            .release(version)
+            .map(|release| release.selectable(&self.platform))
+            .unwrap_or(false);
+        if selectable {
+            self.selected_version = Some(version.to_owned());
+            self.error = None;
+        }
+    }
+
+    pub fn switch_selected(&mut self) -> Result<crate::services::engine_versions::EngineSwitchReport, String> {
+        use crate::services::engine_versions::{self, EngineSwitchRequest};
+        let target = self
+            .selected_version
+            .clone()
+            .ok_or_else(|| "engine: no version selected".to_owned())?;
+        let req = EngineSwitchRequest {
+            engine_dir: self.engine_dir.clone(),
+            cache_dir: self.cache_dir.clone(),
+            state_path: self.state_path.clone(),
+            target_version: target,
+            platform: self.platform.clone(),
+        };
+        match engine_versions::switch_engine(&req, &self.catalog, &mut |_, _, _| {}) {
+            Ok(report) => {
+                self.installed_version = Some(report.version.clone());
+                self.selected_version = Some(report.version.clone());
+                self.report = Some(report.clone());
+                self.error = None;
+                Ok(report)
+            }
+            Err(err) => {
+                self.error = Some(err.clone());
+                Err(err)
+            }
+        }
+    }
+}
+
+/// Screen action for `engine-switch-button`: real version switch via service.
+pub fn engine_switch_action(s: &mut State) {
+    match s.engine.switch_selected() {
+        Ok(_) => s.stage = Stage::Success,
+        Err(_) => s.stage = Stage::Error,
+    }
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct State {
     pub page: Page,
@@ -161,6 +331,7 @@ pub struct State {
     pub last_w: f32,
     pub last_h: f32,
     pub update_notice: Option<String>,
+    pub engine: EngineUi,
 }
 
 impl Default for State {
@@ -173,6 +344,7 @@ impl Default for State {
             last_w: 0.0,
             last_h: 0.0,
             update_notice: load_update_notice(),
+            engine: EngineUi::production(),
         }
     }
 }
@@ -188,6 +360,7 @@ impl State {
             last_w: 0.0,
             last_h: 0.0,
             update_notice: None,
+            engine: EngineUi::demo(),
         }
     }
 }
@@ -301,7 +474,7 @@ pub fn view(s: &State, c: &mut Cx<State>) -> El {
 
     let nav = nav_row(s.page, compact);
 
-    let body = screens::screen(s.page, s.stage, compact)
+    let body = screens::screen(s.page, s.stage, compact, s)
         .key("screen-body")
         .w_full()
         .grow(1.0);

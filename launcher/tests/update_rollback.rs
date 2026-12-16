@@ -253,6 +253,7 @@ fn write_current_install(root: &Path) -> (PathBuf, PathBuf, PathBuf, PathBuf) {
         schema: state::SCHEMA,
         launcher_version: "0.1.1".to_owned(),
         engine_version: "v0.0.75".to_owned(),
+        engine_file_hashes: BTreeMap::new(),
         hd_version: "1.0.11".to_owned(),
         hd_path: Some("/games/comi/hd".to_owned()),
         components: vec!["engine".to_owned(), "hd-express".to_owned()],

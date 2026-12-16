@@ -1309,6 +1309,10 @@ pub fn switch_version_with(
             .as_ref()
             .map(|d| d.engine_version.clone())
             .unwrap_or_default(),
+        engine_file_hashes: previous_doc
+            .as_ref()
+            .map(|d| d.engine_file_hashes.clone())
+            .unwrap_or_default(),
         hd_version: target.version.clone(),
         hd_path: Some(hd_path),
         components: components.clone(),

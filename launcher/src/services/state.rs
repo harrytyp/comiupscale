@@ -1,5 +1,6 @@
 //! Zustandsfile `comi-hd-state.json`: versioniert, atomar geschrieben (tmp + rename).
 
+use std::collections::BTreeMap;
 use std::path::Path;
 
 use super::json::{self, Json, obj};
@@ -11,6 +12,7 @@ pub struct StateDoc {
     pub schema: u32,
     pub launcher_version: String,
     pub engine_version: String,
+    pub engine_file_hashes: BTreeMap<String, String>,
     pub hd_version: String,
     pub hd_path: Option<String>,
     pub components: Vec<String>,
@@ -24,6 +26,7 @@ impl StateDoc {
             schema: SCHEMA,
             launcher_version: String::new(),
             engine_version: String::new(),
+            engine_file_hashes: BTreeMap::new(),
             hd_version: String::new(),
             hd_path: None,
             components: Vec::new(),
@@ -72,6 +75,7 @@ pub fn parse_state(text: &str) -> Result<StateDoc, String> {
         schema,
         launcher_version: field("launcher_version")?,
         engine_version: field("engine_version")?,
+        engine_file_hashes: str_map(&root, "engine_file_hashes")?,
         hd_version: field("hd_version")?,
         hd_path: root.str_field("hd_path").map(|s| s.to_owned()),
         components: str_list(&root, "components")?,
@@ -80,6 +84,27 @@ pub fn parse_state(text: &str) -> Result<StateDoc, String> {
     };
     validate(&doc)?;
     Ok(doc)
+}
+
+fn str_map(root: &Json, key: &str) -> Result<BTreeMap<String, String>, String> {
+    match root.get(key) {
+        None | Some(Json::Null) => Ok(BTreeMap::new()),
+        Some(value) => {
+            let fields = value
+                .fields()
+                .map_err(|e| format!("state: {key}: {e}"))?;
+            let mut out = BTreeMap::new();
+            for (name, item) in fields {
+                match item {
+                    Json::Str(text) => {
+                        out.insert(name.clone(), text.clone());
+                    }
+                    _ => return Err(format!("state: {key} must contain strings")),
+                }
+            }
+            Ok(out)
+        }
+    }
 }
 
 fn str_list(root: &Json, key: &str) -> Result<Vec<String>, String> {
@@ -107,10 +132,19 @@ pub fn read_state(path: &Path) -> Result<Option<StateDoc>, String> {
 
 fn to_json(doc: &StateDoc) -> Json {
     let list = |items: &[String]| Json::Arr(items.iter().cloned().map(Json::Str).collect());
+    let map = |items: &BTreeMap<String, String>| {
+        Json::Obj(
+            items
+                .iter()
+                .map(|(k, v)| (k.clone(), Json::Str(v.clone())))
+                .collect(),
+        )
+    };
     obj(vec![
         ("schema", Json::Num(doc.schema as f64)),
         ("launcher_version", Json::Str(doc.launcher_version.clone())),
         ("engine_version", Json::Str(doc.engine_version.clone())),
+        ("engine_file_hashes", map(&doc.engine_file_hashes)),
         ("hd_version", Json::Str(doc.hd_version.clone())),
         (
             "hd_path",
@@ -172,6 +206,10 @@ mod tests {
             schema: SCHEMA,
             launcher_version: "0.1.0".to_owned(),
             engine_version: "v0.0.75".to_owned(),
+            engine_file_hashes: BTreeMap::from([
+                ("SDL2.dll".to_owned(), "dllhash".to_owned()),
+                ("comi-hd".to_owned(), "binaryhash".to_owned()),
+            ]),
             hd_version: "1.0.11".to_owned(),
             hd_path: Some("/games/COMI/hd".to_owned()),
             components: vec!["engine".to_owned(), "hd".to_owned()],
@@ -193,6 +231,17 @@ mod tests {
         let parsed = parse_state(with_extra).unwrap();
         assert_eq!(parsed.hd_version, "1.0.11");
         assert!(parsed.hd_path.is_none());
+        assert!(parsed.engine_file_hashes.is_empty());
+
+        let old_without_hashes = r#"{"schema": 1, "launcher_version": "0.1.0", "engine_version": "v0.0.74", "hd_version": "1.0.10"}"#;
+        let parsed = parse_state(old_without_hashes).unwrap();
+        assert_eq!(parsed.engine_version, "v0.0.74");
+        assert!(parsed.engine_file_hashes.is_empty());
+
+        let with_hashes = r#"{"schema": 1, "launcher_version": "0.1.0", "engine_version": "v0.0.75", "hd_version": "1.0.11", "engine_file_hashes": {"comi-hd": "abc", "SDL2.dll": "def"}}"#;
+        let parsed = parse_state(with_hashes).unwrap();
+        assert_eq!(parsed.engine_file_hashes.get("comi-hd").map(String::as_str), Some("abc"));
+        assert_eq!(parsed.engine_file_hashes.get("SDL2.dll").map(String::as_str), Some("def"));
 
         let mut second = doc();
         second.hd_version = "1.0.12".to_owned();

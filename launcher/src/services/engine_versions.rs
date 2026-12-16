@@ -917,6 +917,10 @@ pub fn switch_engine_with(
     }
     progress("apply", plan.total_bytes, plan.total_bytes);
 
+    let mut engine_file_hashes = BTreeMap::new();
+    for planned in &plan.files {
+        engine_file_hashes.insert(planned.path.clone(), planned.asset.sha256.clone());
+    }
     let doc = StateDoc {
         schema: state::SCHEMA,
         launcher_version: previous_doc
@@ -925,6 +929,7 @@ pub fn switch_engine_with(
             .filter(|v| !v.trim().is_empty())
             .unwrap_or_else(|| env!("CARGO_PKG_VERSION").to_owned()),
         engine_version: release.version.clone(),
+        engine_file_hashes,
         hd_version: previous_doc
             .as_ref()
             .map(|d| d.hd_version.clone())

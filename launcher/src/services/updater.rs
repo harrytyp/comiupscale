@@ -2479,6 +2479,9 @@ pub fn rollback_with(
             schema: state::SCHEMA,
             launcher_version: manifest.launcher.version.clone(),
             engine_version: engine_asset.version.clone(),
+            engine_file_hashes: previous_doc
+                .map(|d| d.engine_file_hashes.clone())
+                .unwrap_or_default(),
             hd_version: previous_doc
                 .map(|d| d.hd_version.clone())
                 .filter(|v| !v.trim().is_empty())

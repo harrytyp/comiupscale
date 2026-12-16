@@ -149,6 +149,7 @@ fn fixture(tag: &str) -> Fixture {
         schema: state::SCHEMA,
         launcher_version: "0.1.0".to_owned(),
         engine_version: String::new(),
+        engine_file_hashes: BTreeMap::new(),
         hd_version: "1.0.11".to_owned(),
         hd_path: Some(engine_dir.join("hd").to_string_lossy().into_owned()),
         components: vec!["backgrounds".to_owned()],
