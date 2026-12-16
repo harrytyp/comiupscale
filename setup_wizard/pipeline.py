@@ -11,7 +11,7 @@ import subprocess
 import shutil
 from pathlib import Path
 
-from setup_wizard import ui
+from setup_wizard import config, ui
 
 # ── Path helpers ─────────────────────────────────────
 
@@ -637,7 +637,7 @@ def run(cfg, callbacks=None):
         ui.title_screen()
         ui.panel(
             "Ship's Log",
-            f"Mode: {cfg['mode']}\n{__import__('setup_wizard.config').fmt(cfg)}",
+            f"Mode: {cfg['mode']}\n{config.fmt(cfg)}",
             border_style=ui.WOOD,
         )
 
