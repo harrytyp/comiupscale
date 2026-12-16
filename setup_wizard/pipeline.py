@@ -11,7 +11,7 @@ import subprocess
 import shutil
 from pathlib import Path
 
-from setup_wizard import ui
+from setup_wizard import config, ui
 
 # ── Path helpers ─────────────────────────────────────
 
@@ -527,29 +527,156 @@ PIPELINE_STEPS = [
 ]
 
 
-def run(cfg):
-    """Run the full pipeline. Each step is optional and gracefully skipped."""
-    ui.title_screen()
-    ui.panel(
-        "Ship's Log",
-        f"Mode: {cfg['mode']}\\n{__import__('setup_wizard.config').fmt(cfg)}",
-        border_style=ui.WOOD,
-    )
+class PipelineAborted(Exception):
+    """Raised when an external callback requests a clean abort."""
 
-    if not cfg["game"]["path"] and cfg["mode"] != "express":
-        cfg["game"]["path"] = ui.ask("Path to Monkey Island 3 game folder")
 
-    with ui.progress_bar("Pipeline", total=len(PIPELINE_STEPS)) as progress:
-        for step_idx, (name, func) in enumerate(PIPELINE_STEPS):
-            step_task = progress.add_task(f"  {name}", total=1)
-            try:
-                func(cfg, progress)
-            except Exception as e:
-                ui.error(f"Step '{name}' failed: {e}")
-                ui.insult()
-                if not ui.confirm("Continue with remaining steps?", default=True):
+class PipelineStepFailed(RuntimeError):
+    """Raised when a step fails while callbacks manage the run."""
+
+    def __init__(self, step, cause):
+        self.step = step
+        self.cause = cause
+        super().__init__(f"Step '{step}' failed: {cause}")
+
+
+class _ProgressProxy:
+    """Pass progress through to the rich Progress while reporting fractions."""
+
+    def __init__(self, inner, step_index, callback, should_abort=None):
+        self._inner = inner
+        self._step_index = step_index
+        self._callback = callback
+        self._should_abort = should_abort
+        self._tasks = {}
+
+    def _check_abort(self):
+        if self._should_abort is not None and self._should_abort():
+            raise PipelineAborted("abort requested")
+
+    def _emit(self, task_id, completed=None, total=None, advance=None):
+        info = self._tasks.get(task_id)
+        if info is None:
+            return
+        if total is not None:
+            info["total"] = total or 0
+        if completed is not None:
+            info["completed"] = completed
+        if advance is not None:
+            info["completed"] += advance
+        denom = info["total"]
+        if denom:
+            fraction = max(0.0, min(1.0, float(info["completed"]) / float(denom)))
+            if self._callback is not None:
+                self._callback(self._step_index, fraction)
+
+    def add_task(self, description, total=100, **kwargs):
+        self._check_abort()
+        task_id = self._inner.add_task(description, total=total, **kwargs)
+        self._tasks[task_id] = {"total": total or 0, "completed": 0}
+        return task_id
+
+    def update(self, task_id, *args, **kwargs):
+        self._check_abort()
+        result = self._inner.update(task_id, *args, **kwargs)
+        self._emit(
+            task_id,
+            completed=kwargs.get("completed"),
+            total=kwargs.get("total"),
+            advance=kwargs.get("advance"),
+        )
+        return result
+
+    def advance(self, task_id, advance=1):
+        self._check_abort()
+        result = self._inner.advance(task_id, advance=advance)
+        self._emit(task_id, advance=advance)
+        return result
+
+    def __getattr__(self, name):
+        return getattr(self._inner, name)
+
+
+def run(cfg, callbacks=None):
+    """Run the full pipeline. Each step is optional and gracefully skipped.
+
+    ``callbacks`` is optional and maps event names to simple callables:
+    step_start(index, name, total), progress(index, fraction),
+    result(index, status), log(message), error(message, step),
+    should_abort(). Without callbacks the behaviour is unchanged.
+    """
+    callbacks = callbacks or {}
+    should_abort = callbacks.get("should_abort")
+    log_callback = callbacks.get("log")
+    error_callback = callbacks.get("error")
+    progress_callback = callbacks.get("progress")
+    result_callback = callbacks.get("result")
+    step_start_callback = callbacks.get("step_start")
+
+    def check_abort():
+        if should_abort is not None and should_abort():
+            raise PipelineAborted("abort requested")
+
+    restore_ui = []
+    if log_callback is not None:
+        for method_name in ("info", "success", "warn", "error"):
+            original = getattr(ui, method_name, None)
+            if original is None:
+                continue
+
+            def make_log(original=original, callback=log_callback):
+                def logged(message, *args, **kwargs):
+                    callback(str(message))
+                    return original(message, *args, **kwargs)
+                return logged
+
+            restore_ui.append((method_name, original))
+            setattr(ui, method_name, make_log())
+
+    try:
+        ui.title_screen()
+        ui.panel(
+            "Ship's Log",
+            f"Mode: {cfg['mode']}\n{config.fmt(cfg)}",
+            border_style=ui.WOOD,
+        )
+
+        if not cfg["game"]["path"] and cfg["mode"] != "express":
+            cfg["game"]["path"] = ui.ask("Path to Monkey Island 3 game folder")
+
+        with ui.progress_bar("Pipeline", total=len(PIPELINE_STEPS)) as progress:
+            for step_idx, (name, func) in enumerate(PIPELINE_STEPS):
+                check_abort()
+                if step_start_callback is not None:
+                    step_start_callback(step_idx, name, len(PIPELINE_STEPS))
+                step_task = progress.add_task(f"  {name}", total=1)
+                active_progress = (
+                    _ProgressProxy(progress, step_idx, progress_callback, should_abort)
+                    if progress_callback is not None or should_abort is not None
+                    else progress
+                )
+                try:
+                    outcome = func(cfg, active_progress)
+                except PipelineAborted:
                     raise
-            progress.update(step_task, completed=1)
+                except Exception as e:
+                    if error_callback is not None:
+                        error_callback(str(e), name)
+                        raise PipelineStepFailed(name, e) from e
+                    ui.error(f"Step '{name}' failed: {e}")
+                    ui.insult()
+                    if not ui.confirm("Continue with remaining steps?", default=True):
+                        raise
+                else:
+                    if result_callback is not None:
+                        status = "skipped" if outcome is False else "ok"
+                        result_callback(step_idx, status)
+                progress.update(step_task, completed=1)
 
-    ui.done_message()
-    ui.show_monkey()
+            check_abort()
+
+        ui.done_message()
+        ui.show_monkey()
+    finally:
+        for method_name, original in restore_ui:
+            setattr(ui, method_name, original)
