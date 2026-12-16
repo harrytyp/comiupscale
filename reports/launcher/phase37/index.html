@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COMI Launcher: Sichtpruefung Versionsbildschirm (3.7)</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f5efe2;
+    --paper: #fffaf0;
+    --ink: #2b2118;
+    --muted: #6b5b4a;
+    --line: #d6c6ad;
+    --accent: #125b6b;
+    --ok: #1f6b3a;
+    --warn: #8a4b12;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0 1rem 3rem;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "DejaVu Sans", "Liberation Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.55;
+  }
+  main { max-width: 1120px; margin: 0 auto; }
+  header {
+    margin: 1.5rem 0 1rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  h1 { margin: 0 0 .35rem; font-size: 1.65rem; }
+  h2 { margin: 2rem 0 .6rem; font-size: 1.25rem; border-bottom: 2px solid var(--line); padding-bottom: .25rem; }
+  h3 { margin: 1.3rem 0 .4rem; font-size: 1.05rem; }
+  p { margin: .45rem 0; }
+  .sub { color: var(--muted); }
+  .ok { color: var(--ok); font-weight: 700; }
+  .warn { color: var(--warn); font-weight: 700; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; align-items: start; }
+  figure { margin: 1rem 0 1.4rem; padding: .75rem; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+  figure img { max-width: 100%; height: auto; display: block; border: 1px solid var(--line); }
+  figcaption { margin-top: .5rem; color: var(--muted); font-size: .9rem; }
+  table { width: 100%; border-collapse: collapse; background: var(--paper); margin: .7rem 0 1rem; font-size: .9rem; }
+  th, td { border: 1px solid var(--line); padding: .45rem .55rem; text-align: left; vertical-align: top; }
+  th { background: #eadfca; }
+  code { font-family: "DejaVu Sans Mono", "Liberation Mono", monospace; font-size: .9em; }
+  a { color: var(--accent); }
+  .note { background: #fdf3d9; border-left: 4px solid var(--warn); padding: .65rem .85rem; margin: .8rem 0; }
+  footer { margin-top: 2rem; padding-top: .8rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .86rem; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>COMI Launcher: Sichtpruefung Versionsbildschirm</h1>
+  <p class="sub">Auftrag Task 3.7 (<code>docs/LAUNCHER_PLAN.md:334-336</code>) &middot; Branch <code>launcher-sicht</code> &middot; Basis <code>origin/main</code> <code>3abaa6f7</code> &middot; 2026-12-16</p>
+  <p>Die Tabellenwerte stammen aus den echten Baumdumps (<code>--dump-tree --page versions --state success</code> und <code>--page engine</code>) und der Delta-Liste aus <code>delta_packages()</code> (<code>launcher/src/services/catalog.rs:715</code>, installiert 1.0.10, keine Marker). Erzeugt von <code>scripts/make_launcher_sicht.py</code>.</p>
+</header>
+
+<h2>1. HD-Versionen</h2>
+<p>Statusmeldung aus dem Success-Dump: <em>Version 1.0.11 installiert. hd/audio, hd/videos und eigene Dateien bleiben.</em>. Disabled-Dump: <em>Wechsel gesperrt: Version 1.0.6 hat unvollstaendige Assets.</em>.</p>
+<table>
+  <tr><th>Version</th><th>Datum</th><th>Groesse (Bytes)</th><th>Bausteine</th><th>Status</th><th>Delta</th></tr>
+  <tr>
+    <td><strong>1.0.3</strong></td>
+    <td>2026-07-18</td>
+    <td>120000</td>
+    <td>backgrounds/objects</td>
+    <td><span class="sub">auswählbar</span></td>
+    <td>Delta: volles Rezept: <code>hd_assets_v1.0.3.zip</code>, <code>hd_patch_v1.0.3.zip</code> <span class="sub">(downgrade)</span></td>
+  </tr>
+  <tr>
+    <td><strong>1.0.4</strong></td>
+    <td>2026-08-02</td>
+    <td>130000</td>
+    <td>backgrounds/objects</td>
+    <td><span class="sub">auswählbar</span></td>
+    <td>Delta: volles Rezept: <code>hd_assets_v1.0.4.zip</code>, <code>hd_patch_v1.0.4.zip</code> <span class="sub">(downgrade)</span></td>
+  </tr>
+  <tr>
+    <td><strong>1.0.5</strong></td>
+    <td>2026-08-20</td>
+    <td>160000</td>
+    <td>backgrounds/objects/costumes</td>
+    <td><span class="sub">auswählbar</span></td>
+    <td>Delta: volles Rezept: <code>hd_assets_v1.0.5.zip</code>, <code>hd_patch_v1.0.5.zip</code> <span class="sub">(downgrade)</span></td>
+  </tr>
+  <tr>
+    <td><strong>1.0.6</strong></td>
+    <td>2026-09-05</td>
+    <td>170000</td>
+    <td>backgrounds/objects/costumes</td>
+    <td><span class="warn">nicht auswählbar: unvollständige Assets</span></td>
+    <td>Delta: <span class="warn">gesperrt: version 1.0.6 is not selectable: incomplete assets</span></td>
+  </tr>
+  <tr>
+    <td><strong>1.0.7</strong></td>
+    <td>2026-09-19</td>
+    <td>190000</td>
+    <td>backgrounds/objects/costumes/fonts</td>
+    <td><span class="sub">auswählbar</span></td>
+    <td>Delta: volles Rezept: <code>hd_assets_v1.0.7.zip</code>, <code>hd_patch_v1.0.7.zip</code> <span class="sub">(downgrade)</span></td>
+  </tr>
+  <tr>
+    <td><strong>1.0.8</strong></td>
+    <td>2026-10-07</td>
+    <td>9244</td>
+    <td>backgrounds/objects/costumes/fonts</td>
+    <td><span class="sub">auswählbar</span></td>
+    <td>Delta: volles Rezept: <code>hd_assets_v1.0.8.zip</code>, <code>hd_patch_v1.0.8.zip</code> <span class="sub">(downgrade)</span></td>
+  </tr>
+  <tr>
+    <td><strong>1.0.9</strong></td>
+    <td>2026-10-28</td>
+    <td>31416497</td>
+    <td>backgrounds/objects/costumes/fonts</td>
+    <td><span class="sub">auswählbar</span></td>
+    <td>Delta: volles Rezept: <code>hd_assets_v1.0.9.zip</code>, <code>hd_patch_v1.0.9.zip</code> <span class="sub">(downgrade)</span></td>
+  </tr>
+  <tr>
+    <td><strong>1.0.10</strong></td>
+    <td>2026-11-18</td>
+    <td>10696</td>
+    <td>backgrounds/objects/costumes/fonts</td>
+    <td><span class="sub">auswählbar</span></td>
+    <td>Delta: <span class="ok">keine</span></td>
+  </tr>
+  <tr>
+    <td><strong>1.0.11</strong></td>
+    <td>2026-12-10</td>
+    <td>4822034</td>
+    <td>backgrounds/objects/costumes/fonts</td>
+    <td><span class="ok">installiert</span><br><span class="ok">gewählt</span></td>
+    <td>Delta: <code>hd_assets_v1.0.11.zip</code>, <code>hd_patch_v1.0.11.zip</code> <span class="sub">(update)</span></td>
+  </tr>
+</table>
+
+<div class="grid2">
+  <figure>
+    <img src="bilder/versions-success-640x400.png" alt="Versionsbildschirm success 640x400">
+    <figcaption>Versionen, Zustand <code>success</code>, 640&times;400.</figcaption>
+  </figure>
+  <figure>
+    <img src="bilder/versions-success-1280x800.png" alt="Versionsbildschirm success 1280x800">
+    <figcaption>Versionen, Zustand <code>success</code>, 1280&times;800.</figcaption>
+  </figure>
+  <figure>
+    <img src="bilder/versions-disabled-640x400.png" alt="Versionsbildschirm disabled 640x400">
+    <figcaption>Versionen, Zustand <code>disabled</code> (Sperrgrund 1.0.6), 640&times;400.</figcaption>
+  </figure>
+</div>
+
+<h2>2. Engine-Builds</h2>
+<p>Statusmeldung aus dem Success-Dump: <em>Engine v0.0.75 installiert. scummvm.ini, Saves und HD-Pakete bleiben unveraendert.</em>. Disabled-Dump: <em>Update gesperrt: Version v0.0.70 hat kein Asset fuer diese Plattform.</em>.</p>
+<table>
+  <tr><th>Version</th><th>Datum</th><th>Notes-URL</th><th>Plattformen</th><th>Status</th></tr>
+  <tr>
+    <td><strong>v0.0.75</strong></td>
+    <td>2026-11-25</td>
+    <td><a href="https://github.com/harrytyp/comiupscale/releases/tag/v0.0.75"><code>https://github.com/harrytyp/comiupscale/releases/tag/v0.0.75</code></a></td>
+    <td>linux/macos-arm64/windows</td>
+    <td><span class="ok">installiert</span><br><span class="ok">gewählt</span></td>
+  </tr>
+  <tr>
+    <td><strong>v0.0.74</strong></td>
+    <td>2026-11-24</td>
+    <td><a href="https://github.com/harrytyp/comiupscale/releases/tag/v0.0.74"><code>https://github.com/harrytyp/comiupscale/releases/tag/v0.0.74</code></a></td>
+    <td>linux/macos-arm64/windows</td>
+    <td><span class="sub">auswählbar</span></td>
+  </tr>
+  <tr>
+    <td><strong>v0.0.73</strong></td>
+    <td>2026-11-20</td>
+    <td><a href="https://github.com/harrytyp/comiupscale/releases/tag/v0.0.73"><code>https://github.com/harrytyp/comiupscale/releases/tag/v0.0.73</code></a></td>
+    <td>linux/windows</td>
+    <td><span class="sub">auswählbar</span></td>
+  </tr>
+  <tr>
+    <td><strong>v0.0.70</strong></td>
+    <td>2026-11-02</td>
+    <td><a href="https://github.com/harrytyp/comiupscale/releases/tag/v0.0.70"><code>https://github.com/harrytyp/comiupscale/releases/tag/v0.0.70</code></a></td>
+    <td>windows</td>
+    <td><span class="warn">nicht auswählbar: kein Asset fuer linux (nicht auswählbar: kein Plattform-Asset)</span></td>
+  </tr>
+  <tr>
+    <td><strong>v0.0.50</strong></td>
+    <td>2026-07-14</td>
+    <td><a href="https://github.com/harrytyp/comiupscale/releases/tag/v0.0.50"><code>https://github.com/harrytyp/comiupscale/releases/tag/v0.0.50</code></a></td>
+    <td>linux</td>
+    <td><span class="sub">auswählbar</span></td>
+  </tr>
+</table>
+
+<div class="grid2">
+  <figure>
+    <img src="bilder/engine-success-640x400.png" alt="Engine-Builds success 640x400">
+    <figcaption>Engine-Builds, Zustand <code>success</code>, 640&times;400.</figcaption>
+  </figure>
+  <figure>
+    <img src="bilder/engine-success-1280x800.png" alt="Engine-Builds success 1280x800">
+    <figcaption>Engine-Builds, Zustand <code>success</code>, 1280&times;800.</figcaption>
+  </figure>
+</div>
+
+<p class="note"><strong>Hinweis aus dem Dump:</strong> Der Demo-Screen markiert <code>v0.0.75</code> als <code>installiert</code> und <code>gewählt</code>; der Auftragstext nennt <code>v0.0.74</code> als installiert. In <code>launcher/src/screens.rs:905-910</code> ist fuer beide Rollen <code>v0.0.75</code> fest verdrahtet; die Tabelle gibt den echten Dump wieder. <code>v0.0.50</code> hat laut Demo-Katalog ein Linux-Asset und ist auswaehlbar; nur <code>v0.0.70</code> hat kein Linux-Asset.</p>
+
+<p>Belege: <a href="dumps/versions-success.txt">versions-success.txt</a>, <a href="dumps/versions-disabled.txt">versions-disabled.txt</a>, <a href="dumps/engine-success.txt">engine-success.txt</a>, <a href="dumps/engine-disabled.txt">engine-disabled.txt</a>, <a href="delta.txt">delta.txt</a>.</p>
+
+<footer>
+Alle Bild- und Belegpfade sind relativ zu dieser Datei; keine externen Schriften. Erzeugt im Auftrag COMI Launcher Task 3.7.
+</footer>
+</main>
+</body>
+</html>
