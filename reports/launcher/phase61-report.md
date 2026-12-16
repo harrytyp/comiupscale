@@ -24,7 +24,7 @@ ausgefuehrt.
     `license`) stehen als `null`, jeder Eintrag traegt
     `"status":"unvollstaendig"`. Nichts erfunden.
 - `launcher/src/services/components.rs`:
-  - `ComponentSpec` (`:93`) um `entry_id` und `target_dir` erweitert;
+  - `ComponentSpec` (`:95`) um `entry_id` und `target_dir` erweitert;
     `component_path` (`:323`), `status` (`:330`), `status_report` (`:460`)
     nutzen den Eintrags-Schluessel bzw. das Ziel-Unterverzeichnis als
     Cache-Namespace, Fallback bleibt `component.id()`.
