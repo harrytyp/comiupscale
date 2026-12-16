@@ -1,5 +1,6 @@
 //! App shell: pages, demo stages, navigation and the outer window layout.
 
+use std::collections::{BTreeMap, BTreeSet};
 use rune::{Cx, El, col, el, row, text};
 
 use crate::screens;
@@ -316,6 +317,269 @@ impl EngineUi {
                 Err(err)
             }
         }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct VideoProgress {
+    pub file: String,
+    pub index: usize,
+    pub total: usize,
+    pub bytes_done: u64,
+    pub bytes_total: u64,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Default)]
+pub struct VideoReport {
+    pub downloaded: Vec<String>,
+    pub skipped: Vec<String>,
+    pub bytes: u64,
+}
+
+impl VideoReport {
+    pub fn summary(&self) -> String {
+        format!(
+            "Extras fertig: {} Videos geladen ({} Bytes), {} vorhanden.",
+            self.downloaded.len(),
+            self.bytes,
+            self.skipped.len()
+        )
+    }
+}
+
+/// Live state for the Extras screen (4K videos). The list comes from the
+/// archive.org metadata service; file status is persisted in the state file.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ExtrasUi {
+    pub entries: Vec<crate::services::videos::VideoEntry>,
+    pub selected: BTreeSet<String>,
+    pub statuses: BTreeMap<String, String>,
+    pub game_dir: std::path::PathBuf,
+    pub state_path: std::path::PathBuf,
+    pub metadata_url: String,
+    pub download_base: String,
+    pub progress: Option<VideoProgress>,
+    pub report: Option<VideoReport>,
+    pub error: Option<String>,
+    pub list_error: Option<String>,
+}
+
+impl ExtrasUi {
+    fn production() -> Self {
+        let install_dir = std::env::current_exe()
+            .ok()
+            .and_then(|exe| exe.parent().map(|p| p.to_path_buf()))
+            .unwrap_or_else(|| std::path::PathBuf::from("."));
+        let state_path = install_dir.join("comi-hd-state.json");
+        let doc = crate::services::state::read_state(&state_path)
+            .ok()
+            .flatten();
+        let game_dir = doc
+            .as_ref()
+            .and_then(|state| state.hd_path.as_deref())
+            .map(|hd_path| {
+                let path = std::path::PathBuf::from(hd_path);
+                if path
+                    .file_name()
+                    .and_then(|name| name.to_str())
+                    .map(|name| name.eq_ignore_ascii_case("hd"))
+                    .unwrap_or(false)
+                {
+                    path.parent()
+                        .map(|parent| parent.to_path_buf())
+                        .unwrap_or(path)
+                } else {
+                    path
+                }
+            })
+            .unwrap_or_else(|| install_dir.clone());
+        let statuses = crate::services::state::read_video_status(&state_path).unwrap_or_default();
+        Self {
+            entries: Vec::new(),
+            selected: BTreeSet::new(),
+            statuses,
+            game_dir,
+            state_path,
+            metadata_url: crate::services::videos::METADATA_URL.to_owned(),
+            download_base: crate::services::videos::DOWNLOAD_BASE_URL.to_owned(),
+            progress: None,
+            report: None,
+            error: None,
+            list_error: None,
+        }
+    }
+
+    fn demo() -> Self {
+        use crate::services::videos::VideoEntry;
+        let entries = vec![
+            VideoEntry {
+                name: "OPENING.mp4".to_owned(),
+                url: "https://archive.org/download/COMI_4k/OPENING.mp4".to_owned(),
+                size: 812_967_208,
+                md5: None,
+                length: Some("123.456".to_owned()),
+                width: Some(2880),
+                height: Some(2160),
+            },
+            VideoEntry {
+                name: "FINALE.mp4".to_owned(),
+                url: "https://archive.org/download/COMI_4k/FINALE.mp4".to_owned(),
+                size: 140_899_705,
+                md5: None,
+                length: Some("45.678".to_owned()),
+                width: Some(2880),
+                height: Some(2160),
+            },
+            VideoEntry {
+                name: "BBSAN.mp4".to_owned(),
+                url: "https://archive.org/download/COMI_4k/BBSAN.mp4".to_owned(),
+                size: 116_445_809,
+                md5: None,
+                length: Some("12.345".to_owned()),
+                width: Some(2880),
+                height: Some(2160),
+            },
+        ];
+        let selected = entries.iter().map(|entry| entry.name.clone()).collect();
+        let mut statuses = BTreeMap::new();
+        statuses.insert("OPENING.mp4".to_owned(), "vorhanden".to_owned());
+        Self {
+            entries,
+            selected,
+            statuses,
+            game_dir: std::path::PathBuf::from("."),
+            state_path: std::path::PathBuf::from("comi-hd-state.json"),
+            metadata_url: crate::services::videos::METADATA_URL.to_owned(),
+            download_base: crate::services::videos::DOWNLOAD_BASE_URL.to_owned(),
+            progress: Some(VideoProgress {
+                file: "OPENING.mp4".to_owned(),
+                index: 2,
+                total: 3,
+                bytes_done: 300_000_000,
+                bytes_total: 812_967_208,
+            }),
+            report: None,
+            error: None,
+            list_error: None,
+        }
+    }
+
+    pub fn toggle_selected(&mut self, name: &str) {
+        if self.selected.contains(name) {
+            self.selected.remove(name);
+        } else if self.entries.iter().any(|entry| entry.name == name) {
+            self.selected.insert(name.to_owned());
+        }
+    }
+
+    pub fn refresh_list(&mut self) -> Result<usize, String> {
+        self.error = None;
+        self.list_error = None;
+        let opts = crate::services::download::DownloadOptions::default();
+        match crate::services::videos::fetch_metadata(
+            &self.metadata_url,
+            &self.download_base,
+            &opts,
+        ) {
+            Ok(entries) => {
+                self.selected = entries.iter().map(|entry| entry.name.clone()).collect();
+                let count = entries.len();
+                self.entries = entries;
+                self.report = None;
+                Ok(count)
+            }
+            Err(err) => {
+                self.list_error = Some(err.clone());
+                self.error = Some(err.clone());
+                Err(err)
+            }
+        }
+    }
+
+    pub fn download_selected(&mut self) -> Result<VideoReport, String> {
+        self.error = None;
+        if self.entries.is_empty() {
+            let err = "extras: no video list loaded".to_owned();
+            self.error = Some(err.clone());
+            return Err(err);
+        }
+        let chosen: Vec<crate::services::videos::VideoEntry> = if self.selected.is_empty() {
+            self.entries.clone()
+        } else {
+            self.entries
+                .iter()
+                .filter(|entry| self.selected.contains(&entry.name))
+                .cloned()
+                .collect()
+        };
+        if chosen.is_empty() {
+            let err = "extras: no video selected".to_owned();
+            self.error = Some(err.clone());
+            return Err(err);
+        }
+        let opts = crate::services::download::DownloadOptions::default();
+        let mut report = VideoReport::default();
+        let total = chosen.len();
+        for (index, entry) in chosen.iter().enumerate() {
+            self.progress = Some(VideoProgress {
+                file: entry.name.clone(),
+                index: index + 1,
+                total,
+                bytes_done: 0,
+                bytes_total: entry.size,
+            });
+            let mut progress_done = 0u64;
+            let mut progress_total = entry.size;
+            let mut on_progress = |done: u64, total_bytes: u64| {
+                progress_done = done;
+                progress_total = total_bytes;
+                true
+            };
+            let result = crate::services::videos::ensure_video(
+                entry,
+                &self.game_dir,
+                &opts,
+                &mut on_progress,
+            );
+            drop(on_progress);
+            self.progress = Some(VideoProgress {
+                file: entry.name.clone(),
+                index: index + 1,
+                total,
+                bytes_done: progress_done,
+                bytes_total: progress_total,
+            });
+            match result {
+                Ok(download) => {
+                    let status = if download.skipped {
+                        "vorhanden"
+                    } else {
+                        "geladen"
+                    };
+                    self.statuses.insert(entry.name.clone(), status.to_owned());
+                    if download.skipped {
+                        report.skipped.push(entry.name.clone());
+                    } else {
+                        report.downloaded.push(entry.name.clone());
+                        report.bytes += download.downloaded_bytes;
+                    }
+                }
+                Err(err) => {
+                    self.error = Some(err.clone());
+                    self.progress = None;
+                    return Err(err);
+                }
+            }
+        }
+        self.progress = None;
+        self.report = Some(report.clone());
+        if let Err(err) =
+            crate::services::state::write_video_status(&self.state_path, &self.statuses)
+        {
+            self.error = Some(err.clone());
+            return Err(err);
+        }
+        Ok(report)
     }
 }
 
@@ -703,6 +967,24 @@ fn upscaler_start_impl(s: &mut State, resume: bool) {
     }
 }
 
+/// Screen action for `extras-refresh-button`: loads the archive.org list.
+pub fn extras_refresh_action(s: &mut State) {
+    match s.extras.refresh_list() {
+        Ok(0) => s.stage = Stage::Empty,
+        Ok(_) => s.stage = Stage::Success,
+        Err(_) => s.stage = Stage::Error,
+    }
+}
+
+/// Screen action for `extras-download-button`: downloads selected videos.
+pub fn extras_download_action(s: &mut State) {
+    s.stage = Stage::Running;
+    match s.extras.download_selected() {
+        Ok(_) => s.stage = Stage::Success,
+        Err(_) => s.stage = Stage::Error,
+    }
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct State {
     pub page: Page,
@@ -714,6 +996,7 @@ pub struct State {
     pub update_notice: Option<String>,
     pub engine: EngineUi,
     pub upscaler: UpscalerUi,
+    pub extras: ExtrasUi,
 }
 
 impl Default for State {
@@ -728,6 +1011,7 @@ impl Default for State {
             update_notice: load_update_notice(),
             engine: EngineUi::production(),
             upscaler: UpscalerUi::production(),
+            extras: ExtrasUi::production(),
         }
     }
 }
@@ -745,6 +1029,7 @@ impl State {
             update_notice: None,
             engine: EngineUi::demo(),
             upscaler: UpscalerUi::demo(stage),
+            extras: ExtrasUi::demo(),
         }
     }
 }

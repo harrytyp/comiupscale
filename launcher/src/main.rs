@@ -499,6 +499,7 @@ mod tests {
                 || e.path.contains("version-scroll")
                 || e.path.contains("engine-scroll")
                 || e.path.contains("rollback-scroll")
+                || e.path.contains("video-scroll")
                 || e.path.contains("upscaler-options-scroll")
                 || e.path.contains("upscaler-steps-scroll")
                 || e.path.contains("upscaler-log-scroll")
