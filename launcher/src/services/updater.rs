@@ -1565,3 +1565,989 @@ pub fn take_update_result(install_dir: &Path) -> Result<Option<UpdateResult>, Ap
     cleanup_update_staging(install_dir);
     Ok(result)
 }
+
+
+// --- Rollback auf vorherige stabile Version (Phase 5.3) --------------------------
+
+use std::sync::atomic::{AtomicU64, Ordering as AtomicOrdering};
+
+use super::archive::{self, Limits};
+use super::state::{self, StateDoc};
+
+pub const ROLLBACK_STAGING_DIR: &str = ".comi-rollback";
+
+static ROLLBACK_COUNTER: AtomicU64 = AtomicU64::new(0);
+
+pub fn rollback_staging_dir(install_dir: &Path) -> PathBuf {
+    install_dir.join(ROLLBACK_STAGING_DIR)
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RollbackRelease {
+    pub tag: String,
+    pub manifest_url: String,
+    pub launcher_version: String,
+    pub engine_version: Option<String>,
+    pub build: BuildMetadata,
+    pub launcher_asset: Result<SelectedAsset, UpdateError>,
+    pub engine_asset: Result<SelectedAsset, UpdateError>,
+    pub installed: bool,
+    pub older_than_installed: bool,
+    pub official_build: bool,
+}
+
+impl RollbackRelease {
+    pub fn selectable(&self) -> bool {
+        !self.installed
+            && self.older_than_installed
+            && self.official_build
+            && self.launcher_asset.is_ok()
+            && self.engine_asset.is_ok()
+    }
+
+    pub fn unavailable_reason(&self) -> Option<String> {
+        if self.installed {
+            return Some("installierte Version".to_owned());
+        }
+        if !self.official_build {
+            return Some("kein offizielles Release".to_owned());
+        }
+        if let Err(err) = &self.launcher_asset {
+            return Some(err.to_string());
+        }
+        if let Err(err) = &self.engine_asset {
+            return Some(err.to_string());
+        }
+        if !self.older_than_installed {
+            return Some("nicht aelter als die installierte Version".to_owned());
+        }
+        None
+    }
+
+    pub fn status_labels(&self) -> Vec<String> {
+        let mut labels = Vec::new();
+        if self.installed {
+            labels.push("installiert".to_owned());
+        } else if self.selectable() {
+            labels.push("rollback verfuegbar".to_owned());
+        } else if let Some(reason) = self.unavailable_reason() {
+            labels.push(format!("nicht auswaehlbar: {reason}"));
+        }
+        labels
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct ApiReleaseEntry {
+    tag: String,
+    manifest_url: String,
+}
+
+fn api_release_entries(
+    transport: &mut dyn Transport,
+    options: &CheckOptions,
+) -> Result<Vec<ApiReleaseEntry>, UpdateError> {
+    let url = format!(
+        "{}/repos/{}/releases?per_page=100",
+        options.api_base.trim_end_matches('/'),
+        options.repo.trim_matches('/')
+    );
+    let response = get_response(transport, &url, Some("application/vnd.github+json"), true)?;
+    if is_rate_limited(&response) {
+        return Err(rate_limit_error(&response, &url));
+    }
+    if response.status == 404 {
+        return Err(UpdateError::NoRelease {
+            repo: options.repo.clone(),
+            channel: Channel::Stable,
+        });
+    }
+    check_status(&response, &url)?;
+    let text = response.text()?;
+    let root = json::parse(text)
+        .map_err(|e| UpdateError::InvalidResponse(format!("GitHub releases API: {e}")))?;
+    let entries = root
+        .arr()
+        .map_err(|e| UpdateError::InvalidResponse(format!("GitHub releases API: {e}")))?;
+    let mut out = Vec::new();
+    for (index, entry) in entries.iter().enumerate() {
+        let ctx = format!("GitHub releases API entry[{index}]");
+        entry
+            .fields()
+            .map_err(|e| UpdateError::InvalidResponse(format!("{ctx}: {e}")))?;
+        let tag = entry
+            .str_field("tag_name")
+            .ok_or_else(|| UpdateError::InvalidResponse(format!("{ctx}: missing `tag_name`")))?
+            .trim()
+            .to_owned();
+        if tag.is_empty() {
+            return Err(UpdateError::InvalidResponse(format!("{ctx}: empty `tag_name`")));
+        }
+        let draft =
+            bool_field(entry, "draft", false, &ctx).map_err(UpdateError::InvalidResponse)?;
+        let flagged_prerelease = bool_field(entry, "prerelease", false, &ctx)
+            .map_err(UpdateError::InvalidResponse)?;
+        if draft || flagged_prerelease || is_prerelease_tag(&tag) {
+            continue;
+        }
+        if parse_semver(&tag).is_none() {
+            continue;
+        }
+        let asset_url = api_release_json_url(entry, &ctx).map_err(UpdateError::InvalidResponse)?;
+        let manifest_url = asset_url.unwrap_or_else(|| release_json_url(options, &tag));
+        out.push(ApiReleaseEntry { tag, manifest_url });
+    }
+    out.sort_by(|a, b| compare_release_versions(&b.tag, &a.tag));
+    Ok(out)
+}
+
+fn primary_engine_version(manifest: &ReleaseManifest) -> Option<String> {
+    manifest
+        .engines
+        .iter()
+        .max_by(|a, b| compare_release_versions(&a.version, &b.version))
+        .map(|engine| engine.version.clone())
+}
+
+/// Lists stable releases from the GitHub releases API that are older than the
+/// installed launcher/engine pair. Each release's `release.json` is fetched so
+/// rows carry the real launcher/engine versions and asset availability.
+pub fn list_rollback_releases_with(
+    transport: &mut dyn Transport,
+    options: &CheckOptions,
+) -> Result<Vec<RollbackRelease>, UpdateError> {
+    let entries = api_release_entries(transport, options)?;
+    let mut rows = Vec::new();
+    for entry in entries {
+        let manifest = match fetch_release_manifest(transport, &entry.manifest_url) {
+            Ok(manifest) => manifest,
+            Err(UpdateError::HttpStatus { status: 404, .. }) => continue,
+            Err(err) => return Err(err),
+        };
+        let launcher_version = manifest.launcher.version.clone();
+        let engine_version = primary_engine_version(&manifest);
+        let launcher_asset = select_launcher(&manifest, options.platform);
+        let engine_asset = select_engine(&manifest, options.platform);
+        let official_build = manifest.official_build()
+            && manifest.launcher.official_build
+            && manifest.engines.iter().all(|engine| engine.official_build);
+
+        let launcher_relation = compare_release_versions(
+            &launcher_version,
+            &options.installed_launcher,
+        );
+        let engine_relation = match (&engine_version, &options.installed_engine) {
+            (Some(candidate), Some(installed)) => {
+                Some(compare_release_versions(candidate, installed))
+            }
+            _ => None,
+        };
+        let launcher_older = launcher_relation == Ordering::Less;
+        let launcher_same = launcher_relation == Ordering::Equal;
+        let launcher_newer = launcher_relation == Ordering::Greater;
+        let engine_older = engine_relation == Some(Ordering::Less);
+        let engine_same = engine_relation.is_none() || engine_relation == Some(Ordering::Equal);
+        let engine_newer = engine_relation == Some(Ordering::Greater);
+        let installed = launcher_same && engine_same;
+        let older_than_installed =
+            !installed && !launcher_newer && !engine_newer && (launcher_older || engine_older);
+
+        rows.push(RollbackRelease {
+            tag: entry.tag,
+            manifest_url: entry.manifest_url,
+            launcher_version,
+            engine_version,
+            build: manifest.build.clone(),
+            launcher_asset,
+            engine_asset,
+            installed,
+            older_than_installed,
+            official_build,
+        });
+    }
+    rows.sort_by(|a, b| compare_release_versions(&b.tag, &a.tag));
+    Ok(rows)
+}
+
+/// Fetches the `release.json` of a specific release tag.
+pub fn release_manifest_for_tag_with(
+    transport: &mut dyn Transport,
+    options: &CheckOptions,
+    tag: &str,
+) -> Result<ReleaseManifest, UpdateError> {
+    let url = release_json_url(options, tag);
+    fetch_release_manifest(transport, &url)
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum RollbackError {
+    InvalidTarget {
+        target: String,
+        version: String,
+    },
+    NotStable {
+        version: String,
+    },
+    NonOfficial,
+    AlreadyCurrent {
+        version: String,
+    },
+    NotOlder {
+        target: String,
+        installed: String,
+    },
+    MissingPlatformAsset {
+        component: String,
+        platform: String,
+        available: Vec<String>,
+    },
+    InvalidAsset {
+        component: String,
+        reason: String,
+    },
+    Download {
+        component: String,
+        message: String,
+    },
+    Aborted {
+        component: String,
+        message: String,
+    },
+    HashMismatch {
+        component: String,
+        expected: String,
+        actual: String,
+    },
+    InvalidPackage {
+        component: String,
+        message: String,
+    },
+    Io(String),
+    State(String),
+}
+
+impl RollbackError {
+    pub fn code(&self) -> &'static str {
+        match self {
+            RollbackError::InvalidTarget { .. } => "invalid_target",
+            RollbackError::NotStable { .. } => "not_stable",
+            RollbackError::NonOfficial => "non_official",
+            RollbackError::AlreadyCurrent { .. } => "already_current",
+            RollbackError::NotOlder { .. } => "not_older",
+            RollbackError::MissingPlatformAsset { .. } => "missing_platform_asset",
+            RollbackError::InvalidAsset { .. } => "invalid_asset",
+            RollbackError::Download { .. } => "download",
+            RollbackError::Aborted { .. } => "aborted",
+            RollbackError::HashMismatch { .. } => "hash_mismatch",
+            RollbackError::InvalidPackage { .. } => "invalid_package",
+            RollbackError::Io(_) => "io",
+            RollbackError::State(_) => "state",
+        }
+    }
+}
+
+impl fmt::Display for RollbackError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            RollbackError::InvalidTarget { target, version } => write!(
+                f,
+                "rollback target {target:?} does not match release version {version:?}"
+            ),
+            RollbackError::NotStable { version } => {
+                write!(f, "rollback version {version:?} is not a stable semver release")
+            }
+            RollbackError::NonOfficial => {
+                write!(f, "rollback target is not an official release build")
+            }
+            RollbackError::AlreadyCurrent { version } => {
+                write!(f, "version {version} is already installed; nothing to roll back")
+            }
+            RollbackError::NotOlder { target, installed } => write!(
+                f,
+                "rollback target {target} is not older than installed version {installed}"
+            ),
+            RollbackError::MissingPlatformAsset {
+                component,
+                platform,
+                available,
+            } => write!(
+                f,
+                "missing platform asset for {component} on {platform} (available: {})",
+                if available.is_empty() {
+                    "none".to_owned()
+                } else {
+                    available.join(", ")
+                }
+            ),
+            RollbackError::InvalidAsset { component, reason } => {
+                write!(f, "{component}: invalid asset: {reason}")
+            }
+            RollbackError::Download { component, message } => {
+                write!(f, "{component}: download failed: {message}")
+            }
+            RollbackError::Aborted { component, message } => {
+                write!(f, "{component}: aborted: {message}")
+            }
+            RollbackError::HashMismatch {
+                component,
+                expected,
+                actual,
+            } => write!(
+                f,
+                "{component}: sha256 mismatch: expected {expected}, got {actual}"
+            ),
+            RollbackError::InvalidPackage { component, message } => {
+                write!(f, "{component}: invalid package: {message}")
+            }
+            RollbackError::Io(message) => write!(f, "rollback staging: {message}"),
+            RollbackError::State(message) => write!(f, "rollback state: {message}"),
+        }
+    }
+}
+
+impl std::error::Error for RollbackError {}
+
+#[derive(Debug, Clone)]
+pub struct RollbackRequest {
+    pub install_dir: PathBuf,
+    pub launcher_path: PathBuf,
+    pub engine_dir: PathBuf,
+    pub state_path: PathBuf,
+    pub platform: Platform,
+    pub target_tag: String,
+    pub manifest: ReleaseManifest,
+}
+
+impl RollbackRequest {
+    pub fn new(
+        install_dir: impl Into<PathBuf>,
+        launcher_path: impl Into<PathBuf>,
+        engine_dir: impl Into<PathBuf>,
+        state_path: impl Into<PathBuf>,
+        platform: Platform,
+        target_tag: impl Into<String>,
+        manifest: ReleaseManifest,
+    ) -> Self {
+        Self {
+            install_dir: install_dir.into(),
+            launcher_path: launcher_path.into(),
+            engine_dir: engine_dir.into(),
+            state_path: state_path.into(),
+            platform,
+            target_tag: target_tag.into(),
+            manifest,
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RollbackReport {
+    pub tag: String,
+    pub platform: String,
+    pub from_launcher_version: Option<String>,
+    pub from_engine_version: Option<String>,
+    pub launcher_version: String,
+    pub engine_version: String,
+    pub launcher_asset: Asset,
+    pub engine_asset: Asset,
+    pub launcher_downloaded: bool,
+    pub engine_downloaded: bool,
+    pub engine_files: Vec<String>,
+    pub state_path: PathBuf,
+}
+
+fn normalize_tag_version(value: &str) -> &str {
+    value.trim().trim_start_matches(['v', 'V'])
+}
+
+fn check_rollback_target(
+    req: &RollbackRequest,
+    state_before: Option<&StateDoc>,
+    engine_version: &str,
+) -> Result<(), RollbackError> {
+    let target = req.target_tag.trim();
+    let launcher_version = req.manifest.launcher.version.trim();
+    if normalize_tag_version(target) != normalize_tag_version(launcher_version)
+        && req.manifest.build.ref_name.as_deref() != Some(target)
+    {
+        return Err(RollbackError::InvalidTarget {
+            target: target.to_owned(),
+            version: launcher_version.to_owned(),
+        });
+    }
+    let Some(parsed) = parse_semver(launcher_version) else {
+        return Err(RollbackError::NotStable {
+            version: launcher_version.to_owned(),
+        });
+    };
+    if !parsed.prerelease.is_empty() {
+        return Err(RollbackError::NotStable {
+            version: launcher_version.to_owned(),
+        });
+    }
+    let Some(engine_parsed) = parse_semver(engine_version) else {
+        return Err(RollbackError::NotStable {
+            version: engine_version.to_owned(),
+        });
+    };
+    if !engine_parsed.prerelease.is_empty() {
+        return Err(RollbackError::NotStable {
+            version: engine_version.to_owned(),
+        });
+    }
+    let Some(doc) = state_before else {
+        return Ok(());
+    };
+    let known_launcher = parse_semver(&doc.launcher_version).is_some();
+    let known_engine = parse_semver(&doc.engine_version).is_some();
+    let launcher_cmp = known_launcher
+        .then(|| compare_release_versions(launcher_version, &doc.launcher_version));
+    let engine_cmp =
+        known_engine.then(|| compare_release_versions(engine_version, &doc.engine_version));
+    let same_launcher = launcher_cmp == Some(Ordering::Equal);
+    let same_engine = engine_cmp == Some(Ordering::Equal);
+    if same_launcher && same_engine {
+        return Err(RollbackError::AlreadyCurrent {
+            version: launcher_version.to_owned(),
+        });
+    }
+    if launcher_cmp == Some(Ordering::Greater) || engine_cmp == Some(Ordering::Greater) {
+        return Err(RollbackError::NotOlder {
+            target: format!("{launcher_version}/{}", engine_version),
+            installed: format!("{}/{}", doc.launcher_version, doc.engine_version),
+        });
+    }
+    Ok(())
+}
+
+fn validate_rollback_asset(component: &str, asset: &Asset) -> Result<(), RollbackError> {
+    asset.validate().map_err(|reason| RollbackError::InvalidAsset {
+        component: component.to_owned(),
+        reason,
+    })
+}
+
+fn map_apply_error(err: ApplyError) -> RollbackError {
+    match err {
+        ApplyError::MissingHelperAsset { platform } => RollbackError::MissingPlatformAsset {
+            component: "launcher".to_owned(),
+            platform,
+            available: Vec::new(),
+        },
+        ApplyError::InvalidAsset { component, reason } => {
+            RollbackError::InvalidAsset { component, reason }
+        }
+        ApplyError::Download { component, message } => {
+            RollbackError::Download { component, message }
+        }
+        ApplyError::Aborted { component, message } => {
+            RollbackError::Aborted { component, message }
+        }
+        ApplyError::HashMismatch {
+            component,
+            expected,
+            actual,
+        } => RollbackError::HashMismatch {
+            component,
+            expected,
+            actual,
+        },
+        ApplyError::Io(message) => RollbackError::Io(message),
+        ApplyError::Helper(message) => RollbackError::Io(message),
+        ApplyError::InvalidResult(message) => RollbackError::State(message),
+    }
+}
+
+fn rollback_temp_sibling(target: &Path, prefix: &str) -> Result<PathBuf, RollbackError> {
+    let parent = target
+        .parent()
+        .filter(|p| !p.as_os_str().is_empty())
+        .unwrap_or_else(|| Path::new("."));
+    fs::create_dir_all(parent).map_err(|e| {
+        RollbackError::Io(format!("cannot create {}: {e}", parent.display()))
+    })?;
+    Ok(parent.join(format!(
+        "{prefix}-{}-{}",
+        std::process::id(),
+        ROLLBACK_COUNTER.fetch_add(1, AtomicOrdering::Relaxed)
+    )))
+}
+
+fn extract_engine_package(
+    bytes: &[u8],
+    dest: &Path,
+    url: &str,
+) -> Result<(), String> {
+    let lower_url = url.to_ascii_lowercase();
+    let looks_zip = bytes.starts_with(b"PK\x03\x04") || bytes.starts_with(b"PK\x05\x06");
+    let looks_gzip = bytes.starts_with(&[0x1f, 0x8b]);
+    if looks_zip || (!looks_gzip && (lower_url.ends_with(".zip") || lower_url.contains(".zip?"))) {
+        archive::extract_zip(bytes, dest, Limits::default())?;
+    } else if looks_gzip
+        || lower_url.ends_with(".tar.gz")
+        || lower_url.ends_with(".tgz")
+        || lower_url.contains(".tar.gz?")
+    {
+        archive::extract_tar_gz(bytes, dest, Limits::default())?;
+    } else if lower_url.ends_with(".zip") {
+        return Err("engine asset is not a valid zip archive".to_owned());
+    } else {
+        return Err("engine asset is neither a zip nor a tar.gz archive".to_owned());
+    }
+    Ok(())
+}
+
+fn is_protected_engine_path(rel: &str) -> bool {
+    let normalized = rel.replace('\\', "/").to_ascii_lowercase();
+    let first = normalized.split('/').next().unwrap_or("");
+    matches!(
+        first,
+        "saves" | "save" | "hd" | "scummvm.ini" | "comi-hd-state.json"
+    )
+}
+
+fn collect_relative_files(
+    root: &Path,
+    dir: &Path,
+    out: &mut Vec<PathBuf>,
+) -> Result<(), RollbackError> {
+    let mut entries = fs::read_dir(dir)
+        .map_err(|e| RollbackError::Io(format!("cannot read {}: {e}", dir.display())))?
+        .collect::<Result<Vec<_>, _>>()
+        .map_err(|e| RollbackError::Io(format!("cannot read {}: {e}", dir.display())))?;
+    entries.sort_by_key(|entry| entry.file_name());
+    for entry in entries {
+        let path = entry.path();
+        let meta = fs::symlink_metadata(&path)
+            .map_err(|e| RollbackError::Io(format!("cannot inspect {}: {e}", path.display())))?;
+        if meta.is_dir() {
+            collect_relative_files(root, &path, out)?;
+        } else if meta.is_file() {
+            let rel = path
+                .strip_prefix(root)
+                .map_err(|_| {
+                    RollbackError::Io(format!("bad relative path {}", path.display()))
+                })?;
+            out.push(rel.to_path_buf());
+        } else {
+            return Err(RollbackError::InvalidPackage {
+                component: "engine".to_owned(),
+                message: format!("unsupported file type {}", path.display()),
+            });
+        }
+    }
+    Ok(())
+}
+
+fn make_executable_for_rollback(path: &Path) -> Result<(), RollbackError> {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        let mut perms = fs::metadata(path)
+            .map_err(|e| RollbackError::Io(format!("cannot stat {}: {e}", path.display())))?
+            .permissions();
+        perms.set_mode(perms.mode() | 0o755);
+        fs::set_permissions(path, perms).map_err(|e| {
+            RollbackError::Io(format!("cannot mark {} executable: {e}", path.display()))
+        })?;
+    }
+    #[cfg(not(unix))]
+    let _ = path;
+    Ok(())
+}
+
+struct AppliedEngineFile {
+    rel: String,
+    had_original: bool,
+    executable: bool,
+}
+
+fn restore_engine_files(engine_dir: &Path, backup_dir: &Path, applied: &[AppliedEngineFile]) {
+    for item in applied.iter().rev() {
+        let target = engine_dir.join(&item.rel);
+        if item.had_original {
+            let backup = backup_dir.join(&item.rel);
+            if let Some(parent) = target.parent() {
+                let _ = fs::create_dir_all(parent);
+            }
+            let _ = fs::copy(&backup, &target);
+            if item.executable {
+                let _ = make_executable_for_rollback(&target);
+            }
+        } else {
+            let _ = fs::remove_file(&target);
+        }
+    }
+}
+
+fn write_atomic_file(
+    target: &Path,
+    bytes: &[u8],
+    temp: &Path,
+    executable: bool,
+) -> Result<(), RollbackError> {
+    if let Some(parent) = target.parent() {
+        fs::create_dir_all(parent)
+            .map_err(|e| RollbackError::Io(format!("cannot create {}: {e}", parent.display())))?;
+    }
+    let _ = fs::remove_file(temp);
+    fs::write(temp, bytes)
+        .map_err(|e| RollbackError::Io(format!("cannot write {}: {e}", temp.display())))?;
+    if executable {
+        make_executable_for_rollback(temp)?;
+    }
+    if let Err(err) = fs::rename(temp, target) {
+        let _ = fs::remove_file(temp);
+        return Err(RollbackError::Io(format!(
+            "cannot move {} to {}: {err}",
+            temp.display(),
+            target.display()
+        )));
+    }
+    Ok(())
+}
+
+fn apply_engine_package(
+    staged_package: &Path,
+    asset: &Asset,
+    engine_dir: &Path,
+    backup_dir: &Path,
+) -> Result<(Vec<String>, Vec<AppliedEngineFile>), RollbackError> {
+    let bytes = fs::read(staged_package).map_err(|e| {
+        RollbackError::Io(format!(
+            "cannot read engine package {}: {e}",
+            staged_package.display()
+        ))
+    })?;
+    let extract_dir = rollback_temp_sibling(engine_dir, ".comi-rollback-engine-extract")?;
+    let _ = fs::remove_dir_all(&extract_dir);
+    let extract_result = extract_engine_package(&bytes, &extract_dir, &asset.url);
+    if let Err(message) = extract_result {
+        let _ = fs::remove_dir_all(&extract_dir);
+        return Err(RollbackError::InvalidPackage {
+            component: "engine".to_owned(),
+            message,
+        });
+    }
+    let mut files = Vec::new();
+    let collect_result = collect_relative_files(&extract_dir, &extract_dir, &mut files);
+    if let Err(err) = collect_result {
+        let _ = fs::remove_dir_all(&extract_dir);
+        return Err(err);
+    }
+
+    fs::create_dir_all(engine_dir).map_err(|e| {
+        let _ = fs::remove_dir_all(&extract_dir);
+        RollbackError::Io(format!("cannot create {}: {e}", engine_dir.display()))
+    })?;
+    let _ = fs::remove_dir_all(backup_dir);
+    if let Err(err) = fs::create_dir_all(backup_dir) {
+        let _ = fs::remove_dir_all(&extract_dir);
+        return Err(RollbackError::Io(format!(
+            "cannot create {}: {err}",
+            backup_dir.display()
+        )));
+    }
+
+    let mut applied = Vec::new();
+    let mut installed = Vec::new();
+    let result = (|| -> Result<(), RollbackError> {
+        for rel_path in &files {
+            let rel = rel_path.to_string_lossy().replace('\\', "/");
+            if is_protected_engine_path(&rel) {
+                continue;
+            }
+            let source = extract_dir.join(rel_path);
+            let target = engine_dir.join(rel_path);
+            let had_original = target.exists();
+            let executable = if had_original {
+                #[cfg(unix)]
+                {
+                    use std::os::unix::fs::PermissionsExt;
+                    fs::metadata(&target)
+                        .map(|meta| meta.permissions().mode() & 0o111 != 0)
+                        .unwrap_or(false)
+                }
+                #[cfg(not(unix))]
+                {
+                    true
+                }
+            } else {
+                true
+            };
+            if had_original {
+                let backup = backup_dir.join(rel_path);
+                if let Some(parent) = backup.parent() {
+                    fs::create_dir_all(parent).map_err(|e| {
+                        RollbackError::Io(format!("cannot create {}: {e}", parent.display()))
+                    })?;
+                }
+                fs::copy(&target, &backup).map_err(|e| {
+                    RollbackError::Io(format!(
+                        "cannot backup {} to {}: {e}",
+                        target.display(),
+                        backup.display()
+                    ))
+                })?;
+            }
+            let data = fs::read(&source).map_err(|e| {
+                RollbackError::Io(format!("cannot read {}: {e}", source.display()))
+            })?;
+            let temp = rollback_temp_sibling(
+                &target,
+                ".comi-rollback-file",
+            )?;
+            if let Err(err) = write_atomic_file(&target, &data, &temp, executable) {
+                if had_original {
+                    let backup = backup_dir.join(rel_path);
+                    let _ = fs::copy(&backup, &target);
+                }
+                return Err(err);
+            }
+            applied.push(AppliedEngineFile {
+                rel: rel.clone(),
+                had_original,
+                executable,
+            });
+            installed.push(rel);
+        }
+        Ok(())
+    })();
+    let _ = fs::remove_dir_all(&extract_dir);
+    match result {
+        Ok(()) => Ok((installed, applied)),
+        Err(err) => {
+            restore_engine_files(engine_dir, backup_dir, &applied);
+            let _ = fs::remove_dir_all(backup_dir);
+            Err(err)
+        }
+    }
+}
+
+/// Downloads, verifies, and applies a previous stable launcher/engine pair.
+/// Saves, `hd/audio`, and other user files are preserved; the state file is
+/// only written after both components were applied successfully.
+pub fn rollback_with(
+    req: &RollbackRequest,
+    fetch: &mut UpdateFetch<'_>,
+    progress: &mut dyn FnMut(&str, u64, u64),
+) -> Result<RollbackReport, RollbackError> {
+    let manifest = &req.manifest;
+    if !manifest.official_build()
+        || !manifest.launcher.official_build
+        || manifest.engines.iter().any(|engine| !engine.official_build)
+    {
+        return Err(RollbackError::NonOfficial);
+    }
+    let launcher_asset = select_launcher(manifest, req.platform).map_err(|err| match err {
+        UpdateError::MissingPlatformAsset {
+            component,
+            platform,
+            available,
+        } => RollbackError::MissingPlatformAsset {
+            component,
+            platform,
+            available,
+        },
+        UpdateError::InvalidResponse(message) => RollbackError::InvalidAsset {
+            component: "launcher".to_owned(),
+            reason: message,
+        },
+        other => RollbackError::InvalidAsset {
+            component: "launcher".to_owned(),
+            reason: other.to_string(),
+        },
+    })?;
+    let engine_asset = select_engine(manifest, req.platform).map_err(|err| match err {
+        UpdateError::MissingPlatformAsset {
+            component,
+            platform,
+            available,
+        } => RollbackError::MissingPlatformAsset {
+            component,
+            platform,
+            available,
+        },
+        UpdateError::InvalidResponse(message) => RollbackError::InvalidAsset {
+            component: "engine".to_owned(),
+            reason: message,
+        },
+        other => RollbackError::InvalidAsset {
+            component: "engine".to_owned(),
+            reason: other.to_string(),
+        },
+    })?;
+
+    validate_rollback_asset("launcher", &launcher_asset.asset)?;
+    validate_rollback_asset("engine", &engine_asset.asset)?;
+
+    let state_before = state::read_state(&req.state_path).map_err(RollbackError::State)?;
+    check_rollback_target(req, state_before.as_ref(), &engine_asset.version)?;
+
+    let staging = rollback_staging_dir(&req.install_dir);
+    fs::create_dir_all(&staging).map_err(|e| {
+        RollbackError::Io(format!("cannot create {}: {e}", staging.display()))
+    })?;
+    let lock = Lock::acquire(&staging.join("lock")).map_err(RollbackError::Io)?;
+
+    let result = (|| -> Result<RollbackReport, RollbackError> {
+        let launcher_name = "launcher.rollback";
+        let engine_name = format!(
+            "engine.rollback-{}",
+            launcher_asset
+                .asset
+                .url
+                .rsplit('/')
+                .next()
+                .filter(|name| !name.is_empty())
+                .unwrap_or("package")
+        );
+        let staged_launcher = staging.join(launcher_name);
+        let staged_engine = staging.join(&engine_name);
+
+        progress("download", 0, 2);
+        let launcher_downloaded = ensure_staged(
+            "launcher",
+            &launcher_asset.asset,
+            &staged_launcher,
+            fetch,
+        )
+        .map_err(map_apply_error)?;
+        progress("download", 1, 2);
+        let engine_downloaded =
+            ensure_staged("engine", &engine_asset.asset, &staged_engine, fetch)
+                .map_err(map_apply_error)?;
+        progress("download", 2, 2);
+
+        progress("apply-engine", 0, 1);
+        let backup_dir = rollback_temp_sibling(&req.engine_dir, ".comi-rollback-engine-backup")?;
+        let (engine_files, applied_engine) = apply_engine_package(
+            &staged_engine,
+            &engine_asset.asset,
+            &req.engine_dir,
+            &backup_dir,
+        )?;
+        progress("apply-engine", 1, 1);
+
+        let launcher_backup_path = staging.join("launcher.backup");
+        let launcher_existed = req.launcher_path.exists();
+        let launcher_permissions = if launcher_existed {
+            Some(fs::metadata(&req.launcher_path).map_err(|e| {
+                let _ = restore_engine_files(&req.engine_dir, &backup_dir, &applied_engine);
+                RollbackError::Io(format!(
+                    "cannot stat launcher {}: {e}",
+                    req.launcher_path.display()
+                ))
+            })?)
+        } else {
+            None
+        };
+        if launcher_existed {
+            let old_bytes = fs::read(&req.launcher_path).map_err(|e| {
+                let _ = restore_engine_files(&req.engine_dir, &backup_dir, &applied_engine);
+                RollbackError::Io(format!(
+                    "cannot read old launcher {}: {e}",
+                    req.launcher_path.display()
+                ))
+            })?;
+            fs::write(&launcher_backup_path, &old_bytes).map_err(|e| {
+                let _ = restore_engine_files(&req.engine_dir, &backup_dir, &applied_engine);
+                RollbackError::Io(format!(
+                    "cannot backup old launcher {}: {e}",
+                    launcher_backup_path.display()
+                ))
+            })?;
+        }
+        let new_launcher = fs::read(&staged_launcher).map_err(|e| {
+            let _ = restore_engine_files(&req.engine_dir, &backup_dir, &applied_engine);
+            RollbackError::Io(format!(
+                "cannot read staged launcher {}: {e}",
+                staged_launcher.display()
+            ))
+        })?;
+        progress("apply-launcher", 0, 1);
+        let launcher_temp = rollback_temp_sibling(&req.launcher_path, ".comi-rollback-launcher")?;
+        if let Err(err) = write_atomic_file(&req.launcher_path, &new_launcher, &launcher_temp, true) {
+            let _ = restore_engine_files(&req.engine_dir, &backup_dir, &applied_engine);
+            let _ = fs::remove_dir_all(&backup_dir);
+            return Err(err);
+        }
+        progress("apply-launcher", 1, 1);
+
+        let previous_doc = state_before.as_ref();
+        let doc = StateDoc {
+            schema: state::SCHEMA,
+            launcher_version: manifest.launcher.version.clone(),
+            engine_version: engine_asset.version.clone(),
+            hd_version: previous_doc
+                .map(|d| d.hd_version.clone())
+                .filter(|v| !v.trim().is_empty())
+                .unwrap_or_else(|| "none".to_owned()),
+            hd_path: previous_doc.and_then(|d| d.hd_path.clone()),
+            components: previous_doc
+                .map(|d| d.components.clone())
+                .unwrap_or_default(),
+            patches: previous_doc.map(|d| d.patches.clone()).unwrap_or_default(),
+            official_build: true,
+        };
+        progress("state", 0, 1);
+        if let Err(message) = state::write_state_atomic(&req.state_path, &doc) {
+            if launcher_existed {
+                if let Ok(old_bytes) = fs::read(&launcher_backup_path) {
+                    let restore_temp =
+                        rollback_temp_sibling(&req.launcher_path, ".comi-rollback-launcher");
+                    if let Ok(restore_temp) = restore_temp {
+                        let _ = write_atomic_file(&req.launcher_path, &old_bytes, &restore_temp, true);
+                    }
+                }
+            } else {
+                let _ = fs::remove_file(&req.launcher_path);
+            }
+            if launcher_permissions.is_some() {
+                let _ = make_executable_for_rollback(&req.launcher_path);
+            }
+            let _ = restore_engine_files(&req.engine_dir, &backup_dir, &applied_engine);
+            let _ = fs::remove_dir_all(&backup_dir);
+            return Err(RollbackError::State(message));
+        }
+        progress("state", 1, 1);
+        let _ = fs::remove_dir_all(&backup_dir);
+
+        let from_launcher_version = state_before
+            .as_ref()
+            .map(|d| d.launcher_version.clone())
+            .filter(|v| !v.trim().is_empty());
+        let from_engine_version = state_before
+            .as_ref()
+            .map(|d| d.engine_version.clone())
+            .filter(|v| !v.trim().is_empty());
+        progress("done", 1, 1);
+        Ok(RollbackReport {
+            tag: req.target_tag.clone(),
+            platform: req.platform.id(),
+            from_launcher_version,
+            from_engine_version,
+            launcher_version: manifest.launcher.version.clone(),
+            engine_version: engine_asset.version.clone(),
+            launcher_asset: launcher_asset.asset.clone(),
+            engine_asset: engine_asset.asset.clone(),
+            launcher_downloaded,
+            engine_downloaded,
+            engine_files,
+            state_path: req.state_path.clone(),
+        })
+    })();
+
+    drop(lock);
+    let _ = fs::remove_dir_all(&staging);
+    result
+}
+
+/// Network convenience wrapper using the default transport and downloader.
+pub fn rollback(req: &RollbackRequest) -> Result<RollbackReport, RollbackError> {
+    let opts = DownloadOptions::default();
+    let mut fetch = |url: &str, dest: &Path, size: u64, sha256: &str| {
+        download::download_to(url, dest, size, sha256, &opts, &mut |_, _| true)
+    };
+    rollback_with(req, &mut fetch, &mut |_, _, _| {})
+}
