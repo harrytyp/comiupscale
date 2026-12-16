@@ -1,7 +1,7 @@
 # Phase 8.3: Alte Einstiege als deprecated markiert
 
-Stand: Coder-Lane `alte-einstiege`, Basis `main` 418b7be9. Keine Builds, keine Tests,
-keine Emulator- oder Messlaeufe ausgefuehrt.
+Stand: Coder-Lane `alte-einstiege`, Basis `main` 418b7be9. Build-/Pruefprotokoll
+siehe Abschnitt "Builder-Pruefung".
 
 ## Hinweise in den vier Dateien
 
@@ -46,3 +46,28 @@ Pipeline angelegt. Fremde Aenderung `scripts/setup_build_env.sh` sowie untracked
 - `bash scripts/install.sh --trocken --ziel /tmp/xx` laeuft wie vorher
 - `git diff` enthaelt keine ausfuehrbaren Aenderungen in den vier Dateien; `setup.py`
   hat weiterhin CRLF-Zeilenenden.
+
+## Builder-Pruefung
+
+Geprueft auf `alte-einstiege` (9f4b368c) im Build-Slot-Worktree, freier Platz `/opt/data`
+5,3 GB, kein ScummVM-Prozess.
+
+| Pruefung | Ergebnis |
+|---|---|
+| `bash -n setup.sh` | Exit 0 |
+| `bash -n scripts/install.sh` | Exit 0 |
+| `python3 -m py_compile setup.py setup_wizard/gui.py` | Exit 0 (keine Spuren committet) |
+| `bash scripts/install.sh --trocken --ziel /tmp/xx` | Exit 2, `Bitte --spiel angeben (Ordner mit COMI.LA0).` |
+| `bash scripts/install.sh --holen --trocken --ziel /tmp/xx` | Exit 0 bei vollstaendigem Ziel, Exit 1 bei leerem Ziel, kein Download; 4 Pakete und 3 Aenderungspakete nur geplant |
+| `make -j1` in `scummvm/fork/build-x11` (Haupt-Repo auf `main`, nichts im Slot konfiguriert) | Exit 0 |
+
+Zeilenangaben stimmen mit dem Branch-Stand ueberein (`setup.sh` 4-6, `scripts/install.sh`
+2-4, `setup.py` 8-10, `setup_wizard/gui.py` 4-6, `README.md` ab 65 und ab 429);
+`setup.py` hat weiterhin 203 CRLF-Zeilenenden. Diff `main...alte-einstiege` umfasst nur
+die sechs oben genannten Dateien. `launcher/` steht in `README.md` vor den Skripten, es
+gibt keinen Link auf `docs/LAUNCHER.md`.
+
+Offener Punkt: Der im Auftrag genannte Aufruf ohne `--spiel` und ohne `--holen` endet
+mit Exit 2, weil `scripts/install.sh:248` `--spiel` verlangt. Das ist unveraendertes
+Verhalten von `main` und keine Regression dieses Branches; die Trockenpruefung ist ueber
+`--holen --trocken` abgedeckt. Die ausfuehrbare Logik wurde nicht geaendert.
