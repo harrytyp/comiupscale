@@ -349,7 +349,7 @@ impl VideoReport {
 
 /// Live state for the Extras screen (4K videos). The list comes from the
 /// archive.org metadata service; file status is persisted in the state file.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct ExtrasUi {
     pub entries: Vec<crate::services::videos::VideoEntry>,
     pub selected: BTreeSet<String>,
@@ -362,6 +362,10 @@ pub struct ExtrasUi {
     pub report: Option<VideoReport>,
     pub error: Option<String>,
     pub list_error: Option<String>,
+    pub music: Option<crate::services::state::MusicState>,
+    pub music_path: rune::TextEdit,
+    pub music_report: Option<String>,
+    pub music_error: Option<String>,
 }
 
 impl ExtrasUi {
@@ -394,6 +398,11 @@ impl ExtrasUi {
             })
             .unwrap_or_else(|| install_dir.clone());
         let statuses = crate::services::state::read_video_status(&state_path).unwrap_or_default();
+        let music = crate::services::state::read_music_state(&state_path).unwrap_or(None);
+        let music_ost = music
+            .as_ref()
+            .and_then(|state| state.ost_dir.clone())
+            .unwrap_or_default();
         Self {
             entries: Vec::new(),
             selected: BTreeSet::new(),
@@ -406,6 +415,10 @@ impl ExtrasUi {
             report: None,
             error: None,
             list_error: None,
+            music,
+            music_path: rune::TextEdit::new(&music_ost),
+            music_report: None,
+            music_error: None,
         }
     }
 
@@ -461,6 +474,18 @@ impl ExtrasUi {
             report: None,
             error: None,
             list_error: None,
+            music: Some(crate::services::state::MusicState {
+                status: "konvertiert".to_owned(),
+                covered: 68,
+                missing: 57,
+                total: 125,
+                ost_dir: Some("/music/COMI-OST".to_owned()),
+            }),
+            music_path: rune::TextEdit::new("/music/COMI-OST"),
+            music_report: Some(
+                "Musik-Import fertig: 68 von 125 Cues abgedeckt (57 fehlen).".to_owned(),
+            ),
+            music_error: None,
         }
     }
 
@@ -580,6 +605,62 @@ impl ExtrasUi {
             return Err(err);
         }
         Ok(report)
+    }
+
+    pub fn import_music(&mut self) -> Result<String, String> {
+        self.music_error = None;
+        self.music_report = None;
+        let ost_input = self.music_path.text.trim().to_owned();
+        if ost_input.is_empty() {
+            let err = "Musik-Import: bitte OST-Ordner angeben.".to_owned();
+            self.music_error = Some(err.clone());
+            return Err(err);
+        }
+        let root = crate::services::music::repo_root();
+        let cache_dir = crate::services::components::default_cache_dir()
+            .unwrap_or_else(|| root.join("cache"));
+        let result = (|| -> Result<String, String> {
+            let manifest_path = root
+                .join("setup_wizard")
+                .join("pipeline_components.json");
+            let ffmpeg_specs = crate::services::music::load_ffmpeg_specs(&manifest_path)?;
+            let request = crate::services::music::MusicRequest {
+                map_path: root.join(crate::services::music::MUSIC_MAP_REL_PATH),
+                script_path: root.join(crate::services::music::CONVERT_SCRIPT_REL_PATH),
+                ost_dir: std::path::PathBuf::from(&ost_input),
+                game_dir: self.game_dir.clone(),
+                state_path: self.state_path.clone(),
+                cache_dir,
+                ffmpeg_specs,
+                python: crate::services::music::default_python(),
+            };
+            let opts = crate::services::download::DownloadOptions::default();
+            let mut fetch =
+                |spec: &crate::services::components::ComponentSpec,
+                 dest: &std::path::Path|
+                 -> Result<(), String> {
+                    crate::services::download::download_to(
+                        &spec.url,
+                        dest,
+                        spec.size,
+                        &spec.sha256,
+                        &opts,
+                        &mut |_, _| true,
+                    )
+                };
+            crate::services::music::import_ost(&request, &mut fetch)
+        })();
+        match result {
+            Ok(report) => {
+                self.music = Some(report.state.clone());
+                self.music_report = Some(report.summary());
+                Ok(report.summary())
+            }
+            Err(err) => {
+                self.music_error = Some(err.clone());
+                Err(err)
+            }
+        }
     }
 }
 
@@ -980,6 +1061,15 @@ pub fn extras_refresh_action(s: &mut State) {
 pub fn extras_download_action(s: &mut State) {
     s.stage = Stage::Running;
     match s.extras.download_selected() {
+        Ok(_) => s.stage = Stage::Success,
+        Err(_) => s.stage = Stage::Error,
+    }
+}
+
+/// Screen action for `music-import-button`: runs the OST import.
+pub fn extras_music_action(s: &mut State) {
+    s.stage = Stage::Running;
+    match s.extras.import_music() {
         Ok(_) => s.stage = Stage::Success,
         Err(_) => s.stage = Stage::Error,
     }
