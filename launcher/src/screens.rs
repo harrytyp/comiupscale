@@ -174,6 +174,30 @@ const UPDATE: ScreenSpec = ScreenSpec {
     details: [("Launcher", "0.1.0 → 0.1.1"), ("Engine", "v0.0.75 → v0.0.76")],
 };
 
+const VERSIONS: ScreenSpec = ScreenSpec {
+    subtitle: "HD-Versionen mit Datum, Notizen, Bausteinen, Groesse und Rezept.",
+    primary: "Version wechseln",
+    empty: "Noch keine Version gewaehlt. Der Katalog liegt offline im Cache.",
+    running: "Versionswechsel laeuft: Delta wird gerechnet und das Staging vorbereitet.",
+    error: "Hash oder Abbruch im Wechsel: der vorherige Stand ist wiederhergestellt.",
+    success: "Version 1.0.11 installiert. hd/audio, hd/videos und eigene Dateien bleiben.",
+    disabled: "Wechsel gesperrt: Version 1.0.6 hat unvollstaendige Assets.",
+    steps: ["Katalog laden", "Delta rechnen", "Pakete pruefen", "Staging tauschen"],
+    logs: [
+        "[00:00:01] Katalog hd_versions.json aus Cache geladen (9 Versionen)",
+        "[00:00:01] Installiert: 1.0.10, gewaehlt: 1.0.11",
+        "[00:00:02] Delta: nur hd_patch_v1.0.11.zip fehlt (4,6 MB)",
+        "[00:00:02] hd_patch_v1.0.11.zip aus Paket-Cache bereit",
+        "[00:00:03] SHA-256 des Pakets geprueft",
+        "[00:00:03] Staging neben der Installation angelegt",
+        "[00:00:04] hd/audio, hd/videos und eigene Dateien erhalten",
+        "[00:00:05] Patch angewendet, hd.json auf 1.0.11 geschrieben",
+        "[00:00:05] Backup der alten Version verworfen (bestaetigt)",
+        "[00:00:06] State aktualisiert: hd_version=1.0.11",
+    ],
+    details: [("Installiert", "1.0.11"), ("Gewaehlt", "1.0.11")],
+};
+
 const LOGS: ScreenSpec = ScreenSpec {
     subtitle: "Logs sammeln, redigieren und als ZIP fuer den Bug-Report verpacken.",
     primary: "Report speichern",
@@ -210,6 +234,7 @@ pub fn spec(page: Page) -> &'static ScreenSpec {
         Page::Settings => &SETTINGS,
         Page::Update => &UPDATE,
         Page::Logs => &LOGS,
+        Page::Versions => &VERSIONS,
         Page::Home => &SETTINGS,
     }
 }
@@ -218,6 +243,7 @@ pub fn screen(page: Page, stage: Stage, compact: bool) -> El {
     match page {
         Page::Home => home(stage, compact),
         Page::Logs => logs(stage, compact),
+        Page::Versions => versions(stage, compact),
         _ => page_screen(page, stage, compact),
     }
 }
@@ -693,5 +719,154 @@ fn logs(stage: Stage, compact: bool) -> El {
         .child(head)
         .child(state_card)
         .child(log_window(spec, compact))
+        .child(actions)
+}
+
+fn versions_window(compact: bool) -> El {
+    let p = theme::palette();
+    let catalog = crate::services::catalog::demo_catalog();
+    let rows = crate::services::catalog::version_rows(&catalog, Some("1.0.11"), Some("1.0.11"));
+    let mut items = Vec::new();
+    for (i, row) in rows.iter().enumerate() {
+        let version = row.version;
+        let color = if !row.selectable {
+            p.muted
+        } else if row.installed || row.selected {
+            p.brass
+        } else {
+            p.parchment_dim
+        };
+        let mut item = col()
+            .key(format!("version-item-{i}"))
+            .gap(1.0)
+            .child(
+                text(format!(
+                    "{} · {} · {} Bytes · {}",
+                    version.version,
+                    version.date,
+                    version.size,
+                    version.components.join("/")
+                ))
+                .key(format!("version-row-{i}"))
+                .font(theme::body_style(12.0, if row.installed || row.selected { 600.0 } else { 400.0 }))
+                .color(color),
+            )
+            .child(
+                text(format!(
+                    "Rezept: {} Pakete · Notizen: {}",
+                    version.recipe.len(),
+                    version.notes_url
+                ))
+                .key(format!("version-meta-{i}"))
+                .font(theme::body_style(11.0, 400.0))
+                .color(p.parchment_dim),
+            );
+        if row.installed {
+            item = item.child(
+                text("installiert")
+                    .key("version-installed")
+                    .font(theme::body_style(11.0, 600.0))
+                    .color(p.tropic_light),
+            );
+        }
+        if row.selected {
+            item = item.child(
+                text("gewählt")
+                    .key("version-selected")
+                    .font(theme::body_style(11.0, 600.0))
+                    .color(p.brass),
+            );
+        }
+        if !row.selectable {
+            item = item.child(
+                text("nicht auswählbar: unvollständige Assets")
+                    .key("version-unavailable")
+                    .font(theme::body_style(11.0, 600.0))
+                    .color(p.rum),
+            );
+        }
+        items.push(item);
+    }
+    let view = col()
+        .key("version-scroll")
+        .w_full()
+        .h(if compact { 130.0 } else { 170.0 })
+        .scroll(ScrollSpec::default())
+        .gap(3.0)
+        .children(items);
+    theme::apply_card(
+        col()
+            .key("version-card")
+            .w_full()
+            .gap(theme::SPACE_2)
+            .child(
+                text(format!("Versionen ({})", rows.len()))
+                    .key("version-list-title")
+                    .font(theme::body_style(13.0, 600.0))
+                    .color(p.parchment),
+            )
+            .child(view),
+    )
+}
+
+fn versions(stage: Stage, compact: bool) -> El {
+    let p = theme::palette();
+    let spec = &VERSIONS;
+    let message = spec.message(stage);
+    let actions = row()
+        .key("actions")
+        .gap(theme::SPACE_3)
+        .flex_wrap()
+        .child(report_button("Version wechseln", "version-switch-button", compact));
+
+    if compact {
+        return col()
+            .key("screen")
+            .w_full()
+            .grow(1.0)
+            .gap(theme::SPACE_2)
+            .child(
+                text(message)
+                    .key("state-message")
+                    .font(theme::body_style(13.0, 400.0))
+                    .color(p.parchment)
+                    .wrap(),
+            )
+            .child(versions_window(compact))
+            .child(actions);
+    }
+
+    let head = row()
+        .key("screen-head")
+        .w_full()
+        .gap(theme::SPACE_3)
+        .items_start()
+        .flex_wrap()
+        .child(title_block("Versionen", spec.subtitle, compact))
+        .child(badge(stage));
+
+    let state_card = theme::apply_card(
+        col()
+            .key("state-card")
+            .w_full()
+            .gap(theme::SPACE_2)
+            .child(
+                text(message)
+                    .key("state-message")
+                    .font(theme::body_style(if compact { 13.0 } else { 14.0 }, 400.0))
+                    .color(p.parchment)
+                    .wrap(),
+            )
+            .child(details(spec)),
+    );
+
+    col()
+        .key("screen")
+        .w_full()
+        .grow(1.0)
+        .gap(theme::SPACE_3)
+        .child(head)
+        .child(state_card)
+        .child(versions_window(compact))
         .child(actions)
 }

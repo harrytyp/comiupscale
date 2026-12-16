@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "versions": [
+    {
+      "version": "1.0.6",
+      "tag": "hd_assets_v1.0.6",
+      "date": "2026-09-05",
+      "notes_url": "https://github.com/harrytyp/comiupscale/releases/tag/hd_assets_v1.0.6",
+      "components": [
+        "backgrounds",
+        "objects"
+      ],
+      "size": 170000,
+      "complete": false,
+      "recipe": []
+    },
+    {
+      "version": "1.0.8",
+      "tag": "hd_assets_v1.0.8",
+      "date": "2026-10-07",
+      "notes_url": "https://github.com/harrytyp/comiupscale/releases/tag/hd_assets_v1.0.8",
+      "components": [
+        "backgrounds",
+        "objects"
+      ],
+      "size": 9244,
+      "complete": true,
+      "recipe": [
+        {
+          "id": "hd_assets_v1.0.8",
+          "kind": "base",
+          "patch_from": null,
+          "package_version": "1.0.8",
+          "filename": "hd_patch_v1.0.8.zip",
+          "url": "https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.8/hd_patch_v1.0.8.zip",
+          "size": 9244,
+          "sha256": "fe22a3e5c624491532e2f252da25bc9048faf2a241df141ac861f92383995456"
+        }
+      ]
+    },
+    {
+      "version": "1.0.9",
+      "tag": "hd_assets_v1.0.9",
+      "date": "2026-10-28",
+      "notes_url": "https://github.com/harrytyp/comiupscale/releases/tag/hd_assets_v1.0.9",
+      "components": [
+        "backgrounds",
+        "objects",
+        "costumes"
+      ],
+      "size": 31416497,
+      "complete": true,
+      "recipe": [
+        {
+          "id": "hd_assets_v1.0.8",
+          "kind": "base",
+          "patch_from": null,
+          "package_version": "1.0.8",
+          "filename": "hd_patch_v1.0.8.zip",
+          "url": "https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.8/hd_patch_v1.0.8.zip",
+          "size": 9244,
+          "sha256": "fe22a3e5c624491532e2f252da25bc9048faf2a241df141ac861f92383995456"
+        },
+        {
+          "id": "hd_assets_v1.0.9",
+          "kind": "patch",
+          "patch_from": "1.0.8",
+          "package_version": "1.0.9",
+          "filename": "hd_patch_v1.0.9.zip",
+          "url": "https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.9/hd_patch_v1.0.9.zip",
+          "size": 31416497,
+          "sha256": "2677cabeec353596ced39acb02c4cda7418e1a78ebe602a7d9076a121442ed91"
+        }
+      ]
+    },
+    {
+      "version": "1.0.10",
+      "tag": "hd_assets_v1.0.10",
+      "date": "2026-11-18",
+      "notes_url": "https://github.com/harrytyp/comiupscale/releases/tag/hd_assets_v1.0.10",
+      "components": [
+        "backgrounds",
+        "objects",
+        "costumes",
+        "fonts"
+      ],
+      "size": 10696,
+      "complete": true,
+      "recipe": [
+        {
+          "id": "hd_assets_v1.0.8",
+          "kind": "base",
+          "patch_from": null,
+          "package_version": "1.0.8",
+          "filename": "hd_patch_v1.0.8.zip",
+          "url": "https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.8/hd_patch_v1.0.8.zip",
+          "size": 9244,
+          "sha256": "fe22a3e5c624491532e2f252da25bc9048faf2a241df141ac861f92383995456"
+        },
+        {
+          "id": "hd_assets_v1.0.9",
+          "kind": "patch",
+          "patch_from": "1.0.8",
+          "package_version": "1.0.9",
+          "filename": "hd_patch_v1.0.9.zip",
+          "url": "https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.9/hd_patch_v1.0.9.zip",
+          "size": 31416497,
+          "sha256": "2677cabeec353596ced39acb02c4cda7418e1a78ebe602a7d9076a121442ed91"
+        },
+        {
+          "id": "hd_assets_v1.0.10",
+          "kind": "patch",
+          "patch_from": "1.0.9",
+          "package_version": "1.0.10",
+          "filename": "hd_assets_v1.0.10.zip",
+          "url": "https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.10/hd_assets_v1.0.10.zip",
+          "size": 10696,
+          "sha256": "f242c6e12ae930a87d9b9965f6dad871fd6a4d01b523a30ff714e1c0f7567e19"
+        }
+      ]
+    }
+  ]
+}
