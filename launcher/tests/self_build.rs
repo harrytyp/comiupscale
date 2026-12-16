@@ -12,7 +12,7 @@ use comi_hd_launcher::services::lock::Lock;
 const BUILD_SCRIPT: &str = r#"#!/usr/bin/env bash
 set -euo pipefail
 mkdir -p build/out
-cp scummvm/fork/fake-scummvm build/out/scummvm
+cp build/fake-scummvm build/out/scummvm
 chmod +x build/out/scummvm
 echo "Step 1/1: fixture build"
 echo "build done"
@@ -133,7 +133,7 @@ fn fixture_repo(tag: &str, script: &str, with_fake_elf: bool) -> (PathBuf, Strin
     fs::write(root.join("build").join("build-all.sh"), script).unwrap();
     if with_fake_elf {
         #[cfg(unix)]
-        write_executable(&root.join("scummvm").join("fork").join("fake-scummvm"), FAKE_ELF);
+        write_executable(&root.join("build").join("fake-scummvm"), FAKE_ELF);
     }
     let sha = init_fixture_git(&root);
     (root, sha)
