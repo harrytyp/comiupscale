@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "releases": [
+    {
+      "version": "v0.0.2",
+      "tag": "v0.0.2",
+      "date": "2026-11-25",
+      "notes_url": "https://github.com/harrytyp/comiupscale/releases/tag/v0.0.2",
+      "assets": {
+        "linux": {
+          "url": "__BASE__/packages/comi-hd-linux-v0.0.2",
+          "size": 18,
+          "sha256": "f869b95d628b5e57713dac4f8ad6155d2d883e896490be832777d0bc8d55b83a",
+          "files": [
+            {
+              "path": "comi-hd",
+              "url": "__BASE__/files/v2/comi-hd",
+              "size": 18,
+              "sha256": "f869b95d628b5e57713dac4f8ad6155d2d883e896490be832777d0bc8d55b83a"
+            },
+            {
+              "path": "SDL2.dll",
+              "url": "__BASE__/files/v2/SDL2.dll",
+              "size": 19,
+              "sha256": "2b15f2ce34fd7227d692fc3c422880abbf5ff45115f4ce9706efcf33300f1c49"
+            },
+            {
+              "path": "start.sh",
+              "url": "__BASE__/files/v2/start.sh",
+              "size": 30,
+              "sha256": "c2177465a45b2b59f05fcedc7608c2690877e06f27b1dc58fc260372a512d45e"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "version": "v0.0.1",
+      "tag": "v0.0.1",
+      "date": "2026-11-24",
+      "notes_url": "https://github.com/harrytyp/comiupscale/releases/tag/v0.0.1",
+      "assets": {
+        "linux": {
+          "url": "__BASE__/packages/comi-hd-linux-v0.0.1",
+          "size": 18,
+          "sha256": "b165167c3b1336bd654b7cae856d1148330f7a3b3a173db7d57f27f79ab43aa2",
+          "files": [
+            {
+              "path": "comi-hd",
+              "url": "__BASE__/files/v1/comi-hd",
+              "size": 18,
+              "sha256": "b165167c3b1336bd654b7cae856d1148330f7a3b3a173db7d57f27f79ab43aa2"
+            },
+            {
+              "path": "SDL2.dll",
+              "url": "__BASE__/files/v1/SDL2.dll",
+              "size": 19,
+              "sha256": "2b15f2ce34fd7227d692fc3c422880abbf5ff45115f4ce9706efcf33300f1c49"
+            },
+            {
+              "path": "start.sh",
+              "url": "__BASE__/files/v1/start.sh",
+              "size": 30,
+              "sha256": "c2177465a45b2b59f05fcedc7608c2690877e06f27b1dc58fc260372a512d45e"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "version": "v0.0.3",
+      "tag": "v0.0.3",
+      "date": "2026-11-26",
+      "notes_url": "https://github.com/harrytyp/comiupscale/releases/tag/v0.0.3",
+      "assets": {
+        "windows": {
+          "url": "__BASE__/packages/comi-hd-windows-v0.0.3.exe",
+          "size": 1,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "files": [
+            {
+              "path": "comi-hd.exe",
+              "url": "__BASE__/files/v3/comi-hd.exe",
+              "size": 1,
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

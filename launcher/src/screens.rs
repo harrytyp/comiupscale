@@ -198,6 +198,30 @@ const VERSIONS: ScreenSpec = ScreenSpec {
     details: [("Installiert", "1.0.11"), ("Gewaehlt", "1.0.11")],
 };
 
+const ENGINE: ScreenSpec = ScreenSpec {
+    subtitle: "Engine-Builds mit Datum, Notizen, Plattform und Dateihashes.",
+    primary: "Engine aktualisieren",
+    empty: "Noch keine Engine-Version gewaehlt. Der Katalog liegt offline im Cache.",
+    running: "Engine-Update laeuft: Dateihashes werden verglichen und geaenderte Dateien geladen.",
+    error: "Hash oder Abbruch im Engine-Update: der vorherige Stand ist wiederhergestellt.",
+    success: "Engine v0.0.75 installiert. scummvm.ini, Saves und HD-Pakete bleiben unveraendert.",
+    disabled: "Update gesperrt: Version v0.0.70 hat kein Asset fuer diese Plattform.",
+    steps: ["Katalog laden", "Dateihashes vergleichen", "Geaenderte Dateien laden", "Dateien tauschen"],
+    logs: [
+        "[00:00:01] Katalog engine_versions.json aus Cache geladen (5 Builds)",
+        "[00:00:01] Installiert: v0.0.74, gewaehlt: v0.0.75, Plattform: linux",
+        "[00:00:02] Dateihashes verglichen: 1 von 3 Dateien neu",
+        "[00:00:02] comi-hd geaendert (28,3 MB), SDL2.dll und Startdatei unveraendert",
+        "[00:00:03] Download comi-hd gestartet",
+        "[00:00:08] SHA-256 der Engine-Binary geprueft",
+        "[00:00:08] Unveraenderte Dateien aus der Installation uebernommen",
+        "[00:00:09] Dateisicherung angelegt, Staging vorbereitet",
+        "[00:00:10] Dateien getauscht, scummvm.ini und HD-Pakete unberuehrt",
+        "[00:00:11] State aktualisiert: engine_version=v0.0.75",
+    ],
+    details: [("Installiert", "v0.0.75"), ("Gewaehlt", "v0.0.75")],
+};
+
 const LOGS: ScreenSpec = ScreenSpec {
     subtitle: "Logs sammeln, redigieren und als ZIP fuer den Bug-Report verpacken.",
     primary: "Report speichern",
@@ -235,6 +259,7 @@ pub fn spec(page: Page) -> &'static ScreenSpec {
         Page::Update => &UPDATE,
         Page::Logs => &LOGS,
         Page::Versions => &VERSIONS,
+        Page::Engine => &ENGINE,
         Page::Home => &SETTINGS,
     }
 }
@@ -244,6 +269,7 @@ pub fn screen(page: Page, stage: Stage, compact: bool) -> El {
         Page::Home => home(stage, compact),
         Page::Logs => logs(stage, compact),
         Page::Versions => versions(stage, compact),
+        Page::Engine => engine(stage, compact),
         _ => page_screen(page, stage, compact),
     }
 }
@@ -868,5 +894,166 @@ fn versions(stage: Stage, compact: bool) -> El {
         .child(head)
         .child(state_card)
         .child(versions_window(compact))
+        .child(actions)
+}
+
+fn engine_window(compact: bool) -> El {
+    let p = theme::palette();
+    let catalog = crate::services::engine_versions::demo_catalog();
+    let rows = crate::services::engine_versions::release_rows(
+        &catalog,
+        "linux",
+        Some("v0.0.75"),
+        Some("v0.0.75"),
+    );
+    let mut items = Vec::new();
+    for (i, row) in rows.iter().enumerate() {
+        let release = row.release;
+        let color = if !row.selectable {
+            p.muted
+        } else if row.installed || row.selected {
+            p.brass
+        } else {
+            p.parchment_dim
+        };
+        let platforms: Vec<&str> = release.assets.keys().map(|s| s.as_str()).collect();
+        let mut item = col()
+            .key(format!("engine-item-{i}"))
+            .gap(1.0)
+            .child(
+                text(format!(
+                    "{} · {} · {}",
+                    release.version,
+                    release.date,
+                    platforms.join("/")
+                ))
+                .key(format!("engine-row-{i}"))
+                .font(theme::body_style(
+                    12.0,
+                    if row.installed || row.selected { 600.0 } else { 400.0 },
+                ))
+                .color(color),
+            )
+            .child(
+                text(format!(
+                    "Plattform-Assets: {} · Notizen: {}",
+                    release.assets.len(),
+                    release.notes_url
+                ))
+                .key(format!("engine-meta-{i}"))
+                .font(theme::body_style(11.0, 400.0))
+                .color(p.parchment_dim),
+            );
+        if row.installed {
+            item = item.child(
+                text("installiert")
+                    .key("engine-installed")
+                    .font(theme::body_style(11.0, 600.0))
+                    .color(p.tropic_light),
+            );
+        }
+        if row.selected {
+            item = item.child(
+                text("gewählt")
+                    .key("engine-selected")
+                    .font(theme::body_style(11.0, 600.0))
+                    .color(p.brass),
+            );
+        }
+        if !row.selectable {
+            item = item.child(
+                text("nicht auswählbar: kein Plattform-Asset")
+                    .key("engine-unavailable")
+                    .font(theme::body_style(11.0, 600.0))
+                    .color(p.rum),
+            );
+        }
+        items.push(item);
+    }
+    let view = col()
+        .key("engine-scroll")
+        .w_full()
+        .h(if compact { 130.0 } else { 170.0 })
+        .scroll(ScrollSpec::default())
+        .gap(3.0)
+        .children(items);
+    theme::apply_card(
+        col()
+            .key("engine-card")
+            .w_full()
+            .gap(theme::SPACE_2)
+            .child(
+                text(format!("Engine-Builds ({})", rows.len()))
+                    .key("engine-list-title")
+                    .font(theme::body_style(13.0, 600.0))
+                    .color(p.parchment),
+            )
+            .child(view),
+    )
+}
+
+fn engine(stage: Stage, compact: bool) -> El {
+    let p = theme::palette();
+    let spec = &ENGINE;
+    let message = spec.message(stage);
+    let actions = row()
+        .key("actions")
+        .gap(theme::SPACE_3)
+        .flex_wrap()
+        .child(report_button(
+            "Engine aktualisieren",
+            "engine-switch-button",
+            compact,
+        ));
+
+    if compact {
+        return col()
+            .key("screen")
+            .w_full()
+            .grow(1.0)
+            .gap(theme::SPACE_2)
+            .child(
+                text(message)
+                    .key("state-message")
+                    .font(theme::body_style(13.0, 400.0))
+                    .color(p.parchment)
+                    .wrap(),
+            )
+            .child(engine_window(compact))
+            .child(actions);
+    }
+
+    let head = row()
+        .key("screen-head")
+        .w_full()
+        .gap(theme::SPACE_3)
+        .items_start()
+        .flex_wrap()
+        .child(title_block("Engine", spec.subtitle, compact))
+        .child(badge(stage));
+
+    let state_card = theme::apply_card(
+        col()
+            .key("state-card")
+            .w_full()
+            .gap(theme::SPACE_2)
+            .child(
+                text(message)
+                    .key("state-message")
+                    .font(theme::body_style(if compact { 13.0 } else { 14.0 }, 400.0))
+                    .color(p.parchment)
+                    .wrap(),
+            )
+            .child(details(spec)),
+    );
+
+    col()
+        .key("screen")
+        .w_full()
+        .grow(1.0)
+        .gap(theme::SPACE_3)
+        .child(head)
+        .child(state_card)
+        .child(engine_window(compact))
         .child(actions)
 }

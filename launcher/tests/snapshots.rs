@@ -156,4 +156,5 @@ fn snapshots_match_with_pixel_tolerance() {
     check_snapshot("setup-error-390x844.png", "setup", "error", "390x844");
     check_snapshot("logs-640x400.png", "logs", "success", "640x400");
     check_snapshot("versions-640x400.png", "versions", "success", "640x400");
+    check_snapshot("engine-640x400.png", "engine", "success", "640x400");
 }
