@@ -72,10 +72,14 @@ def config_path():
     return project_root() / "config.yaml"
 
 
-def load() -> dict:
-    """Load config.yaml, fill missing keys with defaults."""
-    path = config_path()
+def load(path=None) -> dict:
+    """Load config.yaml (or an explicit path), fill missing keys with defaults."""
+    explicit = path is not None
+    path = Path(path) if explicit else config_path()
     cfg = copy.deepcopy(DEFAULT_CONFIG)
+
+    if explicit and not path.exists():
+        raise FileNotFoundError(f"config not found: {path}")
 
     if path.exists() and yaml:
         try:

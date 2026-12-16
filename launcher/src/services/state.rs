@@ -122,6 +122,74 @@ fn str_list(root: &Json, key: &str) -> Result<Vec<String>, String> {
     }
 }
 
+
+pub const VIDEOS_FIELD: &str = "videos";
+
+fn parse_videos_field(root: &Json) -> Result<BTreeMap<String, String>, String> {
+    match root.get(VIDEOS_FIELD) {
+        None | Some(Json::Null) => Ok(BTreeMap::new()),
+        Some(Json::Obj(fields)) => {
+            let mut out = BTreeMap::new();
+            for (name, item) in fields {
+                match item {
+                    Json::Str(status) => {
+                        out.insert(name.clone(), status.clone());
+                    }
+                    _ => return Err(format!("state: videos.{name} must be a string")),
+                }
+            }
+            Ok(out)
+        }
+        Some(_) => Err("state: field `videos` must be an object or null".to_owned()),
+    }
+}
+
+/// Reads the optional `videos` map (name -> status) from a state document.
+/// A missing or null field counts as empty; existing state files without it stay readable.
+pub fn parse_video_status(text: &str) -> Result<BTreeMap<String, String>, String> {
+    let root = json::parse(text).map_err(|e| format!("state: {e}"))?;
+    root.fields().map_err(|e| format!("state: {e}"))?;
+    parse_videos_field(&root)
+}
+
+pub fn read_video_status(path: &Path) -> Result<BTreeMap<String, String>, String> {
+    match std::fs::read_to_string(path) {
+        Ok(text) => parse_video_status(&text),
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => Ok(BTreeMap::new()),
+        Err(err) => Err(format!("state: cannot read {}: {err}", path.display())),
+    }
+}
+
+/// Updates the optional `videos` field in an existing state file while
+/// preserving all other fields and the schema. Missing video status is empty.
+pub fn write_video_status(path: &Path, videos: &BTreeMap<String, String>) -> Result<(), String> {
+    let root = match std::fs::read_to_string(path) {
+        Ok(text) => json::parse(&text).map_err(|e| format!("state: {e}"))?,
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => {
+            let mut doc = StateDoc::fresh();
+            doc.launcher_version = env!("CARGO_PKG_VERSION").to_owned();
+            doc.hd_version = "none".to_owned();
+            to_json(&doc)
+        }
+        Err(err) => return Err(format!("state: cannot read {}: {err}", path.display())),
+    };
+    let mut fields = match root {
+        Json::Obj(fields) => fields,
+        _ => return Err("state: expected JSON object".to_owned()),
+    };
+    fields.retain(|(key, _)| key != VIDEOS_FIELD);
+    fields.push((
+        VIDEOS_FIELD.to_owned(),
+        Json::Obj(
+            videos
+                .iter()
+                .map(|(name, status)| (name.clone(), Json::Str(status.clone())))
+                .collect(),
+        ),
+    ));
+    write_json_atomic(path, &Json::Obj(fields))
+}
+
 pub fn read_state(path: &Path) -> Result<Option<StateDoc>, String> {
     match std::fs::read_to_string(path) {
         Ok(text) => parse_state(&text).map(Some),
@@ -162,7 +230,11 @@ fn to_json(doc: &StateDoc) -> Json {
 /// Writes to a sibling `.tmp` file, syncs, and renames over the target.
 pub fn write_state_atomic(path: &Path, doc: &StateDoc) -> Result<(), String> {
     validate(doc)?;
-    let json = to_json(doc).to_string();
+    write_json_atomic(path, &to_json(doc))
+}
+
+fn write_json_atomic(path: &Path, value: &Json) -> Result<(), String> {
+    let json = value.to_string();
     if let Some(parent) = path.parent().filter(|p| !p.as_os_str().is_empty()) {
         std::fs::create_dir_all(parent)
             .map_err(|e| format!("state: cannot create {}: {e}", parent.display()))?;
@@ -184,6 +256,127 @@ pub fn write_state_atomic(path: &Path, doc: &StateDoc) -> Result<(), String> {
     }
     std::fs::rename(&tmp, path)
         .map_err(|e| format!("state: cannot rename {} to {}: {e}", tmp.display(), path.display()))?;
+    Ok(())
+}
+
+/// Ergebnis des letzten Full-Upscaler-Laufs; liegt als State-Teil neben `comi-hd-state.json`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct UpscalerResult {
+    pub status: String,
+    pub target: String,
+    pub step: Option<String>,
+    pub steps_done: usize,
+    pub steps_total: usize,
+    pub exit_code: i32,
+}
+
+pub const UPSCALER_STATE_FILE: &str = "comi-hd-upscaler.json";
+
+pub fn upscaler_result_path(state_path: &Path) -> std::path::PathBuf {
+    state_path.with_file_name(UPSCALER_STATE_FILE)
+}
+
+pub fn parse_upscaler_result(text: &str) -> Result<UpscalerResult, String> {
+    let root = json::parse(text).map_err(|e| format!("upscaler-state: {e}"))?;
+    let status = root
+        .str_field("status")
+        .ok_or_else(|| "upscaler-state: missing field `status`".to_owned())?
+        .to_owned();
+    if !matches!(status.as_str(), "ok" | "aborted" | "failed") {
+        return Err(format!(
+            "upscaler-state: unsupported status {status:?}"
+        ));
+    }
+    let target = root
+        .str_field("target")
+        .ok_or_else(|| "upscaler-state: missing field `target`".to_owned())?
+        .to_owned();
+    let step = match root.get("step") {
+        None | Some(Json::Null) => None,
+        Some(Json::Str(value)) => Some(value.clone()),
+        Some(_) => return Err("upscaler-state: field `step` must be a string or null".to_owned()),
+    };
+    let number = |key: &str| -> Result<i64, String> {
+        let value = root
+            .num_field(key)
+            .ok_or_else(|| format!("upscaler-state: missing field `{key}`"))?;
+        if !value.is_finite() || value.fract() != 0.0 {
+            return Err(format!("upscaler-state: field `{key}` must be an integer"));
+        }
+        Ok(value as i64)
+    };
+    let steps_done_raw = number("steps_done")?;
+    let steps_done = (u64::try_from(steps_done_raw)
+        .map_err(|_| "upscaler-state: `steps_done` must be non-negative".to_owned())?)
+        as usize;
+    let steps_total_raw = number("steps_total")?;
+    let steps_total = (u64::try_from(steps_total_raw)
+        .map_err(|_| "upscaler-state: `steps_total` must be non-negative".to_owned())?)
+        as usize;
+    let exit_code = i32::try_from(number("exit_code")?)
+        .map_err(|_| "upscaler-state: `exit_code` out of range".to_owned())?;
+    Ok(UpscalerResult {
+        status,
+        target,
+        step,
+        steps_done,
+        steps_total,
+        exit_code,
+    })
+}
+
+fn upscaler_to_json(result: &UpscalerResult) -> Json {
+    obj(vec![
+        ("status", Json::Str(result.status.clone())),
+        ("target", Json::Str(result.target.clone())),
+        (
+            "step",
+            match &result.step {
+                Some(step) => Json::Str(step.clone()),
+                None => Json::Null,
+            },
+        ),
+        ("steps_done", Json::Num(result.steps_done as f64)),
+        ("steps_total", Json::Num(result.steps_total as f64)),
+        ("exit_code", Json::Num(result.exit_code as f64)),
+    ])
+}
+
+pub fn read_upscaler_result(state_path: &Path) -> Result<Option<UpscalerResult>, String> {
+    let path = upscaler_result_path(state_path);
+    match std::fs::read_to_string(&path) {
+        Ok(text) => parse_upscaler_result(&text).map(Some),
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => Ok(None),
+        Err(err) => Err(format!(
+            "upscaler-state: cannot read {}: {err}",
+            path.display()
+        )),
+    }
+}
+
+pub fn write_upscaler_result(state_path: &Path, result: &UpscalerResult) -> Result<(), String> {
+    let path = upscaler_result_path(state_path);
+    if let Some(parent) = path.parent().filter(|p| !p.as_os_str().is_empty()) {
+        std::fs::create_dir_all(parent)
+            .map_err(|e| format!("upscaler-state: cannot create {}: {e}", parent.display()))?;
+    }
+    let file_name = path
+        .file_name()
+        .and_then(|n| n.to_str())
+        .ok_or_else(|| format!("upscaler-state: bad path {}", path.display()))?;
+    let tmp = path.with_file_name(format!("{file_name}.tmp"));
+    let text = upscaler_to_json(result).to_string();
+    {
+        use std::io::Write;
+        let mut file = std::fs::File::create(&tmp)
+            .map_err(|e| format!("upscaler-state: cannot create {}: {e}", tmp.display()))?;
+        file.write_all(text.as_bytes())
+            .map_err(|e| format!("upscaler-state: cannot write {}: {e}", tmp.display()))?;
+        file.sync_all()
+            .map_err(|e| format!("upscaler-state: cannot sync {}: {e}", tmp.display()))?;
+    }
+    std::fs::rename(&tmp, &path)
+        .map_err(|e| format!("upscaler-state: cannot rename {}: {e}", tmp.display()))?;
     Ok(())
 }
 

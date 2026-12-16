@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# Deprecated: Der Nutzerweg ist der Launcher (`launcher/`).
+# Dieses Skript bleibt als Entwickler-Wrapper erhalten und wird nicht mehr
+# als Nutzerweg gepflegt.
 # Richtet eine lauffaehige Installation ein.
 #
 #   bash scripts/install.sh --ziel ~/COMI-HD --spiel /pfad/zu/den/COMI-Dateien

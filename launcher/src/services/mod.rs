@@ -11,6 +11,8 @@ pub mod lock;
 pub mod manifest;
 pub mod packcheck;
 pub mod patch;
+pub mod pipeline;
 pub mod report;
 pub mod state;
 pub mod updater;
+pub mod videos;

@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Grafische Oberflaeche fuer Installation, Extraktion, Upscaling und Pack-Verwaltung.
 
+Deprecated: Der Nutzerweg ist der Launcher (`launcher/`).
+Dieses Skript bleibt als Entwickler-Wrapper erhalten und wird nicht mehr als
+Nutzerweg gepflegt.
+
 Ersetzt die reine Kommandozeile, ohne die bestehenden Skripte zu ersetzen: jeder Knopf ruft
 genau das auf, was auch von Hand aufgerufen wird, und schreibt die Ausgabe ins Fenster.
 

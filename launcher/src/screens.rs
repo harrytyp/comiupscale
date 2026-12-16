@@ -26,6 +26,7 @@ impl ScreenSpec {
             Stage::Error => self.error,
             Stage::Success => self.success,
             Stage::Disabled => self.disabled,
+            Stage::Aborted => self.error,
         }
     }
 }
@@ -105,7 +106,7 @@ const UPSCALER: ScreenSpec = ScreenSpec {
 const EXTRAS: ScreenSpec = ScreenSpec {
     subtitle: "4K-Videos, Musik-Import und eigene HD-Pakete.",
     primary: "Videos laden",
-    empty: "Keine Extras installiert. 4K-Videos und Musik-Import sind noch offen.",
+    empty: "Keine Extras installiert. 4K-Videos und Musik-Import sind noch offen; ohne Videos läuft COMI in SD-Qualität.",
     running: "Video-Download läuft: Datei 2 von 3, 38 % geladen.",
     error: "Netz nicht erreichbar. Die Video-Liste konnte nicht geladen werden.",
     success: "Extras fertig: 3 Videos in hd/videos, Musik-Import konvertiert 68 Cues.",
@@ -113,9 +114,9 @@ const EXTRAS: ScreenSpec = ScreenSpec {
     steps: ["Video-Liste holen", "4K-Video laden", "Datei prüfen", "Ziel prüfen"],
     logs: [
         "[00:00:01] Video-Liste von archive.org geholt: 3 Einträge",
-        "[00:00:02] Intro: 1,2 GB, 3840x2160",
-        "[00:00:02] Piratey Show: 2,1 GB, 3840x2160",
-        "[00:00:03] Ende: 1,8 GB, 3840x2160",
+        "[00:00:02] OPENING.mp4: 812.967.208 Bytes, 2880x2160",
+        "[00:00:02] FINALE.mp4: 140.899.705 Bytes, 2880x2160",
+        "[00:00:03] BBSAN.mp4: 116.445.809 Bytes, 2880x2160",
         "[00:00:04] Intro gestartet, bereits vorhandene Datei übersprungen",
         "[00:00:30] Piratey Show zu 38 % geladen",
         "[00:00:31] Teildatei .part bleibt bei Abbruch liegen",
@@ -123,7 +124,7 @@ const EXTRAS: ScreenSpec = ScreenSpec {
         "[00:01:03] Ende geladen, Größe geprüft",
         "[00:01:04] Musik-Import: 68 Cues konvertiert",
     ],
-    details: [("Videos", "hd/videos"), ("Musik", "68 Cues")],
+    details: [("Videos", "hd/videos"), ("Auswahl", "optional")],
 };
 
 const SETTINGS: ScreenSpec = ScreenSpec {
@@ -270,6 +271,8 @@ pub fn screen(page: Page, stage: Stage, compact: bool, state: &State) -> El {
         Page::Logs => logs(stage, compact),
         Page::Versions => versions(stage, compact),
         Page::Engine => engine(stage, compact, state),
+        Page::Upscaler => upscaler(stage, compact, state),
+        Page::Extras => extras(stage, compact, state),
         Page::Update => update(stage, compact),
         _ => page_screen(page, stage, compact),
     }
@@ -349,6 +352,11 @@ fn rollback_window(stage: Stage, compact: bool) -> El {
             "Frühere stabile Versionen sind auswählbar. Ein Rollback tauscht nur Launcher und Engine; Nutzerdaten bleiben erhalten.",
             p.parchment_dim,
         )),
+        Stage::Aborted => Some((
+            "rollback-aborted",
+            "Rollback abgebrochen. Die installierte Version bleibt unverändert; Saves und hd/audio bleiben unberührt.",
+            p.brass,
+        )),
     };
     let list = col()
         .key("rollback-scroll")
@@ -410,10 +418,12 @@ fn badge(stage: Stage) -> El {
         Stage::Error => p.parchment,
         Stage::Success => p.tropic_light,
         Stage::Disabled => p.muted,
+        Stage::Aborted => p.brass,
     };
     let fill = match stage {
         Stage::Error => p.rum,
         Stage::Success => p.tropic_dark,
+        Stage::Aborted => p.rum,
         _ => p.ocean,
     };
     el()
@@ -472,6 +482,7 @@ fn percent(stage: Stage) -> f32 {
         Stage::Error => 0.45,
         Stage::Success => 1.0,
         Stage::Disabled => 0.0,
+        Stage::Aborted => 0.45,
     }
 }
 
@@ -489,6 +500,11 @@ fn step_marker(index: usize, stage: Stage) -> &'static str {
             _ => "offen",
         },
         Stage::Success => "fertig",
+        Stage::Aborted => match index {
+            0 => "fertig",
+            1 => "Abgebrochen",
+            _ => "offen",
+        },
     }
 }
 
@@ -625,6 +641,7 @@ fn page_screen(page: Page, stage: Stage, compact: bool) -> El {
     let primary_disabled = matches!(stage, Stage::Running | Stage::Disabled);
     let primary_label = match stage {
         Stage::Error => "Erneut versuchen",
+        Stage::Aborted => "Wiederaufnehmen",
         _ => spec.primary,
     };
     let mut actions = row().key("actions").gap(theme::SPACE_3).flex_wrap();
@@ -1288,6 +1305,766 @@ fn engine_switch_button(label: &str, key: &str, compact: bool) -> El {
     )
     .border(1.5, p.brass_dark)
 }
+fn upscaler_button(
+    label: &str,
+    key: &str,
+    disabled: bool,
+    compact: bool,
+    action: fn(&mut State),
+) -> El {
+    let p = theme::palette();
+    let s = theme::button_style();
+    let mut button = theme::apply_button(
+        el()
+            .key(key)
+            .role("button")
+            .label(label)
+            .focusable(!disabled)
+            .disabled(disabled)
+            .size(if compact { 200.0 } else { 220.0 }, 44.0),
+    )
+    .child(
+        text(label)
+            .font(theme::body_style(if compact { 14.0 } else { 15.0 }, 600.0))
+            .color(if disabled { p.muted } else { s.text }),
+    )
+    .border(1.5, p.brass_dark);
+    if disabled {
+        button = button
+            .fill(p.ocean)
+            .border(1.0, p.ocean_light);
+    } else {
+        button = button.on_press(action);
+    }
+    button
+}
+
+fn upscaler_options(compact: bool, state: &State) -> El {
+    let p = theme::palette();
+    let ui = &state.upscaler;
+    let cfg = &ui.config;
+    let onoff = |flag: bool| if flag { "an" } else { "aus" };
+    let tile = if cfg.tile_size == 0 {
+        "auto".to_owned()
+    } else {
+        cfg.tile_size.to_string()
+    };
+    let backend = if cfg.backend == "local" {
+        "lokal".to_owned()
+    } else {
+        "optional (versteckt)".to_owned()
+    };
+    let config_path = ui
+        .config_path
+        .as_ref()
+        .map(|path| path.display().to_string())
+        .unwrap_or_else(|| "Standardwerte".to_owned());
+    let mut rows = Vec::new();
+    if let Some(err) = &ui.config_error {
+        rows.push(
+            text(err.clone())
+                .key("upscaler-config-error")
+                .font(theme::body_style(11.0, 500.0))
+                .color(p.rum)
+                .wrap(),
+        );
+    }
+    rows.push(
+        text(format!(
+            "Upscale: {} · Engine: {} · Modell: {} · Skalierung: {}x",
+            onoff(cfg.upscale_enabled),
+            cfg.engine,
+            cfg.model,
+            cfg.scale
+        ))
+        .key("upscaler-option-engine")
+        .font(theme::body_style(11.0, 400.0))
+        .color(p.parchment_dim)
+        .wrap(),
+    );
+    rows.push(
+        text(format!("GPU: {} · Tile: {}", cfg.gpu, tile))
+            .key("upscaler-option-gpu")
+            .font(theme::body_style(11.0, 400.0))
+            .color(p.parchment_dim)
+            .wrap(),
+    );
+    rows.push(
+        text(format!(
+            "Backend: {} · Alpha: {} · Edge: {}",
+            backend, cfg.alpha_filter, cfg.alpha_edge
+        ))
+        .key("upscaler-option-backend")
+        .font(theme::body_style(11.0, 400.0))
+        .color(p.parchment_dim)
+        .wrap(),
+    );
+    rows.push(
+        text(format!(
+            "Alpha {} · Keyfill: {} · Key-Abstand: {} · Key transparent: {}",
+            onoff(cfg.alpha_enabled),
+            onoff(cfg.keyfill),
+            cfg.key_distance,
+            onoff(cfg.key_transparent)
+        ))
+        .key("upscaler-option-alpha")
+        .font(theme::body_style(11.0, 400.0))
+        .color(p.parchment_dim)
+        .wrap(),
+    );
+    rows.push(
+        text(format!("Zielordner: {}", ui.run.target))
+            .key("upscaler-option-target")
+            .font(theme::body_style(11.0, 400.0))
+            .color(p.parchment_dim)
+            .wrap(),
+    );
+    rows.push(
+        text(format!("Config: {config_path}"))
+            .key("upscaler-option-config")
+            .font(theme::body_style(11.0, 400.0))
+            .color(p.parchment_dim)
+            .wrap(),
+    );
+    match &ui.preflight {
+        Some(report) => {
+            for check in &report.checks {
+                rows.push(
+                    text(format!(
+                        "Vorflug {}: {} - {}",
+                        check.label,
+                        if check.ok { "ok" } else { "FEHLER" },
+                        check.detail
+                    ))
+                    .key(format!("upscaler-preflight-{}", check.id))
+                    .font(theme::body_style(11.0, 500.0))
+                    .color(if check.ok { p.parchment_dim } else { p.rum })
+                    .wrap(),
+                );
+            }
+        }
+        None => rows.push(
+            text("Vorflug noch nicht geprüft.")
+                .key("upscaler-preflight-none")
+                .font(theme::body_style(11.0, 400.0))
+                .color(p.parchment_dim)
+                .wrap(),
+        ),
+    }
+    let view = col()
+        .key("upscaler-options-scroll")
+        .w_full()
+        .h(if compact { 72.0 } else { 78.0 })
+        .scroll(ScrollSpec::default())
+        .gap(2.0)
+        .children(rows);
+    theme::apply_card(
+        col()
+            .key("upscaler-options-card")
+            .w_full()
+            .gap(theme::SPACE_1)
+            .child(
+                text("Optionen & Vorflug")
+                    .key("upscaler-options-title")
+                    .font(theme::body_style(13.0, 600.0))
+                    .color(p.parchment),
+            )
+            .child(view),
+    )
+}
+
+fn upscaler_progress(compact: bool, state: &State) -> El {
+    let p = theme::palette();
+    let run = &state.upscaler.run;
+    let frac = run.percent.clamp(0.0, 1.0);
+    let label = format!("{} %", (frac * 100.0).round() as i32);
+    let head = row()
+        .key("progress-head")
+        .w_full()
+        .justify_between()
+        .items_center()
+        .child(
+            text("Fortschritt")
+                .key("progress-title")
+                .font(theme::body_style(13.0, 600.0))
+                .color(p.parchment),
+        )
+        .child(
+            text(label)
+                .key("progress-label")
+                .font(theme::body_style(13.0, 600.0))
+                .color(p.brass),
+        );
+    let fill = if frac > 0.0 {
+        theme::apply_progress_fill(el().key("progress-fill").w_frac(frac))
+    } else {
+        el().key("progress-fill")
+            .w(0.0)
+            .h(theme::progress_style().height)
+    };
+    let track = theme::apply_progress_track(el().key("progress-track").w_full()).child(fill);
+    let mut items = Vec::new();
+    for (index, step) in run.steps.iter().enumerate() {
+        let marker = match step.status.as_str() {
+            "ok" => "fertig",
+            "skipped" => "übersprungen",
+            "laeuft" => "läuft",
+            "fehler" => "Fehler",
+            _ => "offen",
+        };
+        let active = run.current == Some(index) || step.status == "laeuft";
+        items.push(
+            text(format!(
+                "{}. {}: {} ({:.0} %)",
+                index + 1,
+                step.name,
+                marker,
+                step.fraction * 100.0
+            ))
+            .key(format!("upscaler-step-{index}"))
+            .font(theme::body_style(11.0, if active { 600.0 } else { 400.0 }))
+            .color(if active { p.brass } else { p.parchment_dim })
+            .wrap(),
+        );
+    }
+    let steps_view = col()
+        .key("upscaler-steps-scroll")
+        .w_full()
+        .h(if compact { 64.0 } else { 68.0 })
+        .scroll(ScrollSpec::default())
+        .gap(2.0)
+        .children(items);
+    col()
+        .key("upscaler-progress")
+        .w_full()
+        .gap(theme::SPACE_1)
+        .child(head)
+        .child(track)
+        .child(steps_view)
+}
+
+fn upscaler_log(compact: bool, state: &State) -> El {
+    let p = theme::palette();
+    let run = &state.upscaler.run;
+    let mut lines = Vec::new();
+    if run.logs.is_empty() {
+        lines.push(
+            text("Noch keine Log-Zeilen.")
+                .key("log-line-empty")
+                .font(theme::body_style(12.0, 400.0))
+                .color(p.parchment_dim),
+        );
+    } else {
+        for (index, line) in run.logs.iter().enumerate() {
+            lines.push(
+                text(line.clone())
+                    .key(format!("log-line-{index}"))
+                    .font(theme::body_style(12.0, 400.0))
+                    .color(p.parchment_dim),
+            );
+        }
+    }
+    let view = col()
+        .key("upscaler-log-scroll")
+        .w_full()
+        .h(if compact { 72.0 } else { 88.0 })
+        .scroll(ScrollSpec::default())
+        .gap(2.0)
+        .children(lines);
+    theme::apply_card(
+        col()
+            .key("upscaler-log-card")
+            .w_full()
+            .gap(theme::SPACE_1)
+            .child(
+                text("Log")
+                    .key("log-title")
+                    .font(theme::body_style(13.0, 600.0))
+                    .color(p.parchment),
+            )
+            .child(view),
+    )
+}
+
+fn upscaler(stage: Stage, compact: bool, state: &State) -> El {
+    use crate::services::pipeline::RunPhase;
+    let p = theme::palette();
+    let spec = &UPSCALER;
+    let ui = &state.upscaler;
+    let run = &ui.run;
+    let message = if stage == Stage::Disabled {
+        spec.disabled.to_owned()
+    } else {
+        match run.phase {
+            RunPhase::Ready => {
+                if let Some(report) = &ui.preflight {
+                    if !report.ok {
+                        report.message()
+                    } else {
+                        spec.empty.to_owned()
+                    }
+                } else {
+                    spec.empty.to_owned()
+                }
+            }
+            RunPhase::Running => match run.active_step() {
+                Some(step) => format!(
+                    "Full-Lauf läuft: Schritt {} von {} ({}), {:.0} % im Schritt.",
+                    step.index + 1,
+                    run.steps.len().max(1),
+                    step.name,
+                    step.fraction * 100.0
+                ),
+                None => spec.running.to_owned(),
+            },
+            RunPhase::Success => format!(
+                "Full-Lauf beendet: {} Schritte, Ziel {} geschrieben.",
+                run.steps.len(),
+                run.target
+            ),
+            RunPhase::Failed => run
+                .error
+                .clone()
+                .unwrap_or_else(|| spec.error.to_owned()),
+            RunPhase::Aborted => {
+                "Full-Lauf abgebrochen. Prozessbaum und Lock sind frei; Wiederaufnehmen setzt am Arbeitsstand an."
+                    .to_owned()
+            }
+        }
+    };
+    let running = run.phase == RunPhase::Running || stage == Stage::Running;
+    let start_disabled = running || stage == Stage::Disabled || ui.handle.is_active();
+    let start_label = match run.phase {
+        RunPhase::Aborted => "Neu starten",
+        RunPhase::Failed => "Erneut versuchen",
+        _ => spec.primary,
+    };
+    let mut actions = row().key("actions").gap(theme::SPACE_3).flex_wrap();
+    actions = actions.child(upscaler_button(
+        start_label,
+        "upscaler-start-button",
+        start_disabled,
+        compact,
+        crate::app::upscaler_start_action,
+    ));
+    if running {
+        actions = actions.child(upscaler_button(
+            "Abbrechen",
+            "upscaler-cancel-button",
+            false,
+            compact,
+            crate::app::upscaler_cancel_action,
+        ));
+    }
+    if matches!(run.phase, RunPhase::Aborted | RunPhase::Failed) {
+        actions = actions.child(upscaler_button(
+            "Wiederaufnehmen",
+            "upscaler-resume-button",
+            false,
+            compact,
+            crate::app::upscaler_resume_action,
+        ));
+    }
+
+    if compact {
+        return col()
+            .key("screen")
+            .w_full()
+            .grow(1.0)
+            .gap(theme::SPACE_2)
+            .child(
+                text(message)
+                    .key("state-message")
+                    .font(theme::body_style(13.0, 400.0))
+                    .color(p.parchment)
+                    .wrap(),
+            )
+            .child(upscaler_options(compact, state))
+            .child(upscaler_progress(compact, state))
+            .child(upscaler_log(compact, state))
+            .child(actions);
+    }
+
+    let head = row()
+        .key("screen-head")
+        .w_full()
+        .gap(theme::SPACE_3)
+        .items_start()
+        .flex_wrap()
+        .child(title_block("Upscaler", spec.subtitle, compact))
+        .child(badge(stage));
+
+    let state_card = theme::apply_card(
+        col()
+            .key("state-card")
+            .w_full()
+            .gap(theme::SPACE_1)
+            .child(
+                text(message)
+                    .key("state-message")
+                    .font(theme::body_style(if compact { 13.0 } else { 14.0 }, 400.0))
+                    .color(p.parchment)
+                    .wrap(),
+            )
+            .child(
+                text(format!("Phase: {} · Ziel: {}", run.phase.id(), run.target))
+                    .key("upscaler-phase")
+                    .font(theme::body_style(12.0, 500.0))
+                    .color(p.parchment_dim)
+                    .wrap(),
+            ),
+    );
+
+    col()
+        .key("screen")
+        .w_full()
+        .grow(1.0)
+        .gap(theme::SPACE_3)
+        .child(head)
+        .child(state_card)
+        .child(upscaler_options(compact, state))
+        .child(upscaler_progress(compact, state))
+        .child(upscaler_log(compact, state))
+        .child(actions)
+}
+
+fn format_video_bytes(bytes: u64) -> String {
+    if bytes >= 1_000_000_000 {
+        format!("{:.2} GB", bytes as f64 / 1_000_000_000.0)
+    } else if bytes >= 1_000_000 {
+        format!("{:.1} MB", bytes as f64 / 1_000_000.0)
+    } else if bytes >= 1_000 {
+        format!("{:.1} KB", bytes as f64 / 1_000.0)
+    } else {
+        format!("{bytes} B")
+    }
+}
+
+fn video_progress_line(progress: &crate::app::VideoProgress) -> String {
+    let pct = if progress.bytes_total == 0 {
+        0.0
+    } else {
+        (progress.bytes_done as f64 / progress.bytes_total as f64 * 100.0).clamp(0.0, 100.0)
+    };
+    format!(
+        "Datei {} von {}: {} · {:.0} % ({} von {} Bytes)",
+        progress.index,
+        progress.total,
+        progress.file,
+        pct,
+        progress.bytes_done,
+        progress.bytes_total
+    )
+}
+
+fn extras_window(compact: bool, state: &State) -> El {
+    let p = theme::palette();
+    let ui = &state.extras;
+    let mut items = Vec::new();
+    for (i, entry) in ui.entries.iter().enumerate() {
+        let name = entry.name.clone();
+        let selected = ui.selected.contains(&entry.name);
+        let dimensions = match (entry.width, entry.height) {
+            (Some(w), Some(h)) => format!(" · {w}x{h}"),
+            _ => String::new(),
+        };
+        let mut item = col()
+            .key(format!("video-item-{i}"))
+            .gap(1.0)
+            .child(
+                text(format!(
+                    "{} · {} Bytes ({}){}",
+                    entry.name,
+                    entry.size,
+                    format_video_bytes(entry.size),
+                    dimensions
+                ))
+                .key(format!("video-row-{i}"))
+                .font(theme::body_style(
+                    12.0,
+                    if selected { 600.0 } else { 400.0 },
+                ))
+                .color(if selected { p.brass } else { p.parchment_dim })
+                .wrap(),
+            )
+            .child(
+                text(if selected { "ausgewählt" } else { "nicht ausgewählt" })
+                    .key(format!("video-selected-{i}"))
+                    .font(theme::body_style(11.0, 400.0))
+                    .color(if selected { p.tropic_light } else { p.muted }),
+            );
+        if let Some(status) = ui.statuses.get(&entry.name) {
+            item = item.child(
+                text(format!("Status: {status}"))
+                    .key(format!("video-status-{i}"))
+                    .font(theme::body_style(11.0, 600.0))
+                    .color(p.tropic_light),
+            );
+        }
+        item = item.on_press(move |s: &mut State| s.extras.toggle_selected(&name));
+        items.push(item);
+    }
+    let any_ready = ui
+        .statuses
+        .values()
+        .any(|status| status == "geladen" || status == "vorhanden");
+    let mut card = col()
+        .key("videos-card")
+        .w_full()
+        .gap(theme::SPACE_2)
+        .child(
+            text(format!("Videos ({})", ui.entries.len()))
+                .key("video-list-title")
+                .font(theme::body_style(13.0, 600.0))
+                .color(p.parchment),
+        );
+    if let Some(progress) = &ui.progress {
+        card = card.child(
+            text(video_progress_line(progress))
+                .key("video-progress")
+                .font(theme::body_style(11.0, 500.0))
+                .color(p.brass)
+                .wrap(),
+        );
+    }
+    if let Some(err) = &ui.list_error {
+        card = card.child(
+            text(err.clone())
+                .key("videos-list-error")
+                .font(theme::body_style(11.0, 400.0))
+                .color(p.rum)
+                .wrap(),
+        );
+    }
+    let view = col()
+        .key("video-scroll")
+        .w_full()
+        .h(if compact { 110.0 } else { 150.0 })
+        .scroll(ScrollSpec::default())
+        .gap(3.0)
+        .children(items);
+    card = card.child(view);
+    if ui.entries.is_empty() || !any_ready {
+        card = card.child(
+            text("Hinweis: Ohne 4K-Videos läuft COMI in SD-Qualität.")
+                .key("videos-sd-hint")
+                .font(theme::body_style(11.0, 400.0))
+                .color(p.parchment_dim)
+                .wrap(),
+        );
+    }
+    theme::apply_card(card)
+}
+
+fn extras_feedback(ui: &crate::app::ExtrasUi) -> Option<El> {
+    let p = theme::palette();
+    if let Some(report) = &ui.report {
+        let downloaded = if report.downloaded.is_empty() {
+            "keine".to_owned()
+        } else {
+            report.downloaded.join(", ")
+        };
+        let skipped = if report.skipped.is_empty() {
+            "keine".to_owned()
+        } else {
+            report.skipped.join(", ")
+        };
+        return Some(theme::apply_card(
+            col()
+                .key("videos-report-card")
+                .w_full()
+                .gap(theme::SPACE_1)
+                .child(
+                    text(report.summary())
+                        .key("videos-report")
+                        .font(theme::body_style(12.0, 600.0))
+                        .color(p.tropic_light)
+                        .wrap(),
+                )
+                .child(
+                    text(format!("geladen: {downloaded}"))
+                        .key("videos-report-downloaded")
+                        .font(theme::body_style(11.0, 400.0))
+                        .color(p.parchment_dim)
+                        .wrap(),
+                )
+                .child(
+                    text(format!("übersprungen: {skipped}"))
+                        .key("videos-report-skipped")
+                        .font(theme::body_style(11.0, 400.0))
+                        .color(p.parchment_dim)
+                        .wrap(),
+                ),
+        ));
+    }
+    ui.error.as_ref().map(|err| {
+        theme::apply_card(
+            col()
+                .key("videos-error-card")
+                .w_full()
+                .gap(theme::SPACE_1)
+                .child(
+                    text(err.clone())
+                        .key("videos-error")
+                        .font(theme::body_style(12.0, 500.0))
+                        .color(p.rum)
+                        .wrap(),
+                ),
+        )
+    })
+}
+
+fn extras_action_button(
+    label: &str,
+    key: &str,
+    disabled: bool,
+    compact: bool,
+    handler: fn(&mut State),
+) -> El {
+    let p = theme::palette();
+    let s = theme::button_style();
+    let label_text = text(label.to_owned())
+        .font(theme::body_style(if compact { 14.0 } else { 15.0 }, 600.0))
+        .color(if disabled { p.muted } else { s.text });
+    let mut button = theme::apply_button(
+        el()
+            .key(key)
+            .role("button")
+            .label(label)
+            .focusable(!disabled)
+            .disabled(disabled)
+            .size(if compact { 200.0 } else { 220.0 }, 44.0),
+    )
+    .child(label_text);
+    if !disabled {
+        button = button.on_press(handler);
+    } else {
+        button = button.fill(p.ocean).border(1.0, p.ocean_light);
+    }
+    button
+}
+
+fn extras(stage: Stage, compact: bool, state: &State) -> El {
+    let p = theme::palette();
+    let spec = &EXTRAS;
+    let ui = &state.extras;
+    let message = if let Some(err) = ui.error.as_deref() {
+        err.to_owned()
+    } else if let Some(report) = &ui.report {
+        report.summary()
+    } else if let Some(progress) = &ui.progress {
+        if stage == Stage::Running {
+            video_progress_line(progress)
+        } else {
+            spec.message(stage).to_owned()
+        }
+    } else if stage == Stage::Success && !ui.entries.is_empty() {
+        format!(
+            "Video-Liste geladen: {} Einträge. Ziel hd/videos, Auswahl optional; vorhandene Dateien werden übersprungen.",
+            ui.entries.len()
+        )
+    } else {
+        spec.message(stage).to_owned()
+    };
+    let busy = matches!(stage, Stage::Running | Stage::Disabled);
+    let actions = row()
+        .key("actions")
+        .gap(theme::SPACE_3)
+        .flex_wrap()
+        .child(extras_action_button(
+            "Videos laden",
+            "extras-download-button",
+            busy,
+            compact,
+            crate::app::extras_download_action,
+        ))
+        .child(extras_action_button(
+            "Video-Liste holen",
+            "extras-refresh-button",
+            busy,
+            compact,
+            crate::app::extras_refresh_action,
+        ));
+    let feedback = extras_feedback(ui);
+
+    if compact {
+        let mut screen = col()
+            .key("screen")
+            .w_full()
+            .grow(1.0)
+            .gap(theme::SPACE_2)
+            .child(
+                text(message)
+                    .key("state-message")
+                    .font(theme::body_style(13.0, 400.0))
+                    .color(p.parchment)
+                    .wrap(),
+            )
+            .child(extras_window(compact, state));
+        if let Some(extra) = feedback {
+            screen = screen.child(extra);
+        }
+        return screen.child(actions);
+    }
+
+    let head = row()
+        .key("screen-head")
+        .w_full()
+        .gap(theme::SPACE_3)
+        .items_start()
+        .flex_wrap()
+        .child(title_block("Extras", spec.subtitle, compact))
+        .child(badge(stage));
+
+    let state_card = theme::apply_card(
+        col()
+            .key("state-card")
+            .w_full()
+            .gap(theme::SPACE_2)
+            .child(
+                text(message)
+                    .key("state-message")
+                    .font(theme::body_style(if compact { 13.0 } else { 14.0 }, 400.0))
+                    .color(p.parchment)
+                    .wrap(),
+            )
+            .child(
+                text(format!(
+                    "Videos: {} Einträge, Ziel hd/videos",
+                    ui.entries.len()
+                ))
+                .key("extras-detail-videos")
+                .font(theme::body_style(13.0, 400.0))
+                .color(p.parchment_dim)
+                .wrap(),
+            )
+            .child(
+                text(if ui.selected.is_empty() {
+                    "Auswahl: keine (alle Videos)".to_owned()
+                } else {
+                    format!("Auswahl: {} von {} Videos", ui.selected.len(), ui.entries.len())
+                })
+                .key("extras-detail-selection")
+                .font(theme::body_style(13.0, 400.0))
+                .color(p.parchment_dim)
+                .wrap(),
+            ),
+    );
+
+    let mut screen = col()
+        .key("screen")
+        .w_full()
+        .grow(1.0)
+        .gap(theme::SPACE_3)
+        .child(head)
+        .child(state_card)
+        .child(extras_window(compact, state));
+    if let Some(extra) = feedback {
+        screen = screen.child(extra);
+    }
+    screen.child(actions)
+}
+
 fn update(stage: Stage, compact: bool) -> El {
     let p = theme::palette();
     let spec = &UPDATE;
@@ -1295,10 +2072,11 @@ fn update(stage: Stage, compact: bool) -> El {
     let primary_disabled = matches!(stage, Stage::Running | Stage::Disabled);
     let primary_label = match stage {
         Stage::Error => "Erneut versuchen",
+        Stage::Aborted => "Wiederaufnehmen",
         _ => spec.primary,
     };
     let rollback_disabled = matches!(stage, Stage::Running | Stage::Disabled);
-    let rollback_label = if stage == Stage::Error {
+    let rollback_label = if matches!(stage, Stage::Error | Stage::Aborted) {
         "Rollback erneut versuchen"
     } else {
         "Rollback starten"

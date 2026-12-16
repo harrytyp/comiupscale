@@ -153,7 +153,7 @@ where
 }
 
 fn usage() -> &'static str {
-    "Usage:\n  comi-hd-launcher\n  comi-hd-launcher --selftest\n  comi-hd-launcher --headless --page <home|setup|packs|upscaler|extras|settings|update|logs|versions|engine> [--state <empty|running|error|success|disabled>] [--size WxH] --out <png>\n  comi-hd-launcher --dump-tree [--page <id>] [--state <id>] [--size WxH] [--out <file>]"
+    "Usage:\n  comi-hd-launcher\n  comi-hd-launcher --selftest\n  comi-hd-launcher --headless --page <home|setup|packs|upscaler|extras|settings|update|logs|versions|engine> [--state <empty|running|error|success|disabled|aborted>] [--size WxH] --out <png>\n  comi-hd-launcher --dump-tree [--page <id>] [--state <id>] [--size WxH] [--out <file>]"
 }
 
 fn selftest() -> Result<(), String> {
@@ -499,6 +499,10 @@ mod tests {
                 || e.path.contains("version-scroll")
                 || e.path.contains("engine-scroll")
                 || e.path.contains("rollback-scroll")
+                || e.path.contains("video-scroll")
+                || e.path.contains("upscaler-options-scroll")
+                || e.path.contains("upscaler-steps-scroll")
+                || e.path.contains("upscaler-log-scroll")
             {
                 continue;
             }
