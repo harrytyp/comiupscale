@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Deprecated: Der Nutzerweg ist der Launcher (`launcher/`).
+# Dieses Skript bleibt als Entwickler-Wrapper erhalten und wird nicht mehr
+# als Nutzerweg gepflegt.
+
 # ============================================================
 # COMI-HD — Quick Setup Script
 # ============================================================

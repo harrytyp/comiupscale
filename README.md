@@ -64,14 +64,19 @@ Copy these files into a `game/` folder:
 
 ### 2. Install the HD Textures
 
+The user path is the Launcher in [`launcher/`](launcher/).
+
+The following scripts remain developer wrappers (not the user path):
+
 One command downloads, verifies and unpacks everything that is missing:
 
 ```bash
 bash scripts/install.sh --holen --ziel ~/COMI-HD
 ```
 
-The wizard does the same thing: `python setup.py`, choose **express**, and it calls that installer,
-so a single click is enough. `--trocken` shows the plan without downloading anything.
+The wizard via `python setup.py` (developer wrapper) does the same thing: choose **express**,
+and it calls that installer, so a single click is enough. `--trocken` shows the plan without
+downloading anything.
 
 Small fixes ship as change packages (`scripts/patches_manifest.txt`): only the files that actually
 changed, usually a few kilobytes. The installer applies them over an existing `hd/` and remembers
@@ -421,7 +426,8 @@ comiupscale/
 | [`docs/HD_MANIFEST_SPEC.md`](docs/HD_MANIFEST_SPEC.md) | HD manifest format for custom asset mapping |
 | [`docs/TEXTURE_MASK_PIPELINE.md`](docs/TEXTURE_MASK_PIPELINE.md) | Texture pipeline and the object mask: where the mask lives, the rule that separates mask from artwork, the fix step and its verification |
 | [`docs/RELEASE-PROCESS.md`](docs/RELEASE-PROCESS.md) | How texture updates ship: change packages, checksums, verification, and why full packs are not rebuilt for a few files |
-| [`setup.sh`](setup.sh) | Quick setup script (downloads binary + assets) |
+| [`launcher/`](launcher/) | User path: Launcher |
+| [`setup.sh`](setup.sh) | Developer wrapper: quick setup script (downloads binary + assets); not the user path |
 
 ---
 
