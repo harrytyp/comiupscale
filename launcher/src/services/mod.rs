@@ -3,6 +3,7 @@ pub mod catalog;
 pub mod components;
 pub mod download;
 pub mod engine;
+pub mod engine_versions;
 pub mod game;
 pub mod install;
 pub mod json;

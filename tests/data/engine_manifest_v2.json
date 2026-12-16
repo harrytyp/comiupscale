@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "version": "v0.0.2",
+  "platform": "linux",
+  "files": [
+    {
+      "path": "comi-hd",
+      "url": "__BASE__/files/v2/comi-hd",
+      "size": 18,
+      "sha256": "f869b95d628b5e57713dac4f8ad6155d2d883e896490be832777d0bc8d55b83a"
+    },
+    {
+      "path": "SDL2.dll",
+      "url": "__BASE__/files/v2/SDL2.dll",
+      "size": 19,
+      "sha256": "2b15f2ce34fd7227d692fc3c422880abbf5ff45115f4ce9706efcf33300f1c49"
+    },
+    {
+      "path": "start.sh",
+      "url": "__BASE__/files/v2/start.sh",
+      "size": 30,
+      "sha256": "c2177465a45b2b59f05fcedc7608c2690877e06f27b1dc58fc260372a512d45e"
+    }
+  ]
+}

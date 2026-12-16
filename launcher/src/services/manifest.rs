@@ -61,7 +61,7 @@ fn field_str<'a>(value: &'a Json, key: &str, ctx: &str) -> Result<&'a str, Strin
         .ok_or_else(|| format!("{ctx}: missing field `{key}`"))
 }
 
-fn parse_asset(value: &Json, ctx: &str) -> Result<Asset, String> {
+pub(crate) fn parse_asset(value: &Json, ctx: &str) -> Result<Asset, String> {
     value
         .fields()
         .map_err(|e| format!("{ctx}: asset: {e}"))?;

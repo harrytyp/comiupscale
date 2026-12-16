@@ -17,10 +17,11 @@ pub enum Page {
     Update,
     Logs,
     Versions,
+    Engine,
 }
 
 impl Page {
-    pub const ALL: [Page; 9] = [
+    pub const ALL: [Page; 10] = [
         Page::Home,
         Page::Setup,
         Page::Packs,
@@ -30,6 +31,7 @@ impl Page {
         Page::Update,
         Page::Logs,
         Page::Versions,
+        Page::Engine,
     ];
 
     pub fn parse(value: &str) -> Result<Self, String> {
@@ -43,8 +45,9 @@ impl Page {
             "update" => Ok(Self::Update),
             "logs" => Ok(Self::Logs),
             "versions" => Ok(Self::Versions),
+            "engine" => Ok(Self::Engine),
             other => Err(format!(
-                "unknown page {other:?}; supported pages: home, setup, packs, upscaler, extras, settings, update, logs, versions"
+                "unknown page {other:?}; supported pages: home, setup, packs, upscaler, extras, settings, update, logs, versions, engine"
             )),
         }
     }
@@ -60,6 +63,7 @@ impl Page {
             Self::Update => "update",
             Self::Logs => "logs",
             Self::Versions => "versions",
+            Self::Engine => "engine",
         }
     }
 
@@ -74,6 +78,7 @@ impl Page {
             Self::Update => "Update",
             Self::Logs => "Logs",
             Self::Versions => "Versionen",
+            Self::Engine => "Engine",
         }
     }
 
@@ -88,6 +93,7 @@ impl Page {
             Self::Update => "nav-update",
             Self::Logs => "nav-logs",
             Self::Versions => "nav-versions",
+            Self::Engine => "nav-engine",
         }
     }
 }
@@ -324,12 +330,13 @@ fn back_button(compact: bool) -> El {
 
 fn nav_row(current: Page, compact: bool) -> El {
     let tab = theme::tab_style();
-    let extra_nav = matches!(current, Page::Logs | Page::Versions);
+    let hidden_nav = |page: Page| matches!(page, Page::Logs | Page::Versions | Page::Engine);
+    let extra_nav = hidden_nav(current);
     let nav_px = if extra_nav { 8.0 } else { tab.padding_x };
     let nav_gap = if extra_nav { 4.0 } else { theme::SPACE_2 };
     let mut items = Vec::new();
     for page in Page::ALL {
-        if matches!(page, Page::Logs | Page::Versions) && page != current {
+        if hidden_nav(page) && page != current {
             continue;
         }
         let active = page == current;

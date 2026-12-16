@@ -171,3 +171,58 @@ fn versions_page_headless_png_and_tree_nodes() {
     assert_eq!(&bytes[..8], b"\x89PNG\r\n\x1a\n", "not a PNG signature");
     let _ = fs::remove_file(PathBuf::from(&out));
 }
+
+
+#[test]
+fn engine_page_headless_png_and_tree_nodes() {
+    let tree = Command::new(binary())
+        .args(["--dump-tree", "--page", "engine", "--state", "success"])
+        .output()
+        .expect("run engine dump-tree");
+    assert!(
+        tree.status.success(),
+        "engine dump-tree failed: {}",
+        String::from_utf8_lossy(&tree.stderr)
+    );
+    let tree_stdout = String::from_utf8_lossy(&tree.stdout);
+    for key in [
+        "nav-engine",
+        "engine-switch-button",
+        "state-message",
+        "engine-list-title",
+        "engine-scroll",
+        "engine-row-0",
+        "engine-installed",
+        "engine-selected",
+        "engine-unavailable",
+    ] {
+        assert!(tree_stdout.contains(key), "engine tree missing {key}: {tree_stdout}");
+    }
+
+    let out = std::env::temp_dir().join(format!(
+        "comi-hd-launcher-engine-smoke-{}.png",
+        std::process::id()
+    ));
+    let _ = fs::remove_file(&out);
+    let headless = Command::new(binary())
+        .args([
+            "--headless",
+            "--page",
+            "engine",
+            "--state",
+            "success",
+            "--out",
+        ])
+        .arg(&out)
+        .output()
+        .expect("run engine --headless");
+    assert!(
+        headless.status.success(),
+        "engine headless failed: {}",
+        String::from_utf8_lossy(&headless.stderr)
+    );
+    let bytes = fs::read(&out).expect("engine PNG exists");
+    assert!(bytes.len() > 8, "engine PNG too small: {} bytes", bytes.len());
+    assert_eq!(&bytes[..8], b"\x89PNG\r\n\x1a\n", "not a PNG signature");
+    let _ = fs::remove_file(PathBuf::from(&out));
+}
