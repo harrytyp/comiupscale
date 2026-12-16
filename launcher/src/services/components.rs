@@ -1,10 +1,12 @@
 //! On-Demand-Komponenten: Bedarf je Funktion, versionierter Cache, SHA-256-Pruefung,
 //! Reparatur, Belegungsanzeige. Keine Komponente liegt im Launcher-Binary oder Release.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
+use std::fs;
 use std::path::{Path, PathBuf};
 
 use super::download::sha256_file;
+use super::json::{self, Json};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Component {
@@ -97,6 +99,188 @@ pub struct ComponentSpec {
     pub url: String,
     pub size: u64,
     pub sha256: String,
+    /// Stable manifest id; empty falls back to `component.id()`.
+    pub entry_id: String,
+    /// Cache subfolder (and install target); empty falls back to `component.id()`.
+    pub target_dir: String,
+}
+
+impl ComponentSpec {
+    pub fn key(&self) -> String {
+        if self.entry_id.is_empty() {
+            self.component.id().to_owned()
+        } else {
+            self.entry_id.clone()
+        }
+    }
+
+    fn cache_namespace(&self) -> &str {
+        if self.target_dir.is_empty() {
+            self.component.id()
+        } else {
+            &self.target_dir
+        }
+    }
+}
+
+pub const PIPELINE_COMPONENTS_SCHEMA: u32 = 1;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum EntryStatus {
+    Complete,
+    Incomplete,
+}
+
+impl EntryStatus {
+    pub fn id(self) -> &'static str {
+        match self {
+            EntryStatus::Complete => "vollstaendig",
+            EntryStatus::Incomplete => "unvollstaendig",
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct PipelineEntry {
+    pub id: String,
+    pub component: Component,
+    pub version: Option<String>,
+    pub urls: BTreeMap<String, Option<String>>,
+    pub bytes: Option<u64>,
+    pub sha256: Option<String>,
+    pub license: Option<String>,
+    pub license_required: bool,
+    pub target_dir: String,
+    pub file_name: Option<String>,
+    pub optional: bool,
+    pub status: EntryStatus,
+    pub missing_fields: Vec<String>,
+}
+
+impl PipelineEntry {
+    pub fn is_incomplete(&self) -> bool {
+        self.status == EntryStatus::Incomplete
+    }
+
+    pub fn missing_fields(&self) -> &[String] {
+        &self.missing_fields
+    }
+
+    pub fn url_for(&self, platform: &str) -> Option<&str> {
+        self.urls
+            .get(platform)
+            .and_then(|value| value.as_deref())
+    }
+
+    pub fn to_spec(&self, platform: &str) -> Result<ComponentSpec, String> {
+        if self.status != EntryStatus::Complete {
+            let missing = if self.missing_fields.is_empty() {
+                "status".to_owned()
+            } else {
+                self.missing_fields.join(", ")
+            };
+            return Err(format!(
+                "component {} is unvollstaendig (missing: {missing}); refusing to install",
+                self.id
+            ));
+        }
+        if !self.missing_fields.is_empty() {
+            return Err(format!(
+                "component {} is unvollstaendig (missing: {}); refusing to install",
+                self.id,
+                self.missing_fields.join(", ")
+            ));
+        }
+        let version = self
+            .version
+            .clone()
+            .filter(|v| !v.trim().is_empty())
+            .ok_or_else(|| format!("component {}: missing version", self.id))?;
+        let url = self
+            .url_for(platform)
+            .filter(|url| !url.trim().is_empty())
+            .ok_or_else(|| format!("component {}: no url for platform {platform}", self.id))?
+            .to_owned();
+        if !(url.starts_with("https://") || url.starts_with("http://")) {
+            return Err(format!(
+                "component {}: url must be http(s): {url:?}",
+                self.id
+            ));
+        }
+        let size = self
+            .bytes
+            .filter(|size| *size > 0)
+            .ok_or_else(|| format!("component {}: missing bytes", self.id))?;
+        let sha256 = self
+            .sha256
+            .clone()
+            .filter(|sha| is_sha256(sha))
+            .ok_or_else(|| format!("component {}: missing or invalid sha256", self.id))?;
+        if self.license_required && self.license.as_deref().unwrap_or("").trim().is_empty() {
+            return Err(format!(
+                "component {}: license is required but missing",
+                self.id
+            ));
+        }
+        let file_name = match &self.file_name {
+            Some(name) if !name.trim().is_empty() => name.clone(),
+            _ => file_name_from_url(&url),
+        };
+        Ok(ComponentSpec {
+            component: self.component,
+            version,
+            file_name,
+            url,
+            size,
+            sha256,
+            entry_id: self.id.clone(),
+            target_dir: self.target_dir.clone(),
+        })
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct PipelineManifest {
+    pub schema: u32,
+    pub entries: Vec<PipelineEntry>,
+}
+
+impl PipelineManifest {
+    pub fn entry(&self, id: &str) -> Option<&PipelineEntry> {
+        self.entries.iter().find(|entry| entry.id == id)
+    }
+
+    pub fn complete_specs(&self, platform: &str) -> Result<Vec<ComponentSpec>, String> {
+        let mut specs = Vec::new();
+        for entry in &self.entries {
+            if entry.status == EntryStatus::Complete {
+                specs.push(entry.to_spec(platform)?);
+            }
+        }
+        Ok(specs)
+    }
+
+    pub fn status_report(&self, cache_dir: &Path, platform: &str) -> BTreeMap<String, String> {
+        let mut report = BTreeMap::new();
+        for entry in &self.entries {
+            let text = if entry.status != EntryStatus::Complete {
+                entry.status.id().to_owned()
+            } else {
+                match entry.to_spec(platform) {
+                    Ok(spec) => {
+                        let st = status(cache_dir, &spec);
+                        match &st {
+                            Status::Corrupt(reason) => format!("corrupt ({reason})"),
+                            _ => st.id().to_owned(),
+                        }
+                    }
+                    Err(err) => format!("unvollstaendig: {err}"),
+                }
+            };
+            report.insert(entry.id.clone(), text);
+        }
+        report
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -135,10 +319,10 @@ pub fn default_cache_dir() -> Option<PathBuf> {
     }
 }
 
-/// Versioned cache path: `<cache>/<component>/<version>/<file>`.
+/// Versioned cache path: `<cache>/<target_dir | component>/<version>/<file>`.
 pub fn component_path(cache_dir: &Path, spec: &ComponentSpec) -> PathBuf {
     cache_dir
-        .join(spec.component.id())
+        .join(spec.cache_namespace())
         .join(&spec.version)
         .join(&spec.file_name)
 }
@@ -147,7 +331,7 @@ pub fn status(cache_dir: &Path, spec: &ComponentSpec) -> Status {
     let path = component_path(cache_dir, spec);
     let Ok(meta) = std::fs::metadata(&path) else {
         // another version present?
-        let base = cache_dir.join(spec.component.id());
+        let base = cache_dir.join(spec.cache_namespace());
         if let Ok(entries) = std::fs::read_dir(&base) {
             for entry in entries.flatten() {
                 if entry.path().is_dir() && entry.file_name() != spec.version.as_str() {
@@ -188,11 +372,11 @@ pub struct EnsureOutcome {
     pub bytes_on_disk: u64,
 }
 
-fn spec_for<'a>(specs: &'a [ComponentSpec], component: Component) -> Result<&'a ComponentSpec, String> {
+fn specs_for<'a>(specs: &'a [ComponentSpec], component: Component) -> Vec<&'a ComponentSpec> {
     specs
         .iter()
-        .find(|s| s.component == component)
-        .ok_or_else(|| format!("no spec for component {}", component.id()))
+        .filter(|s| s.component == component)
+        .collect()
 }
 
 /// Makes sure every component the feature needs is present and intact.
@@ -210,57 +394,61 @@ pub fn ensure_feature(
     let mut downloaded = Vec::new();
     let mut skipped = Vec::new();
     for component in needed {
-        let spec = spec_for(specs, component)?;
-        let status = status(cache_dir, spec);
-        match status {
-            Status::Present => {
-                skipped.push(component);
-                continue;
+        let matching = specs_for(specs, component);
+        if matching.is_empty() {
+            return Err(format!("no spec for component {}", component.id()));
+        }
+        for spec in matching {
+            let status = status(cache_dir, spec);
+            match status {
+                Status::Present => {
+                    skipped.push(component);
+                    continue;
+                }
+                Status::Missing | Status::Corrupt(_) | Status::Outdated { .. } => {}
             }
-            Status::Missing | Status::Corrupt(_) | Status::Outdated { .. } => {}
-        }
-        let target = component_path(cache_dir, spec);
-        if let Some(parent) = target.parent() {
-            std::fs::create_dir_all(parent)
-                .map_err(|e| format!("cannot create {}: {e}", parent.display()))?;
-        }
-        let tmp = target.with_file_name(format!("{}.download", spec.file_name));
-        let _ = std::fs::remove_file(&tmp);
-        fetch(spec, &tmp).map_err(|err| {
-            format!(
-                "component {} for feature {}: {err}",
-                component.id(),
-                feature.id()
-            )
-        })?;
-        let meta = std::fs::metadata(&tmp).map_err(|e| {
-            format!("component {}: download missing: {e}", component.id())
-        })?;
-        if meta.len() != spec.size {
+            let label = spec.key();
+            let target = component_path(cache_dir, spec);
+            if let Some(parent) = target.parent() {
+                std::fs::create_dir_all(parent)
+                    .map_err(|e| format!("cannot create {}: {e}", parent.display()))?;
+            }
+            let tmp = target.with_file_name(format!("{}.download", spec.file_name));
             let _ = std::fs::remove_file(&tmp);
-            return Err(format!(
-                "component {}: size {} instead of {}",
-                component.id(),
-                meta.len(),
-                spec.size
-            ));
+            fetch(spec, &tmp).map_err(|err| {
+                format!(
+                    "component {label} ({}) for feature {}: {err}",
+                    component.id(),
+                    feature.id()
+                )
+            })?;
+            let meta = std::fs::metadata(&tmp).map_err(|e| {
+                format!("component {label}: download missing: {e}")
+            })?;
+            if meta.len() != spec.size {
+                let _ = std::fs::remove_file(&tmp);
+                return Err(format!(
+                    "component {label}: size {} instead of {}",
+                    meta.len(),
+                    spec.size
+                ));
+            }
+            let actual = sha256_file(&tmp).map_err(|e| {
+                let _ = std::fs::remove_file(&tmp);
+                format!("component {label}: {e}")
+            })?;
+            if actual != spec.sha256 {
+                let _ = std::fs::remove_file(&tmp);
+                return Err(format!(
+                    "component {label}: sha256 {actual} instead of {}",
+                    spec.sha256
+                ));
+            }
+            std::fs::rename(&tmp, &target).map_err(|e| {
+                format!("component {label}: cannot move into cache: {e}")
+            })?;
+            downloaded.push(component);
         }
-        let actual = sha256_file(&tmp).map_err(|e| {
-            let _ = std::fs::remove_file(&tmp);
-            format!("component {}: {e}", component.id())
-        })?;
-        if actual != spec.sha256 {
-            let _ = std::fs::remove_file(&tmp);
-            return Err(format!(
-                "component {}: sha256 {actual} instead of {}",
-                component.id(),
-                spec.sha256
-            ));
-        }
-        std::fs::rename(&tmp, &target).map_err(|e| {
-            format!("component {}: cannot move into cache: {e}", component.id())
-        })?;
-        downloaded.push(component);
     }
     Ok(EnsureOutcome {
         downloaded,
@@ -278,9 +466,287 @@ pub fn status_report(cache_dir: &Path, specs: &[ComponentSpec]) -> BTreeMap<Stri
                 Status::Corrupt(reason) => format!("corrupt ({reason})"),
                 _ => st.id().to_owned(),
             };
-            (spec.component.id().to_owned(), text)
+            (spec.key(), text)
         })
         .collect()
+}
+
+fn is_sha256(value: &str) -> bool {
+    value.len() == 64 && value.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+}
+
+fn file_name_from_url(url: &str) -> String {
+    let without_query = url.split(['?', '#']).next().unwrap_or(url);
+    without_query
+        .rsplit('/')
+        .next()
+        .filter(|name| !name.trim().is_empty())
+        .unwrap_or("download")
+        .to_owned()
+}
+
+fn valid_target_dir(value: &str) -> bool {
+    if value.trim().is_empty() || value.starts_with('/') || value.contains('\\') {
+        return false;
+    }
+    value.split('/').all(|part| {
+        !part.is_empty()
+            && part != "."
+            && part != ".."
+            && part
+                .chars()
+                .all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.'))
+    })
+}
+
+fn required_string(value: &Json, key: &str, ctx: &str) -> Result<String, String> {
+    match value.get(key) {
+        Some(Json::Str(text)) if !text.trim().is_empty() => Ok(text.clone()),
+        Some(Json::Str(_)) => Err(format!("{ctx}: field `{key}` must not be empty")),
+        Some(_) => Err(format!("{ctx}: field `{key}` must be a string")),
+        None => Err(format!("{ctx}: missing field `{key}`")),
+    }
+}
+
+fn optional_string(value: &Json, key: &str, ctx: &str) -> Result<Option<String>, String> {
+    match value.get(key) {
+        None | Some(Json::Null) => Ok(None),
+        Some(Json::Str(text)) if text.trim().is_empty() => Ok(None),
+        Some(Json::Str(text)) => Ok(Some(text.clone())),
+        Some(_) => Err(format!("{ctx}: field `{key}` must be a string or null")),
+    }
+}
+
+fn optional_u64(value: &Json, key: &str, ctx: &str) -> Result<Option<u64>, String> {
+    match value.get(key) {
+        None | Some(Json::Null) => Ok(None),
+        Some(Json::Num(number)) => {
+            if !number.is_finite() || *number < 1.0 || number.fract() != 0.0 {
+                return Err(format!("{ctx}: field `{key}` must be a positive integer"));
+            }
+            Ok(Some(*number as u64))
+        }
+        Some(_) => Err(format!("{ctx}: field `{key}` must be an integer or null")),
+    }
+}
+
+fn optional_bool(value: &Json, key: &str, default: bool, ctx: &str) -> Result<bool, String> {
+    match value.get(key) {
+        None | Some(Json::Null) => Ok(default),
+        Some(Json::Bool(flag)) => Ok(*flag),
+        Some(_) => Err(format!("{ctx}: field `{key}` must be a boolean")),
+    }
+}
+
+fn parse_urls(value: &Json, ctx: &str) -> Result<BTreeMap<String, Option<String>>, String> {
+    let raw = value
+        .get("url")
+        .ok_or_else(|| format!("{ctx}: missing field `url`"))?;
+    let mut urls = BTreeMap::new();
+    match raw {
+        Json::Null => {}
+        Json::Obj(fields) => {
+            for (platform, entry) in fields {
+                if platform.trim().is_empty() {
+                    return Err(format!("{ctx}: url platform name must not be empty"));
+                }
+                match entry {
+                    Json::Null => {
+                        urls.insert(platform.clone(), None);
+                    }
+                    Json::Str(url) if !url.trim().is_empty() => {
+                        if !(url.starts_with("https://") || url.starts_with("http://")) {
+                            return Err(format!(
+                                "{ctx}: url for platform {platform} must be http(s): {url:?}"
+                            ));
+                        }
+                        urls.insert(platform.clone(), Some(url.clone()));
+                    }
+                    Json::Str(_) => {
+                        return Err(format!(
+                            "{ctx}: url for platform {platform} must not be empty"
+                        ));
+                    }
+                    _ => {
+                        return Err(format!(
+                            "{ctx}: url for platform {platform} must be a string or null"
+                        ));
+                    }
+                }
+            }
+        }
+        _ => return Err(format!("{ctx}: field `url` must be an object or null")),
+    }
+    Ok(urls)
+}
+
+fn parse_component_name(value: &str, ctx: &str) -> Result<Component, String> {
+    match value {
+        "pipeline" | "full-pipeline" => Ok(Component::Pipeline),
+        "alpha-bleed" => Ok(Component::AlphaBleed),
+        "ffmpeg" => Ok(Component::Ffmpeg),
+        "engine" => Ok(Component::Engine),
+        "hd-express" => Ok(Component::HdExpress),
+        "videos" => Ok(Component::Videos),
+        other => Err(format!("{ctx}: unknown component {other:?}")),
+    }
+}
+
+pub fn parse_pipeline_components(text: &str) -> Result<PipelineManifest, String> {
+    let file = "pipeline_components.json";
+    let root = json::parse(text).map_err(|e| format!("{file}: {e}"))?;
+    root.fields().map_err(|e| format!("{file}: {e}"))?;
+    let schema = root
+        .num_field("schema")
+        .ok_or_else(|| format!("{file}: missing field `schema`"))?;
+    if !schema.is_finite() || schema < 0.0 || schema.fract() != 0.0 {
+        return Err(format!("{file}: schema must be an integer"));
+    }
+    let schema = schema as u32;
+    if schema != PIPELINE_COMPONENTS_SCHEMA {
+        return Err(format!(
+            "{file}: unsupported schema {schema}, expected {PIPELINE_COMPONENTS_SCHEMA}"
+        ));
+    }
+    let raw_entries = root
+        .get("components")
+        .ok_or_else(|| format!("{file}: missing field `components`"))?
+        .arr()
+        .map_err(|e| format!("{file}: components: {e}"))?;
+    if raw_entries.is_empty() {
+        return Err(format!("{file}: no components"));
+    }
+    let mut entries = Vec::new();
+    let mut seen = BTreeSet::new();
+    for (index, entry) in raw_entries.iter().enumerate() {
+        entry
+            .fields()
+            .map_err(|e| format!("{file} components[{index}]: {e}"))?;
+        let id = required_string(entry, "id", &format!("{file} components[{index}]"))?;
+        if !seen.insert(id.clone()) {
+            return Err(format!("{file}: duplicate component id {id}"));
+        }
+        let ctx = format!("{file} component {id}");
+        let component =
+            parse_component_name(&required_string(entry, "component", &ctx)?, &ctx)?;
+        let version = optional_string(entry, "version", &ctx)?;
+        let urls = parse_urls(entry, &ctx)?;
+        let bytes = optional_u64(entry, "bytes", &ctx)?;
+        let sha256 = match optional_string(entry, "sha256", &ctx)? {
+            Some(sha) if is_sha256(&sha) => Some(sha),
+            Some(sha) => {
+                return Err(format!(
+                    "{ctx}: invalid sha256 {sha:?} (expected 64 lowercase hex characters)"
+                ));
+            }
+            None => None,
+        };
+        let license = optional_string(entry, "license", &ctx)?;
+        let license_required = optional_bool(entry, "license_required", true, &ctx)?;
+        let target_dir = required_string(entry, "target_dir", &ctx)?;
+        if !valid_target_dir(&target_dir) {
+            return Err(format!("{ctx}: invalid target_dir {target_dir:?}"));
+        }
+        let file_name = optional_string(entry, "file_name", &ctx)?;
+        if let Some(name) = &file_name {
+            if !valid_target_dir(name) {
+                return Err(format!("{ctx}: invalid file_name {name:?}"));
+            }
+        }
+        let optional = optional_bool(entry, "optional", false, &ctx)?;
+        let status = match required_string(entry, "status", &ctx)?.as_str() {
+            "vollstaendig" => EntryStatus::Complete,
+            "unvollstaendig" => EntryStatus::Incomplete,
+            other => {
+                return Err(format!(
+                    "{ctx}: unknown status {other:?} (expected vollstaendig or unvollstaendig)"
+                ));
+            }
+        };
+        let mut missing_fields = Vec::new();
+        if version.is_none() {
+            missing_fields.push("version".to_owned());
+        }
+        if !urls
+            .values()
+            .any(|url| url.as_deref().map(|u| !u.trim().is_empty()).unwrap_or(false))
+        {
+            missing_fields.push("url".to_owned());
+        }
+        if bytes.is_none() {
+            missing_fields.push("bytes".to_owned());
+        }
+        if sha256.is_none() {
+            missing_fields.push("sha256".to_owned());
+        }
+        if license_required && license.is_none() {
+            missing_fields.push("license".to_owned());
+        }
+        if status == EntryStatus::Complete && !missing_fields.is_empty() {
+            return Err(format!(
+                "{ctx}: status vollstaendig but missing fields: {}",
+                missing_fields.join(", ")
+            ));
+        }
+        entries.push(PipelineEntry {
+            id,
+            component,
+            version,
+            urls,
+            bytes,
+            sha256,
+            license,
+            license_required,
+            target_dir,
+            file_name,
+            optional,
+            status,
+            missing_fields,
+        });
+    }
+    Ok(PipelineManifest { schema, entries })
+}
+
+pub fn load_pipeline_components_file(path: &Path) -> Result<PipelineManifest, String> {
+    let text = fs::read_to_string(path)
+        .map_err(|e| format!("pipeline_components.json: cannot read {}: {e}", path.display()))?;
+    parse_pipeline_components(&text)
+}
+
+/// Turns the manifest entries for a feature into the existing `ComponentSpec`
+/// list. Incomplete entries never become installable specs; mandatory ones
+/// abort with their missing fields.
+pub fn feature_specs(
+    manifest: &PipelineManifest,
+    feature: Feature,
+    platform: &str,
+    base_specs: &[ComponentSpec],
+) -> Result<Vec<ComponentSpec>, String> {
+    let needed = feature.needs();
+    let mut specs = Vec::new();
+    for spec in base_specs {
+        if needed.contains(&spec.component) {
+            specs.push(spec.clone());
+        }
+    }
+    for entry in &manifest.entries {
+        if !needed.contains(&entry.component) || entry.optional {
+            continue;
+        }
+        if entry.status != EntryStatus::Complete {
+            let missing = if entry.missing_fields.is_empty() {
+                "status".to_owned()
+            } else {
+                entry.missing_fields.join(", ")
+            };
+            return Err(format!(
+                "component {} is marked unvollstaendig (missing: {missing}); refusing to install",
+                entry.id
+            ));
+        }
+        specs.push(entry.to_spec(platform)?);
+    }
+    Ok(specs)
 }
 
 #[cfg(test)]
@@ -314,6 +780,8 @@ mod tests {
             url: format!("https://example.invalid/{}.bin", component.id()),
             size: payload.len() as u64,
             sha256: sha(payload),
+            entry_id: String::new(),
+            target_dir: String::new(),
         }
     }
 

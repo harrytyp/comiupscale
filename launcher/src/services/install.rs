@@ -454,6 +454,8 @@ pub fn install_express_with(
         url: engine_asset.url.clone(),
         size: engine_asset.size,
         sha256: engine_asset.sha256.clone(),
+        entry_id: String::new(),
+        target_dir: String::new(),
     };
     progress(Phase::Engine, 0, engine_spec.size);
     let engine_outcome = {

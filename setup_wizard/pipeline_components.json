@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "components": [
+    {
+      "id": "pipeline-python",
+      "component": "pipeline",
+      "title": "Python-Laufzeit",
+      "version": null,
+      "url": {
+        "windows": null,
+        "linux": null,
+        "macos": null
+      },
+      "bytes": null,
+      "sha256": null,
+      "license": null,
+      "license_required": true,
+      "target_dir": "pipeline/python",
+      "optional": false,
+      "status": "unvollstaendig",
+      "notes": "Teil des Full-Pipeline-Pakets; Laufzeit wird als geprueftes Release-Asset nachgeladen. Werte noch nicht belegt."
+    },
+    {
+      "id": "pipeline-code",
+      "component": "pipeline",
+      "title": "Pipeline-Code-Paket",
+      "version": null,
+      "url": {
+        "windows": null,
+        "linux": null,
+        "macos": null
+      },
+      "bytes": null,
+      "sha256": null,
+      "license": null,
+      "license_required": true,
+      "target_dir": "pipeline/code",
+      "optional": false,
+      "status": "unvollstaendig",
+      "notes": "Unveraenderter Pipeline-Code aus dem Repo inklusive setup_wizard und Skripten; URL/Groesse/SHA noch nicht belegt."
+    },
+    {
+      "id": "nutcracker",
+      "component": "pipeline",
+      "title": "NUTcracker",
+      "version": null,
+      "url": {
+        "windows": null,
+        "linux": null,
+        "macos": null
+      },
+      "bytes": null,
+      "sha256": null,
+      "license": null,
+      "license_required": true,
+      "target_dir": "tools/nutcracker",
+      "optional": false,
+      "status": "unvollstaendig",
+      "notes": "Pfad belegt in docs/AGENTS.md:15,19 und docs/TECHNICAL_REPORT.md; Downloadquelle, Groesse, SHA und Lizenz nicht belegt."
+    },
+    {
+      "id": "realesrgan-ncnn-vulkan",
+      "component": "pipeline",
+      "title": "RealESRGAN-NCNN-Vulkan",
+      "version": "0.2.5.0",
+      "url": {
+        "windows": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-windows.zip",
+        "linux": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-ubuntu.zip",
+        "macos": null
+      },
+      "bytes": null,
+      "sha256": null,
+      "license": null,
+      "license_required": true,
+      "target_dir": "tools/realesrgan",
+      "optional": false,
+      "status": "unvollstaendig",
+      "notes": "URLs/Version aus scripts/fetch_upscaler.sh (v0.2.5.0, Archiv 20220424). Groesse, SHA, macOS-URL und Lizenz nicht belegt; scripts/upscaler_checksum.txt fehlt."
+    },
+    {
+      "id": "realesrgan-model-x4plus",
+      "component": "pipeline",
+      "title": "RealESRGAN x4plus Gewichte",
+      "version": null,
+      "url": {
+        "windows": null,
+        "linux": null,
+        "macos": null
+      },
+      "bytes": null,
+      "sha256": "4fa0d38905f75ac06eb49a7951b426670021be3018265fd191d2125df9d682f1",
+      "license": null,
+      "license_required": true,
+      "target_dir": "models",
+      "file_name": "RealESRGAN_x4plus.pth",
+      "optional": false,
+      "status": "unvollstaendig",
+      "notes": "SHA belegt in docs/ASSETS.md:16 (ca. 63,9 MB); URL, exakte Byte-Groesse, Version und Lizenz nicht belegt."
+    },
+    {
+      "id": "alpha-bleed-model",
+      "component": "alpha-bleed",
+      "title": "Alpha-Bleed-Modell (RealESRGAN anime 6B)",
+      "version": null,
+      "url": {
+        "windows": null,
+        "linux": null,
+        "macos": null
+      },
+      "bytes": null,
+      "sha256": "f872d837d3c90ed2e05227bed711af5671a6fd1c9f7d7e91c911a61f155e99da",
+      "license": null,
+      "license_required": true,
+      "target_dir": "models",
+      "file_name": "RealESRGAN_x4plus_anime_6B.pth",
+      "optional": false,
+      "status": "unvollstaendig",
+      "notes": "SHA belegt in docs/ASSETS.md:17 (ca. 17,1 MB), fuer lokal/setup_wizard/upscale_backend.py MODEL_NAME; URL, exakte Byte-Groesse, Version und Lizenz nicht belegt."
+    },
+    {
+      "id": "torch",
+      "component": "alpha-bleed",
+      "title": "Torch-Laufzeit fuer Alpha-Bleed",
+      "version": null,
+      "url": {
+        "windows": null,
+        "linux": null,
+        "macos": null
+      },
+      "bytes": null,
+      "sha256": null,
+      "license": null,
+      "license_required": true,
+      "target_dir": "pipeline/torch",
+      "optional": false,
+      "status": "unvollstaendig",
+      "notes": "Nur wenn Alpha-Bleed gebraucht wird; requirements-full.txt nennt torch ohne Pin. Alle Downloadwerte fehlen."
+    },
+    {
+      "id": "ffmpeg",
+      "component": "ffmpeg",
+      "title": "ffmpeg fuer Musik",
+      "version": null,
+      "url": {
+        "windows": null,
+        "linux": null,
+        "macos": null
+      },
+      "bytes": null,
+      "sha256": null,
+      "license": null,
+      "license_required": true,
+      "target_dir": "ffmpeg",
+      "optional": false,
+      "status": "unvollstaendig",
+      "notes": "Nur fuer Musik/CD-Konvertierung. Downloadquelle, Version, Groesse, SHA und Lizenz nicht belegt."
+    },
+    {
+      "id": "kaggle-cli",
+      "component": "pipeline",
+      "title": "Kaggle-CLI (optional)",
+      "version": null,
+      "url": {
+        "windows": null,
+        "linux": null,
+        "macos": null
+      },
+      "bytes": null,
+      "sha256": null,
+      "license": null,
+      "license_required": true,
+      "target_dir": "pipeline/kaggle",
+      "optional": true,
+      "status": "unvollstaendig",
+      "notes": "Optional nur fuer upscale.backend: kaggle; requirements-full.txt nennt kaggle ohne Pin. Alle Downloadwerte fehlen."
+    }
+  ]
+}
