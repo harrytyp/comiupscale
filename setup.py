@@ -5,6 +5,10 @@ COMI Upscaled — The Curse of the HD Monkey Island
 A setup wizard and pipeline orchestrator for upscaling
 The Curse of Monkey Island to 4K resolution.
 
+Deprecated: Der Nutzerweg ist der Launcher (`launcher/`).
+Dieses Skript bleibt als Entwickler-Wrapper erhalten und wird nicht mehr als
+Nutzerweg gepflegt.
+
 Usage:
     python setup.py                  # Full interactive wizard
     python setup.py --mode full      # Skip mode selection, start pipeline
