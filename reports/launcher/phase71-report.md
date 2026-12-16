@@ -131,3 +131,29 @@ in `videos.rs`:
 - Die Klickpfad-Verdrahtung der Extras-Buttons ist ueber `on_press` an
   `extras_download_action`/`extras_refresh_action` gebunden; ein interaktiver
   GUI-Klick wurde nicht ausgefuehrt.
+
+## Builder-Pruefung (2026-12-16)
+
+- `./launcher/cargo.sh test` (entspricht `cargo test --manifest-path
+  launcher/Cargo.toml`): Exit 0; 82 Lib-Unit-Tests, 93 Bin-Unit-Tests
+  (inkl. der 2 neuen Videos-Unit-Tests), alle Integrationstests gruen
+  (u. a. `tests/videos.rs` 7/7, `tests/smoke.rs` 4/4, `tests/snapshots.rs`
+  1/1), insgesamt 235 bestanden, 0 fehlgeschlagen.
+- `./launcher/cargo.sh check`: Exit 0.
+- `--dump-tree --page extras --state <empty|running|error|success|disabled>
+  --size 1280x800`: fuenf Laeufe je Exit 0, ohne Panik; Elementbaum enthaelt
+  `video-list-title`, `video-scroll`, `video-row-*` (3 Zeilen),
+  `video-progress`, `extras-download-button` und `extras-refresh-button`; bei
+  `empty` zusaetzlich der SD-Hinweis.
+- Fuer Headless-Laeufe im Build-Slot wurde der vorhandene SwiftShader-Vulkan-
+  ICD samt `libvulkan.so.1` (Puppeteer-Chrome) per `VK_ICD_FILENAMES` und
+  `LD_LIBRARY_PATH` genutzt, da das Hostsystem keinen systemweiten Vulkan-
+  Treiber installiert hat. Das fehlende `LICENSES/`-Verzeichnis im sparse
+  Worktree wurde lokal per `git sparse-checkout add LICENSES` verfuegbar
+  gemacht; am Branch-Diff aendert beides nichts.
+- C++-Build `flock /opt/data/projects/comi-hd/autopilot/build.lock make -j1`:
+  Exit 0. Der Slot-Worktree hat kein konfiguriertes `build-x11`; der Build lief
+  daher im Haupt-Repo `/opt/data/local/comi-hd-repo/scummvm/fork/build-x11` auf
+  `main` (Branch-Quelltext aendert kein C++).
+- Stichprobe der Zeilenangaben in diesem Bericht gegen den Branch-Stand: keine
+  Abweichung.
