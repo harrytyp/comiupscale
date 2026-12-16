@@ -4,6 +4,11 @@ Lane: `<LANE>`, Branch `<BRANCH>`. ScummVM-Fork mit HD-Remake von COMI.
 Du bist einer von mehreren Agenten, die gleichzeitig arbeiten: du arbeitest ausschliesslich im
 Lane-Verzeichnis, committest auf dem Lane-Branch, pushst nicht, mergest nicht, schliesst kein Issue.
 
+Das Lane-Verzeichnis ist ein temporaeres Git-Worktree. Nach dem Merge wird es automatisch
+entfernt, dein Branch bleibt. Alles Wertvolle muss als Commit auf dem Branch liegen; keine
+dauerhaften Dateien, keine grossen Zwischenberichte und keine Rohdumps im Worktree ansammeln.
+Lege keine eigenen Worktrees an, loesche keine und wechsle nicht auf `main`.
+
 ## Issue-Text (GitHub #<N>)
 
 ```
@@ -23,7 +28,9 @@ Lane-Verzeichnis, committest auf dem Lane-Branch, pushst nicht, mergest nicht, s
 
 ## Werkzeuge
 
-Build im Lane-Verzeichnis (konfiguriert, Fenster + PNG). Kein neues Build-Verzeichnis, keine
+Frisches Worktree: `scummvm/fork/build-x11` ist nicht konfiguriert. Einmal wie in
+`references/parallel-lanes.md` beschreiben, danach nur ueber den Wrapper bauen:
+Build im Lane-Verzeichnis (Fenster + PNG). Kein neues Build-Verzeichnis, keine
 zusaetzlichen Flags. Immer ueber den Wrapper: der nimmt den globalen Build-Slot (flock) und den
 ccache, damit parallele Lanes sich nicht die Kerne wegnehmen und identische Uebersetzungen aus dem
 Cache kommen:
