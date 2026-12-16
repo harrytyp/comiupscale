@@ -1,0 +1,248 @@
+name: release
+
+# Baut Launcher- und Engine-Artefakte je Plattform, erzeugt daraus
+# SHA256SUMS.txt, release.json und hd_versions.json und legt bei einem
+# v*-Tag das GitHub-Release mit Notes aus Commits und geschlossenen Issues an.
+# Pull-Request- und workflow_dispatch-Laeufe sind Trockenlaeufe: gleiche
+# Artefakte und Manifeste, aber kein Release.
+on:
+  push:
+    tags:
+      - 'v*'
+  pull_request:
+    paths:
+      - '.github/workflows/release.yml'
+      - 'launcher/**'
+      - 'scripts/release_manifest.py'
+      - 'scripts/generate_release_catalog.py'
+      - 'scripts/patches_manifest.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  launcher-build:
+    name: Launcher ${{ matrix.platform }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux-x64
+            os: ubuntu-22.04
+            ext: ''
+          - platform: macos-arm64
+            os: macos-latest
+            ext: ''
+          - platform: windows-x64
+            os: windows-latest
+            ext: '.exe'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Launcher + Update-Helfer bauen (offizieller Build-Stempel)
+        env:
+          COMI_OFFICIAL_BUILD: '1'
+          COMI_BUILD_REF: ${{ github.ref_name }}
+        run: |
+          cd launcher
+          cargo build --release --bin comi-hd-launcher --bin update_helper
+          cd ..
+          mkdir -p "dist/artifacts/${{ matrix.platform }}"
+          cp "launcher/target/release/comi-hd-launcher${{ matrix.ext }}" \
+             "dist/artifacts/${{ matrix.platform }}/launcher-${{ matrix.platform }}${{ matrix.ext }}"
+          cp "launcher/target/release/update_helper${{ matrix.ext }}" \
+             "dist/artifacts/${{ matrix.platform }}/update_helper-${{ matrix.platform }}${{ matrix.ext }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: launcher-${{ matrix.platform }}
+          path: dist/artifacts/${{ matrix.platform }}/
+
+  engine-linux-x64:
+    name: Engine linux-x64
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Abhaengigkeiten
+        run: bash build/install-deps.sh
+      - name: Engine bauen (offizieller Build-Stempel)
+        env:
+          COMI_OFFICIAL_BUILD: '1'
+          COMI_BUILD_REF: ${{ github.ref_name }}
+        run: bash build/build-all.sh linux
+      - name: Engine-Paket bauen
+        run: |
+          mkdir -p dist/artifacts/linux-x64
+          python3 - <<'PY'
+          import zipfile
+          with zipfile.ZipFile("dist/artifacts/linux-x64/comi-hd-engine-linux-x64.zip", "w", zipfile.ZIP_DEFLATED) as z:
+              z.write("build/out/scummvm", "scummvm")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engine-linux-x64
+          path: dist/artifacts/linux-x64/
+
+  engine-macos-arm64:
+    name: Engine macos-arm64
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Abhaengigkeiten
+        run: bash build/install-deps.sh
+      - name: Engine bauen (offizieller Build-Stempel)
+        env:
+          COMI_OFFICIAL_BUILD: '1'
+          COMI_BUILD_REF: ${{ github.ref_name }}
+        run: bash build/build-all.sh macos
+      - name: Engine-Paket bauen
+        run: |
+          mkdir -p dist/artifacts/macos-arm64
+          python3 - <<'PY'
+          import zipfile
+          with zipfile.ZipFile("dist/artifacts/macos-arm64/comi-hd-engine-macos-arm64.zip", "w", zipfile.ZIP_DEFLATED) as z:
+              z.write("build/out/scummvm", "scummvm")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engine-macos-arm64
+          path: dist/artifacts/macos-arm64/
+
+  engine-windows-x64:
+    name: Engine windows-x64
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: false
+          path-type: inherit
+          install: python
+      - name: Abhaengigkeiten
+        run: bash build/install-deps.sh
+      - name: Engine bauen (offizieller Build-Stempel)
+        env:
+          COMI_OFFICIAL_BUILD: '1'
+          COMI_BUILD_REF: ${{ github.ref_name }}
+        run: bash build/build-all.sh native
+      - name: Engine-Paket bauen
+        run: |
+          mkdir -p dist/artifacts/windows-x64
+          python - <<'PY'
+          import os, zipfile
+          with zipfile.ZipFile("dist/artifacts/windows-x64/comi-hd-engine-windows-x64.zip", "w", zipfile.ZIP_DEFLATED) as z:
+              z.write("build/out/scummvm.exe", "scummvm.exe")
+              dll = "build/install/sdl2-mingw/bin/SDL2.dll"
+              if os.path.exists(dll):
+                  z.write(dll, "SDL2.dll")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engine-windows-x64
+          path: dist/artifacts/windows-x64/
+
+  release:
+    name: Manifest, Katalog und Release
+    needs:
+      - launcher-build
+      - engine-linux-x64
+      - engine-macos-arm64
+      - engine-windows-x64
+    runs-on: ubuntu-22.04
+    env:
+      TAG: ${{ github.ref_type == 'tag' && github.ref_name || 'v0.1.0-dryrun' }}
+      PUBLISH: ${{ github.event_name == 'push' && github.ref_type == 'tag' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: launcher-linux-x64
+          path: dist/artifacts/linux-x64
+      - uses: actions/download-artifact@v4
+        with:
+          name: launcher-macos-arm64
+          path: dist/artifacts/macos-arm64
+      - uses: actions/download-artifact@v4
+        with:
+          name: launcher-windows-x64
+          path: dist/artifacts/windows-x64
+      - uses: actions/download-artifact@v4
+        with:
+          name: engine-linux-x64
+          path: dist/artifacts/linux-x64
+      - uses: actions/download-artifact@v4
+        with:
+          name: engine-macos-arm64
+          path: dist/artifacts/macos-arm64
+      - uses: actions/download-artifact@v4
+        with:
+          name: engine-windows-x64
+          path: dist/artifacts/windows-x64
+
+      - name: SHA256SUMS.txt und release.json erzeugen
+        run: |
+          mkdir -p dist
+          python3 scripts/release_manifest.py \
+            --artifacts dist/artifacts \
+            --out dist \
+            --tag "$TAG" \
+            --launcher-version "${TAG#v}" \
+            --engine-version "$TAG" \
+            --repo "${{ github.repository }}" \
+            --commit "${{ github.sha }}" \
+            --ref "$TAG" \
+            --built-at "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
+      - name: hd_versions.json aus GitHub-Releases und Rezept erzeugen
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/generate_release_catalog.py \
+            --repo "${{ github.repository }}" \
+            --output dist/hd_versions.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-manifest
+          path: |
+            dist/release.json
+            dist/SHA256SUMS.txt
+            dist/hd_versions.json
+
+      - name: Release-Notes aus Commits und geschlossenen Issues
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          PREV=$(git describe --tags --abbrev=0 "${TAG}^" 2>/dev/null || true)
+          {
+            echo "## Aenderungen"
+            if [ -n "$PREV" ]; then
+              git log --pretty='- %s' "${PREV}..${TAG}"
+            else
+              git log --pretty='- %s' -20
+            fi
+            echo
+            echo "## Geschlossene Issues"
+            gh issue list --repo "${{ github.repository }}" --state closed --limit 30 \
+              --json number,title --jq '.[] | "- #\(.number) \(.title)"' || true
+          } > dist/release-notes.md
+
+      - name: Release anlegen (nur bei Tag)
+        if: env.PUBLISH == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mapfile -t ASSETS < <(find dist/artifacts -type f | sort)
+          gh release create "$TAG" "${ASSETS[@]}" \
+            dist/release.json dist/SHA256SUMS.txt dist/hd_versions.json \
+            --repo "${{ github.repository }}" \
+            --title "COMI HD $TAG" \
+            --notes-file dist/release-notes.md
