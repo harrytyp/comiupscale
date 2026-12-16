@@ -160,6 +160,7 @@ pub struct State {
     pub restored: bool,
     pub last_w: f32,
     pub last_h: f32,
+    pub update_notice: Option<String>,
 }
 
 impl Default for State {
@@ -171,6 +172,7 @@ impl Default for State {
             restored: false,
             last_w: 0.0,
             last_h: 0.0,
+            update_notice: load_update_notice(),
         }
     }
 }
@@ -185,8 +187,17 @@ impl State {
             restored: true,
             last_w: 0.0,
             last_h: 0.0,
+            update_notice: None,
         }
     }
+}
+
+/// Reads and clears the update result written by the helper on startup.
+fn load_update_notice() -> Option<String> {
+    let exe = std::env::current_exe().ok()?;
+    let install_dir = exe.parent()?;
+    let result = crate::services::updater::take_update_result(install_dir).ok()??;
+    Some(result.notice())
 }
 
 fn config_dir() -> Option<std::path::PathBuf> {
@@ -295,7 +306,7 @@ pub fn view(s: &State, c: &mut Cx<State>) -> El {
         .w_full()
         .grow(1.0);
 
-    col()
+    let mut root = col()
         .key("app")
         .w_full()
         .h_full()
@@ -303,8 +314,19 @@ pub fn view(s: &State, c: &mut Cx<State>) -> El {
         .padding(pad)
         .fill(p.ocean_deep)
         .child(header)
-        .child(nav)
-        .child(body)
+        .child(nav);
+    if s.page == Page::Update {
+        if let Some(notice) = &s.update_notice {
+            root = root.child(
+                text(notice.clone())
+                    .key("update-result-notice")
+                    .font(theme::body_style(if compact { 12.0 } else { 13.0 }, 500.0))
+                    .color(p.tropic_light)
+                    .wrap(),
+            );
+        }
+    }
+    root.child(body)
 }
 
 fn back_button(compact: bool) -> El {

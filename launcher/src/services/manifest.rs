@@ -73,6 +73,7 @@ impl Default for BuildMetadata {
 pub struct LauncherRelease {
     pub version: String,
     pub assets: BTreeMap<String, Asset>,
+    pub helper_assets: BTreeMap<String, Asset>,
     pub official_build: bool,
 }
 
@@ -118,6 +119,41 @@ fn parse_assets(value: &Json, ctx: &str) -> Result<BTreeMap<String, Asset>, Stri
         assets.insert(platform.clone(), asset);
     }
     Ok(assets)
+}
+
+/// Optional platform map for the separate update helper binary. Accepted shapes:
+/// `launcher.helper_assets` / `launcher.helper` / `launcher.update_helper`
+/// directly as `{platform: asset}` or wrapped as `{"assets": {platform: asset}}`;
+/// `update_helper` may also sit at the top level.
+fn parse_helper_assets(launcher: &Json, root: &Json) -> Result<BTreeMap<String, Asset>, String> {
+    let value = launcher
+        .get("helper_assets")
+        .or_else(|| launcher.get("helper"))
+        .or_else(|| launcher.get("update_helper"))
+        .or_else(|| root.get("update_helper"))
+        .or_else(|| root.get("helper_assets"));
+    let Some(value) = value else {
+        return Ok(BTreeMap::new());
+    };
+    if matches!(value, Json::Null) {
+        return Ok(BTreeMap::new());
+    }
+    value
+        .fields()
+        .map_err(|e| format!("release.json update helper: {e}"))?;
+    let assets_value = match value.get("assets") {
+        Some(inner) => {
+            if value.str_field("version").is_some()
+                || value.str_field("url").is_none() && value.get("sha256").is_none()
+            {
+                inner
+            } else {
+                value
+            }
+        }
+        None => value,
+    };
+    parse_assets(assets_value, "release.json update helper")
 }
 
 fn parse_schema(root: &Json, file: &str) -> Result<(), String> {
@@ -204,20 +240,26 @@ pub fn parse_release(text: &str) -> Result<ReleaseManifest, String> {
     let launcher = root
         .get("launcher")
         .ok_or("release.json: missing field `launcher`")?;
+    let assets = parse_assets(
+        launcher
+            .get("assets")
+            .ok_or("release.json: launcher: missing field `assets`")?,
+        "release.json launcher",
+    )?;
+    let helper_assets = parse_helper_assets(launcher, &root)?;
     let launcher = LauncherRelease {
         version: field_str(launcher, "version", "release.json launcher")?.to_owned(),
-        assets: parse_assets(
-            launcher
-                .get("assets")
-                .ok_or("release.json: launcher: missing field `assets`")?,
-            "release.json launcher",
-        )?,
+        assets,
+        helper_assets,
         official_build: parse_entry_build(launcher, "release.json launcher", &build)?,
     };
     if launcher.version.trim().is_empty() {
         return Err("release.json: launcher version is empty".to_owned());
     }
     check_platform_assets("release.json launcher", &launcher.assets)?;
+    if !launcher.helper_assets.is_empty() {
+        check_platform_assets("release.json update helper", &launcher.helper_assets)?;
+    }
 
     let engines_json = root
         .get("engines")
