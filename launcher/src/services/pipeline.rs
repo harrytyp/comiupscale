@@ -888,7 +888,7 @@ impl BridgeRequest {
         args.push("--target".to_owned());
         args.push(self.target_dir.to_string_lossy().into_owned());
         args.push("--json-events".to_owned());
-        args.push("--cancel-file".to_owned());
+        args.push("--abort-file".to_owned());
         args.push(self.cancel_file.to_string_lossy().into_owned());
         if self.resume {
             args.push("--resume".to_owned());
@@ -994,7 +994,7 @@ pub fn start_run(
         .arg("--target")
         .arg(&request.target_dir)
         .arg("--json-events")
-        .arg("--cancel-file")
+        .arg("--abort-file")
         .arg(&request.cancel_file);
     if request.resume {
         command.arg("--resume");

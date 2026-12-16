@@ -421,7 +421,7 @@ printf '%s\n' '{"type":"done","status":"ok","exit":0}'
     assert!(state.resume);
     let args_text = fs::read_to_string(fx.root.join("args.txt")).expect("args log");
     let args: Vec<&str> = args_text.lines().collect();
-    for expected in ["--config", "--target", "--json-events", "--cancel-file", "--resume"] {
+    for expected in ["--config", "--target", "--json-events", "--abort-file", "--resume"] {
         assert!(
             args.contains(&expected),
             "missing argument {expected} in {args:?}"
