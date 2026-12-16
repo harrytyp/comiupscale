@@ -1313,6 +1313,10 @@ pub fn switch_version_with(
         hd_path: Some(hd_path),
         components: components.clone(),
         patches: patches.clone(),
+        official_build: previous_doc
+            .as_ref()
+            .map(|d| d.official_build)
+            .unwrap_or(true),
     };
     if let Err(err) = state::write_state_atomic(&req.state_path, &doc) {
         let _ = fs::remove_dir_all(&req.target_dir);
