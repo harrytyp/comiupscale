@@ -190,6 +190,115 @@ pub fn write_video_status(path: &Path, videos: &BTreeMap<String, String>) -> Res
     write_json_atomic(path, &Json::Obj(fields))
 }
 
+pub const MUSIC_FIELD: &str = "music";
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct MusicState {
+    pub status: String,
+    pub covered: usize,
+    pub missing: usize,
+    pub total: usize,
+    pub ost_dir: Option<String>,
+}
+
+fn parse_music_field(root: &Json) -> Result<Option<MusicState>, String> {
+    match root.get(MUSIC_FIELD) {
+        None | Some(Json::Null) => Ok(None),
+        Some(value) => {
+            value
+                .fields()
+                .map_err(|e| format!("state: music: {e}"))?;
+            let status = match value.get("status") {
+                Some(Json::Str(text)) => text.clone(),
+                _ => return Err("state: music.status must be a string".to_owned()),
+            };
+            let count = |key: &str| -> Result<usize, String> {
+                match value.get(key) {
+                    Some(Json::Num(n))
+                        if n.is_finite()
+                            && *n >= 0.0
+                            && n.fract() == 0.0
+                            && *n <= usize::MAX as f64 =>
+                    {
+                        Ok(*n as usize)
+                    }
+                    _ => Err(format!(
+                        "state: music.{key} must be a non-negative integer"
+                    )),
+                }
+            };
+            let ost_dir = match value.get("ost_dir") {
+                None | Some(Json::Null) => None,
+                Some(Json::Str(text)) => Some(text.clone()),
+                Some(_) => {
+                    return Err("state: music.ost_dir must be a string or null".to_owned())
+                }
+            };
+            Ok(Some(MusicState {
+                status,
+                covered: count("covered")?,
+                missing: count("missing")?,
+                total: count("total")?,
+                ost_dir,
+            }))
+        }
+    }
+}
+
+/// Reads the optional `music` object from a state document.
+/// A missing or null field counts as empty; existing state files stay readable.
+pub fn parse_music_state(text: &str) -> Result<Option<MusicState>, String> {
+    let root = json::parse(text).map_err(|e| format!("state: {e}"))?;
+    root.fields().map_err(|e| format!("state: {e}"))?;
+    parse_music_field(&root)
+}
+
+pub fn read_music_state(path: &Path) -> Result<Option<MusicState>, String> {
+    match std::fs::read_to_string(path) {
+        Ok(text) => parse_music_state(&text),
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => Ok(None),
+        Err(err) => Err(format!("state: cannot read {}: {err}", path.display())),
+    }
+}
+
+fn music_to_json(music: &MusicState) -> Json {
+    obj(vec![
+        ("status", Json::Str(music.status.clone())),
+        ("covered", Json::Num(music.covered as f64)),
+        ("missing", Json::Num(music.missing as f64)),
+        ("total", Json::Num(music.total as f64)),
+        (
+            "ost_dir",
+            match &music.ost_dir {
+                Some(path) => Json::Str(path.clone()),
+                None => Json::Null,
+            },
+        ),
+    ])
+}
+
+/// Updates the optional `music` field in an existing state file while
+/// preserving all other fields and the schema. Missing music state is empty.
+pub fn write_music_state(path: &Path, music: &MusicState) -> Result<(), String> {
+    let root = match std::fs::read_to_string(path) {
+        Ok(text) => json::parse(&text).map_err(|e| format!("state: {e}"))?,
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => {
+            let mut doc = StateDoc::fresh();
+            doc.launcher_version = env!("CARGO_PKG_VERSION").to_owned();
+            doc.hd_version = "none".to_owned();
+            to_json(&doc)
+        }
+        Err(err) => return Err(format!("state: cannot read {}: {err}", path.display())),
+    };
+    let mut fields = match root {
+        Json::Obj(fields) => fields,
+        _ => return Err("state: expected JSON object".to_owned()),
+    };
+    fields.retain(|(key, _)| key != MUSIC_FIELD);
+    fields.push((MUSIC_FIELD.to_owned(), music_to_json(music)));
+    write_json_atomic(path, &Json::Obj(fields))
+}
+
 pub fn read_state(path: &Path) -> Result<Option<StateDoc>, String> {
     match std::fs::read_to_string(path) {
         Ok(text) => parse_state(&text).map(Some),
