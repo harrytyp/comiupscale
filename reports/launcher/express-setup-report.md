@@ -73,3 +73,39 @@ mindestens 262 bestandenen Tests; Elementbaum enthaelt `setup-express-button` un
   direkt in `install_dir`; das Angleichen dieses Pfads ist nicht Teil dieses Auftrags.
 - Score-Zahlen wurden nicht gemessen oder behauptet; `reports/launcher/summary.md` und
   `docs/` bleiben unveraendert.
+
+## Builder-Pruefung (18.12.2026, Rolle build)
+
+Ausgangsdiff `d0909b5c..c4461ed9` geprueft: genau 4 Dateien (`app.rs`, `screens.rs`,
+`tests/express_setup.rs`, dieser Report), +813/-6; nichts in `scummvm/`,
+`third_party/`, `psp/`, `src/`, keine Assets, keine neue Abhaengigkeit.
+
+Befehle ohne vorher exportierte Vulkan-Variablen
+(`env -u VK_ICD_FILENAMES -u LD_LIBRARY_PATH`):
+
+- `./launcher/cargo.sh check`: rc=0 (nur bestehende Warnungen).
+- `./launcher/cargo.sh test --test express_setup`: rc=0; 2 Express-Faelle bestanden
+  (`express_action_installs_fixture_and_writes_report_and_state`,
+  `missing_release_json_reports_error_and_leaves_state_and_engine_untouched`), dazu
+  5 Theme-Tests; `test result: ok. 7 passed; 0 failed`.
+- `./launcher/cargo.sh test`: nach der Korrektur rc=0; 446 bestandene Tests, 0
+  fehlgeschlagen (inkl. 110 Bin-Tests, 98 Lib-Tests, Snapshot 0,0000 % Pixelabweichung).
+- `./launcher/cargo.sh run -- --dump-tree --page setup --state success --size 1280x800`:
+  rc=0; Elementbaum (79 Elemente) enthaelt `setup-express-button` und
+  `setup-express-status`.
+
+Korrektur: Der erste Gesamtlauf schlug mit
+`tests::every_screen_state_and_size_fits_without_overlap` fehl:
+`settings running 1280x800: app/screen-body outside window rect=[24.0, 138.20313, 1232.0, 678.0156]`
+(`src/main.rs:512`). Derselbe Fehler tritt auf Basis `d0909b5c` reproduzierbar auf
+(vorab geprueft), ist also nicht durch `express-setup` eingefuehrt. Die Settings-Seite
+wurde deshalb minimal layoutkorrigiert: eigene Log-Hoehe nur fuer Settings (kompakt
+70 statt 120, Desktop 100 statt 130) und schmalere Sprachbuttons im Kompaktmodus
+(120 statt 200), ohne Assertions oder Skip-Liste zu aendern; alle Snapshot-Bilder
+bleiben bei 0,0000 % Abweichung.
+
+Offene Punkte aus dem Coder-Report bestaetigt und nicht abgeschwaecht: echter
+Downloadlauf gegen GitHub-Release-Assets bleibt ungetestet (Fixture deckt nur lokalen
+HTTP-Server ab); `engine_dir` liegt als `install_dir/engine` weiterhin neben dem
+Binary-Ordner, waehrend `EngineUi::production` die Engine direkt in `install_dir`
+erwartet (Pfad-Angleich war nicht Teil des Auftrags).

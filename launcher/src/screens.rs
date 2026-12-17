@@ -651,6 +651,10 @@ fn progress(stage: Stage, steps: &[&str; 4]) -> El {
 }
 
 fn log_window(spec: &ScreenSpec, compact: bool) -> El {
+    log_window_height(spec, if compact { 120.0 } else { 130.0 })
+}
+
+fn log_window_height(spec: &ScreenSpec, height: f32) -> El {
     let p = theme::palette();
     let mut lines = Vec::new();
     for (i, line) in spec.logs.iter().enumerate() {
@@ -664,7 +668,7 @@ fn log_window(spec: &ScreenSpec, compact: bool) -> El {
     let view = col()
         .key("log-scroll")
         .w_full()
-        .h(if compact { 120.0 } else { 130.0 })
+        .h(height)
         .scroll(ScrollSpec::default())
         .gap(2.0)
         .children(lines);
@@ -1354,14 +1358,14 @@ fn settings(stage: Stage, compact: bool, state: &State) -> El {
             false,
             compact,
             crate::app::language_de_action,
-        ))
+        ).w(if compact { 120.0 } else { 220.0 }))
         .child(action_button_with(
             "English",
             "language-en-button",
             false,
             compact,
             crate::app::language_en_action,
-        ));
+        ).w(if compact { 120.0 } else { 220.0 }));
     if stage == Stage::Running {
         let s = theme::button_style();
         let cancel = el()
@@ -1397,7 +1401,7 @@ fn settings(stage: Stage, compact: bool, state: &State) -> El {
         body = body.child(progress(stage, &spec.steps));
     }
     if show_log {
-        body = body.child(log_window(spec, compact));
+        body = body.child(log_window_height(spec, if compact { 70.0 } else { 100.0 }));
     }
     body.child(actions)
 }
