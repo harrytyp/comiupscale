@@ -1714,6 +1714,18 @@ fn build(stage: Stage, compact: bool, state: &State) -> El {
                 .color(p.parchment)
                 .wrap(),
         );
+    if let Some(adopted) = &ui.adopted {
+        state_card = state_card.child(
+            text(format!(
+                "Uebernommen: Version {} · Commit {} · official_build={}",
+                adopted.engine_version, adopted.commit_sha, adopted.official_build
+            ))
+            .key("build-adopted")
+            .font(theme::body_style(if compact { 11.0 } else { 12.0 }, 500.0))
+            .color(p.tropic_light)
+            .wrap(),
+        );
+    }
     if let Some(err) = &ui.error {
         state_card = state_card.child(
             text(err.clone())

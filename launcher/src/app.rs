@@ -2550,6 +2550,7 @@ pub struct BuildUi {
     pub work_dir: std::path::PathBuf,
     pub log_path: std::path::PathBuf,
     pub lock_path: std::path::PathBuf,
+    pub adopted: Option<crate::services::build::BuildResult>,
 }
 
 impl BuildUi {
@@ -2582,6 +2583,7 @@ impl BuildUi {
             work_dir,
             log_path,
             lock_path,
+            adopted: None,
         }
     }
 
@@ -2605,7 +2607,108 @@ impl BuildUi {
     }
 }
 
-fn apply_build_exit(
+fn build_backup_path(target: &std::path::Path) -> std::path::PathBuf {
+    let mut name = target
+        .file_name()
+        .map(|n| n.to_os_string())
+        .unwrap_or_else(|| std::ffi::OsString::from("scummvm"));
+    name.push(".official.bak");
+    target.with_file_name(name)
+}
+
+fn install_artifact_binary(
+    artifact: &std::path::Path,
+    target: &std::path::Path,
+) -> Result<bool, String> {
+    if let Some(parent) = target.parent().filter(|p| !p.as_os_str().is_empty()) {
+        std::fs::create_dir_all(parent)
+            .map_err(|e| format!("build adopt: cannot create {}: {e}", parent.display()))?;
+    }
+    let had_original = target.exists();
+    if had_original {
+        let backup = build_backup_path(target);
+        std::fs::copy(target, &backup).map_err(|e| {
+            format!(
+                "build adopt: cannot back up {} to {}: {e}",
+                target.display(),
+                backup.display()
+            )
+        })?;
+    }
+    let file_name = target
+        .file_name()
+        .and_then(|name| name.to_str())
+        .ok_or_else(|| format!("build adopt: bad engine path {}", target.display()))?;
+    let tmp = target.with_file_name(format!("{file_name}.adopt.tmp"));
+    if let Err(err) = std::fs::copy(artifact, &tmp) {
+        let _ = std::fs::remove_file(&tmp);
+        return Err(format!(
+            "build adopt: cannot stage {} to {}: {err}",
+            artifact.display(),
+            tmp.display()
+        ));
+    }
+    if let Err(err) = std::fs::rename(&tmp, target) {
+        let _ = std::fs::remove_file(&tmp);
+        return Err(format!(
+            "build adopt: cannot replace {}: {err}",
+            target.display()
+        ));
+    }
+    Ok(had_original)
+}
+
+fn persist_adopted_state(
+    ui: &BuildUi,
+    result: &crate::services::build::BuildResult,
+) -> Result<(), String> {
+    let state_path = ui.install_dir.join("comi-hd-state.json");
+    let mut doc = match crate::services::state::read_state(&state_path)? {
+        Some(doc) => doc,
+        None => {
+            let mut fresh = crate::services::state::StateDoc::fresh();
+            fresh.launcher_version = env!("CARGO_PKG_VERSION").to_owned();
+            fresh.hd_version = "none".to_owned();
+            fresh
+        }
+    };
+    doc.official_build = false;
+    doc.engine_version = result.engine_version.clone();
+    let binary = engine_binary_path(&ui.install_dir);
+    if let Some(name) = binary.file_name().and_then(|name| name.to_str()) {
+        doc.engine_file_hashes
+            .insert(name.to_owned(), result.artifact_sha256.clone());
+    }
+    crate::services::state::write_state_atomic(&state_path, &doc)
+}
+
+/// Verifies the standard build artifact, adopts it and installs it as the
+/// local engine binary while updating `comi-hd-state.json` (`official_build=false`).
+pub fn adopt_build_artifact(
+    ui: &mut BuildUi,
+) -> Result<crate::services::build::BuildResult, String> {
+    let source = ui
+        .preflight
+        .as_ref()
+        .map(|preflight| preflight.source.clone())
+        .ok_or_else(|| "Build-Uebernahme: Vorflug mit Quelle fehlt.".to_owned())?;
+    let artifact = crate::services::build::check_build_artifact(&source)?;
+    let result = crate::services::build::adopt(&source, &artifact)?;
+    let target = engine_binary_path(&ui.install_dir);
+    let had_original = install_artifact_binary(&artifact.path, &target)?;
+    if let Err(err) = persist_adopted_state(ui, &result) {
+        if had_original {
+            let _ = std::fs::copy(build_backup_path(&target), &target);
+        } else {
+            let _ = std::fs::remove_file(&target);
+        }
+        return Err(err);
+    }
+    ui.adopted = Some(result.clone());
+    Ok(result)
+}
+
+pub fn apply_build_exit(
     ui: &mut BuildUi,
     exit: crate::services::build::BuildExit,
 ) -> Stage {
@@ -2631,11 +2734,25 @@ fn apply_build_exit(
         Stage::Aborted
     } else if exit.success {
         ui.error = None;
-        ui.status = Some(format!(
-            "Build beendet ({code}). Log: {}",
-            ui.log_path.display()
-        ));
-        Stage::Success
+        ui.adopted = None;
+        match adopt_build_artifact(ui) {
+            Ok(result) => {
+                let status = format!(
+                    "Build beendet ({code}). Uebernommen: Version {} (Commit {}, official_build=false). Log: {}",
+                    result.engine_version,
+                    result.commit_sha,
+                    ui.log_path.display()
+                );
+                ui.status = Some(status);
+                Stage::Success
+            }
+            Err(err) => {
+                let message = format!("Build beendet ({code}), Uebernahme fehlgeschlagen: {err}");
+                ui.error = Some(err);
+                ui.status = Some(format!("{message}. Log: {}", ui.log_path.display()));
+                Stage::Error
+            }
+        }
     } else {
         let message = format!("Build fehlgeschlagen ({code}).");
         ui.error = Some(message.clone());
@@ -2652,6 +2769,7 @@ fn apply_build_exit(
 /// `fetch_remote_source` und `preflight_source`. Fehler landen im State.
 pub fn build_preflight_action(s: &mut State) {
     s.build.preflight = None;
+    s.build.adopted = None;
     s.build.error = None;
     s.build.status = None;
     s.stage = Stage::Running;
