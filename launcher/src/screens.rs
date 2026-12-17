@@ -1,6 +1,6 @@
 //! Screens: one builder per page, each rendered in the five demo stages.
 
-use rune::{El, ScrollSpec, col, el, row, text};
+use rune::{El, ScrollSpec, col, el, row, text, text_input};
 
 use crate::app::{Page, Stage, State};
 use crate::theme;
@@ -1914,6 +1914,116 @@ fn extras_feedback(ui: &crate::app::ExtrasUi) -> Option<El> {
     })
 }
 
+fn extras_music_card(compact: bool, state: &State) -> El {
+    let p = theme::palette();
+    let ui = &state.extras;
+    let (covered, total, status) = match &ui.music {
+        Some(music) => (
+            music.covered,
+            music.total,
+            format!("Status: {}", music.status),
+        ),
+        None => (0, 125, "Status: noch kein Import".to_owned()),
+    };
+    let disabled = matches!(state.stage, Stage::Running | Stage::Disabled);
+    let mut card = col()
+        .key("music-card")
+        .w_full()
+        .gap(theme::SPACE_2)
+        .child(
+            row()
+                .key("music-summary")
+                .w_full()
+                .gap(theme::SPACE_3)
+                .items_center()
+                .flex_wrap()
+                .child(
+                    text("Musik-Import (OST / CD-Musik)")
+                        .key("music-title")
+                        .font(theme::body_style(13.0, 600.0))
+                        .color(p.parchment),
+                )
+                .child(
+                    text(format!("{covered} von {total} Cues"))
+                        .key("music-coverage")
+                        .font(theme::body_style(12.0, 600.0))
+                        .color(p.brass),
+                )
+                .child(
+                    text(status)
+                        .key("music-status")
+                        .font(theme::body_style(11.0, 400.0))
+                        .color(p.parchment_dim),
+                ),
+        );
+    if compact {
+        card = card
+            .child(
+                text_input(&ui.music_path, theme::body_style(12.0, 400.0))
+                    .key("music-path-field")
+                    .single_line()
+                    .w_full()
+                    .h(34.0)
+                    .on_edit(|s: &mut State| &mut s.extras.music_path),
+            )
+            .child(
+                row()
+                    .key("music-actions")
+                    .w_full()
+                    .gap(theme::SPACE_2)
+                    .child(extras_action_button(
+                        "Musik-Import starten",
+                        "music-import-button",
+                        disabled,
+                        compact,
+                        crate::app::extras_music_action,
+                    )),
+            );
+    } else {
+        card = card.child(
+            row()
+                .key("music-actions")
+                .w_full()
+                .gap(theme::SPACE_2)
+                .items_center()
+                .child(
+                    text_input(&ui.music_path, theme::body_style(12.0, 400.0))
+                        .key("music-path-field")
+                        .single_line()
+                        .grow(1.0)
+                        .h(34.0)
+                        .on_edit(|s: &mut State| &mut s.extras.music_path),
+                )
+                .child(extras_action_button(
+                    "Musik-Import starten",
+                    "music-import-button",
+                    disabled,
+                    compact,
+                    crate::app::extras_music_action,
+                )),
+        );
+    }
+    if let Some(report) = &ui.music_report {
+        card = card.child(
+            text(report.clone())
+                .key("music-report")
+                .font(theme::body_style(11.0, 500.0))
+                .color(p.tropic_light)
+                .wrap(),
+        );
+    }
+    if let Some(err) = &ui.music_error {
+        card = card.child(
+            text(err.clone())
+                .key("music-error")
+                .font(theme::body_style(11.0, 500.0))
+                .color(p.rum)
+                .wrap(),
+        );
+    }
+    theme::apply_card(card)
+}
+
 fn extras_action_button(
     label: &str,
     key: &str,
@@ -2000,7 +2110,8 @@ fn extras(stage: Stage, compact: bool, state: &State) -> El {
                     .color(p.parchment)
                     .wrap(),
             )
-            .child(extras_window(compact, state));
+            .child(extras_window(compact, state))
+            .child(extras_music_card(compact, state));
         if let Some(extra) = feedback {
             screen = screen.child(extra);
         }
@@ -2058,7 +2169,8 @@ fn extras(stage: Stage, compact: bool, state: &State) -> El {
         .gap(theme::SPACE_3)
         .child(head)
         .child(state_card)
-        .child(extras_window(compact, state));
+        .child(extras_window(compact, state))
+        .child(extras_music_card(compact, state));
     if let Some(extra) = feedback {
         screen = screen.child(extra);
     }
