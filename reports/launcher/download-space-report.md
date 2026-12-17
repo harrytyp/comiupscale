@@ -45,8 +45,24 @@ Neu: `launcher/tests/download_space.rs`
 ## Builder-Pruefung
 
 ```
-./launcher/cargo.sh check
-./launcher/cargo.sh test --test download_space   # 2/2
-./launcher/cargo.sh test --test download
-./launcher/cargo.sh test --test install_preflight
+./launcher/cargo.sh check                                          # rc=0
+./launcher/cargo.sh test --test download_space                     # 2/2, rc=0
+./launcher/cargo.sh test --lib services::download                  # 6/6, rc=0
+./launcher/cargo.sh test --test install_preflight                  # 3/3, rc=0
+./launcher/cargo.sh test -- --skip theme::tests                    # rc=101 (snapshots, s. u.)
+./launcher/cargo.sh test -- --skip theme::tests \
+    --skip snapshots_match_with_pixel_tolerance                    # rc=0
 ```
+
+Korrektur zur urspruenglichen Pruefzeile: Es gibt kein Integrationstarget
+`--test download` (`error: no test target named download`, rc=101); die
+Download-Modultests laufen als `--lib services::download` (6/6 gruen).
+
+Hinweise: `smoke.rs` (4/4) braucht
+`LD_LIBRARY_PATH=/opt/data/.playwright/chromium-1228/chrome-linux64` und
+`VK_ICD_FILENAMES=.../vk_swiftshader_icd.json`; der Wrapper-Default
+`/usr/lib/chromium/vk_swiftshader_icd.json` existiert hier nicht.
+`snapshots_match_with_pixel_tolerance` scheitert vorbestehend an
+`settings-640x400.png` (26,244 %, siehe `settings-state-report.md:58`,
+Baseline absichtlich unangetastet); `home-640x400.png` 0,0000 %. Keine
+Test-Assertion und keine Baseline wurde geaendert.
