@@ -830,7 +830,7 @@ fn existing_dir(path: &Path) -> PathBuf {
     PathBuf::from(".")
 }
 
-fn free_disk_bytes(path: &Path) -> u64 {
+pub(crate) fn free_disk_bytes(path: &Path) -> u64 {
     let dir = existing_dir(path);
     let output = Command::new("df").arg("-Pk").arg(&dir).output();
     match output {
