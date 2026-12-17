@@ -2300,6 +2300,7 @@ fn update_manifest_from_check(
             version: check.launcher_asset.version.clone(),
             assets: launcher_assets,
             helper_assets,
+            pipeline_assets: BTreeMap::new(),
             official_build: check.launcher_asset.official_build,
         },
         engines: vec![EngineRelease {
