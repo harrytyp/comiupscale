@@ -87,11 +87,15 @@ export NO_DEPS="${NO_DEPS:-0}"
 # ── System-Abhaengigkeiten ─────────────────────────────
 # Ein Befehl fuer den Nutzer: fehlt etwas, wird es hier installiert. Wer das nicht will,
 # ruft mit --no-deps auf und bekommt nur die Liste.
-if [ "${NO_DEPS:-0}" != "1" ] && [ -x "$(dirname "$0")/install-deps.sh" ]; then
-    if ! bash "$(dirname "$0")/install-deps.sh" --check >/dev/null 2>&1; then
+if [ -x "$SCRIPT_DIR/install-deps.sh" ]; then
+    if ! bash "$SCRIPT_DIR/install-deps.sh" --check; then
+        if [ "${NO_DEPS:-0}" = "1" ]; then
+            err "Missing build dependencies (see above). Run it yourself: bash build/install-deps.sh (or drop --no-deps)"
+            exit 1
+        fi
         info "Missing build dependencies, installing them now (this asks for sudo once)..."
-        bash "$(dirname "$0")/install-deps.sh" || {
-            error "Dependency install failed. Run it yourself: bash build/install-deps.sh"
+        bash "$SCRIPT_DIR/install-deps.sh" || {
+            err "Dependency install failed. Run it yourself: bash build/install-deps.sh"
             exit 1
         }
     fi
