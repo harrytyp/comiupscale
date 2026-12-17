@@ -2,7 +2,7 @@
 
 ## Ausgangslage (vorher)
 
-- `launcher/src/services/archive.rs:29-53` `safe_rel(name, what)` lehnte nur leere
+- `launcher/src/services/archive.rs:28-53` `safe_rel(name, what)` lehnte nur leere
   Namen, NUL, absolute Pfade (`/`, `\`), Laufwerkspraefixe (`:`), `..`-Ausbruch und
   leere Pfade ab. Windows-reservierte Basisnamen (`CON`, `PRN`, `AUX`, `NUL`,
   `COM1`..`COM9`, `LPT1`..`LPT9`, auch mit Punkt/Suffix) sowie Segmente mit
@@ -34,9 +34,18 @@
 - `extract_zip_rejects_windows_reserved_entry`: Ende-zu-Ende-Ablehnung von
   `build_zip(&[("CON", b"x", false)])` ohne Zielverzeichnis.
 
-## Offene Punkte / Builder-Pruefung
+## Builder-Pruefung
 
-- Builder-Lauf: `./launcher/cargo.sh check`, `./launcher/cargo.sh test --lib
-  services::archive` und `./launcher/cargo.sh test --test smoke`.
+- `./launcher/cargo.sh check`: rc=0.
+- `./launcher/cargo.sh test --lib services::archive`: 5/5 gruen (inkl. der 2
+  neuen Tests), rc=0.
+- `./launcher/cargo.sh test --test smoke`: 4/4 gruen, rc=0 (Headless mit
+  Puppeteer-SwiftShader per `VK_ICD_FILENAMES`/`LD_LIBRARY_PATH`, da der
+  Wrapper-Pfad `/usr/lib/chromium/...` hier nicht existiert).
+- Volle Suite `--no-fail-fast -- --skip theme::tests`: rc=0 ausser dem
+  vorbestehenden `snapshots_match_with_pixel_tolerance` an
+  `settings-640x400.png` (26,244 %, `settings-state-report.md:58`);
+  `catalog_freshness` 5/5, `update_apply` 11/11, `update_rollback` 6/6,
+  `self_build` 11/11, `engine_rollback` 4/4.
 - `reports/launcher/summary.md:117` kann nach Messlauf auf den neuen Stand
   aktualisiert werden; keine Score-Zahl betroffen.
