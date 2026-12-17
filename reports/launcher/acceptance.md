@@ -86,3 +86,34 @@ Status: **offen**, nicht erledigt.
 - Sichtpruefung an Kolja abschliessen (`docs/LAUNCHER_PLAN.md:430`).
 - Keine Aussage "laeuft auf allen Plattformen" ohne CI-Beleg
   (`docs/LAUNCHER_PLAN.md:138`).
+
+## Build- und Merge-Verifikation (Phase 8.1 Build-Lane)
+
+Stand: Branch `build/launcher-acceptance` auf `origin/main` `7a9297de`;
+Commit `12d75b45` per `git cherry-pick` uebernommen (neuer Commit
+`82516692`, nur `reports/launcher/acceptance.md`).
+
+- Plattenplatz vor dem Build: `df -m /opt/data` = 4253 MB frei (>= 3000 MB).
+- Sparse-Checkout um `LICENSES/` ergaenzt (`git sparse-checkout add LICENSES`)
+  fuer den Font-Lizenztest.
+- `./launcher/cargo.sh check`: rc=0, `Finished dev profile in 6.68s`.
+- `./launcher/cargo.sh test` mit SwiftShader-ICD
+  (`VK_ICD_FILENAMES=/opt/hermes/tools/chromium-1254/chrome-linux64/vk_swiftshader_icd.json`,
+  `LD_LIBRARY_PATH=/opt/hermes/tools/chromium-1254/chrome-linux64`): rc=0,
+  19 Testbinarys, insgesamt `268 passed; 0 failed`. Die Testzahl in den
+  Tabellen oben (248 Tests in `reports/launcher/phase72-report.md:126`)
+  bleibt unveraendert stehen.
+- C++-Build `flock /opt/data/projects/comi-hd/autopilot/build.lock make -j1`
+  im konfigurierten `scummvm/fork/build-x11` des Haupt-Repos (der Slot-Worktree
+  hat kein `build-x11`; der Branch aendert kein C++): rc=0, Ziel aktuell, keine
+  Ausgabe.
+- Zitat-Stichprobe gegen `df7e5c26` und die Berichtsdateien: `reports/launcher/`
+  ist zwischen `df7e5c26` und `7a9297de` unveraendert (nur `acceptance.md`
+  kommt hinzu); 111 `reports/launcher/<phase>.md`-Referenzen aufloesbar, 0
+  tote Zeilen; `phase4-hd-settings.md:37` (Kommando, Exit 0/406 Tests in Zeile
+  38), `phase4-hd-tab.md:35` (410 Tests), `phase72-report.md:126` (248 Tests),
+  `phase52-report.md:67-70` (check rc=0, update_apply 11, bin 91,
+  update_check 8) stimmen wortgleich.
+- Plattform-/Hardware-Fenster und Sichtpruefung an Kolja bleiben wie oben
+  `nicht gemessen` bzw. `offen`.
+- Merge `git merge --no-ff` auf `main`, Push `main=origin`.
