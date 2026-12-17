@@ -1544,6 +1544,84 @@ impl HomeUi {
     }
 }
 
+/// Settings screen values read from `comi-hd-state.json`.
+#[derive(Clone, Debug, PartialEq)]
+pub struct SettingsUi {
+    pub channel: String,
+    pub install_dir: String,
+    pub game_dir: String,
+    pub hd_path: String,
+    pub hd_base: String,
+    pub package_cache: String,
+    pub last_check: String,
+    pub official_build: String,
+}
+
+fn settings_status_value(value: Option<&str>) -> String {
+    match value.map(str::trim) {
+        Some(trimmed) if !trimmed.is_empty() => trimmed.to_owned(),
+        _ => HOME_STATUS_UNKNOWN.to_owned(),
+    }
+}
+
+pub fn settings_ui_from_doc(doc: Option<&crate::services::state::StateDoc>) -> SettingsUi {
+    match doc {
+        Some(doc) => SettingsUi {
+            channel: settings_status_value(doc.engine_channel.as_deref()),
+            install_dir: settings_status_value(doc.install_dir.as_deref()),
+            game_dir: settings_status_value(doc.game_dir.as_deref()),
+            hd_path: settings_status_value(doc.hd_path.as_deref()),
+            hd_base: settings_status_value(doc.hd_base_version.as_deref()),
+            package_cache: settings_status_value(doc.package_cache.as_deref()),
+            last_check: settings_status_value(doc.last_check.as_deref()),
+            official_build: if doc.official_build {
+                "ja".to_owned()
+            } else {
+                "nein".to_owned()
+            },
+        },
+        None => SettingsUi {
+            channel: HOME_STATUS_MISSING.to_owned(),
+            install_dir: HOME_STATUS_MISSING.to_owned(),
+            game_dir: HOME_STATUS_MISSING.to_owned(),
+            hd_path: HOME_STATUS_MISSING.to_owned(),
+            hd_base: HOME_STATUS_MISSING.to_owned(),
+            package_cache: HOME_STATUS_MISSING.to_owned(),
+            last_check: HOME_STATUS_MISSING.to_owned(),
+            official_build: HOME_STATUS_MISSING.to_owned(),
+        },
+    }
+}
+
+pub fn settings_ui_from_path(path: &std::path::Path) -> SettingsUi {
+    let doc = crate::services::state::read_state(path).ok().flatten();
+    settings_ui_from_doc(doc.as_ref())
+}
+
+impl SettingsUi {
+    fn production() -> Self {
+        let install_dir = std::env::current_exe()
+            .ok()
+            .and_then(|exe| exe.parent().map(|p| p.to_path_buf()))
+            .unwrap_or_else(|| std::path::PathBuf::from("."));
+        let state_path = install_dir.join("comi-hd-state.json");
+        settings_ui_from_path(&state_path)
+    }
+
+    fn demo() -> Self {
+        Self {
+            channel: "stable".to_owned(),
+            install_dir: "/opt/comi".to_owned(),
+            game_dir: "/games/COMI".to_owned(),
+            hd_path: "/games/COMI/hd".to_owned(),
+            hd_base: "1.0.0".to_owned(),
+            package_cache: "/opt/comi/cache".to_owned(),
+            last_check: "2026-12-17T14:34:00Z".to_owned(),
+            official_build: "ja".to_owned(),
+        }
+    }
+}
+
 /// Live state for the Update screen: installed versions, last check result,
 /// release tag, release-notes URL and a readable error line.
 #[derive(Clone, Debug, PartialEq)]
@@ -1702,6 +1780,7 @@ pub struct State {
     pub last_h: f32,
     pub update_notice: Option<String>,
     pub home: HomeUi,
+    pub settings: SettingsUi,
     pub update: UpdateUi,
     pub engine: EngineUi,
     pub upscaler: UpscalerUi,
@@ -1721,6 +1800,7 @@ impl Default for State {
             last_h: 0.0,
             update_notice: load_update_notice(),
             home: HomeUi::production(),
+            settings: SettingsUi::production(),
             update: UpdateUi::production(),
             engine: EngineUi::production(),
             upscaler: UpscalerUi::production(),
@@ -1743,6 +1823,7 @@ impl State {
             last_h: 0.0,
             update_notice: None,
             home: HomeUi::demo(),
+            settings: SettingsUi::demo(),
             update: UpdateUi::demo(),
             engine: EngineUi::demo(),
             upscaler: UpscalerUi::demo(stage),

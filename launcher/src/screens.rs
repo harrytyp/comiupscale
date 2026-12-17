@@ -289,6 +289,7 @@ pub fn screen_for(
         Page::Extras => extras(stage, compact, state),
         Page::Setup => setup(stage, compact, state),
         Page::Update => update(stage, compact, state),
+        Page::Settings => settings(stage, compact, state),
         _ => page_screen(page, stage, compact),
     }
 }
@@ -955,6 +956,104 @@ fn home(stage: Stage, compact: bool, state: &State) -> El {
         .child(status)
 }
 
+
+fn settings(stage: Stage, compact: bool, state: &State) -> El {
+    let spec = &SETTINGS;
+    let p = theme::palette();
+    let message = spec.message(stage);
+    let ui = &state.settings;
+
+    let head = row()
+        .key("screen-head")
+        .w_full()
+        .gap(theme::SPACE_3)
+        .items_start()
+        .flex_wrap()
+        .child(title_block(Page::Settings.title(), spec.subtitle, compact))
+        .child(badge(stage));
+
+    let mut detail_rows = Vec::new();
+    for (key, name, value) in [
+        ("settings-channel", "Update-Kanal", ui.channel.as_str()),
+        ("settings-install-dir", "Installationsordner", ui.install_dir.as_str()),
+        ("settings-game-dir", "Spielordner", ui.game_dir.as_str()),
+        ("settings-hd-path", "HD-Pfad", ui.hd_path.as_str()),
+        ("settings-hd-base", "HD-Basisversion", ui.hd_base.as_str()),
+        ("settings-package-cache", "Paket-Cache", ui.package_cache.as_str()),
+        ("settings-last-check", "Letzter Update-Check", ui.last_check.as_str()),
+        ("settings-official-build", "Offizieller Build", ui.official_build.as_str()),
+    ] {
+        detail_rows.push(
+            text(format!("{name}: {value}"))
+                .key(key)
+                .font(theme::body_style(13.0, 400.0))
+                .color(p.parchment_dim)
+                .wrap(),
+        );
+    }
+
+    let state_card = theme::apply_card(
+        col()
+            .key("state-card")
+            .w_full()
+            .gap(theme::SPACE_2)
+            .child(
+                text(message)
+                    .key("state-message")
+                    .font(theme::body_style(if compact { 13.0 } else { 14.0 }, 400.0))
+                    .color(p.parchment)
+                    .wrap(),
+            )
+            .children(detail_rows),
+    );
+
+    let primary_disabled = matches!(stage, Stage::Running | Stage::Disabled);
+    let primary_label = match stage {
+        Stage::Error => "Erneut versuchen",
+        Stage::Aborted => "Wiederaufnehmen",
+        _ => spec.primary,
+    };
+    let mut actions = row().key("actions").gap(theme::SPACE_3).flex_wrap();
+    actions = actions.child(action_button(primary_label, "action-button", primary_disabled, compact));
+    if stage == Stage::Running {
+        let s = theme::button_style();
+        let cancel = el()
+            .key("cancel-button")
+            .role("button")
+            .label("Abbrechen")
+            .focusable(true)
+            .on_press(|s: &mut State| s.stage = Stage::Empty)
+            .fill(p.ocean)
+            .radius(s.radius)
+            .border(1.0, p.ocean_light)
+            .px(theme::SPACE_4)
+            .py(s.padding_y)
+            .child(
+                text("Abbrechen")
+                    .font(theme::body_style(if compact { 14.0 } else { 15.0 }, 600.0))
+                    .color(p.parchment),
+            );
+        actions = actions.child(cancel);
+    }
+
+    let show_progress = !matches!(stage, Stage::Empty);
+    let show_log = !matches!(stage, Stage::Empty | Stage::Disabled);
+
+    let mut body = col()
+        .key("screen")
+        .w_full()
+        .grow(1.0)
+        .gap(theme::SPACE_3)
+        .child(head)
+        .child(state_card);
+    if show_progress {
+        body = body.child(progress(stage, &spec.steps));
+    }
+    if show_log {
+        body = body.child(log_window(spec, compact));
+    }
+    body.child(actions)
+}
 
 fn report_button(label: &str, key: &str, compact: bool) -> El {
     let p = theme::palette();
