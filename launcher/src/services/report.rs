@@ -130,6 +130,103 @@ fn replace_unc_paths(text: &str) -> String {
     out
 }
 
+fn is_word_byte(byte: u8) -> bool {
+    byte.is_ascii_alphanumeric() || byte == b'_'
+}
+
+fn token_run_end(
+    bytes: &[u8],
+    start: usize,
+    min_len: usize,
+    allowed: impl Fn(u8) -> bool,
+) -> Option<usize> {
+    let mut end = start;
+    while end < bytes.len() && allowed(bytes[end]) {
+        end += 1;
+    }
+    if end - start >= min_len {
+        Some(end)
+    } else {
+        None
+    }
+}
+
+fn replace_tokens(text: &str) -> String {
+    let bytes = text.as_bytes();
+    let mut out = String::with_capacity(text.len());
+    let mut i = 0usize;
+    while i < bytes.len() {
+        let at_boundary =
+            is_ascii_boundary(text, i) && (i == 0 || !is_word_byte(bytes[i - 1]));
+        if at_boundary {
+            if bytes[i..].starts_with(b"Bearer ") {
+                let start = i + b"Bearer ".len();
+                let mut end = start;
+                while end < bytes.len() && !bytes[end].is_ascii_whitespace() {
+                    end += 1;
+                }
+                if end - start >= 16 && is_ascii_boundary(text, end) {
+                    out.push_str("Bearer ");
+                    out.push_str("<TOKEN>");
+                    i = end;
+                    continue;
+                }
+            }
+            if bytes[i..].starts_with(b"github_pat_") {
+                let start = i + b"github_pat_".len();
+                if let Some(end) = token_run_end(bytes, start, 20, |b| {
+                    b.is_ascii_alphanumeric() || b == b'_'
+                }) {
+                    out.push_str("<TOKEN>");
+                    i = end;
+                    continue;
+                }
+            }
+            let gh_prefix = [
+                &b"ghp_"[..],
+                &b"gho_"[..],
+                &b"ghu_"[..],
+                &b"ghs_"[..],
+                &b"ghr_"[..],
+            ]
+            .iter()
+            .any(|prefix| bytes[i..].starts_with(*prefix));
+            if gh_prefix {
+                let start = i + 4;
+                if let Some(end) = token_run_end(bytes, start, 20, |b| b.is_ascii_alphanumeric()) {
+                    out.push_str("<TOKEN>");
+                    i = end;
+                    continue;
+                }
+            }
+            if bytes[i..].starts_with(b"sk-") || bytes[i..].starts_with(b"sk_") {
+                let start = i + 3;
+                if let Some(end) = token_run_end(bytes, start, 16, |b| {
+                    b.is_ascii_alphanumeric() || b == b'_' || b == b'-'
+                }) {
+                    out.push_str("<TOKEN>");
+                    i = end;
+                    continue;
+                }
+            }
+            if bytes[i..].starts_with(b"AKIA") {
+                let start = i + 4;
+                if let Some(end) = token_run_end(bytes, start, 16, |b| {
+                    b.is_ascii_uppercase() || b.is_ascii_digit()
+                }) {
+                    out.push_str("<TOKEN>");
+                    i = end;
+                    continue;
+                }
+            }
+        }
+        let ch = text[i..].chars().next().unwrap();
+        out.push(ch);
+        i += ch.len_utf8();
+    }
+    out
+}
+
 fn replace_windows_homes(text: &str, username: &str) -> String {
     if username.is_empty() {
         return text.to_owned();
@@ -173,10 +270,12 @@ fn replace_windows_homes(text: &str, username: &str) -> String {
     out
 }
 
-/// Reine Textfunktion: ersetzt Benutzername (auch gemischte Schreibweise),
-/// Home-Pfade (Unix und Windows-Laufwerk) und UNC-Pfade durch Platzhalter.
+/// Reine Textfunktion: ersetzt Token-Strings, Benutzername (auch gemischte
+/// Schreibweise), Home-Pfade (Unix und Windows-Laufwerk) und UNC-Pfade durch
+/// Platzhalter.
 pub fn redact_text(text: &str, redaction: &Redaction) -> String {
-    let mut out = replace_unc_paths(text);
+    let mut out = replace_tokens(text);
+    out = replace_unc_paths(&out);
     let username = redaction.username.as_str();
     let home = redaction.home.as_str();
     if !home.is_empty() {
@@ -645,6 +744,65 @@ mod tests {
         assert_eq!(count_case_insensitive(&clean, "c:\\users\\alice"), 0, "{clean}");
         assert_eq!(count_case_insensitive(&clean, "server"), 0, "{clean}");
         assert_eq!(count_case_insensitive(&clean, "share"), 0, "{clean}");
+    }
+
+    #[test]
+    fn redacts_common_token_shapes() {
+        let redaction = Redaction::new("Alice", "/home/Alice");
+        let tokens = [
+            "ghp_abcdefghijklmnopqrstuvwx",
+            "gho_abcdefghijklmnopqrstuvwx",
+            "ghu_abcdefghijklmnopqrstuvwx",
+            "ghs_abcdefghijklmnopqrstuvwx",
+            "ghr_abcdefghijklmnopqrstuvwx",
+            "github_pat_abcdefghijklmnopqrstuvwx_0123",
+            "sk-abcdefghijklmnop",
+            "sk_ze_abcdefghijklmnop",
+            "AKIAABCDEFGHIJKLMNOP",
+        ];
+        for token in tokens {
+            let text = format!("prefix {token} suffix");
+            let clean = redact_text(&text, &redaction);
+            assert_eq!(clean, "prefix <TOKEN> suffix", "{token} -> {clean}");
+        }
+        let bearer = "Authorization: Bearer abcdefghijklmnop1234";
+        assert_eq!(
+            redact_text(bearer, &redaction),
+            "Authorization: Bearer <TOKEN>"
+        );
+        let safe = "task-123 class sk-123 ghp_short github_pat_short AKIA123 \
+                    xghp_abcdefghijklmnopqrstuvwx";
+        assert_eq!(redact_text(safe, &redaction), safe);
+    }
+
+    #[test]
+    fn token_in_log_is_redacted_in_zip() {
+        let dir = temp_dir("token");
+        let launcher = dir.join("launcher.log");
+        let token = "ghp_abcdefghijklmnopqrstuvwx0123456789";
+        fs::write(
+            &launcher,
+            format!("Start ok\nAuthorization: Bearer abcdefghijklmnop1234\nToken: {token}\n"),
+        )
+        .unwrap();
+        let req = request_with_log(dir.join("engine.log"));
+        let sources = log_sources(
+            &req,
+            launcher,
+            dir.join("pipeline.log"),
+            dir.join("hd_state.log"),
+        );
+        let report = build_report_at(&input(sources), UNIX_EPOCH);
+        let extracted = extract_and_read(&report, &dir);
+        let all: String = extracted
+            .iter()
+            .map(|(_, bytes)| String::from_utf8_lossy(bytes).into_owned())
+            .collect::<Vec<_>>()
+            .join("\n");
+        assert!(all.contains("<TOKEN>"), "{all}");
+        assert!(!all.contains(token), "{all}");
+        assert!(!all.contains("abcdefghijklmnop1234"), "{all}");
+        let _ = fs::remove_dir_all(&dir);
     }
 
     #[test]
