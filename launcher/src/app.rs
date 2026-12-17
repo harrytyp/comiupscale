@@ -175,9 +175,44 @@ impl Stage {
     }
 }
 
+#[derive(Clone)]
+pub struct EngineLaunch {
+    inner: std::sync::Arc<std::sync::Mutex<EngineLaunchState>>,
+}
+
+struct EngineLaunchState {
+    session: Option<crate::services::engine::EngineSession>,
+    attempted: bool,
+}
+
+impl std::fmt::Debug for EngineLaunch {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("EngineLaunch")
+    }
+}
+
+impl PartialEq for EngineLaunch {
+    fn eq(&self, other: &Self) -> bool {
+        std::sync::Arc::ptr_eq(&self.inner, &other.inner)
+    }
+}
+
+impl Eq for EngineLaunch {}
+
+impl EngineLaunch {
+    fn new() -> Self {
+        Self {
+            inner: std::sync::Arc::new(std::sync::Mutex::new(EngineLaunchState {
+                session: None,
+                attempted: false,
+            })),
+        }
+    }
+}
+
 /// Live state for the engine version screen. The catalog and the on-disk
 /// locations come from the real installation; `switch_engine` is called by the
-/// screen action below.
+/// screen action below, `start` by the home screen's play button.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct EngineUi {
     pub catalog: crate::services::engine_versions::EngineCatalog,
@@ -186,10 +221,59 @@ pub struct EngineUi {
     pub engine_dir: std::path::PathBuf,
     pub cache_dir: std::path::PathBuf,
     pub state_path: std::path::PathBuf,
+    pub game_dir: Option<std::path::PathBuf>,
     pub installed_version: Option<String>,
     pub selected_version: Option<String>,
     pub report: Option<crate::services::engine_versions::EngineSwitchReport>,
     pub error: Option<String>,
+    pub launch: EngineLaunch,
+}
+
+fn engine_game_dir(
+    state_path: &std::path::Path,
+    engine_dir: &std::path::Path,
+) -> Option<std::path::PathBuf> {
+    if let Ok(Some(doc)) = crate::services::state::read_state(state_path) {
+        if let Some(hd_path) = doc.hd_path.as_deref().map(str::trim).filter(|v| !v.is_empty()) {
+            let path = std::path::PathBuf::from(hd_path);
+            let is_hd = path
+                .file_name()
+                .and_then(|name| name.to_str())
+                .map(|name| name.eq_ignore_ascii_case("hd"))
+                .unwrap_or(false);
+            if is_hd {
+                if let Some(parent) = path.parent().filter(|p| !p.as_os_str().is_empty()) {
+                    return Some(parent.to_path_buf());
+                }
+            }
+            return Some(path);
+        }
+    }
+    let ini_path = engine_dir.join("scummvm.ini");
+    if let Ok(Some(ini)) = crate::services::engine::read_scummvm_ini(&ini_path) {
+        if let Some((_, value)) = ini
+            .other
+            .iter()
+            .find(|(key, _)| key.eq_ignore_ascii_case("path"))
+        {
+            let trimmed = value.trim();
+            if !trimmed.is_empty() {
+                return Some(std::path::PathBuf::from(trimmed));
+            }
+        }
+    }
+    None
+}
+
+fn engine_binary_path(engine_dir: &std::path::Path) -> std::path::PathBuf {
+    #[cfg(windows)]
+    {
+        engine_dir.join("scummvm.exe")
+    }
+    #[cfg(not(windows))]
+    {
+        engine_dir.join("scummvm")
+    }
 }
 
 fn host_engine_platform() -> String {
@@ -211,6 +295,7 @@ impl EngineUi {
             .unwrap_or_else(|| std::path::PathBuf::from("."));
         let engine_dir = install_dir.clone();
         let state_path = engine_dir.join("comi-hd-state.json");
+        let game_dir = engine_game_dir(&state_path, &engine_dir);
         let cache_dir = crate::services::components::default_cache_dir()
             .unwrap_or_else(|| engine_dir.join("cache"));
         let mut candidates = vec![
@@ -273,10 +358,12 @@ impl EngineUi {
             engine_dir,
             cache_dir,
             state_path,
+            game_dir,
             installed_version,
             selected_version,
             report: None,
             error: None,
+            launch: EngineLaunch::new(),
         }
     }
 
@@ -289,10 +376,98 @@ impl EngineUi {
             engine_dir: std::path::PathBuf::from("engine"),
             cache_dir: std::path::PathBuf::from("cache"),
             state_path: std::path::PathBuf::from("engine/comi-hd-state.json"),
+            game_dir: None,
             installed_version: Some("v0.0.75".to_owned()),
             selected_version: Some("v0.0.75".to_owned()),
             report: None,
             error: None,
+            launch: EngineLaunch::new(),
+        }
+    }
+
+    /// Starts the game engine through the engine service layer. A second
+    /// attempt never spawns another process while the first session or a
+    /// previous attempt is still tracked.
+    pub fn start(&mut self) -> Result<crate::services::engine::EngineStatus, String> {
+        use crate::services::engine::{EngineRequest, EngineStatus, read_engine_status, start_engine};
+        self.error = None;
+        let handle = self.launch.clone();
+        let mut guard = match handle.inner.lock() {
+            Ok(guard) => guard,
+            Err(_) => {
+                let err = "engine: Start-Lock beschädigt.".to_owned();
+                self.error = Some(err.clone());
+                return Err(err);
+            }
+        };
+        if let Some(session) = guard.session.as_mut() {
+            let err = match session.status() {
+                Ok(status) if status.is_running() => {
+                    format!("Engine läuft bereits (PID {}).", session.pid())
+                }
+                Ok(_) => "Engine wurde bereits gestartet.".to_owned(),
+                Err(err) => err,
+            };
+            self.error = Some(err.clone());
+            return Err(err);
+        }
+        if guard.attempted {
+            let err = "Engine-Start wurde bereits versucht.".to_owned();
+            self.error = Some(err.clone());
+            return Err(err);
+        }
+        guard.attempted = true;
+
+        let game_dir = match self.game_dir.clone() {
+            Some(path) if !path.as_os_str().is_empty() => path,
+            _ => {
+                let err = "Spielordner fehlt.".to_owned();
+                self.error = Some(err.clone());
+                return Err(err);
+            }
+        };
+        if !game_dir.is_dir() {
+            let err = format!("Spielordner fehlt: {}", game_dir.display());
+            self.error = Some(err.clone());
+            return Err(err);
+        }
+
+        let status_path = self.state_path.with_file_name("engine.pid");
+        match read_engine_status(&status_path) {
+            Ok(EngineStatus::Stopped) => {}
+            Ok(EngineStatus::Running { pid }) => {
+                let err = format!("Engine läuft bereits (PID {pid}).");
+                self.error = Some(err.clone());
+                return Err(err);
+            }
+            Err(err) => {
+                self.error = Some(err.clone());
+                return Err(err);
+            }
+        }
+
+        let config_path = self.engine_dir.join("scummvm.ini");
+        let request = EngineRequest {
+            engine: engine_binary_path(&self.engine_dir),
+            game_dir,
+            config_path: config_path.is_file().then_some(config_path),
+            extra_args: Vec::new(),
+            log_path: self.state_path.with_file_name("engine.log"),
+            status_path,
+            lock_path: crate::services::engine::state_lock_path(&self.state_path),
+        };
+        match start_engine(&request) {
+            Ok(session) => {
+                let status = EngineStatus::Running {
+                    pid: session.pid(),
+                };
+                guard.session = Some(session);
+                Ok(status)
+            }
+            Err(err) => {
+                self.error = Some(err.clone());
+                Err(err)
+            }
         }
     }
 
@@ -685,6 +860,15 @@ impl ExtrasUi {
 pub fn engine_switch_action(s: &mut State) {
     match s.engine.switch_selected() {
         Ok(_) => s.stage = Stage::Success,
+        Err(_) => s.stage = Stage::Error,
+    }
+}
+
+/// Screen action for `play-button`: starts the game engine via the service
+/// layer and reports failures in `EngineUi::error` / the home status line.
+pub fn play_action(s: &mut State) {
+    match s.engine.start() {
+        Ok(_) => s.stage = Stage::Running,
         Err(_) => s.stage = Stage::Error,
     }
 }
