@@ -1068,6 +1068,195 @@ pub fn issue_open_action(s: &mut State) {
     s.report.report = Some(report);
 }
 
+fn file_name_from_url(url: &str) -> String {
+    let without_query = url.split(['?', '#']).next().unwrap_or(url);
+    without_query
+        .rsplit('/')
+        .next()
+        .filter(|name| !name.trim().is_empty())
+        .unwrap_or("download")
+        .to_owned()
+}
+
+fn production_engine_spec(state: &State) -> Result<crate::services::components::ComponentSpec, String> {
+    use crate::services::components::{Component, ComponentSpec};
+    let catalog = &state.engine.catalog;
+    let platform = state.engine.platform.as_str();
+    let release = state
+        .engine
+        .installed_version
+        .as_deref()
+        .and_then(|version| catalog.release(version))
+        .filter(|release| release.selectable(platform))
+        .or_else(|| {
+            state
+                .engine
+                .selected_version
+                .as_deref()
+                .and_then(|version| catalog.release(version))
+                .filter(|release| release.selectable(platform))
+        })
+        .or_else(|| {
+            catalog
+                .sorted_descending()
+                .into_iter()
+                .find(|release| release.selectable(platform))
+        })
+        .ok_or_else(|| {
+            format!("engine: keine auswaehlbare Version fuer Plattform {platform}")
+        })?;
+    let asset = release
+        .asset(platform)
+        .ok_or_else(|| format!("engine: kein Asset fuer Plattform {platform}"))?
+        .asset
+        .clone();
+    Ok(ComponentSpec {
+        component: Component::Engine,
+        version: release.version.clone(),
+        file_name: file_name_from_url(&asset.url),
+        url: asset.url,
+        size: asset.size,
+        sha256: asset.sha256,
+        entry_id: String::new(),
+        target_dir: String::new(),
+    })
+}
+
+/// Combines the existing pipeline manifest (`pipeline_components.json`) with an
+/// engine spec into one spec list covering every component in `Feature::ALL`.
+/// Mandatory incomplete entries surface the existing `feature_specs` error.
+pub fn repair_specs_from_manifest(
+    manifest_path: &std::path::Path,
+    platform: &str,
+    engine_spec: &crate::services::components::ComponentSpec,
+) -> Result<Vec<crate::services::components::ComponentSpec>, String> {
+    use crate::services::components::{self, ComponentSpec, Feature};
+    let manifest = components::load_pipeline_components_file(manifest_path)?;
+    let base_specs = [engine_spec.clone()];
+    let mut specs: Vec<ComponentSpec> = Vec::new();
+    for feature in Feature::ALL {
+        let feature_specs = components::feature_specs(&manifest, feature, platform, &base_specs)?;
+        for spec in feature_specs {
+            if !specs
+                .iter()
+                .any(|existing| existing.component == spec.component && existing.key() == spec.key())
+            {
+                specs.push(spec);
+            }
+        }
+    }
+    Ok(specs)
+}
+
+fn production_repair_specs(state: &State) -> Result<Vec<crate::services::components::ComponentSpec>, String> {
+    let engine_spec = production_engine_spec(state)?;
+    let manifest_path = crate::services::music::repo_root()
+        .join("setup_wizard")
+        .join("pipeline_components.json");
+    repair_specs_from_manifest(&manifest_path, &state.engine.platform, &engine_spec)
+}
+
+fn store_repair_result(s: &mut State, report: crate::services::components::RepairReport) {
+    let repaired_text = if report.repaired.is_empty() {
+        "keine".to_owned()
+    } else {
+        report
+            .repaired
+            .iter()
+            .map(|component| component.id())
+            .collect::<Vec<_>>()
+            .join(", ")
+    };
+    let skipped_text = if report.skipped.is_empty() {
+        "keine".to_owned()
+    } else {
+        report
+            .skipped
+            .iter()
+            .map(|component| component.id())
+            .collect::<Vec<_>>()
+            .join(", ")
+    };
+    s.packs.repair_error = None;
+    s.packs.repair_message = Some(format!(
+        "Reparatur abgeschlossen: {} repariert ({repaired_text}), {} uebersprungen ({skipped_text}), {} Bytes im Cache.",
+        report.repaired.len(),
+        report.skipped.len(),
+        report.bytes_on_disk
+    ));
+    s.packs.repair_report = Some(report);
+}
+
+fn store_repair_error(s: &mut State, err: String) {
+    s.packs.repair_report = None;
+    s.packs.repair_error = Some(err.clone());
+    s.packs.repair_message = Some(format!("Reparatur fehlgeschlagen: {err}"));
+}
+
+/// Testable core of the Packs repair action: runs `components::repair_all` with
+/// the supplied cache folder, specs and fetch adapter and stores the outcome in
+/// `PacksUi`.
+pub fn repair_action_with(
+    s: &mut State,
+    cache_dir: &std::path::Path,
+    specs: &[crate::services::components::ComponentSpec],
+    fetch: &mut dyn FnMut(
+        &crate::services::components::ComponentSpec,
+        &std::path::Path,
+    ) -> Result<(), String>,
+) {
+    s.packs.repair_message = None;
+    s.packs.repair_error = None;
+    s.packs.repair_report = None;
+    match crate::services::components::repair_all(cache_dir, specs, fetch) {
+        Ok(report) => store_repair_result(s, report),
+        Err(err) => store_repair_error(s, err),
+    }
+}
+
+/// Stores a spec-loading error in `PacksUi` without calling fetch; the same
+/// path the production handler takes for a missing or incomplete manifest.
+pub fn repair_action_with_spec_result(
+    s: &mut State,
+    cache_dir: &std::path::Path,
+    specs: Result<Vec<crate::services::components::ComponentSpec>, String>,
+    fetch: &mut dyn FnMut(
+        &crate::services::components::ComponentSpec,
+        &std::path::Path,
+    ) -> Result<(), String>,
+) {
+    match specs {
+        Ok(specs) => repair_action_with(s, cache_dir, &specs, fetch),
+        Err(err) => store_repair_error(s, err),
+    }
+}
+
+/// Screen action for `repair-button`: builds the production spec list from the
+/// pipeline manifest and engine catalog, then runs `repair_all` through the
+/// normal download path. Failures stay in `PacksUi` as a status line.
+pub fn repair_action(s: &mut State) {
+    let cache_dir = s.engine.cache_dir.clone();
+    match production_repair_specs(s) {
+        Ok(specs) => {
+            let opts = crate::services::download::DownloadOptions::default();
+            let mut fetch = |spec: &crate::services::components::ComponentSpec,
+                             dest: &std::path::Path|
+             -> Result<(), String> {
+                crate::services::download::download_to(
+                    &spec.url,
+                    dest,
+                    spec.size,
+                    &spec.sha256,
+                    &opts,
+                    &mut |_, _| true,
+                )
+            };
+            repair_action_with(s, &cache_dir, &specs, &mut fetch);
+        }
+        Err(err) => store_repair_error(s, err),
+    }
+}
+
 #[derive(Clone)]
 pub struct RunHandle {
     inner: std::sync::Arc<std::sync::Mutex<Option<crate::services::pipeline::RunningPipeline>>>,
@@ -1673,6 +1862,9 @@ pub struct PacksUi {
     pub components: String,
     pub hd_path: String,
     pub package_cache: String,
+    pub repair_message: Option<String>,
+    pub repair_error: Option<String>,
+    pub repair_report: Option<crate::services::components::RepairReport>,
 }
 
 fn packs_list_value(items: &[String]) -> String {
@@ -1697,6 +1889,9 @@ pub fn packs_ui_from_doc(doc: Option<&crate::services::state::StateDoc>) -> Pack
             components: packs_list_value(&doc.components),
             hd_path: settings_status_value(doc.hd_path.as_deref()),
             package_cache: settings_status_value(doc.package_cache.as_deref()),
+            repair_message: None,
+            repair_error: None,
+            repair_report: None,
         },
         None => PacksUi {
             hd_version: HOME_STATUS_MISSING.to_owned(),
@@ -1705,6 +1900,9 @@ pub fn packs_ui_from_doc(doc: Option<&crate::services::state::StateDoc>) -> Pack
             components: HOME_STATUS_MISSING.to_owned(),
             hd_path: HOME_STATUS_MISSING.to_owned(),
             package_cache: HOME_STATUS_MISSING.to_owned(),
+            repair_message: None,
+            repair_error: None,
+            repair_report: None,
         },
     }
 }
@@ -1732,6 +1930,9 @@ impl PacksUi {
             components: "1.204 (Hintergründe, Objekte, Kostüme, Fonts)".to_owned(),
             hd_path: "/games/COMI/hd".to_owned(),
             package_cache: "/opt/comi/cache".to_owned(),
+            repair_message: None,
+            repair_error: None,
+            repair_report: None,
         }
     }
 }
