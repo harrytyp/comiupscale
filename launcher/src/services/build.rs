@@ -1,7 +1,11 @@
-//! Selbstbau der Engine aus einem lokalen Repo-Ordner (`build/build-all.sh` +
-//! `scummvm/fork`): Vorflug, Start als eigener Prozessbaum mit Log und
-//! Lock, Abbruch nur des eigenen Baums, Artefaktpruefung und Uebernahme als
-//! lokale Engine-Version (`official_build=false`).
+//! Selbstbau der Engine aus einem lokalen Repo-Ordner oder einem Remote-Ref
+//! (`build/build-all.sh` + `scummvm/fork`): Vorflug, Start als eigener
+//! Prozessbaum mit Log und Lock, Abbruch nur des eigenen Baums,
+//! Artefaktpruefung und Uebernahme als lokale Engine-Version
+//! (`official_build=false`).
+//!
+//! Remote-Quellen werden als Source-Tarball geladen, sicher entpackt und mit
+//! festgehaltenem Commit-SHA an denselben Build-/Adopt-Pfad uebergeben.
 //!
 //! Der Dienst schreibt nie in die Installation. `adopt` liefert nur die fertigen
 //! Werte zurueck; der Aufrufer entscheidet ueber die Uebernahme.
@@ -15,13 +19,22 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::thread;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
+use sha2::{Digest, Sha256};
+
 use crate::platform;
 
-use super::download::sha256_file;
+use super::archive::{extract_tar_gz, Limits as ArchiveLimits};
+use super::download::{download_to, sha256_file, DownloadOptions};
+use super::json;
 use super::lock::Lock;
 use super::manifest::is_sha256;
 
 const TOOL_NAMES: [&str; 5] = ["make", "cmake", "pkg-config", "git", "bash"];
+pub const REMOTE_REPO: &str = "harrytyp/comiupscale";
+pub const DEFAULT_API_BASE: &str = "https://api.github.com/repos/harrytyp/comiupscale";
+pub const DEFAULT_ARCHIVE_BASE: &str = "https://github.com/harrytyp/comiupscale/archive";
+pub const MAX_TARBALL_BYTES: u64 = 512 * 1024 * 1024;
+const MAX_LOOKUP_BYTES: usize = 256 * 1024;
 pub const VERSION_TIMEOUT: Duration = Duration::from_secs(10);
 const CANCEL_GRACE: Duration = Duration::from_secs(2);
 const STOP_POLL: Duration = Duration::from_millis(20);
@@ -37,6 +50,13 @@ pub struct BuildSource {
     pub ref_name: String,
     pub dirty: bool,
     pub warnings: Vec<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct RemoteRef {
+    pub ref_name: String,
+    pub commit_sha: String,
+    pub archive_url: String,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -220,6 +240,304 @@ pub fn check_source(root: &Path) -> Result<BuildSource, String> {
     })
 }
 
+fn validate_ref_name(ref_name: &str) -> Result<&str, String> {
+    let trimmed = ref_name.trim();
+    if trimmed.is_empty() {
+        return Err("remote source: ref must not be empty".to_owned());
+    }
+    if trimmed
+        .bytes()
+        .any(|b| b.is_ascii_control() || b.is_ascii_whitespace())
+    {
+        return Err(format!(
+            "remote source: ref {ref_name:?} contains whitespace or control characters"
+        ));
+    }
+    Ok(trimmed)
+}
+
+fn encode_path_segment(value: &str) -> String {
+    let mut out = String::new();
+    for byte in value.bytes() {
+        if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
+            out.push(byte as char);
+        } else {
+            out.push_str(&format!("%{byte:02X}"));
+        }
+    }
+    out
+}
+
+fn normalize_commit_sha(raw: &str) -> Option<String> {
+    let text = raw.trim();
+    if text.len() == 40 && text.bytes().all(|b| b.is_ascii_hexdigit()) {
+        Some(text.to_ascii_lowercase())
+    } else {
+        None
+    }
+}
+
+fn remote_agent(opts: &DownloadOptions, follow_redirects: bool) -> ureq::Agent {
+    let _ = rustls::crypto::ring::default_provider().install_default();
+    ureq::Agent::config_builder()
+        .timeout_global(Some(opts.timeout))
+        .http_status_as_error(false)
+        .max_redirects(if follow_redirects { 10 } else { 0 })
+        .max_redirects_will_error(false)
+        .build()
+        .new_agent()
+}
+
+pub fn resolve_remote_ref_with(
+    ref_name: &str,
+    api_base: &str,
+    archive_base: &str,
+    opts: &DownloadOptions,
+) -> Result<RemoteRef, String> {
+    let name = validate_ref_name(ref_name)?;
+    let url = format!(
+        "{}/commits/{}",
+        api_base.trim_end_matches('/'),
+        encode_path_segment(name)
+    );
+    let agent = remote_agent(opts, true);
+    let mut response = agent
+        .get(&url)
+        .header("User-Agent", &opts.user_agent)
+        .header("Accept", "application/vnd.github+json")
+        .call()
+        .map_err(|e| format!("remote source: cannot resolve ref {name:?}: {e}"))?;
+    let status = response.status().as_u16();
+    if status == 404 || status == 422 {
+        return Err(format!(
+            "remote source: unknown ref {name:?} in {REMOTE_REPO} (server answered {status})"
+        ));
+    }
+    if status != 200 {
+        return Err(format!(
+            "remote source: cannot resolve ref {name:?} in {REMOTE_REPO} (server answered {status})"
+        ));
+    }
+    let mut body = Vec::new();
+    response
+        .body_mut()
+        .as_reader()
+        .take(MAX_LOOKUP_BYTES as u64 + 1)
+        .read_to_end(&mut body)
+        .map_err(|e| format!("remote source: cannot read commit lookup for ref {name:?}: {e}"))?;
+    if body.len() > MAX_LOOKUP_BYTES {
+        return Err(format!(
+            "remote source: commit lookup for ref {name:?} exceeds {MAX_LOOKUP_BYTES} bytes"
+        ));
+    }
+    let text = std::str::from_utf8(&body)
+        .map_err(|e| format!("remote source: commit lookup for ref {name:?} is not UTF-8: {e}"))?;
+    let value = json::parse(text).map_err(|e| {
+        format!("remote source: invalid commit lookup response for ref {name:?}: {e}")
+    })?;
+    let raw = value.str_field("sha").ok_or_else(|| {
+        format!("remote source: commit lookup for ref {name:?} has no `sha` field")
+    })?;
+    let commit_sha = normalize_commit_sha(raw).ok_or_else(|| {
+        format!("remote source: commit lookup for ref {name:?} returned invalid sha {raw:?}")
+    })?;
+    let archive_url = format!(
+        "{}/{}.tar.gz",
+        archive_base.trim_end_matches('/'),
+        commit_sha
+    );
+    Ok(RemoteRef {
+        ref_name: name.to_owned(),
+        commit_sha,
+        archive_url,
+    })
+}
+
+pub fn resolve_remote_ref(ref_name: &str) -> Result<RemoteRef, String> {
+    resolve_remote_ref_with(
+        ref_name,
+        DEFAULT_API_BASE,
+        DEFAULT_ARCHIVE_BASE,
+        &DownloadOptions::default(),
+    )
+}
+
+fn probe_tarball(url: &str, opts: &DownloadOptions) -> Result<(u64, String), String> {
+    let agent = remote_agent(opts, true);
+    let mut response = agent
+        .get(url)
+        .header("User-Agent", &opts.user_agent)
+        .call()
+        .map_err(|e| format!("remote source: cannot fetch source tarball from {url}: {e}"))?;
+    let status = response.status().as_u16();
+    if status == 404 {
+        return Err(format!("remote source: source tarball not found at {url}"));
+    }
+    if status != 200 {
+        return Err(format!(
+            "remote source: server answered {status} for source tarball {url}"
+        ));
+    }
+    let declared = response
+        .headers()
+        .get("content-length")
+        .and_then(|value| value.to_str().ok())
+        .and_then(|text| text.parse::<u64>().ok());
+    if let Some(len) = declared {
+        if len == 0 {
+            return Err("remote source: source tarball is empty".to_owned());
+        }
+        if len > MAX_TARBALL_BYTES {
+            return Err(format!(
+                "remote source: source tarball is {len} bytes, limit is {MAX_TARBALL_BYTES}"
+            ));
+        }
+    }
+    let mut reader = response.body_mut().as_reader();
+    let mut hasher = Sha256::new();
+    let mut total: u64 = 0;
+    let mut buf = [0u8; 65536];
+    loop {
+        let n = reader.read(&mut buf).map_err(|e| {
+            format!("remote source: cannot read source tarball from {url}: {e}")
+        })?;
+        if n == 0 {
+            break;
+        }
+        total += n as u64;
+        if total > MAX_TARBALL_BYTES {
+            return Err(format!(
+                "remote source: source tarball exceeds the {MAX_TARBALL_BYTES} byte limit"
+            ));
+        }
+        hasher.update(&buf[..n]);
+    }
+    if total == 0 {
+        return Err("remote source: source tarball is empty".to_owned());
+    }
+    let digest = hasher.finalize();
+    let mut sha256 = String::with_capacity(64);
+    for byte in digest {
+        sha256.push_str(&format!("{byte:02x}"));
+    }
+    Ok((total, sha256))
+}
+
+fn find_extracted_root(extract_dir: &Path) -> Result<PathBuf, String> {
+    if extract_dir.join("build").join("build-all.sh").exists() {
+        return Ok(extract_dir.to_path_buf());
+    }
+    let mut dirs = Vec::new();
+    let entries = fs::read_dir(extract_dir)
+        .map_err(|e| format!("remote source: cannot inspect extracted tarball: {e}"))?;
+    for entry in entries {
+        let entry = entry
+            .map_err(|e| format!("remote source: cannot inspect extracted tarball: {e}"))?;
+        let is_dir = entry
+            .file_type()
+            .map(|kind| kind.is_dir())
+            .unwrap_or(false);
+        if is_dir {
+            dirs.push(entry.path());
+        }
+    }
+    if dirs.len() == 1 {
+        Ok(dirs.remove(0))
+    } else {
+        Ok(extract_dir.to_path_buf())
+    }
+}
+
+fn validate_remote_source_paths(root: &Path) -> Result<(PathBuf, PathBuf), String> {
+    if !root.is_dir() {
+        return Err(format!(
+            "remote source: extracted tarball has no source folder at {}",
+            root.display()
+        ));
+    }
+    let script = root.join("build").join("build-all.sh");
+    if !script.is_file() {
+        return Err(format!(
+            "remote source: extracted tarball is missing build/build-all.sh at {}",
+            script.display()
+        ));
+    }
+    let fork = root.join("scummvm").join("fork");
+    if !fork.is_dir() {
+        return Err(format!(
+            "remote source: extracted tarball is missing scummvm/fork at {}",
+            fork.display()
+        ));
+    }
+    Ok((script, fork))
+}
+
+pub fn fetch_remote_source_with(
+    ref_name: &str,
+    work_dir: &Path,
+    api_base: &str,
+    archive_base: &str,
+    opts: &DownloadOptions,
+) -> Result<BuildSource, String> {
+    let resolved = resolve_remote_ref_with(ref_name, api_base, archive_base, opts)?;
+    fs::create_dir_all(work_dir).map_err(|e| {
+        format!(
+            "remote source: cannot create work folder {}: {e}",
+            work_dir.display()
+        )
+    })?;
+    let (size, expected_sha256) = probe_tarball(&resolved.archive_url, opts)?;
+    let archive_path = work_dir.join(format!("source-{}.tar.gz", resolved.commit_sha));
+    download_to(
+        &resolved.archive_url,
+        &archive_path,
+        size,
+        &expected_sha256,
+        opts,
+        &mut |_, _| true,
+    )
+    .map_err(|e| format!("remote source: cannot download source tarball: {e}"))?;
+    let bytes = fs::read(&archive_path).map_err(|e| {
+        format!(
+            "remote source: cannot read source tarball {}: {e}",
+            archive_path.display()
+        )
+    })?;
+    let extract_dir = loop {
+        let candidate = work_dir.join(format!(
+            "tree-{}-{}",
+            std::process::id(),
+            TEMP_COUNTER.fetch_add(1, Ordering::Relaxed)
+        ));
+        if !candidate.exists() {
+            break candidate;
+        }
+    };
+    extract_tar_gz(&bytes, &extract_dir, ArchiveLimits::default())
+        .map_err(|e| format!("remote source: cannot extract source tarball: {e}"))?;
+    let root = find_extracted_root(&extract_dir)?;
+    let (script, fork) = validate_remote_source_paths(&root)?;
+    Ok(BuildSource {
+        root,
+        build_script: script,
+        fork_dir: fork,
+        commit_sha: resolved.commit_sha,
+        ref_name: resolved.ref_name,
+        dirty: false,
+        warnings: Vec::new(),
+    })
+}
+
+pub fn fetch_remote_source(ref_name: &str, work_dir: &Path) -> Result<BuildSource, String> {
+    fetch_remote_source_with(
+        ref_name,
+        work_dir,
+        DEFAULT_API_BASE,
+        DEFAULT_ARCHIVE_BASE,
+        &DownloadOptions::default(),
+    )
+}
+
 fn executable_file(path: &Path) -> bool {
     let Ok(metadata) = fs::metadata(path) else {
         return false;
@@ -304,6 +622,16 @@ pub fn preflight_with_path(root: &Path, search_path: &OsStr) -> Result<Preflight
 pub fn preflight(root: &Path) -> Result<Preflight, String> {
     let path = std::env::var_os("PATH").unwrap_or_default();
     preflight_with_path(root, &path)
+}
+
+pub fn preflight_source_with_path(source: BuildSource, search_path: &OsStr) -> Preflight {
+    let toolchain = check_toolchain_with_path(search_path);
+    Preflight { source, toolchain }
+}
+
+pub fn preflight_source(source: BuildSource) -> Preflight {
+    let path = std::env::var_os("PATH").unwrap_or_default();
+    preflight_source_with_path(source, &path)
 }
 
 pub fn detect_format(bytes: &[u8]) -> Option<BinaryFormat> {
