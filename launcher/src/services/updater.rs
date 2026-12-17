@@ -2590,6 +2590,7 @@ pub fn rollback_with(
             patches: previous_doc.map(|d| d.patches.clone()).unwrap_or_default(),
             official_build: true,
             engine_channel: previous_doc.and_then(|d| d.engine_channel.clone()),
+            language: previous_doc.and_then(|d| d.language.clone()),
             install_dir: previous_doc.and_then(|d| d.install_dir.clone()),
             game_dir: previous_doc.and_then(|d| d.game_dir.clone()),
             hd_base_version: previous_doc.and_then(|d| d.hd_base_version.clone()),

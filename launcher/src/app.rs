@@ -3,6 +3,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 use rune::{Cx, El, col, el, row, text};
 
+use comi_hd_launcher::i18n::{self, Language};
 use crate::screens;
 use crate::services::platform_caps::Platform;
 use crate::theme;
@@ -85,19 +86,23 @@ impl Page {
         }
     }
 
-    pub fn title(self) -> &'static str {
+    pub fn title_key(self) -> &'static str {
         match self {
-            Self::Home => "Übersicht",
-            Self::Setup => "Einrichtung",
-            Self::Packs => "HD-Pakete",
-            Self::Upscaler => "Upscaler",
-            Self::Extras => "Extras",
-            Self::Settings => "Einstellungen",
-            Self::Update => "Update",
-            Self::Logs => "Logs",
-            Self::Versions => "Versionen",
-            Self::Engine => "Engine",
+            Self::Home => "page.home",
+            Self::Setup => "page.setup",
+            Self::Packs => "page.packs",
+            Self::Upscaler => "page.upscaler",
+            Self::Extras => "page.extras",
+            Self::Settings => "page.settings",
+            Self::Update => "page.update",
+            Self::Logs => "page.logs",
+            Self::Versions => "page.versions",
+            Self::Engine => "page.engine",
         }
+    }
+
+    pub fn title(self, language: Language) -> &'static str {
+        i18n::t(language, self.title_key())
     }
 
     pub fn nav_key(self) -> &'static str {
@@ -112,6 +117,21 @@ impl Page {
             Self::Logs => "nav-logs",
             Self::Versions => "nav-versions",
             Self::Engine => "nav-engine",
+        }
+    }
+
+    pub fn nav_translation_key(self) -> &'static str {
+        match self {
+            Self::Home => "nav.home",
+            Self::Setup => "nav.setup",
+            Self::Packs => "nav.packs",
+            Self::Upscaler => "nav.upscaler",
+            Self::Extras => "nav.extras",
+            Self::Settings => "nav.settings",
+            Self::Update => "nav.update",
+            Self::Logs => "nav.logs",
+            Self::Versions => "nav.versions",
+            Self::Engine => "nav.engine",
         }
     }
 }
@@ -1883,6 +1903,7 @@ impl HomeUi {
 #[derive(Clone, Debug, PartialEq)]
 pub struct SettingsUi {
     pub channel: String,
+    pub language: String,
     pub install_dir: String,
     pub game_dir: String,
     pub hd_path: String,
@@ -1899,10 +1920,25 @@ fn settings_status_value(value: Option<&str>) -> String {
     }
 }
 
+pub fn language_from_doc(doc: Option<&crate::services::state::StateDoc>) -> Language {
+    match doc.and_then(|doc| doc.language.as_deref()) {
+        Some("en") => Language::En,
+        _ => Language::De,
+    }
+}
+
+pub fn language_code(language: Language) -> &'static str {
+    match language {
+        Language::De => "de",
+        Language::En => "en",
+    }
+}
+
 pub fn settings_ui_from_doc(doc: Option<&crate::services::state::StateDoc>) -> SettingsUi {
     match doc {
         Some(doc) => SettingsUi {
             channel: settings_status_value(doc.engine_channel.as_deref()),
+            language: language_code(language_from_doc(Some(doc))).to_owned(),
             install_dir: settings_status_value(doc.install_dir.as_deref()),
             game_dir: settings_status_value(doc.game_dir.as_deref()),
             hd_path: settings_status_value(doc.hd_path.as_deref()),
@@ -1917,6 +1953,7 @@ pub fn settings_ui_from_doc(doc: Option<&crate::services::state::StateDoc>) -> S
         },
         None => SettingsUi {
             channel: HOME_STATUS_MISSING.to_owned(),
+            language: "de".to_owned(),
             install_dir: HOME_STATUS_MISSING.to_owned(),
             game_dir: HOME_STATUS_MISSING.to_owned(),
             hd_path: HOME_STATUS_MISSING.to_owned(),
@@ -1946,6 +1983,7 @@ impl SettingsUi {
     fn demo() -> Self {
         Self {
             channel: "stable".to_owned(),
+            language: "de".to_owned(),
             install_dir: "/opt/comi".to_owned(),
             game_dir: "/games/COMI".to_owned(),
             hd_path: "/games/COMI/hd".to_owned(),
@@ -2400,6 +2438,7 @@ pub fn update_rollback_with_fetch(
 pub struct State {
     pub page: Page,
     pub stage: Stage,
+    pub language: Language,
     pub saved_size: Option<(f32, f32)>,
     pub restored: bool,
     pub last_w: f32,
@@ -2425,9 +2464,18 @@ impl Default for State {
 
 impl State {
     fn production() -> Self {
+        let install_dir = std::env::current_exe()
+            .ok()
+            .and_then(|exe| exe.parent().map(|p| p.to_path_buf()))
+            .unwrap_or_else(|| std::path::PathBuf::from("."));
+        let doc = crate::services::state::read_state(&install_dir.join("comi-hd-state.json"))
+            .ok()
+            .flatten();
+        let language = language_from_doc(doc.as_ref());
         let mut state = Self {
             page: Page::Home,
             stage: Stage::Empty,
+            language,
             saved_size: load_window_size(),
             restored: false,
             last_w: 0.0,
@@ -2453,6 +2501,7 @@ impl State {
         Self {
             page,
             stage,
+            language: Language::De,
             saved_size: None,
             restored: true,
             last_w: 0.0,
@@ -2564,11 +2613,11 @@ pub fn view(s: &State, c: &mut Cx<State>) -> El {
     let compact = win_w < 700.0;
     let pad = if compact { theme::SPACE_4 } else { theme::SPACE_6 };
 
-    let heading = text("COMI HD Launcher")
+    let heading = text(i18n::t(s.language, "app.title"))
         .key("title")
         .font(theme::display_style(if compact { 18.0 } else { 22.0 }, 600.0))
         .color(p.brass);
-    let page_label = text(s.page.title())
+    let page_label = text(s.page.title(s.language))
         .key("header-page-title")
         .font(theme::body_style(if compact { 13.0 } else { 15.0 }, 400.0))
         .color(p.parchment_dim);
@@ -2592,7 +2641,7 @@ pub fn view(s: &State, c: &mut Cx<State>) -> El {
         )
         .child(header_right);
 
-    let nav = nav_row(s.page, compact);
+    let nav = nav_row(s.page, compact, s.language);
 
     let body = screens::screen(s.page, s.stage, compact, s)
         .key("screen-body")
@@ -2643,11 +2692,16 @@ fn back_button(compact: bool) -> El {
         .py(style.padding_y)
 }
 
-fn nav_row(current: Page, compact: bool) -> El {
-    nav_row_for(Platform::host(), current, compact)
+fn nav_row(current: Page, compact: bool, language: Language) -> El {
+    nav_row_for(Platform::host(), current, compact, language)
 }
 
-fn nav_row_for(platform: Platform, current: Page, compact: bool) -> El {
+fn nav_row_for(
+    platform: Platform,
+    current: Page,
+    compact: bool,
+    language: Language,
+) -> El {
     let tab = theme::tab_style();
     let hidden_nav = |page: Page| matches!(page, Page::Logs | Page::Versions | Page::Engine);
     let extra_nav = hidden_nav(current);
@@ -2661,10 +2715,11 @@ fn nav_row_for(platform: Platform, current: Page, compact: bool) -> El {
         let active = page == current;
         let fill = if active { tab.active_fill } else { tab.inactive_fill };
         let color = if active { tab.active_text } else { tab.inactive_text };
+        let label = i18n::t(language, page.nav_translation_key());
         let mut button = el()
             .key(page.nav_key())
             .role("tab")
-            .label(page.title())
+            .label(label)
             .focusable(true)
             .on_press(move |s: &mut State| s.page = page)
             .fill(fill)
@@ -2673,7 +2728,7 @@ fn nav_row_for(platform: Platform, current: Page, compact: bool) -> El {
             .px(nav_px)
             .py(tab.padding_y)
             .child(
-                text(page.title())
+                text(label)
                     .font(theme::body_style(if compact { 12.0 } else { 13.0 }, if active { 600.0 } else { 500.0 }))
                     .color(color),
             );
