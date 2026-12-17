@@ -1,19 +1,25 @@
 #!/usr/bin/env python3
-"""Generate the HD version catalog (`hd_versions.json`) from GitHub releases.
+"""Generate the HD (`hd_versions.json`) and engine (`engine_versions.json`) catalogs from GitHub releases.
 
-The catalog format is documented in `launcher/src/services/catalog.rs` and
+The HD catalog format is documented in `launcher/src/services/catalog.rs`, the
+engine catalog format in `launcher/src/services/engine_versions.rs`; both are
 checked by `tests/test_release_catalog.py`. HD releases (`hd_assets_v*`) become
 versions. Their recipes are built from `scripts/patches_manifest.txt`; every
 recipe package is checked against the matching release asset (URL, size,
 SHA-256). Versions without a complete recipe/asset chain stay visible with
 `complete: false`.
 
+Engine releases (`v*`) become engine catalog entries. Platform packages named
+`comi-hd-engine-<platform>.zip` map to `linux`, `macos` or `windows`; missing
+SHA-256 or size metadata is reported as a warning and the asset is omitted.
+File manifests (`files`) are left empty until a release job knows them.
+
 Release input: `--releases PATH` reads a GitHub API release list from a fixture
 file (offline tests). Without it, the GitHub API is queried through `gh api`
 (or urllib with GITHUB_TOKEN as a fallback).
 
 Usage:
-  python3 scripts/generate_release_catalog.py --releases tests/data/github_releases_fixture.json --output hd_versions.json
+  python3 scripts/generate_release_catalog.py --releases tests/data/github_releases_fixture.json --output hd_versions.json --engine-output engine_versions.json
   python3 scripts/generate_release_catalog.py --output hd_versions.json
 """
 from __future__ import annotations
@@ -30,12 +36,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_RECIPE = ROOT / "scripts" / "patches_manifest.txt"
 DEFAULT_OUTPUT = ROOT / "hd_versions.json"
+DEFAULT_ENGINE_OUTPUT = ROOT / "engine_versions.json"
 DEFAULT_REPO = "harrytyp/comiupscale"
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SHA_RE = re.compile(r"^[0-9a-f]{64}$")
 HD_TAG_RE = re.compile(r"^hd_assets_v(\d+(?:\.\d+)+)$")
 ENGINE_TAG_RE = re.compile(r"^v(\d+(?:\.\d+)+)$")
+ENGINE_ASSET_RE = re.compile(r"^comi-hd-engine-([a-z0-9-]+)\.zip$")
+ENGINE_PLATFORMS = {
+    "linux-x64": "linux",
+    "macos-arm64": "macos",
+    "windows-x64": "windows",
+}
 
 
 def parse_version(text: str) -> tuple[int, ...]:
@@ -284,18 +297,96 @@ def build_catalog(releases: list[dict], recipe_entries: list[dict]) -> tuple[dic
     return {"schema": 1, "versions": catalog_versions}, warnings
 
 
+def build_engine_catalog(releases: list[dict], warnings: list[str]) -> dict:
+    engine_releases: dict[str, dict] = {}
+    for release in releases:
+        if not isinstance(release, dict):
+            continue
+        tag = str(release.get("tag_name") or release.get("tag") or "").strip()
+        if ENGINE_TAG_RE.match(tag):
+            engine_releases[tag] = release
+    ordered = sorted(engine_releases, key=parse_version, reverse=True)
+    catalog_releases = []
+    for tag in ordered:
+        release = engine_releases[tag]
+        published = str(release.get("published_at") or release.get("created_at") or "")
+        date = published[:10]
+        if not DATE_RE.match(date):
+            date = "1970-01-01"
+        notes_url = str(release.get("html_url") or "")
+        if not notes_url.startswith(("https://", "http://")):
+            notes_url = f"https://github.com/{DEFAULT_REPO}/releases/tag/{tag}"
+        assets: dict[str, dict] = {}
+        raw_assets = release.get("assets") or []
+        if not isinstance(raw_assets, list):
+            raw_assets = []
+        for asset in raw_assets:
+            if not isinstance(asset, dict):
+                continue
+            name = str(asset.get("name") or "")
+            match = ENGINE_ASSET_RE.match(name)
+            if not match:
+                continue
+            platform = ENGINE_PLATFORMS.get(match.group(1))
+            if platform is None:
+                warnings.append(f"{tag}: unknown engine platform in asset {name!r}; skipped")
+                continue
+            url = asset.get("browser_download_url") or asset.get("url")
+            if not isinstance(url, str) or not url.startswith(("https://", "http://")):
+                warnings.append(f"{tag}: engine asset {name} has no http(s) url; skipped")
+                continue
+            size = asset.get("size")
+            if isinstance(size, bool) or not isinstance(size, int) or size <= 0:
+                warnings.append(f"{tag}: engine asset {name} has no positive size; skipped")
+                continue
+            sha = asset_sha256(asset)
+            if sha is None:
+                warnings.append(f"{tag}: engine asset {name} has no sha256 metadata; skipped")
+                continue
+            assets[platform] = {
+                "url": url,
+                "size": size,
+                "sha256": sha,
+                "files": [],
+            }
+        catalog_releases.append(
+            {
+                "version": tag,
+                "tag": tag,
+                "date": date,
+                "notes_url": notes_url,
+                "assets": assets,
+            }
+        )
+    return {"schema": 1, "releases": catalog_releases}
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--releases", help="GitHub API fixture JSON file ('-' for stdin); default: gh/API")
     parser.add_argument("--recipe", default=str(DEFAULT_RECIPE), help="recipe manifest path")
     parser.add_argument("--output", default=str(DEFAULT_OUTPUT), help="output catalog path ('-' for stdout)")
+    parser.add_argument(
+        "--engine-output",
+        default=None,
+        help="engine catalog output path ('-' for stdout); default: engine_versions.json beside --output",
+    )
     parser.add_argument("--repo", default=DEFAULT_REPO, help="GitHub repository owner/name")
     parser.add_argument("--strict", action="store_true", help="exit non-zero if any version is incomplete")
     args = parser.parse_args(argv)
 
+    if args.engine_output is None:
+        if args.output == "-":
+            engine_output = str(DEFAULT_ENGINE_OUTPUT)
+        else:
+            engine_output = str(Path(args.output).with_name("engine_versions.json"))
+    else:
+        engine_output = args.engine_output
+
     releases = fetch_releases(args.repo, args.releases)
     recipe = parse_recipe(Path(args.recipe))
     catalog, warnings = build_catalog(releases, recipe)
+    engine_catalog = build_engine_catalog(releases, warnings)
     for warning in warnings:
         print(f"WARN: {warning}", file=sys.stderr)
     text = json.dumps(catalog, indent=2, ensure_ascii=False) + "\n"
@@ -310,6 +401,18 @@ def main(argv: list[str] | None = None) -> int:
             f"{output}: {len(catalog['versions'])} versions, {complete_count} complete, "
             f"{len(warnings)} warning(s)"
         )
+    engine_text = json.dumps(engine_catalog, indent=2, ensure_ascii=False) + "\n"
+    if engine_output == "-":
+        sys.stdout.write(engine_text)
+    else:
+        engine_path = Path(engine_output)
+        engine_path.parent.mkdir(parents=True, exist_ok=True)
+        engine_path.write_text(engine_text, encoding="utf-8")
+        summary = (
+            f"{engine_path}: {len(engine_catalog['releases'])} engine release(s), "
+            f"{len(warnings)} warning(s)"
+        )
+        print(summary, file=sys.stdout if args.output != "-" else sys.stderr)
     if args.strict and warnings:
         return 1
     return 0

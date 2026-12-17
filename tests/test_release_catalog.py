@@ -98,6 +98,24 @@ def validate_catalog_shape(test, catalog):
             test.assertRegex(package["sha256"], SHA_RE)
 
 
+def run_generator_command(releases_path, output_path, engine_output=None, recipe_path=RECIPE_PATH, strict=False):
+    command = [
+        sys.executable,
+        GENERATOR_PATH,
+        "--releases",
+        releases_path,
+        "--recipe",
+        recipe_path,
+        "--output",
+        output_path,
+    ]
+    if engine_output is not None:
+        command.extend(["--engine-output", engine_output])
+    if strict:
+        command.append("--strict")
+    return subprocess.run(command, capture_output=True, text=True)
+
+
 def run_generator(releases_path, output_path):
     subprocess.run(
         [
@@ -204,6 +222,165 @@ class ReleaseCatalogTest(unittest.TestCase):
                 and version["recipe"]
                 and any(p["kind"] == "base" for p in version["recipe"])
             )
+
+    def test_engine_catalog_from_release_fixture_keeps_three_releases(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = os.path.join(tmp, "hd_versions.json")
+            engine_output = os.path.join(tmp, "engine_versions.json")
+            result = run_generator_command(RELEASES_FIXTURE_PATH, output, engine_output)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            hd = load_catalog(output)
+            self.assertEqual(hd, load_catalog(CATALOG_PATH))
+            self.assertEqual(len(hd["versions"]), 10)
+            engine = load_catalog(engine_output)
+            self.assertEqual(engine["schema"], 1)
+            versions = [release["version"] for release in engine["releases"]]
+            self.assertEqual(versions, ["v0.0.3", "v0.0.2", "v0.0.1"])
+            for release in engine["releases"]:
+                self.assertEqual(release["tag"], release["version"])
+                self.assertRegex(release["date"], DATE_RE)
+                self.assertTrue(release["notes_url"].startswith(("https://", "http://")))
+                self.assertEqual(release["assets"], {})
+
+    def test_engine_catalog_maps_engine_assets_to_platforms(self):
+        sha_linux = "a" * 64
+        sha_macos = "b" * 64
+        sha_windows = "c" * 64
+        releases = [
+            {
+                "tag_name": "v0.0.2",
+                "published_at": "2026-11-25T10:00:00Z",
+                "html_url": "https://github.com/harrytyp/comiupscale/releases/tag/v0.0.2",
+                "assets": [
+                    {
+                        "name": "comi-hd-engine-linux-x64.zip",
+                        "browser_download_url": "https://example.invalid/engine/linux-x64.zip",
+                        "size": 111,
+                        "digest": "sha256:" + sha_linux,
+                    },
+                    {
+                        "name": "comi-hd-engine-macos-arm64.zip",
+                        "url": "https://example.invalid/engine/macos-arm64.zip",
+                        "size": 222,
+                        "sha256": sha_macos,
+                    },
+                    {
+                        "name": "comi-hd-engine-windows-x64.zip",
+                        "browser_download_url": "https://example.invalid/engine/windows-x64.zip",
+                        "size": 333,
+                        "digest": "sha256:" + sha_windows.upper(),
+                    },
+                ],
+            },
+            {
+                "tag_name": "v0.0.1",
+                "published_at": "2026-11-24T10:00:00Z",
+                "html_url": "https://github.com/harrytyp/comiupscale/releases/tag/v0.0.1",
+                "assets": [],
+            },
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            empty_recipe = os.path.join(tmp, "empty_recipe.txt")
+            with open(empty_recipe, "w", encoding="utf-8") as fh:
+                fh.write("")
+            releases_path = os.path.join(tmp, "engine_releases.json")
+            with open(releases_path, "w", encoding="utf-8") as fh:
+                json.dump(releases, fh)
+            output = os.path.join(tmp, "hd.json")
+            engine_output = os.path.join(tmp, "engine.json")
+            result = run_generator_command(
+                releases_path, output, engine_output, recipe_path=empty_recipe
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            engine = load_catalog(engine_output)
+            self.assertEqual(engine["schema"], 1)
+            self.assertEqual([r["version"] for r in engine["releases"]], ["v0.0.2", "v0.0.1"])
+            by_version = {r["version"]: r for r in engine["releases"]}
+            newer = by_version["v0.0.2"]
+            self.assertEqual(newer["tag"], "v0.0.2")
+            self.assertEqual(newer["date"], "2026-11-25")
+            self.assertEqual(
+                newer["notes_url"],
+                "https://github.com/harrytyp/comiupscale/releases/tag/v0.0.2",
+            )
+            self.assertEqual(
+                newer["assets"]["linux"],
+                {
+                    "url": "https://example.invalid/engine/linux-x64.zip",
+                    "size": 111,
+                    "sha256": sha_linux,
+                    "files": [],
+                },
+            )
+            self.assertEqual(
+                newer["assets"]["macos"],
+                {
+                    "url": "https://example.invalid/engine/macos-arm64.zip",
+                    "size": 222,
+                    "sha256": sha_macos,
+                    "files": [],
+                },
+            )
+            self.assertEqual(
+                newer["assets"]["windows"],
+                {
+                    "url": "https://example.invalid/engine/windows-x64.zip",
+                    "size": 333,
+                    "sha256": sha_windows,
+                    "files": [],
+                },
+            )
+            self.assertEqual(by_version["v0.0.1"]["assets"], {})
+
+    def test_engine_catalog_missing_sha_or_size_warns_and_strict_fails(self):
+        releases = [
+            {
+                "tag_name": "v0.0.3",
+                "published_at": "2026-11-26T10:00:00Z",
+                "html_url": "https://github.com/harrytyp/comiupscale/releases/tag/v0.0.3",
+                "assets": [
+                    {
+                        "name": "comi-hd-engine-linux-x64.zip",
+                        "browser_download_url": "https://example.invalid/engine/linux-x64.zip",
+                        "size": 10,
+                        "digest": "sha256:" + "d" * 64,
+                    },
+                    {
+                        "name": "comi-hd-engine-macos-arm64.zip",
+                        "browser_download_url": "https://example.invalid/engine/macos-arm64.zip",
+                        "size": 20,
+                    },
+                    {
+                        "name": "comi-hd-engine-windows-x64.zip",
+                        "browser_download_url": "https://example.invalid/engine/windows-x64.zip",
+                        "digest": "sha256:" + "e" * 64,
+                    },
+                ],
+            }
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            empty_recipe = os.path.join(tmp, "empty_recipe.txt")
+            with open(empty_recipe, "w", encoding="utf-8") as fh:
+                fh.write("")
+            releases_path = os.path.join(tmp, "engine_releases.json")
+            with open(releases_path, "w", encoding="utf-8") as fh:
+                json.dump(releases, fh)
+            output = os.path.join(tmp, "hd.json")
+            engine_output = os.path.join(tmp, "engine.json")
+            result = run_generator_command(
+                releases_path, output, engine_output, recipe_path=empty_recipe
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("WARN: v0.0.3: engine asset comi-hd-engine-macos-arm64.zip has no sha256 metadata", result.stderr)
+            self.assertIn("WARN: v0.0.3: engine asset comi-hd-engine-windows-x64.zip has no positive size", result.stderr)
+            engine = load_catalog(engine_output)
+            self.assertEqual(list(engine["releases"][0]["assets"]), ["linux"])
+
+            strict_result = run_generator_command(
+                releases_path, output, engine_output, recipe_path=empty_recipe, strict=True
+            )
+            self.assertEqual(strict_result.returncode, 1)
+            self.assertIn("WARN: v0.0.3: engine asset comi-hd-engine-macos-arm64.zip has no sha256 metadata", strict_result.stderr)
 
 
 if __name__ == "__main__":
