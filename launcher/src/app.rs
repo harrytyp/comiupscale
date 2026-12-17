@@ -4,6 +4,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use rune::{Cx, El, col, el, row, text};
 
 use crate::screens;
+use crate::services::platform_caps::Platform;
 use crate::theme;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -34,6 +35,22 @@ impl Page {
         Page::Versions,
         Page::Engine,
     ];
+
+    pub fn available_on(self, platform: Platform) -> bool {
+        let caps = platform.capabilities();
+        match self {
+            Self::Upscaler => caps.full_upscaler,
+            Self::Extras => caps.local_videos || caps.music_conversion,
+            _ => true,
+        }
+    }
+
+    pub fn all_for(platform: Platform) -> Vec<Self> {
+        Self::ALL
+            .into_iter()
+            .filter(|page| page.available_on(platform))
+            .collect()
+    }
 
     pub fn parse(value: &str) -> Result<Self, String> {
         match value {
@@ -1296,13 +1313,17 @@ fn back_button(compact: bool) -> El {
 }
 
 fn nav_row(current: Page, compact: bool) -> El {
+    nav_row_for(Platform::host(), current, compact)
+}
+
+fn nav_row_for(platform: Platform, current: Page, compact: bool) -> El {
     let tab = theme::tab_style();
     let hidden_nav = |page: Page| matches!(page, Page::Logs | Page::Versions | Page::Engine);
     let extra_nav = hidden_nav(current);
     let nav_px = if extra_nav { 8.0 } else { tab.padding_x };
     let nav_gap = if extra_nav { 4.0 } else { theme::SPACE_2 };
     let mut items = Vec::new();
-    for page in Page::ALL {
+    for page in Page::all_for(platform) {
         if hidden_nav(page) && page != current {
             continue;
         }
