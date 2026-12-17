@@ -98,3 +98,19 @@ Snapshots und Assets blieben unberuehrt.
   Lauf noch "Build und Tests stehen aus" (`reports/launcher/hilfe-info-report.md:34-36`).
   Der Layouttest fuer den nachfolgenden Extras-Scroll-Fix `f49b32b6` ist
   ausdruecklich offen vermerkt.
+
+## Korrektur: Nachzug auf `origin/main` `7b9bac2d` (`34356781`)
+
+Branch `summary-nachzug` wurde auf `7b9bac2d` (Merge `i18n-verdrahtung`
+`34356781`) nachgezogen. Zwei i18n-Aussagen des Stands `ef780e5e` waren gegen
+`main` ueberholt und wurden korrigiert:
+
+| Zeile in `summary.md` | Aenderung | Belege |
+| --- | --- | --- |
+| Sprachfaehigkeit | Seitentitel/Navigation ueber i18n verdrahtet und `language` im StateDoc; offen bleiben Persistenz der manuellen Sprachwahl und Knopftexte/weitere Texte | `Commit 34356781` (Merge `7b9bac2d`); `launcher/src/screens.rs:1498,1678,1940,2377,2868,3037`, `launcher/src/app.rs:104,2620,2718`, `launcher/src/services/state.rs:22,43,70,113,157,426`, `launcher/tests/i18n.rs`, `reports/launcher/i18n-verdrahtung-report.md:17-66` |
+| Screen 7 Einstellungen | Settings-Titel, `settings-language`-Zeile und Navigation ueber i18n sowie `language` im StateDoc; offen bleiben Theme-Helligkeit, Persistenz der manuellen Sprachwahl und Knopftexte | `Commit 34356781` (Merge `7b9bac2d`); `launcher/src/app.rs:104,1906,2620,2718`, `launcher/src/screens.rs:1214,1227,1498,1678,1940,2377,2868,3037`, `launcher/src/services/state.rs:22,43,70,113,157,426`, `reports/launcher/i18n-verdrahtung-report.md:54-66` |
+| Sammlung Offene Punkte | `i18n-Screen-Verdrahtung` durch `Persistenz der manuellen Sprachwahl/Knopftexte` ersetzt | `34356781` |
+
+Laut `reports/launcher/i18n-verdrahtung-report.md:76-90` fehlen die
+Sprachwahl-Knoepfe/Schreibweg und die uebrigen Texte (Subtitles, Buttons,
+Status, Logs); `Language::from_env` bleibt ungenutzt.
