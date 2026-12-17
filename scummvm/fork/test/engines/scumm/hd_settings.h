@@ -182,8 +182,12 @@ public:
 
 	void test_domain_detection() {
 		TS_ASSERT(Scumm::isComiHdDomain("scumm", "comi"));
+		TS_ASSERT(Scumm::isComiHdDomain("scumm", "comi-de"));
+		TS_ASSERT(Scumm::isComiHdDomain("scumm", "COMI-DE"));
 		TS_ASSERT(!Scumm::isComiHdDomain("scumm", "monkey"));
+		TS_ASSERT(!Scumm::isComiHdDomain("scumm", "comi2"));
 		TS_ASSERT(!Scumm::isComiHdDomain("agos", "comi"));
+		TS_ASSERT(!Scumm::isComiHdDomain("agos", "comi-de"));
 	}
 
 	void test_load_settings_defaults() {
