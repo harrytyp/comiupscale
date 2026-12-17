@@ -1,6 +1,6 @@
 # Release-Manifest: Pipeline-Paket je Plattform
 
-Stand: 2026-12-17, Branch `release-pipeline-asset` auf `origin/main` `7b9bac2d`.
+Stand: 2026-12-17, Branch `release-pipeline-asset` auf `0a061cff` basiert und auf `origin/main` `aa7334d5` nachgezogen.
 
 Rolle coder: kein Build, kein `cargo`, kein Emulator, keine Messung; nur Skript,
 Parser, Tests und dieser Bericht geaendert. Keine Score-Zahl bewegt: COMI 12
