@@ -282,7 +282,7 @@ pub fn screen_for(
     }
     match page {
         Page::Home => home(stage, compact, state),
-        Page::Logs => logs(stage, compact),
+        Page::Logs => logs(stage, compact, state),
         Page::Versions => versions(stage, compact),
         Page::Engine => engine(stage, compact, state),
         Page::Upscaler => upscaler(stage, compact, state),
@@ -950,8 +950,7 @@ fn report_button(label: &str, key: &str, compact: bool) -> El {
             .role("button")
             .label(label)
             .focusable(true)
-            .size(if compact { 200.0 } else { 220.0 }, 44.0)
-            .on_press(|_s: &mut State| {}),
+            .size(if compact { 200.0 } else { 220.0 }, 44.0),
     )
     .child(
         text(label)
@@ -961,20 +960,31 @@ fn report_button(label: &str, key: &str, compact: bool) -> El {
     .border(1.5, p.brass_dark)
 }
 
-fn logs(stage: Stage, compact: bool) -> El {
+fn logs(stage: Stage, compact: bool, state: &State) -> El {
     let p = theme::palette();
     let spec = &LOGS;
     let message = spec.message(stage);
+    let report_status = state
+        .report
+        .error
+        .clone()
+        .or_else(|| state.report.message.clone());
 
     let actions = row()
         .key("actions")
         .gap(theme::SPACE_3)
         .flex_wrap()
-        .child(report_button("Report speichern", "report-save-button", compact))
-        .child(report_button("Issue öffnen", "issue-open-button", compact));
+        .child(
+            report_button("Report speichern", "report-save-button", compact)
+                .on_press(crate::app::report_save_action),
+        )
+        .child(
+            report_button("Issue öffnen", "issue-open-button", compact)
+                .on_press(crate::app::issue_open_action),
+        );
 
     if compact {
-        return col()
+        let mut body = col()
             .key("screen")
             .w_full()
             .grow(1.0)
@@ -985,7 +995,17 @@ fn logs(stage: Stage, compact: bool) -> El {
                     .font(theme::body_style(13.0, 400.0))
                     .color(p.parchment)
                     .wrap(),
-            )
+            );
+        if let Some(status) = report_status {
+            body = body.child(
+                text(status)
+                    .key("report-status")
+                    .font(theme::body_style(12.0, 400.0))
+                    .color(p.parchment)
+                    .wrap(),
+            );
+        }
+        return body
             .child(log_window(spec, compact))
             .child(actions);
     }
@@ -999,18 +1019,28 @@ fn logs(stage: Stage, compact: bool) -> El {
         .child(title_block("Logs", spec.subtitle, compact))
         .child(badge(stage));
 
+    let mut state_card = col()
+        .key("state-card")
+        .w_full()
+        .gap(theme::SPACE_2)
+        .child(
+            text(message)
+                .key("state-message")
+                .font(theme::body_style(if compact { 13.0 } else { 14.0 }, 400.0))
+                .color(p.parchment)
+                .wrap(),
+        );
+    if let Some(status) = report_status {
+        state_card = state_card.child(
+            text(status)
+                .key("report-status")
+                .font(theme::body_style(12.0, 400.0))
+                .color(p.parchment)
+                .wrap(),
+        );
+    }
     let state_card = theme::apply_card(
-        col()
-            .key("state-card")
-            .w_full()
-            .gap(theme::SPACE_2)
-            .child(
-                text(message)
-                    .key("state-message")
-                    .font(theme::body_style(if compact { 13.0 } else { 14.0 }, 400.0))
-                    .color(p.parchment)
-                    .wrap(),
-            )
+        state_card
             .child(details(spec))
             .child(
                 text(format!(

@@ -873,6 +873,159 @@ pub fn play_action(s: &mut State) {
     }
 }
 
+/// Title used for the prefilled GitHub issue URL.
+pub const ISSUE_TITLE: &str = "COMI HD Fehlerbericht";
+
+/// State of the report save / issue open buttons on the Logs page. Logs are
+/// looked up next to `EngineUi::state_path` (`launcher.log`, `pipeline.log`,
+/// `hd_state.log`, `engine.log`); the ZIP is written into that same folder.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ReportUi {
+    pub redaction: crate::services::report::Redaction,
+    pub report: Option<crate::services::report::Report>,
+    pub report_path: Option<std::path::PathBuf>,
+    pub issue_url: Option<String>,
+    pub message: Option<String>,
+    pub error: Option<String>,
+}
+
+impl ReportUi {
+    fn production() -> Self {
+        let home = std::env::var_os("HOME")
+            .filter(|value| !value.is_empty())
+            .map(std::path::PathBuf::from)
+            .unwrap_or_default();
+        let home_text = home.to_string_lossy().into_owned();
+        let username = home
+            .file_name()
+            .and_then(|name| name.to_str())
+            .unwrap_or("")
+            .to_owned();
+        Self {
+            redaction: crate::services::report::Redaction::new(username, home_text),
+            report: None,
+            report_path: None,
+            issue_url: None,
+            message: None,
+            error: None,
+        }
+    }
+
+    fn demo() -> Self {
+        Self::production()
+    }
+}
+
+fn report_output_dir(state_path: &std::path::Path) -> std::path::PathBuf {
+    state_path
+        .parent()
+        .filter(|parent| !parent.as_os_str().is_empty())
+        .map(std::path::Path::to_path_buf)
+        .unwrap_or_else(|| std::path::PathBuf::from("."))
+}
+
+fn report_input_for(state: &State) -> crate::services::report::ReportInput {
+    let state_path = &state.engine.state_path;
+    let engine = state_path.with_file_name(if cfg!(windows) {
+        "scummvm.exe"
+    } else {
+        "scummvm"
+    });
+    let request = crate::services::engine::EngineRequest {
+        engine,
+        game_dir: state.engine.game_dir.clone().unwrap_or_default(),
+        config_path: None,
+        extra_args: Vec::new(),
+        log_path: state_path.with_file_name("engine.log"),
+        status_path: state_path.with_file_name("engine.pid"),
+        lock_path: crate::services::engine::state_lock_path(state_path),
+    };
+    let sources = crate::services::report::log_sources(
+        &request,
+        state_path.with_file_name("launcher.log"),
+        state_path.with_file_name("pipeline.log"),
+        state_path.with_file_name("hd_state.log"),
+    );
+    let doc = crate::services::state::read_state(state_path).ok().flatten();
+    fn non_empty(value: Option<&str>) -> Option<String> {
+        value
+            .map(str::trim)
+            .filter(|text| !text.is_empty())
+            .map(str::to_owned)
+    }
+    let launcher_version = non_empty(doc.as_ref().map(|d| d.launcher_version.as_str()))
+        .unwrap_or_else(|| env!("CARGO_PKG_VERSION").to_owned());
+    let engine_version = non_empty(doc.as_ref().map(|d| d.engine_version.as_str()))
+        .or_else(|| state.engine.installed_version.clone())
+        .unwrap_or_else(|| "unbekannt".to_owned());
+    let hd_version = non_empty(doc.as_ref().map(|d| d.hd_version.as_str()))
+        .unwrap_or_else(|| "unbekannt".to_owned());
+    crate::services::report::ReportInput {
+        sources,
+        redaction: state.report.redaction.clone(),
+        launcher_version,
+        engine_version,
+        hd_version,
+    }
+}
+
+fn build_report_for(state: &State) -> crate::services::report::Report {
+    let input = report_input_for(state);
+    crate::services::report::build_report(&input)
+}
+
+/// Screen action for `report-save-button`: builds the redacted report ZIP from
+/// the log sources available next to the state file and stores it beside the
+/// state file. Failures become a status line instead of a panic.
+pub fn report_save_action(s: &mut State) {
+    s.report.message = None;
+    s.report.error = None;
+    let report = build_report_for(s);
+    let dir = report_output_dir(&s.engine.state_path);
+    let path = dir.join(&report.zip_name);
+    let result = std::fs::create_dir_all(&dir)
+        .map_err(|err| format!("Report-Ordner {}: {err}", dir.display()))
+        .and_then(|_| {
+            std::fs::write(&path, &report.zip)
+                .map_err(|err| format!("Report {}: {err}", path.display()))
+        });
+    match result {
+        Ok(()) => {
+            let missing = if report.missing.is_empty() {
+                "keine".to_owned()
+            } else {
+                report.missing.join(", ")
+            };
+            s.report.message = Some(format!(
+                "Report gespeichert: {} ({} Quellen, fehlend: {missing})",
+                path.display(),
+                report.present_sources
+            ));
+            s.report.report_path = Some(path);
+            s.report.report = Some(report);
+        }
+        Err(err) => {
+            s.report.error = Some(err.clone());
+            s.report.message = Some(format!("Report fehlgeschlagen: {err}"));
+        }
+    }
+}
+
+/// Screen action for `issue-open-button`: builds the prefilled GitHub issue URL
+/// and exposes it through `ReportUi::issue_url` and the status line.
+pub fn issue_open_action(s: &mut State) {
+    let report = s
+        .report
+        .report
+        .clone()
+        .unwrap_or_else(|| build_report_for(s));
+    let url = crate::services::report::issue_url(&report, ISSUE_TITLE);
+    s.report.issue_url = Some(url.clone());
+    s.report.message = Some(format!("Issue-URL: {url}"));
+    s.report.error = None;
+    s.report.report = Some(report);
+}
+
 #[derive(Clone)]
 pub struct RunHandle {
     inner: std::sync::Arc<std::sync::Mutex<Option<crate::services::pipeline::RunningPipeline>>>,
@@ -1345,6 +1498,7 @@ pub struct State {
     pub upscaler: UpscalerUi,
     pub extras: ExtrasUi,
     pub byod: ByodUi,
+    pub report: ReportUi,
 }
 
 impl Default for State {
@@ -1361,6 +1515,7 @@ impl Default for State {
             upscaler: UpscalerUi::production(),
             extras: ExtrasUi::production(),
             byod: ByodUi::production(),
+            report: ReportUi::production(),
         }
     }
 }
@@ -1380,6 +1535,7 @@ impl State {
             upscaler: UpscalerUi::demo(stage),
             extras: ExtrasUi::demo(),
             byod: ByodUi::demo(),
+            report: ReportUi::demo(),
         }
     }
 }
