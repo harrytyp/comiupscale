@@ -84,10 +84,100 @@ pub fn candidates(os: Os, home: &Path) -> Vec<PathBuf> {
     }
 }
 
+/// Extracts the Steam install folder from `reg query ... /v SteamPath` output.
+pub fn parse_steam_reg_output(output: &str) -> Vec<PathBuf> {
+    for line in output.lines() {
+        let Some(value) = reg_sz_value(line, "SteamPath") else {
+            continue;
+        };
+        let normalized = value.replace('\\', "/");
+        let base = clean_path(Path::new(normalized.trim_end_matches('/')));
+        return vec![clean_path(
+            &base
+                .join("steamapps/common")
+                .join("The Curse of Monkey Island"),
+        )];
+    }
+    Vec::new()
+}
+
+/// Extracts GOG install folders from `reg query ...\Games /s` output.
+pub fn parse_gog_reg_output(output: &str) -> Vec<PathBuf> {
+    output
+        .lines()
+        .filter_map(|line| reg_sz_value(line, "path"))
+        .filter(|value| is_windows_absolute(value))
+        .map(|value| clean_path(Path::new(&value.replace('\\', "/"))))
+        .collect()
+}
+
+fn reg_sz_value<'a>(line: &'a str, name: &str) -> Option<&'a str> {
+    let trimmed = line.trim();
+    let (left, right) = trimmed.split_once("REG_SZ")?;
+    if left.trim() != name {
+        return None;
+    }
+    let value = right.trim();
+    if value.is_empty() {
+        None
+    } else {
+        Some(value)
+    }
+}
+
+fn is_windows_absolute(value: &str) -> bool {
+    let bytes = value.as_bytes();
+    let drive = bytes.len() >= 3
+        && bytes[0].is_ascii_alphabetic()
+        && bytes[1] == b':'
+        && (bytes[2] == b'\\' || bytes[2] == b'/');
+    let unc = value.starts_with(r"\\") || value.starts_with("//");
+    drive || unc
+}
+
+/// Steam/GOG install folders from the Windows registry; empty without Windows.
+pub fn registry_candidates() -> Vec<PathBuf> {
+    #[cfg(windows)]
+    {
+        let mut found = Vec::new();
+        if let Some(output) = run_reg(&["query", r"HKCU\Software\Valve\Steam", "/v", "SteamPath"]) {
+            found.extend(parse_steam_reg_output(&output));
+        }
+        let gog = run_reg(&[
+            "query",
+            r"HKLM\SOFTWARE\WOW6432Node\GOG.com\Games",
+            "/s",
+        ])
+        .or_else(|| run_reg(&["query", r"HKLM\SOFTWARE\GOG.com\Games", "/s"]));
+        if let Some(output) = gog {
+            found.extend(parse_gog_reg_output(&output));
+        }
+        found
+    }
+    #[cfg(not(windows))]
+    {
+        Vec::new()
+    }
+}
+
+#[cfg(windows)]
+fn run_reg(args: &[&str]) -> Option<String> {
+    let output = std::process::Command::new("reg").args(args).output().ok()?;
+    if !output.status.success() {
+        return None;
+    }
+    Some(String::from_utf8_lossy(&output.stdout).into_owned())
+}
+
 /// Existing game folders among the known candidates, in candidate order.
 pub fn find_candidates(os: Os, home: &Path) -> Vec<PathBuf> {
-    candidates(os, home)
-        .into_iter()
+    let mut all = candidates(os, home);
+    if os == Os::Windows {
+        all.extend(registry_candidates());
+    }
+    let mut seen = BTreeSet::new();
+    all.into_iter()
+        .filter(|path| seen.insert(clean_path(path)))
         .filter(|path| validate_game_dir(path).is_ok())
         .collect()
 }
@@ -228,5 +318,46 @@ mod tests {
         );
         assert_eq!(clean_path(Path::new("a/../b")), PathBuf::from("b"));
         assert_eq!(clean_path(Path::new("../a")), PathBuf::from("../a"));
+    }
+
+    #[test]
+    fn steam_registry_fixture_yields_candidate() {
+        let fixture = "\r\nHKEY_CURRENT_USER\\Software\\Valve\\Steam\r\n    SteamPath    REG_SZ    C:/Program Files (x86)/Steam\r\n\r\n";
+        assert_eq!(
+            parse_steam_reg_output(fixture),
+            vec![PathBuf::from(
+                "C:/Program Files (x86)/Steam/steamapps/common/The Curse of Monkey Island"
+            )]
+        );
+        let backslash = "HKEY_CURRENT_USER\\Software\\Valve\\Steam\n    SteamPath    REG_SZ    D:\\Steam Library\\Steam\n";
+        assert_eq!(
+            parse_steam_reg_output(backslash),
+            vec![PathBuf::from(
+                "D:/Steam Library/Steam/steamapps/common/The Curse of Monkey Island"
+            )]
+        );
+        assert!(parse_steam_reg_output("    gameName    REG_SZ    Steam\n").is_empty());
+    }
+
+    #[test]
+    fn gog_registry_fixture_yields_install_paths() {
+        let fixture = "HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\GOG.com\\Games\\123\n    gameName    REG_SZ    The Curse of Monkey Island\n    exe    REG_SZ    C:\\GOG Games\\The Curse of Monkey Island\\COMI.EXE\n    path    REG_SZ    C:\\GOG Games\\The Curse of Monkey Island\n\nHKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\GOG.com\\Games\\456\n    gameName    REG_SZ    Other Game\n    path    REG_SZ    D:\\Games\\Other Game\n    exe    REG_SZ    D:\\Games\\Other Game\\other.exe\n";
+        assert_eq!(
+            parse_gog_reg_output(fixture),
+            vec![
+                PathBuf::from("C:/GOG Games/The Curse of Monkey Island"),
+                PathBuf::from("D:/Games/Other Game"),
+            ]
+        );
+        let unc = parse_gog_reg_output("    path    REG_SZ    \\\\server\\share\\Game\n");
+        assert_eq!(unc.len(), 1);
+        assert!(normalize_display(&unc[0]).ends_with("server/share/Game"));
+        assert!(parse_gog_reg_output("    path    REG_SZ    relative/folder\n").is_empty());
+    }
+
+    #[cfg(not(windows))]
+    #[test]
+    fn registry_candidates_is_empty_off_windows() {
+        assert!(registry_candidates().is_empty());
     }
 }
