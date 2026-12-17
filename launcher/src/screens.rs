@@ -281,7 +281,7 @@ pub fn screen_for(
         return unavailable_screen(page, compact);
     }
     match page {
-        Page::Home => home(stage, compact),
+        Page::Home => home(stage, compact, state),
         Page::Logs => logs(stage, compact),
         Page::Versions => versions(stage, compact),
         Page::Engine => engine(stage, compact, state),
@@ -852,7 +852,7 @@ fn page_screen_with(
     body
 }
 
-fn home(stage: Stage, compact: bool) -> El {
+fn home(stage: Stage, compact: bool, state: &State) -> El {
     let p = theme::palette();
     let s = theme::button_style();
     let play_disabled = stage == Stage::Disabled;
@@ -871,7 +871,7 @@ fn home(stage: Stage, compact: bool) -> El {
             .color(if play_disabled { p.muted } else { s.text }),
     );
     if !play_disabled {
-        play = play.on_press(|_s: &mut State| {});
+        play = play.on_press(crate::app::play_action);
     } else {
         play = play.fill(p.ocean).border(1.0, p.ocean_light);
     }
@@ -900,6 +900,15 @@ fn home(stage: Stage, compact: bool) -> El {
     );
 
     let mut status_rows = Vec::new();
+    if let Some(message) = state.engine.error.as_deref() {
+        status_rows.push(
+            text(message)
+                .key("home-status-message")
+                .font(theme::body_style(13.0, 400.0))
+                .color(p.parchment)
+                .wrap(),
+        );
+    }
     for (name, value) in [("HD-Paket", "1.0.11"), ("Engine", "v0.0.75"), ("Reiter", "Einstellungen, dann HD")] {
         status_rows.push(
             text(format!("{name}: {value}"))
