@@ -2834,9 +2834,11 @@ fn extras(stage: Stage, compact: bool, state: &State) -> El {
 
     if compact {
         let mut screen = col()
-            .key("screen")
+            .key("extras-scroll")
             .w_full()
             .grow(1.0)
+            .min_h(0.0)
+            .scroll(ScrollSpec::default())
             .gap(theme::SPACE_2)
             .child(
                 text(message)
@@ -2851,7 +2853,7 @@ fn extras(stage: Stage, compact: bool, state: &State) -> El {
         if let Some(extra) = feedback {
             screen = screen.child(extra);
         }
-        return screen.child(actions);
+        return extras_scroll_frame(screen.child(actions));
     }
 
     let head = row()
@@ -2899,9 +2901,11 @@ fn extras(stage: Stage, compact: bool, state: &State) -> El {
     );
 
     let mut screen = col()
-        .key("screen")
+        .key("extras-scroll")
         .w_full()
         .grow(1.0)
+        .min_h(0.0)
+        .scroll(ScrollSpec::default())
         .gap(theme::SPACE_3)
         .child(head)
         .child(state_card)
@@ -2911,7 +2915,16 @@ fn extras(stage: Stage, compact: bool, state: &State) -> El {
     if let Some(extra) = feedback {
         screen = screen.child(extra);
     }
-    screen.child(actions)
+    extras_scroll_frame(screen.child(actions))
+}
+
+fn extras_scroll_frame(content: El) -> El {
+    col()
+        .key("screen")
+        .w_full()
+        .grow(1.0)
+        .min_h(0.0)
+        .child(content)
 }
 
 fn update_feedback(compact: bool, state: &State) -> El {

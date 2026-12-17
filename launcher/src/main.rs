@@ -503,6 +503,7 @@ mod tests {
                 || e.path.contains("upscaler-options-scroll")
                 || e.path.contains("upscaler-steps-scroll")
                 || e.path.contains("upscaler-log-scroll")
+                || e.path.contains("extras-scroll")
             {
                 continue;
             }
