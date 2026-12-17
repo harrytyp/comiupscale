@@ -112,3 +112,42 @@ Der Builder fuehrt aus:
   `fetch_remote_source` / `resolve_remote_ref` nutzbar.
 - Echter GitHub-Abruf (API/Redirect/Rate-Limit) wurde mangels Netz-/Build-
   Lauf nicht gemessen; Tests decken nur den lokalen Fixture-Server ab.
+
+## Builder-Pruefung (2026-12-17, Build-Slot `comi-build`)
+
+Alle Pruefkommandos vollstaendig auf `d0702135` ausgefuehrt:
+
+- `./launcher/cargo.sh test --test self_build`: Exit 0, 11 bestanden, 0
+  fehlgeschlagen (Fall 3 lief auf Linux x86_64; 40-Hex-Commit-SHA
+  `abcdef0123456789abcdef0123456789abcdef01`, `ref_name=main`,
+  `dirty=false`, Engine `official-engine\n` und State `{"schema":1}\n`
+  bytegleich nach `adopt`).
+- `./launcher/cargo.sh test`: Exit 0, 259 bestanden, 0 fehlgeschlagen
+  (82 Lib, 93 Bin, 5 `catalog_freshness`, 4 `engine_rollback`, 3
+  `engine_versions`, 5 `music`, 6 `pipeline_components`, 11 `self_build`,
+  4 `smoke`, 1 `snapshots`, 11 `update_apply`, 8 `update_check`, 6
+  `update_rollback`, 8 `upscaler`, 4 `version_catalog`, 1 `versions_sicht`,
+  7 `videos`; 0 in `update_helper` und Doc-Tests). Korrektur zur obigen
+  Erwartung: Die fruehere Zaehlung 249 uebersah die 5 `music`-Tests; die
+  Suite hatte vor diesem Commit tatsaechlich 254 Tests, mit den 5 neuen
+  `self_build`-Faellen sind es 259.
+- `./launcher/cargo.sh check`: Exit 0 (nur Warnungen, keine Fehler).
+- `flock /opt/data/projects/comi-hd/autopilot/build.lock make -j1` in
+  `/opt/data/local/comi-hd-repo/scummvm/fork/build-x11`: Exit 0. Der
+  Slot-Worktree hat kein konfiguriertes `build-x11`; der Branch beruehrt
+  kein C++.
+- Testumgebung: `LICENSES/` im Sparse-Worktree per
+  `git sparse-checkout add LICENSES` materialisiert; Headless-Tests liefen
+  mit Puppeteer-SwiftShader
+  (`VK_ICD_FILENAMES=/opt/data/home/.cache/puppeteer/chrome/linux-148.0.7778.97/chrome-linux64/vk_swiftshader_icd.json`,
+  `LD_LIBRARY_PATH` auf dasselbe Verzeichnis), da der Host keinen
+  Vulkan-Treiber hat. Keine Aenderung am Branch-Diff.
+- Diff `b0a6cc2f..d0702135`: 3 Dateien, +867/-6, ausschliesslich
+  `launcher/src/services/build.rs`, `launcher/tests/self_build.rs` und
+  `reports/launcher/phase74b-report.md`; keine Aenderung an
+  `screens.rs`, `app.rs`, `state.rs`, `services/mod.rs`,
+  `services/platform_caps.rs`, `services/music.rs`,
+  `services/download.rs`, `services/archive.rs`, `Cargo.toml`,
+  `Cargo.lock`, kein neues `getenv`/`-D`.
+
+Ergebnis: freigegeben; keine Korrektur am Code notwendig.
