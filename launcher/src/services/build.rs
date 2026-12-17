@@ -556,7 +556,7 @@ pub fn read_log_tail(path: &Path, max_bytes: usize) -> Result<String, String> {
 fn parse_progress_line(line: &str) -> Option<u8> {
     if let Some(index) = line.find("Step ") {
         let rest = &line[index + 5..];
-        let mut parts = rest.split(|c: char| !c.is_ascii_digit() && c != '/');
+        let mut parts = rest.split(|c: char| !c.is_ascii_digit());
         let done: u32 = parts.next()?.parse().ok()?;
         let total: u32 = parts.find(|part| !part.is_empty())?.parse().ok()?;
         if total > 0 && done <= total {

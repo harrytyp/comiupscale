@@ -118,6 +118,33 @@ hat nur die eine neue Modulzeile.
    `scripts/patches_manifest.txt`, `build/`, `tools/`, `setup_wizard/`,
    `scummvm/`, `src/`, `third_party/`.
 
+## Builder-Pruefung (2026-12-17)
+
+- Erster Lauf `./launcher/cargo.sh test --test self_build`: Exit 101, 5/6
+  bestanden; `fixture_repo_builds_with_log_verifies_artifact_and_adopts_non_official`
+  scheiterte an `read_progress(...).percent == Some(100)`. Ursache:
+  `parse_progress_line` (`launcher/src/services/build.rs:556`) behielt `/` im
+  Token, sodass `Step 1/1` nicht als Zahl/Dividend zerlegt wurde. Korrigiert
+  auf `split(|c: char| !c.is_ascii_digit())`.
+- `./launcher/cargo.sh test --test self_build`: Exit 0, 6 bestanden,
+  0 fehlgeschlagen.
+- `./launcher/cargo.sh test`: Exit 0, 249 bestanden, 0 fehlgeschlagen
+  (82 Lib, 93 Bin, 5 `catalog_freshness`, 4 `engine_rollback`, 3
+  `engine_versions`, 6 `pipeline_components`, 6 `self_build`, 4 `smoke`,
+  1 `snapshots`, 11 `update_apply`, 8 `update_check`, 6 `update_rollback`,
+  8 `upscaler`, 4 `version_catalog`, 1 `versions_sicht`, 7 `videos`).
+  Im Sparse-Worktree fehlte `LICENSES/`; per `git sparse-checkout add
+  LICENSES` lokal materialisiert (keine Aenderung am Branch-Diff). Headless-
+  Tests liefen mit Puppeteer-SwiftShader per `VK_ICD_FILENAMES` und
+  `LD_LIBRARY_PATH` (System hat keinen Vulkan-Treiber).
+- `./launcher/cargo.sh check`: Exit 0.
+- `flock /opt/data/projects/comi-hd/autopilot/build.lock make -j1` in
+  `/opt/data/local/comi-hd-repo/scummvm/fork/build-x11`: Exit 0 (Slot-Worktree
+  hat kein konfiguriertes `build-x11`; Branch aendert kein C++).
+- Zeilenangaben in diesem Bericht stichprobenartig gegen den Branch-Stand
+  geprueft: keine Abweichung. Diff `136ba615..HEAD`: 4 Dateien, +1352/-0,
+  3 Commits vor der Builder-Korrektur.
+
 ## Offene Punkte / Hinweise
 
 - Fuer diesen Coder-Lauf wurden keine Builds, keine Tests und keine
