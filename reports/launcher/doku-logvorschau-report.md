@@ -91,3 +91,14 @@ Nicht angefasst: `launcher/`, `scummvm/`, `third_party/`, `psp/`, `src/`,
 `setup_wizard/`, `reports/launcher/acceptance.md`, `reports/launcher/summary.md`,
 Assets; kein Push, kein Merge, kein Tag, nichts geloescht. Kein Build/Test in
 diesem Lauf.
+
+## Build-Lauf 20261217 (Builder)
+
+Basis nach Rebase: `87caacd8` (Merge `logs-vorschau-ui` auf `3288e367`, enthaelt
+`packs-state` und die verdrahtete Logs-Seite). `docs/LAUNCHER.md`-Zeilenangaben
+fuer `app.rs`/`screens.rs` auf den gemergten Baum nachgezogen (Offset durch
+`PacksUi`/`packs()` und `log_preview_window`/`refresh_log_preview`); die
+Aussage "Logs-Seite nutzt den Dienst noch nicht" war nach dem Merge ueberholt
+und beschreibt jetzt `log_preview_window` (`screens.rs:669`, Aufrufe `:1327`
+/ `:1393`) und `refresh_log_preview` (`app.rs:1009`). Kein Code-Diff, kein
+Build/Test in diesem Doku-Lauf.

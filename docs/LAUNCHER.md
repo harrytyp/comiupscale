@@ -36,8 +36,8 @@ Phasenberichte mit Messwerten liegen unter `reports/launcher/`
   Geometrie-Callback (`launcher/src/main.rs:40-46`, `launcher/src/main.rs:341-348`).
 - Der sichtbare Rahmen besteht aus Kopfzeile, Navigationsreitern, Zurück-Knopf
   (außer auf `Home`) und dem aktuellen Screen; kompakte Abstände gelten unter
-  700 Punkten Breite (`launcher/src/app.rs:1923-1985`,
-  `launcher/src/app.rs:2012-2053`).
+  700 Punkten Breite (`launcher/src/app.rs:2046-2108`,
+  `launcher/src/app.rs:2135-2176`).
 - Dienste sind in Schichten getrennt: Manifeste/JSON/State als Grundlage,
   Download/Archiv/Lock als sichere E/A, darauf Installation, Patchkette,
   Packprüfung, Engine, Kataloge, Update/Rollback, Full-Upscaler-Bridge,
@@ -52,10 +52,14 @@ Phasenberichte mit Messwerten liegen unter `reports/launcher/`
   (`launcher/src/services/logpreview.rs:27`) nutzen die vorhandene Redaktion und
   Kürzung aus `report.rs` mit demselben Deckel `MAX_LOG_BYTES`
   (`launcher/src/services/report.rs:15`, 64 KiB); es entsteht kein ZIP und keine
-  Systeminfo. Die Logs-Seite (`logs()`, `launcher/src/screens.rs:1082`) nutzt den
-  Dienst noch nicht, sondern zeigt den statischen `LOGS`-Block
-  (`launcher/src/screens.rs:227-252`) über `log_window`
-  (`launcher/src/screens.rs:626-657`); die Verdrahtung ist offen.
+  Systeminfo. Die Logs-Seite (`logs()`, `launcher/src/screens.rs:1281`) rendert
+  je der vier Quellen den Eintrag aus `state.report.logs` über
+  `log_preview_window` (`launcher/src/screens.rs:669`, Aufrufe
+  `launcher/src/screens.rs:1327` und `launcher/src/screens.rs:1393`); berechnet
+  wird die Vorschau einmal beim Aufbau des States durch `refresh_log_preview`
+  (`launcher/src/app.rs:1009`). Der statische `LOGS`-Block
+  (`launcher/src/screens.rs:227-252`) und `log_window`
+  (`launcher/src/screens.rs:627-658`) bleiben für die übrigen Screens bestehen.
 - Der Express-Installationsfluss validiert zuerst Spielordner und Lock, lädt Engine
   und HD-Pakete, wendet Patches an, prüft das Pack und schreibt erst danach State
   und `scummvm.ini` atomar (`launcher/src/services/install.rs:435-444`,
@@ -80,42 +84,42 @@ modelliert (`launcher/src/app.rs:121-176`).
 
 | Page | ID / Titel | Inhalt und Beleg |
 | --- | --- | --- |
-| `Home` | `home` / "Übersicht" | Startseite mit Hero, Spielen-Knopf (`play-button`) und Statuskarte (`launcher/src/screens.rs:866-957`). |
+| `Home` | `home` / "Übersicht" | Startseite mit Hero, Spielen-Knopf (`play-button`) und Statuskarte (`launcher/src/screens.rs:964-1055`). |
 | `Setup` | `setup` / "Einrichtung" | Express-Installation: Spielordner wählen, Engine, HD-Paket, Pack prüfen (`launcher/src/screens.rs:35-57`). |
 | `Packs` | `packs` / "HD-Pakete" | Basis-Paket, Patches, Bausteine und SHA256SUMS-Prüfung (`launcher/src/screens.rs:59-81`). |
-| `Upscaler` | `upscaler` / "Upscaler" | Full-Lauf mit 13 Schritten, Options-/Vorflugkarte, Fortschritt, Log und Starten/Abbrechen/Wiederaufnehmen (`launcher/src/screens.rs:1631-2052`). |
-| `Extras` | `extras` / "Extras" | 4K-Videos von archive.org mit Liste, Auswahl, Status und Download; Musik-Import mit OST-Pfad, Abdeckung, Status und ffmpeg on demand; eigene HD-Pakete (`launcher/src/screens.rs:2083-2501`, `launcher/src/screens.rs:2240-2348`). |
+| `Upscaler` | `upscaler` / "Upscaler" | Full-Lauf mit 13 Schritten, Options-/Vorflugkarte, Fortschritt, Log und Starten/Abbrechen/Wiederaufnehmen (`launcher/src/screens.rs:1830-2251`). |
+| `Extras` | `extras` / "Extras" | 4K-Videos von archive.org mit Liste, Auswahl, Status und Download; Musik-Import mit OST-Pfad, Abdeckung, Status und ffmpeg on demand; eigene HD-Pakete (`launcher/src/screens.rs:2282-2700`, `launcher/src/screens.rs:2439-2547`). |
 | `Settings` | `settings` / "Einstellungen" | HD-Grafik, CD-Musik und HD-Pfad; dient auch als Spec-Fallback für `Home` (`launcher/src/screens.rs:131-153`, `launcher/src/screens.rs:254-267`). |
-| `Update` | `update` / "Update" | Update-Prüfung, Dateihashes, Tausch mit Rollback und Liste früherer stabiler Versionen (`launcher/src/screens.rs:155-177`, `launcher/src/screens.rs:357-443`, `launcher/src/screens.rs:2539-2621`). |
-| `Logs` | `logs` / "Logs" | Logs sammeln, redigieren, ZIP-Report und Issue-URL (`launcher/src/screens.rs:227-252`, `launcher/src/screens.rs:1082-1196`). |
-| `Versions` | `versions` / "Versionen" | HD-Versionen mit Datum, Notizen, Bausteinen, Größe und Rezept (`launcher/src/screens.rs:179-201`, `launcher/src/screens.rs:1285-1345`). |
-| `Engine` | `engine` / "Engine" | Engine-Builds mit Datum, Notizen, Plattform und Dateihashes; nutzt den echten Katalog und `switch_engine` (`launcher/src/screens.rs:203-225`, `launcher/src/screens.rs:1535-1610`). |
+| `Update` | `update` / "Update" | Update-Prüfung, Dateihashes, Tausch mit Rollback und Liste früherer stabiler Versionen (`launcher/src/screens.rs:155-177`, `launcher/src/screens.rs:358-444`, `launcher/src/screens.rs:2738-2820`). |
+| `Logs` | `logs` / "Logs" | Logs sammeln, redigieren, ZIP-Report, Issue-URL und gedeckelte Vorschau der vier Logquellen (`launcher/src/screens.rs:227-252`, `launcher/src/screens.rs:1281-1395`, `launcher/src/screens.rs:669`). |
+| `Versions` | `versions` / "Versionen" | HD-Versionen mit Datum, Notizen, Bausteinen, Größe und Rezept (`launcher/src/screens.rs:179-201`, `launcher/src/screens.rs:1484-1544`). |
+| `Engine` | `engine` / "Engine" | Engine-Builds mit Datum, Notizen, Plattform und Dateihashes; nutzt den echten Katalog und `switch_engine` (`launcher/src/screens.rs:203-225`, `launcher/src/screens.rs:1734-1809`). |
 
 - Allgemeine Seite-Screens nutzen `ScreenSpec` mit Texten je Zustand, vier
   Schritten, zehn Demo-Logzeilen und zwei Detailpaaren; `action-button` schaltet
   den Demo-Zustand per `primary_action` auf `running` bzw. bei `error`/`empty`
-  auf `running` (`launcher/src/screens.rs:9-33`, `launcher/src/screens.rs:498-539`,
-  `launcher/src/screens.rs:780-864`).
-- Die Views `logs`, `versions`, `update` und `engine` haben eigene Builder; `engine`,
-  `upscaler` und `extras` sind an echte Dienste verdrahtet, die übrigen Screens
-  bleiben Demo-Ansichten (`launcher/src/screens.rs:269-332`,
-  `launcher/src/app.rs:289-513`, `launcher/src/app.rs:1246-1338`,
+  auf `running` (`launcher/src/screens.rs:9-33`, `launcher/src/screens.rs:499-540`,
+  `launcher/src/screens.rs:878-962`).
+- Die Views `logs`, `versions`, `update` und `engine` haben eigene Builder; `logs`,
+  `engine`, `upscaler` und `extras` sind an echte Dienste verdrahtet, die übrigen
+  Screens bleiben Demo-Ansichten (`launcher/src/screens.rs:269-332`,
+  `launcher/src/app.rs:289-513`, `launcher/src/app.rs:1288-1380`,
   `launcher/src/app.rs:563-857`).
 - Der Upscaler-Screen zeigt Optionen und Vorflug (`upscaler-options-card`),
   Step-Fortschritt (`upscaler-steps-scroll`), Log (`upscaler-log-scroll`) sowie
   Start/Abbrechen/Wiederaufnehmen; Kaggle bleibt im Standardpfad versteckt
-  (`launcher/src/screens.rs:1631-2052`,
+  (`launcher/src/screens.rs:1830-2251`,
   `reports/launcher/phase63-report.md:16-17`).
 - Der Extras-Screen zeigt die Video-Liste mit Größe, Auflösung, Auswahl und
   Status, Fortschritt (`video-progress`), Fehler-/Erfolgskarte, SD-Hinweis und
   die Buttons `extras-download-button` und `extras-refresh-button`; darunter
   folgt die Musik-Import-Karte (`music-card`) mit Pfadfeld, Abdeckung, Status
-  und `music-import-button` (`launcher/src/screens.rs:2083-2501`,
-  `launcher/src/screens.rs:2240-2348`, `launcher/src/app.rs:1406-1430`,
+  und `music-import-button` (`launcher/src/screens.rs:2282-2700`,
+  `launcher/src/screens.rs:2439-2547`, `launcher/src/app.rs:1448-1472`,
   `reports/launcher/phase71-report.md:60-71`,
   `reports/launcher/phase72-report.md:57-65`).
 - Die Reiter `Logs`, `Versions` und `Engine` werden auf anderen Seiten ausgeblendet
-  und nur auf der jeweils aktiven Seite gezeigt (`launcher/src/app.rs:2012-2022`).
+  und nur auf der jeweils aktiven Seite gezeigt (`launcher/src/app.rs:2135-2145`).
 
 ## Module
 
@@ -174,7 +178,7 @@ modelliert (`launcher/src/app.rs:121-176`).
   `reports/launcher/phase33-engine.md:30-34`).
 - Die Fenstergröße liegt in `window.txt` unter
   `$XDG_CONFIG_HOME/comi-hd-launcher` oder `$HOME/.config/comi-hd-launcher`;
-  erlaubt sind 420..8192 × 320..8192 Punkte (`launcher/src/app.rs:1845-1876`).
+  erlaubt sind 420..8192 × 320..8192 Punkte (`launcher/src/app.rs:1968-1999`).
 - Katalog-Caches heißen `hd_versions.json` bzw. `engine_versions.json` im
   Cache-Ordner (`launcher/src/services/catalog.rs:57`,
   `launcher/src/services/catalog.rs:480-481`,
@@ -185,7 +189,7 @@ modelliert (`launcher/src/app.rs:121-176`).
   (`launcher/src/services/updater.rs:1073-1074`,
   `launcher/src/services/updater.rs:1577`). Der nächste Launcher-Start liest und
   räumt das Update-Ergebnis auf und zeigt den Hinweis im Update-Reiter
-  (`launcher/src/app.rs:1838-1843`, `launcher/src/app.rs:1973-1983`).
+  (`launcher/src/app.rs:1961-1966`, `launcher/src/app.rs:2096-2106`).
 - `scummvm.ini` wird zeilenweise erhalten; nur `hd_enabled`, `hd_path` und
   `hq_music` in `[comi]` werden ersetzt oder ergänzt, fremde Sektionen bleiben
   (`launcher/src/services/engine.rs:107-199`,
@@ -273,13 +277,13 @@ modelliert (`launcher/src/app.rs:121-176`).
   (`launcher/src/app.rs:802-856`) baut die Anfrage, lädt die ffmpeg-Specs aus
   `setup_wizard/pipeline_components.json`, nutzt den Download-Fetcher und
   schreibt Erfolg/Fehler ins UI; `extras_music_action`
-  (`launcher/src/app.rs:1424-1430`) setzt den `Stage`.
-- `extras_music_card` (`launcher/src/screens.rs:2240-2348`) zeigt Titel,
+  (`launcher/src/app.rs:1466-1472`) setzt den `Stage`.
+- `extras_music_card` (`launcher/src/screens.rs:2439-2547`) zeigt Titel,
   Pfadfeld (`music-path-field`), Abdeckung (`music-coverage`), Status
   (`music-status`), optional Report/Fehler sowie `music-import-button`; auf
   Desktop stehen Feld und Knopf in einer Zeile, kompakt untereinander. Die
   Karte hängt in beiden Extras-Layouts hinter der Video-Karte
-  (`launcher/src/screens.rs:2437`, `launcher/src/screens.rs:2496`).
+  (`launcher/src/screens.rs:2636`, `launcher/src/screens.rs:2695`).
 - Tests: `launcher/tests/music.rs` enthält fünf Integrationstests
   (`launcher/tests/music.rs:101`, `launcher/tests/music.rs:122`,
   `launcher/tests/music.rs:195`, `launcher/tests/music.rs:235`,
@@ -377,16 +381,16 @@ modelliert (`launcher/src/app.rs:121-176`).
   `full_upscaler` und `Extras` über `local_videos || music_conversion`; alle
   anderen Seiten bleiben verfügbar. `Page::all_for`
   (`launcher/src/app.rs:48-53`) filtert `Page::ALL`. `nav_row` delegiert mit
-  `Platform::host()` an `nav_row_for` (`launcher/src/app.rs:2008-2012`), das
-  über `Page::all_for(platform)` iteriert (`launcher/src/app.rs:2019`). Auf
+  `Platform::host()` an `nav_row_for` (`launcher/src/app.rs:2131-2135`), das
+  über `Page::all_for(platform)` iteriert (`launcher/src/app.rs:2142`). Auf
   Desktop bleibt die Navigation unverändert. Selbstbau hat noch keinen
   eigenen Screen; die Fähigkeit ist nur in der Matrix vorbereitet.
 - `screens::screen` (`launcher/src/screens.rs:269-271`) delegiert mit
   `Platform::host()` an `screen_for` (`launcher/src/screens.rs:273-295`), das
   nicht verfügbare Seiten an `unavailable_screen`
-  (`launcher/src/screens.rs:297-332`) gibt; für `Extras` erscheint
-  `EXTRAS.disabled` (`launcher/src/screens.rs:301`), für `Upscaler` der
-  Upscaler-Hinweis (`launcher/src/screens.rs:302`). Auf Desktop bleibt die
+  (`launcher/src/screens.rs:298-333`) gibt; für `Extras` erscheint
+  `EXTRAS.disabled` (`launcher/src/screens.rs:302`), für `Upscaler` der
+  Upscaler-Hinweis (`launcher/src/screens.rs:303`). Auf Desktop bleibt die
   Screen-Auswahl unverändert.
 - Tests: das Modul enthält drei Unit-Tests
   (`launcher/src/services/platform_caps.rs:72`,
@@ -517,15 +521,16 @@ modelliert (`launcher/src/app.rs:121-176`).
   `reports/launcher/phase52-report.md:100-102`,
   `reports/launcher/phase53-report.md:93-95`). Die Logs-Seite baut mit
   `report-save-button` und `issue-open-button` ZIP-Report und Issue-URL
-  (`launcher/src/screens.rs:1097-1103`, `launcher/src/app.rs:980-1027`); die
-  Log-Vorschau ist dort noch nicht verdrahtet, `logs()`
-  (`launcher/src/screens.rs:1082`) zeigt den statischen Block über `log_window`
-  (`launcher/src/screens.rs:626-657`, Aufrufe `launcher/src/screens.rs:1128`
-  und `launcher/src/screens.rs:1194`).
+  (`launcher/src/screens.rs:1296-1302`, `launcher/src/app.rs:1022-1069`); die
+  Log-Vorschau ist verdrahtet: `logs()` (`launcher/src/screens.rs:1281`)
+  rendert `state.report.logs` über `log_preview_window`
+  (`launcher/src/screens.rs:669`, Aufrufe `launcher/src/screens.rs:1327` und
+  `launcher/src/screens.rs:1393`), gespeist aus `refresh_log_preview`
+  (`launcher/src/app.rs:1009`).
 - Der Upscaler-Screen ist verdrahtet: Start/Wiederaufnehmen prüfen den Vorflug,
   halten das Maschinen-Lock und starten `setup_wizard/bridge.py` als Argumentliste;
   Abbrechen schreibt das Storno-Sentinel und beendet nur den eigenen Prozessbaum
-  (`launcher/src/app.rs:1341-1403`, `reports/launcher/phase63-report.md:7-14`).
+  (`launcher/src/app.rs:1383-1445`, `reports/launcher/phase63-report.md:7-14`).
   Die Tests des Upscaler-Screens nutzen einen Fake-Helfer; ein echter
   GUI-Klicklauf mit der Bridge ist nicht gemessen
   (`reports/launcher/phase63-report.md:18`, `reports/launcher/phase63-report.md:39`,
@@ -534,7 +539,7 @@ modelliert (`launcher/src/app.rs:121-176`).
   archive.org-Liste, `extras-download-button` lädt die Auswahl nach `hd/videos`
   und schreibt den Video-Status in den State; die Musik-Import-Karte nutzt
   denselben Extras-Screen und `extras_music_action`
-  (`launcher/src/app.rs:1406-1430`, `reports/launcher/phase71-report.md:60-71`,
+  (`launcher/src/app.rs:1448-1472`, `reports/launcher/phase71-report.md:60-71`,
   `reports/launcher/phase72-report.md:57-65`).
   Die echte archive.org-Antwort wurde nicht neu abgerufen, und ein interaktiver
   GUI-Klick wurde nicht ausgeführt (`reports/launcher/phase71-report.md:127-133`).
