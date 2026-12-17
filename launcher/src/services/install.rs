@@ -133,19 +133,44 @@ fn write_probe(dir: &Path) -> Result<(), String> {
     Ok(())
 }
 
-pub fn preflight_write_check(req: &InstallRequest) -> Result<(), String> {
-    if req.target_dir.exists() && !req.target_dir.is_dir() {
+pub fn resolve_hd_target(scummvm_ini: &Path, requested: &Path) -> PathBuf {
+    match engine::read_scummvm_ini(scummvm_ini) {
+        Ok(Some(config)) => {
+            let Some(raw) = config.hd_path else {
+                return requested.to_path_buf();
+            };
+            let trimmed = raw.trim();
+            if trimmed.is_empty() {
+                return requested.to_path_buf();
+            }
+            let candidate = Path::new(trimmed);
+            if candidate.is_dir() && candidate.join("hd.json").is_file() {
+                candidate.to_path_buf()
+            } else {
+                requested.to_path_buf()
+            }
+        }
+        Ok(None) | Err(_) => requested.to_path_buf(),
+    }
+}
+
+fn preflight_write_check_target(req: &InstallRequest, target_dir: &Path) -> Result<(), String> {
+    if target_dir.exists() && !target_dir.is_dir() {
         return Err(format!(
             "Ziel {} ist kein Verzeichnis",
-            req.target_dir.display()
+            target_dir.display()
         ));
     }
-    let target_parent = parent_dir(&req.target_dir);
+    let target_parent = parent_dir(target_dir);
     write_probe(&target_parent).map_err(|e| format!("Zielordner: {e}"))?;
     write_probe(&req.cache_dir).map_err(|e| format!("Cache-Ordner: {e}"))?;
     let state_parent = parent_dir(&req.state_path);
     write_probe(&state_parent).map_err(|e| format!("State-Ordner: {e}"))?;
     Ok(())
+}
+
+pub fn preflight_write_check(req: &InstallRequest) -> Result<(), String> {
+    preflight_write_check_target(req, &req.target_dir)
 }
 
 fn file_name_from_url(url: &str) -> String {
@@ -532,7 +557,8 @@ pub fn install_express_with(
 ) -> Result<InstallReport, String> {
     progress(Phase::ValidateGame, 0, 0);
     let _game = game::validate_game_dir(&req.game_dir)?;
-    preflight_write_check(req)?;
+    let target_dir = resolve_hd_target(&req.scummvm_ini, &req.target_dir);
+    preflight_write_check_target(req, &target_dir)?;
 
     let lock_path = req.state_path.with_extension("lock");
     let _lock = Lock::acquire(&lock_path)?;
@@ -580,18 +606,18 @@ pub fn install_express_with(
         return Err("hd_packages.json: cannot determine HD version".to_owned());
     }
 
-    if req.target_dir.exists() && !req.target_dir.is_dir() {
+    if target_dir.exists() && !target_dir.is_dir() {
         return Err(format!(
             "target {} is not a directory",
-            req.target_dir.display()
+            target_dir.display()
         ));
     }
-    let target_existed = req.target_dir.is_dir();
+    let target_existed = target_dir.is_dir();
     let mut stage = None;
     let work_target = if target_existed {
-        req.target_dir.clone()
+        target_dir.clone()
     } else {
-        let parent = parent_dir(&req.target_dir);
+        let parent = parent_dir(&target_dir);
         fs::create_dir_all(&parent)
             .map_err(|e| format!("cannot create {}: {e}", parent.display()))?;
         let path = parent.join(format!(
@@ -717,10 +743,10 @@ pub fn install_express_with(
     packcheck::check_pack(&work_target)?;
 
     if let Some(staged) = stage.as_mut() {
-        fs::rename(&staged.path, &req.target_dir).map_err(|e| {
+        fs::rename(&staged.path, &target_dir).map_err(|e| {
             format!(
                 "cannot move staged HD pack into {}: {e}",
-                req.target_dir.display()
+                target_dir.display()
             )
         })?;
         staged.committed = true;
@@ -728,7 +754,7 @@ pub fn install_express_with(
 
     progress(Phase::State, 0, 0);
     let components = express_components(&selected);
-    let hd_path = normalize_display(&req.target_dir);
+    let hd_path = normalize_display(&target_dir);
     let doc = StateDoc {
         schema: state::SCHEMA,
         launcher_version: env!("CARGO_PKG_VERSION").to_owned(),
@@ -1497,5 +1523,80 @@ mod tests {
         assert!(!broken.join("hd.json").exists());
 
         let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn ini_hd_path_with_hd_json_is_used_as_install_target() {
+        let fx = fixture("ini-target");
+        let ini_target = fx.root.join("ini-hd");
+        fs::create_dir_all(&ini_target).unwrap();
+        fs::write(ini_target.join("hd.json"), b"{}").unwrap();
+        fs::write(
+            &fx.ini_path,
+            format!("[comi]\nhd_path={}\n", ini_target.display()),
+        )
+        .unwrap();
+        let req = fx.request();
+        assert_ne!(req.target_dir, ini_target);
+
+        let report = install_express(&req, &mut |_, _, _| {}).expect("install");
+        let expected = normalize_display(&ini_target);
+        assert_eq!(report.hd_path, expected);
+        assert!(ini_target.join("backgrounds/0001_start.png").is_file());
+        assert!(ini_target.join("hd.json").is_file());
+        assert!(
+            !req.target_dir.exists(),
+            "requested target must stay untouched"
+        );
+        let doc = state::read_state(&fx.state_path).unwrap().expect("state");
+        assert_eq!(doc.hd_path.as_deref(), Some(expected.as_str()));
+        let ini = fs::read_to_string(&fx.ini_path).unwrap();
+        assert!(ini.contains(&format!("hd_path={expected}\n")));
+        let _ = fs::remove_dir_all(&fx.root);
+    }
+
+    #[test]
+    fn ini_hd_path_missing_or_without_hd_json_falls_back_to_requested_target() {
+        for (tag, create_dir) in [("ini-missing", false), ("ini-no-hd-json", true)] {
+            let fx = fixture(tag);
+            let ini_target = fx.root.join("ini-hd");
+            if create_dir {
+                fs::create_dir_all(&ini_target).unwrap();
+            }
+            fs::write(
+                &fx.ini_path,
+                format!("[comi]\nhd_path={}\n", ini_target.display()),
+            )
+            .unwrap();
+            let req = fx.request();
+
+            let report = install_express(&req, &mut |_, _, _| {}).expect("install");
+            let expected = normalize_display(&req.target_dir);
+            assert_eq!(report.hd_path, expected);
+            assert!(fx.target_dir.join("backgrounds/0001_start.png").is_file());
+            assert!(!ini_target.join("hd.json").exists());
+            let doc = state::read_state(&fx.state_path).unwrap().expect("state");
+            assert_eq!(doc.hd_path.as_deref(), Some(expected.as_str()));
+            let ini = fs::read_to_string(&fx.ini_path).unwrap();
+            assert!(ini.contains(&format!("hd_path={expected}\n")));
+            let _ = fs::remove_dir_all(&fx.root);
+        }
+    }
+
+    #[test]
+    fn broken_ini_falls_back_to_requested_target() {
+        let fx = fixture("ini-broken");
+        fs::write(&fx.ini_path, "[comi\nhd_path=/tmp/whatever\n").unwrap();
+        let req = fx.request();
+
+        let report = install_express(&req, &mut |_, _, _| {}).expect("install");
+        let expected = normalize_display(&req.target_dir);
+        assert_eq!(report.hd_path, expected);
+        assert!(fx.target_dir.join("hd.json").is_file());
+        let doc = state::read_state(&fx.state_path).unwrap().expect("state");
+        assert_eq!(doc.hd_path.as_deref(), Some(expected.as_str()));
+        let ini = fs::read_to_string(&fx.ini_path).unwrap();
+        assert!(ini.contains(&format!("hd_path={expected}\n")));
+        let _ = fs::remove_dir_all(&fx.root);
     }
 }
