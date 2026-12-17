@@ -50,10 +50,29 @@ git commit -m "assets: <was> getauscht (<issue>)"
 
 ## Wer was liest
 
-- Endnutzer: `install.sh --holen` installiert, `--aktualisieren` zieht nur Änderungspakete.
-  In der GUI ist das der Knopf **Texturen aktualisieren**.
+- Nutzerweg ist der Launcher (`launcher/`, `docs/LAUNCHER.md`). Er führt den
+  HD-Versionskatalog `hd_versions.json` mit Rezepten und die Update-/Patch-Dienste
+  (`launcher/src/services/catalog.rs:436`, `launcher/src/services/catalog.rs:1048`,
+  `launcher/src/services/patch.rs:386`, `launcher/src/services/updater.rs:1005`).
+  Auf diesem Stand sind die Screens Setup, Packs und Update noch nicht an echte
+  Läufe verdrahtet (`reports/launcher/phase32-bericht.md:97-100`,
+  `reports/launcher/phase51-report.md:82-86`,
+  `reports/launcher/phase52-report.md:100-102`,
+  `reports/launcher/phase53-report.md:93-95`).
+- Bis diese Screens verdrahtet sind, bleibt die dokumentierte Gegenprobe der
+  bestehende Entwickler-Wrapper `scripts/install.sh` (deprecated, aber
+  funktionsfähig; `scripts/install.sh:2-4`): `--holen` installiert,
+  `--aktualisieren` zieht nur Änderungspakete. Die Knöpfe **Texturen holen** und
+  **Texturen aktualisieren** gehören zur ebenfalls deprecated Entwickler-GUI
+  `setup_wizard/gui.py` (`reports/launcher/phase83-report.md:12-13`) und rufen
+  dieselben Befehle auf (`scripts/install.sh:40-43`).
 - Angewendete Pakete stehen in `<ziel>/hd/.patches`, damit nichts doppelt geladen wird.
 - Fehlt ein Änderungspaket im Manifest, kommt es nie an. Die Zeile ist der Auslieferungsschalter.
+- Eine neue Texturversion wird im Launcher-Katalog nur `complete: true`, wenn ihr
+  Rezept in `scripts/patches_manifest.txt` steht und
+  `scripts/generate_release_catalog.py` alle Assets prüft; sonst bleibt sie als
+  `complete: false` sichtbar (`reports/launcher/phase54-report.md:12-26`,
+  `reports/launcher/phase54-report.md:132-135`).
 
 ## Grenzen
 
