@@ -3,6 +3,7 @@
 use rune::{El, ScrollSpec, col, el, row, text, text_input};
 
 use crate::app::{Page, Stage, State};
+use crate::services::platform_caps::Platform;
 use crate::theme;
 
 pub struct ScreenSpec {
@@ -266,6 +267,19 @@ pub fn spec(page: Page) -> &'static ScreenSpec {
 }
 
 pub fn screen(page: Page, stage: Stage, compact: bool, state: &State) -> El {
+    screen_for(Platform::host(), page, stage, compact, state)
+}
+
+pub fn screen_for(
+    platform: Platform,
+    page: Page,
+    stage: Stage,
+    compact: bool,
+    state: &State,
+) -> El {
+    if !page.available_on(platform) {
+        return unavailable_screen(page, compact);
+    }
     match page {
         Page::Home => home(stage, compact),
         Page::Logs => logs(stage, compact),
@@ -276,6 +290,43 @@ pub fn screen(page: Page, stage: Stage, compact: bool, state: &State) -> El {
         Page::Update => update(stage, compact),
         _ => page_screen(page, stage, compact),
     }
+}
+
+fn unavailable_screen(page: Page, compact: bool) -> El {
+    let p = theme::palette();
+    let spec = spec(page);
+    let message = match page {
+        Page::Extras => EXTRAS.disabled,
+        _ => "Upscaler gesperrt: Auf Android gibt es keinen lokalen Full-Upscaler.",
+    };
+    let head = row()
+        .key("screen-head")
+        .w_full()
+        .gap(theme::SPACE_3)
+        .items_start()
+        .flex_wrap()
+        .child(title_block(page.title(), spec.subtitle, compact))
+        .child(badge(Stage::Disabled));
+    let state_card = theme::apply_card(
+        col()
+            .key("state-card")
+            .w_full()
+            .gap(theme::SPACE_2)
+            .child(
+                text(message)
+                    .key("state-message")
+                    .font(theme::body_style(if compact { 13.0 } else { 14.0 }, 400.0))
+                    .color(p.parchment)
+                    .wrap(),
+            ),
+    );
+    col()
+        .key("screen")
+        .w_full()
+        .grow(1.0)
+        .gap(theme::SPACE_3)
+        .child(head)
+        .child(state_card)
 }
 
 const UPDATE_ROLLBACK_ROWS: [(&str, &str, &str); 4] = [

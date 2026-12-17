@@ -14,6 +14,7 @@ pub mod music;
 pub mod packcheck;
 pub mod patch;
 pub mod pipeline;
+pub mod platform_caps;
 pub mod report;
 pub mod state;
 pub mod updater;
