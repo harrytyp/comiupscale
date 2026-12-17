@@ -63,12 +63,24 @@ Kein neues `getenv`, kein neues `-D`, kein neues Cargo-Paket, keine Aenderung an
 `reports/konform/issue65b/scummvm_issue65.ini`,
 `scripts/patches_manifest.txt`) stehen gelassen.
 
-## Builder-Pruefung (offen, nicht in diesem Lauf ausgefuehrt)
+## Builder-Pruefung
 
-1. `./launcher/cargo.sh check`
-2. `./launcher/cargo.sh test --test pipeline_components` (bestehende Faelle
-   unveraendert)
-3. `./launcher/cargo.sh test --test component_repair` (drei neue Faelle)
+- `./launcher/cargo.sh check`: rc=0.
+- `./launcher/cargo.sh test --test pipeline_components`: 6/6 gruen, rc=0.
+- `./launcher/cargo.sh test --test component_repair`: 3/3 gruen, rc=0.
+- `./launcher/cargo.sh test --test smoke`: 4/4 gruen, rc=0 (Headless mit
+  Puppeteer-SwiftShader per `VK_ICD_FILENAMES`/`LD_LIBRARY_PATH`; der
+  Wrapper-Pfad `/usr/lib/chromium/vk_swiftshader_icd.json` existiert hier
+  nicht).
+- Volle Suite `./launcher/cargo.sh test -- --skip theme::tests`: rc=101
+  ausschliesslich durch den vorbestehenden `snapshots_match_with_pixel_tolerance`
+  an `settings-640x400.png` (26,244 %, `settings-state-report.md:58`);
+  `home-640x400.png` 0,0000 %. Mit `--no-fail-fast` sind alle uebrigen Targets
+  gruen (u. a. `catalog_freshness` 5/5, `pipeline_components` 6/6,
+  `component_repair` 3/3, `smoke` 4/4, `update_apply` 11/11,
+  `update_rollback` 6/6, `self_build` 11/11, `engine_rollback` 4/4).
+  `LICENSES/` fehlt im Sparse-Checkout, daher `theme::tests` wie vorgegeben
+  geskippt; Test-Assertions und Baselines unveraendert.
 
 ## Offene Punkte
 
@@ -78,5 +90,5 @@ Kein neues `getenv`, kein neues `-D`, kein neues Cargo-Paket, keine Aenderung an
   `Feature::ALL` abdeckt, liefert weiterhin `Err("no spec for component ...")`
   aus `ensure_feature`; eine Teilreparatur nur ausgewaehlter Features ist nicht
   Teil dieses Flusses.
-- Build-/Testlauf und Sichtpruefung stehen aus (Builder-Lauf); diese Doku
-  verspricht keine gruene Kompilierung.
+- Build-/Testlauf durch Builder geprueft (s. o.); Sichtpruefung des
+  Reparaturflusses in der UI steht aus.
