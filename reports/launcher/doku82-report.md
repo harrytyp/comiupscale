@@ -114,3 +114,23 @@ ausgecheckt, aber in Git getrackt; die bestehende Referenz
   `datei:zeile`-Angaben; ein Cargo- oder Emulatorlauf ist fuer diese reine
   Doku-Lane nicht erforderlich. Ein Commit auf `launcher-doku2` als
   `harrytyp` ist vorhanden; kein Push, kein Merge, kein Tag.
+
+## Builder-Pruefung (2026-12-17)
+
+- Diff gegen `00140292`: genau `docs/LAUNCHER.md` und dieser Bericht
+  (2 Dateien, +365/-51), keine ausfuehrbare Zeile, keine Aenderung an
+  `launcher/`, `scummvm/` oder `Cargo.toml`/`Cargo.lock`.
+- Zeilenangaben: alle Angaben der Tabelle gegen `02a38aa3` geprueft, keine
+  Abweichung; zusaetzlich alle `datei:zeile`-Referenzen in
+  `docs/LAUNCHER.md` im Dateibereich vorhanden.
+- `./launcher/cargo.sh test`: rc=0; 260 bestanden, 0 fehlgeschlagen
+  (85 Lib, 96 Bin, 0 `update_helper`, 79 Integration, 0 Doc-Tests).
+  Umgebungsarbeiten wie in Phase 7.5: `git sparse-checkout add LICENSES`
+  wegen `theme::tests::fonts_load_and_have_licenses`, sowie
+  `VK_ICD_FILENAMES`/`LD_LIBRARY_PATH` auf die vorhandene SwiftShader-ICD
+  fuer die Headless-Smoke-/Snapshot-Tests.
+- C++-Build-Check: Slot-Worktree hat kein `build-x11`; daher
+  `flock /opt/data/projects/comi-hd/autopilot/build.lock make -j1` im
+  Haupt-Repo `/opt/data/local/comi-hd-repo/scummvm/fork/build-x11` auf `main`
+  gefahren, rc=0 (Branch aendert kein C++).
+- Ergebnis: Freigabe; keine inhaltlichen Korrekturen an der Doku noetig.
