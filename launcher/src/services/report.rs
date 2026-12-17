@@ -354,7 +354,7 @@ pub fn date_stamp(time: SystemTime) -> String {
     format!("{year:04}{month:02}{day:02}")
 }
 
-fn read_text_log(path: &Path) -> Result<String, bool> {
+pub(crate) fn read_text_log(path: &Path) -> Result<String, bool> {
     match fs::read(path) {
         Ok(bytes) => {
             if bytes.contains(&0) {

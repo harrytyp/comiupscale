@@ -9,6 +9,7 @@ pub mod game;
 pub mod install;
 pub mod json;
 pub mod lock;
+pub mod logpreview;
 pub mod manifest;
 pub mod music;
 pub mod packcheck;
