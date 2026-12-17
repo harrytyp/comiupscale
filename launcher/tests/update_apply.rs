@@ -682,3 +682,151 @@ fn release_manifest_carries_optional_update_helper_asset_per_platform() {
     let old = updater::load_release_metadata(without).expect("old release without helper");
     assert!(old.launcher.helper_assets.is_empty());
 }
+
+const FIXTURE_HELPER_URL: &str = "https://example.invalid/update_helper";
+const FIXTURE_LAUNCHER_URL: &str = "https://example.invalid/launcher-linux-x64";
+
+fn fixture_stage_request(
+    install: &Path,
+    launcher: &Path,
+    new_bytes: &[u8],
+    helper_bytes: &[u8],
+) -> StageRequest {
+    StageRequest::new(
+        install,
+        launcher,
+        "linux-x64",
+        "0.1.0",
+        "0.1.1",
+        asset(FIXTURE_LAUNCHER_URL, new_bytes),
+        Some(asset(FIXTURE_HELPER_URL, helper_bytes)),
+    )
+}
+
+fn stage_fixture_with_fetch(
+    req: &StageRequest,
+    helper_bytes: &[u8],
+    new_bytes: &[u8],
+) -> Result<updater::StagedUpdate, ApplyError> {
+    let mut routes: BTreeMap<String, Vec<u8>> = BTreeMap::new();
+    routes.insert(FIXTURE_HELPER_URL.to_owned(), helper_bytes.to_vec());
+    routes.insert(FIXTURE_LAUNCHER_URL.to_owned(), new_bytes.to_vec());
+    let mut fetch = |url: &str, dest: &Path, _size: u64, _sha: &str| -> Result<(), String> {
+        let bytes = routes
+            .get(url)
+            .ok_or_else(|| format!("fixture: no route {url}"))?;
+        if let Some(parent) = dest.parent() {
+            fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+        }
+        fs::write(dest, bytes).map_err(|e| e.to_string())
+    };
+    updater::stage_update_with(req, &mut fetch)
+}
+
+#[test]
+fn extra_regular_file_in_staging_is_rejected_with_name_and_reason() {
+    let root = temp_root("staging-extra-file");
+    let install = root.join("install");
+    fs::create_dir_all(&install).unwrap();
+    let marker = root.join("launch.log");
+    let old_bytes = old_script(&marker);
+    let launcher = install.join("comi-hd-launcher");
+    write_exec(&launcher, &old_bytes);
+    let old_sha = sha256_file(&launcher).unwrap();
+
+    let helper_bytes = fs::read(helper_bin()).unwrap();
+    let new_bytes = new_script(&marker);
+    let staging = updater::staging_dir(&install);
+    fs::create_dir_all(&staging).unwrap();
+    fs::write(staging.join("smuggled.txt"), b"extra entry").unwrap();
+
+    let req = fixture_stage_request(&install, &launcher, &new_bytes, &helper_bytes);
+    let err = stage_fixture_with_fetch(&req, &helper_bytes, &new_bytes)
+        .expect_err("extra regular staging file must be rejected");
+    assert_eq!(err.code(), "io");
+    let text = err.to_string();
+    assert!(text.starts_with("update staging:"), "{text}");
+    assert!(text.contains("smuggled.txt"), "{text}");
+    assert!(
+        text.contains("not an allowed staging entry"),
+        "{text}"
+    );
+    assert_eq!(sha256_file(&launcher).unwrap(), old_sha);
+    assert_eq!(fs::read(&launcher).unwrap(), old_bytes);
+    assert!(!updater::result_path(&install).exists());
+    let _ = fs::remove_dir_all(&root);
+}
+
+#[cfg(unix)]
+#[test]
+fn symlink_in_staging_is_rejected_with_name_and_reason() {
+    let root = temp_root("staging-symlink");
+    let install = root.join("install");
+    fs::create_dir_all(&install).unwrap();
+    let marker = root.join("launch.log");
+    let old_bytes = old_script(&marker);
+    let launcher = install.join("comi-hd-launcher");
+    write_exec(&launcher, &old_bytes);
+    let old_sha = sha256_file(&launcher).unwrap();
+
+    let helper_bytes = fs::read(helper_bin()).unwrap();
+    let new_bytes = new_script(&marker);
+    let staging = updater::staging_dir(&install);
+    fs::create_dir_all(&staging).unwrap();
+    let outside = root.join("outside-launcher");
+    fs::write(&outside, b"outside").unwrap();
+    std::os::unix::fs::symlink(&outside, staging.join("linked-entry")).unwrap();
+
+    let req = fixture_stage_request(&install, &launcher, &new_bytes, &helper_bytes);
+    let err = stage_fixture_with_fetch(&req, &helper_bytes, &new_bytes)
+        .expect_err("symlink in staging must be rejected");
+    assert_eq!(err.code(), "io");
+    let text = err.to_string();
+    assert!(text.starts_with("update staging:"), "{text}");
+    assert!(text.contains("linked-entry"), "{text}");
+    assert!(text.contains("symlink not allowed"), "{text}");
+    assert_eq!(sha256_file(&launcher).unwrap(), old_sha);
+    assert_eq!(fs::read(&launcher).unwrap(), old_bytes);
+    assert!(!updater::result_path(&install).exists());
+    let _ = fs::remove_dir_all(&root);
+}
+
+#[test]
+fn clean_staging_is_accepted_and_unsafe_entries_are_rejected() {
+    let root = temp_root("staging-validate");
+    let staging = root.join(".comi-update");
+    fs::create_dir_all(&staging).unwrap();
+    fs::write(staging.join("lock"), b"1 2\n").unwrap();
+    fs::write(staging.join(updater::staged_helper_name()), b"helper").unwrap();
+    fs::write(staging.join("launcher.new"), b"launcher").unwrap();
+    updater::validate_staging_dir(&staging).expect("clean staging is accepted");
+
+    #[cfg(not(windows))]
+    {
+        for (bad, reason) in [
+            ("CON", "reserved Windows name"),
+            ("lpt1.txt", "reserved Windows name"),
+            ("trailing.", "ends with dot or space"),
+            ("trailing ", "ends with dot or space"),
+            ("with:colon", "contains ':'"),
+            ("with\\slash", "path separator"),
+        ] {
+            let path = staging.join(bad);
+            fs::write(&path, b"x").unwrap();
+            let err = updater::validate_staging_dir(&staging)
+                .expect_err("unsafe staging name must be rejected");
+            assert!(err.contains(reason), "entry {bad:?}: {err}");
+            fs::remove_file(&path).unwrap();
+        }
+
+        fs::create_dir(staging.join("subdir")).unwrap();
+        let err = updater::validate_staging_dir(&staging)
+            .expect_err("directory in staging must be rejected");
+        assert!(err.contains("subdir"), "{err}");
+        assert!(err.contains("directory not allowed"), "{err}");
+        fs::remove_dir(staging.join("subdir")).unwrap();
+    }
+
+    updater::validate_staging_dir(&staging).expect("clean staging still accepted");
+    let _ = fs::remove_dir_all(&root);
+}

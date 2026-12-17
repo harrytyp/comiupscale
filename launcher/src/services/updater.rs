@@ -1102,6 +1102,101 @@ pub fn staged_launcher_path(install_dir: &Path) -> PathBuf {
     staging_dir(install_dir).join(UPDATE_STAGED_LAUNCHER)
 }
 
+fn is_reserved_windows_name(name: &str) -> bool {
+    let base = name.split('.').next().unwrap_or(name).to_ascii_uppercase();
+    matches!(
+        base.as_str(),
+        "CON" | "PRN" | "AUX" | "NUL" | "COM1" | "COM2" | "COM3" | "COM4" | "COM5" | "COM6"
+            | "COM7" | "COM8" | "COM9" | "LPT1" | "LPT2" | "LPT3" | "LPT4" | "LPT5" | "LPT6"
+            | "LPT7" | "LPT8" | "LPT9"
+    )
+}
+
+fn validate_staging_name(name: &str, path: &Path) -> Result<(), String> {
+    if name.is_empty() || name.contains('/') || name.contains('\\') || name.contains('\0') {
+        return Err(format!(
+            "entry {name:?} at {}: name contains a path separator or NUL",
+            path.display()
+        ));
+    }
+    if name.contains(':') {
+        return Err(format!(
+            "entry {name:?} at {}: name contains ':'",
+            path.display()
+        ));
+    }
+    if name.ends_with('.') || name.ends_with(' ') {
+        return Err(format!(
+            "entry {name:?} at {}: name ends with dot or space",
+            path.display()
+        ));
+    }
+    if is_reserved_windows_name(name) {
+        return Err(format!(
+            "entry {name:?} at {}: name uses a reserved Windows name",
+            path.display()
+        ));
+    }
+    Ok(())
+}
+
+/// Validates the staging directory before it is handed to the update helper.
+/// Only the lock, the platform-specific helper and the staged launcher are
+/// allowed, each as a regular file. Symlinks, directories, extra entries and
+/// unsafe Windows names (path separators, `:`, trailing dot/space, DOS device
+/// names) are rejected with the offending entry name and reason.
+pub fn validate_staging_dir(dir: &Path) -> Result<(), String> {
+    let entries = fs::read_dir(dir).map_err(|e| format!("cannot read {}: {e}", dir.display()))?;
+    for entry in entries {
+        let entry =
+            entry.map_err(|e| format!("cannot read entry in {}: {e}", dir.display()))?;
+        let path = entry.path();
+        let raw = entry.file_name();
+        let name = match raw.to_str() {
+            Some(name) => name,
+            None => {
+                return Err(format!(
+                    "entry {:?} at {}: non-UTF-8 entry name",
+                    raw.to_string_lossy(),
+                    path.display()
+                ));
+            }
+        };
+        validate_staging_name(name, &path)?;
+        let meta = fs::symlink_metadata(&path)
+            .map_err(|e| format!("cannot stat {}: {e}", path.display()))?;
+        let file_type = meta.file_type();
+        if file_type.is_symlink() {
+            return Err(format!(
+                "entry {name:?} at {}: symlink not allowed",
+                path.display()
+            ));
+        }
+        if file_type.is_dir() {
+            return Err(format!(
+                "entry {name:?} at {}: directory not allowed",
+                path.display()
+            ));
+        }
+        if !file_type.is_file() {
+            return Err(format!(
+                "entry {name:?} at {}: not a regular file",
+                path.display()
+            ));
+        }
+        let allowed = name == "lock"
+            || name == staged_helper_name()
+            || name == UPDATE_STAGED_LAUNCHER;
+        if !allowed {
+            return Err(format!(
+                "entry {name:?} at {}: not an allowed staging entry",
+                path.display()
+            ));
+        }
+    }
+    Ok(())
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum ApplyError {
     MissingHelperAsset {
@@ -1362,6 +1457,8 @@ pub fn stage_update_with(
 
     let staged_launcher = staged_launcher_path(&req.install_dir);
     ensure_staged("launcher", &req.launcher_asset, &staged_launcher, fetch)?;
+
+    validate_staging_dir(&staging).map_err(ApplyError::Io)?;
 
     Ok(StagedUpdate {
         install_dir: req.install_dir.clone(),
