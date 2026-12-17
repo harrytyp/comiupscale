@@ -260,6 +260,61 @@ def recipe_package(entry: dict, kind: str, patch_from: str | None) -> dict:
     }
 
 
+def split_components(raw: str) -> list[str]:
+    return [part.strip() for part in raw.split(",") if part.strip()]
+
+
+def version_assets(
+    version: str,
+    tag: str,
+    release: dict | None,
+    recipe: list[dict],
+    manifest_components: dict[tuple[str, str], list[str]],
+    warnings: list[str],
+) -> list[dict]:
+    if release is None:
+        return []
+    raw_assets = release.get("assets") or []
+    if not isinstance(raw_assets, list):
+        warnings.append(f"{version}: release {tag} has no asset list")
+        return []
+    recipe_urls = {package["url"] for package in recipe}
+    assets = []
+    for asset in raw_assets:
+        if not isinstance(asset, dict):
+            continue
+        filename = str(asset.get("name") or "").strip()
+        if not filename:
+            warnings.append(f"{version}: release asset without filename; skipped")
+            continue
+        url = asset.get("browser_download_url") or asset.get("url")
+        if not isinstance(url, str) or not url.startswith(("https://", "http://")):
+            warnings.append(f"{version}: release asset {filename} has no http(s) url; skipped")
+            continue
+        size = asset.get("size")
+        if isinstance(size, bool) or not isinstance(size, int) or size <= 0:
+            warnings.append(f"{version}: release asset {filename} has no positive size; skipped")
+            continue
+        sha = asset_sha256(asset)
+        if sha is None:
+            warnings.append(f"{version}: release asset {filename} has no sha256 metadata; skipped")
+            continue
+        in_recipe = url in recipe_urls
+        assets.append(
+            {
+                "filename": filename,
+                "url": url,
+                "size": size,
+                "sha256": sha,
+                "components": manifest_components.get((version, filename), []),
+                "usage": "recipe" if in_recipe else "optional",
+                "optional": not in_recipe,
+            }
+        )
+    assets.sort(key=lambda item: item["filename"])
+    return assets
+
+
 def release_components(release: dict) -> list[str]:
     direct = release.get("components")
     if isinstance(direct, list):
@@ -298,9 +353,13 @@ def build_catalog(
     for entry in recipe_entries:
         versions.add(entry["version"])
     assets_by_version: dict[str, list[dict]] = {}
+    manifest_components: dict[tuple[str, str], list[str]] = {}
     for entry in assets_entries:
         versions.add(entry["version"])
         assets_by_version.setdefault(entry["version"], []).append(entry)
+        manifest_components[(entry["version"], entry["filename"])] = split_components(
+            entry["components"]
+        )
 
     warnings: list[str] = []
     catalog_versions = []
@@ -359,6 +418,14 @@ def build_catalog(
         if size <= 0:
             complete = False
             warnings.append(f"{version}: no positive asset size; marked incomplete")
+        assets = version_assets(
+            version,
+            tag,
+            release,
+            recipe,
+            manifest_components,
+            warnings,
+        )
         catalog_versions.append(
             {
                 "version": version,
@@ -369,6 +436,7 @@ def build_catalog(
                 "size": size,
                 "complete": complete,
                 "recipe": recipe,
+                "assets": assets,
             }
         )
     # Engine tags are part of the freshness surface too; report them for CI.

@@ -596,3 +596,119 @@ fn wrong_hash_cancel_and_missing_confirmation_restore_previous_state() {
     assert_eq!(tree_hashes(&fx.target_dir), before_tree);
     let _ = fs::remove_dir_all(&fx.root);
 }
+
+fn version_with_assets_json(recipe: &str, assets: Option<&str>) -> String {
+    let assets_field = assets
+        .map(|value| format!(r#","assets":{value}"#))
+        .unwrap_or_default();
+    format!(
+        r#"{{"schema":1,"versions":[{{"version":"1.0.8","tag":"hd_assets_v1.0.8","date":"2026-10-07","notes_url":"https://example.invalid/releases/hd_assets_v1.0.8","components":["backgrounds","objects"],"size":100,"complete":true,"recipe":[{recipe}]{assets_field}}}]}}"#
+    )
+}
+
+#[test]
+fn version_assets_parse_and_default_to_empty_without_breaking_complete() {
+    let sha_recipe = "a".repeat(64);
+    let sha_optional = "b".repeat(64);
+    let recipe = recipe_entry_json(
+        "base-1.0.8",
+        "base",
+        None,
+        "base.zip",
+        "https://example.invalid/base.zip",
+        100,
+        &sha_recipe,
+    );
+    let assets = format!(
+        r#"[{{"filename":"base.zip","url":"https://example.invalid/base.zip","size":100,"sha256":"{sha_recipe}","components":["backgrounds","objects"],"usage":"recipe","optional":false}},{{"filename":"comi-original-assets.zip","url":"https://example.invalid/comi-original-assets.zip","size":50,"sha256":"{sha_optional}","components":[],"usage":"optional","optional":true}}]"#
+    );
+    let with_assets = catalog::parse_catalog(&version_with_assets_json(&recipe, Some(&assets)))
+        .expect("catalog with assets");
+    let version = with_assets.version("1.0.8").expect("1.0.8");
+    assert_eq!(version.assets.len(), 2);
+    let recipe_asset = &version.assets[0];
+    assert_eq!(recipe_asset.filename, "base.zip");
+    assert_eq!(recipe_asset.url, "https://example.invalid/base.zip");
+    assert_eq!(recipe_asset.size, 100);
+    assert_eq!(recipe_asset.sha256, sha_recipe);
+    assert_eq!(
+        recipe_asset.components,
+        vec!["backgrounds".to_owned(), "objects".to_owned()]
+    );
+    assert_eq!(recipe_asset.usage, "recipe");
+    assert!(!recipe_asset.optional);
+    let optional_asset = &version.assets[1];
+    assert_eq!(optional_asset.filename, "comi-original-assets.zip");
+    assert_eq!(
+        optional_asset.url,
+        "https://example.invalid/comi-original-assets.zip"
+    );
+    assert_eq!(optional_asset.size, 50);
+    assert_eq!(optional_asset.sha256, sha_optional);
+    assert!(optional_asset.components.is_empty());
+    assert_eq!(optional_asset.usage, "optional");
+    assert!(optional_asset.optional);
+    assert!(version.complete, "optional assets must not flip complete");
+    assert!(version.selectable());
+
+    let old = catalog::parse_catalog(&version_with_assets_json(&recipe, None))
+        .expect("old catalog without assets");
+    let old_version = old.version("1.0.8").expect("1.0.8");
+    assert!(old_version.assets.is_empty());
+    assert!(old_version.complete);
+    assert!(old_version.selectable());
+}
+
+#[test]
+fn malformed_version_asset_entry_is_rejected_with_clear_message() {
+    let sha = "a".repeat(64);
+    let recipe = recipe_entry_json(
+        "base-1.0.8",
+        "base",
+        None,
+        "base.zip",
+        "https://example.invalid/base.zip",
+        100,
+        &sha,
+    );
+    let missing_filename = format!(
+        r#"[{{"url":"https://example.invalid/base.zip","size":100,"sha256":"{sha}","components":[],"usage":"recipe","optional":false}}]"#
+    );
+    let err = catalog::parse_catalog(&version_with_assets_json(
+        &recipe,
+        Some(&missing_filename),
+    ))
+    .unwrap_err();
+    assert!(err.contains("assets[0]"), "{err}");
+    assert!(err.contains("missing field `filename`"), "{err}");
+
+    let wrong_optional_type = format!(
+        r#"[{{"filename":"base.zip","url":"https://example.invalid/base.zip","size":100,"sha256":"{sha}","components":[],"usage":"recipe","optional":"no"}}]"#
+    );
+    let err = catalog::parse_catalog(&version_with_assets_json(
+        &recipe,
+        Some(&wrong_optional_type),
+    ))
+    .unwrap_err();
+    assert!(err.contains("assets[0]"), "{err}");
+    assert!(err.contains("optional"), "{err}");
+    assert!(err.contains("boolean"), "{err}");
+
+    let wrong_components_type = format!(
+        r#"[{{"filename":"base.zip","url":"https://example.invalid/base.zip","size":100,"sha256":"{sha}","components":"backgrounds","usage":"recipe","optional":false}}]"#
+    );
+    let err = catalog::parse_catalog(&version_with_assets_json(
+        &recipe,
+        Some(&wrong_components_type),
+    ))
+    .unwrap_err();
+    assert!(err.contains("components"), "{err}");
+    assert!(err.contains("expected JSON array"), "{err}");
+
+    let err = catalog::parse_catalog(&version_with_assets_json(
+        &recipe,
+        Some(r#""not-a-list""#),
+    ))
+    .unwrap_err();
+    assert!(err.contains("assets must be a JSON array"), "{err}");
+}
