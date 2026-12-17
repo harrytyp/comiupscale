@@ -58,6 +58,44 @@ def parse_version(text: str) -> tuple[int, ...]:
     return tuple(int(part) for part in core.split("."))
 
 
+def parse_assets_manifest(path: Path) -> list[dict]:
+    entries = []
+    with open(path, encoding="utf-8") as fh:
+        for number, raw in enumerate(fh, 1):
+            line = raw.strip()
+            if not line or line.startswith("#"):
+                continue
+            parts = [part.strip() for part in line.split("|")]
+            if len(parts) != 5:
+                raise SystemExit(f"{path}:{number}: expected 5 pipe-separated fields")
+            version_text, filename, url, size_text, components = parts
+            tag = version_text if version_text.startswith("hd_assets_v") else f"hd_assets_v{version_text}"
+            match = HD_TAG_RE.match(tag)
+            if not match:
+                raise SystemExit(f"{path}:{number}: invalid asset tag {version_text!r}")
+            if not filename:
+                raise SystemExit(f"{path}:{number}: missing asset filename")
+            if not url.startswith(("https://", "http://")):
+                raise SystemExit(f"{path}:{number}: asset url must be http(s): {url!r}")
+            try:
+                size = int(size_text)
+            except ValueError as exc:
+                raise SystemExit(f"{path}:{number}: invalid size {size_text!r}") from exc
+            if size <= 0:
+                raise SystemExit(f"{path}:{number}: size must be positive")
+            entries.append(
+                {
+                    "tag": tag,
+                    "version": match.group(1),
+                    "filename": filename,
+                    "url": url,
+                    "size": size,
+                    "components": components,
+                }
+            )
+    return entries
+
+
 def parse_recipe(path: Path) -> list[dict]:
     entries = []
     with open(path, encoding="utf-8") as fh:
@@ -178,6 +216,37 @@ def verify_entry(entry: dict, releases_by_tag: dict[str, dict]) -> str | None:
     return None
 
 
+def verify_assets_entry(entry: dict, releases_by_tag: dict[str, dict]) -> str | None:
+    tag = entry["tag"]
+    filename = entry["filename"]
+    prefix = f"assets_manifest {entry['version']} {filename}"
+    release = releases_by_tag.get(tag)
+    if release is None:
+        return f"{prefix}: release {tag} is missing"
+    assets = release.get("assets") or []
+    if not isinstance(assets, list):
+        return f"{prefix}: release {tag} has no asset list"
+    asset = next(
+        (
+            item
+            for item in assets
+            if isinstance(item, dict) and item.get("name") == filename
+        ),
+        None,
+    )
+    if asset is None:
+        return f"{prefix}: asset missing in release {tag}"
+    url = asset.get("browser_download_url") or asset.get("url")
+    if url != entry["url"]:
+        return f"{prefix}: url mismatch: manifest={entry['url']} github={url}"
+    if int(asset.get("size", -1)) != entry["size"]:
+        return (
+            f"{prefix}: size mismatch: manifest={entry['size']} "
+            f"github={asset.get('size')}"
+        )
+    return None
+
+
 def recipe_package(entry: dict, kind: str, patch_from: str | None) -> dict:
     return {
         "id": entry["tag"],
@@ -207,7 +276,12 @@ def release_components(release: dict) -> list[str]:
     return ["backgrounds", "objects"]
 
 
-def build_catalog(releases: list[dict], recipe_entries: list[dict]) -> tuple[dict, list[str]]:
+def build_catalog(
+    releases: list[dict],
+    recipe_entries: list[dict],
+    assets_entries: list[dict] | None = None,
+) -> tuple[dict, list[str]]:
+    assets_entries = assets_entries or []
     hd_releases: dict[str, dict] = {}
     engine_tags: list[str] = []
     versions: set[str] = set()
@@ -223,6 +297,10 @@ def build_catalog(releases: list[dict], recipe_entries: list[dict]) -> tuple[dic
     recipe_by_tag = {entry["tag"]: entry for entry in recipe_entries}
     for entry in recipe_entries:
         versions.add(entry["version"])
+    assets_by_version: dict[str, list[dict]] = {}
+    for entry in assets_entries:
+        versions.add(entry["version"])
+        assets_by_version.setdefault(entry["version"], []).append(entry)
 
     warnings: list[str] = []
     catalog_versions = []
@@ -249,6 +327,11 @@ def build_catalog(releases: list[dict], recipe_entries: list[dict]) -> tuple[dic
         if release is not None and not any(p["kind"] == "base" for p in recipe):
             complete = False
             warnings.append(f"{version}: recipe has no base package")
+        for assets_entry in assets_by_version.get(version, []):
+            problem = verify_assets_entry(assets_entry, hd_releases)
+            if problem:
+                complete = False
+                warnings.append(f"{version}: {problem}")
         if release is None:
             date = "1970-01-01"
             notes_url = f"https://github.com/{DEFAULT_REPO}/releases/tag/{tag}"
@@ -365,6 +448,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--releases", help="GitHub API fixture JSON file ('-' for stdin); default: gh/API")
     parser.add_argument("--recipe", default=str(DEFAULT_RECIPE), help="recipe manifest path")
+    parser.add_argument(
+        "--assets-manifest",
+        default=None,
+        help="optional HD asset manifest path checked against release assets",
+    )
     parser.add_argument("--output", default=str(DEFAULT_OUTPUT), help="output catalog path ('-' for stdout)")
     parser.add_argument(
         "--engine-output",
@@ -385,7 +473,10 @@ def main(argv: list[str] | None = None) -> int:
 
     releases = fetch_releases(args.repo, args.releases)
     recipe = parse_recipe(Path(args.recipe))
-    catalog, warnings = build_catalog(releases, recipe)
+    assets_manifest = (
+        parse_assets_manifest(Path(args.assets_manifest)) if args.assets_manifest else []
+    )
+    catalog, warnings = build_catalog(releases, recipe, assets_manifest)
     engine_catalog = build_engine_catalog(releases, warnings)
     for warning in warnings:
         print(f"WARN: {warning}", file=sys.stderr)
