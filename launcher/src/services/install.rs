@@ -692,6 +692,12 @@ pub fn install_express_with(
         components: components.clone(),
         patches: patches.clone(),
         official_build: release.official_build() && engine_release.official_build,
+        engine_channel: None,
+        install_dir: None,
+        game_dir: None,
+        hd_base_version: None,
+        package_cache: None,
+        last_check: None,
     };
     state::write_state_atomic(&req.state_path, &doc)?;
     progress(Phase::State, 0, 0);
@@ -1214,6 +1220,12 @@ mod tests {
             components: vec!["engine".to_owned()],
             patches: Vec::new(),
             official_build: true,
+            engine_channel: None,
+            install_dir: None,
+            game_dir: None,
+            hd_base_version: None,
+            package_cache: None,
+            last_check: None,
         };
         state::write_state_atomic(&fx.state_path, &old_state).unwrap();
         fs::write(&fx.ini_path, "[comi]\nhd_enabled=false\n").unwrap();

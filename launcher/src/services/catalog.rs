@@ -1321,6 +1321,16 @@ pub fn switch_version_with(
             .as_ref()
             .map(|d| d.official_build)
             .unwrap_or(true),
+        engine_channel: previous_doc
+            .as_ref()
+            .and_then(|d| d.engine_channel.clone()),
+        install_dir: previous_doc.as_ref().and_then(|d| d.install_dir.clone()),
+        game_dir: previous_doc.as_ref().and_then(|d| d.game_dir.clone()),
+        hd_base_version: previous_doc
+            .as_ref()
+            .and_then(|d| d.hd_base_version.clone()),
+        package_cache: previous_doc.as_ref().and_then(|d| d.package_cache.clone()),
+        last_check: previous_doc.as_ref().and_then(|d| d.last_check.clone()),
     };
     if let Err(err) = state::write_state_atomic(&req.state_path, &doc) {
         let _ = fs::remove_dir_all(&req.target_dir);

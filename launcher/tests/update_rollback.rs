@@ -259,6 +259,12 @@ fn write_current_install(root: &Path) -> (PathBuf, PathBuf, PathBuf, PathBuf) {
         components: vec!["engine".to_owned(), "hd-express".to_owned()],
         patches: vec!["1.0.11".to_owned()],
         official_build: true,
+        engine_channel: None,
+        install_dir: None,
+        game_dir: None,
+        hd_base_version: None,
+        package_cache: None,
+        last_check: None,
     };
     state::write_state_atomic(&state_path, &doc).unwrap();
     (install, engine_dir, launcher, state_path)
