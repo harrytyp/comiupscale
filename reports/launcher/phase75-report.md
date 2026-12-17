@@ -7,7 +7,7 @@ Score-Aenderung, keine Builds oder Tests durch den Coder.
 ## Umsetzung
 
 - `launcher/src/services/platform_caps.rs` (neu):
-  - `Platform` (`:9`) mit `Desktop` (Default, `:12`) und `Android` (`:13`),
+  - `Platform` (`:9`) mit `Desktop` (Default, `:11`) und `Android` (`:12`),
     `host()` (`:16`) waehlt per `cfg!(target_os = "android")`, sonst Desktop;
     `id()` liefert `desktop`/`android`.
   - `Capabilities` (`:40`) mit den vier Feldern `full_upscaler`, `self_build`,
@@ -36,19 +36,34 @@ Score-Aenderung, keine Builds oder Tests durch den Coder.
 
 ## Tests (Erfolgskriterium)
 
-`./launcher/cargo.sh test` muss Exit 0 liefern, 249 bestehende plus neue Tests
-bestanden, 0 fehlgeschlagen. Die drei neuen Testfunktionen liegen im Modul
-`platform_caps` und laufen in Lib- und Bin-Target (erwartet 255 gesamt). Der
-Android-Test prueft genau vier verbotene Faehigkeiten `false`, der Desktop-Test
-alle vier `true`.
+`./launcher/cargo.sh test` muss Exit 0 liefern, 0 fehlgeschlagen. Die drei
+neuen Testfunktionen liegen im Modul `platform_caps` und laufen in Lib- und
+Bin-Target (260 bestanden gesamt). Der Android-Test prueft genau vier verbotene
+Faehigkeiten `false`, der Desktop-Test alle vier `true`.
 
-## Was der Builder pruefen muss
+## Builder-Pruefung (2026-12-17)
 
-1. `./launcher/cargo.sh test` (erwartet Exit 0, 255 bestanden, 0 fehlgeschlagen).
-2. Gegenpruefung Desktop: bestehende Navigation/Screen-Tests (inkl.
-   `main.rs`-Layouttest ueber `Page::ALL` und Smoke/Snapshots) bleiben gruen.
-3. Gegenpruefung Diff: `services/mod.rs` nur neue Modulzeile; `app.rs` nur
-   Import/Seitenliste/Navigation; `screens.rs` nur Ausblendung; keine Aenderung
-   an `build.rs`, `music.rs`, `pipeline.rs`, `updater.rs`, `state.rs`,
-   `main.rs`, `scummvm/`, `build/`, `tools/`, `Cargo.toml`/`Cargo.lock` oder
-   fremden Dateien. Kein Push/Merge/Tag.
+- `./launcher/cargo.sh test`: rc=0; 85 Lib-Unit-Tests, 96 Bin-Unit-Tests,
+  0 Tests in `update_helper`, 79 Integrationstests (alle gruen, u. a.
+  `tests/smoke.rs` 4/4 und `tests/snapshots.rs` 1/1), 0 Doc-Tests; zusammen
+  260 bestanden, 0 fehlgeschlagen (nicht 255: 249 ist ueberholt, tatsaechlich
+  wurden 260 Tests ausgefuehrt, die drei neuen `platform_caps`-Tests zaehlen
+  in Lib und Bin).
+- `./launcher/cargo.sh check`: rc=0.
+- C++-Build `flock /opt/data/projects/comi-hd/autopilot/build.lock make -j1`:
+  rc=0. Der Slot-Worktree hat kein konfiguriertes `build-x11`; der Build lief
+  daher im Haupt-Repo `/opt/data/local/comi-hd-repo/scummvm/fork/build-x11`
+  auf `main` (Branch aendert kein C++).
+- Umgebungs-Hinweise: Der Sparse-Worktree hatte `LICENSES/` nicht
+  ausgecheckt (`theme::tests::fonts_load_and_have_licenses` scheiterte);
+  `git sparse-checkout add LICENSES` behob das ohne Einfluss auf den
+  Branch-Diff. Headless-Smoke/Snapshot-Tests brauchten die vorhandene
+  SwiftShader-ICD per `VK_ICD_FILENAMES` und `LD_LIBRARY_PATH`.
+- Gegenpruefung: `Platform::host()` liefert auf Linux Desktop ueber
+  `cfg!(target_os = "android")`; `Page::available_on` sperrt `Upscaler` und
+  `Extras`; `screen_for` zeigt `unavailable_screen` mit `EXTRAS.disabled` fuer
+  Extras; Desktop-Navigation/-Screens bleiben laut Bestandstests gruen.
+  Zeilenangaben geprueft; `Desktop`/`Android` auf `:11`/`:12` korrigiert.
+- Coder-Commit `031a147c` gegen `b0a6cc2f`: 5 Dateien, +232/-1. Der Branch-Diff
+  bleibt auf `launcher/` und `reports/launcher/` beschraenkt, keine
+  `Cargo.toml`/`Cargo.lock`-Aenderung, kein neues getenv. Kein Push/Merge/Tag.
