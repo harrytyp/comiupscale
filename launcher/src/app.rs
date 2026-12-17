@@ -21,10 +21,11 @@ pub enum Page {
     Logs,
     Versions,
     Engine,
+    Build,
 }
 
 impl Page {
-    pub const ALL: [Page; 10] = [
+    pub const ALL: [Page; 11] = [
         Page::Home,
         Page::Setup,
         Page::Packs,
@@ -35,6 +36,7 @@ impl Page {
         Page::Logs,
         Page::Versions,
         Page::Engine,
+        Page::Build,
     ];
 
     pub fn available_on(self, platform: Platform) -> bool {
@@ -42,6 +44,7 @@ impl Page {
         match self {
             Self::Upscaler => caps.full_upscaler,
             Self::Extras => caps.local_videos || caps.music_conversion,
+            Self::Build => caps.self_build,
             _ => true,
         }
     }
@@ -65,8 +68,9 @@ impl Page {
             "logs" => Ok(Self::Logs),
             "versions" => Ok(Self::Versions),
             "engine" => Ok(Self::Engine),
+            "build" => Ok(Self::Build),
             other => Err(format!(
-                "unknown page {other:?}; supported pages: home, setup, packs, upscaler, extras, settings, update, logs, versions, engine"
+                "unknown page {other:?}; supported pages: home, setup, packs, upscaler, extras, settings, update, logs, versions, engine, build"
             )),
         }
     }
@@ -83,6 +87,7 @@ impl Page {
             Self::Logs => "logs",
             Self::Versions => "versions",
             Self::Engine => "engine",
+            Self::Build => "build",
         }
     }
 
@@ -98,6 +103,7 @@ impl Page {
             Self::Logs => "page.logs",
             Self::Versions => "page.versions",
             Self::Engine => "page.engine",
+            Self::Build => "page.build",
         }
     }
 
@@ -117,6 +123,7 @@ impl Page {
             Self::Logs => "nav-logs",
             Self::Versions => "nav-versions",
             Self::Engine => "nav-engine",
+            Self::Build => "nav-build",
         }
     }
 
@@ -132,6 +139,7 @@ impl Page {
             Self::Logs => "nav.logs",
             Self::Versions => "nav.versions",
             Self::Engine => "nav.engine",
+            Self::Build => "nav.build",
         }
     }
 }
@@ -2452,6 +2460,325 @@ pub fn update_rollback_with_fetch(
     }
 }
 
+
+#[derive(Clone)]
+pub struct BuildHandle {
+    inner: std::sync::Arc<std::sync::Mutex<Option<crate::services::build::BuildSession>>>,
+}
+
+impl std::fmt::Debug for BuildHandle {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("BuildHandle")
+    }
+}
+
+impl PartialEq for BuildHandle {
+    fn eq(&self, other: &Self) -> bool {
+        std::sync::Arc::ptr_eq(&self.inner, &other.inner)
+    }
+}
+
+impl BuildHandle {
+    fn new() -> Self {
+        Self {
+            inner: std::sync::Arc::new(std::sync::Mutex::new(None)),
+        }
+    }
+
+    fn start(&self, request: &crate::services::build::BuildRequest) -> Result<(), String> {
+        let mut guard = self
+            .inner
+            .lock()
+            .map_err(|_| "build: Lock beschädigt.".to_owned())?;
+        if guard.is_some() {
+            return Err("build: es läuft bereits ein Quellcode-Build.".to_owned());
+        }
+        let session = crate::services::build::start_build(request)?;
+        *guard = Some(session);
+        Ok(())
+    }
+
+    fn cancel(&self) -> Result<crate::services::build::BuildExit, String> {
+        let mut guard = self
+            .inner
+            .lock()
+            .map_err(|_| "build: Lock beschädigt.".to_owned())?;
+        match guard.as_mut() {
+            Some(session) => {
+                let exit = session.cancel()?;
+                *guard = None;
+                Ok(exit)
+            }
+            None => Err("build: kein laufender Quellcode-Build vorhanden.".to_owned()),
+        }
+    }
+
+    fn poll(&self) -> Result<Option<crate::services::build::BuildExit>, String> {
+        let mut guard = self
+            .inner
+            .lock()
+            .map_err(|_| "build: Lock beschädigt.".to_owned())?;
+        let Some(session) = guard.as_mut() else {
+            return Ok(None);
+        };
+        let exit = session.poll()?;
+        if exit.is_some() {
+            *guard = None;
+        }
+        Ok(exit)
+    }
+
+    pub fn is_active(&self) -> bool {
+        self.inner
+            .lock()
+            .map(|guard| guard.is_some())
+            .unwrap_or(false)
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct BuildUi {
+    pub local_source: rune::TextEdit,
+    pub remote_ref: rune::TextEdit,
+    pub preflight: Option<crate::services::build::Preflight>,
+    pub status: Option<String>,
+    pub error: Option<String>,
+    pub progress: Option<crate::services::build::BuildProgress>,
+    pub log: String,
+    pub session: BuildHandle,
+    pub install_dir: std::path::PathBuf,
+    pub work_dir: std::path::PathBuf,
+    pub log_path: std::path::PathBuf,
+    pub lock_path: std::path::PathBuf,
+}
+
+impl BuildUi {
+    fn production() -> Self {
+        let install_dir = std::env::current_exe()
+            .ok()
+            .and_then(|exe| exe.parent().map(|p| p.to_path_buf()))
+            .unwrap_or_else(|| std::path::PathBuf::from("."));
+        Self::with_install_dir(install_dir)
+    }
+
+    fn demo() -> Self {
+        Self::with_install_dir(std::path::PathBuf::from("."))
+    }
+
+    fn with_install_dir(install_dir: std::path::PathBuf) -> Self {
+        let work_dir = install_dir.join("self-build").join("work");
+        let log_path = install_dir.join("self-build.log");
+        let lock_path = install_dir.join("self-build.lock");
+        Self {
+            local_source: rune::TextEdit::new(""),
+            remote_ref: rune::TextEdit::new(""),
+            preflight: None,
+            status: None,
+            error: None,
+            progress: None,
+            log: String::new(),
+            session: BuildHandle::new(),
+            install_dir,
+            work_dir,
+            log_path,
+            lock_path,
+        }
+    }
+
+    pub fn refresh_output(&mut self) {
+        match crate::services::build::read_log(&self.log_path) {
+            Ok(log) => self.log = log,
+            Err(err) => {
+                if self.error.is_none() {
+                    self.error = Some(err);
+                }
+            }
+        }
+        match crate::services::build::read_progress(&self.log_path) {
+            Ok(progress) => self.progress = Some(progress),
+            Err(err) => {
+                if self.error.is_none() {
+                    self.error = Some(err);
+                }
+            }
+        }
+    }
+}
+
+fn apply_build_exit(
+    ui: &mut BuildUi,
+    exit: crate::services::build::BuildExit,
+) -> Stage {
+    let code = exit
+        .code
+        .map(|value| format!("Exit {value}"))
+        .unwrap_or_else(|| "ohne Exit-Code".to_owned());
+    ui.log = exit.log;
+    match crate::services::build::read_progress(&ui.log_path) {
+        Ok(progress) => ui.progress = Some(progress),
+        Err(err) => {
+            if ui.error.is_none() {
+                ui.error = Some(err);
+            }
+        }
+    }
+    if exit.cancelled {
+        ui.error = None;
+        ui.status = Some(format!(
+            "Build abgebrochen ({code}). Log: {}",
+            ui.log_path.display()
+        ));
+        Stage::Aborted
+    } else if exit.success {
+        ui.error = None;
+        ui.status = Some(format!(
+            "Build beendet ({code}). Log: {}",
+            ui.log_path.display()
+        ));
+        Stage::Success
+    } else {
+        let message = format!("Build fehlgeschlagen ({code}).");
+        ui.error = Some(message.clone());
+        ui.status = Some(format!(
+            "{message} Log: {}",
+            ui.log_path.display()
+        ));
+        Stage::Error
+    }
+}
+
+/// Screen action for `build-preflight-button`: prüft eine lokale Quelle über
+/// `build::preflight` oder eine Remote-Ref über `resolve_remote_ref`,
+/// `fetch_remote_source` und `preflight_source`. Fehler landen im State.
+pub fn build_preflight_action(s: &mut State) {
+    s.build.preflight = None;
+    s.build.error = None;
+    s.build.status = None;
+    s.stage = Stage::Running;
+    let local = s.build.local_source.text.trim().to_owned();
+    let remote = s.build.remote_ref.text.trim().to_owned();
+    let result: Result<crate::services::build::Preflight, String> = if !local.is_empty() {
+        crate::services::build::preflight(std::path::Path::new(&local))
+    } else if !remote.is_empty() {
+        let work_dir = s.build.work_dir.clone();
+        crate::services::build::resolve_remote_ref(&remote)
+            .and_then(|resolved| {
+                crate::services::build::fetch_remote_source(&resolved.ref_name, &work_dir)
+            })
+            .map(crate::services::build::preflight_source)
+    } else {
+        Err("Build-Quelle: bitte lokalen Repo-Ordner oder Remote-Ref angeben.".to_owned())
+    };
+    match result {
+        Ok(preflight) => {
+            let ready = preflight.ready();
+            let commit = if preflight.source.commit_sha.trim().is_empty() {
+                "(nicht ermittelbar)".to_owned()
+            } else {
+                preflight.source.commit_sha.clone()
+            };
+            let ref_name = if preflight.source.ref_name.trim().is_empty() {
+                "(unbekannt)".to_owned()
+            } else {
+                preflight.source.ref_name.clone()
+            };
+            let missing = if preflight.toolchain.missing.is_empty() {
+                "keine".to_owned()
+            } else {
+                preflight.toolchain.missing.join(", ")
+            };
+            let status = format!(
+                "Vorflug: Commit {commit} · Ref {ref_name} · dirty={} · Toolchain fehlt: {missing}",
+                if preflight.source.dirty { "ja" } else { "nein" }
+            );
+            s.build.preflight = Some(preflight);
+            s.build.status = Some(status.clone());
+            if ready {
+                s.stage = Stage::Success;
+            } else {
+                let error = format!("Toolchain unvollständig: {missing}");
+                s.build.error = Some(error.clone());
+                s.build.status = Some(format!("{status} · {error}"));
+                s.stage = Stage::Error;
+            }
+        }
+        Err(err) => {
+            s.build.error = Some(err.clone());
+            s.build.status = Some(format!("Vorflug fehlgeschlagen: {err}"));
+            s.stage = Stage::Error;
+        }
+    }
+}
+
+/// Screen action for `build-start-button`: startet den Build über
+/// `BuildRequest` und `start_build` im Arbeitsbereich unter `install_dir`.
+pub fn build_start_action(s: &mut State) {
+    s.build.error = None;
+    let preflight = match s.build.preflight.clone() {
+        Some(preflight) => preflight,
+        None => {
+            let err = "Build: zuerst den Vorflug ausführen.".to_owned();
+            s.build.error = Some(err.clone());
+            s.build.status = Some(format!("Build nicht gestartet: {err}"));
+            s.stage = Stage::Error;
+            return;
+        }
+    };
+    if !preflight.ready() {
+        let missing = preflight.toolchain.missing.join(", ");
+        let err = format!("Build: Toolchain unvollständig ({missing}).");
+        s.build.error = Some(err.clone());
+        s.build.status = Some(format!("Build nicht gestartet: {err}"));
+        s.stage = Stage::Error;
+        return;
+    }
+    if s.build.session.is_active() {
+        let err = "Build: es läuft bereits ein Quellcode-Build.".to_owned();
+        s.build.error = Some(err.clone());
+        s.build.status = Some(format!("Build nicht gestartet: {err}"));
+        s.stage = Stage::Error;
+        return;
+    }
+    let request = crate::services::build::BuildRequest {
+        source: preflight.source,
+        log_path: s.build.log_path.clone(),
+        lock_path: s.build.lock_path.clone(),
+    };
+    match s.build.session.start(&request) {
+        Ok(()) => {
+            s.build.progress = None;
+            s.build.log.clear();
+            s.build.refresh_output();
+            s.build.status = Some(format!(
+                "Build läuft. Log: {}",
+                s.build.log_path.display()
+            ));
+            s.stage = Stage::Running;
+        }
+        Err(err) => {
+            s.build.error = Some(err.clone());
+            s.build.status = Some(format!("Build nicht gestartet: {err}"));
+            s.stage = Stage::Error;
+        }
+    }
+}
+
+/// Screen action for `build-cancel-button`: bricht nur den eigenen Build-Baum
+/// über `BuildSession::cancel` ab.
+pub fn build_cancel_action(s: &mut State) {
+    s.build.error = None;
+    match s.build.session.cancel() {
+        Ok(exit) => {
+            s.stage = apply_build_exit(&mut s.build, exit);
+        }
+        Err(err) => {
+            s.build.error = Some(err.clone());
+            s.build.status = Some(format!("Abbruch nicht möglich: {err}"));
+            s.stage = Stage::Error;
+        }
+    }
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct State {
     pub page: Page,
@@ -2472,6 +2799,7 @@ pub struct State {
     pub byod: ByodUi,
     pub setup: SetupUi,
     pub report: ReportUi,
+    pub build: BuildUi,
 }
 
 impl Default for State {
@@ -2509,6 +2837,7 @@ impl State {
             byod: ByodUi::production(),
             setup: SetupUi::production(),
             report: ReportUi::production(),
+            build: BuildUi::production(),
         };
         refresh_log_preview(&mut state);
         state
@@ -2535,6 +2864,7 @@ impl State {
             byod: ByodUi::demo(),
             setup: SetupUi::demo(),
             report: ReportUi::demo(),
+            build: BuildUi::demo(),
         }
     }
 }
@@ -2602,6 +2932,11 @@ pub fn on_window_geometry(
 
 /// Restore the remembered window size on the first frame (`AppSpec.poll`).
 pub fn poll(s: &mut State, _t: f64, tx: &mut rune::Tx) -> bool {
+    if let Ok(Some(exit)) = s.build.session.poll() {
+        s.stage = apply_build_exit(&mut s.build, exit);
+    } else if s.build.session.is_active() {
+        s.build.refresh_output();
+    }
     if let Ok(Some(run)) = s.upscaler.handle.poll() {
         let phase = run.phase;
         s.upscaler.run = run;
@@ -2721,7 +3056,7 @@ fn nav_row_for(
     language: Language,
 ) -> El {
     let tab = theme::tab_style();
-    let hidden_nav = |page: Page| matches!(page, Page::Logs | Page::Versions | Page::Engine);
+    let hidden_nav = |page: Page| matches!(page, Page::Logs | Page::Versions | Page::Engine | Page::Build);
     let extra_nav = hidden_nav(current);
     let nav_px = if extra_nav { 8.0 } else { tab.padding_x };
     let nav_gap = if extra_nav { 4.0 } else { theme::SPACE_2 };

@@ -153,7 +153,7 @@ where
 }
 
 fn usage() -> &'static str {
-    "Usage:\n  comi-hd-launcher\n  comi-hd-launcher --selftest\n  comi-hd-launcher --headless --page <home|setup|packs|upscaler|extras|settings|update|logs|versions|engine> [--state <empty|running|error|success|disabled|aborted>] [--size WxH] --out <png>\n  comi-hd-launcher --dump-tree [--page <id>] [--state <id>] [--size WxH] [--out <file>]"
+    "Usage:\n  comi-hd-launcher\n  comi-hd-launcher --selftest\n  comi-hd-launcher --headless --page <home|setup|packs|upscaler|extras|settings|update|logs|versions|engine|build> [--state <empty|running|error|success|disabled|aborted>] [--size WxH] --out <png>\n  comi-hd-launcher --dump-tree [--page <id>] [--state <id>] [--size WxH] [--out <file>]"
 }
 
 fn selftest() -> Result<(), String> {
@@ -479,7 +479,7 @@ mod tests {
         let els = rt.elements();
         let tag = format!("{} {} {}x{}", page.id(), stage.id(), size.0, size.1);
         for p in app::Page::ALL {
-            if matches!(p, app::Page::Logs | app::Page::Versions | app::Page::Engine) && page != p {
+            if matches!(p, app::Page::Logs | app::Page::Versions | app::Page::Engine | app::Page::Build) && page != p {
                 continue;
             }
             assert!(

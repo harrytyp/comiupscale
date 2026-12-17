@@ -225,6 +225,30 @@ const ENGINE: ScreenSpec = ScreenSpec {
     details: [("Installiert", "v0.0.75"), ("Gewaehlt", "v0.0.75")],
 };
 
+const BUILD: ScreenSpec = ScreenSpec {
+    subtitle: "Engine aus lokalem Repo-Ordner oder Remote-Ref bauen (nur Desktop).",
+    primary: "Build starten",
+    empty: "Noch kein Vorflug. Lokalen Repo-Ordner oder Remote-Ref angeben und Vorflug starten.",
+    running: "Quellcode-Build läuft: bash build/build-all.sh native, Log wird mitgelesen.",
+    error: "Vorflug oder Build fehlgeschlagen. Der installierte offizielle Stand bleibt unveraendert.",
+    success: "Vorflug bereit: Commit, Ref, dirty und Toolchain geprüft.",
+    disabled: "Quellcode-Build gesperrt: Auf Android gibt es keinen lokalen Selbstbau.",
+    steps: ["Quelle prüfen", "Toolchain prüfen", "Build starten", "Log und Fortschritt"],
+    logs: [
+        "[00:00:01] Build-Quelle: lokaler Repo-Ordner",
+        "[00:00:01] Vorflug: Commit und Ref gelesen, dirty geprüft",
+        "[00:00:02] Toolchain vollständig",
+        "[00:00:02] Build gestartet: bash build/build-all.sh native",
+        "[00:00:03] Log und Fortschritt werden gelesen",
+        "[00:00:03] Abbruch beendet nur den eigenen Prozessbaum",
+        "[00:00:04] Ergebnis als lokale Engine-Version vorbereitet",
+        "[00:00:04] Installierter offizieller Stand bleibt unberuehrt",
+        "[00:00:04] Uebernahme und Rueckschaltung im Versionsbildschirm offen",
+        "[00:00:04] Arbeits-, Log- und Lock-Pfad liegen unter install_dir",
+    ],
+    details: [("Quelle", "lokal oder Remote-Ref"), ("Arbeitsordner", "unter install_dir")],
+};
+
 const LOGS: ScreenSpec = ScreenSpec {
     subtitle: "Logs sammeln, redigieren und als ZIP fuer den Bug-Report verpacken.",
     primary: "Report speichern",
@@ -263,6 +287,7 @@ pub fn spec(page: Page) -> &'static ScreenSpec {
         Page::Logs => &LOGS,
         Page::Versions => &VERSIONS,
         Page::Engine => &ENGINE,
+        Page::Build => &BUILD,
         Page::Home => &SETTINGS,
     }
 }
@@ -286,6 +311,7 @@ pub fn screen_for(
         Page::Logs => logs(stage, compact, state),
         Page::Versions => versions(stage, compact, state.language),
         Page::Engine => engine(stage, compact, state),
+        Page::Build => build(stage, compact, state),
         Page::Upscaler => upscaler(stage, compact, state),
         Page::Extras => extras(stage, compact, state),
         Page::Setup => setup(stage, compact, state),
@@ -301,6 +327,7 @@ fn unavailable_screen(page: Page, compact: bool, language: Language) -> El {
     let spec = spec(page);
     let message = match page {
         Page::Extras => EXTRAS.disabled,
+        Page::Build => BUILD.disabled,
         _ => "Upscaler gesperrt: Auf Android gibt es keinen lokalen Full-Upscaler.",
     };
     let head = row()
@@ -1655,6 +1682,260 @@ fn versions_window(compact: bool) -> El {
             )
             .child(view),
     )
+}
+
+fn build(stage: Stage, compact: bool, state: &State) -> El {
+    let p = theme::palette();
+    let spec = &BUILD;
+    let ui = &state.build;
+    let busy = matches!(stage, Stage::Running | Stage::Disabled) || ui.session.is_active();
+    let message = ui
+        .status
+        .clone()
+        .unwrap_or_else(|| spec.message(stage).to_owned());
+
+    let head = row()
+        .key("screen-head")
+        .w_full()
+        .gap(theme::SPACE_3)
+        .items_start()
+        .flex_wrap()
+        .child(title_block(Page::Build.title(state.language), spec.subtitle, compact))
+        .child(badge(stage));
+
+    let mut state_card = col()
+        .key("state-card")
+        .w_full()
+        .gap(theme::SPACE_1)
+        .child(
+            text(message)
+                .key("build-status")
+                .font(theme::body_style(if compact { 12.0 } else { 13.0 }, 500.0))
+                .color(p.parchment)
+                .wrap(),
+        );
+    if let Some(err) = &ui.error {
+        state_card = state_card.child(
+            text(err.clone())
+                .key("build-error")
+                .font(theme::body_style(11.0, 500.0))
+                .color(p.rum)
+                .wrap(),
+        );
+    }
+
+    let sources = col()
+        .key("build-source-card")
+        .w_full()
+        .gap(theme::SPACE_1)
+        .child(
+            text("Lokaler Repo-Ordner")
+                .key("build-source-local-label")
+                .font(theme::body_style(12.0, 600.0))
+                .color(p.parchment),
+        )
+        .child(
+            text_input(&ui.local_source, theme::body_style(12.0, 400.0))
+                .key("build-source-local")
+                .single_line()
+                .w_full()
+                .h(34.0)
+                .on_edit(|s: &mut State| &mut s.build.local_source),
+        )
+        .child(
+            text("Remote-Ref (main, Tag, Commit)")
+                .key("build-source-remote-label")
+                .font(theme::body_style(12.0, 600.0))
+                .color(p.parchment),
+        )
+        .child(
+            text_input(&ui.remote_ref, theme::body_style(12.0, 400.0))
+                .key("build-source-remote")
+                .single_line()
+                .w_full()
+                .h(34.0)
+                .on_edit(|s: &mut State| &mut s.build.remote_ref),
+        )
+        .child(
+            row()
+                .key("build-source-actions")
+                .w_full()
+                .gap(theme::SPACE_2)
+                .child(extras_action_button(
+                    "Vorflug starten",
+                    "build-preflight-button",
+                    busy,
+                    compact,
+                    crate::app::build_preflight_action,
+                )),
+        );
+
+    let preflight_card = match &ui.preflight {
+        Some(preflight) => {
+            let commit = if preflight.source.commit_sha.trim().is_empty() {
+                "(nicht ermittelbar)".to_owned()
+            } else {
+                preflight.source.commit_sha.clone()
+            };
+            let ref_name = if preflight.source.ref_name.trim().is_empty() {
+                "(unbekannt)".to_owned()
+            } else {
+                preflight.source.ref_name.clone()
+            };
+            let available = if preflight.toolchain.available.is_empty() {
+                "keine".to_owned()
+            } else {
+                preflight.toolchain.available.join(", ")
+            };
+            let missing = if preflight.toolchain.missing.is_empty() {
+                "keine".to_owned()
+            } else {
+                preflight.toolchain.missing.join(", ")
+            };
+            let mut card = col()
+                .key("build-preflight-card")
+                .w_full()
+                .gap(theme::SPACE_1)
+                .child(
+                    text(format!(
+                        "Vorflug: Commit {commit} · Ref {ref_name} · dirty={}",
+                        if preflight.source.dirty { "ja" } else { "nein" }
+                    ))
+                    .key("build-preflight-summary")
+                    .font(theme::body_style(11.0, 500.0))
+                    .color(p.parchment)
+                    .wrap(),
+                )
+                .child(
+                    text(format!(
+                        "Toolchain: vorhanden [{available}] · fehlend [{missing}]"
+                    ))
+                    .key("build-preflight-toolchain")
+                    .font(theme::body_style(11.0, 400.0))
+                    .color(if preflight.ready() { p.parchment_dim } else { p.rum })
+                    .wrap(),
+                );
+            for (index, warning) in preflight.source.warnings.iter().enumerate() {
+                card = card.child(
+                    text(format!("Hinweis: {warning}"))
+                        .key(format!("build-preflight-warning-{index}"))
+                        .font(theme::body_style(11.0, 400.0))
+                        .color(p.brass)
+                        .wrap(),
+                );
+            }
+            card
+        }
+        None => col()
+            .key("build-preflight-card")
+            .w_full()
+            .gap(theme::SPACE_1)
+            .child(
+                text("Vorflug noch nicht geprüft.")
+                    .key("build-preflight-empty")
+                    .font(theme::body_style(11.0, 400.0))
+                    .color(p.parchment_dim),
+            ),
+    };
+
+    let progress_line = match &ui.progress {
+        Some(progress) => format!(
+            "Fortschritt: {} Zeilen{} · zuletzt: {}",
+            progress.lines,
+            progress
+                .percent
+                .map(|value| format!(" · {value} %"))
+                .unwrap_or_default(),
+            progress.last_line.as_deref().unwrap_or("-")
+        ),
+        None => "Fortschritt: noch keine Log-Zeilen.".to_owned(),
+    };
+    let mut log_lines = Vec::new();
+    if ui.log.trim().is_empty() {
+        log_lines.push(
+            text("Noch keine Log-Zeilen.")
+                .key("build-log-empty")
+                .font(theme::body_style(11.0, 400.0))
+                .color(p.parchment_dim),
+        );
+    } else {
+        let tail: Vec<&str> = ui
+            .log
+            .lines()
+            .rev()
+            .filter(|line| !line.trim().is_empty())
+            .take(6)
+            .collect();
+        for (index, line) in tail.into_iter().rev().enumerate() {
+            log_lines.push(
+                text(line.to_owned())
+                    .key(format!("build-log-line-{index}"))
+                    .font(theme::body_style(11.0, 400.0))
+                    .color(p.parchment_dim),
+            );
+        }
+    }
+    let log_view = col()
+        .key("log-scroll")
+        .w_full()
+        .h(if compact { 56.0 } else { 88.0 })
+        .scroll(ScrollSpec::default())
+        .gap(2.0)
+        .children(log_lines);
+    let output_card = theme::apply_card(
+        col()
+            .key("build-output-card")
+            .w_full()
+            .gap(theme::SPACE_1)
+            .child(
+                text(progress_line)
+                    .key("build-progress")
+                    .font(theme::body_style(11.0, 400.0))
+                    .color(p.parchment_dim)
+                    .wrap(),
+            )
+            .child(log_view),
+    );
+
+    let cancel_disabled = !(ui.session.is_active() || stage == Stage::Running);
+    let actions = row()
+        .key("actions")
+        .gap(theme::SPACE_3)
+        .flex_wrap()
+        .child(extras_action_button(
+            "Build starten",
+            "build-start-button",
+            busy,
+            compact,
+            crate::app::build_start_action,
+        ))
+        .child(extras_action_button(
+            "Build abbrechen",
+            "build-cancel-button",
+            cancel_disabled,
+            compact,
+            crate::app::build_cancel_action,
+        ));
+
+    let form_card = theme::apply_card(
+        col()
+            .key("build-form-card")
+            .w_full()
+            .gap(theme::SPACE_2)
+            .child(state_card)
+            .child(sources)
+            .child(preflight_card),
+    );
+
+    col()
+        .key("screen")
+        .w_full()
+        .grow(1.0)
+        .gap(if compact { theme::SPACE_2 } else { theme::SPACE_3 })
+        .child(head)
+        .child(form_card)
+        .child(output_card)
+        .child(actions)
 }
 
 fn versions(stage: Stage, compact: bool, language: Language) -> El {
