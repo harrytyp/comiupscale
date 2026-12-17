@@ -1262,7 +1262,22 @@ fn settings(stage: Stage, compact: bool, state: &State) -> El {
         _ => spec.primary,
     };
     let mut actions = row().key("actions").gap(theme::SPACE_3).flex_wrap();
-    actions = actions.child(action_button(primary_label, "action-button", primary_disabled, compact));
+    actions = actions
+        .child(action_button(primary_label, "action-button", primary_disabled, compact))
+        .child(action_button_with(
+            "Deutsch",
+            "language-de-button",
+            false,
+            compact,
+            crate::app::language_de_action,
+        ))
+        .child(action_button_with(
+            "English",
+            "language-en-button",
+            false,
+            compact,
+            crate::app::language_en_action,
+        ));
     if stage == Stage::Running {
         let s = theme::button_style();
         let cancel = el()

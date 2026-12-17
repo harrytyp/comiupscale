@@ -1,4 +1,4 @@
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 use comi_hd_launcher::i18n::{catalog, t, I18n, Language, KEYS};
 use comi_hd_launcher::services::state::{self, StateDoc};
@@ -208,4 +208,126 @@ fn page_titles_and_nav_keys_translate_for_en_and_de() {
         t(Language::De, app::Page::Settings.nav_translation_key()),
         "Einstellungen"
     );
+}
+
+fn full_state_doc() -> StateDoc {
+    StateDoc {
+        schema: state::SCHEMA,
+        launcher_version: "0.1.0".to_owned(),
+        engine_version: "v0.0.75".to_owned(),
+        engine_file_hashes: BTreeMap::from([
+            ("SDL2.dll".to_owned(), "dllhash".to_owned()),
+            ("comi-hd".to_owned(), "binaryhash".to_owned()),
+        ]),
+        hd_version: "1.0.11".to_owned(),
+        hd_path: Some("/games/COMI/hd".to_owned()),
+        components: vec!["engine".to_owned(), "hd".to_owned()],
+        patches: vec!["1.0.11".to_owned()],
+        official_build: false,
+        engine_channel: Some("beta".to_owned()),
+        language: Some("de".to_owned()),
+        install_dir: Some("/opt/comi".to_owned()),
+        game_dir: Some("/games/COMI".to_owned()),
+        hd_base_version: Some("1.0.0".to_owned()),
+        package_cache: Some("/opt/comi/cache".to_owned()),
+        last_check: Some("2026-12-17T14:34:00Z".to_owned()),
+    }
+}
+
+#[test]
+fn write_language_sets_en_and_preserves_other_fields() {
+    let dir = temp_dir("write-language");
+    let path = dir.join("comi-hd-state.json");
+    let before = full_state_doc();
+    state::write_state_atomic(&path, &before).expect("write fixture state");
+
+    state::write_language(&path, "en").expect("write language");
+
+    let after = state::read_state(&path)
+        .expect("read state")
+        .expect("state present");
+    let mut expected = before;
+    expected.language = Some("en".to_owned());
+    assert_eq!(after, expected);
+    let text = std::fs::read_to_string(&path).expect("read state text");
+    assert!(
+        text.contains("\"language\": \"en\"") || text.contains("\"language\":\"en\""),
+        "written state should contain language en: {text}"
+    );
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn write_language_rejects_unsupported_value() {
+    let dir = temp_dir("write-language-invalid");
+    let path = dir.join("comi-hd-state.json");
+    let before = full_state_doc();
+    state::write_state_atomic(&path, &before).expect("write fixture state");
+
+    let err = state::write_language(&path, "fr").unwrap_err();
+    assert!(err.contains("language"), "{err}");
+    let after = state::read_state(&path)
+        .expect("read state")
+        .expect("state present");
+    assert_eq!(after, before, "invalid write must not change the state");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn write_language_fails_when_state_file_is_missing() {
+    let dir = temp_dir("write-language-missing");
+    let path = dir.join("comi-hd-state.json");
+
+    let err = state::write_language(&path, "en").unwrap_err();
+    assert!(err.contains("state:"), "{err}");
+    assert!(!path.exists(), "missing state must not be created");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn settings_page_contains_language_buttons() {
+    let state = app::State::demo(app::Page::Settings, app::Stage::Empty);
+    let text = rune::text::TextSystem::for_window(theme::FONT_BYTES, theme::FONT_FAMILIES);
+    let mut rt: rune::Runtime<app::State> = rune::Runtime::with_text(
+        state,
+        app::view,
+        (1280.0, 800.0),
+        rune::Env::new(true, 1.0),
+        text,
+    );
+    rt.frame(0.0);
+    let elements = rt.elements();
+    for key in ["language-de-button", "language-en-button"] {
+        assert!(
+            elements.iter().any(|el| el.key.as_deref() == Some(key)),
+            "settings key {key} missing"
+        );
+    }
+}
+
+#[test]
+fn language_actions_update_state_and_state_doc() {
+    let dir = temp_dir("language-actions");
+    let path = dir.join("comi-hd-state.json");
+    let doc = state::parse_state(MINIMAL_STATE).expect("parse minimal state");
+    state::write_state_atomic(&path, &doc).expect("write fixture state");
+    let mut state = app::State::demo(app::Page::Settings, app::Stage::Empty);
+    state.engine.state_path = path.clone();
+
+    app::language_en_action(&mut state);
+    assert_eq!(state.language, Language::En);
+    assert_eq!(state.settings.language, "en");
+    let after_en = state::read_state(&path)
+        .expect("read state")
+        .expect("state present");
+    assert_eq!(after_en.language.as_deref(), Some("en"));
+
+    app::language_de_action(&mut state);
+    assert_eq!(state.language, Language::De);
+    assert_eq!(state.settings.language, "de");
+    let after_de = state::read_state(&path)
+        .expect("read state")
+        .expect("state present");
+    assert_eq!(after_de.language.as_deref(), Some("de"));
+    let _ = std::fs::remove_dir_all(&dir);
 }

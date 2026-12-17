@@ -1934,6 +1934,23 @@ pub fn language_code(language: Language) -> &'static str {
     }
 }
 
+pub fn language_de_action(s: &mut State) {
+    language_action(s, Language::De);
+}
+
+pub fn language_en_action(s: &mut State) {
+    language_action(s, Language::En);
+}
+
+fn language_action(s: &mut State, language: Language) {
+    s.language = language;
+    s.settings.language = language_code(language).to_owned();
+    let path = s.engine.state_path.clone();
+    if !path.as_os_str().is_empty() {
+        let _ = crate::services::state::write_language(&path, language_code(language));
+    }
+}
+
 pub fn settings_ui_from_doc(doc: Option<&crate::services::state::StateDoc>) -> SettingsUi {
     match doc {
         Some(doc) => SettingsUi {
@@ -2300,6 +2317,7 @@ fn update_manifest_from_check(
             version: check.launcher_asset.version.clone(),
             assets: launcher_assets,
             helper_assets,
+            pipeline_assets: BTreeMap::new(),
             official_build: check.launcher_asset.official_build,
         },
         engines: vec![EngineRelease {
