@@ -951,6 +951,7 @@ pub fn switch_engine_with(
         engine_channel: previous_doc
             .as_ref()
             .and_then(|d| d.engine_channel.clone()),
+        language: previous_doc.as_ref().and_then(|d| d.language.clone()),
         install_dir: previous_doc.as_ref().and_then(|d| d.install_dir.clone()),
         game_dir: previous_doc.as_ref().and_then(|d| d.game_dir.clone()),
         hd_base_version: previous_doc

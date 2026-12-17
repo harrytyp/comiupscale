@@ -156,6 +156,7 @@ fn fixture(tag: &str) -> Fixture {
         patches: Vec::new(),
         official_build: true,
         engine_channel: None,
+        language: None,
         install_dir: None,
         game_dir: None,
         hd_base_version: None,

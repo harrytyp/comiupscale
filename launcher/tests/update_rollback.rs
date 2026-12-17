@@ -260,6 +260,7 @@ fn write_current_install(root: &Path) -> (PathBuf, PathBuf, PathBuf, PathBuf) {
         patches: vec!["1.0.11".to_owned()],
         official_build: true,
         engine_channel: None,
+        language: None,
         install_dir: None,
         game_dir: None,
         hd_base_version: None,
