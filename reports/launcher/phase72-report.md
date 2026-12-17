@@ -2,9 +2,15 @@
 
 Stand 2026-12-16, Branch `launcher-72` auf Basis lokalem `main` (`e67f6c38`).
 Auftrag Task 7.2 aus `docs/LAUNCHER_PLAN.md:410-413`, Anforderungen
-`docs/LAUNCHER_PLAN.md:79`. Keine Builds, keine Tests und keine Emulatorlaeufe
-ausgefuehrt (Rolle coder). Kein Push, kein Merge, kein Tag, keine Aenderung
-an `tools/music_map/`, `setup_wizard/` oder den gesperrten Launcher-Dateien.
+`docs/LAUNCHER_PLAN.md:79`. Der Branch enthaelt **6 Commits** ab `e67f6c38`
+(fruehere Done-Marke nannte faelschlich 5). Keine Builds, keine Tests und keine
+Emulatorlaeufe ausgefuehrt (Rolle coder). Kein Push, kein Merge, kein Tag,
+keine Aenderung an `tools/music_map/`, `setup_wizard/` oder den gesperrten
+Launcher-Dateien.
+Abweichung zur getenv-Aussage: `launcher/src/services/music.rs:128` liest
+`std::env::var_os("PATH")`, um den ffmpeg-Cache vorne an den PATH des
+`convert_ost.py`-Kindprozesses zu setzen. Das ist kein Secret und kein
+Konfigurationspfad; ein Umbau erfolgte nicht.
 
 ## Umsetzung
 
@@ -108,3 +114,31 @@ OST-Spuren; beide Repo-Dateien unter `tools/music_map/` sind unveraendert.
    Falls der Builder zusaetzlich einen echten Importlauf pruefen will, muss
    die ffmpeg-Spec in einer Testkopie vollstaendig sein; das Repo-Manifest
    wurde bewusst nicht angefasst.
+
+## Builder-Pruefung (Build/Emulation)
+
+Stand 2026-12-17, Branch `launcher-72`:
+
+- Compile-Korrektur (minimal, keine Musik-Logik geaendert):
+  `music.rs:116` Closure-Typ `|dir: &PathBuf|`, `app.rs:622` Rueckgabetyp des
+  Closures `Result<MusicImportReport, String>`, `tests/music.rs:204`
+  `game_dir: game_dir.clone()`.
+- `./launcher/cargo.sh test`: rc=0, 248 Tests bestanden, 0 fehlgeschlagen
+  (gegenueber 243 auf `main` genau die 5 neuen Tests aus `tests/music.rs`,
+  alle gruen; alle uebrigen Suites gruen). Fuer die 4 Headless-Smoke-Tests
+  wurde das vorhandene SwiftShader-ICD (`vk_swiftshader_icd.json` +
+  `LD_LIBRARY_PATH`) genutzt, da das System keinen Vulkan-ICD vorhaelt; fuer
+  `theme::tests::fonts_load_and_have_licenses` wurde `LICENSES/` lokal in den
+  Sparse-Checkout des Slot-Worktrees aufgenommen (Dateien unveraendert).
+- `./launcher/cargo.sh check`: rc=0.
+- `--dump-tree --page extras --state <empty|running|error|success|disabled>
+  --size 1280x800`: alle fuenf rc=0, keine Panik; im `success`-Baum
+  `music-card`, `music-title`, `music-path-field`, `music-coverage`,
+  `music-status`, `music-import-button` und `68 von 125 Cues` vorhanden.
+- Build-Check: Im Slot-Worktree ist kein `build-x11` konfiguriert; daher
+  `flock /opt/data/projects/comi-hd/autopilot/build.lock make -j1` in
+  `/opt/data/local/comi-hd-repo/scummvm/fork/build-x11` (main) gefahren,
+  rc=0.
+- `tools/music_map/hq_music_map.json` unveraendert
+  (SHA-256 `efee430c...`), keine Cargo-Abhaengigkeit ergaenzt; Aenderungen
+  nur unter `launcher/` und `reports/launcher/`.
