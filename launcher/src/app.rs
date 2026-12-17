@@ -1744,13 +1744,24 @@ pub fn byod_check_action(s: &mut State) {
     }
 }
 
-/// Live state for the game folder check on the Setup screen.
+/// Live state for the game folder check and Express installation on the Setup screen.
 #[derive(Clone)]
 pub struct SetupUi {
     pub folder: rune::TextEdit,
     pub report: Option<crate::services::game::GameDir>,
     pub error: Option<String>,
     pub url_opener: fn(&str) -> Result<(), String>,
+    pub install_dir: std::path::PathBuf,
+    pub express_result: Option<Result<crate::services::install::InstallReport, String>>,
+    pub express_running: bool,
+    pub express_progress: Option<(crate::services::install::Phase, u64, u64)>,
+    express_shared: std::sync::Arc<std::sync::Mutex<ExpressShared>>,
+}
+
+#[derive(Default)]
+struct ExpressShared {
+    result: Option<Result<crate::services::install::InstallReport, String>>,
+    progress: Option<(crate::services::install::Phase, u64, u64)>,
 }
 
 impl std::fmt::Debug for SetupUi {
@@ -1759,6 +1770,10 @@ impl std::fmt::Debug for SetupUi {
             .field("folder", &self.folder)
             .field("report", &self.report)
             .field("error", &self.error)
+            .field("install_dir", &self.install_dir)
+            .field("express_result", &self.express_result)
+            .field("express_running", &self.express_running)
+            .field("express_progress", &self.express_progress)
             .finish_non_exhaustive()
     }
 }
@@ -1769,25 +1784,187 @@ impl PartialEq for SetupUi {
             && self.report == other.report
             && self.error == other.error
             && self.url_opener as usize == other.url_opener as usize
+            && self.install_dir == other.install_dir
+            && self.express_result == other.express_result
+            && self.express_running == other.express_running
+            && self.express_progress == other.express_progress
     }
 }
 
 impl SetupUi {
     fn production() -> Self {
+        let install_dir = std::env::current_exe()
+            .ok()
+            .and_then(|exe| exe.parent().map(|p| p.to_path_buf()))
+            .unwrap_or_else(|| std::path::PathBuf::from("."));
+        Self::with_install_dir(install_dir)
+    }
+
+    fn with_install_dir(install_dir: std::path::PathBuf) -> Self {
         Self {
             folder: rune::TextEdit::new(""),
             report: None,
             error: None,
             url_opener: crate::platform::open_url,
+            install_dir,
+            express_result: None,
+            express_running: false,
+            express_progress: None,
+            express_shared: std::sync::Arc::new(std::sync::Mutex::new(ExpressShared::default())),
         }
     }
 
-    fn demo() -> Self {
-        Self::production()
+    fn demo(stage: Stage) -> Self {
+        let mut ui = Self::with_install_dir(std::path::PathBuf::from("."));
+        if stage == Stage::Success {
+            ui.express_result = Some(Ok(crate::services::install::InstallReport {
+                engine_version: "v0.0.75".to_owned(),
+                hd_version: "1.0.11".to_owned(),
+                hd_path: "/games/COMI/hd".to_owned(),
+                engine_downloaded: true,
+                downloaded_packages: vec!["base-1.0.11".to_owned()],
+                applied_patches: Vec::new(),
+                skipped_patches: Vec::new(),
+                components: vec![
+                    "engine".to_owned(),
+                    "hd-express".to_owned(),
+                    "backgrounds".to_owned(),
+                ],
+                patches: Vec::new(),
+            }));
+        }
+        ui
     }
 
     pub fn is_active(&self) -> bool {
-        !self.folder.text.trim().is_empty() || self.report.is_some() || self.error.is_some()
+        !self.folder.text.trim().is_empty()
+            || self.report.is_some()
+            || self.error.is_some()
+            || self.express_result.is_some()
+            || self.express_running
+    }
+
+    fn build_express_request(
+        &self,
+    ) -> Result<crate::services::install::InstallRequest, String> {
+        let install_dir = self.install_dir.clone();
+        let state_path = install_dir.join("comi-hd-state.json");
+        let input = self.folder.text.trim();
+        let game_dir = if !input.is_empty() {
+            std::path::PathBuf::from(input)
+        } else {
+            crate::services::state::read_state(&state_path)
+                .ok()
+                .flatten()
+                .and_then(|doc| doc.game_dir)
+                .map(|text| text.trim().to_owned())
+                .filter(|text| !text.is_empty())
+                .map(std::path::PathBuf::from)
+                .ok_or_else(|| {
+                    "Express-Installation: bitte zuerst den Spielordner angeben.".to_owned()
+                })?
+        };
+        let release_path = install_dir.join("release.json");
+        let release_json = std::fs::read_to_string(&release_path).map_err(|err| {
+            format!(
+                "Express-Installation: release.json fehlt oder ist nicht lesbar ({}): {err}",
+                release_path.display()
+            )
+        })?;
+        let hd_packages_path = install_dir.join("hd_packages.json");
+        let hd_packages_json = std::fs::read_to_string(&hd_packages_path).map_err(|err| {
+            format!(
+                "Express-Installation: hd_packages.json fehlt oder ist nicht lesbar ({}): {err}",
+                hd_packages_path.display()
+            )
+        })?;
+        let host = crate::services::platform_caps::Platform::host();
+        let _capabilities = host.capabilities();
+        let platform = crate::services::updater::Platform::host().id();
+        Ok(crate::services::install::InstallRequest {
+            game_dir,
+            target_dir: install_dir.join("hd"),
+            engine_dir: install_dir.join("engine"),
+            cache_dir: install_dir.join("cache"),
+            state_path,
+            scummvm_ini: install_dir.join("scummvm.ini"),
+            platform,
+            release_json,
+            hd_packages_json,
+            download: crate::services::download::DownloadOptions::default(),
+        })
+    }
+
+    pub fn start_express(&mut self) -> Result<(), String> {
+        if self.express_running {
+            return Err("Express-Installation läuft bereits.".to_owned());
+        }
+        self.express_result = None;
+        self.express_progress = None;
+        self.error = None;
+        let request = match self.build_express_request() {
+            Ok(request) => request,
+            Err(err) => {
+                self.express_result = Some(Err(err.clone()));
+                self.error = Some(err.clone());
+                return Err(err);
+            }
+        };
+        {
+            let shared = std::sync::Arc::clone(&self.express_shared);
+            let mut guard = shared
+                .lock()
+                .unwrap_or_else(|poison| poison.into_inner());
+            guard.result = None;
+            guard.progress = None;
+        }
+        self.express_running = true;
+        let state_path = request.state_path.clone();
+        let shared = std::sync::Arc::clone(&self.express_shared);
+        std::thread::spawn(move || {
+            let progress_shared = std::sync::Arc::clone(&shared);
+            let mut progress =
+                |phase: crate::services::install::Phase, done: u64, total: u64| {
+                    let mut guard = progress_shared
+                        .lock()
+                        .unwrap_or_else(|poison| poison.into_inner());
+                    guard.progress = Some((phase, done, total));
+                };
+            let outcome =
+                crate::services::install::install_express(&request, &mut progress);
+            drop(progress);
+            let result = match outcome {
+                Ok(report) => match persist_express_state(&state_path, &report) {
+                    Ok(()) => Ok(report),
+                    Err(err) => Err(err),
+                },
+                Err(err) => Err(err),
+            };
+            let mut guard = shared.lock().unwrap_or_else(|poison| poison.into_inner());
+            guard.result = Some(result);
+        });
+        Ok(())
+    }
+
+    pub fn poll_express(
+        &mut self,
+    ) -> Option<Result<crate::services::install::InstallReport, String>> {
+        let shared = std::sync::Arc::clone(&self.express_shared);
+        let mut guard = shared.lock().unwrap_or_else(|poison| poison.into_inner());
+        self.express_progress = guard.progress;
+        let result = guard.result.take();
+        drop(guard);
+        if let Some(result) = result {
+            self.express_running = false;
+            self.express_progress = None;
+            self.express_result = Some(result.clone());
+            match &result {
+                Ok(_) => self.error = None,
+                Err(err) => self.error = Some(err.clone()),
+            }
+            return Some(result);
+        }
+        None
     }
 
     pub fn check(&mut self) -> Result<crate::services::game::GameDir, String> {
@@ -1823,12 +2000,84 @@ impl SetupUi {
     }
 }
 
+fn persist_express_state(
+    state_path: &std::path::Path,
+    report: &crate::services::install::InstallReport,
+) -> Result<(), String> {
+    let mut doc = match crate::services::state::read_state(state_path)? {
+        Some(doc) => doc,
+        None => {
+            let mut fresh = crate::services::state::StateDoc::fresh();
+            fresh.launcher_version = env!("CARGO_PKG_VERSION").to_owned();
+            fresh
+        }
+    };
+    doc.engine_version = report.engine_version.clone();
+    doc.hd_version = report.hd_version.clone();
+    doc.hd_path = Some(report.hd_path.clone());
+    crate::services::state::write_state_atomic(state_path, &doc)
+}
+
 /// Screen action for `setup-check-button`: validiert den gewählten Spielordner.
 pub fn setup_check_action(s: &mut State) {
     s.stage = Stage::Running;
     match s.setup.check() {
         Ok(_) => s.stage = Stage::Success,
         Err(_) => s.stage = Stage::Error,
+    }
+}
+
+pub fn setup_express_action(s: &mut State) {
+    if s.setup.express_running {
+        s.stage = Stage::Running;
+        return;
+    }
+    s.stage = Stage::Running;
+    match s.setup.start_express() {
+        Ok(()) => s.stage = Stage::Running,
+        Err(_) => s.stage = Stage::Error,
+    }
+}
+
+pub fn setup_express_poll(s: &mut State) -> bool {
+    if let Some(result) = s.setup.poll_express() {
+        if s.page == Page::Setup {
+            s.stage = match result {
+                Ok(_) => Stage::Success,
+                Err(_) => Stage::Error,
+            };
+        }
+        return true;
+    }
+    false
+}
+
+pub fn setup_express_wait(
+    s: &mut State,
+) -> Result<crate::services::install::InstallReport, String> {
+    loop {
+        if let Some(result) = s.setup.poll_express() {
+            if s.page == Page::Setup {
+                s.stage = match &result {
+                    Ok(_) => Stage::Success,
+                    Err(_) => Stage::Error,
+                };
+            }
+            return result;
+        }
+        if !s.setup.express_running {
+            if let Some(result) = s.setup.express_result.clone() {
+                if s.page == Page::Setup {
+                    s.stage = match &result {
+                        Ok(_) => Stage::Success,
+                        Err(_) => Stage::Error,
+                    };
+                }
+                return result;
+            }
+            return Err("Express-Installation wurde nicht gestartet.".to_owned());
+        }
+        std::thread::sleep(std::time::Duration::from_millis(5));
     }
 }
 
@@ -2980,7 +3229,7 @@ impl State {
             upscaler: UpscalerUi::demo(stage),
             extras: ExtrasUi::demo(),
             byod: ByodUi::demo(),
-            setup: SetupUi::demo(),
+            setup: SetupUi::demo(stage),
             report: ReportUi::demo(),
             build: BuildUi::demo(),
         }
@@ -3068,6 +3317,7 @@ pub fn poll(s: &mut State, _t: f64, tx: &mut rune::Tx) -> bool {
             };
         }
     }
+    let _ = setup_express_poll(s);
     if s.restored {
         return false;
     }
