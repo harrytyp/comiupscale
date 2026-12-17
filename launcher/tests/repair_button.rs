@@ -309,10 +309,11 @@ fn corrupt_file_is_repaired_once_and_status_reports_bytes() {
 fn missing_specs_or_incomplete_manifest_report_error_without_fetch() {
     let dir = temp_dir("errors");
     let cache = dir.join("cache");
+    let empty_payloads = BTreeMap::new();
     let mut state = app::State::demo(app::Page::Packs, app::Stage::Empty);
     let mut calls = 0;
     {
-        let mut fetch = fetch_from(&BTreeMap::new(), &mut calls);
+        let mut fetch = fetch_from(&empty_payloads, &mut calls);
         app::repair_action_with(&mut state, &cache, &[], &mut fetch);
     }
     assert_eq!(calls, 0, "missing specs must not fetch");
@@ -345,7 +346,7 @@ fn missing_specs_or_incomplete_manifest_report_error_without_fetch() {
     let mut state = app::State::demo(app::Page::Packs, app::Stage::Empty);
     let mut calls = 0;
     {
-        let mut fetch = fetch_from(&BTreeMap::new(), &mut calls);
+        let mut fetch = fetch_from(&empty_payloads, &mut calls);
         app::repair_action_with_spec_result(&mut state, &cache, specs_result, &mut fetch);
     }
     assert_eq!(calls, 0, "manifest error must not fetch");
