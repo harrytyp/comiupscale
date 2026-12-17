@@ -1622,6 +1622,78 @@ impl SettingsUi {
     }
 }
 
+/// Packs screen values read from `comi-hd-state.json`.
+#[derive(Clone, Debug, PartialEq)]
+pub struct PacksUi {
+    pub hd_version: String,
+    pub hd_base: String,
+    pub patches: String,
+    pub components: String,
+    pub hd_path: String,
+    pub package_cache: String,
+}
+
+fn packs_list_value(items: &[String]) -> String {
+    let names: Vec<&str> = items
+        .iter()
+        .map(|item| item.trim())
+        .filter(|item| !item.is_empty())
+        .collect();
+    if names.is_empty() {
+        HOME_STATUS_UNKNOWN.to_owned()
+    } else {
+        format!("{} ({})", names.len(), names.join(", "))
+    }
+}
+
+pub fn packs_ui_from_doc(doc: Option<&crate::services::state::StateDoc>) -> PacksUi {
+    match doc {
+        Some(doc) => PacksUi {
+            hd_version: settings_status_value(Some(doc.hd_version.as_str())),
+            hd_base: settings_status_value(doc.hd_base_version.as_deref()),
+            patches: packs_list_value(&doc.patches),
+            components: packs_list_value(&doc.components),
+            hd_path: settings_status_value(doc.hd_path.as_deref()),
+            package_cache: settings_status_value(doc.package_cache.as_deref()),
+        },
+        None => PacksUi {
+            hd_version: HOME_STATUS_MISSING.to_owned(),
+            hd_base: HOME_STATUS_MISSING.to_owned(),
+            patches: HOME_STATUS_MISSING.to_owned(),
+            components: HOME_STATUS_MISSING.to_owned(),
+            hd_path: HOME_STATUS_MISSING.to_owned(),
+            package_cache: HOME_STATUS_MISSING.to_owned(),
+        },
+    }
+}
+
+pub fn packs_ui_from_path(path: &std::path::Path) -> PacksUi {
+    let doc = crate::services::state::read_state(path).ok().flatten();
+    packs_ui_from_doc(doc.as_ref())
+}
+
+impl PacksUi {
+    fn production() -> Self {
+        let install_dir = std::env::current_exe()
+            .ok()
+            .and_then(|exe| exe.parent().map(|p| p.to_path_buf()))
+            .unwrap_or_else(|| std::path::PathBuf::from("."));
+        let state_path = install_dir.join("comi-hd-state.json");
+        packs_ui_from_path(&state_path)
+    }
+
+    fn demo() -> Self {
+        Self {
+            hd_version: "1.0.11".to_owned(),
+            hd_base: "1.0.0".to_owned(),
+            patches: "4 (1.0.7, 1.0.9, 1.0.10, 1.0.11)".to_owned(),
+            components: "1.204 (Hintergründe, Objekte, Kostüme, Fonts)".to_owned(),
+            hd_path: "/games/COMI/hd".to_owned(),
+            package_cache: "/opt/comi/cache".to_owned(),
+        }
+    }
+}
+
 /// Live state for the Update screen: installed versions, last check result,
 /// release tag, release-notes URL and a readable error line.
 #[derive(Clone, Debug, PartialEq)]
@@ -1781,6 +1853,7 @@ pub struct State {
     pub update_notice: Option<String>,
     pub home: HomeUi,
     pub settings: SettingsUi,
+    pub packs: PacksUi,
     pub update: UpdateUi,
     pub engine: EngineUi,
     pub upscaler: UpscalerUi,
@@ -1801,6 +1874,7 @@ impl Default for State {
             update_notice: load_update_notice(),
             home: HomeUi::production(),
             settings: SettingsUi::production(),
+            packs: PacksUi::production(),
             update: UpdateUi::production(),
             engine: EngineUi::production(),
             upscaler: UpscalerUi::production(),
@@ -1824,6 +1898,7 @@ impl State {
             update_notice: None,
             home: HomeUi::demo(),
             settings: SettingsUi::demo(),
+            packs: PacksUi::demo(),
             update: UpdateUi::demo(),
             engine: EngineUi::demo(),
             upscaler: UpscalerUi::demo(stage),
