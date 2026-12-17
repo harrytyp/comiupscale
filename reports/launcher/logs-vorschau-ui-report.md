@@ -1,6 +1,7 @@
 # Logs-Seite: Vorschau aus `preview_logs`
 
-Stand: 17.12.2026, Branch `logs-vorschau-ui`, Basis `origin/main` = `dbbd3919`.
+Stand: 17.12.2026, Branch `logs-vorschau-ui`, Basis `origin/main` = `3288e367`
+(rebase von `dbbd3919`; `packs-state` aus `9030a8fe` bleibt erhalten).
 
 ## Ziel
 
@@ -23,12 +24,12 @@ Produktions-States berechnet und im State gehalten; `screens.rs` liest nur
   `preview_logs(&input.sources, &input.redaction, report::MAX_LOG_BYTES)` auf.
 - `launcher/src/app.rs:1009` `pub fn refresh_log_preview(state: &mut State)`
   schreibt das Ergebnis nach `state.report.logs`; wird im Produktionsaufbau
-  (`State::production()` `app.rs:1841`, aufgerufen aus `Default::default`
-  `app.rs:1835`) einmal aufgerufen und steht Fixtures/Tests zur Verfuegung.
-- `launcher/src/screens.rs:659` `log_state_label`:
+  (`State::production()` `app.rs:1914`, aufgerufen aus `Default::default`
+  `app.rs:1907`) einmal aufgerufen und steht Fixtures/Tests zur Verfuegung.
+- `launcher/src/screens.rs:660` `log_state_label`:
   `Present` -> `"vorhanden"`, `Missing` -> `"fehlend"`,
   `Skipped` -> `"uebersprungen"`.
-- `launcher/src/screens.rs:668` `log_preview_window(entries, compact)` rendert
+- `launcher/src/screens.rs:669` `log_preview_window(entries, compact)` rendert
   die Eintraege im vorhandenen Scrollbereich `log-scroll`/`log-card`:
   - Container `log-entry-0` .. `log-entry-3`
   - Name `log-entry-name-0` .. `log-entry-name-3`
@@ -37,7 +38,7 @@ Produktions-States berechnet und im State gehalten; `screens.rs` liest nur
     `gekuerzt: <original_len> Bytes Original, Anzeige auf 65536 Bytes begrenzt`)
   - Inhalt `log-entry-content-0` .. `log-entry-content-3` nur bei `Present`
   - leerer Zustand: `log-entry-empty`
-- `launcher/src/screens.rs:1225` (compact) und `:1291` (breit) rufen
+- `launcher/src/screens.rs:1327` (compact) und `:1393` (breit) rufen
   `log_preview_window(&state.report.logs, compact)` statt `log_window(spec,
   compact)` auf. Die Spezifikation `LOGS` (`screens.rs:227`) bleibt unveraendert;
   ihre statischen `logs`-Zeilen werden auf der Logs-Seite nicht mehr gerendert.
@@ -89,3 +90,36 @@ cargo test --test logs_vorschau_ui
     der Text-Cut-Pruefung ausgenommen; bei Bedarf mitpruefen.
 
 Kein Build und kein Testlauf in diesem Coder-Lauf ausgefuehrt.
+
+## Build-Lauf 20261217 (Builder)
+
+Rebase `logs-vorschau-ui` auf `3288e367`: `git merge-tree --write-tree`
+konfliktfrei; beide Staende (`packs()`/`PacksUi` und
+`log_preview_window`/`refresh_log_preview`) erhalten. Diff gegen Basis vor den
+Testanpassungen: 4 Dateien, +532/-7.
+
+Abweichungen/Testanpassungen (Baselines nicht neu erzeugt):
+
+- `launcher/tests/logs_vorschau_ui.rs:244`: Fixture-Schleife 1200 -> 1600
+  Zeilen, weil 1200 Zeilen nur 51600 Bytes (< 64 KiB) erzeugen; die Assertion
+  `raw.len() > MAX_LOG_BYTES` war mit der alten Fixture unerfuellbar. Keine
+  Assertion abgeschwaecht.
+- `launcher/tests/smoke.rs:87-88`: Erwartung `log-line-0` auf die neuen
+  `screens`-Keys `log-entry-0` und `log-entry-state` umgestellt.
+- Snapshot `launcher/tests/snapshots/logs-640x400.png`: nicht angefasst;
+  Kandidat `reports/launcher/logs-vorschau-ui-640x400.png`, Abweichung
+  2.048 % Pixel (Limit 1 %) durch die vier Vorschau-Eintraege.
+- Snapshot `settings-640x400.png`: Abweichung 26.244 % bereits aus
+  `settings-state` (`1fc163fa`, Baseline absichtlich unveraendert), unabhaengig
+  von diesem Branch; `snapshots`-Test bricht daher vor der Logs-Pruefung ab.
+- `test --test logs_vorschau_ui` ohne Filter zieht ueber
+  `#[path = "../src/theme.rs"]` die Theme-Tests mit; `fonts_load_and_have_licenses`
+  scheitert umgebungsbedingt im Sparse-Worktree an fehlendem
+  `LICENSES/OFL-Cinzel.txt`. Mit `-- --skip theme::tests`: 3/3 gruen.
+- Volle Suite `test --no-fail-fast -- --skip theme::tests`: alle Bins gruen
+  ausser `snapshots` (s.o.); kein `utils`-/`catalog_freshness`-Fehler in
+  diesem Stand (`catalog_freshness` 5/5).
+
+Befehle: `check` rc=0; `logs_vorschau_ui` 3/3 rc=0; Layouttest 1/1 rc=0;
+`--selftest` rc=0 ("selftest ok: page=home elements=34"); `packs_state` 3/3,
+`home_status` 3/3, `settings_state` 3/3, `smoke` 4/4 (Logs-Seite 1/1) rc=0.

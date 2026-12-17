@@ -241,7 +241,7 @@ fn missing_and_binary_sources_show_their_states() {
 fn oversized_source_is_capped_with_truncated_marker() {
     let fx = fixture("truncated");
     let mut raw = String::new();
-    for i in 0..1200 {
+    for i in 0..1600 {
         raw.push_str(&format!("Zeile {i:04}: Pipeline-Schritt abgeschlossen\n"));
     }
     assert!(
