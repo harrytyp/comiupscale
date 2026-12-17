@@ -457,6 +457,49 @@ pub fn ensure_feature(
     })
 }
 
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RepairReport {
+    pub repaired: Vec<Component>,
+    pub skipped: Vec<Component>,
+    pub bytes_on_disk: u64,
+}
+
+/// Prueft alle sechs Features und stellt fehlende, korrupte oder veraltete
+/// Komponenten ueber denselben Fetch-/SHA-Pfad wie `ensure_feature` wieder her.
+/// Heil oder bereits in diesem Lauf reparierte Komponenten werden nicht erneut
+/// geladen. `specs` muss alle Komponenten aus `Feature::ALL` abdecken.
+pub fn repair_all(
+    cache_dir: &Path,
+    specs: &[ComponentSpec],
+    fetch: &mut dyn FnMut(&ComponentSpec, &Path) -> Result<(), String>,
+) -> Result<RepairReport, String> {
+    let mut repaired: Vec<Component> = Vec::new();
+    let mut skipped: Vec<Component> = Vec::new();
+    for feature in Feature::ALL {
+        let outcome = ensure_feature(cache_dir, feature, specs, fetch)?;
+        for component in outcome.downloaded {
+            if !repaired.contains(&component) {
+                repaired.push(component);
+            }
+        }
+        for component in outcome.skipped {
+            if !repaired.contains(&component) && !skipped.contains(&component) {
+                skipped.push(component);
+            }
+        }
+    }
+    repaired.sort();
+    repaired.dedup();
+    skipped.retain(|component| !repaired.contains(component));
+    skipped.sort();
+    skipped.dedup();
+    Ok(RepairReport {
+        repaired,
+        skipped,
+        bytes_on_disk: usage_bytes(cache_dir, specs),
+    })
+}
+
 pub fn status_report(cache_dir: &Path, specs: &[ComponentSpec]) -> BTreeMap<String, String> {
     specs
         .iter()
