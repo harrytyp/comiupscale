@@ -202,7 +202,7 @@ fn packs_tree_has_focusable_wired_repair_button() {
     assert_eq!(button.role, "button");
     assert!(button.focusable, "repair-button must be focusable");
     assert!(!button.disabled, "repair-button must be enabled");
-    assert_eq!(text_for(&elements, "repair-button"), "Reparieren");
+    assert_eq!(button.label.as_deref(), Some("Reparieren"));
 
     let text = rune::text::TextSystem::for_window(theme::FONT_BYTES, theme::FONT_FAMILIES);
     let mut rt: rune::Runtime<app::State> = rune::Runtime::with_text(
