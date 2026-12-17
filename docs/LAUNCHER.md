@@ -85,39 +85,77 @@ modelliert (`launcher/src/app.rs:121-176`).
 | Page | ID / Titel | Inhalt und Beleg |
 | --- | --- | --- |
 | `Home` | `home` / "Übersicht" | Startseite mit Hero, Spielen-Knopf (`play-button`) und Statuskarte (`launcher/src/screens.rs:964-1055`). |
-| `Setup` | `setup` / "Einrichtung" | Express-Installation: Spielordner wählen, Engine, HD-Paket, Pack prüfen (`launcher/src/screens.rs:35-57`). |
-| `Packs` | `packs` / "HD-Pakete" | Basis-Paket, Patches, Bausteine und SHA256SUMS-Prüfung (`launcher/src/screens.rs:59-81`). |
-| `Upscaler` | `upscaler` / "Upscaler" | Full-Lauf mit 13 Schritten, Options-/Vorflugkarte, Fortschritt, Log und Starten/Abbrechen/Wiederaufnehmen (`launcher/src/screens.rs:1830-2251`). |
-| `Extras` | `extras` / "Extras" | 4K-Videos von archive.org mit Liste, Auswahl, Status und Download; Musik-Import mit OST-Pfad, Abdeckung, Status und ffmpeg on demand; eigene HD-Pakete (`launcher/src/screens.rs:2282-2700`, `launcher/src/screens.rs:2439-2547`). |
-| `Settings` | `settings` / "Einstellungen" | HD-Grafik, CD-Musik und HD-Pfad; dient auch als Spec-Fallback für `Home` (`launcher/src/screens.rs:131-153`, `launcher/src/screens.rs:254-267`). |
-| `Update` | `update` / "Update" | Update-Prüfung, Dateihashes, Tausch mit Rollback und Liste früherer stabiler Versionen (`launcher/src/screens.rs:155-177`, `launcher/src/screens.rs:358-444`, `launcher/src/screens.rs:2738-2820`). |
-| `Logs` | `logs` / "Logs" | Logs sammeln, redigieren, ZIP-Report, Issue-URL und gedeckelte Vorschau der vier Logquellen (`launcher/src/screens.rs:227-252`, `launcher/src/screens.rs:1281-1395`, `launcher/src/screens.rs:669`). |
-| `Versions` | `versions` / "Versionen" | HD-Versionen mit Datum, Notizen, Bausteinen, Größe und Rezept (`launcher/src/screens.rs:179-201`, `launcher/src/screens.rs:1484-1544`). |
-| `Engine` | `engine` / "Engine" | Engine-Builds mit Datum, Notizen, Plattform und Dateihashes; nutzt den echten Katalog und `switch_engine` (`launcher/src/screens.rs:203-225`, `launcher/src/screens.rs:1734-1809`). |
+| `Setup` | `setup` / "Einrichtung" | Optionale BYOD-Karte (`byod-card`) auf der allgemeinen Demo-Ansicht; die Express-Installation ist noch nicht an den Screen verdrahtet (`launcher/src/screens.rs:35-57`, `launcher/src/screens.rs:771-778`, `launcher/src/screens.rs:828-857`). |
+| `Packs` | `packs` / "HD-Pakete" | Basis-Paket, Patches, Bausteine und SHA256SUMS-Prüfung; Reparaturknopf an `repair_all` verdrahtet, der primäre `action-button` bleibt Demo (`launcher/src/screens.rs:59-81`, `launcher/src/screens.rs:1231-1235`, `launcher/src/app.rs:1199-1237`). |
+| `Upscaler` | `upscaler` / "Upscaler" | Full-Lauf mit 13 Schritten, Options-/Vorflugkarte, Fortschritt, Log und Starten/Abbrechen/Wiederaufnehmen (`launcher/src/screens.rs:1878-2265`); Vorflug prüft OS/Architektur, GPU/Vulkan, RAM, Plattenplatz und Komponenten und setzt bei Fehlern `express_offered` (`launcher/src/services/pipeline.rs:640-648`, `launcher/src/services/pipeline.rs:695-720`, `launcher/src/services/pipeline.rs:794-799`). |
+| `Extras` | `extras` / "Extras" | 4K-Videos von archive.org mit Liste, Auswahl, Status und Download; Musik-Import mit OST-Pfad, Abdeckung, Status und ffmpeg on demand; Hilfe/Info-Karte (`help-info`) in beiden Layouts (`launcher/src/screens.rs:2296-2771`, `launcher/src/screens.rs:2453-2561`, `launcher/src/screens.rs:2563-2616`). |
+| `Settings` | `settings` / "Einstellungen" | HD-Grafik, CD-Musik und HD-Pfad; dient auch als Spec-Fallback für `Home`; der primäre Ablauf bleibt Demo (`launcher/src/screens.rs:131-153`, `launcher/src/screens.rs:254-267`, `launcher/src/screens.rs:1117-1118`). |
+| `Update` | `update` / "Update" | Update-Prüfung, Dateihashes, Tausch mit Rollback und Liste früherer stabiler Versionen; Prüfung, Notizen-Link und Rollback sind verdrahtet (`launcher/src/screens.rs:155-177`, `launcher/src/screens.rs:2810-2815`, `launcher/src/screens.rs:2840-2853`, `launcher/src/app.rs:2083-2293`). |
+| `Logs` | `logs` / "Logs" | Logs sammeln, redigieren, ZIP-Report, Issue-URL und gedeckelte Vorschau der vier Logquellen (`launcher/src/screens.rs:227-252`, `launcher/src/screens.rs:1295-1408`, `launcher/src/screens.rs:667`). |
+| `Versions` | `versions` / "Versionen" | HD-Versionen mit Datum, Notizen, Bausteinen, Größe und Rezept; nutzt weiterhin `demo_catalog`, der Wechselknopf `version-switch-button` hat keinen Dienst-Handler (`launcher/src/screens.rs:179-201`, `launcher/src/screens.rs:1411-1414`, `launcher/src/screens.rs:1502-1506`). |
+| `Engine` | `engine` / "Engine" | Engine-Builds mit Datum, Notizen, Plattform und Dateihashes; lädt den echten `engine_versions.json`-Katalog aus Cache, Installations- oder Arbeitsordner und nutzt `switch_engine` (`launcher/src/screens.rs:203-225`, `launcher/src/app.rs:213-230`, `launcher/src/app.rs:291-332`, `launcher/src/app.rs:486-512`, `launcher/src/screens.rs:1560-1665`). |
 
 - Allgemeine Seite-Screens nutzen `ScreenSpec` mit Texten je Zustand, vier
   Schritten, zehn Demo-Logzeilen und zwei Detailpaaren; `action-button` schaltet
   den Demo-Zustand per `primary_action` auf `running` bzw. bei `error`/`empty`
   auf `running` (`launcher/src/screens.rs:9-33`, `launcher/src/screens.rs:499-540`,
   `launcher/src/screens.rs:878-962`).
-- Die Views `logs`, `versions`, `update` und `engine` haben eigene Builder; `logs`,
-  `engine`, `upscaler` und `extras` sind an echte Dienste verdrahtet, die übrigen
-  Screens bleiben Demo-Ansichten (`launcher/src/screens.rs:269-332`,
-  `launcher/src/app.rs:289-513`, `launcher/src/app.rs:1288-1380`,
-  `launcher/src/app.rs:563-857`).
+- Die Views `logs`, `versions`, `update` und `engine` haben eigene Builder; an
+  echte Dienste verdrahtet sind die Logs-Seite (Report/Issue), der Engine-Tab
+  (`switch_engine`), Upscaler, Extras, die BYOD-Karte im Setup, der
+  Packs-Reparaturknopf, Update-Prüfung/Notizen-Link/Rollback und der
+  Spielen-Knopf auf `Home`; die primären `action-button`-Abläufe von `Setup`,
+  `Packs`, `Settings` und `Versions` bleiben Demo-Ansichten
+  (`launcher/src/screens.rs:269-332`, `launcher/src/app.rs:2083-2293`,
+  `launcher/src/app.rs:1199-1237`, `launcher/src/app.rs:1663-1717`,
+  `launcher/src/app.rs:869-874`).
 - Der Upscaler-Screen zeigt Optionen und Vorflug (`upscaler-options-card`),
   Step-Fortschritt (`upscaler-steps-scroll`), Log (`upscaler-log-scroll`) sowie
   Start/Abbrechen/Wiederaufnehmen; Kaggle bleibt im Standardpfad versteckt
-  (`launcher/src/screens.rs:1830-2251`,
+  (`launcher/src/screens.rs:1878-2265`,
   `reports/launcher/phase63-report.md:16-17`).
+- Der Vorflug listet Betriebssystem/Architektur gegen `linux-x64`,
+  `windows-x64` und `macos-arm64`, außerdem GPU/Vulkan, RAM, Plattenplatz und
+  fehlende Komponenten; die Plattform stammt aus `Platform::host().id()`
+  (`launcher/src/services/pipeline.rs:640-648`,
+  `launcher/src/services/pipeline.rs:695-720`,
+  `launcher/src/services/pipeline.rs:883-896`). Bei Fehlern setzt
+  `PreflightReport::express_offered` auf `true` und `message()` ergänzt
+  „Stattdessen Express anbieten.“ (`launcher/src/services/pipeline.rs:672-688`,
+  `launcher/src/services/pipeline.rs:793-799`); die Checks erscheinen in der
+  Optionskarte (`launcher/src/screens.rs:1965-1989`). Die
+  Express-Umschaltung selbst ist im UI nicht verdrahtet
+  (`reports/launcher/vorflug-os-arch-report.md`, Abschnitt
+  „Offene Punkte / Builder-Hinweise“).
 - Der Extras-Screen zeigt die Video-Liste mit Größe, Auflösung, Auswahl und
   Status, Fortschritt (`video-progress`), Fehler-/Erfolgskarte, SD-Hinweis und
   die Buttons `extras-download-button` und `extras-refresh-button`; darunter
   folgt die Musik-Import-Karte (`music-card`) mit Pfadfeld, Abdeckung, Status
-  und `music-import-button` (`launcher/src/screens.rs:2282-2700`,
-  `launcher/src/screens.rs:2439-2547`, `launcher/src/app.rs:1448-1472`,
+  und `music-import-button` (`launcher/src/screens.rs:2296-2771`,
+  `launcher/src/screens.rs:2453-2561`, `launcher/src/app.rs:1637-1661`,
   `reports/launcher/phase71-report.md:60-71`,
   `reports/launcher/phase72-report.md:57-65`).
+- Die Extras-Seite enthält außerdem in kompaktem und Desktop-Layout die
+  Hilfe/Info-Karte (`help-info`) mit den Abschnitten `help-modes`
+  (Express/Full/BYOD), `help-paths` (Saves/Logs), `help-legal` (GPL v3,
+  Spieldaten und HD-Assets nicht lizenziert) und `help-contact`
+  (`launcher/src/screens.rs:2563-2616`, Aufrufe
+  `launcher/src/screens.rs:2706` und `launcher/src/screens.rs:2766`). Die Texte
+  stehen statisch im Code; eine i18n-UI ist nicht vorhanden.
+- Den Engine-Katalog `engine_versions.json` erzeugt
+  `scripts/generate_release_catalog.py` aus GitHub-Releases
+  (`scripts/generate_release_catalog.py:2-15`,
+  `scripts/generate_release_catalog.py:300`,
+  `scripts/generate_release_catalog.py:369-384`); der Release-Workflow ruft den
+  Generator mit `--engine-output dist/engine_versions.json` auf
+  (`.github/workflows/release.yml:212-219`). Der Engine-Screen liest den echten
+  Katalog aus Cache, Installations- oder Arbeitsordner und meldet ein fehlendes
+  File mit `engine catalog: no engine_versions.json found`
+  (`launcher/src/app.rs:291-332`, `launcher/src/screens.rs:1655-1663`).
+  Versionen ohne `files`-Manifest bleiben sichtbar, sind aber nicht auswählbar
+  (`launcher/src/services/engine_versions.rs:38-40`,
+  `launcher/src/services/engine_versions.rs:596-600`). Der HD-Versionsscreen
+  nutzt weiterhin `demo_catalog` (`launcher/src/screens.rs:1411-1414`).
 - Die Reiter `Logs`, `Versions` und `Engine` werden auf anderen Seiten ausgeblendet
   und nur auf der jeweils aktiven Seite gezeigt (`launcher/src/app.rs:2135-2145`).
 
@@ -133,7 +171,7 @@ modelliert (`launcher/src/app.rs:121-176`).
 | `components` | On-Demand-Komponenten: Bedarf je Feature, Pipeline-Komponentenmanifest, versionierter Cache, SHA-256-Prüfung, Status und Reparatur. | `launcher/src/services/components.rs:1-2`, `launcher/src/services/components.rs:12-92`, `launcher/src/services/components.rs:126-284`, `launcher/src/services/components.rs:385-458`, `launcher/src/services/components.rs:595-714`, `reports/launcher/phase61-report.md:10-38` |
 | `download` | Download mit Plattenplatz-Prüfung vor dem Netzversuch (`check_space`), Größenkontrolle, SHA-256, `.part`-Resume und Retry; Ziel entsteht erst nach Prüfung. | `launcher/src/services/download.rs:1-4`, `launcher/src/services/download.rs:192`, `launcher/src/services/download.rs:208`, `launcher/src/services/download.rs:229`, `launcher/src/services/pipeline.rs:833`, `launcher/tests/download_space.rs:19`, `launcher/tests/download_space.rs:46`, `reports/launcher/phase2-download.md:8-20`, `reports/launcher/download-space-report.md` |
 | `engine` | `scummvm.ini` (`[comi]`) lesen/schreiben, Engine starten, Status/Exit/Log und Prozessbaum beenden. | `launcher/src/services/engine.rs:1-2`, `launcher/src/services/engine.rs:210-232`, `launcher/src/services/engine.rs:307`, `launcher/src/services/engine.rs:398` |
-| `engine_versions` | Engine-Katalog `engine_versions.json`, Dateihash-Plan und dateiweises Engine-Update mit Rollback. | `launcher/src/services/engine_versions.rs:1-48`, `launcher/src/services/engine_versions.rs:584`, `launcher/src/services/engine_versions.rs:768-786` |
+| `engine_versions` | Engine-Katalog `engine_versions.json` (erzeugt von `scripts/generate_release_catalog.py` aus GitHub-Releases), Dateihash-Plan und dateiweises Engine-Update mit Rollback. | `launcher/src/services/engine_versions.rs:1-48`, `launcher/src/services/engine_versions.rs:584`, `launcher/src/services/engine_versions.rs:768-786`, `scripts/generate_release_catalog.py:300`, `.github/workflows/release.yml:212-219` |
 | `game` | Spielerkennung: Pflichtdateiliste, Validierung, Steam-/GOG-Kandidaten und Pfadnormalisierung. | `launcher/src/services/game.rs:1-13`, `launcher/src/services/game.rs:24-128` |
 | `install` | Express-Installation: Spielordner prüfen, Engine und HD-Pakete laden, Pack prüfen, State und INI schreiben. | `launcher/src/services/install.rs:1-2`, `launcher/src/services/install.rs:50-81`, `launcher/src/services/install.rs:435-444`, `launcher/src/services/install.rs:649-653` |
 | `json` | Eigener kleiner JSON-Leser/Schreiber ohne zusätzliche Abhängigkeit für Serde. | `launcher/src/services/json.rs:1`, `reports/launcher/phase2-services.md:10-14` |
@@ -444,6 +482,11 @@ modelliert (`launcher/src/app.rs:121-176`).
   `reports/launcher/archive-reserved-report.md`).
 - Selftest prüft Elementknoten (`nav-home`, `nav-setup`, `nav-settings`,
   `play-button`) und die Report-Redaktion (`launcher/src/main.rs:159-189`).
+- Der Snapshot-Test prüft sechs Seiten mit 1 % Pixeltoleranz
+  (`launcher/tests/snapshots.rs:136-160`); die Settings-Baseline
+  `settings-640x400.png` wurde auf den aktuellen Render nachgezogen
+  (`reports/launcher/build-settings-snapshot-report.md`), die Logs-Baseline
+  bleibt dort als offener Punkt benannt.
 - Headless benötigt eine Vulkan-ICD; in Umgebungen ohne System-ICD setzt die
   Binary per Re-Exec `VK_ICD_FILENAMES` auf SwiftShader oder Lavapipe, sofern
   vorhanden (`launcher/src/main.rs:191-227`, `launcher/cargo.sh:18`).
@@ -520,45 +563,71 @@ modelliert (`launcher/src/app.rs:121-176`).
 - Das echte Windows-Verhalten von gesperrter EXE und Tasklist-Prüfung ist nur
   über Test-Hooks simuliert, nicht auf Windows gefahren
   (`reports/launcher/phase52-report.md:103-105`).
-- Die UI ist nur teilweise an die Dienste verdrahtet: Express-Installation,
-  Update-Prüfung, Self-Update und Rollback haben fertige, getestete Dienste,
-  aber die Screens `Setup`, `Packs`, `Settings`, `Versions` und
-  `Update` lösen noch keine echten Läufe aus (`reports/launcher/phase32-bericht.md:97-100`,
-  `reports/launcher/phase33-engine.md:102-108`,
-  `reports/launcher/phase34-report.md:111-121`,
-  `reports/launcher/phase51-report.md:82-86`,
-  `reports/launcher/phase52-report.md:100-102`,
-  `reports/launcher/phase53-report.md:93-95`). Die Logs-Seite baut mit
-  `report-save-button` und `issue-open-button` ZIP-Report und Issue-URL
-  (`launcher/src/screens.rs:1296-1302`, `launcher/src/app.rs:1022-1069`); die
-  Log-Vorschau ist verdrahtet: `logs()` (`launcher/src/screens.rs:1281`)
+- Die UI ist nur teilweise an die Dienste verdrahtet. Weiterhin offen sind die
+  Express-Installation im Screen `Setup` (der Screen zeigt nur die optionale
+  BYOD-Karte), die primären `action-button`-Abläufe in `Packs`, `Settings` und
+  `Versions`, der HD-Versionswechsel und eine i18n-UI; der Screen `Versions`
+  liest weiterhin `demo_catalog`, und `version-switch-button` hat keinen
+  Handler (`launcher/src/screens.rs:771-778`, `launcher/src/screens.rs:917-918`,
+  `launcher/src/screens.rs:1117-1118`, `launcher/src/screens.rs:1411-1414`,
+  `launcher/src/screens.rs:1502-1506`). Verdrahtet sind inzwischen die
+  BYOD-Prüfung (`launcher/src/screens.rs:828-857`,
+  `launcher/src/app.rs:1710-1717`), der Packs-Reparaturknopf
+  (`launcher/src/screens.rs:1231-1235`, `launcher/src/app.rs:1237`),
+  Update-Prüfung/Notizen-Link/Rollback (`launcher/src/screens.rs:2810-2815`,
+  `launcher/src/screens.rs:2840-2853`, `launcher/src/app.rs:2083-2293`) sowie
+  die Logs-Seite mit `report-save-button` und `issue-open-button`
+  (`launcher/src/screens.rs:1305-1316`, `launcher/src/app.rs:1022-1069`); die
+  Log-Vorschau ist verdrahtet: `logs()` (`launcher/src/screens.rs:1295`)
   rendert `state.report.logs` über `log_preview_window`
-  (`launcher/src/screens.rs:669`, Aufrufe `launcher/src/screens.rs:1327` und
-  `launcher/src/screens.rs:1393`), gespeist aus `refresh_log_preview`
+  (`launcher/src/screens.rs:667`, Aufrufe `launcher/src/screens.rs:1341` und
+  `launcher/src/screens.rs:1407`), gespeist aus `refresh_log_preview`
   (`launcher/src/app.rs:1009`).
 - Der Upscaler-Screen ist verdrahtet: Start/Wiederaufnehmen prüfen den Vorflug,
   halten das Maschinen-Lock und starten `setup_wizard/bridge.py` als Argumentliste;
   Abbrechen schreibt das Storno-Sentinel und beendet nur den eigenen Prozessbaum
-  (`launcher/src/app.rs:1383-1445`, `reports/launcher/phase63-report.md:7-14`).
-  Die Tests des Upscaler-Screens nutzen einen Fake-Helfer; ein echter
-  GUI-Klicklauf mit der Bridge ist nicht gemessen
+  (`launcher/src/app.rs:1571-1634`, `launcher/src/screens.rs:2125-2265`,
+  `reports/launcher/phase63-report.md:7-14`). Der Vorflug prüft
+  OS/Architektur, GPU/Vulkan, RAM, Plattenplatz und Komponenten; bei Fehlern
+  meldet `message()` „Stattdessen Express anbieten.“ und `express_offered` ist
+  gesetzt (`launcher/src/services/pipeline.rs:640-648`,
+  `launcher/src/services/pipeline.rs:695-720`,
+  `launcher/src/services/pipeline.rs:794-799`); die tatsächliche
+  Express-Umschaltung im UI fehlt. Die Tests des Upscaler-Screens nutzen einen
+  Fake-Helfer; ein echter GUI-Klicklauf mit der Bridge ist nicht gemessen
   (`reports/launcher/phase63-report.md:18`, `reports/launcher/phase63-report.md:39`,
   `reports/launcher/phase71-report.md:137-153`).
 - Der Extras-Screen ist verdrahtet: `extras-refresh-button` holt die
   archive.org-Liste, `extras-download-button` lädt die Auswahl nach `hd/videos`
   und schreibt den Video-Status in den State; die Musik-Import-Karte nutzt
   denselben Extras-Screen und `extras_music_action`
-  (`launcher/src/app.rs:1448-1472`, `reports/launcher/phase71-report.md:60-71`,
-  `reports/launcher/phase72-report.md:57-65`).
-  Die echte archive.org-Antwort wurde nicht neu abgerufen, und ein interaktiver
-  GUI-Klick wurde nicht ausgeführt (`reports/launcher/phase71-report.md:127-133`).
+  (`launcher/src/app.rs:1637-1661`, `launcher/src/screens.rs:2648-2771`,
+  `reports/launcher/phase71-report.md:60-71`,
+  `reports/launcher/phase72-report.md:57-65`). Die Hilfe/Info-Karte ist nur
+  statisch deutsch hinterlegt; eine i18n-UI fehlt
+  (`launcher/src/screens.rs:2563-2616`). Die echte archive.org-Antwort wurde
+  nicht neu abgerufen, und ein interaktiver GUI-Klick wurde nicht ausgeführt
+  (`reports/launcher/phase71-report.md:127-133`).
 - Der Engine-Tab ist verdrahtet: er lädt den echten Katalog aus Cache,
   Installations- oder Arbeitsordner, liest die installierte Version aus dem State
-  und ruft beim Klick `switch_engine` (`launcher/src/app.rs:289-513`,
-  `launcher/src/app.rs:486-512`, `reports/launcher/phase55-report.md:25-48`).
-- Der Produktionskatalog `engine_versions.json` wird nicht erzeugt; fehlt er,
-  meldet die UI `engine catalog: no engine_versions.json found`
-  (`reports/launcher/phase55-report.md:104-108`).
+  und ruft beim Klick `switch_engine` (`launcher/src/app.rs:213-230`,
+  `launcher/src/app.rs:291-332`, `launcher/src/app.rs:486-512`,
+  `launcher/src/screens.rs:1560-1665`, `reports/launcher/phase55-report.md:25-48`).
+- Der Katalog `engine_versions.json` wird inzwischen von
+  `scripts/generate_release_catalog.py` aus GitHub-Releases erzeugt
+  (`scripts/generate_release_catalog.py:2-15`,
+  `scripts/generate_release_catalog.py:300`,
+  `scripts/generate_release_catalog.py:369-384`); der Release-Workflow ruft den
+  Generator mit `--engine-output dist/engine_versions.json` auf
+  (`.github/workflows/release.yml:212-219`). Fehlt die Datei, meldet die UI
+  `engine catalog: no engine_versions.json found`
+  (`launcher/src/app.rs:322-330`, `launcher/src/screens.rs:1655-1663`). Die
+  Katalogeinträge aus der Release-Liste tragen weiterhin leere
+  `files`-Manifeste; solche Versionen bleiben sichtbar, sind aber nicht
+  auswählbar (`launcher/src/services/engine_versions.rs:38-40`,
+  `launcher/src/services/engine_versions.rs:596-600`). Der HD-Versionsscreen
+  nutzt weiter `demo_catalog` und ist nicht verdrahtet
+  (`launcher/src/screens.rs:1411-1414`, `launcher/src/screens.rs:1502-1506`).
 - Der interaktive GUI-Klickpfad des Engine-Tabs und ein echter GUI-Lauf sind nicht
   getestet; belegt sind Service-, Fixture- und Elementbaumtests
   (`reports/launcher/phase55-report.md:109-112`).
