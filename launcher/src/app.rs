@@ -1485,6 +1485,65 @@ pub fn byod_check_action(s: &mut State) {
     }
 }
 
+/// Home screen status values read from `comi-hd-state.json`.
+const HOME_STATUS_UNKNOWN: &str = "unbekannt";
+const HOME_STATUS_MISSING: &str = "nicht installiert";
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct HomeUi {
+    pub hd_version: String,
+    pub engine_version: String,
+    pub launcher_version: String,
+}
+
+fn home_status_value(value: &str) -> String {
+    let trimmed = value.trim();
+    if trimmed.is_empty() {
+        HOME_STATUS_UNKNOWN.to_owned()
+    } else {
+        trimmed.to_owned()
+    }
+}
+
+pub fn home_ui_from_doc(doc: Option<&crate::services::state::StateDoc>) -> HomeUi {
+    match doc {
+        Some(doc) => HomeUi {
+            hd_version: home_status_value(&doc.hd_version),
+            engine_version: home_status_value(&doc.engine_version),
+            launcher_version: home_status_value(&doc.launcher_version),
+        },
+        None => HomeUi {
+            hd_version: HOME_STATUS_MISSING.to_owned(),
+            engine_version: HOME_STATUS_MISSING.to_owned(),
+            launcher_version: HOME_STATUS_MISSING.to_owned(),
+        },
+    }
+}
+
+pub fn home_ui_from_path(path: &std::path::Path) -> HomeUi {
+    let doc = crate::services::state::read_state(path).ok().flatten();
+    home_ui_from_doc(doc.as_ref())
+}
+
+impl HomeUi {
+    fn production() -> Self {
+        let install_dir = std::env::current_exe()
+            .ok()
+            .and_then(|exe| exe.parent().map(|p| p.to_path_buf()))
+            .unwrap_or_else(|| std::path::PathBuf::from("."));
+        let state_path = install_dir.join("comi-hd-state.json");
+        home_ui_from_path(&state_path)
+    }
+
+    fn demo() -> Self {
+        Self {
+            hd_version: "1.0.11".to_owned(),
+            engine_version: "v0.0.75".to_owned(),
+            launcher_version: "0.1.0".to_owned(),
+        }
+    }
+}
+
 /// Live state for the Update screen: installed versions, last check result,
 /// release tag, release-notes URL and a readable error line.
 #[derive(Clone, Debug, PartialEq)]
@@ -1642,6 +1701,7 @@ pub struct State {
     pub last_w: f32,
     pub last_h: f32,
     pub update_notice: Option<String>,
+    pub home: HomeUi,
     pub update: UpdateUi,
     pub engine: EngineUi,
     pub upscaler: UpscalerUi,
@@ -1660,6 +1720,7 @@ impl Default for State {
             last_w: 0.0,
             last_h: 0.0,
             update_notice: load_update_notice(),
+            home: HomeUi::production(),
             update: UpdateUi::production(),
             engine: EngineUi::production(),
             upscaler: UpscalerUi::production(),
@@ -1681,6 +1742,7 @@ impl State {
             last_w: 0.0,
             last_h: 0.0,
             update_notice: None,
+            home: HomeUi::demo(),
             update: UpdateUi::demo(),
             engine: EngineUi::demo(),
             upscaler: UpscalerUi::demo(stage),

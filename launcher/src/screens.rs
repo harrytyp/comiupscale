@@ -919,9 +919,14 @@ fn home(stage: Stage, compact: bool, state: &State) -> El {
                 .wrap(),
         );
     }
-    for (name, value) in [("HD-Paket", "1.0.11"), ("Engine", "v0.0.75"), ("Reiter", "Einstellungen, dann HD")] {
+    for (key, name, value) in [
+        ("home-status-hd", "HD-Paket", state.home.hd_version.as_str()),
+        ("home-status-engine", "Engine", state.home.engine_version.as_str()),
+        ("home-status-launcher", "Launcher", state.home.launcher_version.as_str()),
+    ] {
         status_rows.push(
             text(format!("{name}: {value}"))
+                .key(key)
                 .font(theme::body_style(13.0, 400.0))
                 .color(p.parchment_dim)
                 .wrap(),
