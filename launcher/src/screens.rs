@@ -3,6 +3,7 @@
 use rune::{El, ScrollSpec, col, el, row, text, text_input};
 
 use crate::app::{Page, Stage, State};
+use comi_hd_launcher::i18n::{self, Language};
 use crate::services::platform_caps::Platform;
 use crate::theme;
 
@@ -278,12 +279,12 @@ pub fn screen_for(
     state: &State,
 ) -> El {
     if !page.available_on(platform) {
-        return unavailable_screen(page, compact);
+        return unavailable_screen(page, compact, state.language);
     }
     match page {
         Page::Home => home(stage, compact, state),
         Page::Logs => logs(stage, compact, state),
-        Page::Versions => versions(stage, compact),
+        Page::Versions => versions(stage, compact, state.language),
         Page::Engine => engine(stage, compact, state),
         Page::Upscaler => upscaler(stage, compact, state),
         Page::Extras => extras(stage, compact, state),
@@ -291,11 +292,11 @@ pub fn screen_for(
         Page::Packs => packs(stage, compact, state),
         Page::Update => update(stage, compact, state),
         Page::Settings => settings(stage, compact, state),
-        _ => page_screen(page, stage, compact),
+        _ => page_screen(page, stage, compact, state.language),
     }
 }
 
-fn unavailable_screen(page: Page, compact: bool) -> El {
+fn unavailable_screen(page: Page, compact: bool, language: Language) -> El {
     let p = theme::palette();
     let spec = spec(page);
     let message = match page {
@@ -308,7 +309,7 @@ fn unavailable_screen(page: Page, compact: bool) -> El {
         .gap(theme::SPACE_3)
         .items_start()
         .flex_wrap()
-        .child(title_block(page.title(), spec.subtitle, compact))
+        .child(title_block(page.title(language), spec.subtitle, compact))
         .child(badge(Stage::Disabled));
     let state_card = theme::apply_card(
         col()
@@ -782,14 +783,14 @@ fn setup(stage: Stage, compact: bool, state: &State) -> El {
         cards.push(byod_card(compact, state));
     }
     if cards.is_empty() {
-        return page_screen_with(Page::Setup, stage, compact, None);
+        return page_screen_with(Page::Setup, stage, compact, state.language, None);
     }
     let extra = if cards.len() == 1 {
         cards.remove(0)
     } else {
         col().key("setup-extras").w_full().gap(theme::SPACE_3).children(cards)
     };
-    page_screen_with(Page::Setup, stage, compact, Some(extra))
+    page_screen_with(Page::Setup, stage, compact, state.language, Some(extra))
 }
 
 fn setup_card(compact: bool, state: &State) -> El {
@@ -1013,14 +1014,15 @@ fn byod_card(compact: bool, state: &State) -> El {
     theme::apply_card(card)
 }
 
-fn page_screen(page: Page, stage: Stage, compact: bool) -> El {
-    page_screen_with(page, stage, compact, None)
+fn page_screen(page: Page, stage: Stage, compact: bool, language: Language) -> El {
+    page_screen_with(page, stage, compact, language, None)
 }
 
 fn page_screen_with(
     page: Page,
     stage: Stage,
     compact: bool,
+    language: Language,
     extra: Option<El>,
 ) -> El {
     let spec = spec(page);
@@ -1033,7 +1035,7 @@ fn page_screen_with(
         .gap(theme::SPACE_3)
         .items_start()
         .flex_wrap()
-        .child(title_block(page.title(), spec.subtitle, compact))
+        .child(title_block(page.title(language), spec.subtitle, compact))
         .child(badge(stage));
 
     let state_card = theme::apply_card(
@@ -1209,7 +1211,7 @@ fn settings(stage: Stage, compact: bool, state: &State) -> El {
         .gap(theme::SPACE_3)
         .items_start()
         .flex_wrap()
-        .child(title_block(Page::Settings.title(), spec.subtitle, compact))
+        .child(title_block(Page::Settings.title(state.language), spec.subtitle, compact))
         .child(badge(stage));
 
     let mut detail_rows = Vec::new();
@@ -1222,6 +1224,7 @@ fn settings(stage: Stage, compact: bool, state: &State) -> El {
         ("settings-package-cache", "Paket-Cache", ui.package_cache.as_str()),
         ("settings-last-check", "Letzter Update-Check", ui.last_check.as_str()),
         ("settings-official-build", "Offizieller Build", ui.official_build.as_str()),
+        ("settings-language", "Sprache", ui.language.as_str()),
     ] {
         detail_rows.push(
             text(format!("{name}: {value}"))
@@ -1312,7 +1315,7 @@ fn packs(stage: Stage, compact: bool, state: &State) -> El {
         .gap(theme::SPACE_3)
         .items_start()
         .flex_wrap()
-        .child(title_block(Page::Packs.title(), spec.subtitle, compact))
+        .child(title_block(Page::Packs.title(state.language), spec.subtitle, compact))
         .child(badge(stage));
 
     let mut detail_rows = Vec::new();
@@ -1492,7 +1495,7 @@ fn logs(stage: Stage, compact: bool, state: &State) -> El {
         .gap(theme::SPACE_3)
         .items_start()
         .flex_wrap()
-        .child(title_block("Logs", spec.subtitle, compact))
+        .child(title_block(i18n::t(state.language, "page.logs"), spec.subtitle, compact))
         .child(badge(stage));
 
     let mut state_card = col()
@@ -1639,7 +1642,7 @@ fn versions_window(compact: bool) -> El {
     )
 }
 
-fn versions(stage: Stage, compact: bool) -> El {
+fn versions(stage: Stage, compact: bool, language: Language) -> El {
     let p = theme::palette();
     let spec = &VERSIONS;
     let message = spec.message(stage);
@@ -1672,7 +1675,7 @@ fn versions(stage: Stage, compact: bool) -> El {
         .gap(theme::SPACE_3)
         .items_start()
         .flex_wrap()
-        .child(title_block("Versionen", spec.subtitle, compact))
+        .child(title_block(i18n::t(language, "page.versions"), spec.subtitle, compact))
         .child(badge(stage));
 
     let state_card = theme::apply_card(
@@ -1934,7 +1937,7 @@ fn engine(stage: Stage, compact: bool, state: &State) -> El {
         .gap(theme::SPACE_3)
         .items_start()
         .flex_wrap()
-        .child(title_block("Engine", spec.subtitle, compact))
+        .child(title_block(i18n::t(state.language, "page.engine"), spec.subtitle, compact))
         .child(badge(stage));
 
     let state_card = theme::apply_card(
@@ -2371,7 +2374,7 @@ fn upscaler(stage: Stage, compact: bool, state: &State) -> El {
         .gap(theme::SPACE_3)
         .items_start()
         .flex_wrap()
-        .child(title_block("Upscaler", spec.subtitle, compact))
+        .child(title_block(i18n::t(state.language, "page.upscaler"), spec.subtitle, compact))
         .child(badge(stage));
 
     let state_card = theme::apply_card(
@@ -2862,7 +2865,7 @@ fn extras(stage: Stage, compact: bool, state: &State) -> El {
         .gap(theme::SPACE_3)
         .items_start()
         .flex_wrap()
-        .child(title_block("Extras", spec.subtitle, compact))
+        .child(title_block(i18n::t(state.language, "page.extras"), spec.subtitle, compact))
         .child(badge(stage));
 
     let state_card = theme::apply_card(
@@ -3031,7 +3034,7 @@ fn update(stage: Stage, compact: bool, state: &State) -> El {
         .gap(theme::SPACE_3)
         .items_start()
         .flex_wrap()
-        .child(title_block("Update", spec.subtitle, compact))
+        .child(title_block(i18n::t(state.language, "page.update"), spec.subtitle, compact))
         .child(badge(stage));
     let state_card = theme::apply_card(
         col()

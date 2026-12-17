@@ -52,6 +52,7 @@ fn full_doc() -> StateDoc {
         patches: vec!["1.0.11".to_owned()],
         official_build: true,
         engine_channel: Some("beta".to_owned()),
+        language: None,
         install_dir: Some("/opt/comi".to_owned()),
         game_dir: Some("/games/COMI".to_owned()),
         hd_base_version: Some("1.0.0".to_owned()),

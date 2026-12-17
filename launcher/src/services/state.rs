@@ -19,6 +19,7 @@ pub struct StateDoc {
     pub patches: Vec<String>,
     pub official_build: bool,
     pub engine_channel: Option<String>,
+    pub language: Option<String>,
     pub install_dir: Option<String>,
     pub game_dir: Option<String>,
     pub hd_base_version: Option<String>,
@@ -39,6 +40,7 @@ impl StateDoc {
             patches: Vec::new(),
             official_build: true,
             engine_channel: None,
+            language: None,
             install_dir: None,
             game_dir: None,
             hd_base_version: None,
@@ -62,6 +64,13 @@ fn validate(doc: &StateDoc) -> Result<(), String> {
         if !matches!(channel.as_str(), "stable" | "beta") {
             return Err(format!(
                 "state: unsupported engine_channel {channel:?}; supported channels: stable, beta"
+            ));
+        }
+    }
+    if let Some(language) = &doc.language {
+        if !matches!(language.as_str(), "en" | "de") {
+            return Err(format!(
+                "state: unsupported language {language:?}; supported languages: de, en"
             ));
         }
     }
@@ -101,6 +110,7 @@ pub fn parse_state(text: &str) -> Result<StateDoc, String> {
         patches: str_list(&root, "patches")?,
         official_build,
         engine_channel: parse_engine_channel(&root)?,
+        language: parse_language(&root)?,
         install_dir: optional_path_field(&root, "install_dir")?,
         game_dir: optional_path_field(&root, "game_dir")?,
         hd_base_version: optional_str_field(&root, "hd_base_version")?,
@@ -142,6 +152,23 @@ fn parse_engine_channel(root: &Json) -> Result<Option<String>, String> {
         }
     };
     Ok(Some(channel.to_owned()))
+}
+
+fn parse_language(root: &Json) -> Result<Option<String>, String> {
+    let Some(value) = optional_str_field(root, "language")? else {
+        return Ok(None);
+    };
+    let trimmed = value.trim();
+    if trimmed.is_empty() {
+        return Ok(None);
+    }
+    match trimmed.to_ascii_lowercase().as_str() {
+        "en" => Ok(Some("en".to_owned())),
+        "de" => Ok(Some("de".to_owned())),
+        other => Err(format!(
+            "state: unsupported language {other:?}; supported languages: de, en"
+        )),
+    }
 }
 
 fn str_map(root: &Json, key: &str) -> Result<BTreeMap<String, String>, String> {
@@ -396,6 +423,7 @@ fn to_json(doc: &StateDoc) -> Json {
         ("patches", list(&doc.patches)),
         ("official_build", Json::Bool(doc.official_build)),
         ("engine_channel", opt(&doc.engine_channel)),
+        ("language", opt(&doc.language)),
         ("install_dir", opt(&doc.install_dir)),
         ("game_dir", opt(&doc.game_dir)),
         ("hd_base_version", opt(&doc.hd_base_version)),
@@ -586,6 +614,7 @@ mod tests {
             patches: vec!["1.0.11".to_owned()],
             official_build: true,
             engine_channel: None,
+            language: None,
             install_dir: None,
             game_dir: None,
             hd_base_version: None,
