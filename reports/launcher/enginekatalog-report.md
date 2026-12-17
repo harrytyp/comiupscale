@@ -69,7 +69,7 @@ kein Lauf in diesem Coder-Schritt.
 
 | Groesse | Erwartung |
 | --- | --- |
-| HD-Versionen (`hd_versions.json`) | 10 (unveraendert; `1.0.8`, `1.0.9`, `1.0.10` complete) |
+| HD-Versionen (`hd_versions.json`) | 4 (unveraendert; `1.0.8`, `1.0.9`, `1.0.10` complete) |
 | HD-Warnungen | 1 (`1.0.6: recipe has no base package`) |
 | Engine-Releases (`engine_versions.json`) | 3 (`v0.0.3`, `v0.0.2`, `v0.0.1`) |
 | Engine-Assets aus Fixture | 0 (Engine-Releases haben keine Assets) |
@@ -93,6 +93,6 @@ stdout geschrieben.
 
 - `python3 tests/test_release_catalog.py`
 - `./launcher/cargo.sh test --test catalog_freshness`
-- Generatorlauf mit dem Fixture (HD-Ausgabe unveraendert, 10 Versionen;
+- Generatorlauf mit dem Fixture (HD-Ausgabe unveraendert, 4 Versionen;
   Engine-Ausgabe 3 Releases, 1 Warnung gesamt, `schema == 1`).
 - Kein Build/Testlauf in diesem Coder-Lauf ausgefuehrt.

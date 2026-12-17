@@ -246,7 +246,7 @@ def build_catalog(releases: list[dict], recipe_entries: list[dict]) -> tuple[dic
                 warnings.append(f"{version}: {problem}")
         if release is None:
             warnings.append(f"{version}: no GitHub release {tag}; marked incomplete")
-        if complete and not any(p["kind"] == "base" for p in recipe):
+        if release is not None and not any(p["kind"] == "base" for p in recipe):
             complete = False
             warnings.append(f"{version}: recipe has no base package")
         if release is None:

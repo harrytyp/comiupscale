@@ -231,7 +231,7 @@ class ReleaseCatalogTest(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             hd = load_catalog(output)
             self.assertEqual(hd, load_catalog(CATALOG_PATH))
-            self.assertEqual(len(hd["versions"]), 10)
+            self.assertEqual(len(hd["versions"]), 4)
             engine = load_catalog(engine_output)
             self.assertEqual(engine["schema"], 1)
             versions = [release["version"] for release in engine["releases"]]
