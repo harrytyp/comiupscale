@@ -209,6 +209,15 @@ jobs:
             --repo "${{ github.repository }}" \
             --output dist/hd_versions.json
 
+      - name: engine_versions.json aus GitHub-Releases erzeugen
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/generate_release_catalog.py \
+            --repo "${{ github.repository }}" \
+            --output dist/hd_versions.json \
+            --engine-output dist/engine_versions.json
+
       - uses: actions/upload-artifact@v4
         with:
           name: release-manifest
@@ -216,6 +225,7 @@ jobs:
             dist/release.json
             dist/SHA256SUMS.txt
             dist/hd_versions.json
+            dist/engine_versions.json
 
       - name: Release-Notes aus Commits und geschlossenen Issues
         env:
@@ -242,7 +252,7 @@ jobs:
         run: |
           mapfile -t ASSETS < <(find dist/artifacts -type f | sort)
           gh release create "$TAG" "${ASSETS[@]}" \
-            dist/release.json dist/SHA256SUMS.txt dist/hd_versions.json \
+            dist/release.json dist/SHA256SUMS.txt dist/hd_versions.json dist/engine_versions.json \
             --repo "${{ github.repository }}" \
             --title "COMI HD $TAG" \
             --notes-file dist/release-notes.md
