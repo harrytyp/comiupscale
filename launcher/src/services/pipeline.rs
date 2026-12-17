@@ -638,6 +638,7 @@ impl RunState {
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct PreflightFacts {
+    pub platform: String,
     pub vulkan_available: bool,
     pub ram_available_bytes: u64,
     pub ram_required_bytes: u64,
@@ -649,6 +650,7 @@ pub struct PreflightFacts {
 impl PreflightFacts {
     pub fn healthy() -> Self {
         Self {
+            platform: "linux-x64".to_owned(),
             vulkan_available: true,
             ram_available_bytes: 6 * 1024 * 1024 * 1024,
             ram_required_bytes: REQUIRED_RAM_BYTES,
@@ -672,6 +674,7 @@ pub struct PreflightReport {
     pub checks: Vec<PreflightCheck>,
     pub errors: Vec<String>,
     pub ok: bool,
+    pub express_offered: bool,
 }
 
 impl PreflightReport {
@@ -679,7 +682,7 @@ impl PreflightReport {
         if self.errors.is_empty() {
             "Vorflug ok: GPU/Vulkan, RAM, Plattenplatz und Komponenten bereit.".to_owned()
         } else {
-            self.errors.join(" ")
+            format!("{} Stattdessen Express anbieten.", self.errors.join(" "))
         }
     }
 }
@@ -692,6 +695,30 @@ fn format_bytes(bytes: u64) -> String {
 pub fn check_preflight(facts: &PreflightFacts) -> PreflightReport {
     let mut checks = Vec::new();
     let mut errors = Vec::new();
+    let supported_platforms = ["linux-x64", "windows-x64", "macos-arm64"];
+    let platform_ok = supported_platforms.contains(&facts.platform.as_str());
+    checks.push(PreflightCheck {
+        id: "platform".to_owned(),
+        label: "Betriebssystem/Architektur".to_owned(),
+        ok: platform_ok,
+        detail: if platform_ok {
+            format!("erkannte Plattform: {}", facts.platform)
+        } else {
+            format!(
+                "erkannte Plattform: {}; unterstuetzt: {}",
+                facts.platform,
+                supported_platforms.join(", ")
+            )
+        },
+    });
+    if !platform_ok {
+        errors.push(format!(
+            "Vorflug: nicht unterstuetzte Plattform {} (unterstuetzt: {}).",
+            facts.platform,
+            supported_platforms.join(", ")
+        ));
+    }
+
     let gpu_ok = facts.vulkan_available;
     checks.push(PreflightCheck {
         id: "gpu".to_owned(),
@@ -763,10 +790,12 @@ pub fn check_preflight(facts: &PreflightFacts) -> PreflightReport {
         ));
     }
 
+    let ok = errors.is_empty();
     PreflightReport {
-        ok: errors.is_empty(),
+        ok,
         checks,
         errors,
+        express_offered: !ok,
     }
 }
 
@@ -857,6 +886,7 @@ pub fn preflight_facts(
     missing_components: Vec<String>,
 ) -> PreflightFacts {
     PreflightFacts {
+        platform: crate::services::updater::Platform::host().id(),
         vulkan_available: detect_vulkan(),
         ram_available_bytes: available_ram_bytes(),
         ram_required_bytes: REQUIRED_RAM_BYTES,

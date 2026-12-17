@@ -393,16 +393,69 @@ printf '%s\n' '{"type":"done","status":"ok","exit":0}'
 
     let report = check_preflight(&fx.facts);
     assert!(report.ok);
-    assert_eq!(report.checks.len(), 4);
+    assert_eq!(report.checks.len(), 5);
     assert_eq!(
         report
             .checks
             .iter()
             .map(|check| check.id.as_str())
             .collect::<Vec<_>>(),
-        vec!["gpu", "ram", "disk", "components"]
+        vec!["platform", "gpu", "ram", "disk", "components"]
     );
     let _ = fs::remove_dir_all(&fx.root);
+}
+
+#[test]
+fn unsupported_platform_fails_and_offers_express() {
+    let mut facts = PreflightFacts::healthy();
+    facts.platform = "linux-arm64".to_owned();
+    let report = check_preflight(&facts);
+    assert!(!report.ok);
+    assert!(report.express_offered);
+    let platform_check = report
+        .checks
+        .iter()
+        .find(|check| check.id == "platform")
+        .expect("platform check");
+    assert_eq!(platform_check.label, "Betriebssystem/Architektur");
+    assert!(!platform_check.ok);
+    assert!(platform_check.detail.contains("linux-arm64"), "{}", platform_check.detail);
+    for supported in ["linux-x64", "windows-x64", "macos-arm64"] {
+        assert!(
+            platform_check.detail.contains(supported),
+            "missing supported platform {supported} in {}",
+            platform_check.detail
+        );
+    }
+    assert!(
+        report
+            .errors
+            .iter()
+            .any(|error| error.starts_with("Vorflug: nicht unterstuetzte Plattform")),
+        "{:?}",
+        report.errors
+    );
+    assert_eq!(report.checks[0].id, "platform");
+    let message = report.message();
+    assert!(message.contains("Stattdessen Express anbieten."), "{message}");
+}
+
+#[test]
+fn healthy_platform_check_is_ok() {
+    let facts = PreflightFacts::healthy();
+    assert_eq!(facts.platform, "linux-x64");
+    let report = check_preflight(&facts);
+    assert!(report.ok);
+    assert!(!report.express_offered);
+    let platform_check = report
+        .checks
+        .iter()
+        .find(|check| check.id == "platform")
+        .expect("platform check");
+    assert_eq!(platform_check.label, "Betriebssystem/Architektur");
+    assert!(platform_check.ok);
+    assert!(platform_check.detail.contains("linux-x64"), "{}", platform_check.detail);
+    assert_eq!(report.message(), "Vorflug ok: GPU/Vulkan, RAM, Plattenplatz und Komponenten bereit.");
 }
 
 #[test]
