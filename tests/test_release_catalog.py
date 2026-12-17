@@ -97,6 +97,24 @@ def validate_catalog_shape(test, catalog):
             test.assertIsInstance(package["size"], int)
             test.assertGreater(package["size"], 0)
             test.assertRegex(package["sha256"], SHA_RE)
+        if "assets" in version:
+            assets = version["assets"]
+            test.assertIsInstance(assets, list)
+            filenames = []
+            for asset in assets:
+                test.assertTrue(asset["filename"])
+                test.assertNotIn("/", asset["filename"])
+                test.assertTrue(asset["url"].startswith(("https://", "http://")))
+                test.assertIsInstance(asset["size"], int)
+                test.assertGreater(asset["size"], 0)
+                test.assertRegex(asset["sha256"], SHA_RE)
+                test.assertIsInstance(asset["components"], list)
+                test.assertTrue(all(isinstance(c, str) and c for c in asset["components"]))
+                test.assertIn(asset["usage"], ("recipe", "optional"))
+                test.assertIsInstance(asset["optional"], bool)
+                test.assertEqual(asset["optional"], asset["usage"] == "optional")
+                filenames.append(asset["filename"])
+            test.assertEqual(filenames, sorted(filenames))
 
 
 def run_generator_command(
@@ -251,11 +269,27 @@ class ReleaseCatalogTest(unittest.TestCase):
                 assets_manifest_path=ASSETS_MANIFEST_FIXTURE_PATH,
             )
             self.assertEqual(with_manifest.returncode, 0, with_manifest.stderr)
-            self.assertEqual(load_catalog(output), baseline_catalog)
+            with_manifest_catalog = load_catalog(output)
+            normalized = json.loads(json.dumps(with_manifest_catalog))
+            for version in normalized["versions"]:
+                for asset in version.get("assets", []):
+                    asset["components"] = []
+            self.assertEqual(normalized, baseline_catalog)
             self.assertEqual(with_manifest.stderr, baseline_warnings)
             self.assertNotIn("assets_manifest", with_manifest.stderr)
-            by_version = {v["version"]: v for v in load_catalog(output)["versions"]}
+            by_version = {v["version"]: v for v in with_manifest_catalog["versions"]}
             self.assertTrue(by_version["1.0.8"]["complete"])
+            by_baseline = {v["version"]: v for v in baseline_catalog["versions"]}
+            manifest_asset = next(
+                a for a in by_version["1.0.8"]["assets"]
+                if a["filename"] == "hd_patch_v1.0.8.zip"
+            )
+            baseline_asset = next(
+                a for a in by_baseline["1.0.8"]["assets"]
+                if a["filename"] == "hd_patch_v1.0.8.zip"
+            )
+            self.assertEqual(manifest_asset["components"], ["backgrounds", "objects"])
+            self.assertEqual(baseline_asset["components"], [])
 
     def test_assets_manifest_mismatch_and_missing_release_mark_incomplete(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -300,6 +334,115 @@ class ReleaseCatalogTest(unittest.TestCase):
                 strict=True,
             )
             self.assertEqual(strict_result.returncode, 1)
+
+    def test_version_assets_lists_names_sizes_sha_usage_and_components(self):
+        base_url = "https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.9/"
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest_path = os.path.join(tmp, "assets_manifest.txt")
+            with open(manifest_path, "w", encoding="utf-8") as fh:
+                fh.write("# fixture\n")
+                fh.write(
+                    "hd_assets_v1.0.9|hd_patch_v1.0.9.zip|"
+                    + base_url + "hd_patch_v1.0.9.zip|31416497|backgrounds,objects\n"
+                )
+                fh.write(
+                    "hd_assets_v1.0.9|hd_assets_part2.zip|"
+                    + base_url + "hd_assets_part2.zip|1475696390|costumes\n"
+                )
+            output = os.path.join(tmp, "hd_versions.json")
+            engine_output = os.path.join(tmp, "engine_versions.json")
+            result = run_generator_command(
+                RELEASES_FIXTURE_PATH,
+                output,
+                engine_output,
+                assets_manifest_path=manifest_path,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertNotIn("assets_manifest", result.stderr)
+            by_version = {v["version"]: v for v in load_catalog(output)["versions"]}
+            version = by_version["1.0.9"]
+            assets = version["assets"]
+            self.assertEqual(
+                [a["filename"] for a in assets],
+                ["comi-original-assets.zip", "hd_assets_part2.zip", "hd_patch_v1.0.9.zip"],
+            )
+            by_name = {a["filename"]: a for a in assets}
+            comi = by_name["comi-original-assets.zip"]
+            self.assertEqual(comi["url"], base_url + "comi-original-assets.zip")
+            self.assertEqual(comi["size"], 123456)
+            self.assertEqual(comi["sha256"], "3" * 64)
+            self.assertEqual(comi["components"], [])
+            self.assertEqual(comi["usage"], "optional")
+            self.assertTrue(comi["optional"])
+            part = by_name["hd_assets_part2.zip"]
+            self.assertEqual(part["url"], base_url + "hd_assets_part2.zip")
+            self.assertEqual(part["size"], 1475696390)
+            self.assertEqual(part["sha256"], "2" * 64)
+            self.assertEqual(part["components"], ["costumes"])
+            self.assertEqual(part["usage"], "optional")
+            self.assertTrue(part["optional"])
+            patch = by_name["hd_patch_v1.0.9.zip"]
+            self.assertEqual(patch["url"], base_url + "hd_patch_v1.0.9.zip")
+            self.assertEqual(patch["size"], 31416497)
+            self.assertEqual(
+                patch["sha256"],
+                "2677cabeec353596ced39acb02c4cda7418e1a78ebe602a7d9076a121442ed91",
+            )
+            self.assertEqual(patch["components"], ["backgrounds", "objects"])
+            self.assertEqual(patch["usage"], "recipe")
+            self.assertFalse(patch["optional"])
+            self.assertEqual(
+                [a["filename"] for a in assets if not a["optional"]],
+                ["hd_patch_v1.0.9.zip"],
+            )
+            self.assertTrue(version["complete"])
+
+    def test_version_assets_skip_missing_sha_or_size_with_warning(self):
+        base_url = "https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.9/"
+        with open(RELEASES_FIXTURE_PATH, encoding="utf-8") as fh:
+            releases = json.load(fh)
+        for release in releases:
+            if release["tag_name"] == "hd_assets_v1.0.9":
+                release["assets"].extend(
+                    [
+                        {
+                            "name": "broken-no-sha.zip",
+                            "browser_download_url": base_url + "broken-no-sha.zip",
+                            "size": 42,
+                        },
+                        {
+                            "name": "broken-no-size.zip",
+                            "browser_download_url": base_url + "broken-no-size.zip",
+                            "digest": "sha256:" + "4" * 64,
+                        },
+                    ]
+                )
+        with tempfile.TemporaryDirectory() as tmp:
+            releases_path = os.path.join(tmp, "releases.json")
+            with open(releases_path, "w", encoding="utf-8") as fh:
+                json.dump(releases, fh)
+            output = os.path.join(tmp, "hd_versions.json")
+            engine_output = os.path.join(tmp, "engine_versions.json")
+            result = run_generator_command(releases_path, output, engine_output)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            by_version = {v["version"]: v for v in load_catalog(output)["versions"]}
+            version = by_version["1.0.9"]
+            names = [a["filename"] for a in version["assets"]]
+            self.assertNotIn("broken-no-sha.zip", names)
+            self.assertNotIn("broken-no-size.zip", names)
+            self.assertEqual(
+                names,
+                ["comi-original-assets.zip", "hd_assets_part2.zip", "hd_patch_v1.0.9.zip"],
+            )
+            self.assertTrue(version["complete"])
+            self.assertIn(
+                "WARN: 1.0.9: release asset broken-no-sha.zip has no sha256 metadata; skipped",
+                result.stderr,
+            )
+            self.assertIn(
+                "WARN: 1.0.9: release asset broken-no-size.zip has no positive size; skipped",
+                result.stderr,
+            )
 
     def test_engine_catalog_from_release_fixture_keeps_three_releases(self):
         with tempfile.TemporaryDirectory() as tmp:
