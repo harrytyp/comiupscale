@@ -341,6 +341,8 @@ EditGameDialog::EditGameDialog(const Common::String &domain)
 			new ButtonWidget(tab, "GameOptions_HD.HdPath", _("HD Path:"), _("Directory containing the HD asset pack"), kCmdHdBrowser);
 			_hdPathWidget = new EditTextWidget(tab, "GameOptions_HD.HdPathText", Common::U32String(hdSettings.hdPath), _("Directory containing the HD asset pack; empty uses automatic detection"));
 			_hdPathClearButton = addClearButton(tab, "GameOptions_HD.HdPathClearButton", kCmdHdPathClear);
+			_hdHintLabel = new StaticTextWidget(tab, "GameOptions_HD.HdHint", _("HD packs are expected in an automatically detected folder; empty path uses automatic detection"), _("Expected location of the HD asset pack"));
+			updateHdHint();
 
 			_hdStatusLabel = new StaticTextWidget(tab, "GameOptions_HD.HdStatus", _("HD pack status not checked"), _("Status of the HD asset pack"));
 			Common::String status = metaEngine.checkHdPack(_hdResolvedPath);
@@ -589,10 +591,21 @@ void EditGameDialog::loadHdSettings() {
 	_hqMusicCheckbox->setState(hdSettings.hqMusic);
 	_hdPathWidget->setEditString(Common::U32String(hdSettings.hdPath));
 	_hdResolvedPath = hdSettings.resolvedHdPath;
+	updateHdHint();
 
 	Common::String status = _metaEngine->checkHdPack(_hdResolvedPath);
 	if (!status.empty())
 		_hdStatusLabel->setLabel(status);
+}
+
+void EditGameDialog::updateHdHint() {
+	if (!_hasHdTab || !_metaEngine || !_hdHintLabel || !_hdPathWidget)
+		return;
+
+	Common::String currentPath = Common::convertFromU32String(_hdPathWidget->getEditString());
+	Common::String hint = _metaEngine->getHdExpectedHint(_domain, currentPath);
+	if (!hint.empty())
+		_hdHintLabel->setLabel(hint);
 }
 
 void EditGameDialog::handleCommand(CommandSender *sender, uint32 cmd, uint32 data) {
@@ -709,6 +722,7 @@ void EditGameDialog::handleCommand(CommandSender *sender, uint32 cmd, uint32 dat
 		if (browser.runModal() > 0) {
 			Common::FSNode dir(browser.getResult());
 			_hdPathWidget->setEditString(Common::U32String(dir.getPath().toString('/')));
+			updateHdHint();
 			g_gui.scheduleTopDialogRedraw();
 		}
 		g_gui.scheduleTopDialogRedraw();
@@ -717,6 +731,7 @@ void EditGameDialog::handleCommand(CommandSender *sender, uint32 cmd, uint32 dat
 
 	case kCmdHdPathClear:
 		_hdPathWidget->setEditString(Common::U32String());
+		updateHdHint();
 		g_gui.scheduleTopDialogRedraw();
 		break;
 
@@ -729,6 +744,7 @@ void EditGameDialog::handleCommand(CommandSender *sender, uint32 cmd, uint32 dat
 			Common::String status = _metaEngine->checkHdPack(path);
 			if (!status.empty())
 				_hdStatusLabel->setLabel(status);
+			updateHdHint();
 			g_gui.scheduleTopDialogRedraw();
 		}
 		break;

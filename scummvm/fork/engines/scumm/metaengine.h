@@ -44,6 +44,7 @@ class ScummMetaEngine : public MetaEngine {
 	bool getHdSettings(const Common::String &target, HdGameSettings &settings) const override;
 	void saveHdSettings(const Common::String &target, const HdGameSettings &settings) const override;
 	Common::String checkHdPack(const Common::String &hdPath) const override;
+	Common::String getHdExpectedHint(const Common::String &target, const Common::String &currentPath) const override;
 
 	Common::KeymapArray initKeymaps(const char *target) const override;
 

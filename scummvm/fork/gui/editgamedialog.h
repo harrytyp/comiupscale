@@ -70,6 +70,7 @@ protected:
 
 	void addGameControls(GuiObject *boss, const Common::String &prefix, const Common::String &description);
 	void loadHdSettings();
+	void updateHdHint();
 
 	EditTextWidget *_descriptionWidget;
 	DomainEditTextWidget *_domainWidget;
@@ -102,6 +103,7 @@ protected:
 	EditTextWidget *_hdPathWidget = nullptr;
 	ButtonWidget *_hdPathClearButton = nullptr;
 	StaticTextWidget *_hdStatusLabel = nullptr;
+	StaticTextWidget *_hdHintLabel = nullptr;
 	Common::String _hdResolvedPath;
 };
 

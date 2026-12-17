@@ -728,6 +728,20 @@ Common::String ScummMetaEngine::checkHdPack(const Common::String &hdPath) const 
 	return Scumm::checkHdPack(hdPath).message;
 }
 
+Common::String ScummMetaEngine::getHdExpectedHint(const Common::String &target, const Common::String &currentPath) const {
+	Scumm::HdConfigValues values;
+	values.activeDomain = target;
+	values.hdPathActive = currentPath;
+	if (ConfMan.hasKey("hd_path", "comi"))
+		values.hdPathComi = ConfMan.get("hd_path", "comi");
+	if (ConfMan.hasKey("hd_path", "comi-de"))
+		values.hdPathComiDe = ConfMan.get("hd_path", "comi-de");
+	values.gameDir = ConfMan.getPath("path", target).toString('/');
+
+	Scumm::HdResolvedConfig resolved = Scumm::resolveHdConfig(values);
+	return Scumm::hdExpectedHint(resolved.hdPath, resolved.source);
+}
+
 static const ExtraGuiOption comiObjectLabelsOption = {
 	_s("Show Object Line"),
 	_s("Show the names of objects at the bottom of the screen"),
