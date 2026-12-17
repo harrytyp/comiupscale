@@ -15,7 +15,7 @@ Stand 2026-12-17, Branch `install-preflight` von `origin/main` (`ab1172d7`).
   `parent_dir(&req.state_path)`.
 - `launcher/src/services/install.rs:535`: Aufruf `preflight_write_check(req)?`
   in `install_express_with` direkt nach `validate_game_dir` (`:534`) und vor
-  `Lock::acquire` (`:539`). Kein neuer `Phase`-Aufruf, Reihenfolge unveraendert.
+  `Lock::acquire` (`:538`). Kein neuer `Phase`-Aufruf, Reihenfolge unveraendert.
 - `launcher/tests/install_preflight.rs`: neue Integrationstests nur mit `std`:
   - `preflight_succeeds_and_leaves_no_probe_files` (`:63`): `Ok` im Temp-Ordner,
     danach keine `.comi-hd-write-test-*` in Ziel, Cache oder Temp-Wurzel.
