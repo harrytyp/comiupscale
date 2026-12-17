@@ -887,6 +887,7 @@ pub struct ReportUi {
     pub issue_url: Option<String>,
     pub message: Option<String>,
     pub error: Option<String>,
+    pub logs: Vec<crate::services::logpreview::LogView>,
 }
 
 impl ReportUi {
@@ -908,12 +909,36 @@ impl ReportUi {
             issue_url: None,
             message: None,
             error: None,
+            logs: Vec::new(),
         }
     }
 
     fn demo() -> Self {
-        Self::production()
+        let mut ui = Self::production();
+        ui.logs = demo_log_views();
+        ui
     }
+}
+
+fn demo_log_views() -> Vec<crate::services::logpreview::LogView> {
+    use crate::services::logpreview::{LogState, LogView};
+    const SOURCES: [(&str, &str); 4] = [
+        ("Launcher-Log", "logs/launcher.log"),
+        ("Pipeline-Log", "logs/pipeline.log"),
+        ("hd_state.log", "logs/hd_state.log"),
+        ("Engine-Log", "logs/engine.log"),
+    ];
+    SOURCES
+        .iter()
+        .map(|(name, entry)| LogView {
+            name: (*name).to_owned(),
+            entry: (*entry).to_owned(),
+            content: String::new(),
+            truncated: false,
+            original_len: 0,
+            state: LogState::Missing,
+        })
+        .collect()
 }
 
 fn report_output_dir(state_path: &std::path::Path) -> std::path::PathBuf {
@@ -967,6 +992,23 @@ fn report_input_for(state: &State) -> crate::services::report::ReportInput {
         engine_version,
         hd_version,
     }
+}
+
+fn preview_logs_for(state: &State) -> Vec<crate::services::logpreview::LogView> {
+    let input = report_input_for(state);
+    crate::services::logpreview::preview_logs(
+        &input.sources,
+        &input.redaction,
+        crate::services::report::MAX_LOG_BYTES,
+    )
+}
+
+/// Recomputes the displayed log preview from the four sources next to the
+/// state file and stores it in `ReportUi::logs`. Called once while building
+/// the production state and by fixtures; rendering only reads `state.report.logs`.
+pub fn refresh_log_preview(state: &mut State) {
+    let logs = preview_logs_for(state);
+    state.report.logs = logs;
 }
 
 fn build_report_for(state: &State) -> crate::services::report::Report {
@@ -1864,7 +1906,13 @@ pub struct State {
 
 impl Default for State {
     fn default() -> Self {
-        Self {
+        Self::production()
+    }
+}
+
+impl State {
+    fn production() -> Self {
+        let mut state = Self {
             page: Page::Home,
             stage: Stage::Empty,
             saved_size: load_window_size(),
@@ -1881,11 +1929,11 @@ impl Default for State {
             extras: ExtrasUi::production(),
             byod: ByodUi::production(),
             report: ReportUi::production(),
-        }
+        };
+        refresh_log_preview(&mut state);
+        state
     }
-}
 
-impl State {
     /// Headless/test state without persisted window size.
     pub fn demo(page: Page, stage: Stage) -> Self {
         Self {

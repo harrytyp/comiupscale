@@ -657,6 +657,103 @@ fn log_window(spec: &ScreenSpec, compact: bool) -> El {
     )
 }
 
+fn log_state_label(state: crate::services::logpreview::LogState) -> &'static str {
+    use crate::services::logpreview::LogState;
+    match state {
+        LogState::Present => "vorhanden",
+        LogState::Missing => "fehlend",
+        LogState::Skipped => "uebersprungen",
+    }
+}
+
+fn log_preview_window(entries: &[crate::services::logpreview::LogView], compact: bool) -> El {
+    use crate::services::logpreview::LogState;
+    let p = theme::palette();
+    let mut lines = Vec::new();
+    for (i, entry) in entries.iter().enumerate() {
+        let state_label = log_state_label(entry.state);
+        let mut item = col()
+            .key(format!("log-entry-{i}"))
+            .w_full()
+            .gap(1.0)
+            .child(
+                row()
+                    .key(format!("log-entry-header-{i}"))
+                    .w_full()
+                    .justify_between()
+                    .items_center()
+                    .gap(theme::SPACE_2)
+                    .child(
+                        text(entry.name.clone())
+                            .key(format!("log-entry-name-{i}"))
+                            .font(theme::body_style(12.0, 600.0))
+                            .color(p.parchment),
+                    )
+                    .child(
+                        text(state_label)
+                            .key("log-entry-state")
+                            .font(theme::body_style(11.0, 400.0))
+                            .color(if entry.state == LogState::Present {
+                                p.tropic_light
+                            } else {
+                                p.muted
+                            }),
+                    ),
+            );
+        if entry.truncated {
+            item = item.child(
+                text(format!(
+                    "gekuerzt: {} Bytes Original, Anzeige auf {} Bytes begrenzt",
+                    entry.original_len,
+                    crate::services::report::MAX_LOG_BYTES
+                ))
+                .key("log-entry-truncated")
+                .font(theme::body_style(11.0, 600.0))
+                .color(p.brass)
+                .wrap(),
+            );
+        }
+        if entry.state == LogState::Present {
+            item = item.child(
+                text(entry.content.clone())
+                    .key(format!("log-entry-content-{i}"))
+                    .font(theme::body_style(11.0, 400.0))
+                    .color(p.parchment_dim)
+                    .wrap(),
+            );
+        }
+        lines.push(item);
+    }
+    if lines.is_empty() {
+        lines.push(
+            text("Keine Logquellen.")
+                .key("log-entry-empty")
+                .font(theme::body_style(12.0, 400.0))
+                .color(p.parchment_dim),
+        );
+    }
+    let view = col()
+        .key("log-scroll")
+        .w_full()
+        .h(if compact { 120.0 } else { 130.0 })
+        .scroll(ScrollSpec::default())
+        .gap(2.0)
+        .children(lines);
+    theme::apply_card(
+        col()
+            .key("log-card")
+            .w_full()
+            .gap(theme::SPACE_2)
+            .child(
+                text("Log")
+                    .key("log-title")
+                    .font(theme::body_style(13.0, 600.0))
+                    .color(p.parchment),
+            )
+            .child(view),
+    )
+}
+
 fn details(spec: &ScreenSpec) -> El {
     let p = theme::palette();
     let mut rows = Vec::new();
@@ -1227,7 +1324,7 @@ fn logs(stage: Stage, compact: bool, state: &State) -> El {
             );
         }
         return body
-            .child(log_window(spec, compact))
+            .child(log_preview_window(&state.report.logs, compact))
             .child(actions);
     }
 
@@ -1293,7 +1390,7 @@ fn logs(stage: Stage, compact: bool, state: &State) -> El {
         .gap(theme::SPACE_3)
         .child(head)
         .child(state_card)
-        .child(log_window(spec, compact))
+        .child(log_preview_window(&state.report.logs, compact))
         .child(actions)
 }
 
