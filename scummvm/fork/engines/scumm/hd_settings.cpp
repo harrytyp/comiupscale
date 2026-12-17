@@ -82,7 +82,7 @@ HdResolvedConfig resolveHdConfig(const HdConfigValues &values) {
 }
 
 bool isComiHdDomain(const Common::String &engineId, const Common::String &gameId) {
-	return engineId.equalsIgnoreCase("scumm") && gameId.equalsIgnoreCase("comi");
+	return engineId.equalsIgnoreCase("scumm") && (gameId.equalsIgnoreCase("comi") || gameId.equalsIgnoreCase("comi-de"));
 }
 
 HdSettingsValues loadHdSettings(const Common::String &domain, const Common::ConfigManager &conf) {
