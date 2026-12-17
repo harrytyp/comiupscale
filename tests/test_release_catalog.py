@@ -21,6 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CATALOG_PATH = os.path.join(ROOT, "tests", "data", "hd_versions_fixture.json")
 GENERATED_CATALOG_PATH = os.path.join(ROOT, "hd_versions.json")
 RELEASES_FIXTURE_PATH = os.path.join(ROOT, "tests", "data", "github_releases_fixture.json")
+ASSETS_MANIFEST_FIXTURE_PATH = os.path.join(ROOT, "tests", "data", "assets_manifest_fixture.txt")
 GENERATOR_PATH = os.path.join(ROOT, "scripts", "generate_release_catalog.py")
 RECIPE_PATH = os.path.join(ROOT, "scripts", "patches_manifest.txt")
 
@@ -98,7 +99,14 @@ def validate_catalog_shape(test, catalog):
             test.assertRegex(package["sha256"], SHA_RE)
 
 
-def run_generator_command(releases_path, output_path, engine_output=None, recipe_path=RECIPE_PATH, strict=False):
+def run_generator_command(
+    releases_path,
+    output_path,
+    engine_output=None,
+    recipe_path=RECIPE_PATH,
+    strict=False,
+    assets_manifest_path=None,
+):
     command = [
         sys.executable,
         GENERATOR_PATH,
@@ -111,6 +119,8 @@ def run_generator_command(releases_path, output_path, engine_output=None, recipe
     ]
     if engine_output is not None:
         command.extend(["--engine-output", engine_output])
+    if assets_manifest_path is not None:
+        command.extend(["--assets-manifest", assets_manifest_path])
     if strict:
         command.append("--strict")
     return subprocess.run(command, capture_output=True, text=True)
@@ -222,6 +232,74 @@ class ReleaseCatalogTest(unittest.TestCase):
                 and version["recipe"]
                 and any(p["kind"] == "base" for p in version["recipe"])
             )
+
+    def test_assets_manifest_matching_fixture_row_adds_no_warning(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = os.path.join(tmp, "hd_versions.json")
+            engine_output = os.path.join(tmp, "engine_versions.json")
+            baseline = run_generator_command(
+                RELEASES_FIXTURE_PATH, output, engine_output
+            )
+            self.assertEqual(baseline.returncode, 0, baseline.stderr)
+            baseline_catalog = load_catalog(output)
+            baseline_warnings = baseline.stderr
+
+            with_manifest = run_generator_command(
+                RELEASES_FIXTURE_PATH,
+                output,
+                engine_output,
+                assets_manifest_path=ASSETS_MANIFEST_FIXTURE_PATH,
+            )
+            self.assertEqual(with_manifest.returncode, 0, with_manifest.stderr)
+            self.assertEqual(load_catalog(output), baseline_catalog)
+            self.assertEqual(with_manifest.stderr, baseline_warnings)
+            self.assertNotIn("assets_manifest", with_manifest.stderr)
+            by_version = {v["version"]: v for v in load_catalog(output)["versions"]}
+            self.assertTrue(by_version["1.0.8"]["complete"])
+
+    def test_assets_manifest_mismatch_and_missing_release_mark_incomplete(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest_path = os.path.join(tmp, "assets_manifest.txt")
+            with open(manifest_path, "w", encoding="utf-8") as fh:
+                fh.write("# fixture\n")
+                fh.write(
+                    "hd_assets_v1.0.10|hd_assets_v1.0.10.zip|"
+                    "https://github.com/harrytyp/comiupscale/releases/download/"
+                    "hd_assets_v1.0.10/hd_assets_v1.0.10.zip|999|backgrounds,objects\n"
+                )
+                fh.write(
+                    "hd_assets_v1.0.7|hd_assets_part1.zip|"
+                    "https://github.com/harrytyp/comiupscale/releases/download/"
+                    "hd_assets_v1.0.7/hd_assets_part1.zip|922376621|backgrounds,objects\n"
+                )
+            output = os.path.join(tmp, "hd_versions.json")
+            engine_output = os.path.join(tmp, "engine_versions.json")
+            result = run_generator_command(
+                RELEASES_FIXTURE_PATH,
+                output,
+                engine_output,
+                assets_manifest_path=manifest_path,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            by_version = {v["version"]: v for v in load_catalog(output)["versions"]}
+            self.assertFalse(by_version["1.0.10"]["complete"])
+            self.assertFalse(by_version["1.0.7"]["complete"])
+            self.assertTrue(by_version["1.0.9"]["complete"])
+            self.assertIn("1.0.10", result.stderr)
+            self.assertIn("hd_assets_v1.0.10.zip", result.stderr)
+            self.assertIn("size mismatch", result.stderr)
+            self.assertIn("1.0.7", result.stderr)
+            self.assertIn("hd_assets_part1.zip", result.stderr)
+            self.assertIn("release hd_assets_v1.0.7 is missing", result.stderr)
+
+            strict_result = run_generator_command(
+                RELEASES_FIXTURE_PATH,
+                output,
+                engine_output,
+                assets_manifest_path=manifest_path,
+                strict=True,
+            )
+            self.assertEqual(strict_result.returncode, 1)
 
     def test_engine_catalog_from_release_fixture_keeps_three_releases(self):
         with tempfile.TemporaryDirectory() as tmp:
