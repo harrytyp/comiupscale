@@ -705,7 +705,7 @@ fn malformed_version_asset_entry_is_rejected_with_clear_message() {
     assert!(err.contains("components"), "{err}");
     assert!(err.contains("expected JSON array"), "{err}");
 
-    let wrong_assets_type = catalog::parse_catalog(&version_with_assets_json(
+    let err = catalog::parse_catalog(&version_with_assets_json(
         &recipe,
         Some(r#""not-a-list""#),
     ))
