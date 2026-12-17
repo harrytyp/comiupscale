@@ -1716,6 +1716,110 @@ pub fn byod_check_action(s: &mut State) {
     }
 }
 
+/// Live state for the game folder check on the Setup screen.
+#[derive(Clone)]
+pub struct SetupUi {
+    pub folder: rune::TextEdit,
+    pub report: Option<crate::services::game::GameDir>,
+    pub error: Option<String>,
+    pub url_opener: fn(&str) -> Result<(), String>,
+}
+
+impl std::fmt::Debug for SetupUi {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("SetupUi")
+            .field("folder", &self.folder)
+            .field("report", &self.report)
+            .field("error", &self.error)
+            .finish_non_exhaustive()
+    }
+}
+
+impl PartialEq for SetupUi {
+    fn eq(&self, other: &Self) -> bool {
+        self.folder == other.folder
+            && self.report == other.report
+            && self.error == other.error
+            && self.url_opener as usize == other.url_opener as usize
+    }
+}
+
+impl SetupUi {
+    fn production() -> Self {
+        Self {
+            folder: rune::TextEdit::new(""),
+            report: None,
+            error: None,
+            url_opener: crate::platform::open_url,
+        }
+    }
+
+    fn demo() -> Self {
+        Self::production()
+    }
+
+    pub fn is_active(&self) -> bool {
+        !self.folder.text.trim().is_empty() || self.report.is_some() || self.error.is_some()
+    }
+
+    pub fn check(&mut self) -> Result<crate::services::game::GameDir, String> {
+        self.report = None;
+        self.error = None;
+        let input = self.folder.text.trim().to_owned();
+        if input.is_empty() {
+            let err = "Spielordner: bitte Ordner angeben.".to_owned();
+            self.error = Some(err.clone());
+            return Err(err);
+        }
+        match crate::services::game::validate_game_dir(std::path::Path::new(&input)) {
+            Ok(report) => {
+                self.report = Some(report.clone());
+                Ok(report)
+            }
+            Err(err) => {
+                self.error = Some(err.clone());
+                Err(err)
+            }
+        }
+    }
+
+    pub fn open_shop(&mut self, url: &str) -> Result<(), String> {
+        self.error = None;
+        match (self.url_opener)(url) {
+            Ok(()) => Ok(()),
+            Err(err) => {
+                self.error = Some(err.clone());
+                Err(err)
+            }
+        }
+    }
+}
+
+/// Screen action for `setup-check-button`: validiert den gewählten Spielordner.
+pub fn setup_check_action(s: &mut State) {
+    s.stage = Stage::Running;
+    match s.setup.check() {
+        Ok(_) => s.stage = Stage::Success,
+        Err(_) => s.stage = Stage::Error,
+    }
+}
+
+/// Screen action for `setup-steam-link`: öffnet die Steam-Shop-Seite.
+pub fn setup_open_steam_action(s: &mut State) {
+    match s.setup.open_shop(crate::screens::STEAM_SHOP_URL) {
+        Ok(()) => s.stage = Stage::Success,
+        Err(_) => s.stage = Stage::Error,
+    }
+}
+
+/// Screen action for `setup-gog-link`: öffnet die GOG-Shop-Seite.
+pub fn setup_open_gog_action(s: &mut State) {
+    match s.setup.open_shop(crate::screens::GOG_SHOP_URL) {
+        Ok(()) => s.stage = Stage::Success,
+        Err(_) => s.stage = Stage::Error,
+    }
+}
+
 /// Home screen status values read from `comi-hd-state.json`.
 const HOME_STATUS_UNKNOWN: &str = "unbekannt";
 const HOME_STATUS_MISSING: &str = "nicht installiert";
@@ -2309,6 +2413,7 @@ pub struct State {
     pub upscaler: UpscalerUi,
     pub extras: ExtrasUi,
     pub byod: ByodUi,
+    pub setup: SetupUi,
     pub report: ReportUi,
 }
 
@@ -2336,6 +2441,7 @@ impl State {
             upscaler: UpscalerUi::production(),
             extras: ExtrasUi::production(),
             byod: ByodUi::production(),
+            setup: SetupUi::production(),
             report: ReportUi::production(),
         };
         refresh_log_preview(&mut state);
@@ -2360,6 +2466,7 @@ impl State {
             upscaler: UpscalerUi::demo(stage),
             extras: ExtrasUi::demo(),
             byod: ByodUi::demo(),
+            setup: SetupUi::demo(),
             report: ReportUi::demo(),
         }
     }
