@@ -127,11 +127,11 @@ modelliert (`launcher/src/app.rs:121-176`).
 
 | Modul | Aufgabe | Beleg |
 | --- | --- | --- |
-| `archive` | Sichere ZIP-/tar.gz-Extraktion mit Pfad-, Symlink-, Doppel- und Größenschutz; Umbenennung erst nach Erfolg. | `launcher/src/services/archive.rs:1-2`, `launcher/src/services/archive.rs:12`, `launcher/src/services/archive.rs:149`, `launcher/src/services/archive.rs:260`, `reports/launcher/phase2-archive.md:8-16` |
+| `archive` | Sichere ZIP-/tar.gz-Extraktion mit Pfad-, Symlink-, Doppel- und Größenschutz; lehnt Windows-reservierte Namen (`CON`, `PRN`, `AUX`, `NUL`, `COM1`..`COM9`, `LPT1`..`LPT9`, auch mit Suffix) sowie Punkt oder Leerzeichen am Segmentende ab; Umbenennung erst nach Erfolg. | `launcher/src/services/archive.rs:1-2`, `launcher/src/services/archive.rs:12`, `launcher/src/services/archive.rs:28`, `launcher/src/services/archive.rs:38`, `launcher/src/services/archive.rs:167`, `launcher/src/services/archive.rs:278`, `launcher/src/services/archive.rs:474`, `launcher/src/services/archive.rs:501`, `reports/launcher/phase2-archive.md:8-16`, `reports/launcher/archive-reserved-report.md` |
 | `build` | Selbstbau der Engine aus lokalem Repo-Ordner: Quell-/Toolchain-Vorflug, Start als eigener Prozessbaum mit Log, Lock und Abbruch, Artefaktprüfung und Rückgabe als lokale Engine-Version (`official_build=false`), ohne Schreiben in die Installation. | `launcher/src/services/build.rs:1-8`, `launcher/src/services/build.rs:191`, `launcher/src/services/build.rs:272`, `launcher/src/services/build.rs:385`, `launcher/src/services/build.rs:602`, `launcher/src/services/build.rs:758`, `reports/launcher/phase74-report.md:11-61` |
 | `catalog` | HD-Versionskatalog `hd_versions.json`, Offline-Cache, Delta-Rechnung und Versionswechsel mit Staging/Rollback. | `launcher/src/services/catalog.rs:1-39`, `launcher/src/services/catalog.rs:436-481`, `launcher/src/services/catalog.rs:794-809`, `launcher/src/services/catalog.rs:1048-1066` |
 | `components` | On-Demand-Komponenten: Bedarf je Feature, Pipeline-Komponentenmanifest, versionierter Cache, SHA-256-Prüfung, Status und Reparatur. | `launcher/src/services/components.rs:1-2`, `launcher/src/services/components.rs:12-92`, `launcher/src/services/components.rs:126-284`, `launcher/src/services/components.rs:385-458`, `launcher/src/services/components.rs:595-714`, `reports/launcher/phase61-report.md:10-38` |
-| `download` | Download mit Größenkontrolle, SHA-256, `.part`-Resume und Retry; Ziel entsteht erst nach Prüfung. | `launcher/src/services/download.rs:1-4`, `launcher/src/services/download.rs:189`, `reports/launcher/phase2-download.md:8-20` |
+| `download` | Download mit Plattenplatz-Prüfung vor dem Netzversuch (`check_space`), Größenkontrolle, SHA-256, `.part`-Resume und Retry; Ziel entsteht erst nach Prüfung. | `launcher/src/services/download.rs:1-4`, `launcher/src/services/download.rs:192`, `launcher/src/services/download.rs:208`, `launcher/src/services/download.rs:229`, `launcher/src/services/pipeline.rs:833`, `launcher/tests/download_space.rs:19`, `launcher/tests/download_space.rs:46`, `reports/launcher/phase2-download.md:8-20`, `reports/launcher/download-space-report.md` |
 | `engine` | `scummvm.ini` (`[comi]`) lesen/schreiben, Engine starten, Status/Exit/Log und Prozessbaum beenden. | `launcher/src/services/engine.rs:1-2`, `launcher/src/services/engine.rs:210-232`, `launcher/src/services/engine.rs:307`, `launcher/src/services/engine.rs:398` |
 | `engine_versions` | Engine-Katalog `engine_versions.json`, Dateihash-Plan und dateiweises Engine-Update mit Rollback. | `launcher/src/services/engine_versions.rs:1-48`, `launcher/src/services/engine_versions.rs:584`, `launcher/src/services/engine_versions.rs:768-786` |
 | `game` | Spielerkennung: Pflichtdateiliste, Validierung, Steam-/GOG-Kandidaten und Pfadnormalisierung. | `launcher/src/services/game.rs:1-13`, `launcher/src/services/game.rs:24-128` |
@@ -424,8 +424,8 @@ modelliert (`launcher/src/app.rs:121-176`).
 - Die Integrationstest-Suiten unter `launcher/tests/` heißen unter anderem
   `smoke`, `snapshots`, `version_catalog`, `engine_versions`,
   `engine_rollback`, `update_check`, `update_apply`, `update_rollback`,
-  `catalog_freshness`, `versions_sicht`, `pipeline_components`, `upscaler`,
-  `videos`, `music` und `self_build` (`reports/launcher/phase55-report.md:81-93`,
+  `catalog_freshness`, `download_space`, `versions_sicht`, `pipeline_components`,
+  `upscaler`, `videos`, `music` und `self_build` (`reports/launcher/phase55-report.md:81-93`,
   `reports/launcher/phase54-report.md:55-68`,
   `reports/launcher/phase61-report.md:52-58`,
   `reports/launcher/phase63-report.md:22-33`,
@@ -433,6 +433,15 @@ modelliert (`launcher/src/app.rs:121-176`).
   `reports/launcher/phase72-report.md:69-93`,
   `reports/launcher/phase74-report.md:63-97`,
   `reports/launcher/phase75-report.md:37-42`).
+- Die neuen Dienste haben eigene gezielte Testaufrufe:
+  `./launcher/cargo.sh test --test download_space` (Plattenplatz-Prüfung vor
+  Download, 2 Fälle) und `./launcher/cargo.sh test --lib services::archive`
+  (Archive inklusive Windows-reservierter Namen und Punkt/Leerzeichen am
+  Segmentende, 5 Fälle; `launcher/tests/download_space.rs:19`,
+  `launcher/tests/download_space.rs:46`, `launcher/src/services/archive.rs:474`,
+  `launcher/src/services/archive.rs:501`,
+  `reports/launcher/download-space-report.md`,
+  `reports/launcher/archive-reserved-report.md`).
 - Selftest prüft Elementknoten (`nav-home`, `nav-setup`, `nav-settings`,
   `play-button`) und die Report-Redaktion (`launcher/src/main.rs:159-189`).
 - Headless benötigt eine Vulkan-ICD; in Umgebungen ohne System-ICD setzt die
