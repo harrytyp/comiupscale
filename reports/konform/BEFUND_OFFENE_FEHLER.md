@@ -63,3 +63,21 @@ Quelltext und die Git-Historie im Worktree.
 
 `docs/OFFENE-FEHLER.md` Abschnitt "Was am Pruefstand fehlt" blieb unveraendert; `harness/` wurde nicht angefasst. Der Diff beruehrt nur
 `docs/OFFENE-FEHLER.md` und diesen Bericht.
+
+## Build- und Testpruefung (build-Lane, 17.12.2026)
+
+- **Zeilen und SHAs:** alle Angaben aus `docs/OFFENE-FEHLER.md` und diesem Bericht gegen
+  `954aeb9b` nachgezaehlt: `gfx.cpp:2058-2074`, `:2560-2563`, `:2742-2743`, `:2782-2783`,
+  `:2797-2799`, `:4653-4654`, `:5550` (Step 2.6b `if (!hdActorDrawn[ai & 0xFF]) continue;`);
+  `hd_costume_manager.cpp:845-855`, `:1010-1017`; `hd_object_manager.cpp:129`, `:519`.
+  `git log -1` bestaetigt `3109d2f8` (21.10.2026), `bb5b2032` (24.10.2026), `70b540f3`
+  (27.09.2026), `39326ce3` (19.10.2026). Keine Abweichung, kein Korrektur-Commit.
+- **Diff-Umfang:** `git diff 954aeb9b..docs/offene-fehler --stat` = 2 Dateien,
+  `docs/OFFENE-FEHLER.md` +8 und dieser Bericht; keine ausfuehrbare Zeile.
+- **Testlauf:** `./launcher/cargo.sh test` mit SwiftShader (`VK_ICD_FILENAMES`,
+  `LD_LIBRARY_PATH`): rc=0, 260 passed, 0 failed. Fuer den Testlauf wurden
+  `LICENSES scripts tests tools launcher setup_wizard` in den Sparse-Checkout genommen.
+- **Build-Check:** im Slot-Worktree ist kein `build-x11` konfiguriert; `make -j1` im
+  konfigurierten `/opt/data/local/comi-hd-repo/scummvm/fork/build-x11` (main) unter
+  `build.lock`: rc=0, nichts zu bauen (Branch beruehrt kein C++).
+- **Offene Punkte:** keine; Doku-Branch `docs/offene-fehler` ist freigegeben.
