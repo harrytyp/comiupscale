@@ -92,6 +92,13 @@ HdResolvedConfig resolveHdConfig(const HdConfigValues &values);
  */
 HdResolvedConfig resolveHdConfig(const Common::String &domain, const Common::ConfigManager &conf, const Common::String &gameDir);
 
+/**
+ * Baut den Klartext-Hinweis fuer den HD-Tab aus dem aufgeloesten Pfad und
+ * seiner Quelle (z.B. "domain:comi", "sibling"). Bei leerem Pfad wird kein
+ * leerer Pfad in den Satz eingesetzt.
+ */
+Common::String hdExpectedHint(const Common::String &resolvedPath, const Common::String &source);
+
 struct HdPackStatus {
 	bool dirExists = false;
 	bool manifestFound = false;

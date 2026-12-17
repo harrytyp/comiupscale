@@ -81,6 +81,14 @@ HdResolvedConfig resolveHdConfig(const HdConfigValues &values) {
 	return result;
 }
 
+Common::String hdExpectedHint(const Common::String &resolvedPath, const Common::String &source) {
+	const Common::String path = hdPathString(resolvedPath);
+	const Common::String origin = source.empty() ? Common::String("automatic") : source;
+	if (path.empty())
+		return "HD packs are expected in the automatically detected folder (source: " + origin + "); empty path uses automatic detection.";
+	return "HD packs are expected in " + path + " (source: " + origin + "); empty path uses automatic detection.";
+}
+
 bool isComiHdDomain(const Common::String &engineId, const Common::String &gameId) {
 	return engineId.equalsIgnoreCase("scumm") && (gameId.equalsIgnoreCase("comi") || gameId.equalsIgnoreCase("comi-de"));
 }

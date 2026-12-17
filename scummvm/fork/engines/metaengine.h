@@ -434,6 +434,12 @@ public:
 	virtual Common::String checkHdPack(const Common::String &hdPath) const;
 
 	/**
+	 * Return the expected HD path hint for @p target. @p currentPath is the
+	 * path currently shown in the HD tab (empty uses automatic detection).
+	 */
+	virtual Common::String getHdExpectedHint(const Common::String &target, const Common::String &currentPath) const;
+
+	/**
 	 * MetaEngine feature flags.
 	 *
 	 * A feature in this context means an ability of the engine that can be

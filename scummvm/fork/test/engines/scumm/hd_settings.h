@@ -180,6 +180,42 @@ public:
 		ConfMan.removeGameDomain(domain);
 	}
 
+	void test_hint_domain_path_and_source() {
+		const Common::String domain("hd_settings_test_hint_domain");
+		ConfMan.addGameDomain(domain);
+		ConfMan.set("hd_path", "/from/config/hd", domain);
+
+		Scumm::HdResolvedConfig resolved = Scumm::resolveHdConfig(domain, ConfMan, "/games/comi");
+		TS_ASSERT_EQUALS(resolved.hdPath, Common::String("/from/config/hd"));
+		TS_ASSERT_EQUALS(resolved.source, Common::String("domain:hd_settings_test_hint_domain"));
+
+		Common::String hint = Scumm::hdExpectedHint(resolved.hdPath, resolved.source);
+		TS_ASSERT(hint.contains("/from/config/hd"));
+		TS_ASSERT(hint.contains("source: domain:hd_settings_test_hint_domain"));
+		TS_ASSERT(hint.contains("empty path uses automatic detection"));
+
+		ConfMan.removeGameDomain(domain);
+	}
+
+	void test_hint_sibling_path_and_source() {
+		Scumm::HdConfigValues values;
+		values.activeDomain = "comi";
+		values.gameDir = "/games/comi";
+
+		Scumm::HdResolvedConfig resolved = Scumm::resolveHdConfig(values);
+		TS_ASSERT_EQUALS(resolved.hdPath, Common::String("/games/hd"));
+		TS_ASSERT_EQUALS(resolved.source, Common::String("sibling"));
+
+		Common::String hint = Scumm::hdExpectedHint(resolved.hdPath, resolved.source);
+		TS_ASSERT(hint.contains("/games/hd"));
+		TS_ASSERT(hint.contains("source: sibling"));
+
+		Common::String emptyHint = Scumm::hdExpectedHint("", "sibling");
+		TS_ASSERT(!emptyHint.empty());
+		TS_ASSERT(!emptyHint.contains("in  ("));
+		TS_ASSERT(emptyHint.contains("source: sibling"));
+	}
+
 	void test_domain_detection() {
 		TS_ASSERT(Scumm::isComiHdDomain("scumm", "comi"));
 		TS_ASSERT(Scumm::isComiHdDomain("scumm", "comi-de"));

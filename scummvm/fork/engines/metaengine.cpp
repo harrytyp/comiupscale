@@ -473,6 +473,10 @@ Common::String MetaEngine::checkHdPack(const Common::String &hdPath) const {
 	return Common::String();
 }
 
+Common::String MetaEngine::getHdExpectedHint(const Common::String &target, const Common::String &currentPath) const {
+	return Common::String();
+}
+
 bool MetaEngine::removeSaveState(const char *target, int slot) const {
 	if (!hasFeature(kSavesUseExtendedFormat))
 		return false;
