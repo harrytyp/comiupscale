@@ -1747,18 +1747,36 @@ pub struct UpdateUi {
     pub available_engine: Option<String>,
     pub tag: Option<String>,
     pub notes_url: Option<String>,
+    pub manifest: Option<crate::services::manifest::ReleaseManifest>,
+    pub install_dir: std::path::PathBuf,
+    pub launcher_path: std::path::PathBuf,
+    pub engine_dir: std::path::PathBuf,
+    pub state_path: std::path::PathBuf,
     pub official_build: bool,
+    pub notes_link: Option<String>,
+    pub rollback_result: Option<crate::services::updater::RollbackReport>,
+    pub rollback_message: Option<String>,
+    pub rollback_error: Option<String>,
     pub message: Option<String>,
     pub error: Option<String>,
 }
 
 impl UpdateUi {
     fn production() -> Self {
-        let install_dir = std::env::current_exe()
-            .ok()
+        let exe = std::env::current_exe().ok();
+        let install_dir = exe
+            .as_ref()
             .and_then(|exe| exe.parent().map(|p| p.to_path_buf()))
             .unwrap_or_else(|| std::path::PathBuf::from("."));
-        let state_path = install_dir.join("comi-hd-state.json");
+        let launcher_path = exe.unwrap_or_else(|| {
+            install_dir.join(if cfg!(windows) {
+                "comi-hd-launcher.exe"
+            } else {
+                "comi-hd-launcher"
+            })
+        });
+        let engine_dir = install_dir.clone();
+        let state_path = engine_dir.join("comi-hd-state.json");
         let doc = crate::services::state::read_state(&state_path)
             .ok()
             .flatten();
@@ -1775,13 +1793,30 @@ impl UpdateUi {
             available_engine: None,
             tag: None,
             notes_url: None,
+            manifest: None,
+            install_dir,
+            launcher_path,
+            engine_dir,
+            state_path,
             official_build,
+            notes_link: None,
+            rollback_result: None,
+            rollback_message: None,
+            rollback_error: None,
             message: None,
             error: None,
         }
     }
 
     fn demo() -> Self {
+        let install_dir = std::path::PathBuf::from(".");
+        let engine_dir = std::path::PathBuf::from("engine");
+        let launcher_path = install_dir.join(if cfg!(windows) {
+            "comi-hd-launcher.exe"
+        } else {
+            "comi-hd-launcher"
+        });
+        let state_path = engine_dir.join("comi-hd-state.json");
         Self {
             result: None,
             installed_launcher: "0.1.0".to_owned(),
@@ -1790,7 +1825,16 @@ impl UpdateUi {
             available_engine: None,
             tag: None,
             notes_url: None,
+            manifest: None,
+            install_dir,
+            launcher_path,
+            engine_dir,
+            state_path,
             official_build: true,
+            notes_link: None,
+            rollback_result: None,
+            rollback_message: None,
+            rollback_error: None,
             message: None,
             error: None,
         }
@@ -1852,6 +1896,11 @@ pub fn update_check_with_transport(
     s.update.available_engine = None;
     s.update.tag = None;
     s.update.notes_url = None;
+    s.update.manifest = None;
+    s.update.notes_link = None;
+    s.update.rollback_result = None;
+    s.update.rollback_message = None;
+    s.update.rollback_error = None;
     s.update.message = None;
     s.update.error = None;
     let options = update_check_options(&s.update);
@@ -1863,6 +1912,7 @@ pub fn update_check_with_transport(
                 updater::DEFAULT_REPO,
                 check.tag
             );
+            s.update.manifest = Some(update_manifest_from_check(&check));
             s.update.result = Some(check.state);
             s.update.available_launcher = Some(check.launcher.available.clone());
             s.update.available_engine = Some(check.engine.available.clone());
@@ -1879,6 +1929,163 @@ pub fn update_check_with_transport(
             let message = err.to_string();
             s.update.error = Some(message.clone());
             s.update.message = Some(format!("Update-Prüfung fehlgeschlagen: {message}"));
+            s.stage = Stage::Error;
+        }
+    }
+}
+
+fn update_manifest_from_check(
+    check: &crate::services::updater::UpdateCheck,
+) -> crate::services::manifest::ReleaseManifest {
+    use crate::services::manifest::{EngineRelease, LauncherRelease, ReleaseManifest};
+    let mut launcher_assets = BTreeMap::new();
+    launcher_assets.insert(
+        check.launcher_asset.platform_key.clone(),
+        check.launcher_asset.asset.clone(),
+    );
+    let mut helper_assets = BTreeMap::new();
+    if let Some(helper) = &check.launcher_asset.helper_asset {
+        helper_assets.insert(check.launcher_asset.platform_key.clone(), helper.clone());
+    }
+    let mut engine_assets = BTreeMap::new();
+    engine_assets.insert(
+        check.engine_asset.platform_key.clone(),
+        check.engine_asset.asset.clone(),
+    );
+    ReleaseManifest {
+        launcher: LauncherRelease {
+            version: check.launcher_asset.version.clone(),
+            assets: launcher_assets,
+            helper_assets,
+            official_build: check.launcher_asset.official_build,
+        },
+        engines: vec![EngineRelease {
+            version: check.engine_asset.version.clone(),
+            assets: engine_assets,
+            official_build: check.engine_asset.official_build,
+        }],
+        build: check.build.clone(),
+    }
+}
+
+fn non_empty(value: Option<&str>) -> Option<String> {
+    value
+        .map(str::trim)
+        .filter(|text| !text.is_empty())
+        .map(str::to_owned)
+}
+
+fn update_rollback_request(
+    ui: &UpdateUi,
+) -> Result<crate::services::updater::RollbackRequest, String> {
+    let tag = non_empty(ui.tag.as_deref()).ok_or_else(|| {
+        "Rollback nicht möglich: kein Update-Tag geladen; zuerst nach Updates suchen.".to_owned()
+    })?;
+    if non_empty(ui.available_launcher.as_deref()).is_none() {
+        return Err(
+            "Rollback nicht möglich: keine verfügbare Launcher-Version geladen; zuerst nach Updates suchen."
+                .to_owned(),
+        );
+    }
+    if non_empty(ui.available_engine.as_deref()).is_none() {
+        return Err(
+            "Rollback nicht möglich: keine verfügbare Engine-Version geladen; zuerst nach Updates suchen."
+                .to_owned(),
+        );
+    }
+    let manifest = ui.manifest.clone().ok_or_else(|| {
+        "Rollback nicht möglich: Release-Metadaten fehlen; zuerst nach Updates suchen.".to_owned()
+    })?;
+    Ok(crate::services::updater::RollbackRequest::new(
+        ui.install_dir.clone(),
+        ui.launcher_path.clone(),
+        ui.engine_dir.clone(),
+        ui.state_path.clone(),
+        crate::services::updater::Platform::host(),
+        tag,
+        manifest,
+    ))
+}
+
+/// Screen action for `update-notes-link`: exposes the release-notes URL through
+/// `UpdateUi::notes_link` and the status line. No browser process is started.
+pub fn update_notes_action(s: &mut State) {
+    let url = non_empty(s.update.notes_url.as_deref());
+    match url {
+        Some(url) => {
+            s.update.notes_url = Some(url.clone());
+            s.update.notes_link = Some(url.clone());
+            s.update.rollback_error = None;
+            s.update.rollback_message = None;
+            s.update.message = Some(format!("Release-Notes: {url}"));
+            s.update.error = None;
+        }
+        None => {
+            s.update.notes_link = None;
+            s.update.rollback_error = None;
+            s.update.rollback_message = None;
+            s.update.message = Some("Keine Release-Notes-URL vorhanden.".to_owned());
+            s.update.error = None;
+        }
+    }
+}
+
+/// Screen action for `rollback-button`: rolls back launcher and engine through
+/// the updater service over the default download fetch path.
+pub fn update_rollback_action(s: &mut State) {
+    let options = crate::services::download::DownloadOptions::default();
+    let mut fetch = |url: &str, dest: &std::path::Path, size: u64, sha256: &str| {
+        crate::services::download::download_to(url, dest, size, sha256, &options, &mut |_, _| true)
+    };
+    update_rollback_with_fetch(s, &mut fetch);
+}
+
+/// Testable rollback handler with an injected asset fetch path.
+pub fn update_rollback_with_fetch(
+    s: &mut State,
+    fetch: &mut crate::services::updater::UpdateFetch<'_>,
+) {
+    use crate::services::updater;
+    s.update.rollback_result = None;
+    s.update.rollback_message = None;
+    s.update.rollback_error = None;
+    s.update.error = None;
+    let request = match update_rollback_request(&s.update) {
+        Ok(request) => request,
+        Err(message) => {
+            let status = format!("Rollback nicht gestartet: {message}");
+            s.update.rollback_error = Some(message.clone());
+            s.update.rollback_message = Some(status.clone());
+            s.update.error = Some(message);
+            s.update.message = Some(status);
+            s.stage = Stage::Error;
+            return;
+        }
+    };
+    s.stage = Stage::Running;
+    let mut progress = |_: &str, _: u64, _: u64| {};
+    match updater::rollback_with(&request, fetch, &mut progress) {
+        Ok(report) => {
+            let status = format!(
+                "Rollback erfolgreich: {} (Launcher {}, Engine {}).",
+                report.tag, report.launcher_version, report.engine_version
+            );
+            s.update.installed_launcher = report.launcher_version.clone();
+            s.update.installed_engine = Some(report.engine_version.clone());
+            s.update.rollback_result = Some(report);
+            s.update.rollback_message = Some(status.clone());
+            s.update.error = None;
+            s.update.message = Some(status);
+            s.stage = Stage::Success;
+        }
+        Err(err) => {
+            let message = err.to_string();
+            let status = format!("Rollback fehlgeschlagen: {message}");
+            s.update.rollback_result = None;
+            s.update.rollback_error = Some(message.clone());
+            s.update.rollback_message = Some(status.clone());
+            s.update.error = Some(message);
+            s.update.message = Some(status);
             s.stage = Stage::Error;
         }
     }

@@ -508,19 +508,17 @@ fn action_button_with(
     handler: fn(&mut State),
 ) -> El {
     let s = theme::button_style();
-    let text_el = text(label.to_owned())
-        .font(theme::body_style(if compact { 14.0 } else { 15.0 }, 600.0))
-        .color(if disabled { theme::palette().muted } else { s.text });
     let mut button = theme::apply_button(
-        el()
+        text(label.to_owned())
             .key(key)
             .role("button")
             .label(label)
             .focusable(!disabled)
             .disabled(disabled)
-            .size(if compact { 200.0 } else { 220.0 }, 44.0),
-    )
-    .child(text_el);
+            .size(if compact { 200.0 } else { 220.0 }, 44.0)
+            .font(theme::body_style(if compact { 14.0 } else { 15.0 }, 600.0))
+            .color(if disabled { theme::palette().muted } else { s.text }),
+    );
     if !disabled {
         button = button.on_press(handler);
     }
@@ -2701,7 +2699,18 @@ fn extras(stage: Stage, compact: bool, state: &State) -> El {
 
 fn update_feedback(compact: bool, state: &State) -> El {
     let p = theme::palette();
-    let (status, color) = if let Some(err) = &state.update.error {
+    let (status, color) = if let Some(err) = &state.update.rollback_error {
+        (
+            state
+                .update
+                .rollback_message
+                .clone()
+                .unwrap_or_else(|| format!("Rollback fehlgeschlagen: {err}")),
+            p.rum,
+        )
+    } else if let Some(message) = &state.update.rollback_message {
+        (message.clone(), p.tropic_light)
+    } else if let Some(err) = &state.update.error {
         (format!("Update-Prüfung fehlgeschlagen: {err}"), p.rum)
     } else if let Some(message) = &state.update.message {
         (message.clone(), p.tropic_light)
@@ -2725,13 +2734,13 @@ fn update_feedback(compact: bool, state: &State) -> El {
                     .color(color)
                     .wrap(),
             )
-            .child(
-                text(notes)
-                    .key("update-notes-link")
-                    .font(theme::body_style(if compact { 11.0 } else { 12.0 }, 400.0))
-                    .color(p.parchment_dim)
-                    .wrap(),
-            ),
+            .child(action_button_with(
+                &notes,
+                "update-notes-link",
+                false,
+                compact,
+                crate::app::update_notes_action,
+            )),
     )
 }
 
@@ -2762,11 +2771,12 @@ fn update(stage: Stage, compact: bool, state: &State) -> El {
             compact,
             crate::app::update_check_action,
         ))
-        .child(action_button(
+        .child(action_button_with(
             rollback_label,
             "rollback-button",
             rollback_disabled,
             compact,
+            crate::app::update_rollback_action,
         ));
     if compact {
         return col()
