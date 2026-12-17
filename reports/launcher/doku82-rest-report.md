@@ -107,3 +107,33 @@ und den Beleg `reports/launcher/phase83-report.md:12-13`.
    `main` (`00140292`) lesen; keine Aussage ueber nicht gemessene Funktionen.
 4. `docs/RELEASE-PROCESS.md`-Gegenprobe (`scripts/install.sh --aktualisieren`
    in zwei Laeufen) bleibt wie dokumentiert; keine Ausfuehrung durch den Coder.
+
+## Builder-Pruefung (2026-12-17)
+
+- Diff `00140292..332e4062`: genau 3 Dateien, +244/-8 (`README.md` +114/-6,
+  `docs/RELEASE-PROCESS.md` +21/-2, `reports/launcher/doku82-rest-report.md`
+  +109/-0); keine ausfuehrbare Zeile, keine Aenderung an `launcher/`,
+  `scummvm/`, `Cargo.toml`/`Cargo.lock`, `docs/LAUNCHER.md` oder
+  `docs/LAUNCHER_PLAN.md`.
+- Zeilenangaben: 71 Referenzen (63 eindeutige `Datei:Zeile`-Paare) aus
+  `README.md` und `docs/RELEASE-PROCESS.md` per Skript gegen `332e4062` und
+  `00140292` geprueft; alle Zieldateien vorhanden, alle Bereiche innerhalb der
+  Dateilaenge, 0 tot, keine Korrektur noetig. Stichproben passen
+  (`catalog.rs:436` `parse_catalog`, `:1048` `switch_version`,
+  `patch.rs:386` `apply_chain`, `updater.rs:1005` `check_update_with`,
+  `:2330` `rollback_with`, `platform_caps.rs:9` `enum Platform`,
+  `screens.rs:273` `screen_for`, `app.rs:39` `available_on`).
+- Tests: `cargo test --manifest-path launcher/Cargo.toml` rc=0, 260 bestanden,
+  0 fehlgeschlagen (Lib 85, bin 96, `update_helper` 0, Integration 79,
+  Doc-Tests 0). Der Sparse-Worktree hatte `LICENSES/` nicht ausgecheckt;
+  `git sparse-checkout add LICENSES` behebt das lokal ohne Branch-Diff.
+  Headless/Snapshot-Tests brauchten SwiftShader per `VK_ICD_FILENAMES` und
+  `LD_LIBRARY_PATH` (`/opt/data/.playwright/chromium-1228/chrome-linux64`) und
+  liefen danach gruen (`tests/smoke.rs` 4/4, `tests/snapshots.rs` 1/1).
+- Build-Check: Slot-Worktree hat kein konfiguriertes `scummvm/fork/build-x11`;
+  `flock /opt/data/projects/comi-hd/autopilot/build.lock make -j1` im
+  Haupt-Repo `/opt/data/local/comi-hd-repo/scummvm/fork/build-x11` auf `main`
+  gefahren: rc=0 (nichts zu bauen; Branch beruehrt kein C++).
+- Fremde uncommittete Aenderungen (`scummvm/fork/test/cxxtest/sample/msvc/FixFiles.bat`,
+  `opencode.json`, `run/`) unberuehrt gelassen. Freigabe: Branch-Diff weiterhin
+  genau die drei Dateien; keine Score-Zahl bewegt.
