@@ -36,12 +36,13 @@ Phasenberichte mit Messwerten liegen unter `reports/launcher/`
   Geometrie-Callback (`launcher/src/main.rs:40-46`, `launcher/src/main.rs:341-348`).
 - Der sichtbare Rahmen besteht aus Kopfzeile, Navigationsreitern, Zurück-Knopf
   (außer auf `Home`) und dem aktuellen Screen; kompakte Abstände gelten unter
-  700 Punkten Breite (`launcher/src/app.rs:1123-1185`,
-  `launcher/src/app.rs:1208-1249`).
+  700 Punkten Breite (`launcher/src/app.rs:1230-1292`,
+  `launcher/src/app.rs:1319-1360`).
 - Dienste sind in Schichten getrennt: Manifeste/JSON/State als Grundlage,
   Download/Archiv/Lock als sichere E/A, darauf Installation, Patchkette,
   Packprüfung, Engine, Kataloge, Update/Rollback, Full-Upscaler-Bridge,
-  Video-Download und Report (`launcher/src/services/mod.rs:1-18`,
+  Video-Download, Musik-Import, Selbstbau-Dienst, Fähigkeitsmatrix und Report
+  (`launcher/src/services/mod.rs:1-21`,
   `reports/launcher/phase2-services.md:8-21`, `reports/launcher/phase2-patch.md:12-56`).
 - Der Express-Installationsfluss validiert zuerst Spielordner und Lock, lädt Engine
   und HD-Pakete, wendet Patches an, prüft das Pack und schreibt erst danach State
@@ -58,54 +59,60 @@ Phasenberichte mit Messwerten liegen unter `reports/launcher/`
 ## Screens
 
 `Page` hat zehn Varianten in `Page::ALL`; jede hat ID, Titel und Navigations-Key
-(`launcher/src/app.rs:9-36`, `launcher/src/app.rs:56-100`). `screens::screen` wählt
-den Builder je Seite (`launcher/src/screens.rs:268-279`). Die sechs Zustände
+(`launcher/src/app.rs:11-118`). `Page::available_on` und `Page::all_for` filtern
+die Seiten je Plattform (`launcher/src/app.rs:39-53`). `screens::screen` wählt
+den Builder je Seite; `screen_for` blendet nicht verfügbare Seiten als
+Hinweisscreen aus (`launcher/src/screens.rs:269-330`). Die sechs Zustände
 `empty`, `running`, `error`, `success`, `disabled` und `aborted` sind als `Stage`
-modelliert (`launcher/src/app.rs:103-159`).
+modelliert (`launcher/src/app.rs:121-176`).
 
 | Page | ID / Titel | Inhalt und Beleg |
 | --- | --- | --- |
-| `Home` | `home` / "Übersicht" | Startseite mit Hero, Spielen-Knopf (`play-button`) und Statuskarte (`launcher/src/screens.rs:690-767`). |
-| `Setup` | `setup` / "Einrichtung" | Express-Installation: Spielordner wählen, Engine, HD-Paket, Pack prüfen (`launcher/src/screens.rs:34-56`). |
-| `Packs` | `packs` / "HD-Pakete" | Basis-Paket, Patches, Bausteine und SHA256SUMS-Prüfung (`launcher/src/screens.rs:58-80`). |
-| `Upscaler` | `upscaler` / "Upscaler" | Full-Lauf mit 13 Schritten, Options-/Vorflugkarte, Fortschritt, Log und Starten/Abbrechen/Wiederaufnehmen (`launcher/src/screens.rs:1342-1729`). |
-| `Extras` | `extras` / "Extras" | 4K-Videos von archive.org mit Liste, Auswahl, Status und Download; Musik-Import und eigene HD-Pakete (`launcher/src/screens.rs:1760-2066`). |
-| `Settings` | `settings` / "Einstellungen" | HD-Grafik, CD-Musik und HD-Pfad; dient auch als Spec-Fallback für `Home` (`launcher/src/screens.rs:130-152`, `launcher/src/screens.rs:253-266`). |
-| `Update` | `update` / "Update" | Update-Prüfung, Dateihashes, Tausch mit Rollback und Liste früherer stabiler Versionen (`launcher/src/screens.rs:154-176`, `launcher/src/screens.rs:304-390`, `launcher/src/screens.rs:2068-2147`). |
-| `Logs` | `logs` / "Logs" | Logs sammeln, redigieren, ZIP-Report und Issue-URL (`launcher/src/screens.rs:226-251`, `launcher/src/screens.rs:790-873`). |
-| `Versions` | `versions` / "Versionen" | HD-Versionen mit Datum, Notizen, Bausteinen, Größe und Rezept (`launcher/src/screens.rs:178-200`, `launcher/src/screens.rs:962-1022`). |
-| `Engine` | `engine` / "Engine" | Engine-Builds mit Datum, Notizen, Plattform und Dateihashes; nutzt den echten Katalog und `switch_engine` (`launcher/src/screens.rs:202-224`, `launcher/src/screens.rs:1212-1287`). |
+| `Home` | `home` / "Übersicht" | Startseite mit Hero, Spielen-Knopf (`play-button`) und Statuskarte (`launcher/src/screens.rs:741-819`). |
+| `Setup` | `setup` / "Einrichtung" | Express-Installation: Spielordner wählen, Engine, HD-Paket, Pack prüfen (`launcher/src/screens.rs:35-57`). |
+| `Packs` | `packs` / "HD-Pakete" | Basis-Paket, Patches, Bausteine und SHA256SUMS-Prüfung (`launcher/src/screens.rs:59-81`). |
+| `Upscaler` | `upscaler` / "Upscaler" | Full-Lauf mit 13 Schritten, Options-/Vorflugkarte, Fortschritt, Log und Starten/Abbrechen/Wiederaufnehmen (`launcher/src/screens.rs:1393-1780`). |
+| `Extras` | `extras` / "Extras" | 4K-Videos von archive.org mit Liste, Auswahl, Status und Download; Musik-Import mit OST-Pfad, Abdeckung, Status und ffmpeg on demand; eigene HD-Pakete (`launcher/src/screens.rs:1811-2229`, `launcher/src/screens.rs:1968-2077`). |
+| `Settings` | `settings` / "Einstellungen" | HD-Grafik, CD-Musik und HD-Pfad; dient auch als Spec-Fallback für `Home` (`launcher/src/screens.rs:131-153`, `launcher/src/screens.rs:254-267`). |
+| `Update` | `update` / "Update" | Update-Prüfung, Dateihashes, Tausch mit Rollback und Liste früherer stabiler Versionen (`launcher/src/screens.rs:155-177`, `launcher/src/screens.rs:355-441`, `launcher/src/screens.rs:2231-2311`). |
+| `Logs` | `logs` / "Logs" | Logs sammeln, redigieren, ZIP-Report und Issue-URL (`launcher/src/screens.rs:227-252`, `launcher/src/screens.rs:841-924`). |
+| `Versions` | `versions` / "Versionen" | HD-Versionen mit Datum, Notizen, Bausteinen, Größe und Rezept (`launcher/src/screens.rs:179-201`, `launcher/src/screens.rs:1013-1073`). |
+| `Engine` | `engine` / "Engine" | Engine-Builds mit Datum, Notizen, Plattform und Dateihashes; nutzt den echten Katalog und `switch_engine` (`launcher/src/screens.rs:203-225`, `launcher/src/screens.rs:1263-1338`). |
 
 - Allgemeine Seite-Screens nutzen `ScreenSpec` mit Texten je Zustand, vier
   Schritten, zehn Demo-Logzeilen und zwei Detailpaaren; `action-button` schaltet
   den Demo-Zustand per `primary_action` auf `running` bzw. bei `error`/`empty`
-  auf `running` (`launcher/src/screens.rs:8-32`, `launcher/src/screens.rs:445-476`,
-  `launcher/src/screens.rs:612-688`).
+  auf `running` (`launcher/src/screens.rs:9-33`, `launcher/src/screens.rs:496-527`,
+  `launcher/src/screens.rs:663-739`).
 - Die Views `logs`, `versions`, `update` und `engine` haben eigene Builder; `engine`,
   `upscaler` und `extras` sind an echte Dienste verdrahtet, die übrigen Screens
-  bleiben Demo-Ansichten (`launcher/src/screens.rs:268-279`,
-  `launcher/src/app.rs:188-321`, `launcher/src/app.rs:811-903`,
-  `launcher/src/app.rs:367-584`).
+  bleiben Demo-Ansichten (`launcher/src/screens.rs:269-330`,
+  `launcher/src/app.rs:205-339`, `launcher/src/app.rs:909-1001`,
+  `launcher/src/app.rs:388-682`).
 - Der Upscaler-Screen zeigt Optionen und Vorflug (`upscaler-options-card`),
   Step-Fortschritt (`upscaler-steps-scroll`), Log (`upscaler-log-scroll`) sowie
   Start/Abbrechen/Wiederaufnehmen; Kaggle bleibt im Standardpfad versteckt
-  (`launcher/src/screens.rs:1342-1729`,
+  (`launcher/src/screens.rs:1393-1780`,
   `reports/launcher/phase63-report.md:16-17`).
 - Der Extras-Screen zeigt die Video-Liste mit Größe, Auflösung, Auswahl und
   Status, Fortschritt (`video-progress`), Fehler-/Erfolgskarte, SD-Hinweis und
-  die Buttons `extras-download-button` und `extras-refresh-button`
-  (`launcher/src/screens.rs:1760-2066`, `launcher/src/app.rs:971-986`,
-  `reports/launcher/phase71-report.md:60-71`).
+  die Buttons `extras-download-button` und `extras-refresh-button`; darunter
+  folgt die Musik-Import-Karte (`music-card`) mit Pfadfeld, Abdeckung, Status
+  und `music-import-button` (`launcher/src/screens.rs:1811-2229`,
+  `launcher/src/screens.rs:1968-2077`, `launcher/src/app.rs:1069-1094`,
+  `reports/launcher/phase71-report.md:60-71`,
+  `reports/launcher/phase72-report.md:57-65`).
 - Die Reiter `Logs`, `Versions` und `Engine` werden auf anderen Seiten ausgeblendet
-  und nur auf der jeweils aktiven Seite gezeigt (`launcher/src/app.rs:1208-1219`).
+  und nur auf der jeweils aktiven Seite gezeigt (`launcher/src/app.rs:1319-1333`).
 
 ## Module
 
-`launcher/src/services/mod.rs:1-18` exportiert 18 Module:
+`launcher/src/services/mod.rs:1-21` exportiert 21 Module:
 
 | Modul | Aufgabe | Beleg |
 | --- | --- | --- |
 | `archive` | Sichere ZIP-/tar.gz-Extraktion mit Pfad-, Symlink-, Doppel- und Größenschutz; Umbenennung erst nach Erfolg. | `launcher/src/services/archive.rs:1-2`, `launcher/src/services/archive.rs:12`, `launcher/src/services/archive.rs:149`, `launcher/src/services/archive.rs:260`, `reports/launcher/phase2-archive.md:8-16` |
+| `build` | Selbstbau der Engine aus lokalem Repo-Ordner: Quell-/Toolchain-Vorflug, Start als eigener Prozessbaum mit Log, Lock und Abbruch, Artefaktprüfung und Rückgabe als lokale Engine-Version (`official_build=false`), ohne Schreiben in die Installation. | `launcher/src/services/build.rs:1-8`, `launcher/src/services/build.rs:191`, `launcher/src/services/build.rs:272`, `launcher/src/services/build.rs:385`, `launcher/src/services/build.rs:602`, `launcher/src/services/build.rs:758`, `reports/launcher/phase74-report.md:11-61` |
 | `catalog` | HD-Versionskatalog `hd_versions.json`, Offline-Cache, Delta-Rechnung und Versionswechsel mit Staging/Rollback. | `launcher/src/services/catalog.rs:1-39`, `launcher/src/services/catalog.rs:436-481`, `launcher/src/services/catalog.rs:794-809`, `launcher/src/services/catalog.rs:1048-1066` |
 | `components` | On-Demand-Komponenten: Bedarf je Feature, Pipeline-Komponentenmanifest, versionierter Cache, SHA-256-Prüfung, Status und Reparatur. | `launcher/src/services/components.rs:1-2`, `launcher/src/services/components.rs:12-92`, `launcher/src/services/components.rs:126-284`, `launcher/src/services/components.rs:385-458`, `launcher/src/services/components.rs:595-714`, `reports/launcher/phase61-report.md:10-38` |
 | `download` | Download mit Größenkontrolle, SHA-256, `.part`-Resume und Retry; Ziel entsteht erst nach Prüfung. | `launcher/src/services/download.rs:1-4`, `launcher/src/services/download.rs:189`, `reports/launcher/phase2-download.md:8-20` |
@@ -116,11 +123,13 @@ modelliert (`launcher/src/app.rs:103-159`).
 | `json` | Eigener kleiner JSON-Leser/Schreiber ohne zusätzliche Abhängigkeit für Serde. | `launcher/src/services/json.rs:1`, `reports/launcher/phase2-services.md:10-14` |
 | `lock` | Lock-Datei pro Arbeitsordner mit Stale-Erkennung und Freigabe beim Drop. | `launcher/src/services/lock.rs:1`, `launcher/src/services/lock.rs:9-54`, `reports/launcher/phase2-archive.md:17-21` |
 | `manifest` | Parser für `release.json` und `hd_packages.json` mit Schemaversion und Pflichtfeldern. | `launcher/src/services/manifest.rs:1-11`, `launcher/src/services/manifest.rs:229`, `launcher/src/services/manifest.rs:321` |
+| `music` | CD-Musik-Import: Cue-Map lesen, OST-Abdeckung zählen, ffmpeg über `Feature::MusicFfmpeg` on demand sicherstellen, `convert_ost.py` ohne Shell als Kindprozess starten und Ergebnis in den State schreiben. | `launcher/src/services/music.rs:1-3`, `launcher/src/services/music.rs:51`, `launcher/src/services/music.rs:69`, `launcher/src/services/music.rs:75`, `launcher/src/services/music.rs:91`, `launcher/src/services/music.rs:104`, `launcher/src/services/music.rs:126`, `launcher/src/services/music.rs:163`, `launcher/src/services/music.rs:214`, `launcher/src/services/music.rs:219`, `launcher/src/services/music.rs:239`, `reports/launcher/phase72-report.md:25-45` |
 | `packcheck` | `hd.json` bauen/lesen, Bausteine zählen/prüfen, BYOD-Ordner akzeptieren und Pack gegen Verzeichnis validieren. | `reports/launcher/phase2-patch.md:36-53` |
 | `patch` | Patch-Manifest lesen, Paket-SHA prüfen, Patchkette idempotent per `.patches` anwenden und bei Fehler zurückrollen. | `reports/launcher/phase2-patch.md:12-34` |
 | `pipeline` | Full-Upscaler-Bridge: Config-Abbild, JSON-Zeilen-Events, Vorflug, Kindprozess mit Argumentliste, Lock, Abbruch nur des eigenen Prozessbaums, Wiederaufnahme und Ergebnisablage. | `launcher/src/services/pipeline.rs:1-3`, `launcher/src/services/pipeline.rs:14-33`, `launcher/src/services/pipeline.rs:285`, `launcher/src/services/pipeline.rs:692`, `launcher/src/services/pipeline.rs:871-884`, `launcher/src/services/pipeline.rs:950`, `launcher/src/services/pipeline.rs:1137`, `launcher/src/services/pipeline.rs:1229-1252`, `reports/launcher/phase63-report.md:7-14` |
+| `platform_caps` | Fähigkeitenmatrix je Zielplattform: `Desktop`/`Android`, vier Desktop-Fähigkeiten (`full_upscaler`, `self_build`, `local_videos`, `music_conversion`), Host-Erkennung und `id`. | `launcher/src/services/platform_caps.rs:1-5`, `launcher/src/services/platform_caps.rs:9`, `launcher/src/services/platform_caps.rs:16`, `launcher/src/services/platform_caps.rs:24`, `launcher/src/services/platform_caps.rs:31`, `launcher/src/services/platform_caps.rs:40`, `launcher/src/services/platform_caps.rs:48`, `launcher/src/services/platform_caps.rs:57`, `reports/launcher/phase75-report.md:9-21` |
 | `report` | Logquellen sammeln, Benutzer/Home/UNC redigieren, ZIP-Report (64 KiB je Log, 512 KiB ZIP) und Issue-URL bauen. | `launcher/src/services/report.rs:1-5`, `launcher/src/services/report.rs:15-19`, `launcher/src/services/report.rs:419-437`, `launcher/src/services/report.rs:533` |
-| `state` | Versionierter State `comi-hd-state.json` (Schema 1), parsen, lesen und atomar schreiben; optionale Video-Statusmap und Upscaler-Ergebnisdatei. | `launcher/src/services/state.rs:1`, `launcher/src/services/state.rs:8-21`, `launcher/src/services/state.rs:52-87`, `launcher/src/services/state.rs:126-191`, `launcher/src/services/state.rs:231-260`, `launcher/src/services/state.rs:264-381` |
+| `state` | Versionierter State `comi-hd-state.json` (Schema 1), parsen, lesen und atomar schreiben; optionale Video-Statusmap, Musik-Feld und Upscaler-Ergebnisdatei. | `launcher/src/services/state.rs:1`, `launcher/src/services/state.rs:8-21`, `launcher/src/services/state.rs:52-87`, `launcher/src/services/state.rs:126-190`, `launcher/src/services/state.rs:193-300`, `launcher/src/services/state.rs:302-369`, `launcher/src/services/state.rs:371-490` |
 | `updater` | Update-Prüfung über GitHub-Redirect/API-Fallback, Self-Update-Helfer, Rollback-Liste und Rollback-Ablauf. | `launcher/src/services/updater.rs:1-12`, `launcher/src/services/updater.rs:221-227`, `launcher/src/services/updater.rs:1346-1427`, `launcher/src/services/updater.rs:1715`, `launcher/src/services/updater.rs:2330` |
 | `videos` | 4K-Cutscenes von archive.org (`COMI_4k`): Metadaten holen, auf `source=original` filtern, Name `<SAN>.mp4` prüfen, resume-fähig nach `hd/videos` laden, Größe und optional MD5 prüfen. | `launcher/src/services/videos.rs:1-6`, `launcher/src/services/videos.rs:17-19`, `launcher/src/services/videos.rs:40-49`, `launcher/src/services/videos.rs:136-179`, `launcher/src/services/videos.rs:315-413`, `launcher/src/services/videos.rs:428`, `reports/launcher/phase71-report.md:10-35` |
 
@@ -129,25 +138,30 @@ modelliert (`launcher/src/app.rs:103-159`).
 - `comi-hd-state.json` hat Schema 1 und speichert `launcher_version`,
   `engine_version`, `engine_file_hashes`, `hd_version`, `hd_path`, `components`,
   `patches` und `official_build` (`launcher/src/services/state.rs:8-21`,
-  `launcher/src/services/state.rs:52-87`, `launcher/src/services/state.rs:201-228`).
+  `launcher/src/services/state.rs:52-87`, `launcher/src/services/state.rs:310-338`).
   Alte States ohne neue Felder sind lesbar (`reports/launcher/phase55-report.md:12-18`,
   `reports/launcher/phase51-report.md:24-25`).
 - Das optionale Feld `videos` (`Dateiname -> geladen|vorhanden`) wird als
   State-Teil gelesen und geschrieben; fehlend/`null` gilt als leere Map, Schema
-  und bestehende Felder bleiben erhalten (`launcher/src/services/state.rs:126-191`,
+  und bestehende Felder bleiben erhalten (`launcher/src/services/state.rs:126-190`,
   `reports/launcher/phase71-report.md:37-42`).
+- Das optionale Feld `music` (`status`, `covered`, `missing`, `total`,
+  `ost_dir`) wird als State-Teil gelesen und geschrieben; fehlend/`null` gilt
+  als leer, Schema `1` und alle anderen Felder bleiben erhalten
+  (`launcher/src/services/state.rs:193-300`,
+  `reports/launcher/phase72-report.md:17-24`).
 - Das Upscaler-Ergebnis liegt als eigene atomar geschriebene Datei
   `comi-hd-upscaler.json` neben `comi-hd-state.json`
-  (`launcher/src/services/state.rs:264-381`, `reports/launcher/phase63-report.md:15`).
+  (`launcher/src/services/state.rs:371-490`, `reports/launcher/phase63-report.md:15`).
 - Geschrieben wird atomar über eine Nachbar-`.tmp`-Datei mit `sync_all` und
-  anschließendem Rename (`launcher/src/services/state.rs:231-260`).
+  anschließendem Rename (`launcher/src/services/state.rs:340-369`).
 - Der Installations-Lock und der Engine-Start-Lock verwenden denselben Pfad
   `<state>.lock` (`launcher/src/services/install.rs:443-444`,
   `launcher/src/services/engine.rs:220-222`,
   `reports/launcher/phase33-engine.md:30-34`).
 - Die Fenstergröße liegt in `window.txt` unter
   `$XDG_CONFIG_HOME/comi-hd-launcher` oder `$HOME/.config/comi-hd-launcher`;
-  erlaubt sind 420..8192 × 320..8192 Punkte (`launcher/src/app.rs:1045-1076`).
+  erlaubt sind 420..8192 × 320..8192 Punkte (`launcher/src/app.rs:1152-1184`).
 - Katalog-Caches heißen `hd_versions.json` bzw. `engine_versions.json` im
   Cache-Ordner (`launcher/src/services/catalog.rs:57`,
   `launcher/src/services/catalog.rs:480-481`,
@@ -158,7 +172,7 @@ modelliert (`launcher/src/app.rs:103-159`).
   (`launcher/src/services/updater.rs:1073-1074`,
   `launcher/src/services/updater.rs:1577`). Der nächste Launcher-Start liest und
   räumt das Update-Ergebnis auf und zeigt den Hinweis im Update-Reiter
-  (`launcher/src/app.rs:1038-1043`, `launcher/src/app.rs:1173-1184`).
+  (`launcher/src/app.rs:1145-1150`, `launcher/src/app.rs:1280-1290`).
 - `scummvm.ini` wird zeilenweise erhalten; nur `hd_enabled`, `hd_path` und
   `hq_music` in `[comi]` werden ersetzt oder ergänzt, fremde Sektionen bleiben
   (`launcher/src/services/engine.rs:107-199`,
@@ -213,6 +227,163 @@ modelliert (`launcher/src/app.rs:103-159`).
   klare Anzeige und Retry (`docs/LAUNCHER_PLAN.md:484`,
   `reports/launcher/phase2-components.md:32-33`).
 
+## Musik-Import
+
+- `launcher/src/services/music.rs` liest die Cue→OST-Zuordnung aus
+  `tools/music_map/hq_music_map.json` (`MUSIC_MAP_REL_PATH`
+  `launcher/src/services/music.rs:13`, `parse_map`
+  `launcher/src/services/music.rs:51`, `read_map`
+  `launcher/src/services/music.rs:69`); ein Eintrag braucht ein nicht-leeres
+  `ost`. `ost_source_for` (`launcher/src/services/music.rs:75`) sucht FLAC/MP3
+  mit Unterstrich- und Leerzeichen-Schreibweise, `analyze_coverage`
+  (`launcher/src/services/music.rs:91`) zählt `total`, `covered` und `missing`.
+- `ensure_ffmpeg` (`launcher/src/services/music.rs:104`) lädt ausschließlich
+  über `components::ensure_feature(..., Feature::MusicFfmpeg, ...)` und liefert
+  die Cache-Verzeichnisse für den `PATH` des Kindprozesses. `import_ost`
+  (`launcher/src/services/music.rs:163`) prüft OST-Ordner, Spielordner und
+  `tools/music_map/convert_ost.py` (`CONVERT_SCRIPT_REL_PATH`
+  `launcher/src/services/music.rs:14`), berechnet die Abdeckung, startet
+  `python3 convert_ost.py <ost_dir> <game_dir>` per `Command` ohne Shell
+  (`run_convert_ost` `launcher/src/services/music.rs:126`, `PATH` mit
+  ffmpeg-Cache vorne `launcher/src/services/music.rs:128`) und schreibt danach
+  `MusicState` mit Status `konvertiert` in den State. `load_ffmpeg_specs`
+  (`launcher/src/services/music.rs:214`), `repo_root`
+  (`launcher/src/services/music.rs:219`) und `default_python`
+  (`launcher/src/services/music.rs:239`) liefern Spec, Repo-Wurzel und
+  Python-Namen.
+- Der State bleibt Schema `1`; das optionale Feld `music` und seine Typen
+  stehen in `launcher/src/services/state.rs:193-300`.
+- `ExtrasUi` trägt `music`, `music_path`, `music_report` und `music_error`
+  (`launcher/src/app.rs:382-385`), liest das State-Feld in `production`
+  (`launcher/src/app.rs:418-420`) und zeigt im Demo-Fall 68 von 125 Cues
+  (`launcher/src/app.rs:494-505`). `ExtrasUi::import_music`
+  (`launcher/src/app.rs:627-682`) baut die Anfrage, lädt die ffmpeg-Specs aus
+  `setup_wizard/pipeline_components.json`, nutzt den Download-Fetcher und
+  schreibt Erfolg/Fehler ins UI; `extras_music_action`
+  (`launcher/src/app.rs:1087-1093`) setzt den `Stage`.
+- `extras_music_card` (`launcher/src/screens.rs:1968-2077`) zeigt Titel,
+  Pfadfeld (`music-path-field`), Abdeckung (`music-coverage`), Status
+  (`music-status`), optional Report/Fehler sowie `music-import-button`; auf
+  Desktop stehen Feld und Knopf in einer Zeile, kompakt untereinander. Die
+  Karte hängt in beiden Extras-Layouts hinter der Video-Karte
+  (`launcher/src/screens.rs:2165`, `launcher/src/screens.rs:2224`).
+- Tests: `launcher/tests/music.rs` enthält fünf Integrationstests
+  (`launcher/tests/music.rs:101`, `launcher/tests/music.rs:122`,
+  `launcher/tests/music.rs:195`, `launcher/tests/music.rs:235`,
+  `launcher/tests/music.rs:252`): Fixture-Abdeckung 2 von 3, echter
+  `convert_ost.py` mit Fake-ffmpeg und erhaltenem vorhandenen WAV, fehlende
+  ffmpeg-Spec, unveränderte Repo-Map mit 125 Cues und Dump-Tree der
+  Musik-Controls. Der Builder-Stand des Berichts nennt 248 bestandene Tests
+  (`reports/launcher/phase72-report.md:126-137`).
+- Grenze: Der Repo-Eintrag `ffmpeg` in
+  `setup_wizard/pipeline_components.json` ist weiterhin unvollständig; ein
+  echter Import liefert bis zur Vervollständigung eine klare Fehlermeldung
+  und lädt nichts (`reports/launcher/phase72-report.md:108-116`). Die
+  Fixture-Tests liefern eine vollständige Spec; ein echter Importlauf mit
+  kompletter ffmpeg-Spec und ein interaktiver GUI-Klick sind nicht gemessen.
+
+## Selbstbau-Dienst
+
+- `launcher/src/services/build.rs` ist der Dienst-Kern für einen Selbstbau aus
+  einem lokalen Repo-Ordner (`scummvm/fork` und `build/build-all.sh`).
+  `BuildSource` (`launcher/src/services/build.rs:32`) und `check_source`
+  (`launcher/src/services/build.rs:191`) prüfen die Pfade und lesen Commit-SHA,
+  Ref und Dirty-Status per `git` ohne Shell; fehlende Pfade heißen benannt, ein
+  nicht-Git-Ordner und lokale Änderungen erzeugen Warnungen.
+- `check_toolchain_with_path` (`launcher/src/services/build.rs:272`) und
+  `check_toolchain` (`launcher/src/services/build.rs:293`) suchen `gcc` oder
+  `clang`, `make`, `cmake`, `pkg-config`, `git` und `bash` im `PATH`; fehlende
+  Werkzeuge stehen einzeln in `missing`, es wird nichts nachinstalliert.
+  `preflight` (`launcher/src/services/build.rs:304`) liefert Quelle und
+  Toolchain-Bericht.
+- `start_build` (`launcher/src/services/build.rs:602`) erwirbt den `Lock` auf
+  `lock_path`, schreibt stdout/stderr in `log_path` und startet genau
+  `bash build/build-all.sh native` mit `current_dir` auf die Quelle, ohne
+  Shell und ohne Nutzertext im Kommando; `platform::configure_process_group`
+  setzt den eigenen Prozessbaum. `BuildSession`
+  (`launcher/src/services/build.rs:594`) bietet `pid`
+  (`launcher/src/services/build.rs:649`), `log_path`
+  (`launcher/src/services/build.rs:653`), `poll`
+  (`launcher/src/services/build.rs:669`), `wait`
+  (`launcher/src/services/build.rs:687`) und `cancel`
+  (`launcher/src/services/build.rs:700`); `cancel` beendet nur die eigene
+  Prozessgruppe (TERM, 2 s Gnade, KILL), `Drop`
+  (`launcher/src/services/build.rs:742`) räumt einen laufenden eigenen Baum ab.
+  `read_log` (`launcher/src/services/build.rs:537`), `read_log_tail`
+  (`launcher/src/services/build.rs:545`) und `read_progress`
+  (`launcher/src/services/build.rs:578`) lesen Log und Fortschritt (`Step
+  N/M`, Prozent) ohne Sperre.
+- `detect_format` (`launcher/src/services/build.rs:309`) erkennt ELF-, PE- und
+  Mach-O-Magic (inkl. Fat-Varianten), `parse_version`
+  (`launcher/src/services/build.rs:335`) extrahiert eine Version,
+  `check_artifact` (`launcher/src/services/build.rs:385`) prüft Datei und
+  Format, startet `<artefakt> --version` mit `VERSION_TIMEOUT`
+  (`launcher/src/services/build.rs:25`, 10 s) und liefert Größe, Version und
+  SHA-256; `default_artifact_path` (`launcher/src/services/build.rs:528`) wählt
+  `build/out/scummvm` bzw. `scummvm.exe` auf Windows, `check_build_artifact`
+  (`launcher/src/services/build.rs:533`) prüft dieses Standardartefakt.
+- `adopt_at` (`launcher/src/services/build.rs:758`) und `adopt`
+  (`launcher/src/services/build.rs:790`) validieren Commit-SHA, Version und
+  SHA-256 und liefern `BuildResult` mit `official_build=false`,
+  `engine_version`, `build_time`, `commit_sha`, `ref_name`, Format,
+  Artefakt-Hash und -Pfad zurück. Der Dienst schreibt nichts in die
+  Installation, keine State-Datei und keine `scummvm.ini`; Einbau in einen
+  Screen, Installation und Versionsbildschirm-Umschaltung sind noch nicht
+  vorhanden.
+- Tests: `launcher/tests/self_build.rs` hat sechs Integrationstests
+  (`launcher/tests/self_build.rs:143`, `launcher/tests/self_build.rs:169`,
+  `launcher/tests/self_build.rs:212`, `launcher/tests/self_build.rs:249`,
+  `launcher/tests/self_build.rs:319`, `launcher/tests/self_build.rs:388`) für
+  Quellprüfung, Toolchain, Artefaktformate, Fixture-Build mit `adopt`,
+  Abbruch/Lock und fehlschlagenden Build; der Fixture-Build ist auf Linux
+  x86_64 beschränkt und nutzt ein eingebettetes ELF-Binary. Der Builder-Stand
+  des Berichts nennt 249 bestandene Tests
+  (`reports/launcher/phase74-report.md:129-135`). Ein echter Bau über den
+  Launcher, PE-/Mach-O-Ausführung und Windows/MSYS2/WSL sind nicht gemessen.
+  Ein Remote-Tarball (Phase 7.4b) ist auf `main` nicht vorhanden und daher
+  nicht Teil dieses Dokuments.
+
+## Fähigkeitsmatrix
+
+- `launcher/src/services/platform_caps.rs` definiert `Platform`
+  (`launcher/src/services/platform_caps.rs:9`) mit `Desktop` (Default,
+  `launcher/src/services/platform_caps.rs:11`) und `Android`
+  (`launcher/src/services/platform_caps.rs:12`), `host()`
+  (`launcher/src/services/platform_caps.rs:16`, per
+  `cfg!(target_os = "android")`) und `id()`
+  (`launcher/src/services/platform_caps.rs:24`). `Capabilities`
+  (`launcher/src/services/platform_caps.rs:40`) führt `full_upscaler`,
+  `self_build`, `local_videos` und `music_conversion`;
+  `Platform::capabilities` (`launcher/src/services/platform_caps.rs:31`)
+  liefert auf Desktop alle vier `true` (`Capabilities::desktop`
+  `launcher/src/services/platform_caps.rs:48`) und auf Android alle vier
+  `false` (`Capabilities::android` `launcher/src/services/platform_caps.rs:57`).
+  Die Kernservices bleiben laut Moduldoku unverändert
+  (`launcher/src/services/platform_caps.rs:1-5`).
+- `Page::available_on` (`launcher/src/app.rs:39-45`) sperrt `Upscaler` über
+  `full_upscaler` und `Extras` über `local_videos || music_conversion`; alle
+  anderen Seiten bleiben verfügbar. `Page::all_for`
+  (`launcher/src/app.rs:48-53`) filtert `Page::ALL`. `nav_row` delegiert mit
+  `Platform::host()` an `nav_row_for` (`launcher/src/app.rs:1315-1319`), das
+  über `Page::all_for(platform)` iteriert (`launcher/src/app.rs:1326`). Auf
+  Desktop bleibt die Navigation unverändert. Selbstbau hat noch keinen
+  eigenen Screen; die Fähigkeit ist nur in der Matrix vorbereitet.
+- `screens::screen` (`launcher/src/screens.rs:269-271`) delegiert mit
+  `Platform::host()` an `screen_for` (`launcher/src/screens.rs:273-293`), das
+  nicht verfügbare Seiten an `unavailable_screen`
+  (`launcher/src/screens.rs:295-330`) gibt; für `Extras` erscheint
+  `EXTRAS.disabled` (`launcher/src/screens.rs:299`), für `Upscaler` der
+  Upscaler-Hinweis (`launcher/src/screens.rs:300`). Auf Desktop bleibt die
+  Screen-Auswahl unverändert.
+- Tests: das Modul enthält drei Unit-Tests
+  (`launcher/src/services/platform_caps.rs:72`,
+  `launcher/src/services/platform_caps.rs:79`,
+  `launcher/src/services/platform_caps.rs:89`) für Default Desktop, alle vier
+  Fähigkeiten auf Desktop und genau vier `false` auf Android; sie laufen in
+  Lib und Bin. Der Builder-Stand nennt 260 bestandene Tests, 0 fehlgeschlagen
+  (`reports/launcher/phase75-report.md:46-51`). Ein Android-Build,
+  Android-Lauf oder eine Emulatorprüfung ist nicht gemessen.
+
 ## Bauen und Testen über `launcher/cargo.sh`
 
 - `launcher/cargo.sh` ist der einzige Aufrufweg für Launcher-Builds; der Grund ist
@@ -236,27 +407,32 @@ modelliert (`launcher/src/app.rs:103-159`).
 - Die Integrationstest-Suiten unter `launcher/tests/` heißen unter anderem
   `smoke`, `snapshots`, `version_catalog`, `engine_versions`,
   `engine_rollback`, `update_check`, `update_apply`, `update_rollback`,
-  `catalog_freshness`, `versions_sicht`, `pipeline_components`, `upscaler` und
-  `videos` (`reports/launcher/phase55-report.md:81-93`,
+  `catalog_freshness`, `versions_sicht`, `pipeline_components`, `upscaler`,
+  `videos`, `music` und `self_build` (`reports/launcher/phase55-report.md:81-93`,
   `reports/launcher/phase54-report.md:55-68`,
   `reports/launcher/phase61-report.md:52-58`,
   `reports/launcher/phase63-report.md:22-33`,
-  `reports/launcher/phase71-report.md:80-110`).
+  `reports/launcher/phase71-report.md:80-110`,
+  `reports/launcher/phase72-report.md:69-93`,
+  `reports/launcher/phase74-report.md:63-97`,
+  `reports/launcher/phase75-report.md:37-42`).
 - Selftest prüft Elementknoten (`nav-home`, `nav-setup`, `nav-settings`,
   `play-button`) und die Report-Redaktion (`launcher/src/main.rs:159-189`).
 - Headless benötigt eine Vulkan-ICD; in Umgebungen ohne System-ICD setzt die
   Binary per Re-Exec `VK_ICD_FILENAMES` auf SwiftShader oder Lavapipe, sofern
   vorhanden (`launcher/src/main.rs:191-227`, `launcher/cargo.sh:18`).
-- Builder-Nachweis in dieser Lane: `launcher/cargo.sh check` Exit 0;
-  `launcher/cargo.sh test` Exit 0 mit 243 bestandenen Tests (82 Lib-Unit-Tests,
-  93 Bin-Unit-Tests, 5 `catalog_freshness`, 4 `engine_rollback`,
-  3 `engine_versions`, 6 `pipeline_components`, 4 `smoke`, 1 `snapshots`,
-  11 `update_apply`, 8 `update_check`, 6 `update_rollback`, 8 `upscaler`,
-  4 `version_catalog`, 1 `versions_sicht`, 7 `videos`; 0 fehlgeschlagen).
+- Builder-Nachweis laut Phasenberichten: `launcher/cargo.sh check` Exit 0;
+  `launcher/cargo.sh test` Exit 0 mit 260 bestandenen Tests (85 Lib-Unit-Tests,
+  96 Bin-Unit-Tests, 0 Tests in `update_helper`, 79 Integrationstests inkl.
+  `smoke` 4/4 und `snapshots` 1/1, 0 Doc-Tests; 0 fehlgeschlagen)
+  (`reports/launcher/phase75-report.md:44-51`,
+  `reports/launcher/phase74-report.md:129-140`,
+  `reports/launcher/phase72-report.md:126-137`).
   Headless-Tests liefen mit der vorhandenen SwiftShader-ICD per
   `VK_ICD_FILENAMES`/`LD_LIBRARY_PATH`; das im Sparse-Worktree fehlende
   `LICENSES/` wurde per `git sparse-checkout add LICENSES` materialisiert
-  (`reports/launcher/phase71-report.md:137-153`).
+  (`reports/launcher/phase71-report.md:137-153`,
+  `reports/launcher/phase75-report.md:57-61`).
 
 ## Rune-Pin und Plattform-Spike
 
@@ -327,32 +503,54 @@ modelliert (`launcher/src/app.rs:103-159`).
   `reports/launcher/phase51-report.md:82-86`,
   `reports/launcher/phase52-report.md:100-102`,
   `reports/launcher/phase53-report.md:93-95`). Die Log-Buttons sind bewusst
-  no-op-Handler (`launcher/src/screens.rs:770-788`,
-  `launcher/src/screens.rs:795-800`).
+  no-op-Handler (`launcher/src/screens.rs:821-851`).
 - Der Upscaler-Screen ist verdrahtet: Start/Wiederaufnehmen prüfen den Vorflug,
   halten das Maschinen-Lock und starten `setup_wizard/bridge.py` als Argumentliste;
   Abbrechen schreibt das Storno-Sentinel und beendet nur den eigenen Prozessbaum
-  (`launcher/src/app.rs:906-968`, `reports/launcher/phase63-report.md:7-14`).
+  (`launcher/src/app.rs:1004-1066`, `reports/launcher/phase63-report.md:7-14`).
   Die Tests des Upscaler-Screens nutzen einen Fake-Helfer; ein echter
   GUI-Klicklauf mit der Bridge ist nicht gemessen
   (`reports/launcher/phase63-report.md:18`, `reports/launcher/phase63-report.md:39`,
   `reports/launcher/phase71-report.md:137-153`).
 - Der Extras-Screen ist verdrahtet: `extras-refresh-button` holt die
   archive.org-Liste, `extras-download-button` lädt die Auswahl nach `hd/videos`
-  und schreibt den Video-Status in den State
-  (`launcher/src/app.rs:971-986`, `reports/launcher/phase71-report.md:45-70`).
+  und schreibt den Video-Status in den State; die Musik-Import-Karte nutzt
+  denselben Extras-Screen und `extras_music_action`
+  (`launcher/src/app.rs:1069-1094`, `reports/launcher/phase71-report.md:60-71`,
+  `reports/launcher/phase72-report.md:57-65`).
   Die echte archive.org-Antwort wurde nicht neu abgerufen, und ein interaktiver
   GUI-Klick wurde nicht ausgeführt (`reports/launcher/phase71-report.md:127-133`).
 - Der Engine-Tab ist verdrahtet: er lädt den echten Katalog aus Cache,
   Installations- oder Arbeitsordner, liest die installierte Version aus dem State
-  und ruft beim Klick `switch_engine` (`launcher/src/app.rs:188-321`,
-  `launcher/src/app.rs:294-319`, `reports/launcher/phase55-report.md:25-48`).
+  und ruft beim Klick `switch_engine` (`launcher/src/app.rs:205-339`,
+  `launcher/src/app.rs:311-338`, `reports/launcher/phase55-report.md:25-48`).
 - Der Produktionskatalog `engine_versions.json` wird nicht erzeugt; fehlt er,
   meldet die UI `engine catalog: no engine_versions.json found`
   (`reports/launcher/phase55-report.md:104-108`).
 - Der interaktive GUI-Klickpfad des Engine-Tabs und ein echter GUI-Lauf sind nicht
   getestet; belegt sind Service-, Fixture- und Elementbaumtests
   (`reports/launcher/phase55-report.md:109-112`).
+- Der Musik-Import ist an Fixtures und Elementbaum-Tests belegt; ein echter
+  Importlauf gegen eine OST-Sammlung sowie ein interaktiver GUI-Klick sind
+  nicht gemessen. Der Repo-Eintrag `ffmpeg` in
+  `setup_wizard/pipeline_components.json` ist unvollständig und blockiert
+  einen echten Import mit klarer Meldung
+  (`reports/launcher/phase72-report.md:108-116`,
+  `reports/launcher/phase72-report.md:126-137`).
+- Der Selbstbau-Dienst prüft Quellen, Toolchain und Artefakt und liefert
+  `BuildResult` zurück, ist aber nicht an Screen, Installation oder
+  Versionsbildschirm angeschlossen; `adopt` schreibt nichts
+  (`launcher/src/services/build.rs:758-792`,
+  `reports/launcher/phase74-report.md:157-162`). Remote-Tarball (7.4b),
+  Windows/MSYS2/WSL und Toolchain-Nachinstallation sind nicht umgesetzt.
+  Ein echter Build über den Launcher und PE-/Mach-O-Ausführung sind nicht
+  gemessen (`reports/launcher/phase74-report.md:148-156`).
+- Die Fähigkeitsmatrix ist nur in Desktop-Unit-/Bestandstests und im
+  Desktop-Screen belegt; ein Android-Build, Android-Lauf oder Emulatorlauf
+  fehlt. `Platform::Android` liefert nur die vier `false`-Fähigkeiten,
+  `Platform::host()` ist auf dem Entwicklungs-Host Desktop
+  (`launcher/src/services/platform_caps.rs:15-37`,
+  `reports/launcher/phase75-report.md:62-66`).
 - Headless-Smoke-/Snapshot-Tests können in Umgebungen ohne Vulkan-Adapter mit
   `no GPU adapter` fehlschlagen (`reports/launcher/phase53-report.md:88-92`,
   `reports/launcher/phase55-report.md:95-100`).
