@@ -432,6 +432,30 @@ fn to_json(doc: &StateDoc) -> Json {
     ])
 }
 
+pub fn write_language(path: &Path, language: &str) -> Result<(), String> {
+    if !matches!(language, "en" | "de") {
+        return Err(format!(
+            "state: unsupported language {language:?}; supported languages: de, en"
+        ));
+    }
+    let mut doc = read_state(path)?
+        .ok_or_else(|| format!("state: missing state file {}", path.display()))?;
+    doc.language = Some(language.to_owned());
+    validate(&doc)?;
+    let text = std::fs::read_to_string(path)
+        .map_err(|err| format!("state: cannot read {}: {err}", path.display()))?;
+    let root = json::parse(&text).map_err(|e| format!("state: {e}"))?;
+    let mut fields = match root {
+        Json::Obj(fields) => fields,
+        _ => return Err("state: expected JSON object".to_owned()),
+    };
+    match fields.iter_mut().find(|(key, _)| key == "language") {
+        Some((_, value)) => *value = Json::Str(language.to_owned()),
+        None => fields.push(("language".to_owned(), Json::Str(language.to_owned()))),
+    }
+    write_json_atomic(path, &Json::Obj(fields))
+}
+
 /// Writes to a sibling `.tmp` file, syncs, and renames over the target.
 pub fn write_state_atomic(path: &Path, doc: &StateDoc) -> Result<(), String> {
     validate(doc)?;
