@@ -288,7 +288,7 @@ pub fn screen_for(
         Page::Upscaler => upscaler(stage, compact, state),
         Page::Extras => extras(stage, compact, state),
         Page::Setup => setup(stage, compact, state),
-        Page::Update => update(stage, compact),
+        Page::Update => update(stage, compact, state),
         _ => page_screen(page, stage, compact),
     }
 }
@@ -495,6 +495,16 @@ fn badge(stage: Stage) -> El {
 }
 
 fn action_button(label: &str, key: &str, disabled: bool, compact: bool) -> El {
+    action_button_with(label, key, disabled, compact, primary_action)
+}
+
+fn action_button_with(
+    label: &str,
+    key: &str,
+    disabled: bool,
+    compact: bool,
+    handler: fn(&mut State),
+) -> El {
     let s = theme::button_style();
     let text_el = text(label.to_owned())
         .font(theme::body_style(if compact { 14.0 } else { 15.0 }, 600.0))
@@ -510,7 +520,7 @@ fn action_button(label: &str, key: &str, disabled: bool, compact: bool) -> El {
     )
     .child(text_el);
     if !disabled {
-        button = button.on_press(primary_action);
+        button = button.on_press(handler);
     }
     if disabled {
         button = button
@@ -2381,7 +2391,43 @@ fn extras(stage: Stage, compact: bool, state: &State) -> El {
     screen.child(actions)
 }
 
-fn update(stage: Stage, compact: bool) -> El {
+fn update_feedback(compact: bool, state: &State) -> El {
+    let p = theme::palette();
+    let (status, color) = if let Some(err) = &state.update.error {
+        (format!("Update-Prüfung fehlgeschlagen: {err}"), p.rum)
+    } else if let Some(message) = &state.update.message {
+        (message.clone(), p.tropic_light)
+    } else {
+        (UPDATE.message(state.stage).to_owned(), p.parchment)
+    };
+    let notes = state
+        .update
+        .notes_url
+        .clone()
+        .unwrap_or_else(|| "Keine Release-Notes-URL vorhanden.".to_owned());
+    theme::apply_card(
+        col()
+            .key("update-result-card")
+            .w_full()
+            .gap(theme::SPACE_2)
+            .child(
+                text(status)
+                    .key("update-status-line")
+                    .font(theme::body_style(if compact { 12.0 } else { 13.0 }, 500.0))
+                    .color(color)
+                    .wrap(),
+            )
+            .child(
+                text(notes)
+                    .key("update-notes-link")
+                    .font(theme::body_style(if compact { 11.0 } else { 12.0 }, 400.0))
+                    .color(p.parchment_dim)
+                    .wrap(),
+            ),
+    )
+}
+
+fn update(stage: Stage, compact: bool, state: &State) -> El {
     let p = theme::palette();
     let spec = &UPDATE;
     let message = spec.message(stage);
@@ -2401,11 +2447,12 @@ fn update(stage: Stage, compact: bool) -> El {
         .key("actions")
         .gap(theme::SPACE_3)
         .flex_wrap()
-        .child(action_button(
+        .child(action_button_with(
             primary_label,
             "action-button",
             primary_disabled,
             compact,
+            crate::app::update_check_action,
         ))
         .child(action_button(
             rollback_label,
@@ -2426,6 +2473,7 @@ fn update(stage: Stage, compact: bool) -> El {
                     .color(p.parchment)
                     .wrap(),
             )
+            .child(update_feedback(compact, state))
             .child(rollback_window(stage, compact))
             .child(actions);
     }
@@ -2458,6 +2506,7 @@ fn update(stage: Stage, compact: bool) -> El {
         .gap(theme::SPACE_3)
         .child(head)
         .child(state_card)
+        .child(update_feedback(compact, state))
         .child(rollback_window(stage, compact))
         .child(actions)
 }

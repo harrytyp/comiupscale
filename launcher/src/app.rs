@@ -1485,6 +1485,154 @@ pub fn byod_check_action(s: &mut State) {
     }
 }
 
+/// Live state for the Update screen: installed versions, last check result,
+/// release tag, release-notes URL and a readable error line.
+#[derive(Clone, Debug, PartialEq)]
+pub struct UpdateUi {
+    pub result: Option<crate::services::updater::UpdateState>,
+    pub installed_launcher: String,
+    pub installed_engine: Option<String>,
+    pub available_launcher: Option<String>,
+    pub available_engine: Option<String>,
+    pub tag: Option<String>,
+    pub notes_url: Option<String>,
+    pub official_build: bool,
+    pub message: Option<String>,
+    pub error: Option<String>,
+}
+
+impl UpdateUi {
+    fn production() -> Self {
+        let install_dir = std::env::current_exe()
+            .ok()
+            .and_then(|exe| exe.parent().map(|p| p.to_path_buf()))
+            .unwrap_or_else(|| std::path::PathBuf::from("."));
+        let state_path = install_dir.join("comi-hd-state.json");
+        let doc = crate::services::state::read_state(&state_path)
+            .ok()
+            .flatten();
+        let installed_engine = doc
+            .as_ref()
+            .map(|state| state.engine_version.clone())
+            .filter(|version| !version.trim().is_empty());
+        let official_build = doc.as_ref().map(|state| state.official_build).unwrap_or(true);
+        Self {
+            result: None,
+            installed_launcher: env!("CARGO_PKG_VERSION").to_owned(),
+            installed_engine,
+            available_launcher: None,
+            available_engine: None,
+            tag: None,
+            notes_url: None,
+            official_build,
+            message: None,
+            error: None,
+        }
+    }
+
+    fn demo() -> Self {
+        Self {
+            result: None,
+            installed_launcher: "0.1.0".to_owned(),
+            installed_engine: Some("v0.0.75".to_owned()),
+            available_launcher: None,
+            available_engine: None,
+            tag: None,
+            notes_url: None,
+            official_build: true,
+            message: None,
+            error: None,
+        }
+    }
+}
+
+fn update_check_options(ui: &UpdateUi) -> crate::services::updater::CheckOptions {
+    let mut options = crate::services::updater::CheckOptions::new(
+        crate::services::updater::Platform::host(),
+        crate::services::updater::Channel::Stable,
+        ui.installed_launcher.clone(),
+    );
+    if let Some(engine) = ui
+        .installed_engine
+        .clone()
+        .filter(|version| !version.trim().is_empty())
+    {
+        options.installed_engine = Some(engine);
+    }
+    options.official_build = ui.official_build;
+    options
+}
+
+fn update_check_status_line(check: &crate::services::updater::UpdateCheck) -> String {
+    use crate::services::updater::UpdateState;
+    match check.state {
+        UpdateState::UpdateAvailable => format!(
+            "Update verfügbar: Launcher {} und Engine {} (Tag {}).",
+            check.launcher.available, check.engine.available, check.tag
+        ),
+        UpdateState::UpToDate => format!(
+            "Alles aktuell: Launcher {} und Engine {} (Tag {}).",
+            check.launcher.available, check.engine.available, check.tag
+        ),
+        UpdateState::DevBuild => format!(
+            "Entwicklungs-Build: Launcher {} und Engine {} (Tag {}), kein Self-Update.",
+            check.launcher.available, check.engine.available, check.tag
+        ),
+    }
+}
+
+/// Screen action for `action-button` on the Update page: runs the update check
+/// service against the public release repository. Failures are stored in
+/// `UpdateUi::error` instead of panicking.
+pub fn update_check_action(s: &mut State) {
+    let mut transport = crate::services::updater::UreqTransport::default();
+    update_check_with_transport(s, &mut transport);
+}
+
+/// Testable update check handler with an injected HTTP transport.
+pub fn update_check_with_transport(
+    s: &mut State,
+    transport: &mut dyn crate::services::updater::Transport,
+) {
+    use crate::services::updater::{self, UpdateState};
+    s.stage = Stage::Running;
+    s.update.result = None;
+    s.update.available_launcher = None;
+    s.update.available_engine = None;
+    s.update.tag = None;
+    s.update.notes_url = None;
+    s.update.message = None;
+    s.update.error = None;
+    let options = update_check_options(&s.update);
+    match updater::check_update_with(transport, &options) {
+        Ok(check) => {
+            let notes_url = format!(
+                "{}/{}/releases/tag/{}",
+                updater::DEFAULT_GITHUB_BASE,
+                updater::DEFAULT_REPO,
+                check.tag
+            );
+            s.update.result = Some(check.state);
+            s.update.available_launcher = Some(check.launcher.available.clone());
+            s.update.available_engine = Some(check.engine.available.clone());
+            s.update.tag = Some(check.tag.clone());
+            s.update.notes_url = Some(notes_url);
+            s.update.message = Some(update_check_status_line(&check));
+            s.stage = match check.state {
+                UpdateState::UpdateAvailable | UpdateState::UpToDate | UpdateState::DevBuild => {
+                    Stage::Success
+                }
+            };
+        }
+        Err(err) => {
+            let message = err.to_string();
+            s.update.error = Some(message.clone());
+            s.update.message = Some(format!("Update-Prüfung fehlgeschlagen: {message}"));
+            s.stage = Stage::Error;
+        }
+    }
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct State {
     pub page: Page,
@@ -1494,6 +1642,7 @@ pub struct State {
     pub last_w: f32,
     pub last_h: f32,
     pub update_notice: Option<String>,
+    pub update: UpdateUi,
     pub engine: EngineUi,
     pub upscaler: UpscalerUi,
     pub extras: ExtrasUi,
@@ -1511,6 +1660,7 @@ impl Default for State {
             last_w: 0.0,
             last_h: 0.0,
             update_notice: load_update_notice(),
+            update: UpdateUi::production(),
             engine: EngineUi::production(),
             upscaler: UpscalerUi::production(),
             extras: ExtrasUi::production(),
@@ -1531,6 +1681,7 @@ impl State {
             last_w: 0.0,
             last_h: 0.0,
             update_notice: None,
+            update: UpdateUi::demo(),
             engine: EngineUi::demo(),
             upscaler: UpscalerUi::demo(stage),
             extras: ExtrasUi::demo(),
