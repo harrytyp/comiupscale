@@ -3,6 +3,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
+use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 
@@ -100,6 +101,51 @@ fn dir_has_entries(path: &Path) -> bool {
         && fs::read_dir(path)
             .map(|mut entries| entries.next().is_some())
             .unwrap_or(false)
+}
+
+fn write_probe(dir: &Path) -> Result<(), String> {
+    if dir.exists() && !dir.is_dir() {
+        return Err(format!("{} ist keine Ordner", dir.display()));
+    }
+    fs::create_dir_all(dir).map_err(|e| format!("cannot create {}: {e}", dir.display()))?;
+    let probe = dir.join(format!(".comi-hd-write-test-{}", std::process::id()));
+    let write_result = (|| -> std::io::Result<()> {
+        let mut file = fs::File::create(&probe)?;
+        file.write_all(b"comi-hd write test\n")?;
+        file.sync_all()?;
+        Ok(())
+    })();
+    let remove_result = fs::remove_file(&probe);
+    if let Err(error) = write_result {
+        let _ = fs::remove_file(&probe);
+        return Err(format!(
+            "Schreibtest in {} fehlgeschlagen ({error})",
+            dir.display()
+        ));
+    }
+    if let Err(error) = remove_result {
+        let _ = fs::remove_file(&probe);
+        return Err(format!(
+            "Probedatei {} kann nicht entfernt werden: {error}",
+            probe.display()
+        ));
+    }
+    Ok(())
+}
+
+pub fn preflight_write_check(req: &InstallRequest) -> Result<(), String> {
+    if req.target_dir.exists() && !req.target_dir.is_dir() {
+        return Err(format!(
+            "Ziel {} ist kein Verzeichnis",
+            req.target_dir.display()
+        ));
+    }
+    let target_parent = parent_dir(&req.target_dir);
+    write_probe(&target_parent).map_err(|e| format!("Zielordner: {e}"))?;
+    write_probe(&req.cache_dir).map_err(|e| format!("Cache-Ordner: {e}"))?;
+    let state_parent = parent_dir(&req.state_path);
+    write_probe(&state_parent).map_err(|e| format!("State-Ordner: {e}"))?;
+    Ok(())
 }
 
 fn file_name_from_url(url: &str) -> String {
@@ -486,6 +532,7 @@ pub fn install_express_with(
 ) -> Result<InstallReport, String> {
     progress(Phase::ValidateGame, 0, 0);
     let _game = game::validate_game_dir(&req.game_dir)?;
+    preflight_write_check(req)?;
 
     let lock_path = req.state_path.with_extension("lock");
     let _lock = Lock::acquire(&lock_path)?;
