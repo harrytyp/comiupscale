@@ -105,3 +105,18 @@ gezaehlt.
    `launcher/src/services/build.rs`, `launcher/src/services/pipeline.rs`).
 3. Fremde uncommittete Aenderungen (`scripts/setup_build_env.sh`,
    `opencode.json`, `run/`) bleiben unberuehrt.
+
+## Builder-Pruefung (2026-12-17)
+
+- Diff `00140292..423d6259`: genau 3 Dateien, +147/-0
+  (`docs/ASSET_PIPELINE.md`, `docs/BUILD_MATRIX.md`,
+  `reports/launcher/doku82-assets-report.md`); keine ausfuehrbare Zeile in
+  Code oder Konfiguration.
+- `./launcher/cargo.sh test` (mit SwiftShader per `VK_ICD_FILENAMES` und
+  `LD_LIBRARY_PATH`, fehlende Sparse-Pfade `LICENSES`, `scripts`, `tests`,
+  `tools` lokal materialisiert): Exit 0, **260 bestanden, 0 fehlgeschlagen**
+  (85 Lib, 96 Bin, 5 `catalog_freshness`, 4 `engine_rollback`, 3
+  `engine_versions`, 5 `music`, 6 `pipeline_components`, 6 `self_build`,
+  4 `smoke`, 1 `snapshots`, 11 `update_apply`, 8 `update_check`, 6
+  `update_rollback`, 8 `upscaler`, 4 `version_catalog`, 1 `versions_sicht`,
+  7 `videos`).
