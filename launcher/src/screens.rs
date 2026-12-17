@@ -2560,6 +2560,61 @@ fn extras_music_card(compact: bool, state: &State) -> El {
     theme::apply_card(card)
 }
 
+fn help_info_card(compact: bool) -> El {
+    let p = theme::palette();
+    let body_size = if compact { 12.0 } else { 13.0 };
+    let section = |key: &str, title: &str, body: &str| {
+        col()
+            .key(key)
+            .w_full()
+            .gap(theme::SPACE_1)
+            .child(
+                text(title.to_owned())
+                    .key(format!("{key}-title"))
+                    .font(theme::body_style(body_size, 600.0))
+                    .color(p.parchment),
+            )
+            .child(
+                text(body.to_owned())
+                    .key(format!("{key}-body"))
+                    .font(theme::body_style(body_size, 400.0))
+                    .color(p.parchment_dim)
+                    .wrap(),
+            )
+    };
+    let card = col()
+        .key("help-info")
+        .w_full()
+        .gap(theme::SPACE_3)
+        .child(
+            text("Hilfe und Info")
+                .key("help-info-title")
+                .font(theme::body_style(13.0, 600.0))
+                .color(p.brass),
+        )
+        .child(section(
+            "help-modes",
+            "Express, Full und BYOD",
+            "Express installiert Engine und HD-Paket in einem Zug.\nFull-Lauf erzeugt eigene HD-Assets aus den Originaldaten.\nBYOD nutzt einen eigenen, vorhandenen HD-Ordner.",
+        ))
+        .child(section(
+            "help-paths",
+            "Speicherorte",
+            "Saves: ScummVM-Speicherordner (Linux ~/.local/share/scummvm/saves; sonst savepath in scummvm.ini).\nLogs: Launcher-, Pipeline-, hd_state- und Engine-Log im Launcher-Logordner, lesbar auf der Logs-Seite.",
+        ))
+        .child(section(
+            "help-legal",
+            "Rechtliches",
+            "Launcher- und Engine-Code stehen unter GPL v3.\nCOMI-Spieldaten und HD-Assets sind nicht lizenziert und werden nicht mitgeliefert.",
+        ))
+        .child(section(
+            "help-contact",
+            "Kontakt und Fehler",
+            "Fehlerberichte und Issues: https://github.com/harrytyp/comiupscale/issues (auf der Logs-Seite vorausgefüllt öffnen).",
+        ));
+    theme::apply_card(card)
+}
+
 fn extras_action_button(
     label: &str,
     key: &str,
@@ -2647,7 +2702,8 @@ fn extras(stage: Stage, compact: bool, state: &State) -> El {
                     .wrap(),
             )
             .child(extras_window(compact, state))
-            .child(extras_music_card(compact, state));
+            .child(extras_music_card(compact, state))
+            .child(help_info_card(compact));
         if let Some(extra) = feedback {
             screen = screen.child(extra);
         }
@@ -2706,7 +2762,8 @@ fn extras(stage: Stage, compact: bool, state: &State) -> El {
         .child(head)
         .child(state_card)
         .child(extras_window(compact, state))
-        .child(extras_music_card(compact, state));
+        .child(extras_music_card(compact, state))
+        .child(help_info_card(compact));
     if let Some(extra) = feedback {
         screen = screen.child(extra);
     }
