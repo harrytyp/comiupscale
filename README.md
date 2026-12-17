@@ -64,7 +64,112 @@ Copy these files into a `game/` folder:
 
 ### 2. Install the HD Textures
 
-The user path is the Launcher in [`launcher/`](launcher/).
+The user path is the one-click Launcher in [`launcher/`](launcher/); see
+[`docs/LAUNCHER.md`](docs/LAUNCHER.md) for screens, services, state and limits. It is the
+single visible desktop surface for installation, HD packages, Full upscaling, updates,
+repair and the bug report, and it is designed as one download: the Launcher package
+contains only the Launcher, while engine, HD packages, pipeline, tools, models and ffmpeg
+are loaded on demand as separate components (`docs/LAUNCHER_PLAN.md:7`,
+`docs/LAUNCHER_PLAN.md:17-19`). Build the
+Launcher from source with `./launcher/cargo.sh`; release artefacts are assembled by
+`scripts/release_manifest.py` for `linux-x64`, `windows-x64` and `macos-arm64`
+(`scripts/release_manifest.py:30`), and a real tag run on a GitHub runner is not measured
+yet (`reports/launcher/phase54-report.md:121-124`).
+
+What the Launcher covers on this stand (services are tested with fixtures; see
+`reports/launcher/`):
+
+- **Installation and portable state:** the express service validates game folder and
+  lock, loads engine and HD packages, applies patches, checks the pack and writes
+  `comi-hd-state.json` plus `scummvm.ini` atomically
+  (`launcher/src/services/install.rs:425-445`, `launcher/src/services/install.rs:649-653`,
+  `reports/launcher/phase32-bericht.md:14-32`).
+  The default install is portable in the chosen folder with the state file next to engine
+  and HD; window size (`window.txt`) and the component cache stay under the OS user
+  config/cache directories (`launcher/src/services/components.rs:305-320`,
+  `launcher/src/app.rs:1153-1181`).
+- **HD versions and recipes:** `hd_versions.json` lists the `hd_assets_v*` releases with
+  components, size, notes link, `complete` and recipe; `scripts/generate_release_catalog.py`
+  builds it from GitHub releases and `scripts/patches_manifest.txt` and marks versions
+  with missing assets or recipes as `complete: false`
+  (`reports/launcher/phase54-report.md:12-26`, `reports/launcher/phase54-report.md:38-45`).
+- **Engine builds:** the Engine tab reads a real `engine_versions.json` from cache,
+  install or working folder and switches builds via `switch_engine`, recording
+  `engine_version` and `engine_file_hashes`; files already in the installation or cache
+  are reused (`launcher/src/services/engine_versions.rs:584`,
+  `launcher/src/services/engine_versions.rs:768-786`,
+  `launcher/src/services/engine_versions.rs:920-952`,
+  `reports/launcher/phase55-report.md:19-24`, `reports/launcher/phase55-report.md:25-48`).
+- **Updates and rollback:** update check, self-update helper (staging `.comi-update`,
+  SHA-256 checks, backup and rollback on error, result `.comi-update-result.json` read at
+  the next start) and rollback to earlier stable launcher/engine combinations; saves,
+  `hd/audio`, `hd/videos`, `scummvm.ini` and state stay protected
+  (`launcher/src/services/updater.rs:1005`, `launcher/src/services/updater.rs:1346`,
+  `launcher/src/services/updater.rs:1421`, `launcher/src/services/updater.rs:1533`,
+  `launcher/src/services/updater.rs:2330`, `reports/launcher/phase52-report.md:15-21`,
+  `reports/launcher/phase52-report.md:48-61`, `reports/launcher/phase53-report.md:32-43`,
+  `reports/launcher/phase53-report.md:67-73`).
+- **ScummVM HD tab:** for COMI game domains, the game options gain an "HD" tab with
+  `hd_enabled`, `hq_music`, `hd_path` (edit, browse, clear), a status line and the local
+  "Check HD Pack" button; it checks the local folder only and does not download or run
+  the pipeline (`reports/launcher/phase4-hd-tab.md:18-26`,
+  `reports/launcher/phase4-hd-settings.md:6`, `docs/LAUNCHER_PLAN.md:105`,
+  `docs/LAUNCHER_PLAN.md:153`).
+- **Extras:** 4K cutscenes from archive.org into `hd/videos` with selection, resume,
+  MD5 check where provided and state (`launcher/src/services/videos.rs:315`,
+  `reports/launcher/phase71-report.md:27-35`); CD music import picks an OST folder,
+  counts coverage of the 125 cues, loads ffmpeg on demand and calls
+  `tools/music_map/convert_ost.py` (`launcher/src/services/music.rs:104`,
+  `launcher/src/services/music.rs:163`, `reports/launcher/phase72-report.md:36-41`,
+  `reports/launcher/phase72-report.md:86-96`).
+- **Full upscaler:** the Upscaler tab runs the existing Python pipeline through
+  `setup_wizard/bridge.py` as an argument list, checks GPU/Vulkan, RAM, disk and
+  component status before starting, holds the machine lock, supports resume and aborts
+  only its own process tree (`launcher/src/services/pipeline.rs:692`,
+  `launcher/src/services/pipeline.rs:950`, `reports/launcher/phase63-report.md:7-16`).
+
+What the Launcher does not cover on this stand:
+
+- **No Android build.** The capability matrix prepares Android only
+  (`launcher/src/services/platform_caps.rs:9-64`): on Android the four desktop-only
+  capabilities `full_upscaler`, `self_build`, `local_videos` and `music_conversion` are
+  all `false`; the Upscaler and Extras pages are hidden
+  (`launcher/src/app.rs:39-53`, `launcher/src/screens.rs:273-301`). Core services
+  (installation, packs, catalog, engine, update, state) stay unrestricted
+  (`reports/launcher/phase75-report.md:12-18`, `reports/launcher/phase75-report.md:41-42`).
+- **Self-build is service core only.** `launcher/src/services/build.rs` checks a local
+  repo folder and toolchain, builds with `build/build-all.sh native` and adopts the
+  result as `official_build=false`; there is no own screen yet, and remote tarball,
+  Windows/MSYS2/WSL and on-demand toolchain install are not part of this stand
+  (`reports/launcher/phase74-report.md:148-162`,
+  `reports/launcher/phase75-report.md:29-30`).
+- **Some screens are not wired yet.** Engine, Upscaler and Extras (videos and music card)
+  are wired to real services; Setup, Packs, Settings, Logs, Versions and Update still
+  show demo views and do not trigger real runs (`docs/LAUNCHER.md`,
+  `reports/launcher/phase32-bericht.md:97-100`,
+  `reports/launcher/phase51-report.md:82-86`,
+  `reports/launcher/phase52-report.md:100-102`,
+  `reports/launcher/phase53-report.md:93-95`).
+- **Music import needs a complete ffmpeg spec.** The repo entry `ffmpeg` in
+  `setup_wizard/pipeline_components.json` is `unvollstaendig`; a real import therefore
+  stops with a clear error and loads nothing until that spec is completed
+  (`reports/launcher/phase72-report.md:108-116`).
+- **Engine catalog file is not generated.** If no `engine_versions.json` is present, the
+  Engine tab reports `engine catalog: no engine_versions.json found`
+  (`reports/launcher/phase55-report.md:104-108`); interactive GUI clicks and a real
+  archive.org request are not measured (`reports/launcher/phase55-report.md:109-112`,
+  `reports/launcher/phase71-report.md:127-133`).
+- **Full-run components are still incomplete.** Required entries whose manifest spec is
+  `unvollstaendig` are refused rather than silently installed
+  (`reports/launcher/phase61-report.md:86-92`).
+- **No signing or notarization.** Windows code signing and macOS notarization are not
+  set up; systems show SmartScreen/Gatekeeper warnings unless keys or identities are
+  provided (`docs/LAUNCHER_PLAN.md:147`).
+
+The Launcher is GPL v3; Rune is MIT, fonts are OFL, tool/model licenses belong in the
+manifest, and no game art ships in the Launcher without user data
+(`docs/LAUNCHER_PLAN.md:146`). Game data and art remain unlicensed and belong to
+LucasArts / Disney (`LICENSING.md`).
 
 The following scripts remain developer wrappers (not the user path):
 
@@ -132,9 +237,11 @@ bash scripts/install.sh --aktualisieren --ziel ~/COMI-HD
 ```
 
 That fetches just the texture archive (`backgrounds`, `objects`, `objects_layers`, `fonts`) even
-when files are already present, and leaves everything else alone. The GUI has the same two buttons,
-"Texturen holen" and "Texturen aktualisieren", plus a line showing the installed and the available
-texture version.
+when files are already present, and leaves everything else alone. The deprecated developer GUI
+`setup_wizard/gui.py` has the same two buttons, "Texturen holen" and "Texturen aktualisieren",
+plus a line showing the installed and the available texture version
+(`reports/launcher/phase83-report.md:12-13`, `scripts/install.sh:40-43`); both buttons call
+`scripts/install.sh`.
 
 `--holen` reads `scripts/assets_manifest.txt`, checks the size of every archive and unpacks it.
 A package is only fetched when one of its parts is missing; costumes come from three archives and
@@ -426,8 +533,9 @@ comiupscale/
 | [`docs/HD_MANIFEST_SPEC.md`](docs/HD_MANIFEST_SPEC.md) | HD manifest format for custom asset mapping |
 | [`docs/TEXTURE_MASK_PIPELINE.md`](docs/TEXTURE_MASK_PIPELINE.md) | Texture pipeline and the object mask: where the mask lives, the rule that separates mask from artwork, the fix step and its verification |
 | [`docs/RELEASE-PROCESS.md`](docs/RELEASE-PROCESS.md) | How texture updates ship: change packages, checksums, verification, and why full packs are not rebuilt for a few files |
-| [`launcher/`](launcher/) | User path: Launcher |
-| [`setup.sh`](setup.sh) | Developer wrapper: quick setup script (downloads binary + assets); not the user path |
+| [`docs/LAUNCHER.md`](docs/LAUNCHER.md) | Launcher documentation: screens, services, on-demand components, state and paths, updates and rollback, limits, and the platform capability matrix |
+| [`launcher/`](launcher/) | User path: Launcher (source and binary); see [`docs/LAUNCHER.md`](docs/LAUNCHER.md) |
+| [`setup.sh`](setup.sh) | Developer wrapper: quick setup script (downloads binary + assets); deprecated, not the user path |
 
 ---
 
