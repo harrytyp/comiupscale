@@ -74,6 +74,7 @@ pub struct LauncherRelease {
     pub version: String,
     pub assets: BTreeMap<String, Asset>,
     pub helper_assets: BTreeMap<String, Asset>,
+    pub pipeline_assets: BTreeMap<String, Asset>,
     pub official_build: bool,
 }
 
@@ -154,6 +155,39 @@ fn parse_helper_assets(launcher: &Json, root: &Json) -> Result<BTreeMap<String, 
         None => value,
     };
     parse_assets(assets_value, "release.json update helper")
+}
+
+/// Optional platform map for the full-upscaler pipeline package. Accepted shapes:
+/// `launcher.pipeline_assets` / `launcher.pipeline` or top-level `pipeline_assets` /
+/// `pipeline`, directly as `{platform: asset}` or wrapped as `{"assets": {platform: asset}}`.
+fn parse_pipeline_assets(launcher: &Json, root: &Json) -> Result<BTreeMap<String, Asset>, String> {
+    let value = launcher
+        .get("pipeline_assets")
+        .or_else(|| launcher.get("pipeline"))
+        .or_else(|| root.get("pipeline_assets"))
+        .or_else(|| root.get("pipeline"));
+    let Some(value) = value else {
+        return Ok(BTreeMap::new());
+    };
+    if matches!(value, Json::Null) {
+        return Ok(BTreeMap::new());
+    }
+    value
+        .fields()
+        .map_err(|e| format!("release.json pipeline: {e}"))?;
+    let assets_value = match value.get("assets") {
+        Some(inner) => {
+            if value.str_field("version").is_some()
+                || value.str_field("url").is_none() && value.get("sha256").is_none()
+            {
+                inner
+            } else {
+                value
+            }
+        }
+        None => value,
+    };
+    parse_assets(assets_value, "release.json pipeline")
 }
 
 fn parse_schema(root: &Json, file: &str) -> Result<(), String> {
@@ -247,10 +281,12 @@ pub fn parse_release(text: &str) -> Result<ReleaseManifest, String> {
         "release.json launcher",
     )?;
     let helper_assets = parse_helper_assets(launcher, &root)?;
+    let pipeline_assets = parse_pipeline_assets(launcher, &root)?;
     let launcher = LauncherRelease {
         version: field_str(launcher, "version", "release.json launcher")?.to_owned(),
         assets,
         helper_assets,
+        pipeline_assets,
         official_build: parse_entry_build(launcher, "release.json launcher", &build)?,
     };
     if launcher.version.trim().is_empty() {
@@ -259,6 +295,9 @@ pub fn parse_release(text: &str) -> Result<ReleaseManifest, String> {
     check_platform_assets("release.json launcher", &launcher.assets)?;
     if !launcher.helper_assets.is_empty() {
         check_platform_assets("release.json update helper", &launcher.helper_assets)?;
+    }
+    if !launcher.pipeline_assets.is_empty() {
+        check_platform_assets("release.json pipeline", &launcher.pipeline_assets)?;
     }
 
     let engines_json = root
@@ -441,6 +480,79 @@ mod tests {
 
         let wrong_schema = r#"{"schema": 2, "launcher": {"version": "x", "assets": {}}, "engines": []}"#;
         assert!(parse_release(wrong_schema).unwrap_err().contains("schema"));
+    }
+
+    #[test]
+    fn release_pipeline_assets_are_optional_and_parse() {
+        let without = r#"{
+            "schema": 1,
+            "launcher": {
+                "version": "0.1.0",
+                "assets": {"linux-x64": {"url": "https://example.invalid/launcher", "size": 10, "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"}}
+            },
+            "engines": []
+        }"#;
+        let old = parse_release(without).expect("old release without pipeline");
+        assert!(old.launcher.pipeline_assets.is_empty());
+
+        let with_launcher = r#"{
+            "schema": 1,
+            "launcher": {
+                "version": "0.1.0",
+                "assets": {"linux-x64": {"url": "https://example.invalid/launcher", "size": 10, "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"}},
+                "pipeline_assets": {"linux-x64": {"url": "https://example.invalid/pipeline-linux.zip", "size": 30, "sha256": "2222222222222222222222222222222222222222222222222222222222222222"}}
+            },
+            "engines": []
+        }"#;
+        let manifest = parse_release(with_launcher).expect("launcher.pipeline_assets parses");
+        let pipeline = manifest
+            .launcher
+            .pipeline_assets
+            .get("linux-x64")
+            .expect("pipeline asset present");
+        assert_eq!(pipeline.url, "https://example.invalid/pipeline-linux.zip");
+        assert_eq!(pipeline.size, 30);
+        assert_eq!(pipeline.sha256, "2".repeat(64));
+
+        let top_level = r#"{
+            "schema": 1,
+            "launcher": {
+                "version": "0.1.0",
+                "assets": {"linux-x64": {"url": "https://example.invalid/launcher", "size": 10, "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"}}
+            },
+            "pipeline_assets": {"assets": {"macos-arm64": {"url": "https://example.invalid/pipeline-mac.zip", "size": 40, "sha256": "3333333333333333333333333333333333333333333333333333333333333333"}}},
+            "engines": []
+        }"#;
+        let manifest = parse_release(top_level).expect("top-level wrapped pipeline_assets parses");
+        assert_eq!(manifest.launcher.pipeline_assets.len(), 1);
+        assert!(manifest.launcher.pipeline_assets.contains_key("macos-arm64"));
+    }
+
+    #[test]
+    fn release_pipeline_assets_reject_invalid_sha256_and_size() {
+        let bad_sha = r#"{
+            "schema": 1,
+            "launcher": {
+                "version": "0.1.0",
+                "assets": {"linux-x64": {"url": "https://example.invalid/launcher", "size": 10, "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"}},
+                "pipeline_assets": {"linux-x64": {"url": "https://example.invalid/pipeline.zip", "size": 30, "sha256": "ABC"}}
+            },
+            "engines": []
+        }"#;
+        let err = parse_release(bad_sha).unwrap_err();
+        assert!(err.contains("sha256"), "{err}");
+
+        let zero_size = r#"{
+            "schema": 1,
+            "launcher": {
+                "version": "0.1.0",
+                "assets": {"linux-x64": {"url": "https://example.invalid/launcher", "size": 10, "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"}},
+                "pipeline_assets": {"linux-x64": {"url": "https://example.invalid/pipeline.zip", "size": 0, "sha256": "4444444444444444444444444444444444444444444444444444444444444444"}}
+            },
+            "engines": []
+        }"#;
+        let err = parse_release(zero_size).unwrap_err();
+        assert!(err.contains("size"), "{err}");
     }
 
     #[test]

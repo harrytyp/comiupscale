@@ -1,0 +1,5 @@
+# HD-Asset-Manifest Fixture fuer tests/test_release_catalog.py
+#
+# Format je Zeile (Pipe-getrennt):
+#   Version | Dateiname | URL | Groesse in Bytes | enthaelt-Bausteine
+hd_assets_v1.0.8|hd_patch_v1.0.8.zip|https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.8/hd_patch_v1.0.8.zip|9244|backgrounds,objects

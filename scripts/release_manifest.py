@@ -5,8 +5,9 @@ Expected artifacts (found recursively below --artifacts):
   launcher-<platform>[.exe]
   update_helper-<platform>[.exe]
   comi-hd-engine-<platform>.zip
+  comi-hd-pipeline-<platform>.zip
 
-Every configured platform needs all three files. If any platform artifact is
+Every configured platform needs all four files. If any platform artifact is
 missing, the script refuses to emit a full release manifest: it writes
 `INCOMPLETE.txt` into --out, does not write release.json/SHA256SUMS.txt and
 exits non-zero. That prevents a broken platform job from producing a
@@ -40,6 +41,7 @@ def expected_files(platform: str) -> dict[str, str]:
         "launcher": f"launcher-{platform}{suffix}",
         "helper": f"update_helper-{platform}{suffix}",
         "engine": f"comi-hd-engine-{platform}.zip",
+        "pipeline": f"comi-hd-pipeline-{platform}.zip",
     }
 
 
@@ -120,23 +122,24 @@ def main(argv: list[str] | None = None) -> int:
     launcher_assets = {}
     helper_assets = {}
     engine_assets = {}
+    pipeline_assets = {}
     checksum_lines = []
     for platform in platforms:
         names = expected_files(platform)
         launcher_path = found[names["launcher"]]
         helper_path = found[names["helper"]]
         engine_path = found[names["engine"]]
+        pipeline_path = found[names["pipeline"]]
         launcher_assets[platform] = make_asset(launcher_path, args.repo, args.tag)
         helper_assets[platform] = make_asset(helper_path, args.repo, args.tag)
         engine_assets[platform] = make_asset(engine_path, args.repo, args.tag)
-        for artifact in (launcher_path, helper_path, engine_path):
-            asset = (
-                launcher_assets[platform]
-                if artifact == launcher_path
-                else helper_assets[platform]
-                if artifact == helper_path
-                else engine_assets[platform]
-            )
+        pipeline_assets[platform] = make_asset(pipeline_path, args.repo, args.tag)
+        for artifact, asset in (
+            (launcher_path, launcher_assets[platform]),
+            (helper_path, helper_assets[platform]),
+            (engine_path, engine_assets[platform]),
+            (pipeline_path, pipeline_assets[platform]),
+        ):
             checksum_lines.append(f"{asset['sha256']}  {artifact.name}")
 
     manifest = {
@@ -151,6 +154,7 @@ def main(argv: list[str] | None = None) -> int:
             "version": args.launcher_version,
             "assets": launcher_assets,
             "helper_assets": helper_assets,
+            "pipeline_assets": pipeline_assets,
         },
         "engines": [
             {
