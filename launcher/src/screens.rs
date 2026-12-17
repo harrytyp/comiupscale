@@ -768,13 +768,157 @@ fn details(spec: &ScreenSpec) -> El {
         .children(rows)
 }
 
+pub const STEAM_SHOP_URL: &str =
+    "https://store.steampowered.com/app/730820/The_Curse_of_Monkey_Island";
+pub const GOG_SHOP_URL: &str =
+    "https://www.gog.com/en/game/the_curse_of_monkey_island";
+
 fn setup(stage: Stage, compact: bool, state: &State) -> El {
-    let extra = if state.byod.is_active() {
-        Some(byod_card(compact, state))
+    let mut cards = Vec::new();
+    if state.setup.is_active() {
+        cards.push(setup_card(compact, state));
+    }
+    if state.byod.is_active() {
+        cards.push(byod_card(compact, state));
+    }
+    if cards.is_empty() {
+        return page_screen_with(Page::Setup, stage, compact, None);
+    }
+    let extra = if cards.len() == 1 {
+        cards.remove(0)
     } else {
-        None
+        col().key("setup-extras").w_full().gap(theme::SPACE_3).children(cards)
     };
-    page_screen_with(Page::Setup, stage, compact, extra)
+    page_screen_with(Page::Setup, stage, compact, Some(extra))
+}
+
+fn setup_card(compact: bool, state: &State) -> El {
+    let p = theme::palette();
+    let ui = &state.setup;
+    let disabled = matches!(state.stage, Stage::Running | Stage::Disabled);
+    let status = match &ui.report {
+        Some(report) => format!(
+            "Spielordner gültig: {} ({} Pflichtdateien gefunden)",
+            report.path.display(),
+            report.found.len()
+        ),
+        None => "Status: noch nicht geprüft".to_owned(),
+    };
+    let mut card = col()
+        .key("setup-card")
+        .w_full()
+        .gap(theme::SPACE_2)
+        .child(
+            row()
+                .key("setup-summary")
+                .w_full()
+                .gap(theme::SPACE_3)
+                .items_center()
+                .flex_wrap()
+                .child(
+                    text("Spielordner (COMI)")
+                        .key("setup-title")
+                        .font(theme::body_style(13.0, 600.0))
+                        .color(p.parchment),
+                )
+                .child(
+                    text(status)
+                        .key("setup-status")
+                        .font(theme::body_style(11.0, 400.0))
+                        .color(p.parchment_dim)
+                        .wrap(),
+                ),
+        );
+    if compact {
+        card = card
+            .child(
+                text_input(&ui.folder, theme::body_style(12.0, 400.0))
+                    .key("setup-game-field")
+                    .single_line()
+                    .w_full()
+                    .h(34.0)
+                    .on_edit(|s: &mut State| &mut s.setup.folder),
+            )
+            .child(
+                row()
+                    .key("setup-actions")
+                    .w_full()
+                    .gap(theme::SPACE_2)
+                    .child(extras_action_button(
+                        "Spielordner prüfen",
+                        "setup-check-button",
+                        disabled,
+                        compact,
+                        crate::app::setup_check_action,
+                    )),
+            );
+    } else {
+        card = card.child(
+            row()
+                .key("setup-actions")
+                .w_full()
+                .gap(theme::SPACE_2)
+                .items_center()
+                .child(
+                    text_input(&ui.folder, theme::body_style(12.0, 400.0))
+                        .key("setup-game-field")
+                        .single_line()
+                        .grow(1.0)
+                        .h(34.0)
+                        .on_edit(|s: &mut State| &mut s.setup.folder),
+                )
+                .child(extras_action_button(
+                    "Spielordner prüfen",
+                    "setup-check-button",
+                    disabled,
+                    compact,
+                    crate::app::setup_check_action,
+                )),
+        );
+    }
+    if let Some(err) = &ui.error {
+        card = card.child(
+            text(err.clone())
+                .key("setup-error")
+                .font(theme::body_style(11.0, 500.0))
+                .color(p.rum)
+                .wrap(),
+        );
+    }
+    card = card
+        .child(
+            text(
+                "Fehlt das Spiel? The Curse of Monkey Island gibt es bei Steam und GOG. \
+                 Installiere es dort und wähle danach den Spielordner mit COMI.LA0 bis LA2, \
+                 RESOURCE, MUSIC, SOUND und VOXDISK1.BAT aus.",
+            )
+            .key("setup-help")
+            .font(theme::body_style(11.0, 400.0))
+            .color(p.parchment_dim)
+            .wrap(),
+        )
+        .child(
+            row()
+                .key("setup-links")
+                .w_full()
+                .gap(theme::SPACE_2)
+                .flex_wrap()
+                .child(extras_action_button(
+                    "Steam-Shop öffnen",
+                    "setup-steam-link",
+                    disabled,
+                    compact,
+                    crate::app::setup_open_steam_action,
+                ))
+                .child(extras_action_button(
+                    "GOG-Shop öffnen",
+                    "setup-gog-link",
+                    disabled,
+                    compact,
+                    crate::app::setup_open_gog_action,
+                )),
+        );
+    theme::apply_card(card)
 }
 
 fn byod_card(compact: bool, state: &State) -> El {
