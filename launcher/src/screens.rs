@@ -287,6 +287,7 @@ pub fn screen_for(
         Page::Engine => engine(stage, compact, state),
         Page::Upscaler => upscaler(stage, compact, state),
         Page::Extras => extras(stage, compact, state),
+        Page::Setup => setup(stage, compact, state),
         Page::Update => update(stage, compact),
         _ => page_screen(page, stage, compact),
     }
@@ -660,7 +661,117 @@ fn details(spec: &ScreenSpec) -> El {
         .children(rows)
 }
 
+fn setup(stage: Stage, compact: bool, state: &State) -> El {
+    let extra = if state.byod.is_active() {
+        Some(byod_card(compact, state))
+    } else {
+        None
+    };
+    page_screen_with(Page::Setup, stage, compact, extra)
+}
+
+fn byod_card(compact: bool, state: &State) -> El {
+    let p = theme::palette();
+    let ui = &state.byod;
+    let disabled = matches!(state.stage, Stage::Running | Stage::Disabled);
+    let status = match &ui.report {
+        Some(report) => report.summary(),
+        None => "Status: noch nicht geprüft".to_owned(),
+    };
+    let mut card = col()
+        .key("byod-card")
+        .w_full()
+        .gap(theme::SPACE_2)
+        .child(
+            row()
+                .key("byod-summary")
+                .w_full()
+                .gap(theme::SPACE_3)
+                .items_center()
+                .flex_wrap()
+                .child(
+                    text("Eigener HD-Ordner (BYOD)")
+                        .key("byod-title")
+                        .font(theme::body_style(13.0, 600.0))
+                        .color(p.parchment),
+                )
+                .child(
+                    text(status)
+                        .key("byod-status")
+                        .font(theme::body_style(11.0, 400.0))
+                        .color(p.parchment_dim)
+                        .wrap(),
+                ),
+        );
+    if compact {
+        card = card
+            .child(
+                text_input(&ui.folder, theme::body_style(12.0, 400.0))
+                    .key("byod-path-field")
+                    .single_line()
+                    .w_full()
+                    .h(34.0)
+                    .on_edit(|s: &mut State| &mut s.byod.folder),
+            )
+            .child(
+                row()
+                    .key("byod-actions")
+                    .w_full()
+                    .gap(theme::SPACE_2)
+                    .child(extras_action_button(
+                        "HD-Ordner prüfen",
+                        "byod-check-button",
+                        disabled,
+                        compact,
+                        crate::app::byod_check_action,
+                    )),
+            );
+    } else {
+        card = card.child(
+            row()
+                .key("byod-actions")
+                .w_full()
+                .gap(theme::SPACE_2)
+                .items_center()
+                .child(
+                    text_input(&ui.folder, theme::body_style(12.0, 400.0))
+                        .key("byod-path-field")
+                        .single_line()
+                        .grow(1.0)
+                        .h(34.0)
+                        .on_edit(|s: &mut State| &mut s.byod.folder),
+                )
+                .child(extras_action_button(
+                    "HD-Ordner prüfen",
+                    "byod-check-button",
+                    disabled,
+                    compact,
+                    crate::app::byod_check_action,
+                )),
+        );
+    }
+    if let Some(err) = &ui.error {
+        card = card.child(
+            text(err.clone())
+                .key("byod-error")
+                .font(theme::body_style(11.0, 500.0))
+                .color(p.rum)
+                .wrap(),
+        );
+    }
+    theme::apply_card(card)
+}
+
 fn page_screen(page: Page, stage: Stage, compact: bool) -> El {
+    page_screen_with(page, stage, compact, None)
+}
+
+fn page_screen_with(
+    page: Page,
+    stage: Stage,
+    compact: bool,
+    extra: Option<El>,
+) -> El {
     let spec = spec(page);
     let p = theme::palette();
     let message = spec.message(stage);
@@ -728,6 +839,9 @@ fn page_screen(page: Page, stage: Stage, compact: bool) -> El {
         .gap(theme::SPACE_3)
         .child(head)
         .child(state_card);
+    if let Some(extra) = extra {
+        body = body.child(extra);
+    }
     if show_progress {
         body = body.child(progress(stage, &spec.steps));
     }

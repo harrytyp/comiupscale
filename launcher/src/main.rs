@@ -557,4 +557,92 @@ mod tests {
             }
         }
     }
+
+    fn write_test_png(path: &Path, width: u32, height: u32) {
+        if let Some(parent) = path.parent() {
+            fs::create_dir_all(parent).unwrap();
+        }
+        let mut out = Vec::new();
+        out.extend_from_slice(&[0x89, b'P', b'N', b'G', 0x0d, 0x0a, 0x1a, 0x0a]);
+        out.extend_from_slice(&13u32.to_be_bytes());
+        out.extend_from_slice(b"IHDR");
+        out.extend_from_slice(&width.to_be_bytes());
+        out.extend_from_slice(&height.to_be_bytes());
+        out.extend_from_slice(&[8, 6, 0, 0, 0]);
+        out.extend_from_slice(&[0, 0, 0, 0]);
+        fs::write(path, out).unwrap();
+    }
+
+    #[test]
+    fn setup_byod_card_shows_status_and_named_error() {
+        let root = std::env::temp_dir().join(format!(
+            "comi-hd-launcher-byod-ui-{}",
+            std::process::id()
+        ));
+        let _ = fs::remove_dir_all(&root);
+        let good = root.join("own_hd");
+        write_test_png(&good.join("backgrounds/0001_start.png"), 1280, 960);
+        write_test_png(&good.join("objects/obj_1.png"), 256, 192);
+
+        let mut state = app::State::demo(app::Page::Setup, app::Stage::Empty);
+        let mut rt = runtime(state.clone(), (1280.0, 800.0));
+        rt.frame(0.0);
+        assert!(
+            !rt.elements()
+                .iter()
+                .any(|e| e.key.as_deref() == Some("byod-card")),
+            "BYOD card must stay hidden without a BYOD folder"
+        );
+
+        state.byod.folder = rune::TextEdit::new(good.to_string_lossy().as_ref());
+        let mut rt = runtime(state.clone(), (1280.0, 800.0));
+        rt.frame(0.0);
+        let els = rt.elements();
+        for key in [
+            "byod-card",
+            "byod-title",
+            "byod-path-field",
+            "byod-check-button",
+            "byod-status",
+        ] {
+            assert!(
+                els.iter().any(|e| e.key.as_deref() == Some(key)),
+                "setup BYOD tree missing {key}"
+            );
+        }
+
+        app::byod_check_action(&mut state);
+        assert_eq!(state.stage, app::Stage::Success);
+        assert!(state.byod.error.is_none());
+        let report = state.byod.report.clone().expect("BYOD report");
+        assert_eq!(report.rooms, 1);
+        assert_eq!(report.objects, 1);
+        assert!(good.join("hd.json").is_file());
+        let mut rt = runtime(state.clone(), (1280.0, 800.0));
+        rt.frame(0.0);
+        let els = rt.elements();
+        assert!(els.iter().any(|e| {
+            e.key.as_deref() == Some("byod-status")
+                && e.text.as_deref().unwrap_or("").contains("1 Räume")
+        }));
+
+        let bad = root.join("missing_objects");
+        write_test_png(&bad.join("backgrounds/0001_start.png"), 1280, 960);
+        state.byod.folder = rune::TextEdit::new(bad.to_string_lossy().as_ref());
+        app::byod_check_action(&mut state);
+        assert_eq!(state.stage, app::Stage::Error);
+        assert!(state.byod.report.is_none());
+        let err = state.byod.error.clone().expect("BYOD error");
+        assert!(err.contains("objects"), "{err}");
+        assert!(!bad.join("hd.json").exists());
+        let mut rt = runtime(state, (1280.0, 800.0));
+        rt.frame(0.0);
+        let els = rt.elements();
+        assert!(els.iter().any(|e| {
+            e.key.as_deref() == Some("byod-error")
+                && e.text.as_deref().unwrap_or("").contains("objects")
+        }));
+
+        let _ = fs::remove_dir_all(&root);
+    }
 }

@@ -1092,6 +1092,62 @@ pub fn extras_music_action(s: &mut State) {
     }
 }
 
+/// Live state for the bring-your-own HD folder on the Setup screen.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ByodUi {
+    pub folder: rune::TextEdit,
+    pub report: Option<crate::services::install::ByodReport>,
+    pub error: Option<String>,
+}
+
+impl ByodUi {
+    fn production() -> Self {
+        Self {
+            folder: rune::TextEdit::new(""),
+            report: None,
+            error: None,
+        }
+    }
+
+    fn demo() -> Self {
+        Self::production()
+    }
+
+    pub fn is_active(&self) -> bool {
+        !self.folder.text.trim().is_empty() || self.report.is_some() || self.error.is_some()
+    }
+
+    pub fn check(&mut self) -> Result<crate::services::install::ByodReport, String> {
+        self.report = None;
+        self.error = None;
+        let input = self.folder.text.trim().to_owned();
+        if input.is_empty() {
+            let err = "BYOD: bitte HD-Ordner angeben.".to_owned();
+            self.error = Some(err.clone());
+            return Err(err);
+        }
+        match crate::services::install::install_byod_pack(std::path::Path::new(&input)) {
+            Ok(report) => {
+                self.report = Some(report.clone());
+                Ok(report)
+            }
+            Err(err) => {
+                self.error = Some(err.clone());
+                Err(err)
+            }
+        }
+    }
+}
+
+/// Screen action for `byod-check-button`: prüft einen eigenen HD-Ordner und schreibt `hd.json`.
+pub fn byod_check_action(s: &mut State) {
+    s.stage = Stage::Running;
+    match s.byod.check() {
+        Ok(_) => s.stage = Stage::Success,
+        Err(_) => s.stage = Stage::Error,
+    }
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct State {
     pub page: Page,
@@ -1104,6 +1160,7 @@ pub struct State {
     pub engine: EngineUi,
     pub upscaler: UpscalerUi,
     pub extras: ExtrasUi,
+    pub byod: ByodUi,
 }
 
 impl Default for State {
@@ -1119,6 +1176,7 @@ impl Default for State {
             engine: EngineUi::production(),
             upscaler: UpscalerUi::production(),
             extras: ExtrasUi::production(),
+            byod: ByodUi::production(),
         }
     }
 }
@@ -1137,6 +1195,7 @@ impl State {
             engine: EngineUi::demo(),
             upscaler: UpscalerUi::demo(stage),
             extras: ExtrasUi::demo(),
+            byod: ByodUi::demo(),
         }
     }
 }
