@@ -986,11 +986,16 @@ fn settings(stage: Stage, compact: bool, state: &State) -> El {
         detail_rows.push(
             text(format!("{name}: {value}"))
                 .key(key)
-                .font(theme::body_style(13.0, 400.0))
+                .font(theme::body_style(if compact { 12.0 } else { 12.5 }, 400.0))
                 .color(p.parchment_dim)
                 .wrap(),
         );
     }
+    let detail_list = col()
+        .key("settings-details")
+        .w_full()
+        .gap(2.0)
+        .children(detail_rows);
 
     let state_card = theme::apply_card(
         col()
@@ -1004,7 +1009,7 @@ fn settings(stage: Stage, compact: bool, state: &State) -> El {
                     .color(p.parchment)
                     .wrap(),
             )
-            .children(detail_rows),
+            .child(detail_list),
     );
 
     let primary_disabled = matches!(stage, Stage::Running | Stage::Disabled);
