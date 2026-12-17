@@ -25,6 +25,17 @@
 //!           "size": 4822034,
 //!           "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
 //!         }
+//!       ],
+//!       "assets": [
+//!         {
+//!           "filename": "hd_patch_v1.0.11.zip",
+//!           "url": "https://example.invalid/hd_patch_v1.0.11.zip",
+//!           "size": 4822034,
+//!           "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+//!           "components": ["backgrounds", "objects"],
+//!           "usage": "recipe",
+//!           "optional": false
+//!         }
 //!       ]
 //!     }
 //!   ]
@@ -32,11 +43,16 @@
 //! ```
 //!
 //! `schema` ist 1. Jede Version hat `tag` (`hd_assets_v<version>`), ISO-Datum,
-//! Notes-URL, Bausteine, Anzeigegroesse, `complete` und ein geordnetes Rezept.
-//! Ein Rezept ist die vollstaendige Paketkette der Version (Basis zuerst, dann
-//! Patches). `package_version` ist optional und wird sonst aus `id` abgeleitet.
+//! Notes-URL, Bausteine, Anzeigegroesse, `complete`, ein geordnetes Rezept und
+//! optionale `assets` (Einzelassets des Releases). Ein Rezept ist die
+//! vollstaendige Paketkette der Version (Basis zuerst, dann Patches).
+//! `package_version` ist optional und wird sonst aus `id` abgeleitet.
 //! `complete: false` markiert Versionen mit unvollstaendigen Assets: sie werden
-//! angezeigt, sind aber nicht auswaehlbar. Unbekannte Felder werden toleriert.
+//! angezeigt, sind aber nicht auswaehlbar. Fehlt `assets` in einem aelteren
+//! Katalog, wird eine leere Liste gelesen. Jeder Asset-Eintrag traegt
+//! `filename`, `url`, `size`, `sha256`, `components` (Bausteine), `usage`
+//! (`recipe` oder `optional`) und `optional` (nicht fuer das Rezept noetig).
+//! Unbekannte Felder werden toleriert.
 
 use std::cmp::Ordering;
 use std::fs;
@@ -48,7 +64,7 @@ use super::archive::{self, Limits};
 use super::download::{self, sha256_file, DownloadOptions};
 use super::json::{self, Json};
 use super::lock::Lock;
-use super::manifest::{Asset, PackageKind};
+use super::manifest::{is_sha256, Asset, PackageKind};
 use super::packcheck::{self, ManifestOptions};
 use super::patch::{self, PatchEntry};
 use super::state::{self, StateDoc};
@@ -72,6 +88,18 @@ pub struct CatalogVersion {
     pub size: u64,
     pub complete: bool,
     pub recipe: Vec<RecipePackage>,
+    pub assets: Vec<CatalogAsset>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CatalogAsset {
+    pub filename: String,
+    pub url: String,
+    pub size: u64,
+    pub sha256: String,
+    pub components: Vec<String>,
+    pub usage: String,
+    pub optional: bool,
 }
 
 impl CatalogVersion {
@@ -345,6 +373,45 @@ fn parse_recipe_package(value: &Json, ctx: &str) -> Result<RecipePackage, String
     })
 }
 
+fn parse_catalog_asset(value: &Json, ctx: &str) -> Result<CatalogAsset, String> {
+    value.fields().map_err(|e| format!("{ctx}: {e}"))?;
+    let filename = str_field(value, "filename", ctx)?.to_owned();
+    if !valid_filename(&filename) {
+        return Err(format!("{ctx}: invalid filename {filename:?}"));
+    }
+    let url = str_field(value, "url", ctx)?.to_owned();
+    if !(url.starts_with("https://") || url.starts_with("http://")) {
+        return Err(format!("{ctx}: url must be http(s)"));
+    }
+    let size = int_field(value, "size", ctx)?;
+    if size == 0 {
+        return Err(format!("{ctx}: size must be greater than 0"));
+    }
+    let sha256 = str_field(value, "sha256", ctx)?.to_ascii_lowercase();
+    if !is_sha256(&sha256) {
+        return Err(format!("{ctx}: invalid sha256 {sha256:?}"));
+    }
+    let components = str_list(value, "components", ctx)?;
+    let usage = str_field(value, "usage", ctx)?.to_owned();
+    if usage != "recipe" && usage != "optional" {
+        return Err(format!("{ctx}: unknown usage {usage:?}"));
+    }
+    let optional = match value.get("optional") {
+        Some(Json::Bool(flag)) => *flag,
+        Some(_) => return Err(format!("{ctx}: field `optional` must be a boolean")),
+        None => return Err(format!("{ctx}: missing boolean field `optional`")),
+    };
+    Ok(CatalogAsset {
+        filename,
+        url,
+        size,
+        sha256,
+        components,
+        usage,
+        optional,
+    })
+}
+
 fn parse_version(value: &Json, ctx: &str) -> Result<CatalogVersion, String> {
     value.fields().map_err(|e| format!("{ctx}: {e}"))?;
     let version = str_field(value, "version", ctx)?
@@ -421,6 +488,20 @@ fn parse_version(value: &Json, ctx: &str) -> Result<CatalogVersion, String> {
             }
         }
     }
+    let assets = match value.get("assets") {
+        None | Some(Json::Null) => Vec::new(),
+        Some(Json::Arr(items)) => {
+            let mut assets = Vec::new();
+            for (index, item) in items.iter().enumerate() {
+                assets.push(parse_catalog_asset(
+                    item,
+                    &format!("{vctx} assets[{index}]"),
+                )?);
+            }
+            assets
+        }
+        Some(_) => return Err(format!("{vctx}: assets must be a JSON array")),
+    };
     Ok(CatalogVersion {
         version,
         tag,
@@ -430,6 +511,7 @@ fn parse_version(value: &Json, ctx: &str) -> Result<CatalogVersion, String> {
         size,
         complete,
         recipe,
+        assets,
     })
 }
 
@@ -1435,6 +1517,7 @@ pub fn demo_catalog() -> Catalog {
                 } else {
                     Vec::new()
                 },
+                assets: Vec::new(),
             }
         })
         .collect();
@@ -1478,6 +1561,7 @@ mod tests {
             size: recipe.iter().map(|p| p.asset.size).sum::<u64>().max(1),
             complete,
             recipe,
+            assets: Vec::new(),
         };
         Catalog {
             schema: SCHEMA,

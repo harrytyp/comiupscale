@@ -12,7 +12,18 @@
       ],
       "size": 170000,
       "complete": false,
-      "recipe": []
+      "recipe": [],
+      "assets": [
+        {
+          "filename": "hd_patch_v1.0.6.zip",
+          "url": "https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.6/hd_patch_v1.0.6.zip",
+          "size": 170000,
+          "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "components": [],
+          "usage": "optional",
+          "optional": true
+        }
+      ]
     },
     {
       "version": "1.0.8",
@@ -35,6 +46,17 @@
           "url": "https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.8/hd_patch_v1.0.8.zip",
           "size": 9244,
           "sha256": "fe22a3e5c624491532e2f252da25bc9048faf2a241df141ac861f92383995456"
+        }
+      ],
+      "assets": [
+        {
+          "filename": "hd_patch_v1.0.8.zip",
+          "url": "https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.8/hd_patch_v1.0.8.zip",
+          "size": 9244,
+          "sha256": "fe22a3e5c624491532e2f252da25bc9048faf2a241df141ac861f92383995456",
+          "components": [],
+          "usage": "recipe",
+          "optional": false
         }
       ]
     },
@@ -70,6 +92,35 @@
           "url": "https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.9/hd_patch_v1.0.9.zip",
           "size": 31416497,
           "sha256": "2677cabeec353596ced39acb02c4cda7418e1a78ebe602a7d9076a121442ed91"
+        }
+      ],
+      "assets": [
+        {
+          "filename": "comi-original-assets.zip",
+          "url": "https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.9/comi-original-assets.zip",
+          "size": 123456,
+          "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+          "components": [],
+          "usage": "optional",
+          "optional": true
+        },
+        {
+          "filename": "hd_assets_part2.zip",
+          "url": "https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.9/hd_assets_part2.zip",
+          "size": 1475696390,
+          "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+          "components": [],
+          "usage": "optional",
+          "optional": true
+        },
+        {
+          "filename": "hd_patch_v1.0.9.zip",
+          "url": "https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.9/hd_patch_v1.0.9.zip",
+          "size": 31416497,
+          "sha256": "2677cabeec353596ced39acb02c4cda7418e1a78ebe602a7d9076a121442ed91",
+          "components": [],
+          "usage": "recipe",
+          "optional": false
         }
       ]
     },
@@ -116,6 +167,17 @@
           "url": "https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.10/hd_assets_v1.0.10.zip",
           "size": 10696,
           "sha256": "f242c6e12ae930a87d9b9965f6dad871fd6a4d01b523a30ff714e1c0f7567e19"
+        }
+      ],
+      "assets": [
+        {
+          "filename": "hd_assets_v1.0.10.zip",
+          "url": "https://github.com/harrytyp/comiupscale/releases/download/hd_assets_v1.0.10/hd_assets_v1.0.10.zip",
+          "size": 10696,
+          "sha256": "f242c6e12ae930a87d9b9965f6dad871fd6a4d01b523a30ff714e1c0f7567e19",
+          "components": [],
+          "usage": "recipe",
+          "optional": false
         }
       ]
     }
