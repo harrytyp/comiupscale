@@ -422,6 +422,53 @@ pub fn render_scummvm_ini(existing: &str, hd_path: &str) -> String {
     engine::render_scummvm_ini(existing, hd_path)
 }
 
+/// Result of a bring-your-own HD folder check (Task 7.3).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ByodReport {
+    pub pack_dir: PathBuf,
+    pub hd_json: PathBuf,
+    pub rooms: u64,
+    pub objects: u64,
+    pub costumes: u64,
+    pub scale: u32,
+}
+
+impl ByodReport {
+    pub fn summary(&self) -> String {
+        format!(
+            "BYOD-Ordner geprüft: {} Räume, {} Objekte, Maßstab {}x; hd.json geschrieben ({}).",
+            self.rooms,
+            self.objects,
+            self.scale,
+            self.hd_json.display()
+        )
+    }
+}
+
+/// Checks an own HD folder and writes `hd.json` into it.
+///
+/// Only PNG inspection and manifest writing/validation run here; no extraction
+/// or upscaling step is involved.
+pub fn install_byod_pack(pack_dir: &Path) -> Result<ByodReport, String> {
+    if !pack_dir.is_dir() {
+        return Err(format!(
+            "BYOD: {} ist kein vorhandener Ordner",
+            pack_dir.display()
+        ));
+    }
+    packcheck::check_byod_pack(pack_dir)?;
+    let manifest = packcheck::write_hd_json(pack_dir, &ManifestOptions::default())?;
+    let report = packcheck::check_pack(pack_dir)?;
+    Ok(ByodReport {
+        pack_dir: pack_dir.to_path_buf(),
+        hd_json: pack_dir.join("hd.json"),
+        rooms: report.rooms,
+        objects: report.objects,
+        costumes: report.costumes,
+        scale: manifest.scale,
+    })
+}
+
 pub fn install_express(
     req: &InstallRequest,
     progress: &mut dyn FnMut(Phase, u64, u64),
@@ -1309,5 +1356,87 @@ mod tests {
         let requests = drain(&fx.requests);
         assert!(requests.iter().any(|path| path == "/hd_patch_v1.0.1.zip"));
         let _ = fs::remove_dir_all(&fx.root);
+    }
+
+    fn write_png(path: &Path, width: u32, height: u32) {
+        if let Some(parent) = path.parent() {
+            fs::create_dir_all(parent).unwrap();
+        }
+        fs::write(path, png_bytes(width, height)).unwrap();
+    }
+
+    fn tree_rel_paths(root: &Path) -> BTreeSet<String> {
+        fn walk(base: &Path, dir: &Path, out: &mut BTreeSet<String>) {
+            for entry in fs::read_dir(dir).unwrap() {
+                let path = entry.unwrap().path();
+                let rel = path
+                    .strip_prefix(base)
+                    .unwrap()
+                    .to_string_lossy()
+                    .into_owned();
+                out.insert(rel);
+                if path.is_dir() {
+                    walk(base, &path, out);
+                }
+            }
+        }
+        let mut out = BTreeSet::new();
+        walk(root, root, &mut out);
+        out
+    }
+
+    #[test]
+    fn byod_check_writes_hd_json_without_any_extraction_or_upscaling() {
+        let dir = temp_dir("byod");
+        let pack = dir.join("own_hd");
+        write_png(&pack.join("backgrounds/0001_start.png"), 1280, 960);
+        write_png(&pack.join("backgrounds/0002_room.png"), 1280, 960);
+        write_png(&pack.join("objects/obj_1.png"), 256, 192);
+        let before = tree_rel_paths(&pack);
+
+        let report = install_byod_pack(&pack).unwrap();
+        assert_eq!(report.rooms, 2);
+        assert_eq!(report.objects, 1);
+        assert_eq!(report.scale, 4);
+        assert_eq!(report.hd_json, pack.join("hd.json"));
+        assert!(pack.join("hd.json").is_file());
+        let checked = packcheck::check_pack(&pack).unwrap();
+        assert_eq!(checked.rooms, report.rooms);
+        assert_eq!(checked.objects, report.objects);
+        let manifest = packcheck::read_hd_json(&pack.join("hd.json")).unwrap();
+        assert_eq!(manifest.rooms, 2);
+        assert_eq!(manifest.objects, 1);
+
+        // Only hd.json may be added: no extraction or upscaling outputs appear.
+        let added: Vec<String> = tree_rel_paths(&pack)
+            .difference(&before)
+            .cloned()
+            .collect();
+        assert_eq!(added, vec!["hd.json".to_owned()]);
+        for forbidden in ["costumes", "videos", "upscale", ".patches"] {
+            assert!(
+                !pack.join(forbidden).exists(),
+                "unexpected artifact {forbidden} from extraction/upscaling"
+            );
+        }
+
+        let bad = dir.join("missing_objects");
+        write_png(&bad.join("backgrounds/0001_start.png"), 1280, 960);
+        let bad_before = tree_rel_paths(&bad);
+        let err = install_byod_pack(&bad).unwrap_err();
+        assert!(err.contains("objects"), "{err}");
+        assert!(!bad.join("hd.json").exists());
+        assert_eq!(tree_rel_paths(&bad), bad_before);
+
+        let broken = dir.join("broken_png");
+        fs::create_dir_all(broken.join("backgrounds")).unwrap();
+        fs::write(broken.join("backgrounds/0001_start.png"), b"not a png").unwrap();
+        write_png(&broken.join("objects/obj_1.png"), 256, 192);
+        let err = install_byod_pack(&broken).unwrap_err();
+        assert!(err.contains("backgrounds"), "{err}");
+        assert!(err.contains("invalid PNG"), "{err}");
+        assert!(!broken.join("hd.json").exists());
+
+        let _ = fs::remove_dir_all(&dir);
     }
 }
