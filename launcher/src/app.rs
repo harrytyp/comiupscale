@@ -619,7 +619,7 @@ impl ExtrasUi {
         let root = crate::services::music::repo_root();
         let cache_dir = crate::services::components::default_cache_dir()
             .unwrap_or_else(|| root.join("cache"));
-        let result = (|| -> Result<String, String> {
+        let result = (|| -> Result<crate::services::music::MusicImportReport, String> {
             let manifest_path = root
                 .join("setup_wizard")
                 .join("pipeline_components.json");

@@ -201,7 +201,7 @@ fn missing_ffmpeg_reports_clear_error_without_panicking() {
         map_path,
         script_path,
         ost_dir,
-        game_dir,
+        game_dir: game_dir.clone(),
         state_path: state_path.clone(),
         cache_dir: cache_dir.clone(),
         ffmpeg_specs: Vec::new(),
