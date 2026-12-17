@@ -2692,7 +2692,7 @@ pub fn build_preflight_action(s: &mut State) {
                 if preflight.source.dirty { "ja" } else { "nein" }
             );
             s.build.preflight = Some(preflight);
-            s.build.status = Some(status);
+            s.build.status = Some(status.clone());
             if ready {
                 s.stage = Stage::Success;
             } else {
