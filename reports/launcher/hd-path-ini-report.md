@@ -16,15 +16,15 @@ Stand: 2026-12-17, Branch `hd-path-ini`, Basis `cbf59446`.
 ## Aenderung
 
 - Neue oeffentliche Funktion `resolve_hd_target(scummvm_ini: &Path, requested: &Path)
-  -> PathBuf` in `launcher/src/services/install.rs` (Zeilen 136-156):
+  -> PathBuf` in `launcher/src/services/install.rs` (Zeilen 136-155):
   liest die vorhandene INI ueber `engine::read_scummvm_ini`. Fehlende Datei, fehlende
   `[comi]`-Sektion, Parserfehler, leeres `hd_path` oder ein Kandidat ohne existierenden
   Ordner bzw. ohne `hd.json` ergeben `requested`; andernfalls wird der INI-Ordner
   zurueckgegeben. Keine neue Abhaengigkeit.
-- `preflight_write_check_target` (Zeilen 158-173) prueft das aufgeloeste Ziel statt starr
+- `preflight_write_check_target` (Zeilen 157-170) prueft das aufgeloeste Ziel statt starr
   `req.target_dir`; `preflight_write_check` bleibt als Wrapper fuer das angefragte Ziel
   erhalten.
-- `install_express_with` (ab Zeile ~548) loest das HD-Ziel nach der Spielordner-Pruefung
+- `install_express_with` (ab Zeile 560) loest das HD-Ziel nach der Spielordner-Pruefung
   mit `resolve_hd_target(&req.scummvm_ini, &req.target_dir)` auf und verwendet es fuer
   Staging, Entpacken, Packcheck, `report.hd_path`, State und INI (`hd_path`). Staging,
   Packcheck, State- und INI-Ablauf sowie bestehendes Fehlerverhalten bleiben sonst gleich.
