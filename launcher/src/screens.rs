@@ -1194,20 +1194,32 @@ fn packs(stage: Stage, compact: bool, state: &State) -> El {
         .gap(2.0)
         .children(detail_rows);
 
-    let state_card = theme::apply_card(
-        col()
-            .key("state-card")
-            .w_full()
-            .gap(theme::SPACE_2)
-            .child(
-                text(message)
-                    .key("state-message")
-                    .font(theme::body_style(if compact { 13.0 } else { 14.0 }, 400.0))
-                    .color(p.parchment)
-                    .wrap(),
-            )
-            .child(detail_list),
-    );
+    let repair_status = ui
+        .repair_error
+        .clone()
+        .or_else(|| ui.repair_message.clone());
+    let mut state_card_inner = col()
+        .key("state-card")
+        .w_full()
+        .gap(theme::SPACE_2)
+        .child(
+            text(message)
+                .key("state-message")
+                .font(theme::body_style(if compact { 13.0 } else { 14.0 }, 400.0))
+                .color(p.parchment)
+                .wrap(),
+        )
+        .child(detail_list);
+    if let Some(status) = repair_status {
+        state_card_inner = state_card_inner.child(
+            text(status)
+                .key("repair-status")
+                .font(theme::body_style(if compact { 12.0 } else { 12.5 }, 400.0))
+                .color(p.parchment_dim)
+                .wrap(),
+        );
+    }
+    let state_card = theme::apply_card(state_card_inner);
 
     let primary_disabled = matches!(stage, Stage::Running | Stage::Disabled);
     let primary_label = match stage {
@@ -1217,6 +1229,10 @@ fn packs(stage: Stage, compact: bool, state: &State) -> El {
     };
     let mut actions = row().key("actions").gap(theme::SPACE_3).flex_wrap();
     actions = actions.child(action_button(primary_label, "action-button", primary_disabled, compact));
+    actions = actions.child(
+        report_button("Reparieren", "repair-button", compact)
+            .on_press(crate::app::repair_action),
+    );
     if stage == Stage::Running {
         let s = theme::button_style();
         let cancel = el()
