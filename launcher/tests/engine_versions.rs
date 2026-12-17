@@ -155,6 +155,12 @@ fn fixture(tag: &str) -> Fixture {
         components: vec!["backgrounds".to_owned()],
         patches: Vec::new(),
         official_build: true,
+        engine_channel: None,
+        install_dir: None,
+        game_dir: None,
+        hd_base_version: None,
+        package_cache: None,
+        last_check: None,
     };
     state::write_state_atomic(&state_path, &doc).unwrap();
     Fixture {

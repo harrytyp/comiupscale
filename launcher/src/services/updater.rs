@@ -2492,6 +2492,12 @@ pub fn rollback_with(
                 .unwrap_or_default(),
             patches: previous_doc.map(|d| d.patches.clone()).unwrap_or_default(),
             official_build: true,
+            engine_channel: previous_doc.and_then(|d| d.engine_channel.clone()),
+            install_dir: previous_doc.and_then(|d| d.install_dir.clone()),
+            game_dir: previous_doc.and_then(|d| d.game_dir.clone()),
+            hd_base_version: previous_doc.and_then(|d| d.hd_base_version.clone()),
+            package_cache: previous_doc.and_then(|d| d.package_cache.clone()),
+            last_check: previous_doc.and_then(|d| d.last_check.clone()),
         };
         progress("state", 0, 1);
         if let Err(message) = state::write_state_atomic(&req.state_path, &doc) {

@@ -18,6 +18,12 @@ pub struct StateDoc {
     pub components: Vec<String>,
     pub patches: Vec<String>,
     pub official_build: bool,
+    pub engine_channel: Option<String>,
+    pub install_dir: Option<String>,
+    pub game_dir: Option<String>,
+    pub hd_base_version: Option<String>,
+    pub package_cache: Option<String>,
+    pub last_check: Option<String>,
 }
 
 impl StateDoc {
@@ -32,6 +38,12 @@ impl StateDoc {
             components: Vec::new(),
             patches: Vec::new(),
             official_build: true,
+            engine_channel: None,
+            install_dir: None,
+            game_dir: None,
+            hd_base_version: None,
+            package_cache: None,
+            last_check: None,
         }
     }
 }
@@ -45,6 +57,13 @@ fn validate(doc: &StateDoc) -> Result<(), String> {
     }
     if doc.hd_version.trim().is_empty() {
         return Err("state: hd_version is empty".to_owned());
+    }
+    if let Some(channel) = &doc.engine_channel {
+        if !matches!(channel.as_str(), "stable" | "beta") {
+            return Err(format!(
+                "state: unsupported engine_channel {channel:?}; supported channels: stable, beta"
+            ));
+        }
     }
     Ok(())
 }
@@ -81,9 +100,48 @@ pub fn parse_state(text: &str) -> Result<StateDoc, String> {
         components: str_list(&root, "components")?,
         patches: str_list(&root, "patches")?,
         official_build,
+        engine_channel: parse_engine_channel(&root)?,
+        install_dir: optional_path_field(&root, "install_dir")?,
+        game_dir: optional_path_field(&root, "game_dir")?,
+        hd_base_version: optional_str_field(&root, "hd_base_version")?,
+        package_cache: optional_path_field(&root, "package_cache")?,
+        last_check: optional_str_field(&root, "last_check")?,
     };
     validate(&doc)?;
     Ok(doc)
+}
+
+fn optional_str_field(root: &Json, key: &str) -> Result<Option<String>, String> {
+    match root.get(key) {
+        None | Some(Json::Null) => Ok(None),
+        Some(Json::Str(text)) => Ok(Some(text.clone())),
+        Some(_) => Err(format!(
+            "state: field `{key}` must be a string or null"
+        )),
+    }
+}
+
+fn optional_path_field(root: &Json, key: &str) -> Result<Option<String>, String> {
+    match optional_str_field(root, key)? {
+        Some(text) if text.trim().is_empty() => Ok(None),
+        other => Ok(other),
+    }
+}
+
+fn parse_engine_channel(root: &Json) -> Result<Option<String>, String> {
+    let Some(value) = optional_str_field(root, "engine_channel")? else {
+        return Ok(None);
+    };
+    let channel = match value.trim().to_ascii_lowercase().as_str() {
+        "stable" | "default" => "stable",
+        "beta" | "prerelease" | "pre" => "beta",
+        other => {
+            return Err(format!(
+                "state: unsupported engine_channel {other:?}; supported channels: stable, beta"
+            ))
+        }
+    };
+    Ok(Some(channel.to_owned()))
 }
 
 fn str_map(root: &Json, key: &str) -> Result<BTreeMap<String, String>, String> {
@@ -317,6 +375,10 @@ fn to_json(doc: &StateDoc) -> Json {
                 .collect(),
         )
     };
+    let opt = |value: &Option<String>| match value {
+        Some(text) => Json::Str(text.clone()),
+        None => Json::Null,
+    };
     obj(vec![
         ("schema", Json::Num(doc.schema as f64)),
         ("launcher_version", Json::Str(doc.launcher_version.clone())),
@@ -333,6 +395,12 @@ fn to_json(doc: &StateDoc) -> Json {
         ("components", list(&doc.components)),
         ("patches", list(&doc.patches)),
         ("official_build", Json::Bool(doc.official_build)),
+        ("engine_channel", opt(&doc.engine_channel)),
+        ("install_dir", opt(&doc.install_dir)),
+        ("game_dir", opt(&doc.game_dir)),
+        ("hd_base_version", opt(&doc.hd_base_version)),
+        ("package_cache", opt(&doc.package_cache)),
+        ("last_check", opt(&doc.last_check)),
     ])
 }
 
@@ -517,6 +585,12 @@ mod tests {
             components: vec!["engine".to_owned(), "hd".to_owned()],
             patches: vec!["1.0.11".to_owned()],
             official_build: true,
+            engine_channel: None,
+            install_dir: None,
+            game_dir: None,
+            hd_base_version: None,
+            package_cache: None,
+            last_check: None,
         }
     }
 
