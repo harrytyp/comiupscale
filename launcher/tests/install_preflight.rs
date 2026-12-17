@@ -110,6 +110,7 @@ fn install_express_with_aborts_before_fetch_when_target_is_file() {
     let root = temp_root("no-fetch");
     let req = request(&root);
     write_game_files(&req.game_dir);
+    fs::create_dir_all(req.target_dir.parent().expect("target parent")).expect("target parent");
     fs::write(&req.target_dir, b"not a directory").expect("target file");
 
     let calls = Cell::new(0u32);
