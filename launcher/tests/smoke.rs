@@ -84,7 +84,8 @@ fn logs_page_headless_png_and_tree_nodes() {
         "report-save-button",
         "issue-open-button",
         "state-message",
-        "log-line-0",
+        "log-entry-0",
+        "log-entry-state",
     ] {
         assert!(tree_stdout.contains(key), "logs tree missing {key}: {tree_stdout}");
     }
