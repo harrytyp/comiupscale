@@ -120,3 +120,14 @@ gezaehlt.
   4 `smoke`, 1 `snapshots`, 11 `update_apply`, 8 `update_check`, 6
   `update_rollback`, 8 `upscaler`, 4 `version_catalog`, 1 `versions_sicht`,
   7 `videos`).
+- Zeilenangaben der Doku und dieses Berichts gegen `00140292` nachgezaehlt:
+  alle oben genannten Referenzen in `setup_wizard/bridge.py`,
+  `setup_wizard/pipeline.py`, `setup_wizard/pipeline_components.json`,
+  `launcher/src/services/pipeline.rs`, `packcheck.rs`, `components.rs`,
+  `build.rs`, `platform_caps.rs`, `docs/LAUNCHER_PLAN.md` und den
+  Phasenberichten `phase61`-`phase75` stimmen; keine Abweichung.
+- C++-Build `flock /opt/data/projects/comi-hd/autopilot/build.lock make -j1`:
+  Exit 0, in `/opt/data/local/comi-hd-repo/scummvm/fork/build-x11` auf `main`
+  (Slot-Worktree hat kein `build-x11`; Branch aendert kein C++).
+- Freigabe: Doku-Branch `launcher-doku-assets` ist pruefbar und ohne
+  Abweichung; Diff bleibt auf die drei Doku-/Berichtsdateien beschraenkt.
