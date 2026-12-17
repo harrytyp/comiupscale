@@ -25,6 +25,16 @@ impl Default for Limits {
     }
 }
 
+fn is_windows_reserved(part: &str) -> bool {
+    let base = part.split('.').next().unwrap_or(part).to_ascii_uppercase();
+    matches!(
+        base.as_str(),
+        "CON" | "PRN" | "AUX" | "NUL" | "COM1" | "COM2" | "COM3" | "COM4" | "COM5" | "COM6"
+            | "COM7" | "COM8" | "COM9" | "LPT1" | "LPT2" | "LPT3" | "LPT4" | "LPT5" | "LPT6"
+            | "LPT7" | "LPT8" | "LPT9"
+    )
+}
+
 fn safe_rel(name: &str, what: &str) -> Result<PathBuf, String> {
     if name.is_empty() {
         return Err(format!("{what}: empty entry name"));
@@ -43,6 +53,14 @@ fn safe_rel(name: &str, what: &str) -> Result<PathBuf, String> {
             part => {
                 if part.contains(':') {
                     return Err(format!("{what}: entry {name:?} has a drive prefix"));
+                }
+                if part.ends_with('.') || part.ends_with(' ') {
+                    return Err(format!("{what}: entry {name:?} ends with dot or space"));
+                }
+                if is_windows_reserved(part) {
+                    return Err(format!(
+                        "{what}: entry {name:?} uses a reserved Windows name"
+                    ));
                 }
                 out.push(part);
             }
@@ -449,6 +467,44 @@ mod tests {
         assert!(!dest2.exists());
         // second extraction into same target is refused
         assert!(extract_zip(&build_zip(&[("x", b"1", false)]), &dir.join("out"), Limits::default()).is_err());
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn safe_rel_rejects_windows_reserved_names_and_trailing_dot_or_space() {
+        let err = safe_rel("CON", "zip").unwrap_err();
+        assert!(err.contains("reserved Windows name"), "{err}");
+        let err = safe_rel("com1.txt", "zip").unwrap_err();
+        assert!(err.contains("reserved Windows name"), "{err}");
+        let err = safe_rel("dir/nul", "zip").unwrap_err();
+        assert!(err.contains("reserved Windows name"), "{err}");
+        let err = safe_rel("name.", "zip").unwrap_err();
+        assert!(err.contains("ends with dot or space"), "{err}");
+        let err = safe_rel("name ", "zip").unwrap_err();
+        assert!(err.contains("ends with dot or space"), "{err}");
+        let err = safe_rel("dir/aux", "tar").unwrap_err();
+        assert!(err.contains("reserved Windows name"), "{err}");
+
+        for good in [
+            "hd/objects/foo_0001.png",
+            "console.png",
+            "aux_1.png",
+            "de/readme.txt",
+            "nul_file.bin",
+            "com10.txt",
+        ] {
+            assert!(safe_rel(good, "zip").is_ok(), "rejected valid entry {good:?}");
+        }
+    }
+
+    #[test]
+    fn extract_zip_rejects_windows_reserved_entry() {
+        let dir = temp_dir("reserved");
+        let dest = dir.join("out");
+        let bad = build_zip(&[("CON", b"x", false)]);
+        let err = extract_zip(&bad, &dest, Limits::default()).unwrap_err();
+        assert!(err.contains("reserved Windows name"), "{err}");
+        assert!(!dest.exists());
         let _ = fs::remove_dir_all(&dir);
     }
 
