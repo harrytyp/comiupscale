@@ -817,13 +817,21 @@ fn setup(stage: Stage, compact: bool, state: &State) -> El {
     } else {
         col().key("setup-extras").w_full().gap(theme::SPACE_3).children(cards)
     };
+    let extra = col()
+        .key("setup-extras-scroll")
+        .w_full()
+        .grow(1.0)
+        .min_h(0.0)
+        .scroll(ScrollSpec::default())
+        .child(extra);
     page_screen_with(Page::Setup, stage, compact, state.language, Some(extra))
 }
 
 fn setup_card(compact: bool, state: &State) -> El {
     let p = theme::palette();
     let ui = &state.setup;
-    let disabled = matches!(state.stage, Stage::Running | Stage::Disabled);
+    let disabled =
+        matches!(state.stage, Stage::Running | Stage::Disabled) || ui.express_running;
     let status = match &ui.report {
         Some(report) => format!(
             "Spielordner gültig: {} ({} Pflichtdateien gefunden)",
@@ -831,6 +839,32 @@ fn setup_card(compact: bool, state: &State) -> El {
             report.found.len()
         ),
         None => "Status: noch nicht geprüft".to_owned(),
+    };
+    let express_status = if ui.express_running {
+        match ui.express_progress {
+            Some((phase, done, total)) if total > 0 => format!(
+                "Express-Installation läuft: {} ({done}/{total}).",
+                phase.id()
+            ),
+            Some((phase, _, _)) => {
+                format!("Express-Installation läuft: {}.", phase.id())
+            }
+            None => "Express-Installation läuft.".to_owned(),
+        }
+    } else {
+        match &ui.express_result {
+            Some(Ok(report)) => format!(
+                "Express-Installation fertig: HD {} und Engine {} nach {}.",
+                report.hd_version, report.engine_version, report.hd_path
+            ),
+            Some(Err(err)) => format!("Express-Installation fehlgeschlagen: {err}"),
+            None => "Express-Installation: noch nicht gestartet".to_owned(),
+        }
+    };
+    let express_color = if matches!(&ui.express_result, Some(Err(_))) {
+        p.rum
+    } else {
+        p.parchment_dim
     };
     let mut card = col()
         .key("setup-card")
@@ -872,12 +906,20 @@ fn setup_card(compact: bool, state: &State) -> El {
                     .key("setup-actions")
                     .w_full()
                     .gap(theme::SPACE_2)
+                    .flex_wrap()
                     .child(extras_action_button(
                         "Spielordner prüfen",
                         "setup-check-button",
                         disabled,
                         compact,
                         crate::app::setup_check_action,
+                    ))
+                    .child(extras_action_button(
+                        "Express installieren",
+                        "setup-express-button",
+                        disabled,
+                        compact,
+                        crate::app::setup_express_action,
                     )),
             );
     } else {
@@ -887,6 +929,7 @@ fn setup_card(compact: bool, state: &State) -> El {
                 .w_full()
                 .gap(theme::SPACE_2)
                 .items_center()
+                .flex_wrap()
                 .child(
                     text_input(&ui.folder, theme::body_style(12.0, 400.0))
                         .key("setup-game-field")
@@ -901,9 +944,23 @@ fn setup_card(compact: bool, state: &State) -> El {
                     disabled,
                     compact,
                     crate::app::setup_check_action,
+                ))
+                .child(extras_action_button(
+                    "Express installieren",
+                    "setup-express-button",
+                    disabled,
+                    compact,
+                    crate::app::setup_express_action,
                 )),
         );
     }
+    card = card.child(
+        text(express_status)
+            .key("setup-express-status")
+            .font(theme::body_style(11.0, 400.0))
+            .color(express_color)
+            .wrap(),
+    );
     if let Some(err) = &ui.error {
         card = card.child(
             text(err.clone())
