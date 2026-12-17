@@ -33,6 +33,28 @@ bash build/build-all.sh windows    # Windows-exe per llvm-mingw, aus Linux ODER 
 Unter MSYS2 ist das Ergebnis eine Windows-exe, unter macOS ein Mach-O-Binary, unter Linux ein ELF.
 Auf einem Windows-Rechner ohne MSYS2 gibt es keinen Build-Pfad; nimm WSL oder MSYS2.
 
+## Selbstbau im Launcher
+
+Der Launcher bringt für Desktop einen Dienst für optionalen Selbstbau mit und benutzt dafür
+dieselben Pfade wie diese Matrix. `launcher/src/services/build.rs` erwartet einen lokalen
+Repo-Ordner mit `build/build-all.sh` und `scummvm/fork`
+(`launcher/src/services/build.rs:140-167`, `launcher/src/services/build.rs:191-221`), prüft
+`gcc`/`clang`, `make`, `cmake`, `pkg-config`, `git` und `bash`
+(`launcher/src/services/build.rs:24`, `launcher/src/services/build.rs:272-296`) und startet
+`bash build/build-all.sh native` im Quellordner, ohne Shell-String
+(`launcher/src/services/build.rs:602-626`). Das Artefakt unter `build/out/scummvm` bzw.
+`scummvm.exe` prüft `check_build_artifact`/`check_artifact` auf ELF/PE/Mach-O, Version und
+SHA-256 (`launcher/src/services/build.rs:385`, `launcher/src/services/build.rs:528-535`); das
+Ergebnis trägt `official_build=false`, Commit-SHA, Ref und Build-Zeit, und in die Installation
+schreibt der Dienst nichts (`launcher/src/services/build.rs:758-791`).
+
+Auf dem aktuellen Stand ist nur die lokale Quelle umgesetzt. Der Remote-Ref als Source-Tarball
+steht im Plan (`docs/LAUNCHER_PLAN.md:419-420`), ist aber nicht Teil dieses Dienstes
+(`reports/launcher/phase74-report.md:157-162`); Screen und Übernahme in State und
+Versionsbildschirm stehen noch aus (`reports/launcher/phase75-report.md:29-30`). Auf Android ist
+Selbstbau nicht vorgesehen (`launcher/src/services/platform_caps.rs:31-37`, `launcher/src/services/platform_caps.rs:57-64`). Bedienung
+und Module beschreibt `docs/LAUNCHER.md`.
+
 ## Abhängigkeiten
 
 `bash build/install-deps.sh` erkennt den Paketmanager und installiert, was fehlt:

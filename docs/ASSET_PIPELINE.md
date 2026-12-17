@@ -8,6 +8,15 @@ There is exactly **one** pipeline. It starts at `setup.sh` / `python setup.py`, 
 `setup_wizard/pipeline.py`, and everything it does is configured in `setup_wizard/config.yaml`.
 Variants are configuration, not separate scripts.
 
+The desktop launcher is the user-facing entry into this same pipeline, not a second one.
+`setup_wizard/bridge.py` is a thin CLI around `pipeline.run(cfg, callbacks=...)`
+(`setup_wizard/bridge.py:90-121`) that writes one JSON event per line
+(`setup_wizard/bridge.py:22-31`, `setup_wizard/bridge.py:34-51`). The launcher starts it with an
+argument list, never a shell string, passing `--config`, `--target`, `--json-events` and
+`--abort-file` (`launcher/src/services/pipeline.rs:871-897`,
+`launcher/src/services/pipeline.rs:948-959`); preflight and the machine lock run before the child starts
+(`reports/launcher/phase63-report.md:11-13`).
+
 Consequences:
 
 - No second entry point that produces pack content. `scripts/full_pipeline.sh`, `scripts/export_all.sh`
@@ -26,6 +35,9 @@ Consequences:
 | `express` | Download pre-built assets, no extraction, no upscaling |
 | `full` | Extract from the game files and upscale everything locally |
 | `bring-your-own` | User supplies HD PNGs, extract and upscale are skipped |
+| launcher `full` | Same 13 steps through `setup_wizard/bridge.py`; preflight requires GPU/Vulkan, 4 GiB RAM, 12 GiB disk and complete components before start (`launcher/src/services/pipeline.rs:14-15`, `launcher/src/services/pipeline.rs:17-31`, `launcher/src/services/pipeline.rs:692`, `launcher/src/services/pipeline.rs:948-959`) |
+| launcher `bring-your-own` | Accepts a user-supplied HD folder via `packcheck::check_byod_pack` (`launcher/src/services/packcheck.rs:617-619`); extract and upscale are skipped in the pipeline (`setup_wizard/pipeline.py:86-90`, `setup_wizard/pipeline.py:117-124`) |
+| launcher on-demand components | Components are not part of the launcher binary and are requested per feature (`launcher/src/services/components.rs:1-2`, `launcher/src/services/components.rs:78-91`): pipeline Python runtime, pipeline code, NUTcracker, RealESRGAN-NCNN-Vulkan, models, Torch for alpha-bleed, ffmpeg, optional Kaggle CLI (`setup_wizard/pipeline_components.json:4-176`). All entries are still `"status": "unvollstaendig"`; mandatory incomplete entries refuse installation (`launcher/src/services/components.rs:736-746`, `reports/launcher/phase61-report.md:88-94`) |
 
 ## Steps
 
@@ -94,6 +106,12 @@ needs the upscaler stack in `requirements-full.txt` (torch) and the model weight
 Mode `express` does not need either. The `kaggle` backend additionally needs the Kaggle command
 line tool on PATH (`pip install kaggle`) and `KAGGLE_KEY` in the environment; without the tool
 the run stops with "kaggle CLI not found on PATH".
+
+For a full run the launcher applies the same prerequisites and checks GPU/Vulkan, 4 GiB RAM,
+12 GiB disk and complete components before starting the bridge
+(`launcher/src/services/pipeline.rs:14-15`, `launcher/src/services/pipeline.rs:692`, `reports/launcher/phase63-report.md:11`).
+Until the launcher manifest entries carry URL, size, SHA-256 and license, a full run in the
+launcher refuses them as incomplete (`reports/launcher/phase61-report.md:88-94`).
 
 ## What is still open
 
