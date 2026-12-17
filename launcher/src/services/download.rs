@@ -10,6 +10,8 @@ use std::time::Duration;
 
 use sha2::{Digest, Sha256};
 
+use super::pipeline::free_disk_bytes;
+
 #[derive(Clone, Debug)]
 pub struct DownloadOptions {
     pub retries: u32,
@@ -185,6 +187,23 @@ fn fetch_once(
     Ok(())
 }
 
+/// Checks whether `size` bytes fit into the filesystem holding `dest`.
+/// Returns `Ok(())` if `df` reports no usable value (0 bytes) to avoid false aborts.
+pub fn check_space(dest: &Path, size: u64) -> Result<(), String> {
+    let dir = dest
+        .parent()
+        .filter(|p| !p.as_os_str().is_empty())
+        .unwrap_or_else(|| Path::new("."));
+    let free = free_disk_bytes(dir);
+    if free > 0 && free < size {
+        return Err(format!(
+            "not enough disk space: need {size} bytes, {free} bytes free in {}",
+            dir.display()
+        ));
+    }
+    Ok(())
+}
+
 /// Downloads `url` to `dest`, verifying size and SHA-256 before moving it into place.
 pub fn download_to(
     url: &str,
@@ -207,6 +226,7 @@ pub fn download_to(
         fs::create_dir_all(parent)
             .map_err(|e| format!("cannot create {}: {e}", parent.display()))?;
     }
+    check_space(dest, size)?;
     let part = part_path(dest);
     let agent = make_agent(opts);
     let mut attempt = 0u32;
