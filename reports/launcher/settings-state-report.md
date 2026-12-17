@@ -14,7 +14,7 @@ Stand: 17.12.2026, Branch `settings-state`, Basis `ab1172d7`.
 - `launcher/src/app.rs:1596` `settings_ui_from_path`: liest
   `comi-hd-state.json` ueber `services::state::read_state`; fehlende Datei und
   ungueltiges JSON ergeben `None` -> `"nicht installiert"`, kein Panic.
-- `launcher/src/app.rs:1601` `SettingsUi::production()` liest
+- `launcher/src/app.rs:1602` `SettingsUi::production()` liest
   `install_dir/comi-hd-state.json` (Ordner der laufenden exe) einmal beim
   Start wie `HomeUi::production()`; `SettingsUi::demo()` bleibt ohne
   Dateisystem.
