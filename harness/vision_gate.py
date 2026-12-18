@@ -306,11 +306,48 @@ def sicht_pruefen(req: dict) -> tuple[dict | None, str | None]:
                     alpha_hinweis = "%s.png: %.2f%% halbtransparente Pixel (0<a<255)" % (name, 100 * semi)
     if alpha_hinweis:
         return None, "alpha_werte: " + alpha_hinweis
+    abgleich = katalog_abgleich(hd, raum)
+    if abgleich and abgleich.get("best_raum") and str(abgleich["best_raum"]) != str(raum) \
+            and abgleich["best_abstand"] <= 15 and abgleich["raum_abstand"] > abgleich["best_abstand"] + 12:
+        return None, ("raum_bild_passt_nicht: das HD-Bild passt viel besser zu Raum %s "
+                      "(Abstand %.1f) als zum angefragten Raum %s (Abstand %.1f); falscher Raum "
+                      "oder falsches Bild. Beschreibung Raum %s: %s"
+                      % (abgleich["best_raum"], abgleich["best_abstand"], raum,
+                         abgleich["raum_abstand"], raum,
+                         raumbeschreibung(raum) or "unbekannt"))
     return {
         "sicht": str(sicht), "meta": meta, "hd_pfad": str(hd_p), "sd_pfad": str(sd_p),
         "hd": hd, "sd": sd, "x": x, "y": y, "w": w, "h": h,
-        "magenta_anteil": round(float(magenta), 5),
+        "magenta_anteil": round(float(magenta), 5), "katalog_abgleich": abgleich,
     }, None
+
+
+def katalog_abgleich(hd: Image.Image, raum: str) -> dict | None:
+    """Grober Abgleich des HD-Bildes gegen die Raumkatalog-Miniaturen. Erkennt
+    den falschen Raum (z.B. Ersatzpaar aus Raum 9 unter Issue 47, Raum 14)."""
+    ordner = PROJEKT / "reports" / "rooms"
+    if not ordner.is_dir():
+        return None
+    try:
+        a = np.asarray(hd.resize((64, 48))).astype(int)
+    except Exception:  # noqa: BLE001
+        return None
+    treffer = []
+    for p in sorted(ordner.glob("raum_*.png")):
+        try:
+            b = np.asarray(Image.open(p).convert("RGB").resize((64, 48))).astype(int)
+            treffer.append((float(np.abs(a - b).mean()), p.stem.replace("raum_", "").lstrip("0") or "0"))
+        except OSError:
+            continue
+    if not treffer:
+        return None
+    treffer.sort()
+    eigener = next((d for d, r in treffer if r == str(raum)), None)
+    if eigener is None:
+        return None
+    return {"best_raum": treffer[0][1], "best_abstand": round(treffer[0][0], 1),
+            "raum_abstand": round(eigener, 1),
+            "zweiter": {"raum": treffer[1][1], "abstand": round(treffer[1][0], 1)}}
 
 
 def montage_bauen(daten: dict, ziel: Path) -> tuple[int, int]:
@@ -393,10 +430,18 @@ def gate(req: dict, out_dir: Path | None = None) -> tuple[int, dict]:
     verwende_gegenprobe = not req.get("ohne_gegenprobe", False)
 
     def rufe_prim():
-        return frage_cc(PRIMARY, montage, p1, max_tokens=600)
+        ant, tok = frage_cc(PRIMARY, montage, p1, max_tokens=600)
+        if (ant or "").startswith("[FEHLER]"):
+            time.sleep(3)
+            ant, tok = frage_cc(PRIMARY, montage, p1, max_tokens=600)
+        return ant, tok
 
     def rufe_cross():
-        return frage_nv(CROSS, montage, p2, max_tokens=500)
+        ant, tok = frage_nv(CROSS, montage, p2, max_tokens=500)
+        if (ant or "").startswith("[FEHLER]"):
+            time.sleep(3)
+            ant, tok = frage_nv(CROSS, montage, p2, max_tokens=500)
+        return ant, tok
 
     with ThreadPoolExecutor(max_workers=2) as pool:
         if verwende_gegenprobe:
