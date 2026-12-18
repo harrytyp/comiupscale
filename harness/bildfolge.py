@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Wertet eine Bildfolge aus h-/r-Dumps aus: Flimmern und Streifenversatz.
 
-Aufruf: python3 harness/bildfolge.py <ordner> [--csv <pfad>] [--max-versatz N]
+Aufruf: python3 harness/bildfolge.py <ordner> [--csv <pfad>] [--json <pfad>]
+       [--max-versatz N]
 
 <ordner> enthaelt h*.ppm/r*.ppm; alternativ wird <ordner>/seq genommen. Zu jedem
 Frame (h/r gleicher Nummer) werden Flimmer-Mass und bester Versatz je horizontalem
-Streifen bestimmt.
+Streifen bestimmt. --json schreibt zusaetzlich die Frame-Liste (index, flimmer_px,
+flimmer_share, versatz_dx, versatz_dy, versatz_uneinheitlich, strip_dx,
+strip_dx_std, h, r, md5_h, md5_r) samt Zusammenfassung. seq_metrics.py ist ein
+duenner Wrapper um werte_aus und nutzt dieselbe Rechnung.
 
 Flimmern: Pixel, an denen das 8-Bit-Bild r zwischen Frame i-1 und i unveraendert
 bleibt, das HD-Bild h dort aber in der Luma um mehr als SCHWELLE=25 wechselt.
@@ -31,6 +35,7 @@ import argparse
 import csv
 import glob
 import hashlib
+import json
 import os
 import re
 import sys
@@ -50,7 +55,7 @@ SCHRITT = 2
 SPALTE = [
     "idx", "frame", "flimmer_px", "flimmer_share",
     "versatz_dx", "versatz_dy", "versatz_uneinheitlich",
-    "md5_h", "md5_r",
+    "strip_dx", "strip_dx_std", "md5_h", "md5_r",
 ]
 
 
@@ -154,7 +159,7 @@ def mittel_median(werte):
     return int(round(float(np.median(werte))))
 
 
-def werte_aus(pfad, maxv, csv_pfad):
+def werte_aus(pfad, maxv, csv_pfad, json_pfad=None):
     src = finde_ordner(pfad)
     hd_dateien = dateien(src, "h")
     r_dateien = dateien(src, "r")
@@ -177,6 +182,7 @@ def werte_aus(pfad, maxv, csv_pfad):
         print("  fehlend idx=%05d: %s" % (n, namen), flush=True)
 
     zeilen = []
+    json_frames = []
     prev_h = prev_r = None
     for n in nummern:
         if n not in hd_dateien or n not in r_dateien:
@@ -210,6 +216,7 @@ def werte_aus(pfad, maxv, csv_pfad):
         dx = mittel_median(dxs)
         dy = mittel_median(dys)
         uneinheitlich = len(set(versatz)) > 1
+        strip_dx_std = round(float(np.std(dxs)), 4) if dxs else 0.0
 
         zeile = {
             "idx": "%05d" % n,
@@ -219,10 +226,27 @@ def werte_aus(pfad, maxv, csv_pfad):
             "versatz_dx": dx,
             "versatz_dy": dy,
             "versatz_uneinheitlich": "true" if uneinheitlich else "false",
+            "strip_dx": " ".join(str(v) for v in dxs),
+            "strip_dx_std": "%.4f" % strip_dx_std,
             "md5_h": md5(h_p),
             "md5_r": md5(r_p),
         }
         zeilen.append(zeile)
+        json_frames.append({
+            "index": n,
+            "frame": frames.get(n, n),
+            "flimmer_px": flimmer_px,
+            "flimmer_share": flimmer_share,
+            "versatz_dx": dx,
+            "versatz_dy": dy,
+            "versatz_uneinheitlich": uneinheitlich,
+            "strip_dx": dxs,
+            "strip_dx_std": strip_dx_std,
+            "h": os.path.basename(h_p),
+            "r": os.path.basename(r_p),
+            "md5_h": zeile["md5_h"],
+            "md5_r": zeile["md5_r"],
+        })
         print("%s %d %d %s %d %d %s %s %s" % (
             zeile["idx"], zeile["frame"], flimmer_px, zeile["flimmer_share"],
             dx, dy, zeile["versatz_uneinheitlich"],
@@ -239,6 +263,33 @@ def werte_aus(pfad, maxv, csv_pfad):
             w.writeheader()
             for z in zeilen:
                 w.writerow(z)
+
+    if json_pfad:
+        vals = [f["flimmer_px"] for f in json_frames]
+        nstrips = len(json_frames[0]["strip_dx"]) if json_frames else 0
+        per_strip_median = []
+        per_strip_std = []
+        for s in range(nstrips):
+            col = [f["strip_dx"][s] for f in json_frames if s < len(f["strip_dx"])]
+            per_strip_median.append(int(np.median(col)) if col else 0)
+            per_strip_std.append(round(float(np.std(col)), 4) if col else 0.0)
+        summary = {
+            "source": src,
+            "frames": len(json_frames),
+            "strips": nstrips,
+            "flimmer_px_sum": int(sum(vals)),
+            "flimmer_px_max": int(max(vals)) if vals else 0,
+            "strip_dx_vector_median": per_strip_median,
+            "strip_dx_vector_std": per_strip_std,
+            "strip_dx_vector_spread": (round(float(np.std(per_strip_median)), 4)
+                                       if per_strip_median else 0.0),
+        }
+        ordner = os.path.dirname(os.path.abspath(json_pfad))
+        if ordner:
+            os.makedirs(ordner, exist_ok=True)
+        with open(json_pfad, "w") as f:
+            json.dump({"summary": summary, "frames": json_frames}, f, indent=2, sort_keys=True)
+            f.write("\n")
     return zeilen, fehlend
 
 
@@ -246,11 +297,12 @@ def main():
     p = argparse.ArgumentParser(description="Flimmern und Streifenversatz einer Bildfolge messen")
     p.add_argument("ordner")
     p.add_argument("--csv", dest="csv_pfad")
+    p.add_argument("--json", dest="json_pfad")
     p.add_argument("--max-versatz", type=int, default=MAX_VERSATZ)
     a = p.parse_args()
     if a.max_versatz < 0:
         raise SystemExit("--max-versatz darf nicht negativ sein")
-    werte_aus(a.ordner, a.max_versatz, a.csv_pfad)
+    werte_aus(a.ordner, a.max_versatz, a.csv_pfad, a.json_pfad)
 
 
 if __name__ == "__main__":
