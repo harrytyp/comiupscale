@@ -66,3 +66,40 @@ pub fn preview_logs(
     }
     views
 }
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct LogHit {
+    pub view: usize,
+    pub line: usize,
+    pub text: String,
+}
+
+/// Sucht ohne Gross-/Kleinschreibung in redigierten `LogView`-Inhalten.
+/// `line` ist 1-basiert und `text` die vollstaendige Zeile ohne Zeilenende.
+/// Nicht-`Present`-Ansichten, leere Abfragen und `max_hits == 0` liefern keine Treffer.
+pub fn search_logs(views: &[LogView], query: &str, max_hits: usize) -> Vec<LogHit> {
+    let needle = query.trim().to_lowercase();
+    let mut hits = Vec::new();
+    if needle.is_empty() || max_hits == 0 {
+        return hits;
+    }
+    for (view_idx, view) in views.iter().enumerate() {
+        if view.state != LogState::Present {
+            continue;
+        }
+        for (line_idx, line) in view.content.split('\n').enumerate() {
+            let text = line.strip_suffix('\r').unwrap_or(line);
+            if text.to_lowercase().contains(&needle) {
+                hits.push(LogHit {
+                    view: view_idx,
+                    line: line_idx + 1,
+                    text: text.to_owned(),
+                });
+                if hits.len() >= max_hits {
+                    return hits;
+                }
+            }
+        }
+    }
+    hits
+}
