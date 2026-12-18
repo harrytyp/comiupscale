@@ -6,8 +6,10 @@ engine catalog format in `launcher/src/services/engine_versions.rs`; both are
 checked by `tests/test_release_catalog.py`. HD releases (`hd_assets_v*`) become
 versions. Their recipes are built from `scripts/patches_manifest.txt`; every
 recipe package is checked against the matching release asset (URL, size,
-SHA-256). Versions without a complete recipe/asset chain stay visible with
-`complete: false`.
+SHA-256). `scripts/assets_manifest.txt` is read by default (when present) to
+verify asset entries and record their components; `--assets-manifest PATH`
+overrides that source. Versions without a complete recipe/asset chain stay
+visible with `complete: false`.
 
 Engine releases (`v*`) become engine catalog entries. Platform packages named
 `comi-hd-engine-<platform>.zip` map to `linux`, `macos` or `windows`; missing
@@ -35,6 +37,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_RECIPE = ROOT / "scripts" / "patches_manifest.txt"
+DEFAULT_ASSETS_MANIFEST = ROOT / "scripts" / "assets_manifest.txt"
 DEFAULT_OUTPUT = ROOT / "hd_versions.json"
 DEFAULT_ENGINE_OUTPUT = ROOT / "engine_versions.json"
 DEFAULT_REPO = "harrytyp/comiupscale"
@@ -91,6 +94,7 @@ def parse_assets_manifest(path: Path) -> list[dict]:
                     "url": url,
                     "size": size,
                     "components": components,
+                    "manifest": str(path),
                 }
             )
     return entries
@@ -219,7 +223,11 @@ def verify_entry(entry: dict, releases_by_tag: dict[str, dict]) -> str | None:
 def verify_assets_entry(entry: dict, releases_by_tag: dict[str, dict]) -> str | None:
     tag = entry["tag"]
     filename = entry["filename"]
-    prefix = f"assets_manifest {entry['version']} {filename}"
+    manifest = entry.get("manifest")
+    if manifest:
+        prefix = f"assets_manifest {manifest}: {entry['version']} {filename}"
+    else:
+        prefix = f"assets_manifest {entry['version']} {filename}"
     release = releases_by_tag.get(tag)
     if release is None:
         return f"{prefix}: release {tag} is missing"
@@ -519,7 +527,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--assets-manifest",
         default=None,
-        help="optional HD asset manifest path checked against release assets",
+        help=(
+            "HD asset manifest path checked against release assets "
+            f"(default: {DEFAULT_ASSETS_MANIFEST} when present)"
+        ),
     )
     parser.add_argument("--output", default=str(DEFAULT_OUTPUT), help="output catalog path ('-' for stdout)")
     parser.add_argument(
@@ -541,9 +552,12 @@ def main(argv: list[str] | None = None) -> int:
 
     releases = fetch_releases(args.repo, args.releases)
     recipe = parse_recipe(Path(args.recipe))
-    assets_manifest = (
-        parse_assets_manifest(Path(args.assets_manifest)) if args.assets_manifest else []
-    )
+    if args.assets_manifest:
+        assets_manifest = parse_assets_manifest(Path(args.assets_manifest))
+    elif DEFAULT_ASSETS_MANIFEST.exists():
+        assets_manifest = parse_assets_manifest(DEFAULT_ASSETS_MANIFEST)
+    else:
+        assets_manifest = []
     catalog, warnings = build_catalog(releases, recipe, assets_manifest)
     engine_catalog = build_engine_catalog(releases, warnings)
     for warning in warnings:

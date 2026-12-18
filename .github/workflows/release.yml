@@ -16,6 +16,7 @@ on:
       - 'scripts/release_manifest.py'
       - 'scripts/generate_release_catalog.py'
       - 'scripts/patches_manifest.txt'
+      - 'scripts/assets_manifest.txt'
   workflow_dispatch:
 
 permissions:
@@ -207,6 +208,7 @@ jobs:
         run: |
           python3 scripts/generate_release_catalog.py \
             --repo "${{ github.repository }}" \
+            --assets-manifest scripts/assets_manifest.txt \
             --output dist/hd_versions.json
 
       - name: engine_versions.json aus GitHub-Releases erzeugen
@@ -215,6 +217,7 @@ jobs:
         run: |
           python3 scripts/generate_release_catalog.py \
             --repo "${{ github.repository }}" \
+            --assets-manifest scripts/assets_manifest.txt \
             --output dist/hd_versions.json \
             --engine-output dist/engine_versions.json
 
