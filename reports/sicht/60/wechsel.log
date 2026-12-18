@@ -1,0 +1,32 @@
+# Beleg frischer Lauf 2026-12-18: sicht.sh 60 29 (SDL_VIDEODRIVER=dummy)
+# Befehle (wechsel.cmds): room 30, Leerzeile, room 29
+# ROOM CHANGE aus run/hd_state.log:
+F=0 ROOM CHANGE: entering room 29, 200 objects:
+F=2 ROOM CHANGE: entering room 30, 200 objects:
+F=32 ROOM CHANGE: entering room 29, 200 objects:
+# ROOM/Hintergrund aus run.log:
+WARNING: HD: loaded bg for room 29 (2560x1920) scale=4 (room 640x480)!
+WARNING: JEV HARNESS: ROOM 30 queued for frame 2!
+WARNING: HD: loaded bg for room 30 (2560x1920) scale=4 (room 640x480)!
+WARNING: JEV HARNESS: ROOM 30!
+WARNING: JEV HARNESS: ROOM 29 queued for frame 32!
+WARNING: HD: loaded bg for room 29 (2560x1920) scale=4 (room 640x480)!
+WARNING: JEV HARNESS: ROOM 29!
+# Dump-Zuordnung aus seq/frames.txt (jeder 3. Frame):
+00000 frame=1 arm=0 t=5
+00001 frame=4 arm=0 t=20
+00002 frame=7 arm=0 t=35
+00003 frame=10 arm=0 t=50
+00004 frame=13 arm=0 t=65
+00005 frame=16 arm=0 t=80
+00006 frame=19 arm=0 t=95
+00007 frame=22 arm=0 t=110
+00008 frame=25 arm=0 t=125
+00009 frame=28 arm=0 t=140
+00010 frame=31 arm=0 t=155
+00011 frame=34 arm=0 t=170
+00012 frame=37 arm=0 t=185
+00013 frame=40 arm=0 t=200
+00014 frame=43 arm=0 t=215
+00015 frame=46 arm=0 t=230
+# Wechsel in r_i gegen r_(i-1): idx=1 mae=76.92 (29->30), idx=11 mae=76.91 (30->29)
