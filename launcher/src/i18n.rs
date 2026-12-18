@@ -274,3 +274,126 @@ impl I18n {
         t(self.language, key)
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn from_locale_de_exact() {
+        assert_eq!(Language::from_locale("de"), Language::De);
+    }
+
+    #[test]
+    fn from_locale_de_variants() {
+        assert_eq!(Language::from_locale("de_DE.UTF-8"), Language::De);
+        assert_eq!(Language::from_locale("DE_de"), Language::De);
+    }
+
+    #[test]
+    fn from_locale_de_trims_whitespace() {
+        assert_eq!(Language::from_locale(" de_DE "), Language::De);
+    }
+
+    #[test]
+    fn from_locale_en_variants() {
+        assert_eq!(Language::from_locale("en_US.UTF-8"), Language::En);
+    }
+
+    #[test]
+    fn from_locale_empty_and_c_fall_back_to_en() {
+        assert_eq!(Language::from_locale("C"), Language::En);
+        assert_eq!(Language::from_locale(""), Language::En);
+    }
+
+    #[test]
+    fn from_locale_french_falls_back_to_en() {
+        assert_eq!(Language::from_locale("fr_FR"), Language::En);
+    }
+
+    #[test]
+    fn from_env_is_en_or_de() {
+        let language = Language::from_env();
+        assert!(matches!(language, Language::En | Language::De));
+    }
+
+    #[test]
+    fn catalog_has_55_entries_for_both_languages() {
+        assert_eq!(KEYS.len(), 55);
+        assert_eq!(catalog(Language::En).len(), 55);
+        assert_eq!(catalog(Language::De).len(), 55);
+    }
+
+    #[test]
+    fn catalog_contains_every_key_exactly_once() {
+        for language in [Language::En, Language::De] {
+            let entries = catalog(language);
+            for key in KEYS {
+                let count = entries.iter().filter(|(candidate, _)| candidate == key).count();
+                assert_eq!(count, 1, "{language:?} key {key} count {count}");
+            }
+        }
+    }
+
+    #[test]
+    fn lookup_finds_value() {
+        const SAMPLE: &[(&str, &str)] = &[("a", "alpha"), ("b", "beta")];
+        assert_eq!(lookup(SAMPLE, "a"), Some("alpha"));
+        assert_eq!(lookup(SAMPLE, "b"), Some("beta"));
+    }
+
+    #[test]
+    fn lookup_misses_unknown_key() {
+        const SAMPLE: &[(&str, &str)] = &[("a", "alpha")];
+        assert_eq!(lookup(SAMPLE, "missing"), None);
+    }
+
+    #[test]
+    fn lookup_returns_first_match_for_duplicate_key() {
+        const SAMPLE: &[(&str, &str)] = &[("dup", "first"), ("dup", "second")];
+        assert_eq!(lookup(SAMPLE, "dup"), Some("first"));
+    }
+
+    #[test]
+    fn t_english_known_key() {
+        assert_eq!(t(Language::En, "common.yes"), "yes");
+        assert_eq!(t(Language::En, "app.title"), "COMI HD Launcher");
+    }
+
+    #[test]
+    fn t_unknown_key_returns_key_itself() {
+        assert_eq!(t(Language::En, "no.such.key"), "no.such.key");
+        assert_eq!(t(Language::De, "no.such.key"), "no.such.key");
+    }
+
+    #[test]
+    fn t_german_returns_german_text() {
+        assert_eq!(t(Language::De, "common.yes"), "ja");
+        assert_eq!(t(Language::De, "status.done"), "fertig");
+        assert_eq!(t(Language::De, "action.cancel"), "Abbrechen");
+    }
+
+    #[test]
+    fn i18n_new_exposes_language() {
+        let i18n = I18n::new(Language::De);
+        assert_eq!(i18n.language(), Language::De);
+    }
+
+    #[test]
+    fn i18n_set_language_switches_language() {
+        let mut i18n = I18n::new(Language::En);
+        i18n.set_language(Language::De);
+        assert_eq!(i18n.language(), Language::De);
+        i18n.set_language(Language::En);
+        assert_eq!(i18n.language(), Language::En);
+    }
+
+    #[test]
+    fn i18n_t_uses_current_language() {
+        let mut i18n = I18n::new(Language::En);
+        assert_eq!(i18n.t("common.yes"), "yes");
+        i18n.set_language(Language::De);
+        assert_eq!(i18n.t("common.yes"), "ja");
+        assert_eq!(i18n.t("no.such.key"), "no.such.key");
+    }
+}
