@@ -39,6 +39,14 @@ class ValidateTest(unittest.TestCase):
             ["Express mode needs asset download URLs \u2014 configure them or switch mode"],
         )
 
+    def test_default_config_has_music_defaults(self):
+        self.assertEqual(
+            config.DEFAULT_CONFIG["music"],
+            {"enabled": True, "ost_dir": ""},
+        )
+        out = config.fmt(valid_express())
+        self.assertIn("Music OST", out)
+
     def test_complete_express_config_has_no_warnings(self):
         self.assertEqual(config.validate(valid_express()), [])
 

@@ -324,6 +324,219 @@ class VersionStepTest(unittest.TestCase):
                             for line in messages["warn"]), messages["warn"])
 
 
+class MusicStepTest(unittest.TestCase):
+    CUE_MAP = {
+        "100-A~1IMX": {"ost": "ost_01_One.wav"},
+        "101-B~1IMX": {"ost": "ost_02_Two.wav"},
+        "102-C~1IMX": {"ost": "ost_03_Three.wav"},
+    }
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.tmp = self._tmp.name
+        self.hd = os.path.join(self.tmp, "hd")
+        self.audio = os.path.join(self.hd, "audio")
+        os.makedirs(self.audio)
+        self.cfg = copy.deepcopy(pipeline.config.DEFAULT_CONFIG)
+        self.cfg["mode"] = "express"
+        self.cfg["music"] = {"enabled": True, "ost_dir": ""}
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def write_map(self, data=None):
+        path = os.path.join(self.tmp, "hq_music_map.json")
+        with open(path, "w", encoding="utf-8") as handle:
+            if isinstance(data, str):
+                handle.write(data)
+            else:
+                json.dump(self.CUE_MAP if data is None else data, handle)
+        return path
+
+    def write_script(self):
+        path = os.path.join(self.tmp, "convert_ost.py")
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write("#!/usr/bin/env python3\n")
+        return path
+
+    def make_ost(self, names):
+        ost_dir = os.path.join(self.tmp, "ost")
+        os.makedirs(ost_dir, exist_ok=True)
+        for name in names:
+            open(os.path.join(ost_dir, name), "wb").close()
+        return ost_dir
+
+    def call_step(self, map_path, ost_dir="", script=None, which=None, run=None):
+        messages = {"info": [], "success": [], "warn": [], "error": []}
+        runner = (mock.Mock(side_effect=AssertionError("subprocess ran unexpectedly"))
+                  if run is None else mock.Mock(side_effect=run))
+        with mock.patch.object(pipeline.ui, "info", side_effect=messages["info"].append), \
+                mock.patch.object(pipeline.ui, "success", side_effect=messages["success"].append), \
+                mock.patch.object(pipeline.ui, "warn", side_effect=messages["warn"].append), \
+                mock.patch.object(pipeline.ui, "error", side_effect=messages["error"].append), \
+                mock.patch.object(pipeline.shutil, "which", return_value=which), \
+                mock.patch.object(pipeline.subprocess, "run", runner), \
+                mock.patch.object(pipeline.urllib.request, "urlopen",
+                                  side_effect=AssertionError("network request attempted")):
+            result = pipeline.step_music(
+                self.cfg, FakeProgress(), target_dir=self.hd,
+                map_path=map_path, ost_dir=ost_dir, convert_script=script)
+        return result, messages, runner
+
+    def test_reports_installed_coverage_without_ost_or_network(self):
+        open(os.path.join(self.audio, "01 One.wav"), "wb").close()
+        map_path = self.write_map()
+
+        result, messages, runner = self.call_step(map_path)
+
+        self.assertTrue(result)
+        self.assertTrue(any("1/3 Cues" in line and self.audio in line
+                            for line in messages["info"]), messages["info"])
+        runner.assert_not_called()
+
+    def test_disabled_music_is_skipped(self):
+        self.cfg["music"]["enabled"] = False
+        map_path = self.write_map()
+
+        result, messages, runner = self.call_step(map_path)
+
+        self.assertFalse(result)
+        self.assertTrue(any("deaktiviert" in line for line in messages["info"]))
+        runner.assert_not_called()
+
+    def test_missing_map_warns_and_skips(self):
+        result, messages, _runner = self.call_step(os.path.join(self.tmp, "missing.json"))
+
+        self.assertFalse(result)
+        self.assertTrue(any("nicht lesbar" in line for line in messages["warn"]))
+
+    def test_invalid_json_map_warns_and_skips(self):
+        map_path = self.write_map("{not json")
+
+        result, messages, _runner = self.call_step(map_path)
+
+        self.assertFalse(result)
+        self.assertTrue(any("kein gueltiges JSON" in line
+                            for line in messages["warn"]), messages["warn"])
+
+    def test_cue_without_ost_warns_and_skips(self):
+        map_path = self.write_map({"100-A~1IMX": {"offset_sec": 0}})
+
+        result, messages, _runner = self.call_step(map_path)
+
+        self.assertFalse(result)
+        self.assertTrue(any("Cue 100-A~1IMX hat kein ost" in line
+                            for line in messages["warn"]), messages["warn"])
+
+    def test_missing_ost_folder_warns(self):
+        map_path = self.write_map()
+
+        result, messages, _runner = self.call_step(
+            map_path, ost_dir=os.path.join(self.tmp, "does-not-exist"))
+
+        self.assertFalse(result)
+        self.assertTrue(any("OST-Ordner nicht gefunden" in line
+                            for line in messages["warn"]), messages["warn"])
+
+    def test_no_matching_ost_files_warns(self):
+        map_path = self.write_map()
+        ost_dir = self.make_ost([])
+
+        result, messages, _runner = self.call_step(map_path, ost_dir=ost_dir)
+
+        self.assertFalse(result)
+        self.assertTrue(any("keine passenden FLAC/MP3-Dateien" in line
+                            for line in messages["warn"]), messages["warn"])
+
+    def test_missing_ffmpeg_warns_without_running_converter(self):
+        map_path = self.write_map()
+        ost_dir = self.make_ost(["01_One.flac"])
+        script = self.write_script()
+
+        result, messages, runner = self.call_step(
+            map_path, ost_dir=ost_dir, script=script, which=None)
+
+        self.assertFalse(result)
+        self.assertTrue(any("1/3 OST-Quellen" in line
+                            for line in messages["info"]), messages["info"])
+        self.assertTrue(any("ffmpeg fehlt" in line
+                            for line in messages["warn"]), messages["warn"])
+        runner.assert_not_called()
+
+    def test_missing_convert_script_warns(self):
+        map_path = self.write_map()
+        ost_dir = self.make_ost(["01_One.flac"])
+
+        result, messages, runner = self.call_step(
+            map_path, ost_dir=ost_dir,
+            script=os.path.join(self.tmp, "missing_convert.py"))
+        self.assertFalse(result)
+        self.assertTrue(any("convert_ost.py nicht gefunden" in line
+                            for line in messages["warn"]), messages["warn"])
+        runner.assert_not_called()
+
+    def test_conversion_updates_coverage_and_keeps_existing_wav(self):
+        map_path = self.write_map()
+        ost_dir = self.make_ost(["01_One.flac", "02 Two.flac"])
+        script = self.write_script()
+        existing = os.path.join(self.audio, "01 One.wav")
+        with open(existing, "wb") as handle:
+            handle.write(b"USER-KEEP-WAV")
+
+        def fake_run(args, **kwargs):
+            self.assertEqual(args[1], script)
+            self.assertEqual(args[2], ost_dir)
+            self.assertEqual(args[3], self.tmp)
+            with open(os.path.join(self.audio, "02 Two.wav"), "wb") as handle:
+                handle.write(b"FAKE-WAV")
+            return SimpleNamespace(returncode=0,
+                                   stdout="Converted 1 tracks\n", stderr="")
+
+        result, messages, runner = self.call_step(
+            map_path, ost_dir=ost_dir, script=script,
+            which="/fake/ffmpeg", run=fake_run)
+
+        self.assertTrue(result, messages)
+        runner.assert_called_once()
+        self.assertTrue(any("2/3 Cues" in line
+                            for line in messages["success"]), messages["success"])
+        self.assertTrue(any("Converted 1 tracks" in line
+                            for line in messages["info"]), messages["info"])
+        with open(existing, "rb") as handle:
+            self.assertEqual(handle.read(), b"USER-KEEP-WAV")
+
+    def test_conversion_failure_warns_clearly(self):
+        map_path = self.write_map()
+        ost_dir = self.make_ost(["01_One.flac"])
+        script = self.write_script()
+
+        result, messages, runner = self.call_step(
+            map_path, ost_dir=ost_dir, script=script,
+            which="/fake/ffmpeg",
+            run=lambda args, **kwargs: SimpleNamespace(
+                returncode=1, stdout="", stderr="ffmpeg failed boom"))
+
+        self.assertFalse(result)
+        runner.assert_called_once()
+        self.assertTrue(any("fehlgeschlagen (exit 1)" in line and "boom" in line
+                            for line in messages["warn"]), messages["warn"])
+
+    def test_complete_coverage_skips_conversion(self):
+        map_path = self.write_map()
+        ost_dir = self.make_ost(["01_One.flac", "02_Two.flac", "03_Three.mp3"])
+        for name in ("01 One.wav", "02 Two.wav", "03 Three.wav"):
+            open(os.path.join(self.audio, name), "wb").close()
+        script = self.write_script()
+
+        result, messages, runner = self.call_step(
+            map_path, ost_dir=ost_dir, script=script, which="/fake/ffmpeg")
+
+        self.assertTrue(result)
+        self.assertTrue(any("3/3 Cues" in line and "komplett" in line
+                            for line in messages["success"]), messages["success"])
+        runner.assert_not_called()
+
+
 class RunTest(unittest.TestCase):
     def make_cfg(self):
         cfg = copy.deepcopy(pipeline.config.DEFAULT_CONFIG)

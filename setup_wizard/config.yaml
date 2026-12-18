@@ -59,6 +59,13 @@ assets:
   cutscene_videos_url: ""
   cutscene_videos_checksum: ""
 
+# ── CD-quality music ─────────────────────────────────
+# Convert an existing OST folder (FLAC/MP3) to hd/audio via convert_ost.py.
+# The wizard never downloads the OST; leave ost_dir empty to skip conversion.
+music:
+  enabled: true
+  ost_dir: ""
+
 # ── ScummVM HD fork ──────────────────────────────────
 scummvm:
   source: "build"                    # build | download

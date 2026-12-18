@@ -43,6 +43,7 @@ DEFAULT_CONFIG = {
         "cutscene_videos_url": "",
         "cutscene_videos_checksum": "",
     },
+    "music": {"enabled": True, "ost_dir": ""},
     "scummvm": {
         "source": "build",
         "fork_repo": "",
@@ -173,4 +174,6 @@ def fmt(cfg: dict) -> str:
         lines += [f"  Key transparent: {cfg['alpha'].get('key_transparent', True)}"]
     if cfg["mode"] == "express":
         lines += [f"  Asset source:  {cfg['assets']['pre_upscaled_url'] or '(not set)'}"]
+    if (cfg.get("music") or {}).get("enabled", True):
+        lines += [f"  Music OST:     {(cfg.get('music') or {}).get('ost_dir') or '(not set)'}"]
     return "\n".join(lines)
