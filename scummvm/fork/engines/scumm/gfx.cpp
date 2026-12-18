@@ -949,7 +949,7 @@ void ScummEngine_v6::drawDirtyScreenParts() {
 		}
 		{
 			VirtScreen *vs = &_virtscr[kMainVirtScreen];
-			if (vs && vs->getPixels() && vs->w > 0 && vs->h > 0 && vs->pitch >= vs->w) {
+			if (vs && vs->getPixels(0, 0) && vs->w > 0 && vs->h > 0 && vs->pitch >= vs->w) {
 				const int snapW = vs->w, snapH = vs->h, snapPitch = vs->pitch;
 				if (!hdPreBlastTextPixels || hdPreBlastTextPitch != snapPitch || hdPreBlastTextH != snapH) {
 					byte *p = (byte *)realloc(hdPreBlastTextPixels, (size_t)snapPitch * snapH);
