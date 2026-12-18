@@ -8,7 +8,8 @@
 #   - SCUMMVM_BIN auf dieses Lane-Binary setzen.
 # Optional:
 #   ROOM=<raum>            Standard 87 (aus #32-Berichten; Titeltext ueber Objekt 1366)
-#   MOUSE=<x,y>            z.B. 320,225 fuer Schwierigkeitsauswahl
+#   FIFO_CMDS='4000:gmove 320 225;6000:gclick 320 225'
+#                          optionale JEV_CMD_FIFO-Kommandos mit Verzoegerung in ms
 #   FRAMES=<n>             HD_EXIT_AFTER, Standard 90
 #   SUPPRESS_OBJ=<objnr>   erzeugt zusaetzlichen Lauf mit suppress=true nur fuer diese
 #                          Objektnummer in einer temporaeren object_map-Kopie im Run-Ordner
@@ -21,7 +22,7 @@ BIN="${SCUMMVM_BIN:-$LANE/scummvm/fork/build-x11/scummvm}"
 INI="${SCUMMVM_INI:-$MAIN/release/linux/scummvm_video.ini}"
 ROOM="${ROOM:-87}"
 FRAMES="${FRAMES:-90}"
-MOUSE="${MOUSE:-104,56}"
+FIFO_CMDS="${FIFO_CMDS:-}"
 SUPPRESS_OBJ="${SUPPRESS_OBJ:-}"
 DISPLAY_NUM="${DISPLAY:-:99}"
 
@@ -53,18 +54,35 @@ for line in open(src,encoding='utf-8',errors='ignore'):
         out.append('hdfontoff=true\n')
 open(dst,'w',encoding='utf-8').write(''.join(out))
 PY
+  local fifo_env=()
+  if [ -n "$FIFO_CMDS" ]; then
+    mkfifo "$dir/cmd.fifo"
+    python3 - "$dir/cmd.fifo" "$FIFO_CMDS" <<'PY' &
+import sys,time
+fifo,spec=sys.argv[1],sys.argv[2]
+for token in spec.split(';'):
+    token=token.strip()
+    if not token: continue
+    ms,cmd=token.split(':',1)
+    time.sleep(int(ms)/1000.0)
+    with open(fifo,'a',encoding='utf-8') as f:
+        f.write(cmd.strip()+'\n')
+PY
+    fifo_env=(JEV_CMD_FIFO="$dir/cmd.fifo")
+  fi
   (
     cd "$dir"
     rm -f hd_state.log hd_room.txt hd_fg.log hd_fg_region.log hd_col.log
     timeout -k 5 120 env DISPLAY="$DISPLAY_NUM" \
       HD_DUMP_SEQ=1 HD_DUMP_DIR="$dir/dumps" HD_CAPTURE_ROOM="$ROOM" \
-      HD_DUMP_AT=1 HD_CAPTURE_FRAME=1 HD_CAPTURE_STEP=3 HD_FIXED_DELTA=20 \
+      HD_CAPTURE_FRAME=1 HD_CAPTURE_STEP=3 HD_FIXED_DELTA=20 \
       HD_EXIT_AFTER_SHOTS="$FRAMES" HD_STATE_LOG=1 HD_TRACE_DRAW=1 \
-      HD_TRACE_ARM=1 HD_SPY=1 HD_MOUSE_AT="$MOUSE" \
+      HD_TRACE_ARM=1 HD_SPY=1 "${fifo_env[@]}" \
       "$BIN" --config="$dir/scummvm.ini" --path=game --boot-param="$ROOM" comi \
       >run.log 2>&1
     echo "$label rc=$?"
   )
+  rm -f "$dir/cmd.fifo"
 }
 
 run_one mit_8bit 1 "$MAIN/hd"
@@ -97,4 +115,4 @@ cat <<EOF
 Fertig. Dumps:
   $HERE/run_mit_8bit/dumps
   $HERE/run_hd_font/dumps
-<<'EOF'
+EOF

@@ -128,7 +128,8 @@ Aufruf (Beispiel Raum 87, Titelband; Binary vorher bauen und setzen):
 ```
 cd $LANE
 SCUMMVM_BIN=$LANE/scummvm/fork/build-x11/scummvm \
-  ROOM=87 MOUSE=320,225 FRAMES=90 SUPPRESS_OBJ=1366 \
+  ROOM=87 FRAMES=90 SUPPRESS_OBJ=1366 \
+  FIFO_CMDS='4000:gmove 320 225;6000:gclick 320 225' \
   bash reports/konform/issue36/repro/repro_issue36.sh
 
 python3 reports/konform/issue36/repro/measure_issue36_text_cover.py \
@@ -138,7 +139,7 @@ python3 reports/konform/issue36/repro/measure_issue36_text_cover.py \
   --box 740,180,1200,640 --text-color 255,211,83 --tol 45
 ```
 
-(Box und Frame-Nummer sind nach dem tatsaechlich getroffenen Moment zu waehlen;
+(Maus/Klick laufen ueber `JEV_CMD_FIFO`/`FIFO_CMDS`, nicht ueber ein nicht mehr vorhandenes `HD_MOUSE_AT`. Box und Frame-Nummer sind nach dem tatsaechlich getroffenen Moment zu waehlen;
 die Zeilen `JEV SAY`, `ROOM OBJ`, `DRAW raumobj`/`DRAW objekt`, `CULL`, `RENDER`,
 `step2.7 fonts`, `FRAMESTATE` stehen im jeweiligen `hd_state.log`.)
 
