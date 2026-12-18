@@ -30,6 +30,9 @@ import sys
 import cv2
 import numpy as np
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from alpha_speckles import schliesse_kleine_alpha_inseln, zaehle_alpha_sprenkel  # noqa: E402
+
 
 def kleine_innenloecher(alpha, max_hole):
     """Labelt Alpha-0-Bereiche (8er-Nachbarschaft) und liefert die kleinen,
@@ -87,17 +90,78 @@ def repariere(img, max_hole):
     return out, len(treffer), int(kreis.sum())
 
 
+def repariere_nur_alpha(img, max_hole=64):
+    """Wie ``repariere``, aber nur der Alpha-Kanal wird geaendert (RGB bytegleich)."""
+    if img is None or img.ndim != 3 or img.shape[2] != 4:
+        return img, 0, 0
+    alpha_neu, anzahl, px, _big, _mask = schliesse_kleine_alpha_inseln(img[:, :, 3], max_hole)
+    out = img.copy()
+    out[:, :, 3] = alpha_neu
+    return out, anzahl, px
+
+
+def messe(img, max_hole=64):
+    if img is None or img.ndim != 3 or img.shape[2] != 4:
+        return {"small_holes": 0, "small_px": 0, "big_holes": 0, "big_max_px": 0}
+    return zaehle_alpha_sprenkel(img[:, :, 3], max_hole)
+
+
+def _count(args):
+    from PIL import Image
+    names = sorted(n for n in os.listdir(args.input) if n.lower().endswith('.png'))
+    meldend = 0
+    melde_px = 0
+    gesamt_dateien = 0
+    gesamt_px = 0
+    zeilen = []
+    for name in names:
+        p = os.path.join(args.input, name)
+        with Image.open(p) as im:
+            alpha = np.array(im.convert('RGBA'))[:, :, 3]
+        m = zaehle_alpha_sprenkel(alpha, args.max_hole)
+        if m['small_holes']:
+            gesamt_dateien += 1
+            gesamt_px += m['small_px']
+        if m['small_px'] >= args.min_file_px and m['small_holes']:
+            meldend += 1
+            melde_px += m['small_px']
+            zeilen.append((name, m['small_holes'], m['small_px'], m['big_holes'], m['big_max_px']))
+    print('Quelle: %s' % args.input)
+    print('Bilder: %d' % len(names))
+    print('Konnektivitaet: 8, Schwelle: < %d px, Meldegrenze: >= %d px/Datei'
+          % (args.max_hole, args.min_file_px))
+    print('Dateien mit Sprenkeln (alle): %d, Sprenkelpixel: %d' % (gesamt_dateien, gesamt_px))
+    print('Dateien mit Sprenkeln (>= %d px): %d, Sprenkelpixel: %d'
+          % (args.min_file_px, meldend, melde_px))
+    if args.report:
+        with open(args.report, 'w', newline='') as fh:
+            writer = csv.writer(fh)
+            writer.writerow(['file', 'small_holes', 'small_px', 'big_holes', 'big_max_px'])
+            writer.writerows(zeilen)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--input', required=True, help='Quellordner mit RGBA-PNGs')
-    ap.add_argument('--output', required=True, help='Zielordner (getrennt vom Produktionspack)')
+    ap.add_argument('--output', default=None, help='Zielordner (getrennt vom Produktionspack)')
     ap.add_argument('--max-hole', type=int, default=64,
                     help='maximale Flaeche in Pixeln, die noch geschlossen wird (Standard 64)')
     ap.add_argument('--report', default=None, help='CSV mit Datei/Loecher/Pixel')
     ap.add_argument('--in-place', action='store_true',
                     help='Quelle direkt ueberschreiben (nur nach Sicherung)')
+    ap.add_argument('--alpha-only', action='store_true',
+                    help='nur Alpha fuellen, RGB bleibt bytegleich')
+    ap.add_argument('--count', action='store_true',
+                    help='nur messen (8er-Nachbarschaft, < max-hole px)')
+    ap.add_argument('--min-file-px', type=int, default=0,
+                    help='beim Zaehlen erst Dateien ab dieser Sprenkelsumme melden')
     args = ap.parse_args()
 
+    if args.count:
+        _count(args)
+        return
+    if not args.output:
+        raise SystemExit('--output fehlt')
     if os.path.abspath(args.input) == os.path.abspath(args.output) and not args.in_place:
         raise SystemExit('--input und --output sind gleich; ohne --in-place wird nicht ueberschrieben')
     if not args.in_place:
@@ -112,7 +176,10 @@ def main():
         src = os.path.join(args.input, name)
         dst = os.path.join(args.output, name)
         img = cv2.imread(src, cv2.IMREAD_UNCHANGED)
-        neu, anzahl, px = repariere(img, args.max_hole)
+        if args.alpha_only:
+            neu, anzahl, px = repariere_nur_alpha(img, args.max_hole)
+        else:
+            neu, anzahl, px = repariere(img, args.max_hole)
         if anzahl:
             dateien += 1
             loecher += anzahl
