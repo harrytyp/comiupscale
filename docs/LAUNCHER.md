@@ -738,3 +738,138 @@ modelliert (`launcher/src/app.rs:121-176`).
   lokale Prüfung liegen in `scummvm/fork/engines/scumm/hd_settings.*`
   (`reports/launcher/phase4-hd-settings.md:5-18`,
   `reports/launcher/phase4-hd-tab.md:5-24`).
+
+## Installationsweg und Abdeckung des Launchers (aus README verschoben)
+
+The user path is the one-click Launcher in [`launcher/`](../launcher/); see
+[`LAUNCHER.md`](LAUNCHER.md) for screens, services, state and limits. It is the
+single visible desktop surface for installation, HD packages, Full upscaling, updates,
+repair and the bug report, and it is designed as one download: the Launcher package
+contains only the Launcher, while engine, HD packages, pipeline, tools, models and ffmpeg
+are loaded on demand as separate components (`docs/LAUNCHER_PLAN.md:7`,
+`docs/LAUNCHER_PLAN.md:17-19`). Build the
+Launcher from source with `./launcher/cargo.sh`; release artefacts are assembled by
+`scripts/release_manifest.py` for `linux-x64`, `windows-x64` and `macos-arm64`
+(`scripts/release_manifest.py:30`), and a real tag run on a GitHub runner is not measured
+yet (`reports/launcher/phase54-report.md:121-124`).
+
+What the Launcher covers on this stand (services are tested with fixtures; see
+`reports/launcher/`):
+
+- **Installation and portable state:** the express service validates game folder and
+  lock, loads engine and HD packages, applies patches, checks the pack and writes
+  `comi-hd-state.json` plus `scummvm.ini` atomically
+  (`launcher/src/services/install.rs:425-445`, `launcher/src/services/install.rs:649-653`,
+  `reports/launcher/phase32-bericht.md:14-32`).
+  The default install is portable in the chosen folder with the state file next to engine
+  and HD; window size (`window.txt`) and the component cache stay under the OS user
+  config/cache directories (`launcher/src/services/components.rs:305-320`,
+  `launcher/src/app.rs:1153-1181`).
+- **HD versions and recipes:** `hd_versions.json` lists the `hd_assets_v*` releases with
+  components, size, notes link, `complete` and recipe; `scripts/generate_release_catalog.py`
+  builds it from GitHub releases and `scripts/patches_manifest.txt` and marks versions
+  with missing assets or recipes as `complete: false`
+  (`reports/launcher/phase54-report.md:12-26`, `reports/launcher/phase54-report.md:38-45`).
+- **Engine builds:** the Engine tab reads a real `engine_versions.json` from cache,
+  install or working folder and switches builds via `switch_engine`, recording
+  `engine_version` and `engine_file_hashes`; files already in the installation or cache
+  are reused (`launcher/src/services/engine_versions.rs:584`,
+  `launcher/src/services/engine_versions.rs:768-786`,
+  `launcher/src/services/engine_versions.rs:920-952`,
+  `reports/launcher/phase55-report.md:19-24`, `reports/launcher/phase55-report.md:25-48`).
+- **Updates and rollback:** update check, self-update helper (staging `.comi-update`,
+  SHA-256 checks, backup and rollback on error, result `.comi-update-result.json` read at
+  the next start) and rollback to earlier stable launcher/engine combinations; saves,
+  `hd/audio`, `hd/videos`, `scummvm.ini` and state stay protected
+  (`launcher/src/services/updater.rs:1005`, `launcher/src/services/updater.rs:1346`,
+  `launcher/src/services/updater.rs:1421`, `launcher/src/services/updater.rs:1533`,
+  `launcher/src/services/updater.rs:2330`, `reports/launcher/phase52-report.md:15-21`,
+  `reports/launcher/phase52-report.md:48-61`, `reports/launcher/phase53-report.md:32-43`,
+  `reports/launcher/phase53-report.md:67-73`).
+- **ScummVM HD tab:** for COMI game domains, the game options gain an "HD" tab with
+  `hd_enabled`, `hq_music`, `hd_path` (edit, browse, clear), a status line and the local
+  "Check HD Pack" button; it checks the local folder only and does not download or run
+  the pipeline (`reports/launcher/phase4-hd-tab.md:18-26`,
+  `reports/launcher/phase4-hd-settings.md:6`, `docs/LAUNCHER_PLAN.md:105`,
+  `docs/LAUNCHER_PLAN.md:153`).
+- **Extras:** 4K cutscenes from archive.org into `hd/videos` with selection, resume,
+  MD5 check where provided and state (`launcher/src/services/videos.rs:315`,
+  `reports/launcher/phase71-report.md:27-35`); CD music import picks an OST folder,
+  counts coverage of the 125 cues, loads ffmpeg on demand and calls
+  `tools/music_map/convert_ost.py` (`launcher/src/services/music.rs:104`,
+  `launcher/src/services/music.rs:163`, `reports/launcher/phase72-report.md:36-41`,
+  `reports/launcher/phase72-report.md:86-96`).
+- **Full upscaler:** the Upscaler tab runs the existing Python pipeline through
+  `setup_wizard/bridge.py` as an argument list, checks GPU/Vulkan, RAM, disk and
+  component status before starting, holds the machine lock, supports resume and aborts
+  only its own process tree (`launcher/src/services/pipeline.rs:692`,
+  `launcher/src/services/pipeline.rs:950`, `reports/launcher/phase63-report.md:7-16`).
+
+What the Launcher does not cover on this stand:
+
+- **No Android build.** The capability matrix prepares Android only
+  (`launcher/src/services/platform_caps.rs:9-64`): on Android the four desktop-only
+  capabilities `full_upscaler`, `self_build`, `local_videos` and `music_conversion` are
+  all `false`; `Page::available_on` filters Upscaler, Extras and Build out of the
+  navigation and those pages show the unavailable notice
+  (`launcher/src/app.rs:42-50`, `launcher/src/screens.rs:306-332`). Core services
+  (installation, packs, catalog, engine, update, state) stay unrestricted
+  (`launcher/src/services/platform_caps.rs:3-6`,
+  `reports/launcher/phase75-report.md:12-18`, `reports/launcher/phase75-report.md:41-42`).
+- **Self-build runs from the Build screen; switching back is still open.** The Build
+  screen starts local preflight/build/cancel via `build_preflight_action`,
+  `build_start_action` and `build_cancel_action`
+  (`launcher/src/screens.rs:1765`, `launcher/src/app.rs:3213-3232`,
+  `launcher/src/app.rs:3276`, `launcher/src/app.rs:3329`); a successful build is
+  checked and adopted as `official_build=false`
+  (`launcher/src/app.rs:3130-3155`, tests `build_adopt`, `build_screen`). Remote source
+  is a GitHub tarball (`launcher/src/services/build.rs:475`,
+  `launcher/src/app.rs:3223-3229`), but remote build/adoption and the Windows path are
+  not end-to-end tested, and switching from a local build back to the official binary
+  (`.official.bak` is only stored) is not wired
+  (`reports/launcher/build-adopt-report.md:81-93`). Windows/MSYS2/WSL and on-demand
+  toolchain installation are not part of the Build screen
+  (`launcher/src/services/build.rs:590-629`,
+  `reports/launcher/phase74-report.md:159-162`).
+- **Two primary buttons are still demo-only.** Setup, Logs, Versions, Update, Engine,
+  Upscaler, Extras and Build call real services or read/write state: Setup checks the
+  game folder, checks the BYOD folder, starts Express installation and opens shop links
+  (`launcher/src/app.rs:1933`, `:2216-2234`, `:2279-2294`); Packs shows state and
+  repairs components (`:1459-1479`); Settings reads state and writes the language
+  (`:2388-2403`); Logs shows the log preview and saves the report / opens the issue
+  (`:1244-1291`); Versions switches the HD version (`:1016-1088`); Update checks,
+  exposes notes and rolls back (`:2693`, `:2824`, `:2847`); Engine, Upscaler, Extras
+  and Build call their services (`:1006`, `:1794-1803`, `:1859-1883`, `:3213-3333`).
+  Still demo-only are the primary `action-button` handlers on Packs ("Fehlende Pakete
+  laden") and Settings ("Einstellungen speichern"): both use `action_button` ->
+  `primary_action`, which only changes the local stage
+  (`launcher/src/screens.rs:527-529`, `:561-566`, `:1354`, `:1481`).
+- **Music import needs a complete ffmpeg spec.** The repo entry `ffmpeg` in
+  `setup_wizard/pipeline_components.json:140-156` is `unvollstaendig` (`:155`); a real
+  import therefore stops with a clear error and loads nothing until that spec is
+  completed (`launcher/src/services/music.rs:214`,
+  `launcher/src/services/components.rs:792-801`,
+  `reports/launcher/phase72-report.md:108-116`).
+- **Engine catalog is generated at release time, not shipped in the repo.** The
+  release workflow builds `engine_versions.json` with
+  `scripts/generate_release_catalog.py` and uploads it as an artifact
+  (`.github/workflows/release.yml:214-231`); no `engine_versions.json` is tracked in
+  the repo. If the file is missing at runtime, the Engine tab reports
+  `engine catalog: no engine_versions.json found`
+  (`reports/launcher/phase55-report.md:104-108`). Interactive GUI clicks and a real
+  archive.org request are still not measured
+  (`reports/launcher/phase55-report.md:109-112`,
+  `reports/launcher/phase71-report.md:127-133`).
+- **Full-run components are still incomplete.** Required entries whose manifest spec is
+  `unvollstaendig` are refused rather than silently installed
+  (`setup_wizard/pipeline_components.json:155`,
+  `launcher/src/services/components.rs:792-801`,
+  `reports/launcher/phase61-report.md:86-92`).
+- **No signing or notarization.** Windows code signing and macOS notarization are not
+  set up; systems show SmartScreen/Gatekeeper warnings unless keys or identities are
+  provided (`docs/LAUNCHER_PLAN.md:147`).
+
+The Launcher is GPL v3; Rune is MIT, fonts are OFL, tool/model licenses belong in the
+manifest, and no game art ships in the Launcher without user data
+(`docs/LAUNCHER_PLAN.md:146`). Game data and art remain unlicensed and belong to
+LucasArts / Disney (`LICENSING.md`).
