@@ -124,9 +124,17 @@ Ergebnis **rc=0**: 1237 Log-Zeilen, 736 `C++`-Uebersetzungen, am Ende
 
 - `origin/main` war nach dem externen Merge bereits `ee603143`; der
   Lane-Branch wurde auf `ee603143` fast-forwarded.
-- Der erste Berichts-Commit wird mit `git push origin HEAD:main` gepusht;
-  der tatsaechliche Hash und `git log --oneline origin/main -3` stehen im
-  Nachtrag unten.
+- Erster Berichts-Commit: `69625269` (`Bericht: Coder-Branches #40/#32
+  geprueft, wizard-teil3/4 bereits auf main (1218f)`).
+- Push: `git push origin HEAD:main` -> `ee603143..69625269  HEAD -> main`,
+  rc=0; `git ls-remote --heads origin main` = `69625269`.
+- `git log --oneline origin/main -3` nach diesem Push:
+
+```
+69625269 Bericht: Coder-Branches #40/#32 geprueft, wizard-teil3/4 bereits auf main (1218f)
+ee603143 Merge branch 'wizard-teil4-40': Issue #40 Bestandsaufnahme Setup-Wizard ohne Videopfad vollstaendig (teil4)
+6ced1764 Merge branch 'wizard-teil3-40': Issue #40 Setup-Wizard bindet CD-Musik ein (step_music, Cue-Abdeckung, lokaler OST-Import)
+```
 
 ## Score
 
@@ -139,5 +147,6 @@ PSP: matched 5 von 5 Port-Frames gegen 9 Referenzframes, 0 davon leer, 3 verschi
 COMI: 12 offene Issues, 982 HD-Objekte, 0 fehlende State-Dateien
 ```
 
-Nach dem Commit dieses Berichts folgt die Hash-/Log-Nachtragung auf dem
-Lane-Branch und der Push auf `origin/main`.
+Der erste Stand dieses Berichts ist Commit `69625269` auf `origin/main`;
+diese Hash-/Log-Nachtragung folgt als reiner Berichts-Commit auf dem
+Lane-Branch und wird ebenfalls auf `origin/main` gepusht.
