@@ -1,0 +1,27 @@
+{
+  "issue": 15,
+  "title": "Inventar-Ebenen-Reihenfolge: offenes Inventar Raum 19 mit HD_LAYER_MODEL=1 (Bit 52)",
+  "room": 19,
+  "stand": "2026-12-18",
+  "schalter": "HD_LAYER_MODEL",
+  "schalter_bit": 52,
+  "schalter_wert": "1",
+  "schalter_wirksam": true,
+  "schalter_beleg": "gfx.cpp:166 kHdDbgLayerModel = 1ull << 52; gfx.cpp:220 { kHdDbgLayerModel, \"HD_LAYER_MODEL\" }; gfx.cpp:278 hdLayerModelOn(); gfx.cpp:303-305 hdLayerUiOverHd() (UI 40 ueber HD_OBJEKTE 30); docs/DEBUG-FEATURES.md:83-90; reports/konform/BEFUND_EBENEN15.md:3-8,17-28. HD_EBENEN_FIX wird nicht mehr verwendet.",
+  "findings": [
+    "Auf main ist der gueltige Ebenen-Schalter HD_LAYER_MODEL (Bit 52): grep -n 'HD_LAYER_MODEL' scummvm/fork/engines/scumm/gfx.cpp ergibt 220 ({ kHdDbgLayerModel, \"HD_LAYER_MODEL\" }), 300, 2483, 3068, 5362; Definition gfx.cpp:166 kHdDbgLayerModel = 1ull << 52, Tabelle gfx.cpp:220, Maske gfx.cpp:246-259, hdLayerModelOn() gfx.cpp:277-279, Reihenfolge hdLayerUiOverHd() gfx.cpp:303-305 (kHdLayerUi=40 > kHdLayerHdObjekte=30). Eingesetzter Wert: HD_LAYER_MODEL=1. HD_EBENEN_FIX wird nicht verwendet.",
+    "Frischer Lauf mit sicht.sh 15 19 0 im Lane-Worktree, Schalter HD_LAYER_MODEL=1 gesetzt (Bit 52), zusaetzlich wie im offenen Inventarweg HD_LOAD_SLOT=99, HD_JUMP_ROOM=19, HD_CAPTURE_INV=1, SICHT_FRAMES=45; 48 h/r-Frames, ausrichtung.txt sicher (Korrelation 0.968, mittlere Differenz 14.11).",
+    "Der Rechtsklick rclick 320 2 oeffnet das Brett ab Frame 46+ (h00020-h00028 offen, r 640x480, h 1280x960); ab h00029 folgt eine Kamerafahrt (r nur noch 300x480). Das automatisch gewaehlte Paar h00030 liegt hinter der Kamerafahrt und passt nicht in das Fenster 0,720,900,240. Deshalb aus derselben frischen Sequenz das beste offene Frame vor der Kamerafahrt h00028/r00028 (F=85, inv offen) nach derselben Korrelationsformel wie sicht.sh gewaehlt.",
+    "Fenster 0,720,900,240 (untere Leiste): Luma HD 50.50 gegen 8-Bit 52.30; im Diff weichen 25837 von 216000 Pixeln ab (11.96 %). Die offenen Raum-19-Bilder sind pixelgleich zum vorherigen Lauf mit Bit 52 aus (sicht15-gate, h00028: hd.png diff 0 Byte); der Schalter ist auf main gesetzt und wird gelesen, aendert hier aber die offene Brettszene nicht (deckt sich mit reports/konform/BEFUND_EBENEN15.md zur Ebenen-Reihenfolge).",
+    "Vision-Gate-Frage: Sind im rechten HD-Bild Kostueme oder Figurenteile ueber der Inventarleiste sichtbar, die im linken 8-Bit-Bild darunter liegen? Ergebnis siehe reports/sicht/15-ebenen/vision_gate/ergebnis.json."
+  ],
+  "questions": [
+    {
+      "text": "Bestaetigt das frische offene Sichtpaar Raum 19 mit HD_LAYER_MODEL=1 (Bit 52), dass im offenen Inventar keine Kostueme/Figuren ueber der Inventarleiste liegen, und kann #15 insoweit geschlossen werden?",
+      "options": [
+        "a) Ja, im offenen Inventar schliessen; offene Punkte getrennt fuehren.",
+        "b) Nein, offen lassen; Grund/Bildstelle nennen."
+      ]
+    }
+  ]
+}
