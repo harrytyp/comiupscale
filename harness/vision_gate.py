@@ -484,7 +484,9 @@ def gate(req: dict, out_dir: Path | None = None) -> tuple[int, dict]:
 
     belege = {"montage": str(montage), "primary": PRIMARY, "primary_antwort": antwort1,
               "cross": CROSS if verwende_gegenprobe else None, "cross_antwort": antwort2,
-              "tokens": tok1 + tok2, "raumkatalog": beschr}
+              "tokens": tok1 + tok2, "raumkatalog": beschr,
+              "katalog_abgleich": daten.get("katalog_abgleich"),
+              "magenta_anteil": daten.get("magenta_anteil")}
     if antwort1.startswith("[FEHLER]"):
         return ergebnis("unklar", None, dict(belege, status_text="primaeres Modell nicht erreichbar"))
     if req.get("erwartung") and jn1 == "unklar":
