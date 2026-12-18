@@ -193,11 +193,14 @@ Engine = ScummVM-Fork C++ mit HD-Tab in EditGameDialog
 - `launcher/Cargo.toml` (Workspace, Rune-Pin, `[patch.crates-io]` laut Rune-README)
 - `launcher/rust-toolchain.toml`
 - `launcher/RUNE_REV`
-- `launcher/rune.toml` falls Rune-CLI-Konventionen genutzt werden
+- entfallen (Rune-CLI-Konventionen werden heute über `launcher/RUNE_REV` und `launcher/Cargo.toml` geführt)
+  - Status 2026-12-18: Pfadangabe entfallen; heute `launcher/RUNE_REV` und `launcher/Cargo.toml` (Liste: `ls launcher`).
 - `launcher/src/main.rs`, `launcher/src/app.rs`, `launcher/src/theme.rs`, `launcher/src/i18n.rs`
-- `launcher/src/screens/*.rs` (home, setup, versions, packs, upscaler, extras, build, settings, update)
+- entfallen: Screen-Einzeldateien (home, setup, versions, packs, upscaler, extras, build, settings, update)
+  - Status 2026-12-18: entfallen; heute `launcher/src/screens.rs` (Liste: `ls launcher/src`).
 - `launcher/src/services/{manifest,state,download,archive,game,engine,engine_versions,catalog,build,pipeline,updater,report,music,videos}.rs`
-- `launcher/src/platform/{mod,windows,linux,macos}.rs` für kleine native Shims
+- `launcher/src/platform/mod.rs` für kleine native Shims (weitere Plattform-Einzeldateien entfallen)
+  - Status 2026-12-18: Plattform-Einzeldateien entfallen; heute `launcher/src/platform/mod.rs` (Liste: `ls launcher/src/platform`).
 - `launcher/assets/fonts/` plus Lizenzdateien, `launcher/assets/art/` mit eigenen SVG/PNG
 - `launcher/tests/` Unit- und Integrationstests, `launcher/tests/snapshots/`
 
@@ -267,15 +270,18 @@ Jeder Task endet mit Test und Commit unter der echten GitHub-Identität (`harryt
   - Vorgehen: Farbpalette (tiefes Ozeanblau, warmes Pergament, Messing/Gold, Rum-Braun, Tropengrün), Typografie (zwei freie Fonts, OFL), eigene SVG-Ornamente: Kompassrose, Karte, Seilrahmen, Papagei/Welle nur als eigene Zeichnungen, keine kopierten Spielmarken. Button-, Karten-, Fortschritts-, Dialog- und Tab-Styles zentral.
   - Test: `cargo test theme_contrast` prüft WCAG-AA-Kontrast für Text/Hintergrund; Test lädt alle Fonts und schlägt bei fehlender Lizenzdatei fehl.
 - **Task 1.2: App-Shell und Navigation**
-  - Dateien: `launcher/src/app.rs`, `launcher/src/screens/mod.rs`, `screens/home.rs`, `screens/settings.rs`
+  - Dateien: `launcher/src/app.rs`, entfallen: Screen-Einzeldateien (home, settings)
+  - Status 2026-12-18: entfallen; heute `launcher/src/screens.rs` (Liste: `ls launcher/src`).
   - Vorgehen: Fensterrahmen mit eigenem Look, Navigation zwischen Home, Setup, Pakete, Upscaler, Extras, Einstellungen, Update, Zurück-Verhalten, Fenstergröße merken. State-Halter für Demo-/Echtzustand.
   - Test: `--headless --page home` und `settings` rendern ohne Fehler; Elementbaum enthält Navigation und "Spielen"-Button; Snapshot-Test mit Toleranz.
 - **Task 1.3: Setup-, Paket-, Upscaler-, Extras-Screens als Zustandsvarianten**
-  - Dateien: `launcher/src/screens/{setup,packs,upscaler,extras,update}.rs`
+  - Dateien: entfallen (Screens setup, packs, upscaler, extras, update)
+  - Status 2026-12-18: entfallen; heute `launcher/src/screens.rs` (Liste: `ls launcher/src`).
   - Vorgehen: Jeder Screen mit mindestens den Zuständen leer, läuft, Fehler, erfolgreich, deaktiviert; responsive Layouts für 1280x800 und 390x844; Logfenster scrollbar, Fortschrittsbalken mit Schrittliste.
   - Test: Headless-Render aller Screens/Zustände, Dump prüft Labels/Buttons/Disabled, Snapshot-Pixeltoleranz; ein Test bricht bei überlappenden Elementen oder abgeschnittenem Text (Element-Bounds).
 - **Task 1.4: Sichtprüfung an Kolja**
-  - Dateien: HTML unter `reports/sicht/launcher-theme/index.html` nach Projektregel `visual-review-html.md`
+  - Dateien: HTML-Sichtprüfung (Pfad entfallen; heute `reports/sicht/`) nach Projektregel `visual-review-html.md`
+  - Status 2026-12-18: Pfadangabe entfallen; heutige Sichtbelege unter `reports/sicht/` und `reports/launcher/`.
   - Test/Abnahme: Screenshots aller Hauptscreens in voller Auflösung als gesammelte HTML, Original-Assets und Fonts genannt; Freigabe durch Kolja vor weiterem UI-Commit.
 
 ### Phase 2: Kernservices, Manifest, Download, State, Patchkette
@@ -283,7 +289,8 @@ Jeder Task endet mit Test und Commit unter der echten GitHub-Identität (`harryt
 **Ziel:** Alle lokalen Datenoperationen ohne UI und ohne Netzwerk laufen und sind testbar.
 
 - **Task 2.1: Manifest- und State-Typen**
-  - Dateien: `launcher/src/services/manifest.rs`, `state.rs`, Testfixtures `launcher/tests/fixtures/*.json`
+  - Dateien: `launcher/src/services/manifest.rs`, `state.rs`, Testfixtures entfallen
+  - Status 2026-12-18: Testfixture-Pfad entfallen; heute `launcher/tests/` ohne Fixture-Unterordner (Liste: `ls launcher/tests`).
   - Vorgehen: Schemas definieren: `release.json` (Launcher, Engine je Plattform, Version, URL, Größe, SHA-256), `hd_packages.json` (Basis- und Patch-Pakete, Bausteine, Größe, SHA-256), `comi-hd-state.json`. Versionierte Deserialisierung, unbekannte Felder tolerieren, Pflichtfelder ablehnen.
   - Test: Unit-Tests für gültige/fehlende/kaputte Manifeste, atomares Schreiben von State (tmp + rename), Erhalt unbekannter Nutzerfelder nicht nötig, aber klare Fehlermeldungen.
 - **Task 2.2: Sichere Archive und Pfade**
@@ -299,7 +306,8 @@ Jeder Task endet mit Test und Commit unter der echten GitHub-Identität (`harryt
   - Vorgehen: Patch-Manifest in Reihenfolge anwenden, Datei-Hashes aus `SHA256SUMS` im Paket prüfen, Marker `.patches` führen, idempotent; `hd.json` schreiben/prüfen, Bausteine zählen; BYOD-Paket akzeptieren.
   - Test: Zweiter Lauf wendet 0 Patches an; falscher Dateihash bricht ab; fehlender Basisordner meldet den Baustein; BYOD-Ordner bestehen/failt korrekt.
 - **Task 2.5: On-Demand-Komponentenmanager**
-  - Dateien: `launcher/src/services/components.rs`, Tests `launcher/tests/components.rs`
+  - Dateien: `launcher/src/services/components.rs`, Tests entfallen
+  - Status 2026-12-18: Testdatei-Pfad entfallen; heutige Tests unter `launcher/tests/` (Liste: `ls launcher/tests`).
   - Vorgehen: Bedarfsauflösung pro Funktion (Basis-Engine, Express-HD, Full-Pipeline, Alpha-Bleed, Musik-ffmpeg, Videos), Status je Komponente vorhanden/fehlt/veraltet/korrupt, versionierter Cache im Launcher-Datenordner, Pfad je OS, Prüfung per SHA-256, Reparatur, Belegung anzeigen. Keine Komponente im Launcher-Binary oder Release-Paket.
   - Test: Frischer Cache lädt nur die Komponente, die die angeforderte Funktion braucht; zweiter Aufruf lädt nichts; manipulierte Datei wird als korrupt erkannt und neu geladen; Offline-Aufruf mit vorhandener Komponente klappt, ohne vorhandene Komponente gibt klare Meldung mit Bedarf; Release-Paket-Test stellt sicher, dass Launcher-Asset keine Python-, Tool-, Modell- oder ffmpeg-Dateien enthält.
 
@@ -312,7 +320,8 @@ Jeder Task endet mit Test und Commit unter der echten GitHub-Identität (`harryt
   - Vorgehen: Dateienliste zentral (`COMI.LA0..LA2`, `RESOURCE`, `MUSIC`, `SOUND`, `VOXDISK1.BAT`), Ordner wählen, Steam/GOG-Kandidaten suchen, Pfad normalisieren, Fehlende Dateien einzeln melden.
   - Test: Testordner mit allen Dateien besteht, jeder einzelne fehlende Fall wird gemeldet; Linux/macOS-Pfade und Windows-Pfade in Unit-Tests (plattformneutral konstruiert).
 - **Task 3.2: Express-Installationsfluss**
-  - Dateien: `launcher/src/screens/setup.rs`, `services/install.rs`, Integrationstests `launcher/tests/install_flow.rs`
+  - Dateien: Screen-Datei entfallen, `services/install.rs`, Integrationstests entfallen
+  - Status 2026-12-18: Screen- und Integrationstest-Pfad entfallen; heute `launcher/src/screens.rs` und `launcher/tests/` (Listen: `ls launcher/src`, `ls launcher/tests`).
   - Vorgehen: Zielordner prüfen/schreiben, Engine-Komponente nur laden wenn nicht vorhanden oder veraltet, HD-Basis- und Patch-Pakete nur für fehlende Bausteine laden, entpacken, manifest, packcheck, State schreiben, `scummvm.ini` erzeugen. UI zeigt Phase und Fortschritt.
   - Test: Lokaler Server liefert Fixture-Pakete; kompletter Lauf in Temp-Ordner exit 0, State korrekt, `hd.json` korrekt, `.patches` korrekt, erneuter Lauf lädt nichts neu; Hashfehler bricht mit klarer Meldung und sauberem State ab; frischer Lauf lädt nur Engine und HD-Pakete, kein Pipeline-Paket, kein ffmpeg.
 - **Task 3.3: Spiel starten und Prozess überwachen**
@@ -320,15 +329,18 @@ Jeder Task endet mit Test und Commit unter der echten GitHub-Identität (`harryt
   - Vorgehen: `scummvm.ini` `[comi]` schreiben/lesen, Engine-prozess starten mit Argumenten, Exit-Code/Log verarbeiten, "läuft" Status in UI, Update/Reparatur blockiert, sauber beenden mit Prozessbaum.
   - Test: Fake-Engine-Skript, das Argumente und Exit-Code ausgibt, wird korrekt gestartet und überwacht; parallel gestarteter Update-Aufruf wird abgelehnt; Kill/Stop beendet nur eigenen Prozessbaum.
 - **Task 3.4: Logs und Bug-Report**
-  - Dateien: `launcher/src/services/report.rs`, `screens/logs.rs`
+  - Dateien: `launcher/src/services/report.rs`, Logs-Screen entfallen
+  - Status 2026-12-18: Screen-Datei entfallen; heute `launcher/src/screens.rs` (Liste: `ls launcher/src`).
   - Vorgehen: Logquellen sammeln (Launcher-Log, Pipeline-Log, hd_state.log, Engine-Log, Systeminfo), Home-Pfade und Benutzernamen ersetzen, ZIP mit Datum, Issue-URL mit Template-Parametern, Größenlimit.
   - Test: Fixture-Logs mit Username/Home/UNC-Pfaden werden redigiert; ZIP enthält keine Originalpfade; fehlende Logs blockieren nicht; Issue-URL korrekt kodiert.
 - **Task 3.5: HD-Versionskatalog, Rezepte und Versionswechsel**
-  - Dateien: `launcher/src/services/catalog.rs`, `launcher/src/screens/versions.rs`, Tests `launcher/tests/version_catalog.rs`, `tests/test_release_catalog.py`
+  - Dateien: `launcher/src/services/catalog.rs`, Screen-Datei entfallen, Tests `launcher/tests/version_catalog.rs`, `tests/test_release_catalog.py`
+  - Status 2026-12-18: Screen-Datei entfallen; heute `launcher/src/screens.rs` (Liste: `ls launcher/src`).
   - Vorgehen: Katalog von `hd_versions.json` laden (mit Cache, offline nutzbar), alle `hd_assets_v*`-Releases mit Datum, Notes-Link, Bausteinen, Größe und Rezept anzeigen; installierte und gewählte Version markieren. Delta rechnen: aus installiertem Stand, `.patches`, Paket-Cache und Rezept ergibt sich die minimale Liste noch nötiger Pakete. Update und Wechsel nur diesen Weg laden; Cache-Treffer nicht erneut herunterladen; Zielgröße vorher anzeigen. Versionswechsel mit Backup/Staging, Nutzerordner `hd/audio`, `hd/videos` und unbekannte Dateien bleiben, Rollback bei Fehler; Löschen nur nach Bestätigung.
   - Test: Fixture-Katalog mit mehreren Versionen, Notes und Rezepten; 1.0.10 auf 1.0.11 lädt nur den 1.0.11-Patch; Wechsel auf ältere Version nutzt gecachte Pakete und lädt nur den fehlenden Weg; Version ohne vollständige Assets ist sichtbar, aber als nicht installierbar markiert und nicht auswählbar; Abbruch im Wechsel stellt vorherigen Stand wieder her; `hd/audio` und `hd/videos` bytegleich erhalten; UI-Snapshot der Versionsliste.
 - **Task 3.6: Engine-Build-Katalog und dateiweises Engine-Update**
-  - Dateien: `launcher/src/services/engine_versions.rs`, `launcher/src/screens/versions.rs`, Tests `launcher/tests/engine_versions.rs`
+  - Dateien: `launcher/src/services/engine_versions.rs`, Screen-Datei entfallen, Tests `launcher/tests/engine_versions.rs`
+  - Status 2026-12-18: Screen-Datei entfallen; heute `launcher/src/screens.rs` (Liste: `ls launcher/src`).
   - Vorgehen: Alle Engine-Releases (`v0.0.x`) mit Datum, Notes-Link und Plattform-Assets listen; installierte Version markieren; Zielversion wählbar. Engine-Paket trägt Dateihashes je Datei; vor dem Download mit vorhandenen Dateien und Cache vergleichen und nur fehlende/geänderte Dateien laden. Unveränderte DLLs/Startdateien werden aus Installation oder Cache übernommen. Engine-Update berührt keine HD-Pakete, keine Saves und kein `hd/audio`/`hd/videos`; `scummvm.ini` bleibt erhalten. Rollback auf frühere Engine-Version über Backup/Cache.
   - Test: Fixture-Engine-Releases v1 und v2 mit Dateihash-Manifest; Update lädt nur geänderte Binary, nicht unveränderte DLL, und stellt keinerlei HD-Requests; Wechsel auf alte Engine-Version funktioniert, `scummvm.ini`, Saves und HD-Dateien bleiben unverändert; falscher Hash und Abbruch mit Rollback; UI-Snapshot des Engine-Tabs.
 - **Task 3.7: Sichtprüfung Versionsbildschirm**
@@ -368,7 +380,8 @@ Jeder Task endet mit Test und Commit unter der echten GitHub-Identität (`harryt
   - Vorgehen: Frische Installation mit nur der Launcher-exe als Ausgangspunkt. Launcher lädt Update-Helfer und neue Launcher-Binary on demand (beide im Release-Manifest mit SHA-256), prüft beide, startet Staging neben Installation mit Lock, beendet sich; Helfer wartet, sichert alte Dateien, tauscht atomar, startet neu, schreibt Ergebnisdatei, räumt beim nächsten Start. Rollback bei jedem Fehler, alte Version bleibt startfähig. Kein manueller Download nötig, Helper nicht im Launcher-Paket.
   - Test: Echte Prozesskette und Simulations-Helfer mit Fake-Dateien: Erfolg aus frischer Installation (nur alte exe da), keine erneuten Downloads beim zweiten Lauf, Abbruch, Absturz mitten im Tausch, gesperrte Datei (Windows-Verhalten simulieren), falscher Hash, fehlender Helper-Fetch, Rollback stellt Byte-Identität wieder her; zweiter Start liest Ergebnis und zeigt die neue oder restaurierte Version.
 - **Task 5.3: Rollback auf vorherige Version**
-  - Dateien: `launcher/src/services/updater.rs`, `screens/settings.rs`
+  - Dateien: `launcher/src/services/updater.rs`, Settings-Screen entfallen
+  - Status 2026-12-18: Screen-Datei entfallen; heute `launcher/src/screens.rs` (Liste: `ls launcher/src`).
   - Vorgehen: Liste früherer stabiler Releases, Download, Prüfung, Paar aus Launcher+Engine, Nutzerdaten bleiben.
   - Test: Rollback auf Fixture-Release, State zeigt alte Version, Saves und eigenes `hd/audio` bleiben unverändert.
 - **Task 5.4: CI-Release-Job und Katalog-Generator**
@@ -394,7 +407,8 @@ Jeder Task endet mit Test und Commit unter der echten GitHub-Identität (`harryt
   - Vorgehen: CLI-Entrypoint mit `--config`, `--target`, `--json-events`, Storno-Sentinel; Events für jeden Step, Fortschritt, Log, Ergebnis, Fehler. Bestehende `pipeline.run`-Logik bleibt einzige Ausführung. Keine Shell-Konkatenation.
   - Test: `python3 tests/test_launcher_contract.py` mit Monkeypatch-Pipeline: Reihenfolge der Events, Fortschritt, Fehler, Abbruch; `python3 setup.py --version` und bestehende Pipeline-Aufrufe funktionieren weiter; Test beweist, dass genau ein Pipeline-Modul existiert.
 - **Task 6.3: Upscaler-Screen und Laufsteuerung**
-  - Dateien: `launcher/src/screens/upscaler.rs`, `launcher/src/services/pipeline.rs`
+  - Dateien: Screen-Datei entfallen, `launcher/src/services/pipeline.rs`
+  - Status 2026-12-18: Screen-Datei entfallen; heute `launcher/src/screens.rs` (Liste: `ls launcher/src`).
   - Vorgehen: Optionen aus Config vollständig abbilden, Vorflug (GPU/Vulkan, RAM, Plattenplatz, Komponentenstatus), Fortschritt je Step, Log, Abbrechen, Wiederaufnehmen, ein Lauf pro Maschine, Ergebnis in State, Zielordner. Kaggle nur versteckt/optional.
   - Test: Fake-Helfer sendet Events; UI-Zustände geprüft; Abbrechen beendet Prozess sauber und Lock wird frei; zweiter Start blockiert; fehlender Platz zeigt Fehler vor Start.
 - **Task 6.4: Echter Full-Lauf-Nachweis**
@@ -404,18 +418,22 @@ Jeder Task endet mit Test und Commit unter der echten GitHub-Identität (`harryt
 ### Phase 7: Extras: Videos, Musik, BYOD, Profi-Selbstbau
 
 - **Task 7.1: 4K-Videos**
-  - Dateien: `launcher/src/services/videos.rs`, `screens/extras.rs`
+  - Dateien: `launcher/src/services/videos.rs`, Screen-Datei entfallen
+  - Status 2026-12-18: Screen-Datei entfallen; heute `launcher/src/screens.rs` (Liste: `ls launcher/src`).
   - Vorgehen: archive.org-Liste holen, Auswahl, Größe, Resume, Hash/Sollgröße soweit verfügbar, Ziel `hd/videos`, Status.
   - Test: Fixture-Liste und lokale Datei, korrupte/abgebrochene Datei, Resume, bereits vorhandene Dateien werden nicht neu geladen; fehlendes Netz zeigt klare Meldung.
 - **Task 7.2: Musik-Import**
-  - Dateien: `launcher/src/services/music.rs`, `screens/extras.rs`
+  - Dateien: `launcher/src/services/music.rs`, Screen-Datei entfallen
+  - Status 2026-12-18: Screen-Datei entfallen; heute `launcher/src/screens.rs` (Liste: `ls launcher/src`).
   - Vorgehen: OST-Ordner wählen, ffmpeg-Komponente bei Bedarf nachladen, Aufruf `convert_ost.py`, Abdeckung der 125 Cues, vorhandene WAVs nicht ohne Bestätigung ersetzen, Ergebnis in State.
   - Test: Kleine Fixture-FLAC/WAV-Kette mit nachgeladenem ffmpeg; fehlendes ffmpeg/FLAC korrekte Meldung; Cue-Abdeckung stimmt mit Fixture.
 - **Task 7.3: Bring-your-own**
-  - Dateien: `launcher/src/screens/setup.rs`, `services/packcheck.rs`
+  - Dateien: Screen-Datei entfallen, `services/packcheck.rs`
+  - Status 2026-12-18: Screen-Datei entfallen; heute `launcher/src/screens.rs` (Liste: `ls launcher/src`).
   - Test: Eigener HD-Ordner mit korrekter/fehlerhafter Struktur, `hd.json` wird geschrieben, keine Extraktion/Upscaling-Schritte laufen.
 - **Task 7.4: Optionaler Quellcode-Build im Launcher (Dev- und Repo-Builds)**
-  - Dateien: `launcher/src/services/build.rs`, `launcher/src/screens/build.rs`, Tests `launcher/tests/self_build.rs`
+  - Dateien: `launcher/src/services/build.rs`, Screen-Datei entfallen, Tests `launcher/tests/self_build.rs`
+  - Status 2026-12-18: Screen-Datei entfallen; heute `launcher/src/screens.rs` (Liste: `ls launcher/src`).
   - Vorgehen: Zwei Quellen: (a) lokaler Ordner mit Repo-Checkout, erkannt an `build/build-all.sh` und `scummvm/fork`; (b) Remote-Ref von `harrytyp/comiupscale` (`main`, Tag, Commit) als Source-Tarball on demand laden, Commit-SHA festhalten. Vorflug: Toolchain-Check (gcc/clang, make, cmake, pkg-config, git/bash; Windows MSYS2/MinGW oder WSL), Systempakete über `build/install-deps.sh` mit Elevation (pkexec/osascript) nur nach Bestätigung, optionale portable Build-Toolchain-Komponente on demand für Windows, sonst klare Anzeige was fehlt. Baukommando `bash build/build-all.sh native` in eigenem Arbeitsordner, Live-Log, Fortschritt, Abbrechen nur eigener Prozessbaum. Erfolgreiche Artefakte nach `build/out` prüfen (PE/ELF/Mach-O, `--version`, HD-Check wie CI), dann als lokale Engine-Version mit `official_build=false`, Commit/Ref und Build-Zeit in die Installation übernehmen. Offizieller Engine-Stand bleibt bis zur erfolgreichen Übernahme unangetastet; HD-Pakete, Saves und `scummvm.ini` bleiben unberührt. Kein Shell-Aufruf mit ungeprüften Nutzertexten.
   - Test: Fixture-Repo mit `build/build-all.sh`, das ein Fake-Binary erzeugt: lokaler Ordner baut und übernimmt; Remote-Tarball wird geladen, SHA-geprüft und gebaut; fehlender Commit/Ref und fehlende Toolchain erzeugen klaren Zustand; Abbruch tötet nur eigene Prozesse und lässt alten Stand intakt; fehlschlagender Build ändert nichts; Dev-Build trägt `official_build=false`, wird nicht von Self-Update ersetzt und ist im Versionsbildschirm gegen offiziellen Build umschaltbar. Test stellt sicher: Launcher-Release-Asset enthält weder Quellcode noch Toolchain.
 - **Task 7.5: Android-vorbereitete Trennung**
