@@ -28,9 +28,9 @@ COMI-HD is a **ScummVM fork** that renders Curse of Monkey Island (COMI / SCUMM 
 
 ### Features
 - ⚡ **4x HD** (2560×1920), AI-upscaled textures via RealESRGAN
-- 🎭 **25,303 costume frames**, HD characters in full detail
-- 🖼️ **81 HD backgrounds**, every room upscaled
-- 🎬 **15 HD videos**, AI-upscaled cutscenes (optional)
+- 🎭 **25,302 costume frame files**, HD characters in full detail (`hd/costumes`)
+- 🖼️ **134 background PNGs**, every room upscaled (`hd/backgrounds/*.png`)
+- 🎬 **HD videos**, optional AI-upscaled cutscenes downloaded into `hd/videos/` (not in the repo)
 - 🎵 **CD-quality music**, replace the compressed in-game music with the lossless soundtrack (optional)
 - 🔧 **No patching**, original game files remain untouched
 
@@ -133,35 +133,61 @@ What the Launcher does not cover on this stand:
 - **No Android build.** The capability matrix prepares Android only
   (`launcher/src/services/platform_caps.rs:9-64`): on Android the four desktop-only
   capabilities `full_upscaler`, `self_build`, `local_videos` and `music_conversion` are
-  all `false`; the Upscaler and Extras pages are hidden
-  (`launcher/src/app.rs:39-53`, `launcher/src/screens.rs:273-301`). Core services
+  all `false`; `Page::available_on` filters Upscaler, Extras and Build out of the
+  navigation and those pages show the unavailable notice
+  (`launcher/src/app.rs:42-50`, `launcher/src/screens.rs:306-332`). Core services
   (installation, packs, catalog, engine, update, state) stay unrestricted
-  (`reports/launcher/phase75-report.md:12-18`, `reports/launcher/phase75-report.md:41-42`).
-- **Self-build is service core only.** `launcher/src/services/build.rs` checks a local
-  repo folder and toolchain, builds with `build/build-all.sh native` and adopts the
-  result as `official_build=false`; there is no own screen yet, and remote tarball,
-  Windows/MSYS2/WSL and on-demand toolchain install are not part of this stand
-  (`reports/launcher/phase74-report.md:148-162`,
-  `reports/launcher/phase75-report.md:29-30`).
-- **Some screens are not wired yet.** Engine, Upscaler and Extras (videos and music card)
-  are wired to real services; Setup, Packs, Settings, Logs, Versions and Update still
-  show demo views and do not trigger real runs (`docs/LAUNCHER.md`,
-  `reports/launcher/phase32-bericht.md:97-100`,
-  `reports/launcher/phase51-report.md:82-86`,
-  `reports/launcher/phase52-report.md:100-102`,
-  `reports/launcher/phase53-report.md:93-95`).
+  (`launcher/src/services/platform_caps.rs:3-6`,
+  `reports/launcher/phase75-report.md:12-18`, `reports/launcher/phase75-report.md:41-42`).
+- **Self-build runs from the Build screen; switching back is still open.** The Build
+  screen starts local preflight/build/cancel via `build_preflight_action`,
+  `build_start_action` and `build_cancel_action`
+  (`launcher/src/screens.rs:1765`, `launcher/src/app.rs:3213-3232`,
+  `launcher/src/app.rs:3276`, `launcher/src/app.rs:3329`); a successful build is
+  checked and adopted as `official_build=false`
+  (`launcher/src/app.rs:3130-3155`, tests `build_adopt`, `build_screen`). Remote source
+  is a GitHub tarball (`launcher/src/services/build.rs:475`,
+  `launcher/src/app.rs:3223-3229`), but remote build/adoption and the Windows path are
+  not end-to-end tested, and switching from a local build back to the official binary
+  (`.official.bak` is only stored) is not wired
+  (`reports/launcher/build-adopt-report.md:81-93`). Windows/MSYS2/WSL and on-demand
+  toolchain installation are not part of the Build screen
+  (`launcher/src/services/build.rs:590-629`,
+  `reports/launcher/phase74-report.md:159-162`).
+- **Two primary buttons are still demo-only.** Setup, Logs, Versions, Update, Engine,
+  Upscaler, Extras and Build call real services or read/write state: Setup checks the
+  game folder, checks the BYOD folder, starts Express installation and opens shop links
+  (`launcher/src/app.rs:1933`, `:2216-2234`, `:2279-2294`); Packs shows state and
+  repairs components (`:1459-1479`); Settings reads state and writes the language
+  (`:2388-2403`); Logs shows the log preview and saves the report / opens the issue
+  (`:1244-1291`); Versions switches the HD version (`:1016-1088`); Update checks,
+  exposes notes and rolls back (`:2693`, `:2824`, `:2847`); Engine, Upscaler, Extras
+  and Build call their services (`:1006`, `:1794-1803`, `:1859-1883`, `:3213-3333`).
+  Still demo-only are the primary `action-button` handlers on Packs ("Fehlende Pakete
+  laden") and Settings ("Einstellungen speichern"): both use `action_button` ->
+  `primary_action`, which only changes the local stage
+  (`launcher/src/screens.rs:527-529`, `:561-566`, `:1354`, `:1481`).
 - **Music import needs a complete ffmpeg spec.** The repo entry `ffmpeg` in
-  `setup_wizard/pipeline_components.json` is `unvollstaendig`; a real import therefore
-  stops with a clear error and loads nothing until that spec is completed
-  (`reports/launcher/phase72-report.md:108-116`).
-- **Engine catalog file is not generated.** If no `engine_versions.json` is present, the
-  Engine tab reports `engine catalog: no engine_versions.json found`
-  (`reports/launcher/phase55-report.md:104-108`); interactive GUI clicks and a real
-  archive.org request are not measured (`reports/launcher/phase55-report.md:109-112`,
+  `setup_wizard/pipeline_components.json:140-156` is `unvollstaendig` (`:155`); a real
+  import therefore stops with a clear error and loads nothing until that spec is
+  completed (`launcher/src/services/music.rs:214`,
+  `launcher/src/services/components.rs:792-801`,
+  `reports/launcher/phase72-report.md:108-116`).
+- **Engine catalog is generated at release time, not shipped in the repo.** The
+  release workflow builds `engine_versions.json` with
+  `scripts/generate_release_catalog.py` and uploads it as an artifact
+  (`.github/workflows/release.yml:214-231`); no `engine_versions.json` is tracked in
+  the repo. If the file is missing at runtime, the Engine tab reports
+  `engine catalog: no engine_versions.json found`
+  (`reports/launcher/phase55-report.md:104-108`). Interactive GUI clicks and a real
+  archive.org request are still not measured
+  (`reports/launcher/phase55-report.md:109-112`,
   `reports/launcher/phase71-report.md:127-133`).
 - **Full-run components are still incomplete.** Required entries whose manifest spec is
   `unvollstaendig` are refused rather than silently installed
-  (`reports/launcher/phase61-report.md:86-92`).
+  (`setup_wizard/pipeline_components.json:155`,
+  `launcher/src/services/components.rs:792-801`,
+  `reports/launcher/phase61-report.md:86-92`).
 - **No signing or notarization.** Windows code signing and macOS notarization are not
   set up; systems show SmartScreen/Gatekeeper warnings unless keys or identities are
   provided (`docs/LAUNCHER_PLAN.md:147`).
