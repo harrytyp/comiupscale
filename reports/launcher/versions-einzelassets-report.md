@@ -174,3 +174,28 @@ In `launcher/src/screens.rs` als `#[cfg(test)] mod tests` (keine neue Datei unte
 Kein Score bewegt: COMI 12 offene Issues / 982 HD-Objekte / 0 fehlende State-Dateien
 (`scores.md` 09:03Z). Keine Produktionskatalog-Aenderung (`hd_versions.json` hat
 weiterhin kein `assets`).
+
+## Builder-Pruefung (18.12.2026)
+
+Im Lane-Worktree auf `ff2f7b73` (Basis `be6fd68e`), vorher `touch
+launcher/src/screens.rs` gegen den gemeinsamen `CARGO_TARGET_DIR`:
+
+- `./launcher/cargo.sh check`: rc=0.
+- `./launcher/cargo.sh test --bin comi-hd-launcher -- --list`: 114 Tests; nach
+  `touch` sind die neuen `screens::tests` enthalten.
+- `./launcher/cargo.sh test --bin comi-hd-launcher`: rc=0, 114 passed / 0 failed;
+  `screens::tests::asset_line_shows_components_usage_and_optional_marker` und
+  `screens::tests::versions_window_lists_assets_of_first_version` je genau einmal
+  mit `ok`. Ein erster Lauf traf den bekannten vorbestehenden Temp-Datei-Flake in
+  `services::components::tests::repair_features_music_only_needs_only_ffmpeg_spec`
+  (`sha()` PID+Laenge); Wiederholung gruen.
+- `./launcher/cargo.sh test`: rc=0, 39 Testgruppen, 496 passed / 0 failed / 0
+  ignored. Darin `versions_hd`, `versions_sicht` (u.a.
+  `full_state_doc_shows_all_three_versions`, `smoke_selftest_tree_and_headless_png`,
+  `versions_page_headless_png_and_tree_nodes`) und `snapshots_match_with_pixel_tolerance`
+  gruen; `versions-640x400.png` unveraendert. Die zwei neuen `screens`-Tests laufen
+  wegen `#[path = "../src/screens.rs"] mod screens;` zusaetzlich in 15
+  Integrationstests (464 + 2*16 = 496).
+- C++-Build: Slot-Worktree hat kein `build-x11`; im Haupt-Repo
+  `scummvm/fork/build-x11` `flock /opt/data/projects/comi-hd/autopilot/build.lock
+  make -j1`: rc=0 (Branch aendert kein C++).
