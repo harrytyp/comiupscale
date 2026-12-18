@@ -37,6 +37,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mask_index import mask_index  # noqa: E402
+from alpha_speckles import schliesse_kleine_alpha_inseln  # noqa: E402
 
 MAX_REPORT = 12
 
@@ -184,6 +185,12 @@ def process(hd_path, src_zip, src_dir, prefix, extra_indices=(), object_hd_dir=N
         mask_hd = np.array(Image.fromarray(m, mode="L").resize((w, h), Image.Resampling.NEAREST))
         alpha_new = np.minimum(alpha_old, 255 - mask_hd)         # Alpha nur verkleinern
 
+    # Kleine Alpha-0-Inseln (< 64 px, nicht am Rand) sind gestreute Masken-
+    # sprenkel der Quelle. Sie werden im Alpha geschlossen, bevor der Rand-
+    # streifen und die Abbruchregel geprueft werden.
+    alpha_gefuellt, inseln_n, inseln_px, _big, inseln_mask = \
+        schliesse_kleine_alpha_inseln(alpha_new, 64)
+    alpha_new = alpha_gefuellt
     hole = alpha_new == 0
     # Randstreifen innen: Pixel direkt neben der Maske, deren Farbe noch in der
     # Magentafamilie liegt, werden aus der Nachbarschaft gefuellt. Andere Farben
@@ -206,7 +213,7 @@ def process(hd_path, src_zip, src_dir, prefix, extra_indices=(), object_hd_dir=N
 
     changed = (alpha_new != alpha_old) | (rgb_new != rgb).any(axis=2)
     band_px = 4 if extra_indices else 2
-    allowed = dilate(mask_hd > 0, band_px) | dilate(hole, band_px)
+    allowed = dilate(mask_hd > 0, band_px) | dilate(hole, band_px) | dilate(inseln_mask, band_px)
     outside = int((changed & ~allowed).sum())
 
     rep = {
@@ -215,6 +222,8 @@ def process(hd_path, src_zip, src_dir, prefix, extra_indices=(), object_hd_dir=N
         "randanteil": round(info["border_share"], 2),
         "pixel_geaendert": int(changed.sum()),
         "randstreifen_gefuellt": int(to_fill.sum()),
+        "kleine_inseln_geschlossen": inseln_n,
+        "inseln_pixel": inseln_px,
         "objektmaske_innen": src_obj_index,
         "ausserhalb_maske": outside,
         "opak_vorher": int((alpha_old > 128).sum()),
@@ -270,6 +279,9 @@ def main():
             a_new = np.array(hd)
             a_src = np.array(src_a)
             a_new[:, :, 3] = np.minimum(a_new[:, :, 3], a_src[:, :, 3])
+            a_alpha, _in_n, _in_px, _in_big, _in_mask = \
+                schliesse_kleine_alpha_inseln(a_new[:, :, 3], 64)
+            a_new[:, :, 3] = a_alpha
             rep = {"file": os.path.basename(p), "status": "ok",
                    "maskenindex": -1, "randanteil": 0.0, "randstreifen_gefuellt": 0,
                    "objektmaske_innen": None,

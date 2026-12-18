@@ -10,6 +10,7 @@ import numpy as np
 import cv2
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from alpha_speckles import schliesse_kleine_alpha_inseln  # noqa: E402
 
 
 class ResidualDenseBlock(nn.Module):
@@ -291,6 +292,10 @@ def upscale_image(input_path, output_path, forced_mask_index=None):
         # die Maskenfarbe deckend und das Motiv unsichtbar.
         alpha_4x = cv2.resize(np.where(mask_binary > 0, 0, 255).astype(np.uint8),
                               (w * 4, h * 4), interpolation=cv2.INTER_NEAREST)
+        # Kleine Alpha-0-Inseln (< 64 px, nicht am Rand) sind Masken-/Paletten-
+        # sprenkel aus der Quelle; sie werden im Alpha geschlossen, bevor RGB
+        # darunter auf 0 gesetzt wird. Grosse gewollte Loecher bleiben.
+        alpha_4x, _n, _px, _big, _mask = schliesse_kleine_alpha_inseln(alpha_4x, 64)
         out_np[alpha_4x < 128] = 0
         result = np.dstack([out_np[:, :, ::-1], alpha_4x])
         cv2.imwrite(output_path, result)
@@ -320,6 +325,10 @@ def upscale_image(input_path, output_path, forced_mask_index=None):
     orig_up = cv2.resize(alpha, (alpha_4x.shape[1], alpha_4x.shape[0]),
                          interpolation=cv2.INTER_NEAREST)
     alpha_4x[orig_up < 128] = 0
+
+    # Kleine Alpha-0-Inseln (< 64 px, nicht am Rand) schliessen, bevor das
+    # RGB darunter auf 0 gesetzt wird (gleiche Regel wie im Masken-Zweig).
+    alpha_4x, _n, _px, _big, _mask = schliesse_kleine_alpha_inseln(alpha_4x, 64)
 
     # Clean RGB in fully transparent areas (white fill pixels → black)
     out_np[alpha_4x < 128] = 0
