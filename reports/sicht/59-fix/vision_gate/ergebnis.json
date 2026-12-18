@@ -1,0 +1,55 @@
+{
+ "status": "bestanden",
+ "issue": "59",
+ "raum": "30",
+ "frage": "Ist im rechten HD-Bild ausserhalb des Alligators ein doppelter oder versetzter Teil von Alligator oder Zunge sichtbar?",
+ "fenster": [
+  464,
+  176,
+  240,
+  448
+ ],
+ "zeit": "20261218-212005",
+ "ordner": "/opt/data/local/comi-hd-repo/reports/vision_gate/59-20261218-212005",
+ "montage": "/opt/data/local/comi-hd-repo/reports/vision_gate/59-20261218-212005/montage.png",
+ "primary": "xiaomi/mimo-v2.6-flash",
+ "primary_antwort": "```json\n{\"antwort\":\"Nein, ausserhalb des Alligators ist kein doppelter oder versetzter Teil von Alligator oder Zunge sichtbar; die Zunge endet sauber am Mundwinkel.\",\"ja_nein\":\"nein\",\"regionen\":[],\"konfidenz\":0.85}\n```",
+ "primary_stichproben": [
+  "```json\n{\"antwort\":\"Nein, ausserhalb des Alligators ist kein doppelter oder versetzter Teil von Alligator oder Zunge sichtbar; die Zunge endet sauber am Mundwinkel.\",\"ja_nein\":\"nein\",\"regionen\":[],\"konfidenz\":0.85}\n```",
+  "{\"antwort\":\"Im HD-Bild ist links neben dem Mund des Alligators ein dunkler, fleckiger Bereich zu sehen, der wie ein versetzter oder doppelter Teil des Mundes oder der Zunge wirkt.\",\"ja_nein\":\"ja\",\"regionen\":[[600,140,80,120]],\"konfidenz\":0.7}",
+  "```json\n{\"antwort\":\"Nein, ausserhalb des Alligators ist kein doppelter oder versetzter Teil von Alligator oder Zunge zu sehen.\",\"ja_nein\":\"nein\",\"regionen\":[],\"konfidenz\":0.85}\n```"
+ ],
+ "cross": "xiaomi/mimo-v2.6-pro",
+ "cross_antwort": "NEIN, im HD-Bild sind keine doppelten oder versetzten Teile des Alligators oder der Zunge ausserhalb des eigentlichen Körpers sichtbar.",
+ "cross_stichproben": [
+  "NEIN, im HD-Bild sind keine doppelten oder versetzten Teile des Alligators oder der Zunge ausserhalb des eigentlichen Körpers sichtbar.",
+  "NEIN, im HD-Bild sind keine doppelten oder versetzten Alligator-Teile ausserhalb des Hauptkörpers sichtbar.",
+  "NEIN, im HD-Bild sind keine doppelten oder versetzten Alligator- oder Zungenteile ausserhalb des eigentlichen Alligators sichtbar."
+ ],
+ "stichproben": 3,
+ "tokens": 6706,
+ "raumkatalog": "Innenraum mit Krokodil und Vorhang, ohne Wasser.",
+ "katalog_abgleich": {
+  "best_raum": "30",
+  "best_abstand": 2.6,
+  "raum_abstand": 2.6,
+  "zweiter": {
+   "raum": "9",
+   "abstand": 31.7
+  }
+ },
+ "magenta_anteil": 0.0,
+ "antwort": "Nein, ausserhalb des Alligators ist kein doppelter oder versetzter Teil von Alligator oder Zunge sichtbar; die Zunge endet sauber am Mundwinkel.",
+ "ja_nein": "nein",
+ "ja_nein_gegenprobe": "nein",
+ "regionen": [
+  [
+   112,
+   140,
+   80,
+   120
+  ]
+ ],
+ "status_text": "beide Modelle einig: nein",
+ "anzahl": null
+}
