@@ -5872,6 +5872,9 @@ int step2_fgPixels = 0;
 			const uint8 *srcRow = (const uint8 *)vs->getBasePtr(sdX, vsY);
 			const uint8 *snapRow = hdPreBlastTextPixels + (size_t)vsY * hdPreBlastTextPitch;
 			uint32 *dstRow = (uint32 *)_hdComposite.getBasePtr(0, my);
+			const int boardY = my - hdInvBoardY;
+			const uint32 *boardRow = (boardY >= 0 && boardY < (int)hdInvBoardSurf->h)
+			                       ? (const uint32 *)hdInvBoardSurf->getBasePtr(0, boardY) : nullptr;
 			for (int mx = bx0; mx < bx1; mx++) {
 				const int sx8 = mx / scale;
 				if (sx8 < 0 || sx8 >= visX)
@@ -5886,7 +5889,10 @@ int step2_fgPixels = 0;
 					continue;
 				if (actorBBoxMask && actorBBoxMask[mpos])
 					continue;
-				if (hdAlphaMask && hdAlphaMask[my * hdW + mx] && !uiOverHd)
+				const int boardX = mx - hdInvBoardX;
+				const bool boardDeckend = boardRow && boardX >= 0 && boardX < (int)hdInvBoardSurf->w &&
+				                          (((boardRow[boardX] >> 24) & 0xFF) >= 128);
+				if (hdAlphaMask && hdAlphaMask[my * hdW + mx] && !uiOverHd && !boardDeckend)
 					continue;
 				dstRow[mx] = palUi[srcRow[sx8]];
 				restored++;
