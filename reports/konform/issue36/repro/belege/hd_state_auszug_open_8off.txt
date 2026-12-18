@@ -1,0 +1,17 @@
+--- open_8off F=0 hdperf/name ---
+123:F=0 ROOM OBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) name=inventory-bg-object
+143:F=0 hdperf: lade objekt obj=114 room=3 state=0 ms=298 w=2560 h=1888 call=render-raumobj cache=kalt
+454:F=14 ROOM OBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) name=inventory-bg-object
+605:F=16 hdperf: lade hintergrund room=9 ms=510 w=2560 h=1920 cache=kalt
+628:F=16 ROOM OBJ: oi=3 obj=114 fl=3 state=0 pos=(0,0) sz=(640x472) name=inventory-bg-object
+--- open_8off F=30 counters ---
+1295:F=30 step2.5 objects: loaded=2 skipped=2 culled=7 randdeckend=0 randhalb=0
+1316:F=30 step2.5b blast-inventory: loaded=6 skipped=0
+1345:F=30 step2.6c inv-board: deferred=1 pos=(0,0) surf=2560x1888 drawn=4140408
+--- open_8off F=51 hover/board ---
+2611:F=51 JEV SAY: x=320 y=400 color=19 flags=5 charset=1 Heliumballons
+2640:F=51 INVBOARD signal obj114 blastIdx=0 room=3 state=0 surf=1 deferred=1 pos=(0,0) frame=51
+2641:F=51 DRAW objekt obj=114 hd=(0,0) 8bit=(0,0) sz=(2560x1888)
+2642:F=51 INV-BLAST obj=114 art=inv room=3 img=1 pstate=0 mode=0 pos=(0,0) loaded=1 skip=0 sz=(2560x1888)
+2653:F=51 INVBOARD blast obj114 idx=0 count=6 room=9 frame=51
+2666:F=51 INVBOARD overlay deferred=1 surf=2560x1888 pos=(0,0) room=9 frame=51
