@@ -796,6 +796,178 @@ def step_videos(cfg, progress):
     return True
 
 
+def _music_map(map_path=None):
+    path = (Path(map_path) if map_path is not None
+            else ROOT / "tools" / "music_map" / "hq_music_map.json")
+    try:
+        with open(path, encoding="utf-8") as handle:
+            data = json.load(handle)
+    except OSError as exc:
+        raise RuntimeError("Musik-Cue-Karte %s nicht lesbar: %s" % (path, exc)) from exc
+    except ValueError as exc:
+        raise RuntimeError("Musik-Cue-Karte %s ist kein gueltiges JSON: %s"
+                           % (path, exc)) from exc
+    if not isinstance(data, dict):
+        raise RuntimeError("Musik-Cue-Karte %s enthaelt kein JSON-Objekt" % path)
+    if not data:
+        raise RuntimeError("Musik-Cue-Karte %s enthaelt keine Cues" % path)
+    cues = {}
+    for cue, entry in data.items():
+        if not isinstance(entry, dict):
+            raise RuntimeError("Musik-Cue-Karte %s: Eintrag %s ist kein Objekt"
+                               % (path, cue))
+        ost = str(entry.get("ost") or "").strip()
+        if not ost:
+            raise RuntimeError("Musik-Cue-Karte %s: Cue %s hat kein ost"
+                               % (path, cue))
+        cues[str(cue)] = ost
+    return path, cues
+
+
+def _music_names(ost_wav):
+    """Return the archive.org base name and the output WAV name (without ext)."""
+    name = str(ost_wav or "").strip()
+    if name.lower().endswith(".wav"):
+        name = name[:-4]
+    if name.startswith("ost_"):
+        name = name[4:]
+    return name, name.replace("_", " ")
+
+
+def _music_audio_name(ost_wav):
+    return _music_names(ost_wav)[1] + ".wav"
+
+
+def _music_ost_source(ost_dir, ost_wav):
+    base, spaced = _music_names(ost_wav)
+    for candidate in (base, spaced):
+        for ext in (".flac", ".FLAC", ".mp3", ".MP3"):
+            path = Path(ost_dir) / (candidate + ext)
+            if path.is_file():
+                return path
+    return None
+
+
+def _music_source_cues(cues, ost_dir):
+    if not ost_dir.is_dir():
+        return 0
+    seen = {}
+    covered = 0
+    for ost_wav in cues.values():
+        if ost_wav not in seen:
+            seen[ost_wav] = _music_ost_source(ost_dir, ost_wav) is not None
+        if seen[ost_wav]:
+            covered += 1
+    return covered
+
+
+def _music_installed_cues(cues, audio_dir):
+    if not audio_dir.is_dir():
+        return 0
+    seen = {}
+    covered = 0
+    for ost_wav in cues.values():
+        if ost_wav not in seen:
+            output = _music_audio_name(ost_wav)
+            seen[ost_wav] = (audio_dir / output).is_file()
+        if seen[ost_wav]:
+            covered += 1
+    return covered
+
+
+def step_music(cfg, progress, target_dir=None, map_path=None, ost_dir=None,
+               convert_script=None):
+    """Report CD-music coverage and convert a configured OST folder locally.
+
+    Reads ``tools/music_map/hq_music_map.json`` (125 cues), checks existing
+    ``hd/audio/*.wav`` coverage and, when ``music.ost_dir`` is configured, runs
+    the existing ``tools/music_map/convert_ost.py`` with the local ``ffmpeg``.
+    Existing WAV files are kept by the converter. The step never downloads:
+    missing ffmpeg or OST sources produce a clear warning and no network call.
+    """
+    task = progress.add_task("  CD-Musik...", total=1)
+
+    def done(result):
+        progress.update(task, completed=1)
+        return result
+
+    music_cfg = cfg.get("music") or {}
+    if not music_cfg.get("enabled", True):
+        ui.info("CD-Musik in config deaktiviert - uebersprungen")
+        return done(False)
+
+    try:
+        map_file, cues = _music_map(map_path)
+    except RuntimeError as exc:
+        ui.warn(str(exc))
+        return done(False)
+
+    hd_dir = Path(_select_hd_dir(cfg, target_dir))
+    game_dir = hd_dir.parent if hd_dir.name == "hd" else hd_dir
+    audio_dir = game_dir / "hd" / "audio"
+    configured_ost = (ost_dir if ost_dir is not None
+                      else str(music_cfg.get("ost_dir") or "").strip())
+    ost_path = Path(configured_ost).expanduser() if configured_ost else None
+
+    total = len(cues)
+    installed = _music_installed_cues(cues, audio_dir)
+    if ost_path is None:
+        ui.info("CD-Musik: %d/%d Cues in %s installiert; music.ost_dir mit "
+                "OST-Ordner (FLAC/MP3) setzen" % (installed, total, audio_dir))
+        return done(True)
+
+    if not ost_path.is_dir():
+        ui.warn("CD-Musik: OST-Ordner nicht gefunden: %s" % ost_path)
+        return done(False)
+
+    source_cues = _music_source_cues(cues, ost_path)
+    ui.info("CD-Musik: %d/%d OST-Quellen in %s, %d/%d Cues in %s installiert"
+            % (source_cues, total, ost_path, installed, total, audio_dir))
+    if installed >= total:
+        ui.success("CD-Musik: %d/%d Cues in %s komplett"
+                   % (installed, total, audio_dir))
+        return done(True)
+    if source_cues == 0:
+        ui.warn("CD-Musik: keine passenden FLAC/MP3-Dateien fuer die %d Cues in %s"
+                % (total, ost_path))
+        return done(False)
+
+    script = (Path(convert_script) if convert_script is not None
+              else ROOT / "tools" / "music_map" / "convert_ost.py")
+    if not script.is_file():
+        ui.warn("CD-Musik: convert_ost.py nicht gefunden: %s" % script)
+        return done(False)
+    if shutil.which("ffmpeg") is None:
+        ui.warn("CD-Musik: ffmpeg fehlt im PATH; %d/%d Cues in %s, %d Cues "
+                "ueber OST-Quellen moeglich; ffmpeg installieren oder "
+                "Launcher-Musikimport nutzen"
+                % (installed, total, audio_dir, source_cues))
+        return done(False)
+
+    try:
+        res = subprocess.run(
+            [_py(), str(script), str(ost_path), str(game_dir)],
+            cwd=ROOT, capture_output=True, text=True, timeout=1800)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        ui.warn("CD-Musik: convert_ost.py konnte nicht laufen: %s" % exc)
+        return done(False)
+    if res.returncode != 0:
+        tail = (res.stderr or res.stdout or "").strip().splitlines()[-3:]
+        ui.warn("CD-Musik: convert_ost.py fehlgeschlagen (exit %d): %s"
+                % (res.returncode, " | ".join(tail) or "keine Ausgabe"))
+        return done(False)
+    for line in (res.stdout or "").strip().splitlines()[-6:]:
+        ui.info(line)
+    installed = _music_installed_cues(cues, audio_dir)
+    if installed == 0:
+        ui.warn("CD-Musik: convert_ost.py lief, aber keine WAVs in %s gefunden"
+                % audio_dir)
+        return done(False)
+    ui.success("CD-Musik: %d/%d Cues in %s abgedeckt (Karte %s)"
+               % (installed, total, audio_dir, map_file))
+    return done(True)
+
+
 def step_edge_check(cfg, progress):
     """Weisse Farbe unter Alpha 0 in den Texturen finden (und optional fuellen).
 
@@ -926,6 +1098,7 @@ PIPELINE_STEPS = [
     ("🔧  Extraction",             step_extract),
     ("🎨  Upscaling",              step_upscale),
     ("🎬  Videos",                 step_videos),
+    ("🎵  Musik",                  step_music),
     ("✨  Alpha Fixup",            step_alpha),
     ("🧠  Model Weights",          step_models),
     ("🩸  Alpha Bleed",            step_alpha_bleed),
