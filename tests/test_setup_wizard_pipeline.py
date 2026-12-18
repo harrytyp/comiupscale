@@ -537,6 +537,195 @@ class MusicStepTest(unittest.TestCase):
         runner.assert_not_called()
 
 
+class VideoStepTest(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.tmp = self._tmp.name
+        self.hd = os.path.join(self.tmp, "hd")
+        self.videos = os.path.join(self.hd, "videos")
+        os.makedirs(self.videos)
+        self.cfg = copy.deepcopy(pipeline.config.DEFAULT_CONFIG)
+        self.cfg["mode"] = "express"
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def make_videos(self, names):
+        for name in names:
+            open(os.path.join(self.videos, name), "wb").close()
+
+    def make_all_videos(self):
+        self.make_videos(["SAN%03d.mp4" % index for index in range(1, 16)])
+
+    def write_installer(self):
+        path = os.path.join(self.tmp, "install.sh")
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write("#!/usr/bin/env bash\n")
+        return path
+
+    def write_ini(self, text):
+        path = os.path.join(self.tmp, "scummvm.ini")
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write(text)
+        return path
+
+    def make_executable(self, name="ffmpeg-bin"):
+        path = os.path.join(self.tmp, name)
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write("#!/bin/sh\nexit 0\n")
+        os.chmod(path, 0o755)
+        return path
+
+    def call_step(self, script=None, dry_run=False, ini_path=None, which=None,
+                  run=None):
+        messages = {"info": [], "success": [], "warn": [], "error": []}
+        runner = (mock.Mock(side_effect=AssertionError("subprocess ran unexpectedly"))
+                  if run is None else mock.Mock(side_effect=run))
+        which_fn = which if callable(which) else (lambda _name: which)
+        with mock.patch.object(pipeline.ui, "info", side_effect=messages["info"].append), \
+                mock.patch.object(pipeline.ui, "success", side_effect=messages["success"].append), \
+                mock.patch.object(pipeline.ui, "warn", side_effect=messages["warn"].append), \
+                mock.patch.object(pipeline.ui, "error", side_effect=messages["error"].append), \
+                mock.patch.object(pipeline.shutil, "which", side_effect=which_fn), \
+                mock.patch.object(pipeline.subprocess, "run", runner), \
+                mock.patch.object(pipeline.urllib.request, "urlopen",
+                                  side_effect=AssertionError("network request attempted")):
+            result = pipeline.step_videos(
+                self.cfg, FakeProgress(), target_dir=self.hd, script=script,
+                dry_run=dry_run, ini_path=ini_path)
+        return result, messages, runner
+
+    def test_present_videos_ignore_ia_derivative_and_report_ffmpeg(self):
+        self.make_all_videos()
+        self.make_videos(["SAN001.ia.mp4"])
+
+        result, messages, runner = self.call_step(which="/fake/ffmpeg")
+
+        self.assertTrue(result)
+        self.assertTrue(any("15/15 vorhanden" in line
+                            for line in messages["success"]), messages)
+        self.assertTrue(any(".ia.mp4-Derivate ignoriert" in line
+                            for line in messages["info"]), messages["info"])
+        self.assertTrue(any("ffmpeg bereit (PATH (/fake/ffmpeg))" in line
+                            for line in messages["success"]), messages["success"])
+        runner.assert_not_called()
+
+    def test_missing_videos_dry_run_stays_offline(self):
+        result, messages, runner = self.call_step(
+            dry_run=True, which="/fake/ffmpeg")
+
+        self.assertFalse(result)
+        self.assertTrue(any("0/15 vorhanden" in line and "Trockenlauf ohne Netz" in line
+                            for line in messages["info"]), messages["info"])
+        self.assertTrue(any(
+            ("bash scripts/install.sh --holen --ziel %s" % self.tmp) in line
+            for line in messages["info"]), messages["info"])
+        runner.assert_not_called()
+
+    def test_ia_derivative_alone_is_not_counted_as_real_video(self):
+        self.make_videos(["BBSAN.ia.mp4"])
+
+        result, messages, runner = self.call_step(
+            dry_run=True, which="/fake/ffmpeg")
+
+        self.assertFalse(result)
+        self.assertTrue(any("0/15 vorhanden" in line
+                            for line in messages["info"]), messages["info"])
+        self.assertTrue(any(".ia.mp4-Derivate ignoriert (BBSAN.ia.mp4)" in line
+                            for line in messages["info"]), messages["info"])
+        runner.assert_not_called()
+
+    def test_missing_videos_fetch_through_install_script(self):
+        script = self.write_installer()
+
+        def fake_run(args, **kwargs):
+            self.assertEqual(args, ["bash", script, "--holen", "--ziel", self.tmp])
+            self.make_all_videos()
+            return SimpleNamespace(
+                returncode=0,
+                stdout="== hd/videos/SAN001.mp4 (10 Bytes)\n  ok: hd/videos/SAN001.mp4\n",
+                stderr="")
+
+        result, messages, runner = self.call_step(
+            script=script, which="/fake/ffmpeg", run=fake_run)
+
+        self.assertTrue(result, messages)
+        runner.assert_called_once()
+        self.assertTrue(any("hole fehlende ueber" in line
+                            for line in messages["info"]), messages["info"])
+        self.assertTrue(any(".mp4" in line for line in messages["info"]),
+                        messages["info"])
+        self.assertTrue(any("15/15 vorhanden" in line
+                            for line in messages["success"]), messages["success"])
+
+    def test_install_failure_warns_and_stays_incomplete(self):
+        script = self.write_installer()
+        result, messages, runner = self.call_step(
+            script=script, which="/fake/ffmpeg",
+            run=lambda args, **kwargs: SimpleNamespace(
+                returncode=1, stdout="",
+                stderr="  Video-Liste konnte nicht geladen werden."))
+
+        self.assertFalse(result)
+        runner.assert_called_once()
+        self.assertTrue(any("exit 1" in line and "Video-Liste" in line
+                            for line in messages["warn"]), messages["warn"])
+        self.assertTrue(any("keine <SAN>.mp4" in line
+                            for line in messages["warn"]), messages["warn"])
+
+    def test_missing_ffmpeg_warns_silent_8bit_fallback(self):
+        self.make_all_videos()
+
+        result, messages, runner = self.call_step(which=None)
+
+        self.assertFalse(result)
+        self.assertTrue(any("15/15 vorhanden" in line
+                            for line in messages["success"]), messages["success"])
+        self.assertTrue(any("ffmpeg fehlt" in line and "8-Bit" in line
+                            and "smush_player.cpp:1307" in line
+                            for line in messages["warn"]), messages["warn"])
+        runner.assert_not_called()
+
+    def test_ffmpeg_path_from_comi_ini_is_used(self):
+        self.make_all_videos()
+        exe = self.make_executable()
+        ini = self.write_ini("[scummvm]\nlast_used_game=comi\n\n[comi]\n"
+                             "ffmpeg_path=%s\n" % exe)
+
+        result, messages, runner = self.call_step(
+            ini_path=ini, which=None)
+
+        self.assertTrue(result)
+        self.assertTrue(any("[comi] ffmpeg_path=%s" % exe in line
+                            and "ffmpeg bereit" in line
+                            for line in messages["success"]), messages["success"])
+        runner.assert_not_called()
+
+    def test_bad_comi_ffmpeg_path_does_not_fall_back_to_path(self):
+        self.make_all_videos()
+        ini = self.write_ini("[comi]\nffmpeg_path=/does/not/exist/ffmpeg\n")
+
+        result, messages, runner = self.call_step(
+            ini_path=ini, which="/fake/ffmpeg")
+
+        self.assertFalse(result)
+        self.assertTrue(any("ffmpeg unter [comi] ffmpeg_path=/does/not/exist/ffmpeg"
+                            in line and "nicht nutzbar" in line
+                            for line in messages["warn"]), messages["warn"])
+        runner.assert_not_called()
+
+    def test_missing_install_script_warns_without_subprocess(self):
+        missing = os.path.join(self.tmp, "missing-install.sh")
+
+        result, messages, runner = self.call_step(
+            script=missing, which="/fake/ffmpeg")
+
+        self.assertFalse(result)
+        self.assertTrue(any("install.sh nicht gefunden" in line
+                            for line in messages["warn"]), messages["warn"])
+        runner.assert_not_called()
+
+
 class RunTest(unittest.TestCase):
     def make_cfg(self):
         cfg = copy.deepcopy(pipeline.config.DEFAULT_CONFIG)
