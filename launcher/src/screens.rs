@@ -1662,7 +1662,11 @@ fn versions_window(compact: bool, state: &State) -> El {
     let p = theme::palette();
     let ui = &state.hd_versions;
     let installed = ui.installed_version.as_deref();
-    let rows = crate::services::catalog::version_rows(&ui.catalog, installed, installed);
+    let rows = crate::services::catalog::version_rows(
+        &ui.catalog,
+        installed,
+        ui.selected_version.as_deref(),
+    );
     let mut items = Vec::new();
     for (i, row) in rows.iter().enumerate() {
         let version = row.version;
@@ -1721,6 +1725,10 @@ fn versions_window(compact: bool, state: &State) -> El {
                     .font(theme::body_style(11.0, 600.0))
                     .color(p.rum),
             );
+        }
+        if row.selectable {
+            let version = version.version.clone();
+            item = item.on_press(move |s: &mut State| s.hd_versions.select(&version));
         }
         items.push(item);
     }
@@ -2020,19 +2028,103 @@ fn build(stage: Stage, compact: bool, state: &State) -> El {
         .child(actions)
 }
 
+fn versions_feedback(state: &State) -> Option<El> {
+    let p = theme::palette();
+    if let Some(report) = &state.hd_versions.report {
+        let list = |items: &[String]| -> String {
+            if items.is_empty() {
+                "keine".to_owned()
+            } else {
+                items.join(", ")
+            }
+        };
+        let previous = report.previous_version.as_deref().unwrap_or("keine");
+        return Some(theme::apply_card(
+            col()
+                .key("version-report-card")
+                .w_full()
+                .gap(theme::SPACE_1)
+                .child(
+                    text(format!(
+                        "HD {} -> {} ({})",
+                        previous,
+                        report.version,
+                        report.kind.id()
+                    ))
+                    .key("version-switch-report")
+                    .font(theme::body_style(12.0, 600.0))
+                    .color(p.parchment)
+                    .wrap(),
+                )
+                .child(
+                    text(format!(
+                        "geladen: {} · aus Cache: {} · angewendet: {}",
+                        list(&report.downloaded_packages),
+                        list(&report.cached_packages),
+                        list(&report.applied_packages),
+                    ))
+                    .key("version-report-packages")
+                    .font(theme::body_style(11.0, 400.0))
+                    .color(p.parchment_dim)
+                    .wrap(),
+                )
+                .child(
+                    text(format!(
+                        "Patches: {} · Komponenten: {} · Bytes: {} geladen / {} gesamt",
+                        list(&report.patches),
+                        list(&report.components),
+                        report.download_bytes,
+                        report.total_bytes,
+                    ))
+                    .key("version-report-details")
+                    .font(theme::body_style(11.0, 400.0))
+                    .color(p.parchment_dim)
+                    .wrap(),
+                ),
+        ));
+    }
+    state.hd_versions.error.as_ref().map(|err| {
+        theme::apply_card(
+            col()
+                .key("version-error-card")
+                .w_full()
+                .gap(theme::SPACE_1)
+                .child(
+                    text(err.clone())
+                        .key("version-switch-error")
+                        .font(theme::body_style(12.0, 500.0))
+                        .color(p.rum)
+                        .wrap(),
+                ),
+        )
+    })
+}
+
 fn versions(stage: Stage, compact: bool, state: &State) -> El {
     let p = theme::palette();
     let language = state.language;
     let spec = &VERSIONS;
-    let message = spec.message(stage);
+    let message = if state.hd_versions.confirmed {
+        let target = state.hd_versions.selected_version.as_deref().unwrap_or("?");
+        format!(
+            "Wechsel auf Version {target} bestätigen: noch einmal „Version wechseln“ drücken. \
+             Vorhandene Dateien werden vorher gesichert; hd/audio, hd/videos und eigene Dateien bleiben."
+        )
+    } else {
+        spec.message(stage).to_owned()
+    };
+    let feedback = versions_feedback(state);
     let actions = row()
         .key("actions")
         .gap(theme::SPACE_3)
         .flex_wrap()
-        .child(report_button("Version wechseln", "version-switch-button", compact));
+        .child(
+            report_button("Version wechseln", "version-switch-button", compact)
+                .on_press(crate::app::hd_switch_action),
+        );
 
     if compact {
-        return col()
+        let mut screen = col()
             .key("screen")
             .w_full()
             .grow(1.0)
@@ -2044,8 +2136,11 @@ fn versions(stage: Stage, compact: bool, state: &State) -> El {
                     .color(p.parchment)
                     .wrap(),
             )
-            .child(versions_window(compact, state))
-            .child(actions);
+            .child(versions_window(compact, state));
+        if let Some(extra) = feedback {
+            screen = screen.child(extra);
+        }
+        return screen.child(actions);
     }
 
     let head = row()
@@ -2072,15 +2167,18 @@ fn versions(stage: Stage, compact: bool, state: &State) -> El {
             .child(details(spec)),
     );
 
-    col()
+    let mut screen = col()
         .key("screen")
         .w_full()
         .grow(1.0)
         .gap(theme::SPACE_3)
         .child(head)
         .child(state_card)
-        .child(versions_window(compact, state))
-        .child(actions)
+        .child(versions_window(compact, state));
+    if let Some(extra) = feedback {
+        screen = screen.child(extra);
+    }
+    screen.child(actions)
 }
 
 fn engine_window(compact: bool, state: &State) -> El {
