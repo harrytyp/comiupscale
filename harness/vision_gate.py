@@ -253,6 +253,21 @@ def sicht_pruefen(req: dict) -> tuple[dict | None, str | None]:
         aus = (sicht / "ausrichtung.txt").read_text(errors="replace").strip()
     if not aus.startswith("sicher"):
         return None, "ausrichtung_unsicher: %s" % (aus.splitlines()[0] if aus else "ausrichtung.txt fehlt")
+    # Ein Sichtpaar muss aus einem frischen Lauf stammen (heute), nicht aus einem
+    # alten Ordner: sonst belegt es einen Zustand von vor dem Fix.
+    from datetime import date, datetime
+    stand = str(meta.get("stand", ""))[:10]
+    try:
+        tag = datetime.strptime(stand, "%Y-%m-%d").date()
+    except ValueError:
+        return None, ("nicht_frisch: meta.json nennt kein Aufnahmedatum (stand: YYYY-MM-DD). "
+                      "Frischen Lauf mit sicht.sh erfassen.")
+    if (date.today() - tag).days > 2:
+        return None, ("nicht_frisch: meta.json datiert das Paar auf %s; fuer einen aktuellen "
+                      "Befund frisch mit sicht.sh aufnehmen (hd.png/8bit.png neu erzeugen)." % stand)
+    if (time.time() - hd_p.stat().st_mtime) > 12 * 3600:
+        return None, ("nicht_frisch: hd.png ist aelter als 12 Stunden. Frischen Lauf mit sicht.sh "
+                      "erfassen.")
     if not (isinstance(fenster, (list, tuple)) and len(fenster) == 4):
         return None, "fenster_fehlt: [x,y,w,h] in Bildkoordinaten ist Pflicht"
     try:
@@ -485,8 +500,8 @@ def gate(req: dict, out_dir: Path | None = None) -> tuple[int, dict]:
     belege = {"montage": str(montage), "primary": PRIMARY, "primary_antwort": antwort1,
               "cross": CROSS if verwende_gegenprobe else None, "cross_antwort": antwort2,
               "tokens": tok1 + tok2, "raumkatalog": beschr,
-              "katalog_abgleich": daten.get("katalog_abgleich"),
-              "magenta_anteil": daten.get("magenta_anteil")}
+              "katalog_abgleich": (daten or {}).get("katalog_abgleich"),
+              "magenta_anteil": (daten or {}).get("magenta_anteil")}
     if antwort1.startswith("[FEHLER]"):
         return ergebnis("unklar", None, dict(belege, status_text="primaeres Modell nicht erreichbar"))
     if req.get("erwartung") and jn1 == "unklar":
