@@ -1,0 +1,22 @@
+{
+  "issue": 15,
+  "title": "Inventarobjekte 117-274 bei geschlossenem Inventar in Raum 19 (Teil 1)",
+  "room": 19,
+  "stand": "2026-12-18",
+  "findings": [
+    "Frischer Lauf sicht.sh 15 19 0 im Lane-Worktree: 33 h/r-Frames (>=30), ausrichtung.txt sicher (Korrelation 0.967, mittlere Differenz 18.59), Paar h00003.ppm/r00003.ppm in 1280x960.",
+    "Inventar geschlossen: kein SICHT_CMD/SICHT_CMD_FILE gesetzt, kein FIFO, keine Klickfolge, keine inventar.cmds, kein sicht_cmd.log.",
+    "Fenster 0,240,1280,480: 150072 von 614400 Pixeln unterscheiden sich (24.43%, Schwelle Summe RGB-Abweichung >25).",
+    "Im Fenster sind keine Gegenstaende der Inventarleiste in der Spielszene sichtbar, die im rechten HD-Bild zusaetzlich zum linken 8-Bit-Bild erscheinen; die sichtbaren Differenzen sind Darstellungsqualitaet der Buehne/Figuren.",
+    "Vision-Gate mit Fenster 0,240,1280,480: Exit 0, Status bestanden, primary (xiaomi/mimo-v2.6-flash) und Gegenprobe (xiaomi/mimo-v2.6-pro) beide einig 'nein', 0 regionen; Beleg unter vision_gate/ergebnis.json und vision_gate/montage.png."
+  ],
+  "questions": [
+    {
+      "text": "Bestaetigt das frische Sichtpaar Raum 19 mit geschlossenem Inventar (keine Inventarobjekte in der Spielszene), dass Teil 1 von #15 nicht auftritt und insoweit geschlossen werden kann?",
+      "options": [
+        "a) Ja, schliessen.",
+        "b) Nein, offen lassen; Grund/Bildstelle nennen."
+      ]
+    }
+  ]
+}
