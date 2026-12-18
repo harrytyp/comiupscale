@@ -1,6 +1,6 @@
 # Release-Checkliste
 
-Stand 2026-11-23. Was geprueft ist und was nicht, damit niemand ein Release auf Vermutungen baut.
+Stand 2026-12-18. Was geprueft ist und was nicht, damit niemand ein Release auf Vermutungen baut. Die Spalte "erledigt" meint, soweit nicht anders belegt, den Stand 2026-11-23 und wurde am 18.12.2026 nicht neu gemessen.
 
 ## Vor jedem Release
 
@@ -14,7 +14,7 @@ Stand 2026-11-23. Was geprueft ist und was nicht, damit niemand ein Release auf 
 | GUI startet | `python3 setup_wizard/gui.py` | **offen**, braucht einen Rechner mit Bildschirm |
 | Fork baut | `make -j4` im Fork | **offen**, scheitert hier an fehlenden ALSA-/X11-Dev-Paketen |
 | Frischer Clone baut | `git clone && bash build/build-all.sh linux` | **offen**, braucht denselben Baukasten |
-| Konformitaetslauf | `harness/konform_sweep.py`, Summe notieren | erledigt, 93 Raeume, 53 pixelgenau, Summe 5,80 % |
+| Konformitaetslauf | Werkzeug fuer den Sammellauf fehlt; verwandt vorhanden: `harness/room_by_room.py`, `harness/final_sweep.py` | **offen**, alter Nachweis vom 23.11. nicht nachvollziehbar (93 Raeume, 53 pixelgenau, Summe 5,80 %) |
 | Menue-Zustand (#32) | Aufnahme mit Tastendruck ins Menue | **offen** |
 
 ## Was ein Release enthalten muss
