@@ -23,6 +23,7 @@ comiupscale/
 │   ├── object_map.json            ← DOBJ object→filename mapping
 │   └── upscale/                   ← Batch upscale scripts
 ├── docs/                          ← All documentation
+├── launcher/                      ← COMI HD Launcher (Rust 2024 + Rune, Paket comi-hd-launcher)
 ├── scripts/                       ← Pipeline scripts
 ├── setup_wizard/                  ← MI3-themed setup wizard (Python package)
 ├── setup.py                       ← Wizard entry point
@@ -30,8 +31,9 @@ comiupscale/
 ├── tests/                         ← Test files
 ├── tools/                         ← Third-party tools
 │   ├── nutcracker/                ← Export tool (Python source)
-│   ├── nutcracker-Windows_X64/    ← Export tool (Windows binary)
-│   └── realesrgan-ncnn-vulkan-*  ← AI upscaler
+│   ├── fonts/                     ← Font-Sheet-Builder (Python)
+│   ├── nutcracker-Windows_X64/    ← nicht mehr im Repo (heute tools/nutcracker/)
+│   └── realesrgan-ncnn-vulkan-*  ← nicht mehr im Repo (kein Ersatz in tools/)
 ├── assets/                        ← User-generated (untracked, gitignored)
 │   ├── extracted/                 ← Original 640×480 PNGs
 │   └── upscaled/                  ← 4K upscaled PNGs (backgrounds, objects,
@@ -56,6 +58,7 @@ comiupscale/
 | `config/` | HD manifest + object map + upscale configs |
 | `scripts/` | Pipeline (upscale, alpha fixup, deploy, object map) |
 | `docs/` | All project documentation |
+| `launcher/` | COMI HD Launcher (Rust 2024 + Rune, Paket `comi-hd-launcher`) |
 | `setup_wizard/` + `setup.py` | MI3-themed setup wizard |
 | `setup.sh` | Quick-start entry point |
 | `requirements.txt` | Python dependencies (numpy, pillow, typer) |
