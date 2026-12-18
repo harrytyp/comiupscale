@@ -101,21 +101,21 @@
       "id": "alpha-bleed-model",
       "component": "alpha-bleed",
       "title": "Alpha-Bleed-Modell (RealESRGAN anime 6B)",
-      "version": null,
+      "version": "0.2.2.4",
       "url": {
-        "windows": null,
-        "linux": null,
-        "macos": null
+        "windows": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.2.4/RealESRGAN_x4plus_anime_6B.pth",
+        "linux": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.2.4/RealESRGAN_x4plus_anime_6B.pth",
+        "macos": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.2.4/RealESRGAN_x4plus_anime_6B.pth"
       },
-      "bytes": null,
+      "bytes": 17938799,
       "sha256": "f872d837d3c90ed2e05227bed711af5671a6fd1c9f7d7e91c911a61f155e99da",
-      "license": null,
+      "license": "BSD-3-Clause",
       "license_required": true,
       "target_dir": "models",
       "file_name": "RealESRGAN_x4plus_anime_6B.pth",
       "optional": false,
-      "status": "unvollstaendig",
-      "notes": "SHA belegt in docs/ASSETS.md:17 (ca. 17,1 MB), fuer lokal/setup_wizard/upscale_backend.py MODEL_NAME; URL, exakte Byte-Groesse, Version und Lizenz nicht belegt."
+      "status": "vollstaendig",
+      "notes": "Quelle und Groesse belegt am 2026-12-18 ueber die GitHub-Release-Assets-Liste von xinntao/Real-ESRGAN (Tag v0.2.2.4: 17938799 Byte, HTTP 200, Content-Length 17938799; Lizenz BSD-3-Clause laut Upstream-LICENSE). SHA-256 stimmt mit docs/ASSETS.md:17 und der lokalen Datei ueberein (f872d837d3c90ed2e05227bed711af5671a6fd1c9f7d7e91c911a61f155e99da). Fuer setup_wizard/upscale_backend.py MODEL_NAME; Pfad-Override COMI_MODEL_PATH, COMI_MODELS_DIR laut docs/TEXTURE_MASK_PIPELINE.md:185."
     },
     {
       "id": "torch",

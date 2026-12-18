@@ -213,6 +213,7 @@ Engine = ScummVM-Fork C++ mit HD-Tab in EditGameDialog
 - `tests/test_release_catalog.py` (Katalog gegen Fixture-Releases und Rezeptvollständigkeit)
 - `scripts/fetch_upscaler.sh` wird auf die zentrale Komponentenquelle umgestellt oder als interner Aufruf markiert
 - `model`-Download für `RealESRGAN_x4plus_anime_6B.pth` in die Komponentenliste aufnehmen, nicht mehr undokumentiert lassen
+  - Status 2026-12-18: erledigt; `setup_wizard/pipeline_components.json` Eintrag `alpha-bleed-model` ist belegt (`url`, `bytes`, `sha256`, `license`, `status` `vollstaendig`). Der Wizard-Schritt `step_models` in `setup_wizard/pipeline.py` holt fehlende Gewichte nach `models/` und prueft Groesse und sha256. Die bestehenden Pfad-Overrides `COMI_MODEL_PATH` und `COMI_MODELS_DIR` (siehe `docs/TEXTURE_MASK_PIPELINE.md:185`) gelten fuer das Entwicklerwerkzeug `scripts/upscale_esrgan.py`.
 
 ### Geändert: ScummVM-Fork (`scummvm/fork/`)
 
