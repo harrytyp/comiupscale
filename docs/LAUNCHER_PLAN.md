@@ -214,6 +214,7 @@ Engine = ScummVM-Fork C++ mit HD-Tab in EditGameDialog
 - `scripts/fetch_upscaler.sh` wird auf die zentrale Komponentenquelle umgestellt oder als interner Aufruf markiert
 - `model`-Download für `RealESRGAN_x4plus_anime_6B.pth` in die Komponentenliste aufnehmen, nicht mehr undokumentiert lassen
   - Status 2026-12-18: erledigt; `setup_wizard/pipeline_components.json` Eintrag `alpha-bleed-model` ist belegt (`url`, `bytes`, `sha256`, `license`, `status` `vollstaendig`). Der Wizard-Schritt `step_models` in `setup_wizard/pipeline.py` holt fehlende Gewichte nach `models/` und prueft Groesse und sha256. Die bestehenden Pfad-Overrides `COMI_MODEL_PATH` und `COMI_MODELS_DIR` (siehe `docs/TEXTURE_MASK_PIPELINE.md:185`) gelten fuer das Entwicklerwerkzeug `scripts/upscale_esrgan.py`.
+  - Status 2026-12-18 (Fortsetzung): Der Wizard-Schritt `step_versions` (`setup_wizard/pipeline.py:422-485`, in `PIPELINE_STEPS` bei Zeile 924) liest `hd_versions.json` und die installierte Version aus `hd.json` bzw. `.patches`, meldet installierte/verfuegbare vollstaendige HD-Texturversion und Update-Kennung ohne Netz und schreibt Platzhalter- oder veraltete Versionen atomar in `hd.json` nach. `step_packcheck` gibt die erkannte Version an `scripts/pack_manifest.py` weiter und schreibt `hd.json` atomar. Musik hat noch keinen Wizard-Schritt; Videos bleiben unangetastet (Lane #32).
 
 ### Geändert: ScummVM-Fork (`scummvm/fork/`)
 

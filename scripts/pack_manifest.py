@@ -119,6 +119,20 @@ def list_packs(root):
     return found
 
 
+def write_atomic(path, text):
+    tmp = path + '.tmp'
+    try:
+        with open(tmp, 'w', encoding='utf-8') as fh:
+            fh.write(text)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp, path)
+    except OSError:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+        raise
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--pack', required=True)
@@ -139,7 +153,7 @@ def main():
     text = json.dumps(man, indent=2, ensure_ascii=False) + '\n'
     if a.dry_run:
         sys.stdout.write(text); return
-    open(out, 'w').write(text)
+    write_atomic(out, text)
     print('geschrieben: %s (%d Raeume, %d Objekte, Skalierung %s)' % (
         out, man['rooms'], man['objects'], man['scale']))
 
