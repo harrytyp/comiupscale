@@ -44,6 +44,20 @@ keine Messung (Builder prueft).
 
 ## Builder-Pruefung
 
-- `./launcher/cargo.sh test --lib services::components`
-- Zusaetzlich unveraendert erwartet: `./launcher/cargo.sh test --test component_repair`
-  (bestehende `repair_all`-Integrationstests).
+Branch vor den Tests mit `origin/main` (`04574b9a`) nachgezogen (Merge
+`ad77106c`, nur Doku-Dateien; keine Konflikte). Diff `origin/main...cb3faacd`:
+2 Dateien, +134/-4 (`launcher/src/services/components.rs`, dieser Bericht),
+kein Code in `scummvm/`, `third_party/`, `psp/`, `src/`, keine Assets, keine
+neue Abhaengigkeit.
+
+- `./launcher/cargo.sh check` -> rc=0
+- `./launcher/cargo.sh test --lib services::components` -> rc=0, 7 bestanden
+  (inkl. der 2 neuen Faelle `repair_features_music_only_needs_only_ffmpeg_spec`
+  und `repair_features_sorts_dedupes_and_skips_present_components`)
+- `./launcher/cargo.sh test --test snapshots` -> rc=0, 1 bestanden
+- `./launcher/cargo.sh test` -> rc=0, 464 bestanden, 0 fehlgeschlagen
+  (Basis `c770e241`: 456)
+- `./launcher/cargo.sh test --test component_repair` -> rc=0, 3 bestanden
+  (im vollen Lauf enthalten)
+
+Logs unter `/opt/data/cache/scratch/build-components/` (nicht versioniert).
