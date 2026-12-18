@@ -199,15 +199,17 @@ LucasArts / Disney (`LICENSING.md`).
 
 The following scripts remain developer wrappers (not the user path):
 
-One command downloads, verifies and unpacks everything that is missing:
+One command downloads, verifies and unpacks the missing HD texture and costume packages from
+`scripts/assets_manifest.txt` (the engine, game data, music and HD videos are not in that
+manifest and stay separate):
 
 ```bash
 bash scripts/install.sh --holen --ziel ~/COMI-HD
 ```
 
-The wizard via `python setup.py` (developer wrapper) does the same thing: choose **express**,
-and it calls that installer, so a single click is enough. `--trocken` shows the plan without
-downloading anything.
+The wizard via `python setup.py` (developer wrapper) calls that installer for the same
+texture/costume packages: choose **express**, and it calls that installer, so a single click is
+enough for those packages. `--trocken` shows the plan without downloading anything.
 
 Small fixes ship as change packages (`scripts/patches_manifest.txt`): only the files that actually
 changed, usually a few kilobytes. The installer applies them over an existing `hd/` and remembers
@@ -272,12 +274,18 @@ plus a line showing the installed and the available texture version
 `--holen` reads `scripts/assets_manifest.txt`, checks the size of every archive and unpacks it.
 A package is only fetched when one of its parts is missing; costumes come from three archives and
 all three are fetched together. `hd/audio` is the optional CD soundtrack, see
-[docs/CD_QUALITY_MUSIC.md](docs/CD_QUALITY_MUSIC.md).
+[docs/CD_QUALITY_MUSIC.md](docs/CD_QUALITY_MUSIC.md). HD videos are not in the manifest and are
+not fetched by `--holen`; use step 3 below (manual extraction or `setup.sh`) for those.
 
 ### 3. 4K Cutscenes (Optional)
 For 4K upscaled cutscenes by **ubertrout** (~6 GB):
 📥 https://archive.org/details/COMI_4k
-Extract into `hd/videos/`. Without these, cutscenes play in original SD.
+Extract into `hd/videos/` as `<SAN>.mp4` (the game looks up `<hd_path>/videos/<SAN>.mp4` and skips
+archive.org's `.ia.mp4` side files). `setup.sh` downloads these videos automatically; the
+one-command `scripts/install.sh --holen` way does not. Playback needs **`ffmpeg`** available on
+`PATH`, or set `[comi] ffmpeg_path` in `scummvm.ini` to the binary
+(`scummvm/fork/engines/scumm/hd_video_player.cpp:140-142`). Without ffmpeg or videos, cutscenes
+fall back to original SD.
 
 ### 4. Run
 **Windows:** Double-click `start_comi_hd.bat`

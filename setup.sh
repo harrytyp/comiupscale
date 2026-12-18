@@ -182,6 +182,15 @@ for m in re.finditer(r'href=\"([^\"]+\.(mp4|avi|mkv))\">', content):
 " 2>/dev/null || echo "")
     if [ -n "$IA_FILES" ]; then
         echo "$IA_FILES" | while read -r fname; do
+            case "$fname" in
+                *.ia.mp4)
+                    real="${fname%.ia.mp4}.mp4"
+                    if [ -f "$OUTPUT_DIR/hd/videos/$real" ] || printf '%s\n' "$IA_FILES" | grep -Fxq "$real"; then
+                        echo "  Skipping $fname (real video $real present)"
+                        continue
+                    fi
+                    ;;
+            esac
             echo "  Downloading $fname..."
             curl -L -o "$OUTPUT_DIR/hd/videos/$fname" "$IA_BASE/$fname"
         done
