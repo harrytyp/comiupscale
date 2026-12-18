@@ -60,7 +60,8 @@ angelegt und keine Merge-Konflikte. `git diff origin/main..HEAD --name-only | gr
 anzugeben.
 
 Push-Ergebnis: `build/sichtbranches-1218b` nach `origin/main` gepusht; neuer
-`origin/main`-Hash wird nach dem Push im Berichts-Nachtrag ergaenzt.
+`origin/main`-Hash nach Merge- und Berichts-Commit: `93ca2c17` (finaler `origin/main`
+ist der Commit dieses Nachtrags).
 
 Score unveraendert: COMI 12 offene Issues / 982 HD-Objekte / 0 fehlende State-Dateien
 (Issues 29 und 59 werden durch diesen Lauf nicht geschlossen, das macht Kolja ueber
