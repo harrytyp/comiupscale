@@ -1,8 +1,18 @@
-basis=h00033.ppm/r00033.ppm
+basis=h00015.ppm/r00015.ppm
 wahl=groesste native HD-vs-8-Bit-Abweichung; Plateau (>=99,5% vom Max) -> fruehester Frame (erster nach Raumwechsel)
-max_mae_plateau=6.5839
-gewaehlt_mae=6.5757
-korrelation=0.9706
-pixel_ueber_25_prozent=18.72
-staerkster_8x8_block_summe=661.8 bei h(176,160) = spiel(88,80)
-kandidaten_anzahl=110
+alte_auswahl=h00033.ppm/r00033.ppm (alter Lauf run_switch 30->29->30, reports/sicht/60/messung.txt vom 2026-12-08)
+max_mae_plateau=6.6938
+gewaehlt_mae=6.6938
+korrelation=0.9742
+pixel_ueber_25_prozent=19.69
+staerkster_8x8_block_summe=437.9 bei h(208,112) = spiel(104,56)
+kandidaten_anzahl=33
+frischer_lauf=2026-12-18, sicht.sh 60 29, wechsel.cmds room 30 / room 29, seq 33 Paare
+room_change_log=F=0 room29 (Start), F=2 room30, F=32 room29 nach Wechsel 30->29
+wechsel_frame=F=32 (ROOM CHANGE entering room 29); erster Dump danach idx=11 frame=34 t=170
+plateau_idx=15,21,27; gewaehlt_idx=15 frame=46 t=230
+fenster=128,80,360,504 (hd.png/8bit.png, 1280x960)
+fenster_mittlere_differenz_summe_rgb=26.45
+fenster_mittlere_differenz_je_kanal=8.82
+fenster_pixel_ueber_25_prozent=22.28
+groesste_differenzflaeche_summe_gt60=area 9423, spiel(187,173)-(243,321), max 720 (hd(375,346)-(486,642))

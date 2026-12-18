@@ -1,0 +1,67 @@
+{
+ "status": "bestanden",
+ "issue": "60",
+ "raum": "29",
+ "frage": "Zeigt das rechte HD-Bild im Bereich der linken oberen Bildhaelfte eine doppelte oder versetzte Kontur, die im linken 8-Bit-Bild nicht sichtbar ist?",
+ "fenster": [
+  128,
+  80,
+  360,
+  504
+ ],
+ "zeit": "20261218-160849",
+ "ordner": "/opt/data/worktrees/comi-w4/reports/vision_gate/60-20261218-160849",
+ "montage": "/opt/data/worktrees/comi-w4/reports/vision_gate/60-20261218-160849/montage.png",
+ "primary": "xiaomi/mimo-v2.6-flash",
+ "primary_antwort": "{\"antwort\":\"Im linken oberen Bereich des HD-Bildes ist ein weisses X-Icon zu sehen, das im 8-Bit-Bild fehlt; es handelt sich jedoch um ein Menue-Element und nicht um eine doppelte oder versetzte Kontur einer Szene.\",\"ja_nein\":\"nein\",\"regionen\":[[640,20,80,80]],\"konfidenz\":0.7}",
+ "primary_stichproben": [
+  "{\"antwort\":\"Im linken oberen Bereich des HD-Bildes ist ein weisses X-Icon zu sehen, das im 8-Bit-Bild fehlt; es handelt sich jedoch um ein Menue-Element und nicht um eine doppelte oder versetzte Kontur einer Szene.\",\"ja_nein\":\"nein\",\"regionen\":[[640,20,80,80]],\"konfidenz\":0.7}",
+  "{\"antwort\":\"Im linken oberen Bereich des HD-Bildes ist ein weißes X-förmiges Symbol (ähnlich einem Menü- oder Interaktions-Icon) zu sehen, das im 8-Bit-Original nicht vorhanden ist. Es handelt sich jedoch nicht um eine doppelte oder versetzte Kontur, sondern um ein zusätzliches Element.\",\"ja_nein\":\"nein\",\"regionen\":[[640,20,80,80]],\"konfidenz\":0.85}",
+  "```json\n{\"antwort\":\"Im linken oberen Bereich des HD-Bildes ist ein weißes, kreuzförmiges Symbol (ähnlich einem Asterisk) zu sehen, das im 8-Bit-Original nicht vorhanden ist. Es handelt sich jedoch nicht um eine doppelte oder versetzte Kontur, sondern um ein zusätzliches Element.\",\"ja_nein\":\"nein\",\"regionen\":[[640, 20, 80, 80]],\"konfidenz\":0.85}\n```"
+ ],
+ "cross": "xiaomi/mimo-v2.6-pro",
+ "cross_antwort": "NEIN, im linken oberen Bildbereich des HD-Bilds sind keine doppelten oder versetzten Konturen erkennbar, die im 8-Bit-Bild fehlen.",
+ "cross_stichproben": [
+  "NEIN, im linken oberen Bildbereich des HD-Bilds sind keine doppelten oder versetzten Konturen erkennbar, die im 8-Bit-Bild fehlen.",
+  "NEIN, im linken oberen Bildbereich des HD-Bilds sind keine doppelten oder versetzten Konturen erkennbar, die im 8-Bit-Bild fehlen.",
+  "NEIN, im linken oberen Bildbereich des HD-Bilds sind keine doppelten oder versetzten Konturen erkennbar, die im 8-Bit-Bild fehlen."
+ ],
+ "stichproben": 3,
+ "tokens": 10533,
+ "raumkatalog": "Aussenraum mit Figuren und Wasser, kein Menue oder Logo.",
+ "katalog_abgleich": {
+  "best_raum": "29",
+  "best_abstand": 0.6,
+  "raum_abstand": 0.6,
+  "zweiter": {
+   "raum": "79",
+   "abstand": 44.1
+  }
+ },
+ "magenta_anteil": 0.0,
+ "antwort": "Im linken oberen Bereich des HD-Bildes ist ein weisses X-Icon zu sehen, das im 8-Bit-Bild fehlt; es handelt sich jedoch um ein Menue-Element und nicht um eine doppelte oder versetzte Kontur einer Szene.",
+ "ja_nein": "nein",
+ "ja_nein_gegenprobe": "nein",
+ "regionen": [
+  [
+   640,
+   20,
+   80,
+   80
+  ],
+  [
+   640,
+   20,
+   80,
+   80
+  ],
+  [
+   640,
+   20,
+   80,
+   80
+  ]
+ ],
+ "status_text": "beide Modelle einig: nein",
+ "anzahl": null
+}
