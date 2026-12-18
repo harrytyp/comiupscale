@@ -75,23 +75,6 @@ static void copy8Col(byte *dst, int dstPitch, const byte *src, int height, uint8
 #endif
 static void clear8Col(byte *dst, int dstPitch, int height, uint8 bitDepth);
 
-enum {
-	kHdAkosCodecCdatRle = 5,
-	kHdAkosCodecRunMajMin = 16
-};
-
-static int hdAkosCostumeCodec(ScummEngine *vm, int costume) {
-	if (!vm || costume <= 0)
-		return 0;
-	const byte *akos = vm->getResourceAddress(rtCostume, costume);
-	if (!akos)
-		return 0;
-	const byte *akhd = vm->findResourceData(MKTAG('A','K','H','D'), akos);
-	if (!akhd)
-		return 0;
-	return READ_LE_UINT16(akhd + 8);
-}
-
 struct StripTable {
 	int offsets[160];
 	int run[160];
@@ -4903,11 +4886,6 @@ int step2_fgPixels = 0;
 			// boats in room 10, scale 100-220) render far too large.
 			int sclX = MAX(1, (int)a->_scalex);
 			int sclY = MAX(1, (int)a->_scaley);
-			const int akosCodec = hdAkosCostumeCodec(this, a->_costume);
-			if (akosCodec == kHdAkosCodecCdatRle || akosCodec == kHdAkosCodecRunMajMin) {
-				sclX = 255;
-				sclY = 255;
-			}
 			bool mirror = !a->_hdFacingRight;
 			int limbDrawX = entries[ei].drawX;
 			if (mirror)
