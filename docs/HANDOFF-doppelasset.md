@@ -7,7 +7,7 @@ Stand nach der Sitzung vom 24.10.2026. Ziel: ein Akteur wird doppelt gezeichnet 
 
 Schatten-Bug (Preview, nur Guybrush): 686 Frames geprüft, **0** Reste. 343 Frames aus der
 Alpha-Maske bereinigt, Originale in `hd/costumes_backup/`.
-Skript: `harness/guybrush_braunsaum_entfernen.py`
+Skript: `harness/guybrush_braunsaum_entfernen.py` — Herkunft: Projekt-Harness `/opt/data/projects/comi-hd/harness/guybrush_braunsaum_entfernen.py` (1963 Byte), nicht im Repo.
 Regel: breite, flache braune Fläche unten (Breite > 55 % des Bildes, Höhe < 25 %) wird auf
 Alpha 0 gesetzt — Stiefel und Kleidung bleiben, weil sie schmal und hoch sind.
 
@@ -46,9 +46,9 @@ int64 hdCX = (int64)(drawX + limbDrawX * sclX / 255) * hdW / MAX(1, visW);
 
 ## Werkzeuge
 
-`harness/magenta_check.py` (Anteil 8 Bit je Raum), `magenta_orte.py` (Ort im Bild),
+`harness/magenta_check.py` — Herkunft: Projekt-Harness `/opt/data/projects/comi-hd/harness/magenta_check.py` (2603 Byte), nicht im Repo — (Anteil 8 Bit je Raum), `magenta_orte.py` — Herkunft: Projekt-Harness `/opt/data/projects/comi-hd/harness/magenta_orte.py` (1443 Byte), nicht im Repo — (Ort im Bild),
 `HD_NO_ACTORS` / `HD_NO_OBJECTS` (Zeichenweg abschalten), `HD_SPY=1` (Protokolle:
 `hd_cost_bounds.log`, `hd_actor_probe.log`, `hd_place.log`, `hd_maskobj.log`, `hd_fg.log`),
-`scripts/count_obim.py`, `obim_liste.py`, `dump_dobj.py`.
+`scripts/count_obim.py`, `scripts/obim_liste.py`, `scripts/dump_dobj.py` — Herkunft: Repo `scripts/` (alle drei vorhanden und versioniert).
 
-Build: `bash /opt/data/tmp/build_fork_seq.sh`, danach `bash scripts/install_build.sh`.
+Build: `bash /opt/data/tmp/build_fork_seq.sh` — Herkunft: Wegwerfdatei `/opt/data/tmp/build_fork_seq.sh` (379 Byte, nicht im Repo), danach `bash scripts/install_build.sh` — Herkunft: Repo `scripts/install_build.sh`.
