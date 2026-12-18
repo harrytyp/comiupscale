@@ -16,7 +16,9 @@
 #   bash scripts/install.sh --holen   --trocken --ziel ~/COMI-HD
 #
 # --holen liest scripts/assets_manifest.txt und laedt nur Pakete, die einen fehlenden
-# Baustein enthalten. --trocken zeigt den Plan, ohne etwas herunterzuladen.
+# Baustein enthalten; zusaetzlich holt es die Original-HD-Videos aus archive.org/COMI_4k
+# nach <ziel>/hd/videos/<SAN>.mp4 (keine .ia.mp4-Derivate). --trocken zeigt den Plan,
+# ohne etwas herunterzuladen.
 #
 # --aktualisieren holt nur das Texturpaket neu (Hintergruende, Objekte, Ebenen, Fonts),
 # auch wenn schon Dateien liegen. Kostueme, Videos und Musik bleiben unangetastet.
@@ -24,6 +26,8 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 MANIFEST="$ROOT/scripts/assets_manifest.txt"
+VIDEO_METADATA_URL="https://archive.org/metadata/COMI_4k"
+VIDEO_BASE_URL="https://archive.org/download/COMI_4k"
 ZIEL=""
 SPIEL=""
 OHNE_HD=0
@@ -31,6 +35,12 @@ PRUEFEN=0
 HOLEN=0
 TROCKEN=0
 AKTUALISIEREN=0
+
+if [ "${1:-}" = "--help" ] || [ "${1:-}" = "-h" ]; then
+    sed -n '3,24p' "$0" | sed 's/^# \{0,1\}//'
+    printf '%s\n' 'HD-Videos: <ziel>/hd/videos/<SAN>.mp4 (Quelle: https://archive.org/details/COMI_4k)'
+    exit 0
+fi
 
 while [ $# -gt 0 ]; do
     case "$1" in
@@ -74,6 +84,17 @@ pruefe_ordner() { # key label pfad
     fi
 }
 
+pruefe_videos() {
+    local treffer
+    treffer="$(find "$ZIEL/hd/videos" -mindepth 1 -maxdepth 1 -type f -name '*.mp4' ! -name '*.ia.mp4' -print -quit 2>/dev/null || true)"
+    if [ -n "$treffer" ]; then
+        melde ok "Videos (hd/videos)"
+    else
+        melde fehlt "Videos (hd/videos)"
+        vermerke_fehlt videos
+    fi
+}
+
 pruefe_spieldaten() {
     local f da=1
     for f in COMI.LA0 COMI.LA1 COMI.LA2; do
@@ -95,6 +116,7 @@ pruefe_alles() {
     pruefe_ordner fonts        "Fonts (hd/fonts)"              "$ZIEL/hd/fonts"
     pruefe_ordner costumes     "Kostueme (hd/costumes)"         "$ZIEL/hd/costumes"
     pruefe_ordner audio        "Audio (hd/audio)"              "$ZIEL/hd/audio"
+    [ "$AKTUALISIEREN" -eq 1 ] || pruefe_videos
     pruefe_spieldaten
     if [ "$QUIET" -eq 0 ]; then
         printf 'fehlt: %d\n' "$FEHLT"
@@ -215,6 +237,131 @@ hole_pakete() {
     return 0
 }
 
+hole_videos() {
+    local datei eintraege name groesse md5 url ziel teil ist ist_md5 da=1 geplant=0
+    datei="$(mktemp "${TMPDIR:-/tmp}/comi-videos.XXXXXX")"
+    if command -v curl >/dev/null 2>&1; then
+        if ! curl -fsSL --retry 3 -o "$datei" "$VIDEO_METADATA_URL"; then
+            echo "  Video-Liste konnte nicht von $VIDEO_METADATA_URL geladen werden." >&2
+            rm -f "$datei"
+            return 1
+        fi
+    elif command -v wget >/dev/null 2>&1; then
+        if ! wget -q -O "$datei" "$VIDEO_METADATA_URL"; then
+            echo "  Video-Liste konnte nicht von $VIDEO_METADATA_URL geladen werden." >&2
+            rm -f "$datei"
+            return 1
+        fi
+    else
+        echo "  Video-Liste: weder curl noch wget vorhanden." >&2
+        rm -f "$datei"
+        return 1
+    fi
+    if ! eintraege="$(python3 - "$datei" <<'PY'
+import json, sys
+with open(sys.argv[1], encoding="utf-8") as fh:
+    data = json.load(fh)
+for item in data.get("files", []):
+    if item.get("source") != "original":
+        continue
+    name = item.get("name", "")
+    stem = name[:-4] if name.endswith(".mp4") else ""
+    if not stem or not all(c.isupper() or c.isdigit() for c in stem):
+        continue
+    try:
+        size = int(str(item.get("size", "")).strip())
+    except ValueError:
+        size = 0
+    if size <= 0:
+        continue
+    md5 = str(item.get("md5", "")).strip().lower()
+    if len(md5) != 32 or not all(c in "0123456789abcdef" for c in md5):
+        md5 = ""
+    print("%s|%d|%s" % (name, size, md5))
+PY
+    )"; then
+        echo "  Video-Liste ist kein gueltiges JSON." >&2
+        rm -f "$datei"
+        return 1
+    fi
+    rm -f "$datei"
+    if [ -z "$eintraege" ]; then
+        echo "  Video-Liste enthaelt keine Original-MP4s." >&2
+        return 1
+    fi
+    mkdir -p "$ZIEL/hd/videos"
+    while IFS='|' read -r name groesse md5; do
+        [ -n "$name" ] || continue
+        url="$VIDEO_BASE_URL/$name"
+        ziel="$ZIEL/hd/videos/$name"
+        teil="$ziel.part"
+        if [ -f "$ziel" ]; then
+            ist="$(stat -c%s "$ziel" 2>/dev/null || echo 0)"
+            if [ "$ist" -eq "$groesse" ]; then
+                echo "  schon vorhanden: hd/videos/$name ($groesse Bytes)"
+            else
+                echo "  WARNUNG: hd/videos/$name hat $ist Bytes, erwartet $groesse; bleibt unberuehrt." >&2
+                da=0
+            fi
+            continue
+        fi
+        geplant=$((geplant + 1))
+        if [ "$TROCKEN" -eq 1 ]; then
+            echo "  wuerde holen: videos/$name ($groesse Bytes, MD5 ${md5:-unbekannt})"
+            echo "    $url"
+            continue
+        fi
+        echo "== hd/videos/$name ($groesse Bytes)"
+        if command -v curl >/dev/null 2>&1; then
+            if ! curl -fL --retry 3 -C - -o "$teil" "$url"; then
+                echo "  Download fehlgeschlagen: $name" >&2
+                da=0
+                continue
+            fi
+        else
+            if ! wget -q -c -O "$teil" "$url"; then
+                echo "  Download fehlgeschlagen: $name" >&2
+                da=0
+                continue
+            fi
+        fi
+        ist="$(stat -c%s "$teil" 2>/dev/null || echo 0)"
+        if [ "$ist" -ne "$groesse" ]; then
+            echo "  WARNUNG: $name.part hat $ist Bytes, erwartet $groesse" >&2
+            rm -f "$teil"
+            da=0
+            continue
+        fi
+        if [ -n "$md5" ]; then
+            if command -v md5sum >/dev/null 2>&1; then
+                ist_md5="$(md5sum "$teil")"
+                ist_md5="${ist_md5%% *}"
+            else
+                ist_md5="$(python3 -c 'import hashlib, sys
+h = hashlib.md5()
+with open(sys.argv[1], "rb") as f:
+    for block in iter(lambda: f.read(1 << 20), b""):
+        h.update(block)
+print(h.hexdigest())' "$teil")"
+            fi
+            if [ "$ist_md5" != "$md5" ]; then
+                echo "  WARNUNG: $name MD5 $ist_md5, erwartet $md5" >&2
+                rm -f "$teil"
+                da=0
+                continue
+            fi
+        fi
+        mv -f "$teil" "$ziel"
+        echo "  ok: hd/videos/$name"
+    done <<< "$eintraege"
+    if [ "$TROCKEN" -eq 1 ]; then
+        echo "  --trocken: $geplant Video(s) geplant, nichts heruntergeladen."
+    elif [ "$da" -eq 1 ]; then
+        baustein_erledigt videos
+    fi
+    [ "$da" -eq 1 ]
+}
+
 if [ "$PRUEFEN" -eq 1 ] || [ "$HOLEN" -eq 1 ]; then
     if [ "$HOLEN" -eq 1 ]; then
         QUIET=1
@@ -228,6 +375,9 @@ if [ "$PRUEFEN" -eq 1 ] || [ "$HOLEN" -eq 1 ]; then
             echo "Fehlende Bausteine werden bei --aktualisieren nicht nachgeladen."
         else
             hole_pakete
+        fi
+        if [ "$AKTUALISIEREN" -eq 0 ]; then
+            hole_videos || exit 1
         fi
         # Kleine Aenderungen kommen als eigene Pakete dazu (scripts/patches_manifest.txt).
         # Sie werden IMMER angewendet, auch wenn sonst alles vorhanden ist; angewendete
