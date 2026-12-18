@@ -1,0 +1,25 @@
+{
+  "issue": 59,
+  "title": "Visueller Glitch nach dem Ziehen der Alligator-Zunge (Raum 30), Ebenen-Reihenfolge HD_EBENEN_FIX=1",
+  "room": 30,
+  "stand": "2026-12-18, frischer Lauf sicht.sh 59 30 im Lane-Worktree (Branch sicht59-ebenen) mit HD_EBENEN_FIX=1, boot-param=30, SICHT_CMD_FILE=zug.cmds ('act 7 711'); Paar h00025/r00025 = Spiel-F76",
+  "findings": [
+    "Frischer Lauf im Lane-Worktree mit HD_EBENEN_FIX=1: sicht.sh 59 30, --boot-param=30, Befehlsdatei zug.cmds ('act 7 711'), SICHT_CMD_WARTE/DELAY Standard. run.log belegt 'JEV HARNESS: SENTENCE verb=7 obj=711!'. Die Aufnahme lieferte 32 Dump-Paare h00000..h00031/r00000..r00031 (HD 1280x960, 8-Bit 640x480); seq/ wurde vor dem Commit entfernt, keine Rohlogs oder Rohdumps im Commit.",
+    "Auswahl nach staerkster Frame-zu-Frame-Aenderung im Alligatorfeld (Fenster 464,176,240,448, entspricht Spiel 232,88-352,312) ueber alle 32 Paare: Uebergang h00024->h00025 hat die groesste HD-Differenz 23,77 und 8-Bit-Differenz 14,37; gewaehltes Paar ist damit der Folgeframeraum h00025/r00025 = Spiel-F76 (naechstbeste: Uebergang h00027->h00028 20,34/12,96, h00026->h00027 19,97/14,40).",
+    "Gewaehltes Paar h00025/r00025 (Spiel-F76): Korrelation 0,931, mittlere RGB-Differenz im Vollbild 22,16 (Summe ueber 3 Kanaele), 257743 Pixel >25. ausrichtung.txt beginnt mit 'sicher', messung.txt fuehrt Basis h00025.ppm/r00025.ppm.",
+    "Im Alligator-Fenster (Bildkoordinaten 464,176,240,448): mittlere RGB-Differenz 56,20 (Summe ueber 3 Kanaele), 18,73 je Kanal, 34,5 % der Pixel >25, Maximum 724. Das ist exakt der Wert 56,20 aus dem Clean-Lauf (Branch sicht59-gate-clean, h00024/r00024 = Spiel-F73), trotz HD_EBENEN_FIX=1. Fenster 464,176,240,448 unveraendert beibehalten, weil die Auffaelligkeit dort liegt.",
+    "Hinweis zum Schalter: HD_EBENEN_FIX=1 wurde dem Lauf als Umgebungsvariable mitgegeben (sicht.sh reicht die Umgebung an das Spiel durch); der Quelltext auf origin/main liest HD_EBENEN_FIX jedoch nicht mehr: Commit 4bb67572 (M3, Etappe 3/Gruppe 2b) hat HD_EBENEN_FIX und HD_GUI_OVER_HD entfernt und die Reihenfolge aus Layer-IDs hinter HD_LAYER_MODEL gelegt (Default aus). Auch die Binärdatei /opt/data/local/comi-hd-repo/scummvm/fork/build-x11/scummvm enthaelt keinen String HD_EBENEN_FIX, nur HD_LAYER_MODEL. Der Lauf mit HD_EBENEN_FIX=1 ist daher faktisch der Standardzustand; die identische Messung 56,20 gegen den Clean-Lauf bestaetigt das. Kein neuer Schalter gesetzt, kein Code geaendert.",
+    "Vision-Gate (vision_gate.py gate --issue 59 --sicht reports/sicht/59-ebenen --raum 30 --fenster 464,176,240,448 --frage \"Ist im rechten HD-Bild ausserhalb des Alligators ein doppelter oder versetzter Teil von Alligator oder Zunge sichtbar?\"): Exitcode 0, Status bestanden, beide Modelle einig 'ja' (primaer xiaomi/mimo-v2.6-flash, Gegenprobe xiaomi/mimo-v2.6-pro). Beide beschreiben im HD-Bild unterhalb des eigentlichen Kopfes bzw. zwischen Figur und Alligator einen zweiten/versetzten Alligatorkopf mit Augen, Zaehnen und Zunge, der im 8-Bit-Original nicht vorkommt. ergebnis.json und montage.png liegen unter reports/sicht/59-ebenen/vision_gate/. Kein Fix, hd/ und Quelltext unveraendert; die Entscheidung ueber die Sicht-HTML bleibt bei Kolja.",
+    "Ursache Ebenen-Reihenfolge: nein. Mit HD_EBENEN_FIX=1 bleibt die mittlere RGB-Differenz im Fenster 464,176,240,448 bei 56,20 (exakt wie 56,20 im Clean-Lauf) und der doppelte Alligatorkopf ist im HD-Bild weiterhin sichtbar (Gate 'ja'). Hinzu kommt, dass origin/main und die Binärdatei den Schalter HD_EBENEN_FIX nicht mehr lesen (M3, Commit 4bb67572, ersetzt durch HD_LAYER_MODEL, Default aus); der Lauf ist faktisch der Standardzustand."
+  ],
+  "questions": [
+    {
+      "text": "Ist im rechten HD-Bild ausserhalb des Alligators ein doppelter oder versetzter Teil von Alligator oder Zunge sichtbar?",
+      "options": [
+        "a) Ja: ein doppelter/versetzter Teil von Alligator oder Zunge ist ausserhalb des Alligator-Umrisses in HD sichtbar (Glitch bestaetigt).",
+        "b) Nein: ausserhalb des Alligators ist kein doppelter/versetzter Teil von Alligator oder Zunge in HD sichtbar.",
+        "c) Unklar: der Ausschnitt/Frame reicht fuer diese Entscheidung nicht."
+      ]
+    }
+  ]
+}
