@@ -1,22 +1,28 @@
 {
   "issue": 15,
-  "title": "Inventarsymbole bluten ins Spiel; Kostueme ueber dem Inventarbrett",
-  "room": 9,
-  "stand": "fix/lane-a15 auf d68ecd9f (origin/main nach #35; #37 ist Vorfahr) + Fix in gfx.cpp, Build 2026-12-03",
+  "title": "Inventar-Z-Reihenfolge: offenes Inventar in Raum 19, HD_EBENEN_FIX=1 gesetzt",
+  "room": 19,
+  "stand": "2026-12-18",
   "findings": [
-    "Symptom 2 (Kostueme ueber dem Inventarbrett) tritt nicht mehr auf: #37 zeichnet das Brett in Schritt 2.6c nach Schritt 2.6. Im offenen Lauf (eigener :97, HD_LOAD_SLOT=99, Raum 14) liegen 16 von 16 Aufnahmen im Brettbereich (2560x1888) mit mittlerer Abweichung 2,04 zur HD-Brettdatei, obwohl in F=60/90/120 jeweils 5 Kostueme geladen wurden.",
-    "Symptom 1 (Inventarsymbole 117..274 im geschlossenen Spiel): Der Blast-Pfad Schritt 2.5b hatte keinerlei Sichtbarkeits-/Inventarpruefung; jedes Inventarobjekt in der Blast-Queue wurde gezeichnet. Die 33%-Regel in Schritt 2.5 betrifft nur den Objektpfad, nicht 2.5b.",
-    "Reproduktion mit den vorhandenen Spielstaenden: In Raum 9 nach Rueckkehr aus dem Inventarraum 3 wurden 0 INV-BLAST-Zeilen und 0 Symbole 117..274 gezeichnet; die vorhandenen Staende hatten 0 Inventarobjekte (JEV OBJSTATE where=4 nur 105/114/115/116/188/189). Ein echter geschlossener Zustand mit gefuelltem Inventar lag damit nicht vor; der Codebeleg bleibt der ungepruefte 2.5b-Pfad.",
-    "Fix: Inventarsymbole 117..274 werden im Objektpfad verworfen, wenn das Brett (114) in diesem Bild nicht sichtbar ist; der Blast-Pfad 2.5b ueberspringt Inventareintraege ohne dasselbe Signal (hdInventoryActiveThisFrame). Normale Raumobjekte, Brett und offene Inventare bleiben unveraendert.",
-    "Sichtpaar geschlossen: sicht.sh 15 9, gleicher Frame h00110/r00110, Korrelation 0,859 (>0,8), mittlere Differenz 18,97. Offenes Brettpaar aus eigenem :97-Lauf (h00010/r00010, HD-Brett gegen 8-Bit-Raum) liegt daneben; Brett-MAD 2,04 belegt die Deckung."
+    "HD_EBENEN_FIX=1 war beim Aufnahmelauf gesetzt (zusaetzlich HD_CAPTURE_INV=1). Auf dem aktuellen Stand 68d4b71a ist der alte Schalter HD_EBENEN_FIX durch HD_LAYER_MODEL (HD_DEBUG Bit 52) ersetzt; Bit 52 war nicht gesetzt, der Lauf entspricht also der alten Ebenen-Reihenfolge.",
+    "Frischer Lauf sicht.sh 15 19 im Lane-Worktree: 48 h/r-Frames, ausrichtung.txt sicher (Korrelation 0.968, mittlere Differenz 14.11). boot-param=19 startet mit leerem Inventar (JEV INV count=0); Script 46 oeffnet das Brett erst ab getInventoryCount>1. Deshalb wurde Inventar per HD_LOAD_SLOT=99 (4 Objekte) geseedet und per HD_JUMP_ROOM=19 nach Raum 19 gesprungen (F=44); offenes Brett ab F=72 in Raum 19.",
+    "Die automatische Paarwahl von sicht.sh bevorzugte ein geschlossenes Frame (h00015, Korrelation 0.978). Fuer das Sichtpaar wurde aus derselben frischen Sequenz das beste offene Raum-19-Frame h00028/r00028 (F=85, inv=1) nach derselben Korrelationsformel gewaehlt; Inventarleiste/Brett ist darin offen und deckt das Bild.",
+    "Fenster 0,720,900,240 (untere Leiste): Luma HD 49.14 gegen 8-Bit 51.03; im Diff weichen 25837 von 216000 Pixeln ab (11.96 %).",
+    "Inventar geoeffnet per Rechtsklick rclick 320 2 (Position im Lauf geprueft: INVKEY area=2 mode=2 x=320 y=2, ab F=72 INV-BLAST obj=114 und FRAMESTATE inv=1)."
   ],
   "questions": [
     {
-      "text": "Ist der verbleibende Fix (Inventarsymbole nur zeichnen, solange das Brett 114 sichtbar ist) so richtig, oder soll auch ein offenes Inventar ohne Brett (nur Symbole) gezeichnet werden?",
+      "text": "Bestaetigt das offene Sichtpaar Raum 19 (Kostueme/Figuren ueber der Inventarleiste im HD-Bild?), dass #15 im offenen Inventar geschlossen werden kann?",
       "options": [
-        "a) Ja, ohne Brett keine Inventarsymbole; der Fix ist so richtig.",
-        "b) Nein, Symbole muessen auch ohne sichtbares Brett erscheinen; Bedingung lockern.",
-        "c) Nur den Blast-Pfad 2.5b sperren, den Objektpfad in 2.5 aber unveraendert lassen."
+        "a) Ja, schliessen.",
+        "b) Nein, offen lassen; Grund/Bildstelle nennen."
+      ]
+    },
+    {
+      "text": "Soll der in ISSUES-GRUPPEN.md noch als HD_EBENEN_FIX bezeichnete Schalter auf den aktuellen Stand HD_LAYER_MODEL (HD_DEBUG Bit 52) nachgezogen werden?",
+      "options": [
+        "a) Ja, Doku auf Bit 52 umstellen.",
+        "b) Nein, historischen Namen stehen lassen."
       ]
     }
   ]
