@@ -197,9 +197,22 @@ Projekt auch als `work/dumps/` bezeichnet):
 | `harness/steps_room.py` | Je Aufbaustufe die Abweichung zum 8-Bit-Bild desselben Frames messen. |
 | `harness/steps_diff.py` | Unterschied einer Aufbaustufe: Anteil, Bereich, mittlere Farbe. |
 | `harness/shift_probe.py` | Bester Versatz zwischen HD und 8-Bit. |
+| `harness/bildfolge.py` | Aufruf: `python3 harness/bildfolge.py <ordner> [--csv <pfad>] [--json <pfad>] [--max-versatz N]`. Wertet h/r-Bildfolgen aus `<ordner>` oder `<ordner>/seq` aus: Flimmer-Mass je Bild (Luma-Wechsel > `SCHWELLE=25`, wo 8-Bit unveraendert bleibt) und bester Versatz je horizontalem Streifen (`bildfolge.py:1-33`, `:296-305`). |
+| `harness/seq_metrics.py` | Aufruf: `python3 harness/seq_metrics.py <run-ordner>`. Duenner Wrapper um `bildfolge.werte_aus`; liest h/r-Bilder aus `<run-ordner>` oder `<run-ordner>/seq` und schreibt `<run-ordner>/seq_metrics.csv` und `<run-ordner>/seq_metrics.json` (`seq_metrics.py:1-27`). |
 | `harness/crop_pair.py` | Ausschnitt zweier Aufnahmen (8-Bit gegen HD) nebeneinander legen. |
 | `harness/make_steps_image.py` | 8-Bit-Aufnahme und zwei Aufbaustufen nebeneinander legen. |
 | `harness/dumps.py` | PPM lesen, Kopfzeile/Größe prüfen, vergleichen und skalieren. |
+
+Die Bildfolge-Werkzeuge teilen sich eine Rechnung: `harness/seq_metrics.py` ist ein
+Wrapper um `bildfolge.werte_aus` (`harness/seq_metrics.py:14-27`). `harness/bildfolge.py`
+schreibt mit `--csv` die Spalten `idx,frame,flimmer_px,flimmer_share,versatz_dx,
+versatz_dy,versatz_uneinheitlich,strip_dx,strip_dx_std,md5_h,md5_r`
+(`harness/bildfolge.py:55-59`, `:221-233`) und mit `--json` zusaetzlich Frame-Liste und
+Zusammenfassung (`:235-292`); `seq_metrics.py` legt dieselben Daten unter
+`<run-ordner>/seq_metrics.csv` und `<run-ordner>/seq_metrics.json` ab
+(`reports/konform/BEFUND_BILDFOLGE_ZUSAMMEN.md:1-56`). Grenze: Beide rechnen auf
+vorhandenen h/r-Bildfolgen; ob die zu messenden Raeume mit mindestens 30 Bildern
+vorliegen, ist eine separate Messung.
 
 ## Merksätze aus den Messungen
 

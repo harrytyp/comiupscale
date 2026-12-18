@@ -59,11 +59,12 @@ Randpixel?"), und nur dann durchlassen. Das trennt "Figur unter dem Kostuem rett
 
 ## Was am Pruefstand fehlt
 
-`harness/room_by_room.py` vergleicht ein Bildpaar je Raum. Damit sind Flimmern und
-mitwandernde Ebenen grundsaetzlich unsichtbar. Noetig:
+Die Werkzeuge fuer Bildfolgen, Flimmer-Mass und Ebenen-Vergleich stehen seit Merge
+`b520f8a2` (Commit `23f8747e`) bereit: `harness/bildfolge.py:1-33` rechnet Flimmern und
+Streifenversatz auf h/r-Bildfolgen (`:296-305`), `harness/seq_metrics.py:1-27` ist der
+duenne Wrapper, der `<run-ordner>/seq_metrics.csv` und `<run-ordner>/seq_metrics.json`
+schreibt; belegt in `reports/konform/BEFUND_BILDFOLGE_ZUSAMMEN.md:1-56`.
+`harness/room_by_room.py` vergleicht daneben weiterhin ein Bildpaar je Raum.
 
-- Bildfolge je Raum (mindestens 30 Bilder) statt eines Bildes
-- Flimmer-Mass: Pixel, die zwischen aufeinanderfolgenden Bildern wechseln, waehrend das
-  8-Bit-Bild dort unveraendert ist
-- Ebenen-Vergleich: fuer jeden Streifen den besten Versatz suchen (`harness/shift_probe.py`
-  kann das je Bild) und melden, wenn HD und 8-Bit verschiedene Versaetze haben
+Offen ist die Messung selbst: Beide Werkzeuge rechnen auf vorhandenen Bildfolgen. Ob die
+zu messenden Raeume mit mindestens 30 Bildern vorliegen, ist eine separate Messung.
