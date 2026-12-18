@@ -86,3 +86,28 @@ gesamten `cargo test`-Output je genau einmal (Themen-Zaehlabweichung aus
 `reports/launcher/build-suite-2566-report.md` behoben). Keine Score-Zahl
 bewegt sich: COMI 12 offene Issues / 982 HD-Objekte / 0 fehlende State-Dateien
 (scores.md 08:51Z).
+
+## Builder-Nachtrag
+
+Die Erwartung "genau einmal" war mit dem Coder-Stand noch nicht erreicht:
+`launcher/src/main.rs` hatte weiterhin `mod theme;`, sodass die fuenf
+Theme-Tests zusaetzlich im Bin-Testlauf liefen (je 2 Treffer, Suite 394 passed
+statt 389). Im Builder-Lauf korrigiert: `launcher/src/main.rs` nutzt jetzt
+`use comi_hd_launcher::theme;` statt `mod theme;` (+1/-1).
+
+Nach `touch` auf `launcher/src/*.rs` und `launcher/tests/*.rs` (geteilte
+`CARGO_TARGET_DIR` greift sonst auf Artefakte anderer Lanes):
+
+- `./launcher/cargo.sh check` -> rc=0
+- `./launcher/cargo.sh test -j1` -> rc=0, 389 passed / 0 failed / 0 ignored
+- `theme_contrast`, `fonts_load_and_have_licenses`,
+  `svg_ornaments_are_own_drawings_with_svg_root`,
+  `style_tokens_are_complete_and_consistent`,
+  `palette_has_required_color_families` -> je 1 Treffer im Gesamt-Output
+- C++-Build `flock /opt/data/projects/comi-hd/autopilot/build.lock make -j1`
+  im Haupt-Repo `scummvm/fork/build-x11` -> rc=0
+
+Ein Lauf der Suite traf ausserdem den bestehenden Flake in
+`services::components::tests::only_needed_component_is_fetched_and_second_call_fetches_nothing`
+(`sha()` teilt sich Temp-Dateinamen per PID+Laenge); der Wiederholungslauf
+war gruen, nicht durch diese Branch-Aenderung verursacht.

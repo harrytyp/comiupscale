@@ -13,7 +13,7 @@ mod app;
 mod platform;
 mod screens;
 mod services;
-mod theme;
+use comi_hd_launcher::theme;
 
 const DEFAULT_SIZE: (u32, u32) = (640, 400);
 const WINDOW_TITLE: &str = "COMI HD Launcher";
