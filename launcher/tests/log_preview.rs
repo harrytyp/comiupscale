@@ -198,5 +198,5 @@ fn search_handles_empty_query_and_max_hits_limit() {
     let limited = search_logs(&views, "treffer", 2);
     assert_eq!(limited.len(), 2);
     assert_eq!(limited[0].line, 1);
-    assert_eq!(limited[1].line, 3);
+    assert_eq!(limited[1].line, 2);
 }

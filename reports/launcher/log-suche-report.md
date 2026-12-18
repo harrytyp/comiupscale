@@ -11,7 +11,7 @@ UI-Aenderung. Die UI-Verdrahtung folgt in einem eigenen Lauf.
 
 ## Dateien und Zeilen
 
-- `launcher/src/services/logpreview.rs:70`: `LogHit` (`view`, `line`, `text`)
+- `launcher/src/services/logpreview.rs:71`: `LogHit` (`view`, `line`, `text`)
 - `launcher/src/services/logpreview.rs:80`: `pub fn search_logs(views: &[LogView], query: &str, max_hits: usize) -> Vec<LogHit>`
 - `launcher/tests/log_preview.rs:123`: `search_reports_hits_with_line_number`
 - `launcher/tests/log_preview.rs:144`: `search_is_case_insensitive_and_skips_non_present_views`
