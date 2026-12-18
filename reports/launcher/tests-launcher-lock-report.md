@@ -63,3 +63,18 @@ Erfolgskriterium: alle Tests gruen; die fuenf neuen Testnamen
 `fresh_lock_with_live_owner_is_rejected`,
 `old_lock_with_live_owner_is_taken_over` und
 `path_returns_the_acquired_path` stehen je genau einmal in der Testausgabe.
+
+### Builder-Lauf 18.12.2026 (Rolle build)
+
+- `./launcher/cargo.sh check`: rc=0 (nur bestehende Warnungen).
+- `./launcher/cargo.sh test -j1`: rc=0; lib 149 passed/0 failed, bin
+  153 passed/0 failed, alle weiteren Gruppen gruen. Die fuenf neuen Lock-Tests
+  stehen in lib und bin je genau einmal mit `ok`.
+- Vorbestehender Flake in `services::components::tests::repair_features_music_only_needs_only_ffmpeg_spec`
+  (im Pruefer-Lauf des Coders reproduzierbar, auf main unveraendert):
+  Test-Helfer `sha()` in `launcher/src/services/components.rs:819` nutzte nur
+  PID und Datenlaenge im Temp-Dateinamen, gleiche Laengen kollidierten parallel.
+  Helfer um einen atomaren Fortschrittszaehler (`COUNTER`) im Dateinamen
+  ergaenzt; danach volle Suite gruen. Keine Produktionszeile geaendert.
+- C++-Build: kein C++-Diff, Slot-Worktree ohne `build-x11`; im Haupt-Repo
+  `scummvm/fork/build-x11` unter `flock build.lock make -j1`: rc=0.
