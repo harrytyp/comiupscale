@@ -62,7 +62,7 @@ OK
 ## `git diff --stat`
 
 ```
- reports/launcher/tests-shift-probe-report.md |  67 ++++++++
+ reports/launcher/tests-shift-probe-report.md |  68 ++++++++
  tests/test_shift_probe.py                    | 230 +++++++++++++++++++++++++++
- 2 files changed, 297 insertions(+)
+ 2 files changed, 298 insertions(+)
 ```
