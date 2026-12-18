@@ -10,8 +10,8 @@
 
 | Kennzahl | Wert |
 | --- | --- |
-| Dateien im Repo vorher (`git ls-files` auf `origin/main` = `30e53015`) | 32664 |
-| Dateien im Repo nachher (`git ls-files`, inkl. dieses Manifest) | 32665 |
+| Dateien im Repo vorher (`git ls-files` auf `origin/main` = `30e53015`) | 32663 |
+| Dateien im Repo nachher (`git ls-files`, inkl. dieses Manifest) | 32664 |
 | davon verschoben nach `archive/aufraeumen68/` | 35 |
 | davon Loeschkandidaten (Tabelle unten) | 26 |
 | davon bleibt (unangetastet) | 5 Cache-Skripte, 6 pending-Entscheidungen, `dumps/` (4400 Dateien), fremde Arbeitsbaum-Aenderungen |
