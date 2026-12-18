@@ -32,9 +32,9 @@ MainTest:
 ## git diff --stat
 
 ```
- .../launcher/tests-skip-inventory-frames-report.md |  66 +++++++++
+ .../launcher/tests-skip-inventory-frames-report.md |  67 +++++++++
  tests/test_skip_inventory_frames.py                | 159 +++++++++++++++++++++
- 2 files changed, 225 insertions(+)
+ 2 files changed, 226 insertions(+)
 ```
 
 ## Builder-Kommando und Ausgabe
