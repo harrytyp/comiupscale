@@ -5,10 +5,14 @@ Each step is a function that takes (cfg, progress_bar) and returns
 True on success, False on skip, raises on failure.
 """
 
+import hashlib
+import json
 import os
 import sys
 import subprocess
 import shutil
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 from setup_wizard import config, ui
@@ -202,6 +206,130 @@ def step_alpha(cfg, progress):
     progress.update(task, completed=1)
     ui.success("Alpha fixup complete")
     return True
+
+
+def _sha256_file(path):
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _model_url(entry):
+    urls = entry.get("url")
+    if isinstance(urls, str):
+        return urls.strip() or None
+    if not isinstance(urls, dict):
+        return None
+    if os.name == "nt":
+        platform = "windows"
+    elif sys.platform == "darwin":
+        platform = "macos"
+    else:
+        platform = "linux"
+    url = urls.get(platform) or urls.get("linux")
+    if not url:
+        for value in urls.values():
+            if value:
+                url = value
+                break
+    return url.strip() if isinstance(url, str) and url.strip() else None
+
+
+def step_models(cfg, progress, target_dir=None):
+    """Fetch missing model weights listed in pipeline_components.json.
+
+    Every entry with ``target_dir`` ``models`` and a ``file_name`` is checked
+    below ``models/`` (or ``target_dir`` for tests). A present file with the
+    expected sha256 is kept and reported without any network request. Missing
+    or mismatching files are downloaded from the verified URL into a ``.part``
+    file, checked for bytes and sha256, and only then moved into place.
+    """
+    manifest_path = _p("setup_wizard", "pipeline_components.json")
+    with open(manifest_path, encoding="utf-8") as handle:
+        manifest = json.load(handle)
+
+    entries = [
+        entry for entry in manifest.get("components", [])
+        if entry.get("target_dir") == "models" and entry.get("file_name")
+    ]
+    if not entries:
+        ui.info("No model weights listed in pipeline_components.json")
+        return False
+
+    models_root = Path(target_dir) if target_dir is not None else Path(_p("models"))
+    models_root.mkdir(parents=True, exist_ok=True)
+    task = progress.add_task("  Model weights...", total=len(entries))
+    did_work = False
+
+    for index, entry in enumerate(entries):
+        name = entry["file_name"]
+        expected_sha = (entry.get("sha256") or "").strip().lower() or None
+        url = _model_url(entry)
+        dest = models_root / name
+
+        if dest.is_file():
+            if expected_sha:
+                actual_sha = _sha256_file(dest)
+                if actual_sha == expected_sha:
+                    ui.info("%s: present, sha256 %s ok - no download"
+                            % (name, actual_sha))
+                    did_work = True
+                    progress.update(task, completed=index + 1)
+                    continue
+                ui.warn("%s: present, sha256 %s differs from expected %s - downloading fresh copy"
+                        % (name, actual_sha, expected_sha))
+            else:
+                ui.info("%s: present, no sha256 in manifest - kept as is" % name)
+                progress.update(task, completed=index + 1)
+                continue
+
+        if not url or not expected_sha:
+            ui.warn("%s: missing and no verified source (url/sha256) in pipeline_components.json - skipped"
+                    % name)
+            progress.update(task, completed=index + 1)
+            continue
+
+        tmp = dest.with_name(dest.name + ".part")
+        try:
+            ui.info("Downloading %s from %s" % (name, url))
+            request = urllib.request.Request(url, headers={"User-Agent": "comi-setup-wizard"})
+            digest = hashlib.sha256()
+            total = 0
+            with urllib.request.urlopen(request, timeout=60) as response, open(tmp, "wb") as out:
+                while True:
+                    chunk = response.read(1024 * 1024)
+                    if not chunk:
+                        break
+                    out.write(chunk)
+                    digest.update(chunk)
+                    total += len(chunk)
+            actual_sha = digest.hexdigest()
+            expected_bytes = entry.get("bytes")
+            if expected_bytes is not None and total != int(expected_bytes):
+                raise RuntimeError(
+                    "Checksum mismatch for %s: got %d bytes, expected %d"
+                    % (name, total, int(expected_bytes)))
+            if actual_sha != expected_sha:
+                raise RuntimeError(
+                    "Checksum mismatch for %s: got sha256 %s, expected %s"
+                    % (name, actual_sha, expected_sha))
+            os.replace(tmp, dest)
+            ui.success("%s: downloaded %d bytes, sha256 %s ok"
+                       % (name, total, actual_sha))
+            did_work = True
+        except RuntimeError:
+            if tmp.exists():
+                tmp.unlink()
+            raise
+        except Exception as exc:
+            if tmp.exists():
+                tmp.unlink()
+            raise RuntimeError("Download failed for %s from %s: %s" % (name, url, exc)) from exc
+        progress.update(task, completed=index + 1)
+
+    return did_work
 
 
 def step_alpha_bleed(cfg, progress):
@@ -518,6 +646,7 @@ PIPELINE_STEPS = [
     ("🎨  Upscaling",              step_upscale),
     ("🎬  Videos",                 step_videos),
     ("✨  Alpha Fixup",            step_alpha),
+    ("🧠  Model Weights",          step_models),
     ("🩸  Alpha Bleed",            step_alpha_bleed),
     ("📋  Deploy",                 step_deploy),
     ("📝  Manifest",               step_manifest),

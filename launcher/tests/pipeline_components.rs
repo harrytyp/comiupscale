@@ -108,6 +108,15 @@ fn production_manifest_loads_and_marks_incomplete_entries() {
         assert!(manifest.entry(id).is_some(), "missing manifest id {id}");
     }
     for entry in &manifest.entries {
+        if entry.id == "alpha-bleed-model" {
+            assert_eq!(entry.status, EntryStatus::Complete);
+            assert!(entry.missing_fields().is_empty());
+            let spec = entry.to_spec("linux").expect("verified model spec");
+            assert_eq!(spec.size, 17938799);
+            assert_eq!(spec.version, "0.2.2.4");
+            assert_eq!(spec.file_name, "RealESRGAN_x4plus_anime_6B.pth");
+            continue;
+        }
         assert!(entry.is_incomplete(), "{} must be incomplete", entry.id);
         assert_eq!(entry.status, EntryStatus::Incomplete);
         assert!(
@@ -132,6 +141,13 @@ fn production_manifest_loads_and_marks_incomplete_entries() {
     assert_eq!(
         anime.file_name.as_deref(),
         Some("RealESRGAN_x4plus_anime_6B.pth")
+    );
+    assert_eq!(anime.bytes, Some(17938799));
+    assert_eq!(anime.version.as_deref(), Some("0.2.2.4"));
+    assert_eq!(anime.license.as_deref(), Some("BSD-3-Clause"));
+    assert_eq!(
+        anime.url_for("linux"),
+        Some("https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.2.4/RealESRGAN_x4plus_anime_6B.pth")
     );
     assert_eq!(manifest.entry("kaggle-cli").unwrap().optional, true);
     assert_eq!(manifest.entry("ffmpeg").unwrap().component, Component::Ffmpeg);
@@ -337,6 +353,10 @@ fn incomplete_entry_is_not_silently_installable() {
     let dir = temp_dir("incomplete-status");
     let report = manifest.status_report(&dir.join("cache"), "linux");
     for entry in &manifest.entries {
+        if entry.id == "alpha-bleed-model" {
+            assert_eq!(report[&entry.id], "missing");
+            continue;
+        }
         assert_eq!(report[&entry.id], "unvollstaendig");
     }
     let _ = fs::remove_dir_all(&dir);
