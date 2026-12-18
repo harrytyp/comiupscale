@@ -51,7 +51,7 @@ Consequences:
 | `step_deploy` | files placed where the fork expects them |
 | `step_manifest` | `hd/hd.json` |
 | `step_assets_download` | pre-built packs for `express` |
-| `step_videos` | cutscene videos, or a clear message that they are not included |
+| `step_videos` | vorhandene `<SAN>.mp4` erkennen, fehlende ueber `scripts/install.sh --holen` holen, `.ia.mp4` ignorieren, ffmpeg aus PATH oder `[comi] ffmpeg_path` pruefen |
 | `step_packcheck` | pack completeness and checksums |
 | `step_summary` | what was produced, where, with which settings |
 

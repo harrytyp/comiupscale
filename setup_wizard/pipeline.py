@@ -783,17 +783,211 @@ def step_assets_download(cfg, progress):
     return True
 
 
-def step_videos(cfg, progress):
-    """Handle cutscene videos."""
-    task = progress.add_task("  Setting up videos...", total=1)
-    video_dir = _p("ScummVM", "monkey3", "hd", "videos")
-    existing = len([f for f in os.listdir(video_dir) if f.endswith(".mp4")]) if os.path.isdir(video_dir) else 0
-    if existing >= 15:
-        ui.success(f"Videos: {existing} already present")
+EXPECTED_VIDEOS = 15
+
+
+def _valid_san_video(name):
+    """True fuer ``<SAN>.mp4`` (nur ASCII-Buchstaben/Ziffern im Stamm)."""
+    if not name.endswith(".mp4"):
+        return False
+    stem = name[:-4]
+    if not stem:
+        return False
+    return all(("A" <= c <= "Z") or ("a" <= c <= "z") or ("0" <= c <= "9")
+               for c in stem)
+
+
+def _scan_videos(video_dir):
+    """Return real SAN videos and ignored ``.ia.mp4`` derivatives."""
+    video_dir = Path(video_dir)
+    if not video_dir.is_dir():
+        return [], []
+    real = []
+    derivatives = []
+    try:
+        entries = sorted(video_dir.iterdir())
+    except OSError:
+        return [], []
+    for entry in entries:
+        if not entry.is_file():
+            continue
+        name = entry.name
+        if name.endswith(".ia.mp4"):
+            derivatives.append(name)
+        elif _valid_san_video(name):
+            real.append(name)
+    return real, derivatives
+
+
+def _ini_ffmpeg_path(ini_path):
+    """Read ``[comi] ffmpeg_path`` from a scummvm.ini (None if absent)."""
+    try:
+        text = Path(ini_path).read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+    section = None
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or line.startswith(";"):
+            continue
+        if line.startswith("[") and line.endswith("]"):
+            section = line[1:-1].strip()
+            continue
+        if section and section.lower() == "comi" and "=" in line:
+            key, value = line.split("=", 1)
+            if key.strip().lower() == "ffmpeg_path":
+                value = value.strip().strip('"')
+                if value:
+                    return value
+    return None
+
+
+def _resolve_ffmpeg(value):
+    """Resolve a configured ffmpeg path/command the way the engine uses it."""
+    expanded = os.path.expanduser(value)
+    if os.path.dirname(expanded):
+        if os.path.isfile(expanded) and os.access(expanded, os.X_OK):
+            return expanded
+        return None
+    return shutil.which(value)
+
+
+def _ffmpeg_check(game_dir, ini_path=None):
+    """Return (available, detail, configured_path, ini_file)."""
+    candidates = ([Path(ini_path)] if ini_path is not None
+                  else [Path(game_dir) / "scummvm.ini", ROOT / "scummvm.ini"])
+    configured = None
+    ini_used = None
+    for candidate in candidates:
+        if candidate.is_file():
+            ini_used = candidate
+            configured = _ini_ffmpeg_path(candidate)
+            break
+    if configured:
+        resolved = _resolve_ffmpeg(configured)
+        if resolved:
+            return (True, "[comi] ffmpeg_path=%s (%s)" % (configured, resolved),
+                    configured, ini_used)
+        return (False, "[comi] ffmpeg_path=%s nicht gefunden oder nicht ausfuehrbar"
+                % configured, configured, ini_used)
+    resolved = shutil.which("ffmpeg")
+    if resolved:
+        return (True, "PATH (%s)" % resolved, None, ini_used)
+    return (False, "nicht im PATH und [comi] ffmpeg_path nicht gesetzt",
+            None, ini_used)
+
+
+def _report_ffmpeg(game_dir, ini_path=None):
+    available, detail, configured, ini_used = _ffmpeg_check(game_dir, ini_path)
+    if available:
+        ui.success("Videos: ffmpeg bereit (%s)" % detail)
+        return True
+    ini_label = str(ini_used) if ini_used is not None else "scummvm.ini"
+    if configured:
+        ui.warn(
+            "Videos: ffmpeg unter [comi] ffmpeg_path=%s nicht nutzbar (%s) in %s; "
+            "ffmpeg_path korrigieren oder aus dem PATH nehmen. Ohne ffmpeg faellt "
+            "die Wiedergabe still auf 8-Bit zurueck (smush_player.cpp:1307)."
+            % (configured, detail, ini_label))
     else:
-        ui.info(f"Videos: {existing}/15 — download or extract needed")
-    progress.update(task, completed=1)
-    return True
+        ui.warn(
+            "Videos: ffmpeg fehlt (%s; %s). HD-Videos werden dann still in "
+            "8-Bit-Qualitaet abgespielt (smush_player.cpp:1307). ffmpeg in den PATH "
+            "legen oder [comi] ffmpeg_path in scummvm.ini setzen."
+            % (detail, ini_label))
+    return False
+
+
+def step_videos(cfg, progress, target_dir=None, script=None, dry_run=False,
+                ini_path=None):
+    """HD-Cutscenes erkennen, fehlende ueber install.sh holen, ffmpeg pruefen.
+
+    Erkennt vorhandene ``<hd_path>/videos/<SAN>.mp4``; ``.ia.mp4``-Derivate
+    werden ignoriert, weil das Spiel nur den SAN-Namen sucht. Fehlende Videos
+    holt der bestehende Schritt ``hole_videos`` in ``scripts/install.sh``
+    (``--holen --ziel``) - dieselbe archive.org-Quelle, kein zweiter
+    Download-Weg. ``dry_run=True`` bleibt ohne Netz und zeigt nur Stand und
+    Holbefehl. Danach prueft der Schritt ``ffmpeg`` aus dem PATH oder
+    ``[comi] ffmpeg_path`` in ``scummvm.ini`` und meldet den stillen
+    8-Bit-Rueckfall, wenn ffmpeg fehlt.
+    """
+    task = progress.add_task("  Videos...", total=1)
+
+    def done(result):
+        progress.update(task, completed=1)
+        return result
+
+    hd_dir = Path(_select_hd_dir(cfg, target_dir))
+    game_dir = hd_dir.parent if hd_dir.name == "hd" else hd_dir
+    video_dir = game_dir / "hd" / "videos"
+    real, derivatives = _scan_videos(video_dir)
+    if derivatives:
+        shown = ", ".join(derivatives[:5])
+        extra = " (+%d)" % (len(derivatives) - 5) if len(derivatives) > 5 else ""
+        ui.info("Videos: .ia.mp4-Derivate ignoriert (%s%s); das Spiel sucht nur "
+                "<SAN>.mp4" % (shown, extra))
+    existing = len(real)
+    missing = max(0, EXPECTED_VIDEOS - existing)
+
+    if existing >= EXPECTED_VIDEOS:
+        ui.success("Videos: %d/%d vorhanden in %s"
+                   % (existing, EXPECTED_VIDEOS, video_dir))
+        return done(_report_ffmpeg(game_dir, ini_path))
+
+    if dry_run:
+        ui.info("Videos: %d/%d vorhanden in %s, %d fehlen (Trockenlauf ohne Netz)"
+                % (existing, EXPECTED_VIDEOS, video_dir, missing))
+        ui.info("Videos holen mit: bash scripts/install.sh --holen --ziel %s"
+                % game_dir)
+        _report_ffmpeg(game_dir, ini_path)
+        return done(False)
+
+    installer = (Path(script) if script is not None
+                 else ROOT / "scripts" / "install.sh")
+    if not installer.is_file():
+        ui.warn("Videos: scripts/install.sh nicht gefunden: %s; %d/%d vorhanden "
+                "in %s, %d fehlen" % (installer, existing, EXPECTED_VIDEOS,
+                                      video_dir, missing))
+        _report_ffmpeg(game_dir, ini_path)
+        return done(False)
+
+    ui.info("Videos: %d/%d vorhanden in %s; hole fehlende ueber %s --holen"
+            % (existing, EXPECTED_VIDEOS, video_dir, installer))
+    try:
+        res = subprocess.run(
+            ["bash", str(installer), "--holen", "--ziel", str(game_dir)],
+            cwd=ROOT, capture_output=True, text=True, timeout=7200)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        ui.warn("Videos: scripts/install.sh konnte nicht laufen: %s" % exc)
+        _report_ffmpeg(game_dir, ini_path)
+        return done(False)
+    for line in (res.stdout or "").strip().splitlines():
+        low = line.lower()
+        if "video" in low or ".mp4" in low:
+            ui.info(line)
+    if res.returncode != 0:
+        tail = (res.stderr or res.stdout or "").strip().splitlines()[-3:]
+        ui.warn("Videos: install.sh --holen endete mit exit %d%s"
+                % (res.returncode, (": " + " | ".join(tail)) if tail else ""))
+
+    real, derivatives = _scan_videos(video_dir)
+    existing = len(real)
+    if existing >= EXPECTED_VIDEOS:
+        ui.success("Videos: %d/%d vorhanden in %s"
+                   % (existing, EXPECTED_VIDEOS, video_dir))
+        videos_ok = True
+    elif existing > 0:
+        ui.warn("Videos: %d/%d vorhanden in %s, %d fehlen; ohne passende Videos "
+                "spielt die Szene in 8-Bit"
+                % (existing, EXPECTED_VIDEOS, video_dir,
+                   max(0, EXPECTED_VIDEOS - existing)))
+        videos_ok = False
+    else:
+        ui.warn("Videos: keine <SAN>.mp4 in %s; Installer-Ausgabe pruefen"
+                % video_dir)
+        videos_ok = False
+    ffmpeg_ok = _report_ffmpeg(game_dir, ini_path)
+    return done(videos_ok and ffmpeg_ok)
 
 
 def _music_map(map_path=None):
