@@ -86,7 +86,9 @@ Anpassung erweitert die bestehende Erwartung fuer `alpha-bleed-model` als
 
 - Merge `--no-ff` in `build/pruefen-40`: `a7102313` ("Merge branch
   'wizard-modell40' into build/pruefen-40").
-- `git diff origin/main..HEAD --name-only` enthaelt nur die fuenf oben genannten
-  Pfade.
+- `git diff 30e53015..a7102313 --name-only` enthaelt genau die fuenf oben
+  genannten Pfade; dieser Bericht `reports/konform/issue40/pruefung.md` liegt
+  als eigener Folgecommit `78a0867f` darueber.
 - `git merge-base --is-ancestor wizard-modell40 origin/main` rc 0 nach Push.
-- Bericht-Commit/Push-Hash wird nachgetragen.
+- Erster Push `HEAD:main`: `78a0867f` (`origin/main` nach Merge- und
+  Berichts-Commit); finaler `origin/main` ist der Nachtrag dieses Hash-Eintrags.
