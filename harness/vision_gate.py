@@ -313,6 +313,11 @@ def sicht_pruefen(req: dict) -> tuple[dict | None, str | None]:
     if verboten or not erlaubt:
         return None, ("frage: keine Sichtfrage (verboten=%s, sichtbares Merkmal fehlt=%s)"
                       % (",".join(verboten) or "-", erlaubt or "-"))
+    if ist_zaehlfrage(frage) and " links" in klein and "rechts" in klein:
+        return None, ("frage: Zaehlfrage ueber beide Bildhaelfteen (links und rechts); "
+                      "bitte eine Zahl je Frage (nur eine Haelfte) oder eine ja/nein-Frage. "
+                      "Zwei Zahlen in einer Antwort sind mit der Mehrheitspruefung nicht "
+                      "eindeutig vergleichbar.")
 
     # Bildcrop deterministisch pruefen, bevor ein Modell bezahlt wird.
     a = np.asarray(hd.crop((x, y, x + w, y + h))).astype(int)
