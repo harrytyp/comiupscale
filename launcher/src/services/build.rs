@@ -1118,3 +1118,207 @@ pub fn adopt_at(
 pub fn adopt(source: &BuildSource, artifact: &ArtifactReport) -> Result<BuildResult, String> {
     adopt_at(source, artifact, SystemTime::now())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn temp_dir(tag: &str) -> PathBuf {
+        let dir = std::env::temp_dir().join(format!(
+            "comi-hd-build-{tag}-{}",
+            std::process::id()
+        ));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+        dir
+    }
+
+    #[test]
+    fn validate_ref_name_accepts_plain_and_slash_names() {
+        assert_eq!(validate_ref_name("main"), Ok("main"));
+        assert_eq!(validate_ref_name("release/1.2"), Ok("release/1.2"));
+        assert_eq!(validate_ref_name("  v1.0  "), Ok("v1.0"));
+    }
+
+    #[test]
+    fn validate_ref_name_rejects_empty_and_whitespace() {
+        assert!(validate_ref_name("").is_err());
+        assert!(validate_ref_name("   ").is_err());
+        assert!(validate_ref_name("feature branch").is_err());
+        assert!(validate_ref_name("main\nnext").is_err());
+    }
+
+    #[test]
+    fn validate_ref_name_currently_accepts_dotdot_and_leading_dash() {
+        assert_eq!(validate_ref_name(".."), Ok(".."));
+        assert_eq!(validate_ref_name("-main"), Ok("-main"));
+    }
+
+    #[test]
+    fn encode_path_segment_encodes_special_and_unicode_bytes() {
+        assert_eq!(encode_path_segment("main"), "main");
+        assert_eq!(encode_path_segment("a/b c"), "a%2Fb%20c");
+        assert_eq!(encode_path_segment("v1.2_3-4~5"), "v1.2_3-4~5");
+        assert_eq!(encode_path_segment("ä"), "%C3%A4");
+    }
+
+    #[test]
+    fn encode_path_segment_empty_stays_empty() {
+        assert_eq!(encode_path_segment(""), "");
+    }
+
+    #[test]
+    fn normalize_commit_sha_accepts_forty_hex_and_lowercases() {
+        let lower = "0123456789abcdef0123456789abcdef01234567";
+        let upper = "0123456789ABCDEF0123456789ABCDEF01234567";
+        assert_eq!(normalize_commit_sha(lower), Some(lower.to_owned()));
+        assert_eq!(normalize_commit_sha(upper), Some(lower.to_owned()));
+        assert_eq!(
+            normalize_commit_sha(&format!("  {lower}\n")),
+            Some(lower.to_owned())
+        );
+    }
+
+    #[test]
+    fn normalize_commit_sha_rejects_short_and_non_hex() {
+        assert_eq!(normalize_commit_sha("919221d"), None);
+        assert_eq!(normalize_commit_sha("0123456789abcdef0123456789abcdef0123456"), None);
+        assert_eq!(
+            normalize_commit_sha("0123456789abcdef0123456789abcdef0123456g"),
+            None
+        );
+        assert_eq!(normalize_commit_sha(""), None);
+    }
+
+    #[test]
+    fn candidate_names_has_direct_name_and_windows_extensions() {
+        let names = candidate_names("gcc");
+        assert!(names.contains(&"gcc".to_owned()));
+        #[cfg(windows)]
+        {
+            for name in ["gcc.exe", "gcc.cmd", "gcc.bat"] {
+                assert!(names.contains(&name.to_owned()), "{name}");
+            }
+        }
+        #[cfg(not(windows))]
+        {
+            assert_eq!(names, vec!["gcc".to_owned()]);
+        }
+    }
+
+    #[test]
+    fn detect_format_recognizes_elf_pe_and_macho() {
+        assert_eq!(detect_format(b"\x7fELFrest"), Some(BinaryFormat::Elf));
+        assert_eq!(detect_format(b"MZrest"), Some(BinaryFormat::Pe));
+        assert_eq!(
+            detect_format(&[0xcf, 0xfa, 0xed, 0xfe, 0, 0]),
+            Some(BinaryFormat::MachO)
+        );
+        assert_eq!(detect_format(&[0xca, 0xfe, 0xba, 0xbe]), Some(BinaryFormat::MachO));
+    }
+
+    #[test]
+    fn detect_format_returns_none_for_unknown_or_short_input() {
+        assert_eq!(detect_format(b""), None);
+        assert_eq!(detect_format(b"hello world"), None);
+        assert_eq!(detect_format(b"\xcf\xfa"), None);
+    }
+
+    #[test]
+    fn parse_version_finds_version_tokens() {
+        assert_eq!(
+            parse_version("ScummVM 2.9.1 (2024-01-01)"),
+            Some("2.9.1".to_owned())
+        );
+        assert_eq!(parse_version("v3.0.0"), Some("3.0.0".to_owned()));
+        assert_eq!(parse_version("Release 2.7"), Some("2.7".to_owned()));
+        assert_eq!(
+            parse_version("ScummVM version 2.8.0git"),
+            Some("2.8.0".to_owned())
+        );
+    }
+
+    #[test]
+    fn parse_version_returns_none_without_match() {
+        assert_eq!(parse_version(""), None);
+        assert_eq!(parse_version("no version here"), None);
+        assert_eq!(parse_version("build 1"), None);
+        assert_eq!(parse_version("v1"), None);
+    }
+
+    #[test]
+    fn parse_progress_line_handles_step_and_percent() {
+        assert_eq!(parse_progress_line("Step 0/5"), Some(0));
+        assert_eq!(parse_progress_line("Step 1/2"), Some(50));
+        assert_eq!(parse_progress_line("Step 5/5"), Some(100));
+        assert_eq!(parse_progress_line("progress 50%"), Some(50));
+        assert_eq!(parse_progress_line("progress 100%"), Some(100));
+        assert_eq!(parse_progress_line("progress 150%"), Some(100));
+    }
+
+    #[test]
+    fn parse_progress_line_returns_none_for_garbage() {
+        assert_eq!(parse_progress_line(""), None);
+        assert_eq!(parse_progress_line("garbage"), None);
+        assert_eq!(parse_progress_line("Step 3/2"), None);
+        assert_eq!(parse_progress_line("Step x/y"), None);
+    }
+
+    #[test]
+    fn find_extracted_root_returns_single_subdirectory() {
+        let base = temp_dir("extract-single");
+        let extract = base.join("tree");
+        let sub = extract.join("comiupscale-abc123");
+        fs::create_dir_all(sub.join("build")).unwrap();
+        fs::write(sub.join("build").join("build-all.sh"), "#!/bin/sh\n").unwrap();
+        let found = find_extracted_root(&extract).unwrap();
+        assert_eq!(found, sub);
+        let _ = fs::remove_dir_all(&base);
+    }
+
+    #[test]
+    fn find_extracted_root_returns_extract_dir_when_script_is_direct() {
+        let base = temp_dir("extract-direct");
+        let extract = base.join("tree");
+        fs::create_dir_all(extract.join("build")).unwrap();
+        fs::write(extract.join("build").join("build-all.sh"), "#!/bin/sh\n").unwrap();
+        let found = find_extracted_root(&extract).unwrap();
+        assert_eq!(found, extract);
+        let _ = fs::remove_dir_all(&base);
+    }
+
+    #[test]
+    fn validate_source_paths_rejects_missing_folder() {
+        let base = temp_dir("source-missing");
+        let missing = base.join("does-not-exist");
+        let err = validate_source_paths(&missing).unwrap_err();
+        assert!(err.contains("does not exist"), "{err}");
+        let _ = fs::remove_dir_all(&base);
+    }
+
+    #[test]
+    fn validate_source_paths_accepts_complete_fixture() {
+        let base = temp_dir("source-valid");
+        let root = base.join("repo");
+        fs::create_dir_all(root.join("build")).unwrap();
+        fs::create_dir_all(root.join("scummvm").join("fork")).unwrap();
+        fs::write(root.join("build").join("build-all.sh"), "#!/bin/sh\n").unwrap();
+        let (script, fork) = validate_source_paths(&root).unwrap();
+        assert_eq!(script, root.join("build").join("build-all.sh"));
+        assert_eq!(fork, root.join("scummvm").join("fork"));
+        let _ = fs::remove_dir_all(&base);
+    }
+
+    #[test]
+    fn validate_source_paths_rejects_missing_script_and_fork() {
+        let base = temp_dir("source-partial");
+        let root = base.join("repo");
+        fs::create_dir_all(root.join("build")).unwrap();
+        let err = validate_source_paths(&root).unwrap_err();
+        assert!(err.contains("missing build/build-all.sh"), "{err}");
+        fs::write(root.join("build").join("build-all.sh"), "#!/bin/sh\n").unwrap();
+        let err = validate_source_paths(&root).unwrap_err();
+        assert!(err.contains("missing scummvm/fork"), "{err}");
+        let _ = fs::remove_dir_all(&base);
+    }
+}
