@@ -2,17 +2,16 @@
   "issue": 29,
   "title": "Guybrush-Schatten in Raum 44: braune Flaeche statt transparenter Abdunklung",
   "room": 44,
-  "stand": "2026-12-18",
+  "stand": "2026-12-09, Lane fix/lane-a29 von origin/main (eb21a8db), frischer Lauf `sicht.sh 29 44` mit Build aus build-lane.sh. Paar h00108.ppm/r00108.ppm, Korrelation 0.975.",
   "findings": [
-    "Frischer Lauf sicht.sh 29 44 vom 2026-12-18, Paar h00018.ppm/r00018.ppm, Korrelation 0.979 (sicher), 33 h-Frames und 33 r-Frames.",
-    "Raum 44, Schattenbereich unter Guybrush (x=590..663, y=568..623): HD-Schatten Luma 139.1 bei Mittel (168.5, 137.2, 72.0), 8-Bit-Referenz Luma 140.5 bei (167.1, 139.8, 74.3); Unterschied 1.4 Luma.",
-    "Deckend braune Pixel (R>G>B, R 40..80) im angefragten Fenster x=520..760, y=520..700: 1337 von 43200 (3.1 %) im HD-Bild gegen 795 von 43200 (1.8 %) in der 8-Bit-Referenz; keine flaechendeckende Braunflaeche im HD-Bild.",
-    "Boden unter dem Schatten bleibt im HD-Bild sichtbar und strukturiert; HD-Schatten dunkelt wie die 8-Bit-Vorlage ab.",
-    "Vision-Gate (Fenster 520,520,240,180) mit der vorgegebenen Sichtfrage bestanden: Exit 0, beide Modelle einig auf 'ja' (HD: brauner Schatten unter der Figur sichtbar, im 8-Bit-Bild fehlend/schwaecher). Messwerte und Modellbefund weichen voneinander ab; Entscheidung liegt bei Kolja anhand der Sicht-HTML."
+    "Raum 44, Guybrush steht statisch auf x=366,y=300; im Schattenfenster (hd.png/8bit.png, x=590..663, y=568..623) misst der HD-Schatten Luma 139.1 bei Mittel (168.5, 137.2, 72.0), die 8-Bit-Referenz Luma 140.5 bei (167.1, 139.8, 74.3) - Unterschied nur 1.4 Luma.",
+    "Der Boden unter dem Schatten bleibt sichtbar: direkt darunter (y=625..680) Luma 177.9 im HD-Bild bzw. 178.4 in der 8-Bit-Referenz; das Verhaeltnis Schatten/Boden ist 0.78 gegen 0.79, die Streuung im Schatten std 53.8 gegen 48.4 - also strukturierte Abdunklung, keine deckende Flaeche.",
+    "Deckend braune Pixel (R>G>B, R 40..80) im Schattenfenster: 260 von 4144 (6.3 %) im HD-Bild gegen 172 von 4144 (4.2 %) in der 8-Bit-Referenz; der HD-Wert liegt in derselben Groessenordnung wie die Vorlage und nicht bei einer flaechendeckenden Braunflaeche.",
+    "Das Paar stammt aus einem Lauf: h00108.ppm/r00108.ppm, Korrelation 0.975 (sicher), HD-Boden und 8-Bit-Boden sind praktisch gleich hell."
   ],
   "paare": [
     {
-      "caption": "Raum 44, Guybrush-Schatten: HD mit Fix (links) neben der 8-Bit-Referenz desselben Frames h00018/r00018",
+      "caption": "Raum 44, Guybrush-Schatten: HD mit Fix (links) neben der 8-Bit-Referenz desselben Frames h00108/r00108",
       "8bit": "8bit.png",
       "hd": "hd.png",
       "diff": "diff.png"
@@ -20,16 +19,21 @@
   ],
   "bilder": [
     {
+      "datei": "schatten_crop.png",
+      "caption": "Schattenfenster 4x vergroessert: HD-Fix links, 8-Bit-Referenz rechts (Ausschnitt x=560..693, y=540..660)"
+    },
+    {
       "datei": "diff.png",
       "caption": "Differenzbild HD gegen 8-Bit-Referenz desselben Frames (rot: Pixel mit Summenabweichung > 25)"
     }
   ],
   "questions": [
     {
-      "text": "Raum 44, Schatten unter Guybrush: Messwerte zeigen keine deckend braune Flaeche (Luma 139.1 gegen 8-Bit 140.5, deckend braune Pixel 3.1 % gegen 1.8 %), aber das Vision-Gate hat mit Exit 0 bestanden und beide Modelle antworteten einig 'ja' (HD-Schatten sichtbar, im 8-Bit fehlend). Kann #29 nach der Sicht-HTML geschlossen werden?",
+      "text": "Raum 44, Schatten unter Guybrush: Der HD-Schatten dunkelt den Boden jetzt im selben Verhaeltnis ab wie die 8-Bit-Vorlage (Luma 139.1 gegen 140.5, Boden scheint durch). Wie soll der Schatten bleiben?",
       "options": [
-        "a) Ja, Sicht akzeptiert und #29 schliessen.",
-        "b) Nein, weiterer Sichtbedarf (bitte Grund nennen)."
+        "a) So lassen: transparente Abdunklung des HD-Bodens wie im aktuellen Stand.",
+        "b) Schatten ganz weglassen und nur den unveraenderten HD-Boden zeigen.",
+        "c) Den braunen Schatten aus der alten Extraktion wieder fest ins HD-Bild legen."
       ]
     }
   ]
