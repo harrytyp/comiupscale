@@ -540,6 +540,90 @@ impl EngineUi {
     }
 }
 
+/// Live state for the HD versions screen. The catalog comes from
+/// `hd_versions.json` (cache, installation directory, working directory) and
+/// the installed version from StateDoc or `hd.json`; no demo fallback.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct HdVersionsUi {
+    pub catalog: crate::services::catalog::Catalog,
+    pub catalog_error: Option<String>,
+    pub install_dir: std::path::PathBuf,
+    pub state_path: std::path::PathBuf,
+    pub installed_version: Option<String>,
+}
+
+impl HdVersionsUi {
+    pub fn load(
+        install_dir: std::path::PathBuf,
+        cache_dir: std::path::PathBuf,
+        cwd: Option<&std::path::Path>,
+    ) -> Self {
+        use crate::services::catalog::{self, Catalog};
+        let state_path = install_dir.join("comi-hd-state.json");
+        let mut candidates = vec![
+            catalog::cache_file(&cache_dir),
+            install_dir.join(catalog::CATALOG_FILE),
+        ];
+        if let Some(cwd) = cwd {
+            candidates.push(cwd.join(catalog::CATALOG_FILE));
+        }
+        let (catalog, catalog_error) = match candidates.iter().find(|path| path.is_file()) {
+            Some(path) => match catalog::load_catalog_file(path) {
+                Ok(catalog) => (catalog, None),
+                Err(err) => (
+                    Catalog {
+                        schema: catalog::SCHEMA,
+                        versions: Vec::new(),
+                    },
+                    Some(err),
+                ),
+            },
+            None => (
+                Catalog {
+                    schema: catalog::SCHEMA,
+                    versions: Vec::new(),
+                },
+                Some(format!(
+                    "hd catalog: no {} found",
+                    catalog::CATALOG_FILE
+                )),
+            ),
+        };
+        let installed_version =
+            catalog::read_installed_version(&install_dir, &state_path)
+                .ok()
+                .flatten();
+        Self {
+            catalog,
+            catalog_error,
+            install_dir,
+            state_path,
+            installed_version,
+        }
+    }
+
+    fn production() -> Self {
+        let install_dir = std::env::current_exe()
+            .ok()
+            .and_then(|exe| exe.parent().map(|p| p.to_path_buf()))
+            .unwrap_or_else(|| std::path::PathBuf::from("."));
+        let cache_dir = crate::services::components::default_cache_dir()
+            .unwrap_or_else(|| install_dir.join("cache"));
+        let cwd = std::env::current_dir().ok();
+        Self::load(install_dir, cache_dir, cwd.as_deref())
+    }
+
+    fn demo() -> Self {
+        Self {
+            catalog: crate::services::catalog::demo_catalog(),
+            catalog_error: None,
+            install_dir: std::path::PathBuf::from("install"),
+            state_path: std::path::PathBuf::from("install/comi-hd-state.json"),
+            installed_version: Some("1.0.11".to_owned()),
+        }
+    }
+}
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct VideoProgress {
     pub file: String,
@@ -3161,6 +3245,7 @@ pub struct State {
     pub packs: PacksUi,
     pub update: UpdateUi,
     pub engine: EngineUi,
+    pub hd_versions: HdVersionsUi,
     pub upscaler: UpscalerUi,
     pub extras: ExtrasUi,
     pub byod: ByodUi,
@@ -3199,6 +3284,7 @@ impl State {
             packs: PacksUi::production(),
             update: UpdateUi::production(),
             engine: EngineUi::production(),
+            hd_versions: HdVersionsUi::production(),
             upscaler: UpscalerUi::production(),
             extras: ExtrasUi::production(),
             byod: ByodUi::production(),
@@ -3226,6 +3312,7 @@ impl State {
             packs: PacksUi::demo(),
             update: UpdateUi::demo(),
             engine: EngineUi::demo(),
+            hd_versions: HdVersionsUi::demo(),
             upscaler: UpscalerUi::demo(stage),
             extras: ExtrasUi::demo(),
             byod: ByodUi::demo(),

@@ -309,7 +309,7 @@ pub fn screen_for(
     match page {
         Page::Home => home(stage, compact, state),
         Page::Logs => logs(stage, compact, state),
-        Page::Versions => versions(stage, compact, state.language),
+        Page::Versions => versions(stage, compact, state),
         Page::Engine => engine(stage, compact, state),
         Page::Build => build(stage, compact, state),
         Page::Upscaler => upscaler(stage, compact, state),
@@ -1658,10 +1658,11 @@ fn logs(stage: Stage, compact: bool, state: &State) -> El {
         .child(actions)
 }
 
-fn versions_window(compact: bool) -> El {
+fn versions_window(compact: bool, state: &State) -> El {
     let p = theme::palette();
-    let catalog = crate::services::catalog::demo_catalog();
-    let rows = crate::services::catalog::version_rows(&catalog, Some("1.0.11"), Some("1.0.11"));
+    let ui = &state.hd_versions;
+    let installed = ui.installed_version.as_deref();
+    let rows = crate::services::catalog::version_rows(&ui.catalog, installed, installed);
     let mut items = Vec::new();
     for (i, row) in rows.iter().enumerate() {
         let version = row.version;
@@ -1730,19 +1731,27 @@ fn versions_window(compact: bool) -> El {
         .scroll(ScrollSpec::default())
         .gap(3.0)
         .children(items);
-    theme::apply_card(
-        col()
-            .key("version-card")
-            .w_full()
-            .gap(theme::SPACE_2)
-            .child(
-                text(format!("Versionen ({})", rows.len()))
-                    .key("version-list-title")
-                    .font(theme::body_style(13.0, 600.0))
-                    .color(p.parchment),
-            )
-            .child(view),
-    )
+    let card = col()
+        .key("version-card")
+        .w_full()
+        .gap(theme::SPACE_2)
+        .child(
+            text(format!("Versionen ({})", rows.len()))
+                .key("version-list-title")
+                .font(theme::body_style(13.0, 600.0))
+                .color(p.parchment),
+        );
+    let card = match &ui.catalog_error {
+        Some(error) => card.child(
+            text(error.clone())
+                .key("version-catalog-error")
+                .font(theme::body_style(12.0, 600.0))
+                .color(p.rum)
+                .wrap(),
+        ),
+        None => card,
+    };
+    theme::apply_card(card.child(view))
 }
 
 fn build(stage: Stage, compact: bool, state: &State) -> El {
@@ -2011,8 +2020,9 @@ fn build(stage: Stage, compact: bool, state: &State) -> El {
         .child(actions)
 }
 
-fn versions(stage: Stage, compact: bool, language: Language) -> El {
+fn versions(stage: Stage, compact: bool, state: &State) -> El {
     let p = theme::palette();
+    let language = state.language;
     let spec = &VERSIONS;
     let message = spec.message(stage);
     let actions = row()
@@ -2034,7 +2044,7 @@ fn versions(stage: Stage, compact: bool, language: Language) -> El {
                     .color(p.parchment)
                     .wrap(),
             )
-            .child(versions_window(compact))
+            .child(versions_window(compact, state))
             .child(actions);
     }
 
@@ -2069,7 +2079,7 @@ fn versions(stage: Stage, compact: bool, language: Language) -> El {
         .gap(theme::SPACE_3)
         .child(head)
         .child(state_card)
-        .child(versions_window(compact))
+        .child(versions_window(compact, state))
         .child(actions)
 }
 
