@@ -1,0 +1,41 @@
+=== open_8off vs open_8off_noboard (F51/F86)
+Box HD (1280x960): (400, 760, 880, 880) Box 8bit (640x480): (200, 380, 440, 440) Textfarbe: (255, 211, 83) Tol: 55
+HD mit Objekt: /opt/data/worktrees/comi-build/reports/konform/issue36/repro/run_open_8off/dumps/h00006.ppm 1280x960 sha256=90b2cf7200219dce391d32e7b20a95d56f715ba6bb5e4a1f66d64b98af1e1126 textpixel=0 bbox=None
+HD ohne Objekt: /opt/data/worktrees/comi-build/reports/konform/issue36/repro/run_open_8off_noboard/dumps/h00013.ppm 1280x960 sha256=f162db2761e93065c2bd1a310a1f9a386225d383def4a554ad60186c41c6af25 textpixel=2561 bbox=(450, 768, 777, 871)
+8-Bit: /opt/data/worktrees/comi-build/reports/konform/issue36/repro/run_open_8off/dumps/r00006.ppm 640x480 sha256=f3b183dd949290640201d1f557ca8f5dfbf10b2b821502d189305d44538c6b9a textpixel=640 bbox=(225, 407, 388, 435)
+HD mit/ohne Objekt: abweichende Pixel (>|dRGB| 25) in Box=23570 bbox=(400, 760, 879, 879)
+Textpixel ohne Objekt=2561, mit Objekt nicht mehr Textfarbe (verdeckt)=2561 bbox=(450, 768, 777, 871)
+=== open_8off_layer vs open_8off_noboard (F51/F86)
+Box HD (1280x960): (400, 760, 880, 880) Box 8bit (640x480): (200, 380, 440, 440) Textfarbe: (255, 211, 83) Tol: 55
+HD mit Objekt: /opt/data/worktrees/comi-build/reports/konform/issue36/repro/run_open_8off_layer/dumps/h00006.ppm 1280x960 sha256=90b2cf7200219dce391d32e7b20a95d56f715ba6bb5e4a1f66d64b98af1e1126 textpixel=0 bbox=None
+HD ohne Objekt: /opt/data/worktrees/comi-build/reports/konform/issue36/repro/run_open_8off_noboard/dumps/h00013.ppm 1280x960 sha256=f162db2761e93065c2bd1a310a1f9a386225d383def4a554ad60186c41c6af25 textpixel=2561 bbox=(450, 768, 777, 871)
+8-Bit: /opt/data/worktrees/comi-build/reports/konform/issue36/repro/run_open_8off_layer/dumps/r00006.ppm 640x480 sha256=f3b183dd949290640201d1f557ca8f5dfbf10b2b821502d189305d44538c6b9a textpixel=640 bbox=(225, 407, 388, 435)
+HD mit/ohne Objekt: abweichende Pixel (>|dRGB| 25) in Box=23570 bbox=(400, 760, 879, 879)
+Textpixel ohne Objekt=2561, mit Objekt nicht mehr Textfarbe (verdeckt)=2561 bbox=(450, 768, 777, 871)
+=== noboard 8bit ref
+Box HD (1280x960): (400, 760, 880, 880) Box 8bit (640x480): (200, 380, 440, 440) Textfarbe: (255, 211, 83) Tol: 55
+HD mit Objekt: /opt/data/worktrees/comi-build/reports/konform/issue36/repro/run_open_8off_noboard/dumps/h00013.ppm 1280x960 sha256=f162db2761e93065c2bd1a310a1f9a386225d383def4a554ad60186c41c6af25 textpixel=2561 bbox=(450, 768, 777, 871)
+HD ohne Objekt: /opt/data/worktrees/comi-build/reports/konform/issue36/repro/run_open_8off_noboard/dumps/h00013.ppm 1280x960 sha256=f162db2761e93065c2bd1a310a1f9a386225d383def4a554ad60186c41c6af25 textpixel=2561 bbox=(450, 768, 777, 871)
+8-Bit: /opt/data/worktrees/comi-build/reports/konform/issue36/repro/run_open_8off_noboard/dumps/r00013.ppm 640x480 sha256=f3b183dd949290640201d1f557ca8f5dfbf10b2b821502d189305d44538c6b9a textpixel=640 bbox=(225, 407, 388, 435)
+HD mit/ohne Objekt: abweichende Pixel (>|dRGB| 25) in Box=0 bbox=None
+Textpixel ohne Objekt=2561, mit Objekt nicht mehr Textfarbe (verdeckt)=0 bbox=None
+=== frames
+-- open_8off
+00004 frame=41 arm=16 t=120
+00005 frame=46 arm=16 t=145
+00006 frame=51 arm=16 t=170
+-- open_8off_noboard
+00011 frame=76 arm=16 t=295
+00012 frame=81 arm=16 t=320
+00013 frame=86 arm=16 t=345
+-- open_8off_layer
+00004 frame=41 arm=16 t=120
+00005 frame=46 arm=16 t=145
+00006 frame=51 arm=16 t=170
+=== sha256
+90b2cf7200219dce391d32e7b20a95d56f715ba6bb5e4a1f66d64b98af1e1126  /opt/data/worktrees/comi-build/reports/konform/issue36/repro/run_open_8off/dumps/h00006.ppm
+f3b183dd949290640201d1f557ca8f5dfbf10b2b821502d189305d44538c6b9a  /opt/data/worktrees/comi-build/reports/konform/issue36/repro/run_open_8off/dumps/r00006.ppm
+f162db2761e93065c2bd1a310a1f9a386225d383def4a554ad60186c41c6af25  /opt/data/worktrees/comi-build/reports/konform/issue36/repro/run_open_8off_noboard/dumps/h00013.ppm
+f3b183dd949290640201d1f557ca8f5dfbf10b2b821502d189305d44538c6b9a  /opt/data/worktrees/comi-build/reports/konform/issue36/repro/run_open_8off_noboard/dumps/r00013.ppm
+90b2cf7200219dce391d32e7b20a95d56f715ba6bb5e4a1f66d64b98af1e1126  /opt/data/worktrees/comi-build/reports/konform/issue36/repro/run_open_8off_layer/dumps/h00006.ppm
+f3b183dd949290640201d1f557ca8f5dfbf10b2b821502d189305d44538c6b9a  /opt/data/worktrees/comi-build/reports/konform/issue36/repro/run_open_8off_layer/dumps/r00006.ppm
