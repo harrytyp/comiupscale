@@ -2658,3 +2658,223 @@ pub fn rollback(req: &RollbackRequest) -> Result<RollbackReport, RollbackError> 
     };
     rollback_with(req, &mut fetch, &mut |_, _, _| {})
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const VALID_SHA256: &str =
+        "0000000000000000000000000000000000000000000000000000000000000000";
+
+    const VALID_RELEASE: &str = r#"{
+        "schema": 1,
+        "build": {
+            "official_build": true,
+            "commit": "0123abc",
+            "ref": "v0.1.1",
+            "built_at": "2026-12-16"
+        },
+        "launcher": {
+            "version": "0.1.1",
+            "assets": {
+                "linux-x64": {
+                    "url": "https://example.test/comi-launcher",
+                    "size": 1234,
+                    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+                }
+            }
+        },
+        "engines": [
+            {
+                "version": "v0.0.76",
+                "assets": {
+                    "linux-x64": {
+                        "url": "https://example.test/comi-engine",
+                        "size": 4321,
+                        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+                    }
+                }
+            }
+        ]
+    }"#;
+
+    #[test]
+    fn parse_windows_x64() {
+        assert_eq!(
+            Platform::parse("windows-x64").unwrap(),
+            Platform::new(Os::Windows, Arch::X64)
+        );
+    }
+
+    #[test]
+    fn parse_linux_x86_64() {
+        assert_eq!(
+            Platform::parse("linux-x86-64").unwrap(),
+            Platform::new(Os::Linux, Arch::X64)
+        );
+    }
+
+    #[test]
+    fn parse_linux_aarch64() {
+        assert_eq!(
+            Platform::parse("linux-aarch64").unwrap(),
+            Platform::new(Os::Linux, Arch::Arm64)
+        );
+    }
+
+    #[test]
+    fn parse_windows_arm64() {
+        assert_eq!(
+            Platform::parse("windows-arm64").unwrap(),
+            Platform::new(Os::Windows, Arch::Arm64)
+        );
+    }
+
+    #[test]
+    fn parse_accepts_uppercase_with_underscores() {
+        assert_eq!(
+            Platform::parse(" LINUX_X86_64 ").unwrap(),
+            Platform::new(Os::Linux, Arch::X64)
+        );
+    }
+
+    #[test]
+    fn parse_rejects_unknown_platform() {
+        let err = Platform::parse("plan9-sparc").unwrap_err();
+        assert!(err.contains("unknown platform"), "{err}");
+    }
+
+    #[test]
+    fn parse_macos_variants() {
+        assert_eq!(
+            Platform::parse("macos-aarch64").unwrap(),
+            Platform::new(Os::Macos, Arch::Arm64)
+        );
+        assert_eq!(
+            Platform::parse("darwin-x64").unwrap(),
+            Platform::new(Os::Macos, Arch::X64)
+        );
+    }
+
+    #[test]
+    fn platform_and_component_ids() {
+        assert_eq!(Platform::new(Os::Windows, Arch::X64).id(), "windows-x64");
+        assert_eq!(Platform::new(Os::Linux, Arch::Arm64).id(), "linux-arm64");
+        assert_eq!(Platform::new(Os::Macos, Arch::Arm64).id(), "macos-arm64");
+        assert_eq!(Os::Windows.id(), "windows");
+        assert_eq!(Os::Linux.id(), "linux");
+        assert_eq!(Os::Macos.id(), "macos");
+        assert_eq!(Arch::X64.id(), "x64");
+        assert_eq!(Arch::Arm64.id(), "arm64");
+    }
+
+    #[test]
+    fn compare_equal_versions() {
+        assert_eq!(compare_release_versions("1.2.3", "1.2.3"), Ordering::Equal);
+    }
+
+    #[test]
+    fn compare_older_and_newer() {
+        assert_eq!(compare_release_versions("0.1.1", "0.1.2"), Ordering::Less);
+        assert_eq!(
+            compare_release_versions("0.1.2", "0.1.1"),
+            Ordering::Greater
+        );
+    }
+
+    #[test]
+    fn compare_ignores_v_prefix() {
+        assert_eq!(compare_release_versions("v0.2.0", "0.2.0"), Ordering::Equal);
+        assert_eq!(compare_release_versions("V0.2.0", "0.1.9"), Ordering::Greater);
+    }
+
+    #[test]
+    fn compare_multidigit_segments() {
+        assert_eq!(
+            compare_release_versions("0.10.0", "0.9.0"),
+            Ordering::Greater
+        );
+        assert_eq!(compare_release_versions("0.9.0", "0.10.0"), Ordering::Less);
+    }
+
+    #[test]
+    fn compare_prerelease_below_stable() {
+        assert_eq!(
+            compare_release_versions("0.2.0-beta.1", "0.2.0"),
+            Ordering::Less
+        );
+        assert_eq!(
+            compare_release_versions("0.2.0", "0.2.0-beta.1"),
+            Ordering::Greater
+        );
+    }
+
+    #[test]
+    fn classify_none_installed_is_newer() {
+        assert_eq!(
+            classify_version(None, "0.1.1"),
+            VersionRelation::Newer
+        );
+        assert_eq!(
+            classify_version(Some("   "), "0.1.1"),
+            VersionRelation::Newer
+        );
+    }
+
+    #[test]
+    fn classify_same_version() {
+        assert_eq!(
+            classify_version(Some("v0.1.1"), "0.1.1"),
+            VersionRelation::Same
+        );
+    }
+
+    #[test]
+    fn classify_newer_and_older() {
+        assert_eq!(
+            classify_version(Some("0.1.1"), "0.1.2"),
+            VersionRelation::Newer
+        );
+        assert_eq!(
+            classify_version(Some("0.2.0"), "0.1.9"),
+            VersionRelation::Older
+        );
+    }
+
+    #[test]
+    fn load_release_metadata_accepts_valid_document() {
+        let manifest = load_release_metadata(VALID_RELEASE).expect("valid release");
+        assert_eq!(manifest.launcher.version, "0.1.1");
+        assert!(manifest.official_build());
+        assert_eq!(manifest.build.commit.as_deref(), Some("0123abc"));
+        assert_eq!(manifest.build.ref_name.as_deref(), Some("v0.1.1"));
+        assert_eq!(manifest.build.built_at.as_deref(), Some("2026-12-16"));
+        assert_eq!(manifest.engines.len(), 1);
+        assert_eq!(manifest.engines[0].version, "v0.0.76");
+        assert_eq!(manifest.engines[0].assets["linux-x64"].size, 4321);
+
+        let asset = &manifest.launcher.assets["linux-x64"];
+        assert_eq!(asset.url, "https://example.test/comi-launcher");
+        assert_eq!(asset.size, 1234);
+        assert_eq!(asset.sha256, VALID_SHA256);
+    }
+
+    #[test]
+    fn load_release_metadata_rejects_broken_json() {
+        let err = load_release_metadata("{").unwrap_err();
+        assert!(err.contains("release.json"), "{err}");
+    }
+
+    #[test]
+    fn load_release_metadata_rejects_wrong_schema() {
+        let text = VALID_RELEASE.replace("\"schema\": 1", "\"schema\": 2");
+        let err = load_release_metadata(&text).unwrap_err();
+        assert!(err.contains("unsupported schema 2"), "{err}");
+    }
+
+    #[test]
+    fn load_release_metadata_rejects_missing_launcher() {
+        let err = load_release_metadata(r#"{"schema": 1, "engines": []}"#).unwrap_err();
+        assert!(err.contains("missing field `launcher`"), "{err}");
+    }
+}
