@@ -85,10 +85,45 @@ die Luma-Definition aus `bildfolge.py` (`SCHWELLE=25`, `shift_probe.lum`).
 - Fehlende Paare werden jetzt einzeln genannt (wie in `bildfolge.py`) statt eines
   Abbruchs bei ungleicher Dateianzahl; `werte_aus` bleibt die einzige Rechnung.
 
-## Builder-Pruefung (ausstehend)
+## Builder-Pruefung (durchgefuehrt)
 
-Im Builder-Lauf: `python3 -m py_compile harness/bildfolge.py harness/seq_metrics.py`
-sowie die vorhandenen Bildfolgen, z.B.
-`python3 harness/bildfolge.py reports/sicht/probe-60/seq --csv reports/konform/bildfolge_probe60.csv --json reports/konform/bildfolge_probe60.json`
-und `python3 harness/seq_metrics.py <run-ordner>` (inkl. Unterordner `seq`), danach
-Vergleich der Zahlen und ggf. Lauf auf die 30-Frame-Aufnahme sowie Sichtpaar #28/#41.
+Stand 18.12.2026, Lane `bildfolge-ein-tool`, Rolle build, Python
+`/opt/data/local/comi-hd-repo/venv/bin/python`.
+
+- Diff `08867b8d..23f8747e`: genau 3 Dateien (`harness/bildfolge.py`,
+  `harness/seq_metrics.py`, `reports/konform/BEFUND_BILDFOLGE_ZUSAMMEN.md`),
+  +161/-147; kein Engine-Code, keine Assets, keine neue Abhaengigkeit, keine
+  Aenderung an `harness/dumps.py`, `shift_probe.py`, `room_by_room.py`.
+- `python -m py_compile harness/bildfolge.py harness/seq_metrics.py`: rc=0.
+- Fixturen `/opt/data/cache/scratch/bildfolge/{flimmer,verschoben}`:
+  `bildfolge.py` rc=0, `seq_metrics.py` rc=0. `flimmer`: `flimmer_px` 0/0,
+  `strip_dx` `0 0 0`, `strip_dx_std` 0.0; `verschoben`: `flimmer_px` 0/0,
+  `strip_dx` `0 -2 0`, `strip_dx_std` 0.9428. `a.csv` und
+  `seq_metrics.csv` je Fixture byte-identisch (332 Bytes); JSON-Frames tragen
+  dieselben Zahlen.
+- `reports/sicht/probe-60/seq` (83 h/r-Paare, 24 s je Lauf):
+  `bildfolge.py ... --csv reports/konform/bildfolge_probe60.csv --json
+  reports/konform/bildfolge_probe60.json` rc=0, 83 Datenzeilen + Kopfzeile,
+  `fehlende_paare=0`, Indizes 0..82 (Frames 1..247), `flimmer_px_sum=14`,
+  `flimmer_px_max=2`, 8 Frames mit Flimmern (10/11, 25/26, 34/35, 78/79),
+  `strips=16`, alle `versatz_dx/dy=0`, `strip_dx_std=0.0`. Alle gemeinsamen
+  Spalten der frueheren `bildfolge_probe60.csv` sind identisch; neu sind
+  `strip_dx`/`strip_dx_std`.
+- `seq_metrics.py` auf `<run>` mit Unterordner `seq` (Scratch-Symlink auf
+  probe-60/seq, damit das Haupt-Repo unberuehrt bleibt): rc=0,
+  `seq_metrics.csv` byte-identisch zur bildfolge-CSV, JSON-Frames identisch;
+  einziger JSON-Unterschied ist `summary.source` (Pfad des Scratch-Runs).
+- `grep -c 'def ' harness/seq_metrics.py` = 1 (`main`); keine
+  `imshow`/`getenv`-Zusatzaufrufe, Schwellen unveraendert (`SCHWELLE=25`
+  `bildfolge.py:49`, `MAX_VERSATZ=24` `bildfolge.py:52`, `STREIFEN=16`
+  `bildfolge.py:50`).
+- Erwartete Abweichung zum alten `seq_metrics_probe60.{csv,json}` (Stand
+  `9a164d1d`): dort Maximalkanal-Definition und 30 Streifen zu 16 Zeilen
+  (`flicker_px_sum=20`, `flicker_px_max=3`, `strips=30`); jetzt Luma-Definition
+  und 16 Streifen (`flimmer_px_sum=14`, `flimmer_px_max=2`, `strips=16`).
+  Die Abweichung ist in diesem Bericht (Luma/Maximalkanal, Streifenraster)
+  offen dokumentiert und keine stille Abschwaechung; `bildfolge.py` selbst
+  liefert dieselben Flimmerzahlen wie zuvor.
+- Offener Punkt: der direkte Aufruf `seq_metrics.py reports/sicht/probe-60/seq`
+  wurde nicht auf das Haupt-Repo geschrieben; der identische Codepfad wurde
+  ueber `<run>/seq` (oben) und die Fixture-Direktaufrufe geprueft.
