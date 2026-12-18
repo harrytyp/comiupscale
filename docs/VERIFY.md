@@ -8,9 +8,9 @@ Ein Aufruf, vier Punkte, Rueckgabewert 0 nur wenn alles stimmt:
 |-------|-------------------|----------|
 | 1 | Linux-Engine vorhanden und startfaehig | muss starten |
 | 1b | Windows-Binary juenger als die Engine-Quellen | Datum |
-| 2 | HD-Assets gegen `docs/asset-manifest.txt` | 26662 Dateien, keine Abweichung |
+| 2 | HD-Assets gegen `docs/asset-manifest.txt` | 26661 Dateien (26662 Manifestzeilen mit Kopfzeile, 26661 Pfade), keine Abweichung; prueft `scripts/asset_manifest.py --check` |
 | 3 | Texture-Packs enthalten jede Datei genau einmal | fehlt 0, doppelt 0, fremd 0 |
-| 4 | Raumvergleich, neuestes Ergebnis in `reports/final_save*/` | kein Raum ueber 10 Prozent, Mittel unter 1 Prozent |
+| 4 | Raumvergleich, neuestes `gleicher_frame.csv` unter `reports/*/` (`/opt/data/projects/comi-hd/reports/*/gleicher_frame.csv`) | kein Raum ueber 10 Prozent, Mittel unter 1 Prozent |
 
 ## Raumvergleich selbst messen
 
