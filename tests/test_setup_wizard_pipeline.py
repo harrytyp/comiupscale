@@ -4,8 +4,11 @@
 Aufruf:  ./venv/bin/python3 tests/test_setup_wizard_pipeline.py
 """
 import copy
+import hashlib
+import json
 import os
 import sys
+import tempfile
 import unittest
 from types import SimpleNamespace
 from unittest import mock
@@ -174,6 +177,151 @@ class ProgressProxyTest(unittest.TestCase):
             proxy.advance(task_id, advance=1)
 
         self.assertEqual(inner.advances, [])
+
+
+class VersionStepTest(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.tmp = self._tmp.name
+        self.hd = os.path.join(self.tmp, "hd")
+        os.makedirs(self.hd)
+        self.cfg = copy.deepcopy(pipeline.config.DEFAULT_CONFIG)
+        self.cfg["mode"] = "express"
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def write_catalog(self, entries):
+        path = os.path.join(self.tmp, "hd_versions.json")
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump({"schema": 1, "versions": entries}, handle)
+        return path
+
+    def complete_entry(self, version):
+        return {
+            "version": version,
+            "complete": True,
+            "recipe": [{
+                "size": 10,
+                "sha256": "a" * 64,
+            }],
+        }
+
+    def write_hd_json(self, version):
+        path = os.path.join(self.hd, "hd.json")
+        data = {
+            "schema": 1,
+            "name": "fixture",
+            "title": "Fixture",
+            "version": version,
+            "scale": 4,
+            "manifest_sha256": "old",
+        }
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump(data, handle)
+        return path
+
+    def call_step(self, catalog):
+        messages = {"info": [], "success": [], "warn": [], "error": []}
+        with mock.patch.object(pipeline.ui, "info", side_effect=messages["info"].append), \
+                mock.patch.object(pipeline.ui, "success", side_effect=messages["success"].append), \
+                mock.patch.object(pipeline.ui, "warn", side_effect=messages["warn"].append), \
+                mock.patch.object(pipeline.ui, "error", side_effect=messages["error"].append), \
+                mock.patch.object(pipeline.urllib.request, "urlopen",
+                                  side_effect=AssertionError("network request attempted")):
+            result = pipeline.step_versions(
+                self.cfg, FakeProgress(), target_dir=self.hd, catalog_path=catalog)
+        return result, messages
+
+    def test_update_available_without_network_or_write(self):
+        hd_json = self.write_hd_json("1.0.9")
+        catalog = self.write_catalog([
+            self.complete_entry("1.0.10"),
+            {"version": "1.0.11", "complete": False, "recipe": []},
+        ])
+
+        result, messages = self.call_step(catalog)
+
+        self.assertTrue(result)
+        self.assertTrue(any("Update verfuegbar auf 1.0.10" in line
+                            for line in messages["warn"]), messages["warn"])
+        self.assertTrue(any("1.0.11" in line and "unvollstaendig" in line
+                            for line in messages["info"]), messages["info"])
+        with open(hd_json, encoding="utf-8") as handle:
+            self.assertEqual(json.load(handle)["version"], "1.0.9")
+
+    def test_current_version_reports_up_to_date(self):
+        self.write_hd_json("1.0.10")
+        catalog = self.write_catalog([self.complete_entry("1.0.10")])
+
+        result, messages = self.call_step(catalog)
+
+        self.assertTrue(result)
+        self.assertTrue(any("1.0.10: aktuell" in line
+                            for line in messages["success"]), messages["success"])
+        self.assertFalse(any("Update verfuegbar" in line
+                             for line in messages["warn"]), messages["warn"])
+
+    def test_patch_markers_update_placeholder_atomically(self):
+        hd_json = self.write_hd_json("0.0.0")
+        with open(os.path.join(self.hd, ".patches"), "w", encoding="utf-8") as handle:
+            handle.write("hd_assets_v1.0.10.zip\n")
+        catalog = self.write_catalog([self.complete_entry("1.0.10")])
+
+        result, messages = self.call_step(catalog)
+
+        self.assertTrue(result)
+        self.assertTrue(any("Platzhalterversion 0.0.0" in line
+                            for line in messages["warn"]), messages["warn"])
+        self.assertTrue(any("hd.json Version auf 1.0.10 aktualisiert" in line
+                            for line in messages["info"]), messages["info"])
+        self.assertFalse(os.path.exists(hd_json + ".tmp"))
+        with open(hd_json, encoding="utf-8") as handle:
+            data = json.load(handle)
+        expected = json.dumps(
+            {key: value for key, value in data.items() if key != "manifest_sha256"},
+            sort_keys=True,
+            separators=(",", ":"),
+        ).encode()
+        self.assertEqual(data["version"], "1.0.10")
+        self.assertEqual(data["manifest_sha256"], hashlib.sha256(expected).hexdigest())
+
+    def test_failed_replace_keeps_old_file_and_removes_tmp(self):
+        hd_json = self.write_hd_json("0.0.0")
+        with open(os.path.join(self.hd, ".patches"), "w", encoding="utf-8") as handle:
+            handle.write("hd_assets_v1.0.10.zip\n")
+        catalog = self.write_catalog([self.complete_entry("1.0.10")])
+
+        with mock.patch.object(pipeline.os, "replace",
+                               side_effect=OSError("replace failed")):
+            result, messages = self.call_step(catalog)
+
+        self.assertTrue(result)
+        self.assertTrue(any("nicht atomar geschrieben" in line
+                            for line in messages["warn"]), messages["warn"])
+        self.assertFalse(os.path.exists(hd_json + ".tmp"))
+        with open(hd_json, encoding="utf-8") as handle:
+            self.assertEqual(json.load(handle)["version"], "0.0.0")
+
+    def test_missing_catalog_warns_and_skips(self):
+        result, messages = self.call_step(os.path.join(self.tmp, "missing.json"))
+
+        self.assertFalse(result)
+        self.assertTrue(any("nicht lesbar" in line
+                            for line in messages["warn"]), messages["warn"])
+
+    def test_complete_without_size_and_sha_is_not_offered(self):
+        self.write_hd_json("1.0.9")
+        catalog = self.write_catalog([
+            {"version": "1.0.10", "complete": True,
+             "recipe": [{"size": 0, "sha256": "not-a-sha"}]},
+        ])
+
+        result, messages = self.call_step(catalog)
+
+        self.assertFalse(result)
+        self.assertTrue(any("keine vollstaendige Version" in line
+                            for line in messages["warn"]), messages["warn"])
 
 
 class RunTest(unittest.TestCase):

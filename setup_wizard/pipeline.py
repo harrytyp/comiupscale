@@ -216,6 +216,275 @@ def _sha256_file(path):
     return digest.hexdigest()
 
 
+def _clean_version(version):
+    text = str(version or "").strip()
+    if "_v" in text:
+        text = text.rsplit("_v", 1)[1]
+    elif text[:1] in ("v", "V"):
+        text = text[1:]
+    return text
+
+
+def _version_key(version):
+    text = _clean_version(version)
+    if not text:
+        return None
+    parts = text.split(".")
+    if any(not part.isdigit() for part in parts):
+        return None
+    return tuple(int(part) for part in parts)
+
+
+def _version_catalog(catalog_path=None):
+    path = Path(catalog_path) if catalog_path is not None else ROOT / "hd_versions.json"
+    try:
+        with open(path, encoding="utf-8") as handle:
+            data = json.load(handle)
+    except OSError as exc:
+        raise RuntimeError("HD-Versionskatalog %s nicht lesbar: %s" % (path, exc)) from exc
+    except ValueError as exc:
+        raise RuntimeError("HD-Versionskatalog %s ist kein gueltiges JSON: %s" % (path, exc)) from exc
+    entries = data.get("versions") if isinstance(data, dict) else None
+    if not isinstance(entries, list):
+        raise RuntimeError(
+            "HD-Versionskatalog %s: Feld versions fehlt oder ist keine Liste" % path)
+    versions = []
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        version = str(entry.get("version") or "").strip()
+        key = _version_key(version)
+        if key is not None:
+            versions.append((key, version, entry))
+    versions.sort(key=lambda item: item[0])
+    return path, versions
+
+
+def _catalog_entry_complete(entry):
+    if entry.get("complete") is not True:
+        return False
+    recipe = entry.get("recipe")
+    if not isinstance(recipe, list) or not recipe:
+        return False
+    for package in recipe:
+        if not isinstance(package, dict):
+            return False
+        size = package.get("size")
+        if isinstance(size, bool) or not isinstance(size, int) or size <= 0:
+            return False
+        sha = str(package.get("sha256") or "").strip().lower()
+        if len(sha) != 64 or any(ch not in "0123456789abcdef" for ch in sha):
+            return False
+    return True
+
+
+def _read_json_object(path):
+    try:
+        with open(path, encoding="utf-8") as handle:
+            data = json.load(handle)
+    except OSError:
+        return None, None
+    except ValueError as exc:
+        return None, "kein gueltiges JSON: %s" % exc
+    if not isinstance(data, dict):
+        return None, "enthaelt kein JSON-Objekt"
+    return data, None
+
+
+def _patch_marker_versions(hd_dir, manifest_path=None):
+    marker = Path(hd_dir) / ".patches"
+    if not marker.is_file():
+        return []
+    try:
+        applied = {
+            line.strip()
+            for line in marker.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        }
+    except OSError:
+        return []
+    manifest = (Path(manifest_path) if manifest_path is not None
+                else ROOT / "scripts" / "patches_manifest.txt")
+    if not manifest.is_file():
+        return []
+    found = []
+    try:
+        lines = manifest.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return []
+    for raw in lines:
+        line = raw.strip()
+        if not line or line.startswith("#") or "|" not in line:
+            continue
+        parts = [part.strip() for part in line.split("|")]
+        if len(parts) < 2:
+            continue
+        version, filename = parts[0], parts[1]
+        key = _version_key(version)
+        if key is not None and filename in applied:
+            found.append((key, _clean_version(version)))
+    return found
+
+
+def _detect_installed_version(hd_dir, patch_manifest=None):
+    hd_dir = Path(hd_dir)
+    candidates = []
+    notes = []
+    hd_json = hd_dir / "hd.json"
+    if hd_json.is_file():
+        data, problem = _read_json_object(hd_json)
+        if problem:
+            notes.append("hd.json: %s" % problem)
+        else:
+            version = str(data.get("version") or "").strip()
+            key = _version_key(version)
+            if key is None:
+                notes.append("hd.json hat keine numerische Version (%r)" % version)
+            elif version == "0.0.0":
+                notes.append("hd.json traegt Platzhalterversion 0.0.0")
+            else:
+                candidates.append((key, version, "hd.json"))
+    for key, version in _patch_marker_versions(hd_dir, patch_manifest):
+        candidates.append((key, version, ".patches"))
+    if candidates:
+        _key, version, source = max(candidates, key=lambda item: item[0])
+        return version, source, notes
+    return None, None, notes
+
+
+def _write_hd_json_version(hd_dir, version):
+    hd_json = Path(hd_dir) / "hd.json"
+    if not hd_json.is_file():
+        return False
+    data, problem = _read_json_object(hd_json)
+    if problem or data is None:
+        return False
+    current = str(data.get("version") or "").strip()
+    if current == version:
+        return False
+    data["version"] = version
+    if "manifest_sha256" in data:
+        blob = json.dumps(
+            {key: value for key, value in data.items() if key != "manifest_sha256"},
+            sort_keys=True,
+            separators=(",", ":"),
+        ).encode()
+        data["manifest_sha256"] = hashlib.sha256(blob).hexdigest()
+    tmp = hd_json.with_name(hd_json.name + ".tmp")
+    try:
+        with open(tmp, "w", encoding="utf-8") as handle:
+            json.dump(data, handle, indent=2, ensure_ascii=False)
+            handle.write("\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(tmp, hd_json)
+    except OSError:
+        if tmp.exists():
+            tmp.unlink()
+        raise
+    return True
+
+
+def _hd_roots(cfg, target_dir=None):
+    if target_dir is not None:
+        return [Path(target_dir)]
+    roots = []
+    ziel = (cfg.get("install") or {}).get("ziel")
+    if ziel:
+        base = Path(ziel)
+        roots.extend([base / "hd", base])
+    roots.extend([
+        ROOT / "hd",
+        ROOT / "ScummVM" / "monkey3" / "hd",
+        ROOT / "game" / "hd",
+    ])
+    seen = set()
+    unique = []
+    for root in roots:
+        text = str(root)
+        if text not in seen:
+            seen.add(text)
+            unique.append(root)
+    return unique
+
+
+def _select_hd_dir(cfg, target_dir=None):
+    roots = _hd_roots(cfg, target_dir)
+    for root in roots:
+        if (root / "hd.json").is_file():
+            return root
+    for root in roots:
+        if root.is_dir():
+            return root
+    return roots[0]
+
+
+def step_versions(cfg, progress, target_dir=None, catalog_path=None):
+    """Identify the installed HD texture version and report updates.
+
+    Reads ``hd_versions.json`` and the local pack version from ``hd.json`` or
+    applied patch markers. A complete catalog version must carry a recipe with
+    positive package sizes and 64-hex sha256 values. The step only reads local
+    metadata and never downloads. A placeholder or stale ``hd.json`` version is
+    replaced atomically when patch markers prove the applied version.
+    """
+    task = progress.add_task("  HD texture version...", total=1)
+    try:
+        catalog, entries = _version_catalog(catalog_path)
+    except RuntimeError as exc:
+        ui.warn(str(exc))
+        progress.update(task, completed=1)
+        return False
+    if not entries:
+        ui.warn("HD-Versionskatalog %s enthaelt keine numerischen Versionen" % catalog)
+        progress.update(task, completed=1)
+        return False
+
+    latest_key, latest_version, _latest_entry = entries[-1]
+    complete = [item for item in entries if _catalog_entry_complete(item[2])]
+    if not complete:
+        ui.warn(
+            "HD-Versionskatalog %s hat keine vollstaendige Version mit Groesse und SHA256"
+            % catalog)
+        progress.update(task, completed=1)
+        return False
+    available_key, available_version, _available_entry = complete[-1]
+
+    hd_dir = _select_hd_dir(cfg, target_dir)
+    installed, source, notes = _detect_installed_version(hd_dir)
+    for note in notes:
+        ui.warn("HD-Paket %s: %s" % (hd_dir, note))
+    if installed is None:
+        ui.info("HD-Textur Version: nicht installiert in %s; verfuegbare Version %s"
+                % (hd_dir, available_version))
+    else:
+        if source == ".patches" and (hd_dir / "hd.json").is_file():
+            try:
+                if _write_hd_json_version(hd_dir, installed):
+                    ui.info("hd.json Version auf %s aktualisiert (Quelle: Patch-Marker)"
+                            % installed)
+            except OSError as exc:
+                ui.warn("hd.json Version konnte nicht atomar geschrieben werden: %s" % exc)
+        installed_key = _version_key(installed)
+        if installed_key == available_key:
+            ui.success("HD-Textur Version %s: aktuell" % installed)
+        elif installed_key is not None and installed_key < available_key:
+            ui.warn("HD-Textur Version: installiert %s, Update verfuegbar auf %s"
+                    % (installed, available_version))
+        elif installed_key is not None and installed_key > available_key:
+            ui.info("HD-Textur Version: installiert %s, neuer als verfuegbare vollstaendige Version %s"
+                    % (installed, available_version))
+        else:
+            ui.warn("HD-Textur Version %s ist nicht mit Katalogversion %s vergleichbar"
+                    % (installed, available_version))
+    if latest_key > available_key:
+        ui.info(
+            "Katalog fuehrt %s als neueste Version, aber unvollstaendig; nicht als Update angeboten"
+            % latest_version)
+    progress.update(task, completed=1)
+    return True
+
+
 def _model_url(entry):
     urls = entry.get("url")
     if isinstance(urls, str):
@@ -574,7 +843,7 @@ def step_packcheck(cfg, progress):
     import os
     task = progress.add_task("  Checking HD pack manifest...", total=1)
     script = _p("scripts", "pack_manifest.py")
-    hd = _p("ScummVM", "monkey3", "hd")
+    hd = str(_select_hd_dir(cfg))
     if not os.path.exists(script):
         ui.warn("pack_manifest.py not found, skipping pack check")
         progress.advance(task)
@@ -584,8 +853,19 @@ def step_packcheck(cfg, progress):
         progress.advance(task)
         return
     man = os.path.join(hd, "hd.json")
-    args = [_py(), script, "--pack", hd, "--check"] if os.path.exists(man) else \
-           [_py(), script, "--pack", hd, "--name", "downloaded-pack"]
+    installed, source, _notes = _detect_installed_version(hd)
+    if os.path.exists(man):
+        if source == ".patches" and installed:
+            try:
+                if _write_hd_json_version(hd, installed):
+                    ui.info("  hd.json Version auf %s aktualisiert" % installed)
+            except OSError as exc:
+                ui.warn("  hd.json Version konnte nicht atomar geschrieben werden: %s" % exc)
+        args = [_py(), script, "--pack", hd, "--check"]
+    else:
+        args = [_py(), script, "--pack", hd, "--name", "downloaded-pack"]
+        if installed:
+            args += ["--version", installed]
     res = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=120)
     for line in (res.stdout or "").splitlines():
         ui.info("  " + line)
@@ -641,6 +921,7 @@ def step_summary(cfg, progress):
 PIPELINE_STEPS = [
     ("⚓  System Detection",       step_detect),
     ("🏴  Game Files",             step_find_game),
+    ("🏷  HD Version",             step_versions),
     ("📦  Pre-upscaled Download",  step_assets_download),
     ("🔧  Extraction",             step_extract),
     ("🎨  Upscaling",              step_upscale),
