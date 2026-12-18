@@ -171,6 +171,10 @@ if [ "$NO_VIDEOS" = false ]; then
     echo "  Source: https://archive.org/details/COMI_4k"
     echo "  Run with --no-videos to skip this step."
     echo "  (Download manually if this fails: https://archive.org/details/COMI_4k)"
+    if ! command -v ffmpeg >/dev/null 2>&1; then
+        echo "  ⚠️  ffmpeg not found in PATH: HD videos will fall back to 8-bit silently."
+        echo "      Install ffmpeg or set [comi] ffmpeg_path in scummvm.ini."
+    fi
     mkdir -p "$OUTPUT_DIR/hd/videos"
     # Attempt to download from archive.org
     IA_BASE="https://archive.org/download/COMI_4k"

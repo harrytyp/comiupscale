@@ -13,7 +13,7 @@ COMI-HD is a **ScummVM fork** that renders Curse of Monkey Island (COMI / SCUMM 
 - ⚡ **4x HD** (2560×1920), AI-upscaled textures via RealESRGAN
 - 🎭 **25,302 costume frame files**, HD characters in full detail (`hd/costumes`)
 - 🖼️ **134 background PNGs**, every room upscaled (`hd/backgrounds/*.png`)
-- 🎬 **HD videos**, optional AI-upscaled cutscenes downloaded into `hd/videos/` (not in the repo)
+- 🎬 **HD videos**, optional AI-upscaled cutscenes downloaded into `hd/videos/` (not in the repo); playback needs `ffmpeg` in `PATH` or `[comi] ffmpeg_path` in `scummvm.ini`, otherwise cutscenes silently fall back to 8-bit
 - 🎵 **CD-quality music**, replace the compressed in-game music with the lossless soundtrack (optional)
 - 🔧 **No patching**, original game files remain untouched
 
@@ -41,7 +41,9 @@ services, updates, repair, bug report and limits are documented in
    [`docs/INSTALL-DETAILS.md`](docs/INSTALL-DETAILS.md)).
 
 Optional: 4K cutscenes, see
-[`docs/INSTALL-DETAILS.md`](docs/INSTALL-DETAILS.md); CD-quality music, see
+[`docs/INSTALL-DETAILS.md`](docs/INSTALL-DETAILS.md) (playback requires
+`ffmpeg` in `PATH` or `[comi] ffmpeg_path` in `scummvm.ini`; without it
+cutscenes silently fall back to 8-bit); CD-quality music, see
 [`docs/CD_QUALITY_MUSIC.md`](docs/CD_QUALITY_MUSIC.md).
 
 ### 🛠️ 2. Selbstbau (Build Everything Yourself)
