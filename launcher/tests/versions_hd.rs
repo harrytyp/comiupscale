@@ -66,6 +66,19 @@ fn with_ui(ui: app::HdVersionsUi, size: (f32, f32)) -> Vec<rune::ElementInfo> {
     render(state, size)
 }
 
+fn runtime(state: app::State, size: (f32, f32)) -> rune::Runtime<app::State> {
+    let text = rune::text::TextSystem::for_window(theme::FONT_BYTES, theme::FONT_FAMILIES);
+    let mut rt: rune::Runtime<app::State> = rune::Runtime::with_text(
+        state,
+        app::view,
+        size,
+        rune::Env::new(true, 1.0),
+        text,
+    );
+    rt.frame(0.0);
+    rt
+}
+
 fn texts_for(elements: &[rune::ElementInfo], key: &str) -> Vec<String> {
     elements
         .iter()
@@ -189,6 +202,10 @@ fn demo_state_keeps_demo_catalog_unchanged() {
     assert_eq!(state.hd_versions.catalog, services::catalog::demo_catalog());
     assert_eq!(state.hd_versions.catalog_error, None);
     assert_eq!(state.hd_versions.installed_version.as_deref(), Some("1.0.11"));
+    assert_eq!(state.hd_versions.selected_version.as_deref(), Some("1.0.11"));
+    assert_eq!(state.hd_versions.report, None);
+    assert_eq!(state.hd_versions.error, None);
+    assert!(!state.hd_versions.confirmed);
 
     let elements = render(state, (1280.0, 800.0));
     assert_eq!(count_prefix(&elements, "version-row-"), 9);
@@ -197,4 +214,126 @@ fn demo_state_keeps_demo_catalog_unchanged() {
     assert_eq!(texts_for(&elements, "version-unavailable").len(), 1);
     assert_eq!(texts_for(&elements, "version-list-title"), vec!["Versionen (9)"]);
     assert_eq!(texts_for(&elements, "version-catalog-error").len(), 0);
+}
+
+#[test]
+fn selectable_row_is_clickable_incomplete_row_is_not() {
+    let dir = temp_dir("row-click");
+    let ui = load_from_repo(&dir.join("install"), &dir.join("cache"));
+    let rows = services::catalog::version_rows(&ui.catalog, None, None);
+    let selectable_index = rows
+        .iter()
+        .position(|row| row.selectable)
+        .expect("selectable row");
+    let incomplete_index = rows
+        .iter()
+        .position(|row| !row.selectable)
+        .expect("incomplete row");
+    let target = rows[selectable_index].version.version.clone();
+
+    let mut state = app::State::demo(app::Page::Versions, app::Stage::Empty);
+    state.hd_versions = ui;
+    let mut rt = runtime(state, (1280.0, 800.0));
+    rt.click(&format!("version-item-{selectable_index}"));
+    assert_eq!(rt.state.hd_versions.selected_version.as_deref(), Some(target.as_str()));
+    assert_eq!(rt.state.stage, app::Stage::Empty);
+
+    rt.click(&format!("version-item-{incomplete_index}"));
+    assert_eq!(
+        rt.state.hd_versions.selected_version.as_deref(),
+        Some(target.as_str()),
+        "clicking an incomplete row must keep the selection"
+    );
+    let elements = rt.elements().to_vec();
+    assert_eq!(texts_for(&elements, "version-selected"), vec!["gewählt"]);
+
+    let _ = fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn version_rows_marks_selected_version_as_selected() {
+    let dir = temp_dir("selected-row");
+    let mut ui = load_from_repo(&dir.join("install"), &dir.join("cache"));
+    ui.selected_version = Some("1.0.9".to_owned());
+    let rows = services::catalog::version_rows(
+        &ui.catalog,
+        ui.installed_version.as_deref(),
+        ui.selected_version.as_deref(),
+    );
+    let selected: Vec<&str> = rows
+        .iter()
+        .filter(|row| row.selected)
+        .map(|row| row.version.version.as_str())
+        .collect();
+    assert_eq!(selected, vec!["1.0.9"]);
+
+    let elements = with_ui(ui, (1280.0, 800.0));
+    assert_eq!(texts_for(&elements, "version-selected"), vec!["gewählt"]);
+    assert_eq!(count_prefix(&elements, "version-row-"), 9);
+
+    let _ = fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn hd_switch_action_without_target_or_confirmation_sets_error_and_never_loads() {
+    let mut state = app::State::demo(app::Page::Versions, app::Stage::Success);
+    state.hd_versions.selected_version = None;
+    app::hd_switch_action(&mut state);
+    assert!(state.hd_versions.error.is_some());
+    assert_ne!(state.stage, app::Stage::Success);
+    assert_eq!(state.hd_versions.report, None);
+    assert!(!state.hd_versions.confirmed);
+
+    let mut state = app::State::demo(app::Page::Versions, app::Stage::Success);
+    state.hd_versions.installed_version = Some("1.0.11".to_owned());
+    state.hd_versions.selected_version = Some("1.0.10".to_owned());
+    state.hd_versions.confirmed = false;
+    app::hd_switch_action(&mut state);
+    assert!(state.hd_versions.confirmed, "first press asks for confirmation");
+    assert_eq!(state.hd_versions.report, None);
+    assert_eq!(state.hd_versions.error, None);
+    assert_ne!(state.stage, app::Stage::Success);
+
+    let elements = render(state, (1280.0, 800.0));
+    let message = texts_for(&elements, "state-message").join(" ");
+    assert!(message.contains("bestätigen"), "{message}");
+    assert!(texts_for(&elements, "version-switch-report").is_empty());
+    assert!(texts_for(&elements, "version-switch-error").is_empty());
+
+    let mut state = app::State::demo(app::Page::Versions, app::Stage::Empty);
+    state.hd_versions.selected_version = Some("1.0.11".to_owned());
+    state.hd_versions.installed_version = Some("1.0.11".to_owned());
+    app::hd_switch_action(&mut state);
+    assert!(state.hd_versions.error.is_some());
+    assert_eq!(state.hd_versions.report, None);
+    assert_ne!(state.stage, app::Stage::Success);
+}
+
+#[test]
+fn switch_report_and_error_are_visible_on_versions_screen() {
+    let mut state = app::State::demo(app::Page::Versions, app::Stage::Success);
+    state.hd_versions.report = Some(services::catalog::SwitchReport {
+        previous_version: Some("1.0.10".to_owned()),
+        version: "1.0.11".to_owned(),
+        kind: services::catalog::DeltaKind::Update,
+        downloaded_packages: vec!["p11.zip".to_owned()],
+        cached_packages: Vec::new(),
+        applied_packages: vec!["p11.zip".to_owned()],
+        patches: vec!["p11.zip".to_owned()],
+        components: vec!["engine".to_owned(), "hd-express".to_owned()],
+        download_bytes: 100,
+        total_bytes: 100,
+    });
+    let elements = render(state, (1280.0, 800.0));
+    let report = texts_for(&elements, "version-switch-report");
+    assert_eq!(report.len(), 1);
+    assert!(report[0].contains("1.0.10 -> 1.0.11"), "{report:?}");
+    assert!(texts_for(&elements, "version-switch-error").is_empty());
+
+    let mut state = app::State::demo(app::Page::Versions, app::Stage::Error);
+    state.hd_versions.report = None;
+    state.hd_versions.error = Some("Hash passt nicht.".to_owned());
+    let elements = render(state, (1280.0, 800.0));
+    assert_eq!(texts_for(&elements, "version-switch-error"), vec!["Hash passt nicht."]);
+    assert!(texts_for(&elements, "version-switch-report").is_empty());
 }

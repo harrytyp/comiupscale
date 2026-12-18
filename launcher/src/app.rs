@@ -548,8 +548,13 @@ pub struct HdVersionsUi {
     pub catalog: crate::services::catalog::Catalog,
     pub catalog_error: Option<String>,
     pub install_dir: std::path::PathBuf,
+    pub cache_dir: std::path::PathBuf,
     pub state_path: std::path::PathBuf,
     pub installed_version: Option<String>,
+    pub selected_version: Option<String>,
+    pub report: Option<crate::services::catalog::SwitchReport>,
+    pub error: Option<String>,
+    pub confirmed: bool,
 }
 
 impl HdVersionsUi {
@@ -597,8 +602,32 @@ impl HdVersionsUi {
             catalog,
             catalog_error,
             install_dir,
+            cache_dir,
             state_path,
+            selected_version: installed_version.clone(),
             installed_version,
+            report: None,
+            error: None,
+            confirmed: false,
+        }
+    }
+
+    /// Selects a catalog version when its assets are complete. Changing the
+    /// target clears any pending confirmation, error or result.
+    pub fn select(&mut self, version: &str) {
+        let selectable = self
+            .catalog
+            .version(version)
+            .map(|entry| entry.selectable())
+            .unwrap_or(false);
+        if !selectable {
+            return;
+        }
+        if self.selected_version.as_deref() != Some(version) {
+            self.selected_version = Some(version.to_owned());
+            self.confirmed = false;
+            self.report = None;
+            self.error = None;
         }
     }
 
@@ -618,8 +647,13 @@ impl HdVersionsUi {
             catalog: crate::services::catalog::demo_catalog(),
             catalog_error: None,
             install_dir: std::path::PathBuf::from("install"),
+            cache_dir: std::path::PathBuf::from("cache"),
             state_path: std::path::PathBuf::from("install/comi-hd-state.json"),
             installed_version: Some("1.0.11".to_owned()),
+            selected_version: Some("1.0.11".to_owned()),
+            report: None,
+            error: None,
+            confirmed: false,
         }
     }
 }
@@ -973,6 +1007,82 @@ pub fn engine_switch_action(s: &mut State) {
     match s.engine.switch_selected() {
         Ok(_) => s.stage = Stage::Success,
         Err(_) => s.stage = Stage::Error,
+    }
+}
+
+/// Screen action for `version-switch-button`: switches the HD installation to
+/// the selected catalog version. Replacing an existing installation requires
+/// a second press; only the confirmed press calls `catalog::switch_version`.
+pub fn hd_switch_action(s: &mut State) {
+    use crate::services::catalog::{self, SwitchRequest};
+    let target = match s.hd_versions.selected_version.clone() {
+        Some(target) => target,
+        None => {
+            s.hd_versions.error = Some("Versionswechsel: keine Zielversion gewählt.".to_owned());
+            s.hd_versions.report = None;
+            s.hd_versions.confirmed = false;
+            s.stage = Stage::Error;
+            return;
+        }
+    };
+    if s.hd_versions.installed_version.as_deref() == Some(target.as_str()) {
+        s.hd_versions.error = Some(format!(
+            "Versionswechsel: Version {target} ist bereits installiert."
+        ));
+        s.hd_versions.report = None;
+        s.hd_versions.confirmed = false;
+        s.stage = Stage::Error;
+        return;
+    }
+    let selectable = s
+        .hd_versions
+        .catalog
+        .version(&target)
+        .map(|entry| entry.selectable())
+        .unwrap_or(false);
+    if !selectable {
+        s.hd_versions.error = Some(format!(
+            "Versionswechsel: Version {target} ist nicht auswählbar (unvollständige Assets)."
+        ));
+        s.hd_versions.report = None;
+        s.hd_versions.confirmed = false;
+        s.stage = Stage::Error;
+        return;
+    }
+    if !s.hd_versions.confirmed {
+        s.hd_versions.confirmed = true;
+        s.hd_versions.error = None;
+        s.hd_versions.report = None;
+        s.stage = Stage::Empty;
+        return;
+    }
+    let request = SwitchRequest {
+        target_dir: s.hd_versions.install_dir.clone(),
+        cache_dir: s.hd_versions.cache_dir.clone(),
+        state_path: s.hd_versions.state_path.clone(),
+        target_version: target,
+        confirmed: true,
+    };
+    let result = catalog::switch_version(
+        &request,
+        &s.hd_versions.catalog,
+        &mut |_, _, _| {},
+    );
+    match result {
+        Ok(report) => {
+            s.hd_versions.installed_version = Some(report.version.clone());
+            s.hd_versions.selected_version = Some(report.version.clone());
+            s.hd_versions.report = Some(report);
+            s.hd_versions.error = None;
+            s.hd_versions.confirmed = false;
+            s.stage = Stage::Success;
+        }
+        Err(err) => {
+            s.hd_versions.report = None;
+            s.hd_versions.error = Some(err);
+            s.hd_versions.confirmed = false;
+            s.stage = Stage::Error;
+        }
     }
 }
 
