@@ -1,0 +1,67 @@
+{
+ "status": "bestanden",
+ "issue": "29",
+ "raum": "44",
+ "frage": "Ist unter der Figur im rechten HD-Bild ein brauner Schatten sichtbar, der im linken 8-Bit-Bild fehlt?",
+ "fenster": [
+  520,
+  520,
+  240,
+  180
+ ],
+ "zeit": "20261218-160200",
+ "ordner": "/opt/data/worktrees/comi-w1/reports/vision_gate/29-20261218-160200",
+ "montage": "/opt/data/worktrees/comi-w1/reports/vision_gate/29-20261218-160200/montage.png",
+ "primary": "xiaomi/mimo-v2.6-flash",
+ "primary_antwort": "{\"antwort\":\"Ja, unter der Figur im rechten HD-Bild ist ein deutlicher brauner Schatten zu sehen, der im linken 8-Bit-Bild fehlt oder dort nur sehr schwach ausgeprägt ist.\",\"ja_nein\":\"ja\",\"regionen\":[[270,140,120,60]],\"konfidenz\":0.85}",
+ "primary_stichproben": [
+  "{\"antwort\":\"Ja, unter der Figur im rechten HD-Bild ist ein deutlicher brauner Schatten zu sehen, der im linken 8-Bit-Bild fehlt oder dort nur sehr schwach ausgeprägt ist.\",\"ja_nein\":\"ja\",\"regionen\":[[270,140,120,60]],\"konfidenz\":0.85}",
+  "{\"antwort\":\"Ja, unter der Figur im HD-Bild ist ein deutlicher brauner Schatten zu sehen, der im 8-Bit-Bild fehlt oder dort nur sehr schwach angedeutet ist.\",\"ja_nein\":\"ja\",\"regionen\":[[600,140,120,60]],\"konfidenz\":0.85}",
+  "```json\n{\"antwort\":\"Ja, unter der Figur im rechten HD-Bild ist ein deutlicher brauner Schatten sichtbar, der im linken 8-Bit-Bild fehlt oder dort nur als dunklere, weniger ausgeprägte Fläche erscheint.\",\"ja_nein\":\"ja\",\"regionen\":[[270,140,120,60]],\"konfidenz\":0.85}\n```"
+ ],
+ "cross": "xiaomi/mimo-v2.6-pro",
+ "cross_antwort": "JA, im HD-Bild ist unter den Füßen der Figur ein deutlicher brauner Schatten auf dem Boden sichtbar, der im 8-Bit-Bild fehlt.",
+ "cross_stichproben": [
+  "JA, im HD-Bild ist unter den Füßen der Figur ein deutlicher brauner Schatten auf dem Boden sichtbar, der im 8-Bit-Bild fehlt.",
+  "JA, im HD-Bild ist unter den Füßen der Figur ein deutlicher brauner Schatten auf dem Boden sichtbar, der im 8-Bit-Bild fehlt.",
+  "JA, im HD-Bild ist unter den Füßen der Figur ein deutlicher brauner Schatten auf dem Boden sichtbar, der im 8-Bit-Bild fehlt."
+ ],
+ "stichproben": 3,
+ "tokens": 3779,
+ "raumkatalog": "Aussenansicht eines Hafens mit Segelschiff, Figuren und Wasser im Hintergrund.",
+ "katalog_abgleich": {
+  "best_raum": "44",
+  "best_abstand": 32.5,
+  "raum_abstand": 32.5,
+  "zweiter": {
+   "raum": "15",
+   "abstand": 44.5
+  }
+ },
+ "magenta_anteil": 0.0,
+ "antwort": "Ja, unter der Figur im rechten HD-Bild ist ein deutlicher brauner Schatten zu sehen, der im linken 8-Bit-Bild fehlt oder dort nur sehr schwach ausgeprägt ist.",
+ "ja_nein": "ja",
+ "ja_nein_gegenprobe": "ja",
+ "regionen": [
+  [
+   270,
+   140,
+   120,
+   60
+  ],
+  [
+   112,
+   140,
+   120,
+   60
+  ],
+  [
+   270,
+   140,
+   120,
+   60
+  ]
+ ],
+ "status_text": "beide Modelle einig: ja",
+ "anzahl": null
+}
