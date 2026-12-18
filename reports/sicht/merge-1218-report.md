@@ -21,4 +21,5 @@ blieben unberuehrt und sind nicht Teil der Commits.
 Score unveraendert: COMI 12 offene Issues / 982 HD-Objekte / 0 fehlende State-Dateien.
 
 Push-Ergebnis: `build/sichtbranches-1218` nach `origin/main` gepusht; neuer
-`origin/main`-Hash wird nach dem Push im Berichts-Nachtrag ergaenzt.
+`origin/main`-Hash nach Merge- und Berichts-Commit: `915a2e56` (finaler `origin/main`
+ist der Commit dieses Nachtrags).
