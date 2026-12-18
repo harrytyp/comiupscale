@@ -113,6 +113,9 @@ Nicht Auftragsgegenstand und nicht gemergt: die alten Branches `sicht59-gate`, `
 
 ## Push
 
-PUSH_HASH_PLATZHALTER
+`git push origin HEAD:main` (in `origin` als `main`) erfolgreich: `47a8e5d5..8b067083  HEAD -> main`,
+`rc=0`. Neuer `origin/main`-Hash nach dem Berichts-Commit:
+`8b067083181fc76af8a5e1f7dbc158ec1b780217`. Nach dem Nachtragen dieses Hashes folgt ein
+weiterer reiner Berichts-Commit auf demselben Branch.
 
 COMI: 12 offene Issues, 982 HD-Objekte, 0 fehlende State-Dateien
