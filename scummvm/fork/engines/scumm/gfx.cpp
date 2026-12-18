@@ -812,6 +812,17 @@ static void hdSkipReasonf(const char *fmt, ...);
 static uint32 g_hdFrameStartMs = 0;
 static inline void hdNoteFrameStart() { g_hdFrameStartMs = g_system->getMillis(); }
 
+// Issue #36: Aufnahme des 8-Bit-Hauptpuffers unmittelbar vor drawBlastTexts().
+// Der Vergleich gegen diese Aufnahme isoliert genau die Pixel, die 8-Bit-Text
+// (z.B. Hover-SAY bei hdfontoff) in diesem Bild nach dem Inventarbrett malt.
+// Das 8-Bit-Brett selbst liegt bereits in der Aufnahme und wird nicht wieder
+// ueber das HD-Brett gestempelt.
+static byte *hdPreBlastTextPixels = nullptr;
+static int hdPreBlastTextPitch = 0;
+static int hdPreBlastTextW = 0;
+static int hdPreBlastTextH = 0;
+static bool hdPreBlastTextValid = false;
+
 void ScummEngine::drawDirtyScreenParts() {
 	hdNoteFrameStart();
 	// Spur fuer Raeume ohne ein einziges Bild (HD_TRACE_SKIP=1). Beantwortet die Frage,
@@ -917,6 +928,8 @@ void ScummEngine_v6::drawDirtyScreenParts() {
 	// texts have to be drawn before the blast objects. Unless
 	// someone can think of a better way to achieve this effect.
 
+	hdPreBlastTextValid = false;
+
 	if (_game.version >= 7 && VAR(VAR_BLAST_ABOVE_TEXT) == 1) {
 		drawBlastTexts();
 		drawBlastObjects();
@@ -933,6 +946,30 @@ void ScummEngine_v6::drawDirtyScreenParts() {
 			// top of the CoMI verb coin, e.g. when Murray is
 			// talking to himself early in the game.
 			processUpperActors();
+		}
+		{
+			VirtScreen *vs = &_virtscr[kMainVirtScreen];
+			if (vs && vs->getPixels() && vs->w > 0 && vs->h > 0 && vs->pitch >= vs->w) {
+				const int snapW = vs->w, snapH = vs->h, snapPitch = vs->pitch;
+				if (!hdPreBlastTextPixels || hdPreBlastTextPitch != snapPitch || hdPreBlastTextH != snapH) {
+					byte *p = (byte *)realloc(hdPreBlastTextPixels, (size_t)snapPitch * snapH);
+					if (!p) {
+						free(hdPreBlastTextPixels);
+						hdPreBlastTextPixels = nullptr;
+						hdPreBlastTextPitch = hdPreBlastTextH = 0;
+					} else {
+						hdPreBlastTextPixels = p;
+						hdPreBlastTextPitch = snapPitch;
+						hdPreBlastTextH = snapH;
+					}
+				}
+				hdPreBlastTextW = hdPreBlastTextPixels ? snapW : 0;
+				if (hdPreBlastTextPixels) {
+					for (int y = 0; y < snapH; y++)
+						memcpy(hdPreBlastTextPixels + (size_t)y * snapPitch, vs->getBasePtr(0, y), snapPitch);
+					hdPreBlastTextValid = true;
+				}
+			}
 		}
 		drawBlastTexts();
 	}
@@ -2713,6 +2750,8 @@ void ScummEngine::renderHDComposite() {
 	const Graphics::Surface *hdInvBoardSurf = nullptr;
 	int hdInvBoardX = 0, hdInvBoardY = 0;
 	bool hdInvBoardDeferred = false;
+	// Issue #36: Merken, ob 2.6c das HD-Brett in diesem Bild wirklich gezeichnet hat.
+	bool hdInvBoardDrawn = false;
 	// Issue #52c: Das verzogerte HD-Brett (2.6c) darf nur erscheinen, wenn die
 	// 8-Bit-Engine das Brett in diesem Bild wirklich zeichnet. Objekt 114 liegt
 	// dann in der Blast-Queue (superBlastObject). Die Pixelzaehlung allein
@@ -5505,6 +5544,38 @@ int step2_fgPixels = 0;
 			}
 		}
 	uint32 hd26T = g_system->getMillis() - hd26T0;
+	// Build actor bounding box mask (P2: static buffer, no calloc per frame)
+	// Issue #36: auch nach 2.6c fuer die Rueckholung des 8-Bit-Textes nutzen.
+	const int bboxMaskSize = visW * visH;
+	static byte *actorBBoxMask = nullptr;
+	static int actorBBoxMaskSize = 0;
+	if (!actorBBoxMask || actorBBoxMaskSize < bboxMaskSize) {
+		actorBBoxMask = (byte *)realloc(actorBBoxMask, bboxMaskSize);
+		actorBBoxMaskSize = bboxMaskSize;
+	}
+	memset(actorBBoxMask, 0, bboxMaskSize);
+	for (int ai = 0; ai < _numActors; ai++) {
+		Actor *a = _actors[ai];
+		if (!a || a->_costume == 0 || !a->_visible)
+			continue;
+		// Nur Figuren schuetzen, deren HD-Kostuem auch gezeichnet wurde. Sonst bleibt
+		// der Bereich leer: die 8-Bit-Fassung wird hier ausgelassen und das HD-Bild fehlt.
+		if (!hdActorDrawn[ai & 0xFF])
+			continue;
+		Common::Point pos = a->getPos();
+		int actX = pos.x - a->_width / 2 - 40;
+		int actY = a->_top - 40;
+		int actH = (a->_bottom - a->_top) + 80;
+		int actW = a->_width + 80;
+		if (actH <= 0) actH = a->_width;
+		int startX = MAX(0, actX);
+		int startY = MAX(0, actY);
+		int endX = MIN(visW, actX + actW);
+		int endY = MIN(visH, actY + actH);
+		for (int y = startY; y < endY; y++)
+			for (int x = startX; x < endX; x++)
+				actorBBoxMask[y * visW + x] = 1;
+	}
 	// Step 2.6b: Re-overlay 8-bit UI on top of HD costumes. [OPTIMIZED]
 	// Instead of scanning all 4.8M HD pixels, iterate 8-bit pixels (302K)
 	// Only pixels that differ from the clean background are processed.
@@ -5531,38 +5602,6 @@ int step2_fgPixels = 0;
 		// 8-Bit-Rest malt nicht ueber das eigene HD-Kostuem.
 		// Einmal je Bild gelesen (Cel-Flags), nie je Pixel.
 		const bool hdUiOverHd26b = actorFlags.uiOverHd;
-
-		// Build actor bounding box mask (P2: static buffer, no calloc per frame)
-		const int bboxMaskSize = visW * visH;
-		static byte *actorBBoxMask = nullptr;
-		static int actorBBoxMaskSize = 0;
-		if (!actorBBoxMask || actorBBoxMaskSize < bboxMaskSize) {
-			actorBBoxMask = (byte *)realloc(actorBBoxMask, bboxMaskSize);
-			actorBBoxMaskSize = bboxMaskSize;
-		}
-		memset(actorBBoxMask, 0, bboxMaskSize);
-		for (int ai = 0; ai < _numActors; ai++) {
-			Actor *a = _actors[ai];
-			if (!a || a->_costume == 0 || !a->_visible)
-				continue;
-			// Nur Figuren schuetzen, deren HD-Kostuem auch gezeichnet wurde. Sonst bleibt
-			// der Bereich leer: die 8-Bit-Fassung wird hier ausgelassen und das HD-Bild fehlt.
-			if (!hdActorDrawn[ai & 0xFF])
-				continue;
-			Common::Point pos = a->getPos();
-			int actX = pos.x - a->_width / 2 - 40;
-			int actY = a->_top - 40;
-			int actH = (a->_bottom - a->_top) + 80;
-			int actW = a->_width + 80;
-			if (actH <= 0) actH = a->_width;
-			int startX = MAX(0, actX);
-			int startY = MAX(0, actY);
-			int endX = MIN(visW, actX + actW);
-			int endY = MIN(visH, actY + actH);
-			for (int y = startY; y < endY; y++)
-				for (int x = startX; x < endX; x++)
-					actorBBoxMask[y * visW + x] = 1;
-		}
 
 		// Iterate 8-bit pixels instead of HD pixels — 16x fewer iterations
 		for (int sy = 0; sy < visH; sy++) {
@@ -5639,6 +5678,7 @@ int step2_fgPixels = 0;
 	// Issue #52c: Das deferred Brett nur zeichnen, wenn das 8-Bit-Brett in
 	// diesem Bild wirklich in der Blast-Queue lag (dort gezeichnet wurde).
 	if (hdInvBoardDeferred && hdInvBoardSurf && hdInvBoardInBlast) {
+		hdInvBoardDrawn = true;
 		if (hdDbg(kHdDbgTraceInvBoard))
 			hdPrintf("INVBOARD overlay deferred=1 surf=%dx%d pos=(%d,%d) room=%d frame=%d",
 			         (int)hdInvBoardSurf->w, (int)hdInvBoardSurf->h, hdInvBoardX, hdInvBoardY,
@@ -5799,6 +5839,63 @@ int step2_fgPixels = 0;
 	}
 	// Verb-Coin nach dem HD-Inventarbrett (Spiegel von processUpperActors).
 	drawCostumeEntries(true);
+	// Issue #36: 8-Bit-Vordergrund (Hover-SAY bei hdfontoff) ueber dem
+	// verzoegerten HD-Inventarbrett (2.6c) wieder herstellen. Der Vergleich
+	// gegen die Aufnahme unmittelbar vor drawBlastTexts() liefert nur die
+	// Pixel, die drawBlastTexts seitdem in den 8-Bit-Hauptpuffer geschrieben
+	// hat, also den Text und nicht das 8-Bit-Brett (das schon in der Aufnahme
+	// liegt). Die hdAlphaMask-Ausnahme entspricht Schritt 2.6b, damit die
+	// Voreinstellung "8-Bit-UI unter HD-Objekten/Kostuemen" erhalten bleibt.
+	// Nur im Brettkasten anwenden, ausserhalb hat 2.6c nichts verdeckt.
+	if (hdInvBoardDrawn && hdPreBlastTextValid && hdPreBlastTextPixels && hdInvBoardSurf) {
+		const int bw = MIN<int>((int)hdInvBoardSurf->w, (int)hdW - hdInvBoardX);
+		const int bh = MIN<int>((int)hdInvBoardSurf->h, (int)hdH - hdInvBoardY);
+		const int bx0 = MAX<int>(0, hdInvBoardX), by0 = MAX<int>(0, hdInvBoardY);
+		const int bx1 = MIN<int>((int)hdW, hdInvBoardX + bw);
+		const int by1 = MIN<int>((int)hdH, hdInvBoardY + bh);
+		uint32 palUi[256];
+		for (int pi = 0; pi < 256; pi++) {
+			palUi[pi] = (uint32)_currentPalette[pi * 3 + 0]
+			          | ((uint32)_currentPalette[pi * 3 + 1] << 8)
+			          | ((uint32)_currentPalette[pi * 3 + 2] << 16)
+			          | (0xFFu << 24);
+		}
+		const bool uiOverHd = actorFlags.uiOverHd;
+		int restored = 0;
+		for (int my = by0; my < by1; my++) {
+			const int sy8 = my / scale;
+			if (sy8 < 0 || sy8 >= visH)
+				continue;
+			const int vsY = sy8 + sdTop;
+			if (vsY < 0 || vsY >= hdPreBlastTextH || vsY >= (int)vs->h)
+				continue;
+			const uint8 *srcRow = (const uint8 *)vs->getBasePtr(sdX, vsY);
+			const uint8 *snapRow = hdPreBlastTextPixels + (size_t)vsY * hdPreBlastTextPitch;
+			uint32 *dstRow = (uint32 *)_hdComposite.getBasePtr(0, my);
+			for (int mx = bx0; mx < bx1; mx++) {
+				const int sx8 = mx / scale;
+				if (sx8 < 0 || sx8 >= visX)
+					continue;
+				const int vsX = sdX + sx8;
+				if (vsX < 0 || vsX >= hdPreBlastTextW)
+					continue;
+				if (srcRow[sx8] == snapRow[vsX])
+					continue;
+				const int mpos = sy8 * visW + sx8;
+				if (!_hdCleanValid || !_hdCleanBackground.getPixels() || mpos >= _hdCleanValidSize || !_hdCleanValid[mpos])
+					continue;
+				if (actorBBoxMask && actorBBoxMask[mpos])
+					continue;
+				if (hdAlphaMask && hdAlphaMask[my * hdW + mx] && !uiOverHd)
+					continue;
+				dstRow[mx] = palUi[srcRow[sx8]];
+				restored++;
+			}
+		}
+		if (_hdFrameCount % 30 == 0)
+			hdPrintf("step2.6g inv-board-blast-text: restored=%d rect=(%d,%d)-(%d,%d)",
+			         restored, bx0, by0, bx1, by1);
+	}
 	// Alpha mask persists across frames (pool-reuse in _hdAlphaMask)
 
 	// Step 2.7: Render HD font characters recorded during 8-bit drawing
