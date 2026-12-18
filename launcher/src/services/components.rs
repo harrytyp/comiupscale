@@ -464,18 +464,19 @@ pub struct RepairReport {
     pub bytes_on_disk: u64,
 }
 
-/// Prueft alle sechs Features und stellt fehlende, korrupte oder veraltete
+/// Prueft die uebergebenen Features und stellt fehlende, korrupte oder veraltete
 /// Komponenten ueber denselben Fetch-/SHA-Pfad wie `ensure_feature` wieder her.
 /// Heil oder bereits in diesem Lauf reparierte Komponenten werden nicht erneut
-/// geladen. `specs` muss alle Komponenten aus `Feature::ALL` abdecken.
-pub fn repair_all(
+/// geladen. `specs` muss alle von den Features benoetigten Komponenten abdecken.
+pub fn repair_features(
     cache_dir: &Path,
+    features: &[Feature],
     specs: &[ComponentSpec],
     fetch: &mut dyn FnMut(&ComponentSpec, &Path) -> Result<(), String>,
 ) -> Result<RepairReport, String> {
     let mut repaired: Vec<Component> = Vec::new();
     let mut skipped: Vec<Component> = Vec::new();
-    for feature in Feature::ALL {
+    for &feature in features {
         let outcome = ensure_feature(cache_dir, feature, specs, fetch)?;
         for component in outcome.downloaded {
             if !repaired.contains(&component) {
@@ -498,6 +499,18 @@ pub fn repair_all(
         skipped,
         bytes_on_disk: usage_bytes(cache_dir, specs),
     })
+}
+
+/// Prueft alle sechs Features und stellt fehlende, korrupte oder veraltete
+/// Komponenten ueber denselben Fetch-/SHA-Pfad wie `ensure_feature` wieder her.
+/// Heil oder bereits in diesem Lauf reparierte Komponenten werden nicht erneut
+/// geladen. `specs` muss alle Komponenten aus `Feature::ALL` abdecken.
+pub fn repair_all(
+    cache_dir: &Path,
+    specs: &[ComponentSpec],
+    fetch: &mut dyn FnMut(&ComponentSpec, &Path) -> Result<(), String>,
+) -> Result<RepairReport, String> {
+    repair_features(cache_dir, &Feature::ALL, specs, fetch)
 }
 
 pub fn status_report(cache_dir: &Path, specs: &[ComponentSpec]) -> BTreeMap<String, String> {
@@ -961,6 +974,74 @@ mod tests {
         let outcome = ensure_feature(&cache, Feature::MusicFfmpeg, &[new_spec.clone()], &mut fetcher).unwrap();
         assert_eq!(outcome.downloaded, vec![Component::Ffmpeg]);
         assert_eq!(status(&cache, &new_spec), Status::Present);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn repair_features_music_only_needs_only_ffmpeg_spec() {
+        let dir = temp_dir("repair-one");
+        let cache = dir.join("cache");
+        let payload = vec![7u8; 24];
+        let specs = vec![spec(Component::Ffmpeg, &payload)];
+        let payloads: BTreeMap<Component, Vec<u8>> =
+            [(Component::Ffmpeg, payload.clone())].into_iter().collect();
+        let mut fetcher = fetch_payloads(&payloads);
+
+        let report =
+            repair_features(&cache, &[Feature::MusicFfmpeg], &specs, &mut fetcher).unwrap();
+        assert_eq!(report.repaired, vec![Component::Ffmpeg]);
+        assert!(report.skipped.is_empty());
+        assert_eq!(report.bytes_on_disk, payload.len() as u64);
+
+        let err = repair_all(&cache, &specs, &mut fetcher).unwrap_err();
+        assert!(err.contains("no spec for component engine"), "{err}");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn repair_features_sorts_dedupes_and_skips_present_components() {
+        let dir = temp_dir("repair-sort");
+        let cache = dir.join("cache");
+        let engine = vec![1u8; 16];
+        let hd = vec![3u8; 12];
+        let specs = vec![
+            spec(Component::HdExpress, &hd),
+            spec(Component::Engine, &engine),
+        ];
+        let payloads: BTreeMap<Component, Vec<u8>> = [
+            (Component::Engine, engine.clone()),
+            (Component::HdExpress, hd.clone()),
+        ]
+        .into_iter()
+        .collect();
+        let mut fetcher = fetch_payloads(&payloads);
+
+        let first = repair_features(
+            &cache,
+            &[Feature::ExpressHd, Feature::BaseEngine],
+            &specs,
+            &mut fetcher,
+        )
+        .unwrap();
+        assert_eq!(
+            first.repaired,
+            vec![Component::Engine, Component::HdExpress]
+        );
+        assert!(first.skipped.is_empty());
+
+        let second = repair_features(
+            &cache,
+            &[Feature::BaseEngine, Feature::ExpressHd],
+            &specs,
+            &mut fetcher,
+        )
+        .unwrap();
+        assert!(second.repaired.is_empty());
+        assert_eq!(second.skipped, vec![Component::Engine, Component::HdExpress]);
+        assert_eq!(
+            second.bytes_on_disk,
+            (engine.len() + hd.len()) as u64
+        );
         let _ = std::fs::remove_dir_all(&dir);
     }
 
