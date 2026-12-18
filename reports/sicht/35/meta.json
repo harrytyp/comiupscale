@@ -2,24 +2,26 @@
   "issue": 35,
   "title": "Cursor-Glitch bis zum ersten Klick, wieder nach der Rueckkehr vom Schiff",
   "room": 9,
-  "stand": "2026-12-18",
-  "changed": "scummvm/fork/engines/scumm/cursor.cpp: in setCursorFromImg gilt obj 105 (system-cursor-icon) wieder als Cursor (istCursor = img == 105 || img == 257).",
-  "herkunft": "Frischer Lauf sicht.sh 35 9 im Lane-Worktree, SICHT_OUT=reports/sicht/35, 33 h/r-Frames, gewaehltes Paar h00012/r00012, Korrelation 0.943, Display :99.",
+  "stand": "main dcc88f85 (Merge #35b), Build /opt/data/worktrees/comi-orch/scummvm/fork/build-x11, Binary 2026.2.1gitdirty (Dec 4 2026 16:28:53), HD-Pack release/linux/game/hd",
+  "changed": "scummvm/fork/engines/scumm/cursor.cpp: in setCursorFromImg gilt obj 105 (system-cursor-icon) wieder als Cursor (istCursor = img == 105 || img == 257). Vorher fiel 105 auf die 80x56-SD-Surface mit vier 20px-Glyphen zurueck.",
+  "herkunft": "sicht.sh 35 9 mit dem gemergten Binary (SICHT_BIN auf den comi-orch-Build), 200 h/r-Paare, gewaehltes Paar h00009/r00009, Korrelation 0.943, Display :99.",
   "findings": [
-    "Frisches Paar h00012/r00012 aus einem Lauf am 2026-12-18: Korrelation 0.943 (> 0.75, ausrichtung.txt beginnt mit 'sicher'), mittlere Differenz 15.51, 157427 abweichende Pixel.",
-    "Engine-Log des Laufs (hd_state.log): in allen 99 FRAMESTATE-Frames steht 'CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224) src=(0,0) dst=(280,124)'; 'CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)' und 'CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)'. Kein CURSORBLIT im Log.",
-    "Cursorstreifen x=140..300, y=62..90 im 1280x960-Dump: HD mean RGB (31.7,16.0,0.0), white_frac(alle Kanaele>=220) 0.000, dunkel(max<60) 1.000; 8-Bit mean RGB (30.3,16.5,0.0), white_frac 0.000, dunkel 1.000. In beiden Bildern ist der weisse Streifen mit vier Punkten nicht zu sehen.",
-    "Die HD-Hand sitzt laut Log bei hdPos=(280,124) der 2560x1920-Komposition, im halben 1280x960-Dump also bei (140,62); die Deckflaeche der Hand (Alpha>200 des Pack-Assets 0003_system-cursor-icon_0000.png, per BOX halbiert) liegt bei x=194..225, y=94..131 im Dump. Mittel in dieser Box: HD (67.2,61.5,55.4), 8-Bit (29.7,16.7,0.0).",
-    "Gegenprobe am Asset: Ausschnitt (140,62)..(299,173) im HD-Bild gegen 0003_system-cursor-icon_0000.png (320x224, BOX auf 160x112) auf den 692 deckenden Pixeln MAD 1.7, max. Kanal-Summe 3; Zustand 0001 MAD 197.3. Die HD-Hand entspricht Zustand 0000.",
-    "Die 8-Bit-Seite zeigt an der Cursorstelle nur die dunkle Szene ohne weissen Streifen (mean RGB 30.3,16.5,0.0); sie dient wie im alten Paar vor allem der Szenenausrichtung.",
-    "Vision-Abnehmer (Fenster 110,40,240,150, Frage wie vorgegeben): Status 'unklar' (Exitcode 2), beide Modelle uneinig. Primaer xiaomi/mimo-v2.6-flash: 2 von 3 Stichproben 'ja' (Hand da und links Streifen), 1 'nein' mit korrekter dunkler 8-Bit-Flaeche; Gegenprobe xiaomi/mimo-v2.6-pro: 3 von 3 'nein', sieht rechts ein weisses Kreuz-Symbol statt einer Hand und links keinen Streifen. Messung und Montage zeigen rechts die weisse Vierblatt-/Kreuzform bei (194..225, 94..131), links nur dunkle Szene. Keine Einigkeit, daher Kolja vorlegen; Ergebnis und Montage in vision_gate/."
+    "Vorher (committeter Stand ffe74e84, gleiche Aufnahme-Konfiguration): im Cursorstreifen x=140..300 y=62..90 des 1280x960-Dumps ist white_frac 0.946, mean RGB (244.6,244.9,246.1). Das ist der weisse Streifen mit vier Glyphen aus dem Issue.",
+    "Jetzt (dcc88f85): dieselbe Flaeche x=140..300 y=62..90 hat white_frac 0.000, dark 1.000, mean RGB (31.8,16.0,0.0). Der Streifen ist weg.",
+    "Statt dessen wird die HD-Hand gezeichnet. Engine-Log hd_state.log: 'CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224)' in 633 von 633 FRAMESTATE-Frames; 'CURSOR_SET img=105 room=3 idx=1'.",
+    "Das gezeichnete Bild ist pixelgleich mit dem Pack-Asset: 0003_system-cursor-icon_0000.png (320x224), per BOX auf 160x112 halbiert (der Dump ist die halbe Komposition), gegen den Dump-Ausschnitt bei (140,62): MAD 1.7 von 765, max. Kanal-Summe 3, 0 von 692 deckenden Pixeln ueber 25. Zustand 0001 ist es nicht (MAD 197.3, 346/692 ueber 25).",
+    "Positionsgegenprobe: hdPos=(280,124) in der 2560x1920-Komposition, Dump ist 1280x960, also (140,62); Asset-Hand bbox 108..171/64..139 landet damit bei (194,94)-(225,131) im Dump, dort sitzt die Hand.",
+    "Grenze des Paares: die 8-Bit-Seite ist in diesem Lauf KEIN Cursor-Vergleich. Bei aktivem HD-Cursor blankt die Engine den Backend-Cursor (Log 635x 'CURSORBLIT ... w=1 h=1 hash=4b95f515'); 8bit.png dient hier nur der Szenen-Ausrichtung.",
+    "Nicht belegt: das Verhalten auf Koljas Windows-Rechner und der Zeitpunkt 'bis zum ersten Klick'. Der Fix aendert nur, welche Grafik fuer obj 105 gezeichnet wird, nicht die Ereignislogik.",
+    "Vorherige Diagnose (Stand ab24336a, Korrelation 0.872, Paar h00020/r00020): die Kandidaten 1-3 aus dem Issue sind dort einzeln gemessen und verworfen; Details in der Git-Historie dieser Datei."
   ],
   "questions": [
     {
-      "text": "Was siehst du auf deinem Windows-Rechner jetzt an der Cursorposition?",
+      "text": "Mit dcc88f85 zeichnet der Linux-Build fuer obj 105 die HD-Hand aus dem Pack statt des Glyphen-Streifens. Was siehst du auf deinem Rechner?",
       "options": [
-        "a) Die Hand ist da und der weisse Streifen mit vier Punkten ist weg.",
-        "b) Der weisse Streifen oder ein anderes Cursor-Artefakt ist weiterhin zu sehen."
+        "a) Die Hand ist da und der Streifen ist weg: dann Windows gegenpruefen und Issue nach deiner Sichtfreigabe schliessen.",
+        "b) Es erscheint eine graue Hand, die dir zu blass oder zu dunkel ist (Zustand 0 ist grau, Zustand 1 dunkelrot): dann sagen, welcher Zustand der richtige ist, und wir tauschen nur die Textur.",
+        "c) Der Streifen oder ein anderes Cursor-Artefakt ist vor dem ersten Klick weiterhin zu sehen: dann einen Screenshot mit sichtbarem Cursor schicken."
       ]
     }
   ]
