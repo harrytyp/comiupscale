@@ -199,7 +199,10 @@ LucasArts / Disney (`LICENSING.md`).
 
 The following scripts remain developer wrappers (not the user path):
 
-One command downloads, verifies and unpacks everything that is missing:
+One command downloads, verifies and unpacks everything that is missing: the HD texture and
+costume packages from `scripts/assets_manifest.txt`, change packages, and the optional 4K
+cutscenes from archive.org into `hd/videos/` as `<SAN>.mp4` (archive.org's `.ia.mp4` derivatives
+are skipped). The engine, game data and music are not in that manifest and stay separate:
 
 ```bash
 bash scripts/install.sh --holen --ziel ~/COMI-HD
@@ -247,12 +250,12 @@ your-game-folder/
 
 `scripts/install.sh` checks an existing install and fetches only what is missing. It looks at the
 engine (`scummvm`), `hd/backgrounds`, `hd/objects`, `hd/objects_layers`, `hd/fonts`, `hd/costumes`,
-`hd/audio` and `game/COMI.LA0..LA2`, prints `ok`/`fehlt` per item plus a final `fehlt: <n>`, and
-exits 1 when something is missing:
+`hd/audio`, `hd/videos` and `game/COMI.LA0..LA2`, prints `ok`/`fehlt` per item plus a final
+`fehlt: <n>`, and exits 1 when something is missing:
 
 ```bash
 bash scripts/install.sh --pruefen --ziel ~/COMI-HD
-bash scripts/install.sh --holen   --ziel ~/COMI-HD           # download only missing packages
+bash scripts/install.sh --holen   --ziel ~/COMI-HD           # download only missing packages/videos
 bash scripts/install.sh --holen   --trocken --ziel ~/COMI-HD # show the plan, download nothing
 ```
 
@@ -272,12 +275,20 @@ plus a line showing the installed and the available texture version
 `--holen` reads `scripts/assets_manifest.txt`, checks the size of every archive and unpacks it.
 A package is only fetched when one of its parts is missing; costumes come from three archives and
 all three are fetched together. `hd/audio` is the optional CD soundtrack, see
-[docs/CD_QUALITY_MUSIC.md](docs/CD_QUALITY_MUSIC.md).
+[docs/CD_QUALITY_MUSIC.md](docs/CD_QUALITY_MUSIC.md). When `hd/videos` lacks `<SAN>.mp4` files,
+`--holen` also fetches the original 4K cutscenes from archive.org's `COMI_4k` metadata list into
+`hd/videos/<SAN>.mp4`, verifies the size and MD5 reported there, skips `.ia.mp4`/derivative
+entries and leaves existing valid files untouched.
 
 ### 3. 4K Cutscenes (Optional)
 For 4K upscaled cutscenes by **ubertrout** (~6 GB):
 📥 https://archive.org/details/COMI_4k
-Extract into `hd/videos/`. Without these, cutscenes play in original SD.
+Extract into `hd/videos/` as `<SAN>.mp4` (the game looks up `<hd_path>/videos/<SAN>.mp4` and skips
+archive.org's `.ia.mp4` side files). `setup.sh`, `scripts/install.sh --holen` and the express
+wizard download these videos automatically; `scripts/install.sh --trocken` shows the plan without
+downloading. Playback needs **`ffmpeg`** available on `PATH`, or set `[comi] ffmpeg_path` in
+`scummvm.ini` to the binary (`scummvm/fork/engines/scumm/hd_video_player.cpp:140-142`). Without
+ffmpeg or videos, cutscenes fall back to original SD.
 
 ### 4. Run
 **Windows:** Double-click `start_comi_hd.bat`
