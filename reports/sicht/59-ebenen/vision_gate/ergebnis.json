@@ -1,0 +1,67 @@
+{
+ "status": "bestanden",
+ "issue": "59",
+ "raum": "30",
+ "frage": "Ist im rechten HD-Bild ausserhalb des Alligators ein doppelter oder versetzter Teil von Alligator oder Zunge sichtbar?",
+ "fenster": [
+  464,
+  176,
+  240,
+  448
+ ],
+ "zeit": "20261218-183630",
+ "ordner": "/opt/data/worktrees/comi-w4/reports/vision_gate/59-20261218-183630",
+ "montage": "/opt/data/worktrees/comi-w4/reports/vision_gate/59-20261218-183630/montage.png",
+ "primary": "xiaomi/mimo-v2.6-flash",
+ "primary_antwort": "```json\n{\"antwort\":\"Ja, im HD-Bild ist unterhalb des eigentlichen Kopfes ein zweiter, versetzter Kopf mit Augen und Zähnen sichtbar, der wie ein doppelter oder versetzter Teil des Alligators wirkt.\",\"ja_nein\":\"ja\",\"regionen\":[[200,180,280,180]],\"konfidenz\":0.95}\n```",
+ "primary_stichproben": [
+  "```json\n{\"antwort\":\"Ja, im HD-Bild ist unterhalb des eigentlichen Kopfes ein zweiter, versetzter Kopf mit Augen und Zähnen sichtbar, der wie ein doppelter oder versetzter Teil des Alligators wirkt.\",\"ja_nein\":\"ja\",\"regionen\":[[200,180,280,180]],\"konfidenz\":0.95}\n```",
+  "```json\n{\"antwort\":\"Ja, im HD-Bild ist unterhalb des eigentlichen Kopfes ein zweiter, versetzter Kopf mit Augen und Zähnen sichtbar, der nicht im 8-Bit-Original vorhanden ist.\",\"ja_nein\":\"ja\",\"regionen\":[[190,180,270,170]],\"konfidenz\":0.95}\n```",
+  "```json\n{\"antwort\":\"Ja, im HD-Bild ist unterhalb des eigentlichen Kopfes ein zweiter, versetzter Kopf mit Augen und Zähnen sichtbar, der wie ein doppelter oder fehlplatzierter Teil des Alligators wirkt.\",\"ja_nein\":\"ja\",\"regionen\":[[250,180,230,150]],\"konfidenz\":0.95}\n```"
+ ],
+ "cross": "xiaomi/mimo-v2.6-pro",
+ "cross_antwort": "JA Im HD-Bild ist im mittleren Bereich zwischen der Figur und dem Alligator ein versetzter Kopfteil des Alligators mit Zunge sichtbar.",
+ "cross_stichproben": [
+  "JA Im HD-Bild ist im mittleren Bereich zwischen der Figur und dem Alligator ein versetzter Kopfteil des Alligators mit Zunge sichtbar.",
+  "JA, im HD-Bild ist im mittleren Bereich zwischen der Figur und dem Alligator ein versetzter Kopfteil des Alligators mit Zunge sichtbar.",
+  "JA Im HD-Bild ist im mittleren Bereich zwischen der Figur und dem Alligator ein versetzter Kopf des Alligators mit Zunge sichtbar."
+ ],
+ "stichproben": 3,
+ "tokens": 6787,
+ "raumkatalog": "Innenraum mit Krokodil und Vorhang, ohne Wasser.",
+ "katalog_abgleich": {
+  "best_raum": "30",
+  "best_abstand": 3.2,
+  "raum_abstand": 3.2,
+  "zweiter": {
+   "raum": "9",
+   "abstand": 31.8
+  }
+ },
+ "magenta_anteil": 0.0,
+ "antwort": "Ja, im HD-Bild ist unterhalb des eigentlichen Kopfes ein zweiter, versetzter Kopf mit Augen und Zähnen sichtbar, der wie ein doppelter oder versetzter Teil des Alligators wirkt.",
+ "ja_nein": "ja",
+ "ja_nein_gegenprobe": "ja",
+ "regionen": [
+  [
+   200,
+   180,
+   280,
+   180
+  ],
+  [
+   190,
+   180,
+   270,
+   170
+  ],
+  [
+   250,
+   180,
+   230,
+   150
+  ]
+ ],
+ "status_text": "beide Modelle einig: ja",
+ "anzahl": null
+}
