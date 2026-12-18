@@ -4,6 +4,8 @@
 **Scope:** Full repository audit — docs, scripts, patches, config, and project structure.  
 **Repo:** `harrytyp/comiupscale` — Curse of Monkey Island HD Upscale (ScummVM fork)
 
+**Stand 18.12.2026:** zwei Befunde dieser Audit-Fassung sind erledigt (config/paths.yaml und setup_wizard/steps/__init__.py gibt es nicht mehr); uebrige Empfehlungen Einzelpruefung. Pruefbefehl: `ls config/paths.yaml setup_wizard/steps/__init__.py` (beide fehlen).
+
 ---
 
 ## 1. Overview — Repo Size and Composition
@@ -140,14 +142,14 @@ comiupscale/
 
 | File | Status | Notes |
 |------|--------|-------|
-| `config/paths.yaml` | **Orphaned/unused** | Contains path definitions but no script references it. `scripts/paths.py` is the active path resolver. |
+| config/paths.yaml — heute nicht mehr vorhanden (Stand 18.12.2026) | **Orphaned/unused** | Contains path definitions but no script references it. `scripts/paths.py` is the active path resolver. |
 | `config/hd_manifest.json` | **Active** | HD asset catalog, consumed by the fork at runtime. |
 | `config/object_map.json` | **Active** | DOBJ object→filename mapping. |
 | `config/upscale/batch_upscale.sh` | **Active** | Batch upscale script. |
 | `config/upscale/upscale_objects.sh` | **Active** | Object upscaling. |
 | `config/upscale/upscale_remaining.sh` | **Active** | Remaining assets. |
 | `setup_wizard/config.yaml` | **Active** | Setup wizard configuration. |
-| `setup_wizard/steps/__init__.py` | **Empty/unused** | Only contains a docstring `"""Pipeline steps package."""`. No step modules registered. |
+| setup_wizard/steps/__init__.py — heute nicht mehr vorhanden (Stand 18.12.2026) | **Empty/unused** | Only contains a docstring `"""Pipeline steps package."""`. No step modules registered. |
 
 ---
 
@@ -165,8 +167,8 @@ comiupscale/
 - `__pycache__/` directories checked in (should be gitignored).
 
 ### 3.3 Orphaned Configuration
-- `config/paths.yaml` defines path structure but nothing reads it — `scripts/paths.py` is the active resolver. The YAML file is dead code.
-- `setup_wizard/steps/__init__.py` is an empty package stub with no actual step modules. The setup wizard (`pipeline.py`, `config.py`, `ui.py`) exists but the steps subpackage is never populated.
+- config/paths.yaml defines path structure but nothing reads it — `scripts/paths.py` is the active resolver. The YAML file is dead code. heute nicht mehr vorhanden (Stand 18.12.2026).
+- setup_wizard/steps/__init__.py is an empty package stub with no actual step modules. The setup wizard (`pipeline.py`, `config.py`, `ui.py`) exists but the steps subpackage is never populated. heute nicht mehr vorhanden (Stand 18.12.2026).
 
 ### 3.4 Patch Redundancy
 - 5 patch files in `scummvm/patches/` when only 3 numbered patches (0002–0004) reflect the current state.
@@ -185,11 +187,11 @@ comiupscale/
 |------|----------|------------|--------|-------------------|
 | **Stale docs mislead contributors** | Medium | High | New contributors follow outdated Windows instructions | Archive 5 stale docs, rewrite AGENTS.md for Linux |
 | **Script version confusion** | Low | Medium | Wrong `add_object_alpha` version used, producing incorrect output | Consolidate to v6, remove v1–v2 |
-| **Orphaned config causes pipeline breakage** | Medium | Low | If someone edits `config/paths.yaml` expecting it to work | Either wire it into `paths.py` or delete it |
+| **Orphaned config causes pipeline breakage** | Medium | Low | If someone edits config/paths.yaml expecting it to work (heute nicht mehr vorhanden, Stand 18.12.2026) | Either wire it into `paths.py` or delete it — erledigt: config/paths.yaml ist heute nicht mehr vorhanden (Stand 18.12.2026) |
 | **Build artifacts inflate repo** | Low | High | Bloated clone, merge conflicts on `.o` files | Add `*.o *.d *.pyc` to `.gitignore`, clean up |
 | **Stale patches applied by mistake** | Medium | Low | `scumm-hd-fork-v2.patch` applied over clean fork | Remove the stale patch and reject file |
 | **Patch/config duplicate confusion** | Low | Medium | Merge conflicts when both `patches/` and `fork/` versions diverge | Remove duplicates from `patches/` |
-| **Empty/unused package signals incomplete feature** | Low | Medium | `setup_wizard/steps/` has no steps — user expects functionality that doesn't exist | Either implement steps or remove the subpackage |
+| **Empty/unused package signals incomplete feature** | Low | Medium | setup_wizard/steps/ has no steps — user expects functionality that doesn't exist (heute nicht mehr vorhanden, Stand 18.12.2026) | Either implement steps or remove the subpackage — erledigt: setup_wizard/steps/__init__.py ist heute nicht mehr vorhanden (Stand 18.12.2026) |
 | **Fork source drifts from patch set** | High | Medium | Future rebuilds can't reproduce current state if patches diverge from fork | Regenerate patches from fork after each significant change |
 
 ### 4.1 Overall Assessment
@@ -202,10 +204,10 @@ comiupscale/
 1. Archive 5 stale docs (`AGENTS.md`, `INDEX.md`, `PATH_A_ANALYSIS.md`, `RESEARCH.md`, `HD_COSTUME_PLAN.md`).
 2. Merge `HD_QUALITY_ANALYSIS.md` + `PLAN_QUALITY_FIX.md` into a single document.
 3. Clean up `add_object_alpha.py` versions — keep only v6.
-4. Remove `config/paths.yaml` or wire it into `scripts/paths.py`.
+4. Remove config/paths.yaml or wire it into `scripts/paths.py`. — erledigt: config/paths.yaml ist heute nicht mehr vorhanden (Stand 18.12.2026).
 5. Remove stale patch `scumm-hd-fork-v2.patch` and its `.rej` file.
 6. Remove duplicate `.cpp/.h` files from `scummvm/patches/`.
 7. Add `*.o`, `*.d`, `*.pyc`, `__pycache__/` to `.gitignore` and clean up.
-8. Either populate or remove `setup_wizard/steps/__init__.py`.
+8. Either populate or remove setup_wizard/steps/__init__.py. — erledigt: setup_wizard/steps/__init__.py ist heute nicht mehr vorhanden (Stand 18.12.2026).
 9. Replace `PLAN.md` with a current `ROADMAP.md`.
 10. Update `STRUCTURE.md` to reflect the current layout.
