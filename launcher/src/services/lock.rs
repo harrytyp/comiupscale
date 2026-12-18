@@ -142,4 +142,64 @@ mod tests {
         drop(lock);
         let _ = std::fs::remove_dir_all(&dir);
     }
+
+    #[test]
+    fn empty_lock_file_is_taken_over_and_rewritten() {
+        let dir = temp_dir("empty");
+        let path = dir.join("launcher.lock");
+        std::fs::write(&path, "").unwrap();
+        let lock = Lock::acquire(&path).expect("empty lock taken over");
+        let body = std::fs::read_to_string(&path).unwrap();
+        let mut parts = body.split_whitespace();
+        assert_eq!(parts.next().unwrap().parse::<u32>().unwrap(), std::process::id());
+        assert!(parts.next().unwrap().parse::<u64>().is_ok());
+        assert!(parts.next().is_none());
+        drop(lock);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn missing_parent_directories_are_created() {
+        let dir = temp_dir("missing-parent");
+        let path = dir.join("nested").join("deeper").join("launcher.lock");
+        let lock = Lock::acquire(&path).expect("lock with missing parents");
+        assert!(path.parent().unwrap().is_dir());
+        assert!(path.exists());
+        drop(lock);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn fresh_lock_with_live_owner_is_rejected() {
+        let dir = temp_dir("fresh-live");
+        let path = dir.join("launcher.lock");
+        std::fs::write(&path, format!("{} {}\n", std::process::id(), now_secs())).unwrap();
+        let err = Lock::acquire(&path).unwrap_err();
+        assert!(err.contains("held by another instance"), "{err}");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn old_lock_with_live_owner_is_taken_over() {
+        let dir = temp_dir("old-live");
+        let path = dir.join("launcher.lock");
+        let old_ts = now_secs().saturating_sub(7200);
+        std::fs::write(&path, format!("{} {old_ts}\n", std::process::id())).unwrap();
+        let lock = Lock::acquire(&path).expect("old lock with live owner taken over");
+        assert!(path.exists());
+        let body = std::fs::read_to_string(&path).unwrap();
+        assert!(body.starts_with(&format!("{} ", std::process::id())), "{body}");
+        drop(lock);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn path_returns_the_acquired_path() {
+        let dir = temp_dir("path");
+        let path = dir.join("launcher.lock");
+        let lock = Lock::acquire(&path).expect("lock acquired");
+        assert_eq!(lock.path(), path.as_path());
+        drop(lock);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 }

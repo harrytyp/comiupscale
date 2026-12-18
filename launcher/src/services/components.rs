@@ -817,9 +817,12 @@ mod tests {
     }
 
     fn sha(data: &[u8]) -> String {
+        static COUNTER: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+        let seq = COUNTER.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
         let path = std::env::temp_dir().join(format!(
-            "comi-hd-comp-sha-{}-{}",
+            "comi-hd-comp-sha-{}-{}-{}",
             std::process::id(),
+            seq,
             data.len()
         ));
         std::fs::write(&path, data).unwrap();
