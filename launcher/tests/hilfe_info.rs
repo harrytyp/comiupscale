@@ -6,8 +6,7 @@ mod platform {
     pub use comi_hd_launcher::platform::*;
 }
 
-#[path = "../src/theme.rs"]
-mod theme;
+use comi_hd_launcher::theme;
 
 #[path = "../src/screens.rs"]
 mod screens;
