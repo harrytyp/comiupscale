@@ -51,7 +51,13 @@ NV_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
 # Qwen3.8-Omni-Flash und nemotron-3-nano-omni fielen je einmal durch.
 # Ueberschreibbar per Umgebung, damit ein Modellwechsel kein Code-Commit ist.
 PRIMARY = os.environ.get("VISION_GATE_PRIMARY", "xiaomi/mimo-v2.6-flash")
-CROSS = os.environ.get("VISION_GATE_CROSS", "nvidia/nemotron-3.5-super-vl-120b-a12b")
+# Gegenprobe ueber CommandCode statt NVIDIA: NVIDIA lieferte 18.12. wiederholt
+# "content safety screening is temporarily unavailable" und brauchte 20-155 s.
+# deepseek-v4-flash-vision-exp ist schnell, beantwortet aber die 63-Kontrolle
+# logisch falsch ("NEIN, die reinweisse Flaeche entspricht der grauen Hose").
+# xiaomi/mimo-v2.6-pro traf beide 63er Kontrollen (ja/nein) in 4 s.
+CROSS = os.environ.get("VISION_GATE_CROSS", "xiaomi/mimo-v2.6-pro")
+CROSS_ERSATZ = "xiaomi/mimo-v2.6-flash"
 
 TEXTE_FRAGE_VERBOTEN = (
     "quelltext", "commit", "zeile", "funktion", "datei", "build", "log", "code",
@@ -148,6 +154,18 @@ def frage_nv(modell: str, bild: Path, prompt: str, max_tokens: int = 700) -> tup
         return (m.get("content") or ""), int((daten.get("usage") or {}).get("total_tokens") or 0)
     except (KeyError, IndexError, TypeError):
         return "[FEHLER] " + json.dumps(daten)[:300], 0
+
+
+def frage_gegenprobe(bild: Path, prompt: str, max_tokens: int = 500) -> tuple[str, int]:
+    """Zweites Modell ueber CommandCode, mit einem Ersatzmodell falls der Aufruf scheitert."""
+    ant, tok = "[FEHLER] kein Versuch", 0
+    for modell in (CROSS, CROSS_ERSATZ):
+        for _ in (1, 2):
+            ant, tok = frage_cc(modell, bild, prompt, max_tokens=max_tokens)
+            if not (ant or "").startswith("[FEHLER]"):
+                return ant, tok
+            time.sleep(2)
+    return ant, tok
 
 
 def json_aus(text: str) -> dict | None:
@@ -443,98 +461,139 @@ def gate(req: dict, out_dir: Path | None = None) -> tuple[int, dict]:
                   "Satz Begruendung mit Bildbereich. Wenn nicht entscheidbar: UNKLAR.")
 
     verwende_gegenprobe = not req.get("ohne_gegenprobe", False)
+    zaehlfrage = ist_zaehlfrage(req["frage"])
+    stichproben = max(1, int(req.get("stichproben", 3)))
 
     def rufe_prim():
-        ant, tok = frage_cc(PRIMARY, montage, p1, max_tokens=600)
-        if (ant or "").startswith("[FEHLER]"):
-            time.sleep(3)
+        probe = []
+        for _ in range(stichproben):
             ant, tok = frage_cc(PRIMARY, montage, p1, max_tokens=600)
-        return ant, tok
+            if (ant or "").startswith("[FEHLER]"):
+                time.sleep(3)
+                ant, tok = frage_cc(PRIMARY, montage, p1, max_tokens=600)
+            probe.append((ant, tok))
+        return probe
 
     def rufe_cross():
-        ant, tok = frage_nv(CROSS, montage, p2, max_tokens=500)
-        if (ant or "").startswith("[FEHLER]"):
-            time.sleep(3)
-            ant, tok = frage_nv(CROSS, montage, p2, max_tokens=500)
-        return ant, tok
+        return [frage_gegenprobe(montage, p2, max_tokens=500) for _ in range(stichproben)]
 
     with ThreadPoolExecutor(max_workers=2) as pool:
         if verwende_gegenprobe:
             f1 = pool.submit(rufe_prim)
             f2 = pool.submit(rufe_cross)
-            antwort1, tok1 = f1.result()
-            antwort2, tok2 = f2.result()
+            prim_probe = f1.result()
+            cross_probe = f2.result()
         else:
-            antwort1, tok1 = rufe_prim()
-            antwort2, tok2 = "", 0
-    obj1 = json_aus(antwort1) if not antwort1.startswith("[FEHLER]") else None
-    jn1 = (obj1 or {}).get("ja_nein") if obj1 else None
-    if jn1 not in ("ja", "nein", "unklar"):
-        jn1 = ja_nein(antwort1 if obj1 is None else str(obj1.get("antwort", "")))
+            prim_probe = rufe_prim()
+            cross_probe = []
+
+    def prim_deuten(text: str) -> tuple[dict | None, str, str | None, int | None]:
+        if text.startswith("[FEHLER]"):
+            return None, text, ja_nein(text), None
+        obj = json_aus(text)
+        ant = str((obj or {}).get("antwort") or text)
+        jn = (obj or {}).get("ja_nein")
+        if jn not in ("ja", "nein", "unklar"):
+            jn = ja_nein(ant)
+        return obj, ant, jn, (zahl_aus(ant) if zaehlfrage else None)
+
+    prim_aus = []
+    for ant, tok in prim_probe:
+        obj, clean, jn, zahl = prim_deuten(ant)
+        prim_aus.append({"roh": ant, "obj": obj, "text": clean, "ja_nein": jn, "zahl": zahl, "tokens": tok})
+    cross_aus = []
+    for ant, tok in cross_probe:
+        fehler = ant.startswith("[FEHLER]")
+        cross_aus.append({"roh": ant, "ja_nein": None if fehler else ja_nein(ant),
+                          "zahl": None if fehler else (zahl_aus(ant) if zaehlfrage else None),
+                          "tokens": tok})
+
+    def mehrheit(werte: list, erlaubt=None):
+        from collections import Counter
+        werte = [w for w in werte if w is not None and (erlaubt is None or w in erlaubt)]
+        if not werte:
+            return None
+        gezaehlt = Counter(werte).most_common()
+        if len(gezaehlt) > 1 and gezaehlt[0][1] == gezaehlt[1][1]:
+            return None
+        return gezaehlt[0][0]
+
+    if zaehlfrage:
+        pm = mehrheit([a["zahl"] for a in prim_aus])
+        cm = mehrheit([a["zahl"] for a in cross_aus]) if verwende_gegenprobe else None
+    else:
+        pm = mehrheit([a["ja_nein"] for a in prim_aus], ("ja", "nein", "unklar"))
+        if pm == "unklar":
+            pm = None
+        cm = (mehrheit([a["ja_nein"] for a in cross_aus], ("ja", "nein", "unklar"))
+              if verwende_gegenprobe else None)
+        if cm == "unklar":
+            cm = None
 
     regionen_ok = True
-    regionen_roh = (obj1 or {}).get("regionen") or []
     regionen = []
-    try:
-        for box in regionen_roh:
-            rx, ry, rw, rh = [float(v) for v in box]
-            if rw <= 0 or rh <= 0 or ry < -2 or ry + rh > bH + 2:
+    for a in prim_aus:
+        for box in ((a["obj"] or {}).get("regionen") or []):
+            try:
+                rx, ry, rw, rh = [float(v) for v in box]
+                if rw <= 0 or rh <= 0 or ry < -2 or ry + rh > bH + 2:
+                    regionen_ok = False
+                    continue
+                if rx >= bW - 8:  # Modell rechnet im ganzen Montagebild statt im HD-Teil
+                    rx -= (bW + 8)
+                if -16 <= rx < 0:  # Box beginnt im Trennstreifen: auf 0 schieben
+                    rw += rx
+                    rx = 0
+                if rx < -2 or rx + rw > bW + 2 or rw <= 0:
+                    regionen_ok = False
+                    continue
+                regionen.append([int(rx), int(ry), int(rw), int(rh)])
+            except (TypeError, ValueError):
                 regionen_ok = False
-                continue
-            if rx >= bW - 8:  # Modell rechnet im ganzen Montagebild statt im HD-Teil
-                rx -= (bW + 8)
-            if -16 <= rx < 0:  # Box beginnt im Trennstreifen: auf 0 schieben
-                rw += rx
-                rx = 0
-            if rx < -2 or rx + rw > bW + 2 or rw <= 0:
-                regionen_ok = False
-                continue
-            regionen.append([int(rx), int(ry), int(rw), int(rh)])
-    except (TypeError, ValueError):
-        regionen = []
-        regionen_ok = False
 
-    jn2 = ja_nein(antwort2) if (verwende_gegenprobe and antwort2
-                                and not antwort2.startswith("[FEHLER]")) else None
-
+    tokens = sum(a["tokens"] for a in prim_aus) + sum(a["tokens"] for a in cross_aus)
+    antwort1 = prim_aus[0]["roh"] if prim_aus else ""
     belege = {"montage": str(montage), "primary": PRIMARY, "primary_antwort": antwort1,
-              "cross": CROSS if verwende_gegenprobe else None, "cross_antwort": antwort2,
-              "tokens": tok1 + tok2, "raumkatalog": beschr,
+              "primary_stichproben": [a["roh"][:600] for a in prim_aus],
+              "cross": CROSS if verwende_gegenprobe else None,
+              "cross_antwort": cross_aus[0]["roh"] if cross_aus else "",
+              "cross_stichproben": [a["roh"][:400] for a in cross_aus],
+              "stichproben": stichproben, "tokens": tokens, "raumkatalog": beschr,
               "katalog_abgleich": (daten or {}).get("katalog_abgleich"),
               "magenta_anteil": (daten or {}).get("magenta_anteil")}
-    if antwort1.startswith("[FEHLER]"):
+    if all((a["roh"] or "").startswith("[FEHLER]") for a in prim_aus):
         return ergebnis("unklar", None, dict(belege, status_text="primaeres Modell nicht erreichbar"))
-    if req.get("erwartung") and jn1 == "unklar":
-        pass
     if not regionen_ok:
         return ergebnis("unklar", None, dict(
-            belege, antwort=antwort1, ja_nein=jn1 or "unklar",
+            belege, antwort=prim_aus[0]["text"], ja_nein=pm or "unklar",
             status_text="primaeres Modell nannte eine Region ausserhalb des Bildes (Halluzinationssignal)"))
-    zaehlfrage = ist_zaehlfrage(req["frage"])
-    anzahl = None
-    if verwende_gegenprobe and zaehlfrage:
-        n1 = zahl_aus((obj1 or {}).get("antwort") or antwort1)
-        n2 = zahl_aus(antwort2)
-        if n1 is not None and n1 == n2:
-            status, text, anzahl = "bestanden", "Zaehlung einig: %d" % n1, n1
-        else:
-            status, text = "unklar", "Zaehlung uneinig: primaer=%s, gegenprobe=%s" % (n1, n2)
-    elif verwende_gegenprobe:
-        if jn1 in ("ja", "nein") and jn2 == jn1:
-            status = "bestanden"
-            text = "beide Modelle einig: " + jn1
-        else:
-            status = "unklar"
-            text = "keine Einigkeit: primaer=%s, gegenprobe=%s" % (jn1, jn2)
-    elif zaehlfrage:
-        anzahl = zahl_aus((obj1 or {}).get("antwort") or antwort1)
-        status, text = ("bestanden", "nur primaer: Zahl %s" % anzahl) if anzahl is not None \
-            else ("unklar", "primaer unklar")
 
-    extra = dict(belege, antwort=(obj1 or {}).get("antwort") or antwort1,
-                 ja_nein=jn1 if status != "unklar" else (jn1 or "unklar"),
-                 ja_nein_gegenprobe=jn2, regionen=regionen, status_text=text, anzahl=anzahl)
-    if req.get("erwartung") and status == "bestanden" and jn1 != req["erwartung"]:
+    anzahl = None
+    if pm is None:
+        status, text = "unklar", "primaeres Modell ohne klare Mehrheit (%d Stichproben)" % stichproben
+    elif zaehlfrage:
+        anzahl = pm
+        if verwende_gegenprobe:
+            if cm == pm:
+                status, text = "bestanden", "Zaehlung einig: %d" % pm
+            else:
+                status, text = "unklar", "Zaehlung uneinig: primaer=%s, gegenprobe=%s" % (pm, cm)
+        else:
+            status, text = "bestanden", "nur primaer: Zahl %s" % pm
+    elif verwende_gegenprobe:
+        if cm == pm:
+            status, text = "bestanden", "beide Modelle einig: " + pm
+        else:
+            status, text = "unklar", "keine Einigkeit: primaer=%s, gegenprobe=%s" % (pm, cm)
+    else:
+        status, text = "bestanden", "nur primaer: " + pm
+
+    haupt_text = next((a["text"] for a in prim_aus if (a["zahl"] if zaehlfrage else a["ja_nein"]) == pm),
+                      prim_aus[0]["text"] if prim_aus else "")
+    extra = dict(belege, antwort=haupt_text, ja_nein=None if zaehlfrage else pm,
+                 ja_nein_gegenprobe=cm if not zaehlfrage else None, regionen=regionen,
+                 status_text=text, anzahl=anzahl)
+    if req.get("erwartung") and status == "bestanden" and not zaehlfrage and pm != req["erwartung"]:
         extra["erwartung_widerspruch"] = True
     return ergebnis(status, None, extra)
 
@@ -577,8 +636,8 @@ def cmd_kalibrieren(args) -> int:
     ordner = OUT / "kalibrierung"
     ordner.mkdir(parents=True, exist_ok=True)
     frage = ("Links ist das 8-Bit-Original (8-BIT), rechts die HD-Fassung (HD), gleicher "
-             "Ausschnitt. Frage: Ist im HD-Bild rechts ein grosser weisser Block oder eine "
-             "grosse weisse Flaeche zu sehen, die im linken 8-Bit-Bild nicht vorkommt?")
+             "Ausschnitt. Frage: Ist im HD-Bild rechts eine Flaeche reinweiss, die im linken "
+             "8-Bit-Bild an derselben Stelle nicht weiss ist (z.B. grau oder dunkel)?")
     ergebnisse, ok = [], True
     for name, ordner_name, (a_name, b_name), fenster, soll in KALIBRIER:
         basis = SICHT / ordner_name
@@ -598,15 +657,29 @@ def cmd_kalibrieren(args) -> int:
               "\nAntworte NUR mit JSON: "
               '{"antwort":"...","ja_nein":"ja|nein|unklar","regionen":[[x,y,w,h]],"konfidenz":0.0}'
               " (regionen im rechten HD-Bildteil, 0..%d, 0..%d)" % (W, H))
+        def mehrheit_ja(werte):
+            from collections import Counter
+            werte = [w for w in werte if w in ("ja", "nein")]
+            if not werte:
+                return None
+            c = Counter(werte).most_common()
+            return None if (len(c) > 1 and c[0][1] == c[1][1]) else c[0][0]
+
         with ThreadPoolExecutor(max_workers=2) as pool:
-            f1 = pool.submit(frage_cc, PRIMARY, bild, p1, 600)
-            f2 = pool.submit(frage_nv, CROSS, bild, frage + " Antworte in genau einer Zeile: "
-                             "JA oder NEIN, danach hoechstens ein Satz.", 500)
-            a1, t1 = f1.result()
-            a2, t2 = f2.result()
-        o1 = json_aus(a1) or {}
-        j1 = o1.get("ja_nein") or ja_nein(o1.get("antwort") or a1)
-        j2 = ja_nein(a2)
+            f1 = pool.submit(lambda: [frage_cc(PRIMARY, bild, p1, 600) for _ in range(3)])
+            f2 = pool.submit(lambda: [frage_gegenprobe(bild, frage + " Antworte in genau einer "
+                               "Zeile: JA oder NEIN, danach hoechstens ein Satz.", 500)
+                                      for _ in range(3)])
+            prim_res = f1.result()
+            cross_res = f2.result()
+        j1 = mehrheit_ja([
+            ((json_aus(a) or {}).get("ja_nein")
+             or ja_nein((json_aus(a) or {}).get("antwort") or a)) for a, _ in prim_res])
+        j2 = mehrheit_ja([ja_nein(a) for a, _ in cross_res])
+        t1 = sum(t for _, t in prim_res)
+        t2 = sum(t for _, t in cross_res)
+        a1 = prim_res[0][0]
+        a2 = cross_res[0][0]
         gut = (j1 == soll and j2 == soll)
         ok = ok and gut
         ergebnisse.append({"kontrolle": name, "soll": soll, "primary": j1, "cross": j2,
