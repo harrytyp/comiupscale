@@ -78,21 +78,21 @@ Phasenberichte mit Messwerten liegen unter `reports/launcher/`
 (`launcher/src/app.rs:11-117`). `Page::available_on` und `Page::all_for` filtern
 die Seiten je Plattform (`launcher/src/app.rs:39-53`). `screens::screen` wählt
 den Builder je Seite; `screen_for` blendet nicht verfügbare Seiten als
-Hinweisscreen aus (`launcher/src/screens.rs:269-332`). Die sechs Zustände
+Hinweisscreen aus (`launcher/src/screens.rs:295-323`). Die sechs Zustände
 `empty`, `running`, `error`, `success`, `disabled` und `aborted` sind als `Stage`
 modelliert (`launcher/src/app.rs:121-176`).
 
 | Page | ID / Titel | Inhalt und Beleg |
 | --- | --- | --- |
 | `Home` | `home` / "Übersicht" | Startseite mit Hero, Spielen-Knopf (`play-button`) und Statuskarte (`launcher/src/screens.rs:964-1055`). |
-| `Setup` | `setup` / "Einrichtung" | Optionale BYOD-Karte (`byod-card`) auf der allgemeinen Demo-Ansicht; die Express-Installation ist noch nicht an den Screen verdrahtet (`launcher/src/screens.rs:35-57`, `launcher/src/screens.rs:771-778`, `launcher/src/screens.rs:828-857`). |
+| `Setup` | `setup` / "Einrichtung" | Optionale BYOD-Karte (`byod-card`) und Express-Installation (`setup-express-button`, `setup-express-status`) sind an den Screen verdrahtet (`launcher/src/screens.rs:808-967`, `launcher/src/screens.rs:1013-1095`, `launcher/src/app.rs:2224-2234`; Test `express_action_installs_fixture_and_writes_report_and_state` in `launcher/tests/express_setup.rs:308`). |
 | `Packs` | `packs` / "HD-Pakete" | Basis-Paket, Patches, Bausteine und SHA256SUMS-Prüfung; Reparaturknopf an `repair_all` verdrahtet, der primäre `action-button` bleibt Demo (`launcher/src/screens.rs:59-81`, `launcher/src/screens.rs:1231-1235`, `launcher/src/app.rs:1199-1237`). |
 | `Upscaler` | `upscaler` / "Upscaler" | Full-Lauf mit 13 Schritten, Options-/Vorflugkarte, Fortschritt, Log und Starten/Abbrechen/Wiederaufnehmen (`launcher/src/screens.rs:1878-2265`); Vorflug prüft OS/Architektur, GPU/Vulkan, RAM, Plattenplatz und Komponenten und setzt bei Fehlern `express_offered` (`launcher/src/services/pipeline.rs:640-648`, `launcher/src/services/pipeline.rs:695-720`, `launcher/src/services/pipeline.rs:794-799`). |
 | `Extras` | `extras` / "Extras" | 4K-Videos von archive.org mit Liste, Auswahl, Status und Download; Musik-Import mit OST-Pfad, Abdeckung, Status und ffmpeg on demand; Hilfe/Info-Karte (`help-info`) in beiden Layouts (`launcher/src/screens.rs:2296-2771`, `launcher/src/screens.rs:2453-2561`, `launcher/src/screens.rs:2563-2616`). |
 | `Settings` | `settings` / "Einstellungen" | HD-Grafik, CD-Musik und HD-Pfad; dient auch als Spec-Fallback für `Home`; der primäre Ablauf bleibt Demo (`launcher/src/screens.rs:131-153`, `launcher/src/screens.rs:254-267`, `launcher/src/screens.rs:1117-1118`). |
 | `Update` | `update` / "Update" | Update-Prüfung, Dateihashes, Tausch mit Rollback und Liste früherer stabiler Versionen; Prüfung, Notizen-Link und Rollback sind verdrahtet (`launcher/src/screens.rs:155-177`, `launcher/src/screens.rs:2810-2815`, `launcher/src/screens.rs:2840-2853`, `launcher/src/app.rs:2083-2293`). |
 | `Logs` | `logs` / "Logs" | Logs sammeln, redigieren, ZIP-Report, Issue-URL und gedeckelte Vorschau der vier Logquellen (`launcher/src/screens.rs:227-252`, `launcher/src/screens.rs:1295-1408`, `launcher/src/screens.rs:667`). |
-| `Versions` | `versions` / "Versionen" | HD-Versionen mit Datum, Notizen, Bausteinen, Größe und Rezept; nutzt weiterhin `demo_catalog`, der Wechselknopf `version-switch-button` hat keinen Dienst-Handler (`launcher/src/screens.rs:179-201`, `launcher/src/screens.rs:1411-1414`, `launcher/src/screens.rs:1502-1506`). |
+| `Versions` | `versions` / "Versionen" | HD-Versionen mit Datum, Notizen, Bausteinen, Größe und Rezept aus dem echten `hd_versions.json`-Katalog (`launcher/src/app.rs:543-613`, `launcher/src/screens.rs:1661-1763`); der Wechselknopf `version-switch-button` ruft `hd_switch_action` auf, das nach Bestätigung `catalog::switch_version` ausführt (`launcher/src/screens.rs:2103-2124`, `launcher/src/app.rs:1016-1087`; Tests `hd_switch_action_without_target_or_confirmation_sets_error_and_never_loads` in `launcher/tests/versions_hd.rs:278` und `switch_report_and_error_are_visible_on_versions_screen` in `launcher/tests/versions_hd.rs:313`). |
 | `Engine` | `engine` / "Engine" | Engine-Builds mit Datum, Notizen, Plattform und Dateihashes; lädt den echten `engine_versions.json`-Katalog aus Cache, Installations- oder Arbeitsordner und nutzt `switch_engine` (`launcher/src/screens.rs:203-225`, `launcher/src/app.rs:213-230`, `launcher/src/app.rs:291-332`, `launcher/src/app.rs:486-512`, `launcher/src/screens.rs:1560-1665`). |
 
 - Allgemeine Seite-Screens nutzen `ScreenSpec` mit Texten je Zustand, vier
@@ -100,15 +100,18 @@ modelliert (`launcher/src/app.rs:121-176`).
   den Demo-Zustand per `primary_action` auf `running` bzw. bei `error`/`empty`
   auf `running` (`launcher/src/screens.rs:9-33`, `launcher/src/screens.rs:499-540`,
   `launcher/src/screens.rs:878-962`).
-- Die Views `logs`, `versions`, `update` und `engine` haben eigene Builder; an
-  echte Dienste verdrahtet sind die Logs-Seite (Report/Issue), der Engine-Tab
-  (`switch_engine`), Upscaler, Extras, die BYOD-Karte im Setup, der
-  Packs-Reparaturknopf, Update-Prüfung/Notizen-Link/Rollback und der
-  Spielen-Knopf auf `Home`; die primären `action-button`-Abläufe von `Setup`,
-  `Packs`, `Settings` und `Versions` bleiben Demo-Ansichten
-  (`launcher/src/screens.rs:269-332`, `launcher/src/app.rs:2083-2293`,
-  `launcher/src/app.rs:1199-1237`, `launcher/src/app.rs:1663-1717`,
-  `launcher/src/app.rs:869-874`).
+- Die Views `logs`, `versions`, `update`, `engine` und `build` haben eigene
+  Builder; an echte Dienste verdrahtet sind die Logs-Seite (Report/Issue), der
+  Engine-Tab (`switch_engine`), der Build-Screen (`build-preflight-button`,
+  `build-start-button`, `build-cancel-button`), die Versionsseite mit echtem
+  HD-Katalog und `version-switch-button`, Upscaler, Extras, Setup mit BYOD-Prüfung
+  und Express-Installation, der Packs-Reparaturknopf,
+  Update-Prüfung/Notizen-Link/Rollback und der Spielen-Knopf auf `Home`; die
+  primären `action-button`-Abläufe von `Setup`, `Packs` und `Settings`
+  bleiben Demo-Ansichten
+  (`launcher/src/screens.rs:295-323`, `launcher/src/app.rs:2693-2860`,
+  `launcher/src/app.rs:1459-1480`, `launcher/src/app.rs:1933-1939`,
+  `launcher/src/app.rs:2224-2234`, `launcher/src/app.rs:1091-1095`).
 - Der Upscaler-Screen zeigt Optionen und Vorflug (`upscaler-options-card`),
   Step-Fortschritt (`upscaler-steps-scroll`), Log (`upscaler-log-scroll`) sowie
   Start/Abbrechen/Wiederaufnehmen; Kaggle bleibt im Standardpfad versteckt
@@ -139,9 +142,21 @@ modelliert (`launcher/src/app.rs:121-176`).
   Hilfe/Info-Karte (`help-info`) mit den Abschnitten `help-modes`
   (Express/Full/BYOD), `help-paths` (Saves/Logs), `help-legal` (GPL v3,
   Spieldaten und HD-Assets nicht lizenziert) und `help-contact`
-  (`launcher/src/screens.rs:2563-2616`, Aufrufe
-  `launcher/src/screens.rs:2706` und `launcher/src/screens.rs:2766`). Die Texte
-  stehen statisch im Code; eine i18n-UI ist nicht vorhanden.
+  (`launcher/src/screens.rs:3187-3240`, Aufrufe
+  `launcher/src/screens.rs:3332` und `launcher/src/screens.rs:3394`). Die
+  i18n-UI ist vorhanden: Seitentitel und Navigation laufen über `i18n::t`
+  (`launcher/src/app.rs:110-112`, `launcher/src/app.rs:3613-3636`, Katalog
+  `launcher/src/i18n.rs:53-77`, `launcher/src/i18n.rs:247-252`), die Sprachwahl
+  im Screen `Settings` schreibt `language` per `language-de-button` /
+  `language-en-button` in den StateDoc (`launcher/src/screens.rs:1352-1368`,
+  `launcher/src/app.rs:2388-2404`; Tests
+  `settings_page_contains_language_buttons` in `launcher/tests/i18n.rs:288`,
+  `language_actions_update_state_and_state_doc` in
+  `launcher/tests/i18n.rs:309`, `page_titles_and_nav_keys_translate_for_en_and_de`
+  in `launcher/tests/i18n.rs:192`). Die Texte der Hilfe/Info-Karte selbst stehen
+  aber weiterhin statisch deutsch im Code: `help_info_card(compact)` nimmt keine
+  Sprache entgegen und übergibt feste deutsche Zeichenketten
+  (`launcher/src/screens.rs:3187-3240`, Abschnitte `:3196-3237`).
 - Den Engine-Katalog `engine_versions.json` erzeugt
   `scripts/generate_release_catalog.py` aus GitHub-Releases
   (`scripts/generate_release_catalog.py:2-15`,
@@ -155,7 +170,14 @@ modelliert (`launcher/src/app.rs:121-176`).
   Versionen ohne `files`-Manifest bleiben sichtbar, sind aber nicht auswählbar
   (`launcher/src/services/engine_versions.rs:38-40`,
   `launcher/src/services/engine_versions.rs:596-600`). Der HD-Versionsscreen
-  nutzt weiterhin `demo_catalog` (`launcher/src/screens.rs:1411-1414`).
+  liest dagegen den echten `hd_versions.json`-Katalog aus Cache, Installation
+  oder Arbeitsordner und die installierte Version aus StateDoc oder `hd.json`,
+  ohne Demo-Fallback (`launcher/src/app.rs:543-613`,
+  `launcher/src/screens.rs:1661-1763`; Tests
+  `production_catalog_has_nine_versions_three_selectable_six_incomplete` in
+  `launcher/tests/versions_hd.rs:102` und
+  `missing_catalog_shows_error_with_zero_rows` in
+  `launcher/tests/versions_hd.rs:161`).
 - Die Reiter `Logs`, `Versions` und `Engine` werden auf anderen Seiten ausgeblendet
   und nur auf der jeweils aktiven Seite gezeigt (`launcher/src/app.rs:2135-2145`).
 
@@ -377,14 +399,29 @@ modelliert (`launcher/src/app.rs:121-176`).
   SHA-256; `default_artifact_path` (`launcher/src/services/build.rs:528`) wählt
   `build/out/scummvm` bzw. `scummvm.exe` auf Windows, `check_build_artifact`
   (`launcher/src/services/build.rs:533`) prüft dieses Standardartefakt.
-- `adopt_at` (`launcher/src/services/build.rs:758`) und `adopt`
-  (`launcher/src/services/build.rs:790`) validieren Commit-SHA, Version und
+- `adopt_at` (`launcher/src/services/build.rs:1086`) und `adopt`
+  (`launcher/src/services/build.rs:1118`) validieren Commit-SHA, Version und
   SHA-256 und liefern `BuildResult` mit `official_build=false`,
   `engine_version`, `build_time`, `commit_sha`, `ref_name`, Format,
-  Artefakt-Hash und -Pfad zurück. Der Dienst schreibt nichts in die
-  Installation, keine State-Datei und keine `scummvm.ini`; Einbau in einen
-  Screen, Installation und Versionsbildschirm-Umschaltung sind noch nicht
-  vorhanden.
+  Artefakt-Hash und -Pfad zurück. Der Dienst `adopt` schreibt selbst nichts in
+  die Installation, keine State-Datei und keine `scummvm.ini`; die Übernahme
+  erfolgt im App-Layer durch `adopt_build_artifact`
+  (`launcher/src/app.rs:3130-3152`), das das geprüfte Artefakt als
+  Engine-Binary installiert und `official_build=false`, `engine_version` und
+  Dateihash in `comi-hd-state.json` schreibt
+  (`persist_adopted_state`, `launcher/src/app.rs:3104-3126`). Der Build-Screen
+  ist verdrahtet: Quelle/Vorflug (`build-preflight-button`), Start
+  (`build-start-button`) und Abbruch (`build-cancel-button`) hängen an
+  `build_preflight_action`, `build_start_action`, `build_cancel_action`
+  (`launcher/src/screens.rs:1765-2025`, `launcher/src/app.rs:3213-3341`); nach
+  Erfolg adoptiert `apply_build_exit` das Artefakt (`launcher/src/app.rs:3154-3208`,
+  Statuszeile `build-adopted` in `launcher/src/screens.rs:1795-1806`). Tests
+  dafür: `build_tree_contains_required_keys` in
+  `launcher/tests/build_screen.rs:59`,
+  `successful_build_adopts_artifact_into_install_and_state` in
+  `launcher/tests/build_adopt.rs:165` und
+  `missing_or_invalid_artifact_leaves_install_untouched_and_reports_error` in
+  `launcher/tests/build_adopt.rs:252`.
 - Tests: `launcher/tests/self_build.rs` hat sechs Integrationstests
   (`launcher/tests/self_build.rs:143`, `launcher/tests/self_build.rs:169`,
   `launcher/tests/self_build.rs:212`, `launcher/tests/self_build.rs:249`,
@@ -395,8 +432,14 @@ modelliert (`launcher/src/app.rs:121-176`).
   des Berichts nennt 249 bestandene Tests
   (`reports/launcher/phase74-report.md:129-135`). Ein echter Bau über den
   Launcher, PE-/Mach-O-Ausführung und Windows/MSYS2/WSL sind nicht gemessen.
-  Ein Remote-Tarball (Phase 7.4b) ist auf `main` nicht vorhanden und daher
-  nicht Teil dieses Dokuments.
+  Remote-Tarball-Quellen (Phase 7.4b) sind vorhanden: `fetch_remote_source`
+  (`launcher/src/services/build.rs:531-539`, Implementierung `:475-529`) lädt
+  und entpackt den Quell-Tarball, und `build_preflight_action` nutzt den Pfad
+  für Remote-Refs (`launcher/src/app.rs:3221-3229`; Tests
+  `remote_source_downloads_extracts_builds_and_adopts_tarball` in
+  `launcher/tests/self_build.rs:630` und
+  `remote_source_reports_missing_script_missing_fork_and_bad_archive` in
+  `launcher/tests/self_build.rs:737`).
 
 ## Fähigkeitsmatrix
 
@@ -564,25 +607,39 @@ modelliert (`launcher/src/app.rs:121-176`).
   über Test-Hooks simuliert, nicht auf Windows gefahren
   (`reports/launcher/phase52-report.md:103-105`).
 - Die UI ist nur teilweise an die Dienste verdrahtet. Weiterhin offen sind die
-  Express-Installation im Screen `Setup` (der Screen zeigt nur die optionale
-  BYOD-Karte), die primären `action-button`-Abläufe in `Packs`, `Settings` und
-  `Versions`, der HD-Versionswechsel und eine i18n-UI; der Screen `Versions`
-  liest weiterhin `demo_catalog`, und `version-switch-button` hat keinen
-  Handler (`launcher/src/screens.rs:771-778`, `launcher/src/screens.rs:917-918`,
-  `launcher/src/screens.rs:1117-1118`, `launcher/src/screens.rs:1411-1414`,
-  `launcher/src/screens.rs:1502-1506`). Verdrahtet sind inzwischen die
-  BYOD-Prüfung (`launcher/src/screens.rs:828-857`,
-  `launcher/src/app.rs:1710-1717`), der Packs-Reparaturknopf
-  (`launcher/src/screens.rs:1231-1235`, `launcher/src/app.rs:1237`),
-  Update-Prüfung/Notizen-Link/Rollback (`launcher/src/screens.rs:2810-2815`,
-  `launcher/src/screens.rs:2840-2853`, `launcher/src/app.rs:2083-2293`) sowie
+  primären `action-button`-Abläufe in `Setup`, `Packs` und `Settings`
+  (`launcher/src/screens.rs:1151`, `launcher/src/screens.rs:1354`,
+  `launcher/src/screens.rs:1481`). Verdrahtet sind inzwischen die BYOD-Prüfung
+  (`launcher/src/screens.rs:1013-1095`, `launcher/src/app.rs:1933-1939`), die
+  Express-Installation im Screen `Setup` (`setup-express-button`,
+  `setup-express-status` in `launcher/src/screens.rs:834-967`, Aktion
+  `setup_express_action` in `launcher/src/app.rs:2224-2234`; Test
+  `express_action_installs_fixture_and_writes_report_and_state` in
+  `launcher/tests/express_setup.rs:308`), der echte HD-Versionskatalog mit
+  `version-switch-button` → `hd_switch_action` → `catalog::switch_version`
+  (`launcher/src/app.rs:543-613`, `launcher/src/screens.rs:1661-1763`,
+  `launcher/src/screens.rs:2122-2123`, `launcher/src/app.rs:1016-1087`; Tests
+  `hd_switch_action_without_target_or_confirmation_sets_error_and_never_loads`
+  in `launcher/tests/versions_hd.rs:278` und
+  `switch_report_and_error_are_visible_on_versions_screen` in
+  `launcher/tests/versions_hd.rs:313`), die i18n-UI mit Seitentiteln/Navigation
+  über `i18n::t` und Sprachwahl per `language-de-button`/`language-en-button`
+  in den StateDoc (`launcher/src/i18n.rs:53-77`,
+  `launcher/src/app.rs:110-112`, `launcher/src/screens.rs:1352-1368`,
+  `launcher/src/app.rs:2388-2404`; Tests in `launcher/tests/i18n.rs:192`, `:288`,
+  `:309`), der Build-Screen mit `build-preflight-button`/`build-start-button`/
+  `build-cancel-button` (`launcher/src/screens.rs:1765-2025`,
+  `launcher/src/app.rs:3130-3341`), der Packs-Reparaturknopf
+  (`launcher/src/screens.rs:1482-1485`, `launcher/src/app.rs:1459-1480`),
+  Update-Prüfung/Notizen-Link/Rollback (`launcher/src/screens.rs:3447-3453`,
+  `launcher/src/screens.rs:3477-3490`, `launcher/src/app.rs:2693-2860`) sowie
   die Logs-Seite mit `report-save-button` und `issue-open-button`
-  (`launcher/src/screens.rs:1305-1316`, `launcher/src/app.rs:1022-1069`); die
-  Log-Vorschau ist verdrahtet: `logs()` (`launcher/src/screens.rs:1295`)
+  (`launcher/src/screens.rs:1559-1566`, `launcher/src/app.rs:1244-1291`); die
+  Log-Vorschau ist verdrahtet: `logs()` (`launcher/src/screens.rs:1545`)
   rendert `state.report.logs` über `log_preview_window`
-  (`launcher/src/screens.rs:667`, Aufrufe `launcher/src/screens.rs:1341` und
-  `launcher/src/screens.rs:1407`), gespeist aus `refresh_log_preview`
-  (`launcher/src/app.rs:1009`).
+  (`launcher/src/screens.rs:699`, Aufrufe `launcher/src/screens.rs:1591` und
+  `launcher/src/screens.rs:1657`), gespeist aus `refresh_log_preview`
+  (`launcher/src/app.rs:1231`).
 - Der Upscaler-Screen ist verdrahtet: Start/Wiederaufnehmen prüfen den Vorflug,
   halten das Maschinen-Lock und starten `setup_wizard/bridge.py` als Argumentliste;
   Abbrechen schreibt das Storno-Sentinel und beendet nur den eigenen Prozessbaum
@@ -603,9 +660,13 @@ modelliert (`launcher/src/app.rs:121-176`).
   denselben Extras-Screen und `extras_music_action`
   (`launcher/src/app.rs:1637-1661`, `launcher/src/screens.rs:2648-2771`,
   `reports/launcher/phase71-report.md:60-71`,
-  `reports/launcher/phase72-report.md:57-65`). Die Hilfe/Info-Karte ist nur
-  statisch deutsch hinterlegt; eine i18n-UI fehlt
-  (`launcher/src/screens.rs:2563-2616`). Die echte archive.org-Antwort wurde
+  `reports/launcher/phase72-report.md:57-65`). Die i18n-UI ist vorhanden
+  (`launcher/src/i18n.rs:53-77`, `launcher/src/app.rs:110-112`), aber die Texte
+  der Hilfe/Info-Karte selbst sind noch nicht übersetzt: `help_info_card` nutzt
+  feste deutsche Zeichenketten und keine Sprachparameter
+  (`launcher/src/screens.rs:3187-3240`, Aufrufe `:3332` und `:3394`; Key-/Texttest
+  `help_texts_explain_modes_paths_and_legal` in
+  `launcher/tests/hilfe_info.rs:71`). Die echte archive.org-Antwort wurde
   nicht neu abgerufen, und ein interaktiver GUI-Klick wurde nicht ausgeführt
   (`reports/launcher/phase71-report.md:127-133`).
 - Der Engine-Tab ist verdrahtet: er lädt den echten Katalog aus Cache,
@@ -626,8 +687,15 @@ modelliert (`launcher/src/app.rs:121-176`).
   `files`-Manifeste; solche Versionen bleiben sichtbar, sind aber nicht
   auswählbar (`launcher/src/services/engine_versions.rs:38-40`,
   `launcher/src/services/engine_versions.rs:596-600`). Der HD-Versionsscreen
-  nutzt weiter `demo_catalog` und ist nicht verdrahtet
-  (`launcher/src/screens.rs:1411-1414`, `launcher/src/screens.rs:1502-1506`).
+  liest dagegen den echten `hd_versions.json`-Katalog und die installierte
+  Version aus StateDoc oder `hd.json`; `version-switch-button` ist über
+  `hd_switch_action` an `catalog::switch_version` verdrahtet
+  (`launcher/src/app.rs:543-613`, `launcher/src/screens.rs:1661-1763`,
+  `launcher/src/screens.rs:2122-2123`, `launcher/src/app.rs:1016-1087`; Tests
+  `production_catalog_has_nine_versions_three_selectable_six_incomplete` in
+  `launcher/tests/versions_hd.rs:102`,
+  `hd_switch_action_without_target_or_confirmation_sets_error_and_never_loads`
+  in `launcher/tests/versions_hd.rs:278`).
 - Der interaktive GUI-Klickpfad des Engine-Tabs und ein echter GUI-Lauf sind nicht
   getestet; belegt sind Service-, Fixture- und Elementbaumtests
   (`reports/launcher/phase55-report.md:109-112`).
@@ -639,13 +707,18 @@ modelliert (`launcher/src/app.rs:121-176`).
   (`reports/launcher/phase72-report.md:108-116`,
   `reports/launcher/phase72-report.md:126-137`).
 - Der Selbstbau-Dienst prüft Quellen, Toolchain und Artefakt und liefert
-  `BuildResult` zurück, ist aber nicht an Screen, Installation oder
-  Versionsbildschirm angeschlossen; `adopt` schreibt nichts
-  (`launcher/src/services/build.rs:758-792`,
-  `reports/launcher/phase74-report.md:157-162`). Remote-Tarball (7.4b),
-  Windows/MSYS2/WSL und Toolchain-Nachinstallation sind nicht umgesetzt.
-  Ein echter Build über den Launcher und PE-/Mach-O-Ausführung sind nicht
-  gemessen (`reports/launcher/phase74-report.md:148-156`).
+  `BuildResult` zurück; der Build-Screen ist über `build_preflight_action`,
+  `build_start_action` und `build_cancel_action` angeschlossen, und
+  `adopt_build_artifact` installiert das Artefakt und schreibt den State
+  (`launcher/src/services/build.rs:1086-1120`,
+  `launcher/src/app.rs:3130-3341`, `launcher/src/screens.rs:1765-2025`,
+  `reports/launcher/phase74-report.md:157-162`,
+  `reports/launcher/build-adopt-report.md:33-44`). Remote-Tarball (7.4b) ist
+  über `fetch_remote_source` umgesetzt (`launcher/src/services/build.rs:475-539`,
+  `launcher/src/app.rs:3221-3229`, Tests in `launcher/tests/self_build.rs:630`,
+  `:737`). Windows/MSYS2/WSL und Toolchain-Nachinstallation sind nicht
+  umgesetzt. Ein echter Build über den Launcher und PE-/Mach-O-Ausführung sind
+  nicht gemessen (`reports/launcher/phase74-report.md:148-156`).
 - Die Fähigkeitsmatrix ist nur in Desktop-Unit-/Bestandstests und im
   Desktop-Screen belegt; ein Android-Build, Android-Lauf oder Emulatorlauf
   fehlt. `Platform::Android` liefert nur die vier `false`-Fähigkeiten,
