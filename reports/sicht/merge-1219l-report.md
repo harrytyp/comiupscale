@@ -76,3 +76,36 @@ Issue-Schluss, keine Assets, kein Loeschen/Verschieben, kein neuer `getenv`-Scha
   uebersprungen (nicht gemergt).
 - Regress rc 0, Build rc 0; 1 Bericht (`reports/sicht/merge-1219l-report.md`),
   0 Issues geschlossen; 7 offene Issues, 982 HD-Objekte, 0 fehlende State-Dateien.
+
+---
+
+# Merge-Bericht Build-Lane 1219l (Issue #60 Teil 8 + M3-Nachpruefung)
+
+Stand: 2026-12-19, Build-Lane `build/sammel-1219l`. Der vorstehende 1219k-Bericht
+blieb erhalten; dieser Abschnitt ist der Lauf 1219l.
+
+## origin/main
+
+- vorher (fetch 10:55, nach Briefing-Basis `df247c31`): `bc449f67` "Bericht #29: Rohstufen-Lauf Raum 44, 8 Braunpixel zugeordnet (aufgeloest 8, offen 0)"
+- nachher: dieser Berichts-Commit auf `origin/main` (Parents: Merge `m3-layer`, Merge `nur`)
+
+## Branchs
+
+- `nur` (`11271dfe`): gemergt mit `--no-ff` als `94c6eade`. War kein Vorfahre von `origin/main`, Commit 10:29:37 (ruhig >2 min). Diff nur `reports/` (5 Dateien: `reports/konform/issue60/DISPLAYMESSUNG.md`, 2 Block-PNGs, `vision_gate/ergebnis.json`, `vision_gate/montage.png`; groesste Datei 474821 B < 1 MB).
+- `m3-layer` (`af9df682`): gemergt mit `--no-ff` als `3315a16c`. War kein Vorfahre von `origin/main`, Commit 10:26:10 (ruhig >2 min). Diff nur `reports/` (1 Datei: `reports/konform/BEFUND_M3_NACHPRUEFUNG.md`, 27 Z.).
+- `fix35-cursorblank` und `mess29-dumpstufen`: nicht angefasst.
+
+## Pruefungen
+
+- `git diff --check origin/main` rc 0
+- `git merge-base --is-ancestor` fuer `nur` und `m3-layer` gegen HEAD rc 0
+- Build in `scummvm/fork/build-x11` (frisch mit denselben configure-Flags konfiguriert, ccache, `flock build.lock make -j1`): rc 0, `LINK scummvm`
+- `harness/regress.py` gegen `/opt/data/projects/comi-hd/harness/baseline.json`: rc 0 (`Faelle: 33 Baseline, 38 jetzt, 5 neu`, `keine Regression`; Sichtbaum als Symlink-Sicht auf die 38 numerischen Faelle, da Sparse-Checkout `reports/sicht` auslaesst)
+
+## Score
+
+```
+COMI: 8 offene Issues, 982 HD-Objekte, 0 fehlende State-Dateien
+```
+
+Abweichung zur Briefing-Erwartung (7 offene Issues): GitHub listet aktuell 8 offene Issues (#29, #34, #35, #36, #40, #60, #63, #68); #36 ist zusaetzlich offen. HD-Objekte 982 und fehlende State-Dateien 0 wie erwartet. Keine Issue-Aktion in diesem Lauf.

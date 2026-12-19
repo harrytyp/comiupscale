@@ -1,0 +1,14 @@
+{
+  "issue": 29,
+  "title": "Rohkomposit-Stufen Raum 44: 8 offene Braunpixel des Figurenschattens zugeordnet",
+  "room": 44,
+  "stand": "2026-12-19",
+  "findings": [
+    "Branch mess29-dumpstufen (997203c0) ueber Merge 984a375c auf main; Build make -j1 rc=0, harness/regress.py Exit 0 (33 Baseline, 38 jetzt, 5 neu, keine Regression).",
+    "Frischer Lauf: sicht.sh 29 44 0 mit HD_DUMP_STEPS=1 HD_DUMP_FULL=1 HD_DUMP_DIV=1 HD_ALPHA_SPY=1, 32 HD- und 32 8-Bit-Frames, Paar h00018.ppm/r00018.ppm, Korrelation 0.978, ausrichtung.txt sicher.",
+    "Vier Rohstufen PPM P6 2560x1920 (je 14745617 Byte) nach Lauf nach /opt/data/cache/scratch/29-dumpstufen/stufen/ kopiert; nicht versioniert.",
+    "Analysewerkzeug auf Engine-Aufbereitung des Kostuems (hdFillAlphaHoles 3 Durchgaenge, removeWhiteFringe) korrigiert; alle 8 Zielpixel 2x2-Mittel s4 identisch mit altem hd.png.",
+    "Alle 8 Braunpixel aufgeloest: 3 Pixel 4/4 Kostuem deckend a255, 5 Pixel 3/4 Kostuem deckend a255 plus je 1/4 ShadowBlend k187/k187/k195 auf HD-Hintergrund, HD-Hintergrund unveraendert, alpha0-8-Bit-Vordergrund oder Schattenmaske mode3; offen=0."
+  ],
+  "questions": []
+}
