@@ -5,9 +5,11 @@ Eine Insel ist ein zusammenhaengender Alpha-0-Bereich (8er-Nachbarschaft), der d
 Bildrand nicht beruehrt und weniger als ``max_hole`` Pixel gross ist. Gewollte
 grosse Innenloecher (Rahmen, Fenster, Kranz) bleiben unangetastet.
 
-Die Funktionen arbeiten nur auf dem Alpha-Kanal. RGB wird nie veraendert. Als
-Ersatz-Alpha fuer eine geschlossene Insel dient der Wert des naechsten bereits
-deckenden Pixels (bei harten Spielmasken also 255).
+Die Funktionen arbeiten nur auf dem Alpha-Kanal. RGB wird nie veraendert. Kleine
+Inseln werden geglaettet geschlossen: jeder Lochpixel uebernimmt den Median (oder
+Mittelwert) seiner bereits deckenden Nachbarn, schichtweise von aussen nach innen.
+Der Median erhaelt Kanten; bei weichen Masken entstehen dadurch Zwischenwerte statt
+eines harten Sprungs auf 255, bei binaeren Masken ist der Nachbarwert ohnehin 255.
 """
 import numpy as np
 
@@ -130,9 +132,55 @@ def _naechster_wert(alpha, known):
         return fallback
 
 
-def schliesse_kleine_alpha_inseln(alpha, max_hole=64):
-    """Schliesst kleine Alpha-0-Inseln, ohne RGB oder grosse Loecher zu aendern.
+def _glaette_inseln(alpha, known, mask, methode="median"):
+    """Fuellt `mask` schichtweise mit Median/Mittelwert der bekannten 8-Nachbarn."""
+    if methode not in ("median", "mean"):
+        raise ValueError("methode muss 'median' oder 'mean' sein")
+    neu = alpha.copy()
+    bekannt = known.copy()
+    offen = mask.copy()
+    h, w = alpha.shape
+    offsets = ((-1, -1), (-1, 0), (-1, 1), (0, -1),
+               (0, 1), (1, -1), (1, 0), (1, 1))
+    while offen.any():
+        ys, xs = np.nonzero(offen)
+        vals = np.full((len(ys), len(offsets)), np.nan, dtype=np.float32)
+        for k, (dy, dx) in enumerate(offsets):
+            ny = ys + dy
+            nx = xs + dx
+            gueltig = (ny >= 0) & (ny < h) & (nx >= 0) & (nx < w)
+            if not gueltig.any():
+                continue
+            nyc = np.clip(ny, 0, h - 1)
+            nxc = np.clip(nx, 0, w - 1)
+            gueltig &= bekannt[nyc, nxc]
+            if gueltig.any():
+                vals[gueltig, k] = neu[nyc[gueltig], nxc[gueltig]]
+        hat_wert = ~np.isnan(vals).all(axis=1)
+        if not hat_wert.any():
+            break
+        if methode == "mean":
+            ersatz = np.nanmean(vals[hat_wert], axis=1)
+        else:
+            ersatz = np.nanmedian(vals[hat_wert], axis=1)
+        yh = ys[hat_wert]
+        xh = xs[hat_wert]
+        neu[yh, xh] = np.clip(np.rint(ersatz), 0, 255).astype(neu.dtype)
+        bekannt[yh, xh] = True
+        offen[yh, xh] = False
+    if offen.any():
+        if known.any():
+            ersatz = _naechster_wert(alpha, known)
+            neu[offen] = ersatz[offen]
+        else:
+            neu[offen] = 255
+    return neu
 
+
+def schliesse_kleine_alpha_inseln(alpha, max_hole=64, methode="median"):
+    """Schliesst kleine Alpha-0-Inseln geglaettet, ohne RGB oder grosse Loecher zu aendern.
+
+    methode='median' (Standard) erhaelt Kanten, methode='mean' mittelt die Nachbarschaft.
     Rueckgabe: (alpha_neu, anzahl_inseln, insel_pixel, grosse_loecher, mask_gefuellt)
     """
     alpha = np.asarray(alpha)
@@ -143,8 +191,7 @@ def schliesse_kleine_alpha_inseln(alpha, max_hole=64):
     known = alpha > 0
     neu = alpha.copy()
     if known.any():
-        ersatz = _naechster_wert(alpha, known)
-        neu[mask] = ersatz[mask]
+        neu = _glaette_inseln(alpha, known, mask, methode)
     else:
         neu[mask] = 255
     return neu, len(small_ids), int(mask.sum()), big_areas, mask
