@@ -1,0 +1,33 @@
+{
+ "issue": 60,
+ "title": "Kurzer Grafik-Glitch beim Raumwechsel (Wechsel 30->29, Raum 29): Zwischenbild je Frame",
+ "room": 29,
+ "stand": "2026-12-19",
+ "fenster": [
+  0,
+  0,
+  1280,
+  960
+ ],
+ "findings": [
+  "Raumkatalog reports/rooms/raumliste.csv, Zeile raum_029: \"Aussenraum mit Figuren und Wasser, kein Menue oder Logo.\"; wasser=ja; figuren=ja; kategorie=aussen.",
+  "Frischer Lauf 2026-12-19 im Lane-Worktree (Lauf 2; Lauf 1 mit WARTE=4 hatte den Wechsel 30->29 bei F=10 und wurde verworfen): sicht.sh 60 29 mit wechsel.cmds (room 30, Leerzeile, room 29), SICHT_CMD_WARTE=9, SICHT_CMD_DELAY=2, SICHT_FRAMES=110, SICHT_TICKS=360, HD_CAPTURE_FRAME=1, HD_CAPTURE_STEP=1, HD_DUMP_MAX=300, SDL_VIDEODRIVER=dummy. 116 h-/r-Paare in seq, Dump-Schritt 1 Frame, lueckenlos F=1..116 (frames.txt). Log-Beleg wechsel.log: F=0 ROOM CHANGE room 29 (Start), F=24 room 30, F=44 room 29 (Wechsel 30->29).",
+  "Frame-Klassifikation (HD und 8-Bit getrennt, 160x120, Korrelation gegen Referenz F40 Raum 30 und F80 Raum 29; Schwelle Raumtreffer > 0,90, Zwischenbild wenn keine Referenz > 0,90): F=1..24 Raum 29 (Start), F=25..44 Raum 30 (20 Frames), F=45..116 Raum 29 (72 Frames). Jeder Frame erreicht mindestens 0,994 Korrelation zu genau einem Raum, -0,167 zum anderen; kein Frame aendert sich zwischen alter und neuer Raumreferenz. Der Wechsel liegt zwischen F=44 (Raum 30) und F=45 (Raum 29), direkt benachbart.",
+  "Metrik HD gegen 8-Bit (Fenster 0,0,1280,960; r 640x480 auf 1280x960 LANCZOS, Summe RGB): verschiedener Pixel = Summe |R,G,B| > 25; mittlere RGB-Differenz = Mittel je Kanal (Summe/3). Schwelle fuer Auffaelligkeit nach Vorgabe z.B. mittlere Differenz > 12 oder Pixelanteil > 2 %. Kein Frame erreicht mittlere Differenz > 12 (alle 6,36..6,70); der Pixelanteil liegt raumbedingt immer ueber 2 % (Raum 30: 247699..248242 px = 20,16..20,20 %, Mittel 6,373..6,399; Raum 29 normal: 228457..229178 px = 18,59..18,66 %, Mittel 6,362..6,396).",
+  "Periodische 3-Frame-Bursts in Raum 29 mit erhoehtem HD-Gegensatz: F=14..16, F=58..60, F=76..78, F=94..96, F=112..114 (241721..241976 px = 19,67..19,69 %, Mittel 6,670..6,698), Abstand 18 Frames; identisch schon im Raum-29-Start F14..16 und nach dem Wechsel, also kein Wechselartefakt. Der Burst F58..60 beginnt 13 Frames nach dem Wechsel.",
+  "Zwischenbild-Befund: In der lueckenlosen 1-Frame-Dump-Serie kommt das aus run_switch bekannte gehaltene Zwischenbild (Display-Video f0062..f0072, 11 Frames bei 30 fps = 0,37 s, weder Raum 30 noch Raum 29) nicht als gerenderter Dump-Frame vor: 0 von 116 Frames, Bilddauer im Dump 0/30 = 0,00 s. Weder im HD-Bild noch im 8-Bit-Bild gibt es zwischen F=44 und F=45 einen Zwischenzustand; die alte Beobachtung stammt aus einer 30-fps-Displayaufnahme, dieser Dump-Lauf erfasst nur vollstaendig komponierte Spiel-Frames.",
+  "Gewaehltes Sichtpaar aus diesem Lauf: F=45 (h00044/r00044), erster Frame nach dem Wechsel 30->29, da kein Zwischenbild-Frame existiert. Korrelation 0,9769, 228760 Pixel ueber 25 (18,62 %), mittlere RGB-Differenz 6,389 (Summe RGB 19,17), im vollen Fenster 0,0,1280,960. ausrichtung.txt beginnt sicher; kein Ersatzpaar; meta.json:room 29, stand 2026-12-19; seq/ vor Commit geloescht.",
+  "Vision-Abnehmer (vision_gate.py gate, Issue 60, Raum 29, Fenster 0,0,1280,960, Frage wortgleich zur Pruefung): Exitcode 0, Status bestanden, beide Modelle mehrheitlich 'nein': das rechte HD-Bild zeigt in F45 keinen Zwischenzustand und keine Mischung aus altem und neuem Raum; Gegenprobe 3/3 nein, Primaer 2/3 nein (eine Stichprobe nannte 'ja' wegen eines zusaetzlichen weissen Symbols/X im oberen linken Bereich, Region [152,100,40,40], also nicht wegen eines Zwischenzustands). Kein Gate-Erfolg fuer ein Zwischenbild, da keines vorhanden ist; Beleg vision_gate/ergebnis.json und montage.png. Die Abnahme bleibt bei Kolja ueber index.html.",
+  "Score-Lauf 2026-12-19: COMI 12 offene Issues, 982 HD-Objekte, 0 fehlende State-Dateien (PSP matched 5/5, SSIM 0.9922 nur Kontext). Issue #60 bleibt OPEN; kein Code/Fix, hd/ und Saves unveraendert."
+ ],
+ "questions": [
+  {
+   "text": "Der frische 1-Frame-Dump-Lauf 30->29 zeigt zwischen F=44 (Raum 30) und F=45 (Raum 29) keinen Zwischenframe (0 von 116 Frames; weder HD noch 8-Bit), waehrend die alte Display-Videoaufnahme f0062..f0072 (11 Frames ~0,37 s) ein gehaltenes Zwischenbild weder alten noch neuen Raums zeigt. Was ist der von dir gemeldete Raumwechsel-Glitch?",
+   "options": [
+    "a) Das helle X-Symbol in Raum 29 (aus dem frueheren Sichtpaar / Fenster 128,80,360,504, im 8-Bit-Bild fehlend).",
+    "b) Der kurze Zwischenzustand beim Wechsel, der nur im Display-Fenster (Lade-/Anzeige-Hold oder Tearing) sichtbar ist und nicht als gerenderter HD-/8-Bit-Dump-Frame auftritt.",
+    "c) Etwas anderes: bitte im Screenshot/Bild markieren, welcher Bereich oder Moment gemeint ist."
+   ]
+  }
+ ]
+}
