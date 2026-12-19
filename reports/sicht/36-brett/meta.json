@@ -1,0 +1,14 @@
+{
+  "issue": 36,
+  "title": "Hover-SAY ueber offenem Inventarbrett (Raum 9)",
+  "room": 9,
+  "stand": "2026-12-19",
+  "findings": [
+    "Sichtpaar aus einem Lauf mit geladenem Raumspeicherstand (save slot 16) und Raum 9; offenes Inventar/Hover-Text im rechten HD-Bild sichtbar.",
+    "Paar h00009.ppm/r00009.ppm, Korrelation 0.987, Ausrichtung sicher.",
+    "Messung: Kandidatenbinary Issue36-brett-text, Sichtbarkeit Brett und Text im Fenster 400,760,480,120."
+  ],
+  "questions": [
+    "Kolja: Ist der Hover-Text ueber dem offenen Inventarbrett so wie erwartet sichtbar, und kann der Code-Commit gemergt werden?"
+  ]
+}
