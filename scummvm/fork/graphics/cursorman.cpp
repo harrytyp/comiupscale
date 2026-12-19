@@ -72,6 +72,12 @@ bool CursorManager::isVisible() {
 	return _cursorStack.top()->_visible;
 }
 
+bool CursorManager::isCursorFormatAuthoritative() const {
+	if (_cursorStack.empty())
+		return false;
+	return _cursorStack.top()->_formatAuthoritative;
+}
+
 bool CursorManager::showMouse(bool visible) {
 	if (_cursorStack.empty())
 		return false;
@@ -128,14 +134,18 @@ void CursorManager::pushCursor(const void *buf, uint w, uint h, int hotspotX, in
 	// we won't touch 'buf' ...
 	surf.init(w, h, w * pixelFormat.bytesPerPixel, const_cast<void *>(buf), pixelFormat);
 
-	pushCursor(surf, hotspotX, hotspotY, keycolor, dontScale, mask);
+	pushCursorInternal(surf, hotspotX, hotspotY, keycolor, dontScale, mask, false);
 }
 
 void CursorManager::pushCursor(const Surface &surf, int hotspotX, int hotspotY, uint32 keycolor, bool dontScale, const byte *mask) {
+	pushCursorInternal(surf, hotspotX, hotspotY, keycolor, dontScale, mask, true);
+}
+
+void CursorManager::pushCursorInternal(const Surface &surf, int hotspotX, int hotspotY, uint32 keycolor, bool dontScale, const byte *mask, bool formatAuthoritative) {
 	if (!systemSupportsCursorMask(mask, surf.w, surf.h))
 		mask = nullptr;
 
-	Cursor *cur = new Cursor(surf, hotspotX, hotspotY, keycolor, dontScale, mask);
+	Cursor *cur = new Cursor(surf, hotspotX, hotspotY, keycolor, dontScale, mask, formatAuthoritative);
 
 	cur->_visible = isVisible();
 	_cursorStack.push(cur);
@@ -189,15 +199,19 @@ void CursorManager::replaceCursor(const void *buf, uint w, uint h, int hotspotX,
 	// we won't touch 'buf' ...
 	surf.init(w, h, w * pixelFormat.bytesPerPixel, const_cast<void *>(buf), pixelFormat);
 
-	replaceCursor(surf, hotspotX, hotspotY, keycolor, dontScale, mask);
+	replaceCursorInternal(surf, hotspotX, hotspotY, keycolor, dontScale, mask, false);
 }
 
 void CursorManager::replaceCursor(const Surface &surf, int hotspotX, int hotspotY, uint32 keycolor, bool dontScale, const byte *mask) {
+	replaceCursorInternal(surf, hotspotX, hotspotY, keycolor, dontScale, mask, true);
+}
+
+void CursorManager::replaceCursorInternal(const Surface &surf, int hotspotX, int hotspotY, uint32 keycolor, bool dontScale, const byte *mask, bool formatAuthoritative) {
 	if (!systemSupportsCursorMask(mask, surf.w, surf.h))
 		mask = nullptr;
 
 	if (_cursorStack.empty()) {
-		pushCursor(surf, hotspotX, hotspotY, keycolor, dontScale, mask);
+		pushCursorInternal(surf, hotspotX, hotspotY, keycolor, dontScale, mask, formatAuthoritative);
 		return;
 	}
 
@@ -234,6 +248,7 @@ void CursorManager::replaceCursor(const Surface &surf, int hotspotX, int hotspot
 	cur->_hotspotY = hotspotY;
 	cur->_keycolor = keycolor;
 	cur->_dontScale = dontScale;
+	cur->_formatAuthoritative = formatAuthoritative;
 
 	g_system->setMouseCursor(cur->_surf.getPixels(), surf.w, surf.h, hotspotX, hotspotY, keycolor, dontScale, &cur->_surf.format, mask);
 }
@@ -345,7 +360,7 @@ void CursorManager::setDefaultArrowCursor(bool push) {
 	}
 }
 
-CursorManager::Cursor::Cursor(const Surface &surf, int hotspotX, int hotspotY, uint32 keycolor, bool dontScale, const byte *mask) {
+CursorManager::Cursor::Cursor(const Surface &surf, int hotspotX, int hotspotY, uint32 keycolor, bool dontScale, const byte *mask, bool formatAuthoritative) {
 	const uint32 keycolor_mask = (((uint32) -1) >> (sizeof(uint32) * 8 - surf.format.bytesPerPixel * 8));
 	_keycolor = keycolor & keycolor_mask;
 	_size = surf.w * surf.h * surf.format.bytesPerPixel;
@@ -365,6 +380,7 @@ CursorManager::Cursor::Cursor(const Surface &surf, int hotspotX, int hotspotY, u
 	_hotspotX = hotspotX;
 	_hotspotY = hotspotY;
 	_dontScale = dontScale;
+	_formatAuthoritative = formatAuthoritative;
 	_visible = false;
 }
 
