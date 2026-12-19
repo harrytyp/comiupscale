@@ -5322,10 +5322,16 @@ int step2_fgPixels = 0;
 								// 8-Bit-Rest im Layer-Modell bisher stehen. Stattdessen wird der
 								// HD-Hintergrund mit dem Luma-Verhaeltnis von curP/cleanP
 								// abgedunkelt; ohne dunkelbaren Wert wird er wiederhergestellt.
+								// Die Hoehengrenze shadowMinY gilt nur dem Bodenschatten unter den
+								// Fuessen; die restlichen Alpha-0-Schattenpunkte oberhalb davon
+								// liefen sonst in den Layer-Zweig und wurden als fremder 8-Bit-
+								// Vordergrund stehen gelassen (a0keep8 statt 0). Deshalb hier
+								// ohne maskY-Grenze, weiter nur im Layer-Modell und bei
+								// shadowMode 3.
 								const bool a0Schatten = layerModel && a->_shadowMode == 3 &&
-								                        maskY >= shadowMinY && foregroundBelow;
+								                        foregroundBelow;
 								if ((layerModel || !keinShadowBlend) && havePair && _shadowPalette &&
-								    maskY >= shadowMinY && curP != cleanP &&
+								    (maskY >= shadowMinY || a0Schatten) && curP != cleanP &&
 								    (besitzer == (byte)ai || besitzer == (byte)255 || a0Schatten)) {
 									int shadowLevel = -1;
 									for (int lvl = 0; lvl < NUM_SHADOW_PALETTE; lvl++) {
