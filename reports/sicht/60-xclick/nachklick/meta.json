@@ -18,5 +18,14 @@
     "seq/, run/ und run.log vor dem Commit geloescht (Rohdumps nicht versioniert).",
     "Vision-Abnehmer Aufnahme B: vision_gate.py gate --issue 60 --raum 29 --fenster 128,80,360,504 --frage \"Ist im rechten HD-Bild im linken oberen Bereich ein helles X-foermiges Symbol sichtbar, das im linken 8-Bit-Bild fehlt?\" --sicht reports/sicht/60-xclick/nachklick -> Exit 0, Status bestanden, beide Modelle einig ja. Belege vision_gate/ergebnis.json und vision_gate/montage.png."
   ],
-  "questions": []
+  "questions": [
+    {
+      "text": "X-Flaeche in Raum 29 bleibt vor und nach dem ersten Klick mit 421 px bestehen (obj=105 HD-Systemcursor, 139 CURSOR_HD-Zeilen in Aufnahme A, 69 vor / 118 nach Klick in Aufnahme B). Wie soll Issue #60 zu a/b/c entschieden werden?",
+      "options": [
+        "a) X ist der absichtliche HD-Mauszeiger (obj=105), kein Wechsel-/Fade-Artefakt; bleibt offenbar auch nach dem Klick.",
+        "b) Kein Zwischenzustand/Fade: Flaeche vor Klick 421 px, nach Klick 421 px, identische BBox (194,94)-(225,131).",
+        "c) Mit #35 zusammen: das X verschwindet nach dem ersten Klick NICHT; das in #35 beschriebene Verschwinden ist hier nicht reproduziert."
+      ]
+    }
+  ]
 }
