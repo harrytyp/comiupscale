@@ -1209,7 +1209,20 @@ void ScummEngine::drawStripToScreen(VirtScreen *vs, int x, int width, int top, i
 		mac_drawBufferToScreen((const byte *)src, pitch, x, y, width, height);
 	} else {
 		// Finally blit the whole thing to the screen
-		_system->copyRectToScreen(src, pitch, x, y, width, height);
+		// Im HD-Pfad ist _screen RGBA32 (2560x1920), hier liegen aber CLUT8-Bytes
+		// aus dem VirtScreen an (Pitch 648). SurfaceSDL kopiert w*bytesPerPixel
+		// Bytes je Zeile und deutet die Indizes als RGBA; das ergibt den
+		// 4-Streifen-Block (640x480 links oben). Sichtbar wird er nur, weil
+		// renderHDComposite beim WAITCURSOR mitten im Bild _system->updateScreen()
+		// aufruft, bevor der neue HD-Stand nach _screen kopiert ist. Wenn das
+		// Komposit den Schirm im selben Bild ohnehin vollstaendig ueberschreibt,
+		// bleibt der bisherige gueltige HD-Stand stehen.
+		const bool hdCompositeReplacesScreen =
+			_hdScale > 1 && _hdBackgroundSurface.getPixels() &&
+			(hdLayerUiOverHd() || (!_mainMenuIsActive && !_comiQuitMenuIsOpen)) &&
+			!isSmushActive();
+		if (!hdCompositeReplacesScreen)
+			_system->copyRectToScreen(src, pitch, x, y, width, height);
 	}
 }
 
