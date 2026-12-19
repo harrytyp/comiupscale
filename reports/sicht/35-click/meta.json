@@ -1,0 +1,25 @@
+{
+  "issue": 35,
+  "title": "Cursor-Glitch bis zum ersten Klick, wieder nach der Rueckkehr vom Schiff",
+  "room": 9,
+  "stand": "2026-12-19",
+  "herkunft": "Frischer Lauf im Lane-Worktree (Branch sicht35-click) mit SICHT_OUT=$PWD/reports/sicht/35-click SICHT_CMD=$'room 9\\n\\ngmove 140 208\\n\\nclick 140 208\\n\\ngmove 120 200' bash /opt/data/projects/comi-hd/autopilot/sicht.sh 35 9; 33 h-Frames und 33 r-Frames, gewaehltes Paar h00000.ppm/r00000.ppm, Korrelation 0.940, mittlere Differenz 15.87, Display :99.",
+  "findings": [
+    "ausrichtung.txt beginnt mit 'sicher': gleicher Frame h00000.ppm/r00000.ppm, Korrelation 0.940, mittlere Differenz 15.87; messung.txt: abweichung_pixel=159412.",
+    "Erster echter Klick im Lauf: sicht_cmd.log zeigt 'room 9', 'gmove 140 208', 'click 140 208', 'gmove 120 200'; run.log: JEV HARNESS ROOM 9 (F=14), LEFT_CLICK 140 208 zwischen F=66 (t=13881) und F=67 (t=14103).",
+    "CURSOR_SET (run/hd_state.log): 8 Zeilen gesamt; vor dem Klick 7 (F=0: 3x img=257 und 1x img=105; F=14: 2x img=257 und 1x img=105), nach dem Klick 1 (F=96 img=106 mouse=(120,200), erst durch das abschliessende gmove 120 200). Zwischen Klick und letztem gmove keine CURSOR_SET-Zeile.",
+    "CURSOR_HD (run/hd_state.log): 97 Zeilen gesamt, genau eine je Frame F=0..F=96; vor dem Klick F=0..66 = 67 Zeilen obj=105, nach dem Klick F=67..95 = 29 Zeilen obj=105 an mpos=(140,208) hdPos=(424,732), danach F=96 = 1 Zeile obj=106 an mpos=(120,200) nach dem letzten gmove (nach Klick gesamt 30).",
+    "CURSORBLIT (run.log): 98 Zeilen gesamt, alle w=1 h=1 hash=4b95f515; vor LEFT_CLICK 68 Zeilen (bis #68 t=14086), nach LEFT_CLICK 30 Zeilen (#69..#98, t=14192..18250).",
+    "Gate-Frame h00000 zeigt den Cursor vor gmove/Klick bei mpos=(104,56), hdPos=(280,124) in der 2560x1920-Komposition, umgerechnet (140,62) im 1280x960-Dump, innerhalb Fenster 110,40,240,150; CURSOR_HD obj=105 zeichnet dort das weisse X-Symbol. Nach gmove auf (140,208) und ueber den Klick hinweg bleibt obj=105 an mpos=(140,208) gezeichnet, erst der letzte gmove setzt img=106.",
+    "Vision-Gate (Fenster 110,40,240,150, Frage 'Ist im rechten HD-Bild an der Cursorposition das weisse X-Symbol sichtbar?'): Exit 0, status bestanden, beide Modelle einig auf 'ja' (primaer xiaomi/mimo-v2.6-flash 3/3 ja, Gegenprobe xiaomi/mimo-v2.6-pro 3/3 ja). Ergebnis und Montage liegen unter reports/sicht/35/vision_gate/."
+  ],
+  "questions": [
+    {
+      "text": "Was zeigt dein Windows-Rechner beim Start in Raum 9 an der Cursorposition?",
+      "options": [
+        "a) Das weisse X bleibt wie im Lauf vor dem ersten Klick sichtbar und aendert sich durch den Klick nicht.",
+        "b) Das Cursor-Artefakt verschwindet nach dem ersten Klick oder verhaelt sich anders als im Linux-Lauf."
+      ]
+    }
+  ]
+}
