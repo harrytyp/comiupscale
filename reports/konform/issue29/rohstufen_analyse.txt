@@ -1,0 +1,81 @@
+Stufe s1: /opt/data/cache/scratch/29-dumpstufen/stufen/hd_step_1_hintergrund.ppm 2560x1920
+Stufe s2: /opt/data/cache/scratch/29-dumpstufen/stufen/hd_step_2_vordergrund.ppm 2560x1920
+Stufe s3: /opt/data/cache/scratch/29-dumpstufen/stufen/hd_step_3_objekte.ppm 2560x1920
+Stufe s4: /opt/data/cache/scratch/29-dumpstufen/stufen/hd_step_4_kostueme.ppm 2560x1920
+
+| # | alt (x,y) | Vollblock (2x,2y) | alt hd RGB | s4-2x2-Mittel | ok |
+|---:|---|---|---|---|---|
+| 1 | (610,592) | (1220,1184) | (76, 26, 4) | (76, 26, 4) | OK |
+| 2 | (607,595) | (1214,1190) | (49, 37, 18) | (49, 37, 18) | OK |
+| 3 | (665,598) | (1330,1196) | (68, 43, 19) | (68, 43, 19) | OK |
+| 4 | (604,599) | (1208,1198) | (42, 41, 18) | (42, 41, 18) | OK |
+| 5 | (602,601) | (1204,1202) | (65, 33, 10) | (65, 33, 10) | OK |
+| 6 | (595,604) | (1190,1208) | (59, 42, 36) | (59, 42, 36) | OK |
+| 7 | (595,607) | (1190,1214) | (41, 39, 25) | (41, 39, 25) | OK |
+| 8 | (599,608) | (1198,1216) | (53, 48, 20) | (53, 48, 20) | OK |
+
+## 1: alt (610,592), Block (1220,1184)..(1221,1185), alt_hd=(76, 26, 4), s4_mittel=(76, 26, 4), OK
+  Mittel s1=(235, 180, 64) s2=(11, 11, 7) s3=(11, 11, 7) s4=(76, 26, 4)
+  tl (1220,1184): s1=(233, 178, 63) s2=(11, 11, 7) s3=(11, 11, 7) s4=(122, 46, 8) tex=(122, 46, 8, 255) bg=(233, 178, 63) native=(11, 11, 7) -> step2.6_kostuem_deckend_a255
+  tr (1221,1184): s1=(237, 183, 66) s2=(11, 11, 7) s3=(11, 11, 7) s4=(31, 6, 1) tex=(31, 6, 1, 255) bg=(237, 183, 66) native=(11, 11, 7) -> step2.6_kostuem_deckend_a255
+  bl (1220,1185): s1=(233, 178, 63) s2=(11, 11, 7) s3=(11, 11, 7) s4=(122, 46, 8) tex=(122, 46, 8, 255) bg=(233, 178, 63) native=(11, 11, 7) -> step2.6_kostuem_deckend_a255
+  br (1221,1185): s1=(237, 183, 65) s2=(11, 11, 7) s3=(11, 11, 7) s4=(31, 6, 1) tex=(31, 6, 1, 255) bg=(237, 183, 65) native=(11, 11, 7) -> step2.6_kostuem_deckend_a255
+  Labels: step2.6_kostuem_deckend_a255, step2.6_kostuem_deckend_a255, step2.6_kostuem_deckend_a255, step2.6_kostuem_deckend_a255 -> aufgeloest
+
+## 2: alt (607,595), Block (1214,1190)..(1215,1191), alt_hd=(49, 37, 18), s4_mittel=(49, 37, 18), OK
+  Mittel s1=(218, 152, 49) s2=(167, 107, 35) s3=(167, 107, 35) s4=(49, 37, 18)
+  tl (1214,1190): s1=(218, 153, 48) s2=(167, 107, 35) s3=(167, 107, 35) s4=(159, 112, 35) tex=(83, 43, 43, 0) bg=(218, 153, 48) native=(167, 107, 35) -> step2.6_shadowblend_k187_auf_hintergrund
+  tr (1215,1190): s1=(219, 151, 51) s2=(167, 107, 35) s3=(167, 107, 35) s4=(18, 17, 12) tex=(18, 17, 12, 255) bg=(219, 151, 51) native=(167, 107, 35) -> step2.6_kostuem_deckend_a255
+  bl (1214,1191): s1=(219, 153, 47) s2=(167, 107, 35) s3=(167, 107, 35) s4=(2, 4, 15) tex=(2, 4, 15, 255) bg=(219, 153, 47) native=(167, 107, 35) -> step2.6_kostuem_deckend_a255
+  br (1215,1191): s1=(219, 151, 50) s2=(167, 107, 35) s3=(167, 107, 35) s4=(18, 17, 12) tex=(18, 17, 12, 255) bg=(219, 151, 50) native=(167, 107, 35) -> step2.6_kostuem_deckend_a255
+  Labels: step2.6_shadowblend_k187_auf_hintergrund, step2.6_kostuem_deckend_a255, step2.6_kostuem_deckend_a255, step2.6_kostuem_deckend_a255 -> aufgeloest
+
+## 3: alt (665,598), Block (1330,1196)..(1331,1197), alt_hd=(68, 43, 19), s4_mittel=(68, 43, 19), OK
+  Mittel s1=(201, 148, 72) s2=(201, 148, 72) s3=(201, 148, 72) s4=(68, 43, 19)
+  tl (1330,1196): s1=(198, 145, 72) s2=(198, 145, 72) s3=(198, 145, 72) s4=(198, 145, 72) tex=(83, 43, 43, 0) bg=(198, 145, 72) native=(191, 143, 83) -> hintergrund_unveraendert
+  tr (1331,1196): s1=(205, 152, 73) s2=(205, 152, 73) s3=(205, 152, 73) s4=(5, 3, 1) tex=(5, 3, 1, 255) bg=(205, 152, 73) native=(191, 143, 83) -> step2.6_kostuem_deckend_a255
+  bl (1330,1197): s1=(198, 145, 72) s2=(198, 145, 72) s3=(198, 145, 72) s4=(67, 24, 4) tex=(67, 24, 4, 255) bg=(198, 145, 72) native=(191, 143, 83) -> step2.6_kostuem_deckend_a255
+  br (1331,1197): s1=(204, 152, 73) s2=(204, 152, 73) s3=(204, 152, 73) s4=(5, 3, 1) tex=(5, 3, 1, 255) bg=(204, 152, 73) native=(191, 143, 83) -> step2.6_kostuem_deckend_a255
+  Labels: hintergrund_unveraendert, step2.6_kostuem_deckend_a255, step2.6_kostuem_deckend_a255, step2.6_kostuem_deckend_a255 -> aufgeloest
+
+## 4: alt (604,599), Block (1208,1198)..(1209,1199), alt_hd=(42, 41, 18), s4_mittel=(42, 41, 18), OK
+  Mittel s1=(233, 179, 66) s2=(171, 127, 43) s3=(171, 127, 43) s4=(42, 41, 18)
+  tl (1208,1198): s1=(234, 181, 68) s2=(171, 127, 43) s3=(171, 127, 43) s4=(171, 132, 49) tex=(83, 43, 43, 0) bg=(234, 181, 68) native=(171, 127, 43) -> step2.6_shadowblend_k187_auf_hintergrund
+  tr (1209,1198): s1=(233, 179, 66) s2=(171, 127, 43) s3=(171, 127, 43) s4=(0, 9, 6) tex=(0, 9, 6, 255) bg=(233, 179, 66) native=(171, 127, 43) -> step2.6_kostuem_deckend_a255
+  bl (1208,1199): s1=(234, 180, 67) s2=(171, 127, 43) s3=(171, 127, 43) s4=(0, 16, 11) tex=(0, 16, 11, 255) bg=(234, 180, 67) native=(171, 127, 43) -> step2.6_kostuem_deckend_a255
+  br (1209,1199): s1=(233, 178, 66) s2=(171, 127, 43) s3=(171, 127, 43) s4=(0, 9, 6) tex=(0, 9, 6, 255) bg=(233, 178, 66) native=(171, 127, 43) -> step2.6_kostuem_deckend_a255
+  Labels: step2.6_shadowblend_k187_auf_hintergrund, step2.6_kostuem_deckend_a255, step2.6_kostuem_deckend_a255, step2.6_kostuem_deckend_a255 -> aufgeloest
+
+## 5: alt (602,601), Block (1204,1202)..(1205,1203), alt_hd=(65, 33, 10), s4_mittel=(65, 33, 10), OK
+  Mittel s1=(236, 186, 71) s2=(11, 11, 7) s3=(11, 11, 7) s4=(65, 33, 10)
+  tl (1204,1202): s1=(237, 188, 72) s2=(11, 11, 7) s3=(11, 11, 7) s4=(11, 11, 7) tex=(83, 43, 43, 0) bg=(237, 188, 72) native=(11, 11, 7) -> step2.6_alpha0_8bit_vordergrund_erhalten
+  tr (1205,1202): s1=(236, 185, 71) s2=(11, 11, 7) s3=(11, 11, 7) s4=(82, 41, 12) tex=(82, 41, 12, 255) bg=(236, 185, 71) native=(11, 11, 7) -> step2.6_kostuem_deckend_a255
+  bl (1204,1203): s1=(237, 188, 72) s2=(11, 11, 7) s3=(11, 11, 7) s4=(88, 42, 10) tex=(88, 42, 10, 255) bg=(237, 188, 72) native=(11, 11, 7) -> step2.6_kostuem_deckend_a255
+  br (1205,1203): s1=(236, 185, 70) s2=(11, 11, 7) s3=(11, 11, 7) s4=(82, 41, 12) tex=(82, 41, 12, 255) bg=(236, 185, 70) native=(11, 11, 7) -> step2.6_kostuem_deckend_a255
+  Labels: step2.6_alpha0_8bit_vordergrund_erhalten, step2.6_kostuem_deckend_a255, step2.6_kostuem_deckend_a255, step2.6_kostuem_deckend_a255 -> aufgeloest
+
+## 6: alt (595,604), Block (1190,1208)..(1191,1209), alt_hd=(59, 42, 36), s4_mittel=(59, 42, 36), OK
+  Mittel s1=(245, 204, 89) s2=(11, 11, 7) s3=(11, 11, 7) s4=(59, 42, 36)
+  tl (1190,1208): s1=(245, 206, 89) s2=(11, 11, 7) s3=(11, 11, 7) s4=(101, 66, 58) tex=(101, 66, 58, 255) bg=(245, 206, 89) native=(11, 11, 7) -> step2.6_kostuem_deckend_a255
+  tr (1191,1208): s1=(245, 204, 89) s2=(11, 11, 7) s3=(11, 11, 7) s4=(6, 8, 5) tex=(6, 8, 5, 255) bg=(245, 204, 89) native=(11, 11, 7) -> step2.6_kostuem_deckend_a255
+  bl (1190,1209): s1=(246, 204, 89) s2=(11, 11, 7) s3=(11, 11, 7) s4=(101, 66, 58) tex=(101, 66, 58, 255) bg=(246, 204, 89) native=(11, 11, 7) -> step2.6_kostuem_deckend_a255
+  br (1191,1209): s1=(245, 203, 89) s2=(11, 11, 7) s3=(11, 11, 7) s4=(29, 31, 26) tex=(29, 31, 26, 255) bg=(245, 203, 89) native=(11, 11, 7) -> step2.6_kostuem_deckend_a255
+  Labels: step2.6_kostuem_deckend_a255, step2.6_kostuem_deckend_a255, step2.6_kostuem_deckend_a255, step2.6_kostuem_deckend_a255 -> aufgeloest
+
+## 7: alt (595,607), Block (1190,1214)..(1191,1215), alt_hd=(41, 39, 25), s4_mittel=(41, 39, 25), OK
+  Mittel s1=(241, 197, 79) s2=(167, 151, 83) s3=(167, 151, 83) s4=(41, 39, 25)
+  tl (1190,1214): s1=(241, 198, 81) s2=(167, 151, 83) s3=(167, 151, 83) s4=(0, 0, 0) tex=(0, 0, 0, 255) bg=(241, 198, 81) native=(167, 151, 83) -> step2.6_kostuem_deckend_a255
+  tr (1191,1214): s1=(242, 197, 79) s2=(167, 151, 83) s3=(167, 151, 83) s4=(0, 8, 20) tex=(0, 8, 20, 255) bg=(242, 197, 79) native=(167, 151, 83) -> step2.6_kostuem_deckend_a255
+  bl (1190,1215): s1=(242, 198, 80) s2=(167, 151, 83) s3=(167, 151, 83) s4=(0, 0, 0) tex=(0, 0, 0, 255) bg=(242, 198, 80) native=(167, 151, 83) -> step2.6_kostuem_deckend_a255
+  br (1191,1215): s1=(241, 197, 79) s2=(167, 151, 83) s3=(167, 151, 83) s4=(167, 151, 83) tex=(146, 53, 0, 255) bg=(241, 197, 79) native=(167, 151, 83) -> step2.6_schattenmaske_mode3_braun_unveraendert
+  Labels: step2.6_kostuem_deckend_a255, step2.6_kostuem_deckend_a255, step2.6_kostuem_deckend_a255, step2.6_schattenmaske_mode3_braun_unveraendert -> aufgeloest
+
+## 8: alt (599,608), Block (1198,1216)..(1199,1217), alt_hd=(53, 48, 20), s4_mittel=(53, 48, 20), OK
+  Mittel s1=(233, 179, 71) s2=(171, 127, 43) s3=(171, 127, 43) s4=(53, 48, 20)
+  tl (1198,1216): s1=(238, 187, 73) s2=(171, 127, 43) s3=(171, 127, 43) s4=(6, 17, 8) tex=(6, 17, 8, 255) bg=(238, 187, 73) native=(171, 127, 43) -> step2.6_kostuem_deckend_a255
+  tr (1199,1216): s1=(233, 180, 72) s2=(171, 127, 43) s3=(171, 127, 43) s4=(15, 20, 9) tex=(15, 20, 9, 255) bg=(233, 180, 72) native=(171, 127, 43) -> step2.6_kostuem_deckend_a255
+  bl (1198,1217): s1=(234, 180, 71) s2=(171, 127, 43) s3=(171, 127, 43) s4=(178, 137, 54) tex=(83, 43, 43, 0) bg=(234, 180, 71) native=(171, 127, 43) -> step2.6_shadowblend_k195_auf_hintergrund
+  br (1199,1217): s1=(228, 171, 68) s2=(171, 127, 43) s3=(171, 127, 43) s4=(15, 20, 9) tex=(15, 20, 9, 255) bg=(228, 171, 68) native=(171, 127, 43) -> step2.6_kostuem_deckend_a255
+  Labels: step2.6_kostuem_deckend_a255, step2.6_kostuem_deckend_a255, step2.6_shadowblend_k195_auf_hintergrund, step2.6_kostuem_deckend_a255 -> aufgeloest
+
+Summe: 8 Pixel; aufgeloest=8, offen=0
