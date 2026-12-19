@@ -1,0 +1,67 @@
+{
+ "status": "bestanden",
+ "issue": "36",
+ "raum": "9",
+ "frage": "Ist im rechten HD-Bild der Hover-Text ueber dem offenen Inventarbrett sichtbar, ohne dass das Brett verdeckt oder verschoben ist?",
+ "fenster": [
+  400,
+  760,
+  480,
+  120
+ ],
+ "zeit": "20261219-044321",
+ "ordner": "/opt/data/worktrees/comi-build/reports/vision_gate/36-20261219-044321",
+ "montage": "/opt/data/worktrees/comi-build/reports/vision_gate/36-20261219-044321/montage.png",
+ "primary": "xiaomi/mimo-v2.6-flash",
+ "primary_antwort": "{\"antwort\":\"Im rechten HD-Bild ist der Hover-Text 'Heliumballons' deutlich sichtbar ueber dem offenen Inventarbrett, ohne dass das Brett verdeckt oder verschoben ist.\",\"ja_nein\":\"ja\",\"regionen\":[[540,60,240,40]],\"konfidenz\":0.95}",
+ "primary_stichproben": [
+  "{\"antwort\":\"Im rechten HD-Bild ist der Hover-Text 'Heliumballons' deutlich sichtbar ueber dem offenen Inventarbrett, ohne dass das Brett verdeckt oder verschoben ist.\",\"ja_nein\":\"ja\",\"regionen\":[[540,60,240,40]],\"konfidenz\":0.95}",
+  "```json\n{\"antwort\":\"Im rechten HD-Bild ist der Hover-Text 'Heliumballons' über dem offenen Inventarbrett sichtbar, ohne dass das Brett verdeckt oder verschoben ist.\",\"ja_nein\":\"ja\",\"regionen\":[[540,55,240,35]],\"konfidenz\":0.95}\n```",
+  "```json\n{\"antwort\":\"Im rechten HD-Bild ist der Hover-Text 'Heliumballons' über dem offenen Inventarbrett sichtbar, ohne dass das Brett verdeckt oder verschoben ist.\",\"ja_nein\":\"ja\",\"regionen\":[[540,60,240,40]],\"konfidenz\":0.95}\n```"
+ ],
+ "cross": "xiaomi/mimo-v2.6-pro",
+ "cross_antwort": "JA, der Text \"Heliumballons\" ist im rechten HD-Bild über dem Inventarbrett sichtbar, ohne dass dieses verdeckt oder verschoben ist.",
+ "cross_stichproben": [
+  "JA, der Text \"Heliumballons\" ist im rechten HD-Bild über dem Inventarbrett sichtbar, ohne dass dieses verdeckt oder verschoben ist.",
+  "JA, im rechten HD-Bild ist der Hover-Text \"Heliumballons\" über dem Inventarbrett sichtbar, ohne dass das Brett verdeckt oder verschoben ist.",
+  "JA, der Hover-Text \"Heliumballons\" ist im rechten Bildbereich über dem Inventarbrett sichtbar, ohne dieses zu verdecken oder zu verschieben."
+ ],
+ "stichproben": 3,
+ "tokens": 2485,
+ "raumkatalog": "Zwei Figuren stehen im Innenraum eines Schiffes mit Kanone und Kugeln.",
+ "katalog_abgleich": {
+  "best_raum": "9",
+  "best_abstand": 32.4,
+  "raum_abstand": 32.4,
+  "zweiter": {
+   "raum": "65",
+   "abstand": 34.7
+  }
+ },
+ "magenta_anteil": 0.0,
+ "antwort": "Im rechten HD-Bild ist der Hover-Text 'Heliumballons' deutlich sichtbar ueber dem offenen Inventarbrett, ohne dass das Brett verdeckt oder verschoben ist.",
+ "ja_nein": "ja",
+ "ja_nein_gegenprobe": "ja",
+ "regionen": [
+  [
+   52,
+   60,
+   240,
+   40
+  ],
+  [
+   52,
+   55,
+   240,
+   35
+  ],
+  [
+   52,
+   60,
+   240,
+   40
+  ]
+ ],
+ "status_text": "beide Modelle einig: ja",
+ "anzahl": null
+}
