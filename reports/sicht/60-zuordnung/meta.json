@@ -1,0 +1,27 @@
+{
+ "issue": 60,
+ "title": "Sicht #60 Teil 5: Helle X-Flaeche in Raum 29 einem HD-Objekt/Kostuem zuordnen",
+ "room": 29,
+ "stand": "2026-12-19",
+ "fenster": [128, 80, 360, 504],
+ "findings": [
+  "Frischer Lauf 2026-12-19: SICHT_OUT=reports/sicht/60-zuordnung HD_TRACE_DRAW=1 HD_TRACE_ACTORS=1 sicht.sh 60 29 0 (Spielzeit 0, Abbruch nach 18 s). 34 h-/r-Paare in seq, Dump-Schritt 1; gewaehltes Paar h00006.ppm/r00006.ppm (F=6), Korrelation 0,977, mittlere Differenz 19,15, 228693 Pixel ueber Schwelle; ausrichtung.txt beginnt mit sicher. seq/, run/ und run.log vor dem Commit geloescht (Rohdumps nicht versioniert), kleiner Trace-Auszug in trace_auszug.txt.",
+  "X-Flaeche im HD-Dump (1280x960): gemessene groesste |dL|>150-Flaeche (194,94)-(225,131), 420 px (wie Sicht #60 Teil 3); im linken 8-Bit-Bild an dieser Stelle kein X. Trace-Koordinaten sind 4x der 640x480-Spielraum, der HD-Dump ist 2x (1280x960): X entspricht Trace-HD (388,188)-(450,262) bzw. 8-Bit (97,47)-(112,65).",
+  "Keine DRAW-Zeile passt: im ganzen Trace (F=0..100) sind 999 DRAW-Zeilen vorhanden, alle vom Typ 'DRAW kostuem actor=... costume=... cel=... hd=(x,y) 8bit=(x,y) blit=WxH'; keine einzige Zeile ueberdeckt die X-Box, auch nicht F=6 (dort 9 DRAW-Zeilen: Kostueme 0164/0166/0007/0008/0002 mit 8bit-Startpunkten 300,442 / 300,109 / 513,224 / 262,239 / 27,245 / 186,209 / 200,173 / 373,256 / 200,293). Ein Kostuem ist die X-Flaeche also nicht.",
+  "Passende Trace-Zeile ist das HD-Cursor-Overlay: 'F=6 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224) src=(0,0) dst=(280,124)' (Trace-Zeile 928 in hd_state.log, Quelle gfx.cpp Step 2.9 HD-Cursor-Overlay), zuvor 'F=0 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)' und 'F=0 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)'. Objekt 105 laut hd/object_map.json: name=system-cursor-icon, room 3, State-Datei 0=hd/objects/0003_system-cursor-icon_0000.png (weisses X mit dunkler Kontur, 320x224); idx=1 wird per hdPackState(1) auf Pack-State 0 abgebildet.",
+  "Koordinatenprobe stimmt exakt: CURSOR_HD zeichnet die 320x224-Quelle 1:1 in den 2560x1920-HD-Puffer bei dst=(280,124) (entspricht (140,62) im 1280-Dump). Die deckende Flaeche der Asset-Datei 0003_system-cursor-icon_0000.png hat Quell-BBox (108,64)-(171,139); auf den 1280-Dump abgebildet ergibt das (194,94)-(226,132), also die gemessene X-Flaeche (194,94)-(225,131). Damit ist die X-Flaeche der HD-Systemcursor obj=105 an der Mausposition (104,56), kein Raumobjekt und kein Kostuem.",
+  "8-Bit-Gegenstueck fehlt, weil der Cursor dort geblankt ist: cursor.cpp/gfx.cpp (Issue #58) setzen CursorMan.replaceCursor auf 1x1 blank, sobald das HD-Cursorobjekt aktiv ist; run.log zeigt 'CURSORBLIT ... w=1 h=1 hash=4b95f515' und die r*.ppm-Dumps enthalten keinen Cursor. Der spaetere Sicht-HTML-Bericht enthaelt den Befund und den Trace-Auszug.",
+  "Vision-Abnehmer: vision_gate.py gate --issue 60 --raum 29 --fenster 128,80,360,504 --frage \"Ist im rechten HD-Bild im linken oberen Bereich ein helles X-foermiges Symbol sichtbar, das im linken 8-Bit-Bild fehlt?\" -> Exitcode 0, Status bestanden, beide Modelle einig ja (Praeferenz xiaomi/mimo-v2.6-flash: helles X/Windrad im rechten HD-Bild, im 8-Bit fehlend; Gegenprobe xiaomi/mimo-v2.6-pro: ja). Belege kopiert nach vision_gate/ergebnis.json und vision_gate/montage.png; Abnahme bleibt bei Kolja ueber index.html.",
+  "Score-Zeile (Stand laut Auftrag, nicht erneut gemessen): COMI 12 offene Issues, 982 HD-Objekte, 0 fehlende State-Dateien. Issue #60 bleibt OPEN; kein Code/Fix, hd/ unveraendert."
+ ],
+ "questions": [
+  {
+   "text": "Die X-Flaeche in Raum 29 ist der HD-Systemcursor obj=105 (system-cursor-icon, Pack-State 0, hd/objects/0003_system-cursor-icon_0000.png) an der Mausposition (104,56), kein Kostuem und kein Raumobjekt. Wie soll Issue #60 damit weitergefuehrt werden?",
+   "options": [
+    "a) Als HD-Cursor-Overlay klaeren/schliessen: das X ist der absichtliche Mauszeiger, kein Darstellungsfehler; ggf. Cursor-Position/Form in Raum 29 pruefen.",
+    "b) Als Fix-Auftrag behalten: der HD-Cursor soll in Raum 29 nicht als helles X erscheinen (z.B. Cursor-Overlay unterdruecken oder andere Cursor-Form).",
+    "c) Etwas anderes: bitte im Sicht-HTML/Bild markieren, was statt des Cursors gemeint ist."
+   ]
+  }
+ ]
+}
