@@ -1,5 +1,5 @@
 {
- "status": "abgelehnt",
+ "status": "bestanden",
  "issue": "36",
  "raum": "9",
  "frage": "Ist im rechten HD-Bild der Hover-Text ueber dem offenen Inventarbrett sichtbar, ohne dass das Brett verdeckt oder verschoben ist?",
@@ -9,8 +9,59 @@
   480,
   120
  ],
- "zeit": "20261219-000706",
- "ordner": "/opt/data/worktrees/comi-build/reports/vision_gate/36-20261219-000706",
- "grund": "raum_bild_passt_nicht: das HD-Bild passt viel besser zu Raum 26 (Abstand 5.2) als zum angefragten Raum 9 (Abstand 54.8); falscher Raum oder falsches Bild. Beschreibung Raum 9: Zwei Figuren stehen im Innenraum eines Schiffes mit Kanone und Kugeln.",
- "hinweis": "das HD-Bild passt viel besser zu Raum 26 (Abstand 5.2) als zum angefragten Raum 9 (Abstand 54.8); falscher Raum oder falsches Bild. Beschreibung Raum 9: Zwei Figuren stehen im Innenraum eines Schiffes mit Kanone und Kugeln."
+ "zeit": "20261219-003313",
+ "ordner": "/opt/data/worktrees/comi-build/reports/vision_gate/36-20261219-003313",
+ "montage": "/opt/data/worktrees/comi-build/reports/vision_gate/36-20261219-003313/montage.png",
+ "primary": "xiaomi/mimo-v2.6-flash",
+ "primary_antwort": "{\"antwort\":\"Im rechten HD-Bild ist der Hover-Text 'Heliumballons' deutlich sichtbar und liegt über dem offenen Inventarbrett, ohne das Brett zu verdecken oder zu verschieben.\",\"ja_nein\":\"ja\",\"regionen\":[[570,45,240,45]],\"konfidenz\":0.95}",
+ "primary_stichproben": [
+  "{\"antwort\":\"Im rechten HD-Bild ist der Hover-Text 'Heliumballons' deutlich sichtbar und liegt über dem offenen Inventarbrett, ohne das Brett zu verdecken oder zu verschieben.\",\"ja_nein\":\"ja\",\"regionen\":[[570,45,240,45]],\"konfidenz\":0.95}",
+  "{\"antwort\":\"Im rechten HD-Bild ist der Hover-Text 'Heliumballons' deutlich sichtbar ueber dem offenen Inventarbrett, ohne dass das Brett verdeckt oder verschoben ist.\",\"ja_nein\":\"ja\",\"regionen\":[[570,45,240,45]],\"konfidenz\":0.95}",
+  "{\"antwort\":\"Im rechten HD-Bild ist der Hover-Text 'Heliumballons' deutlich sichtbar über dem offenen Inventarbrett, ohne dass das Brett verdeckt oder verschoben ist.\",\"ja_nein\":\"ja\",\"regionen\":[[560,45,260,45]],\"konfidenz\":0.95}"
+ ],
+ "cross": "xiaomi/mimo-v2.6-pro",
+ "cross_antwort": "JA, der Hover-Text \"Heliumballons\" ist im rechten HD-Bild deutlich sichtbar und liegt direkt über dem Inventarbrett, ohne dieses zu verdecken.",
+ "cross_stichproben": [
+  "JA, der Hover-Text \"Heliumballons\" ist im rechten HD-Bild deutlich sichtbar und liegt direkt über dem Inventarbrett, ohne dieses zu verdecken.",
+  "JA, der Hover-Text \"Heliumballons\" ist im rechten Bildbereich über dem Inventarbrett sichtbar, ohne dieses zu verdecken oder zu verschieben.",
+  "JA, der Hover-Text \"Heliumballons\" ist im rechten HD-Bild deutlich sichtbar und liegt direkt über dem Inventarbrett, ohne dieses zu verdecken."
+ ],
+ "stichproben": 3,
+ "tokens": 2484,
+ "raumkatalog": "Zwei Figuren stehen im Innenraum eines Schiffes mit Kanone und Kugeln.",
+ "katalog_abgleich": {
+  "best_raum": "9",
+  "best_abstand": 32.4,
+  "raum_abstand": 32.4,
+  "zweiter": {
+   "raum": "65",
+   "abstand": 34.8
+  }
+ },
+ "magenta_anteil": 0.0,
+ "antwort": "Im rechten HD-Bild ist der Hover-Text 'Heliumballons' deutlich sichtbar und liegt über dem offenen Inventarbrett, ohne das Brett zu verdecken oder zu verschieben.",
+ "ja_nein": "ja",
+ "ja_nein_gegenprobe": "ja",
+ "regionen": [
+  [
+   82,
+   45,
+   240,
+   45
+  ],
+  [
+   82,
+   45,
+   240,
+   45
+  ],
+  [
+   72,
+   45,
+   260,
+   45
+  ]
+ ],
+ "status_text": "beide Modelle einig: ja",
+ "anzahl": null
 }
