@@ -1,0 +1,67 @@
+{
+ "status": "bestanden",
+ "issue": "35",
+ "raum": "9",
+ "frage": "Ist im rechten HD-Bild an der Cursorposition eine Hand sichtbar?",
+ "fenster": [
+  110,
+  40,
+  240,
+  150
+ ],
+ "zeit": "20261219-060924",
+ "ordner": "/opt/data/worktrees/comi-w1/reports/vision_gate/35-20261219-060924",
+ "montage": "/opt/data/worktrees/comi-w1/reports/vision_gate/35-20261219-060924/montage.png",
+ "primary": "xiaomi/mimo-v2.6-flash",
+ "primary_antwort": "{\"antwort\":\"An der Cursorposition im HD-Bild ist ein weißer X-förmiger Cursor zu sehen, keine Hand.\",\"ja_nein\":\"nein\",\"regionen\":[[650,105,60,60]],\"konfidenz\":0.9}",
+ "primary_stichproben": [
+  "{\"antwort\":\"An der Cursorposition im HD-Bild ist ein weißer X-förmiger Cursor zu sehen, keine Hand.\",\"ja_nein\":\"nein\",\"regionen\":[[650,105,60,60]],\"konfidenz\":0.9}",
+  "```json\n{\"antwort\":\"An der Cursorposition ist ein weißer X-förmiger Cursor zu sehen, aber keine Hand.\",\"ja_nein\":\"nein\",\"regionen\":[[190,100,50,50]],\"konfidenz\":0.9}\n```",
+  "{\"antwort\":\"An der Cursorposition im HD-Bild ist ein weißer, vierzackiger Cursor sichtbar, aber keine Hand.\",\"ja_nein\":\"nein\",\"regionen\":[[650,105,60,60]],\"konfidenz\":0.85}"
+ ],
+ "cross": "xiaomi/mimo-v2.6-pro",
+ "cross_antwort": "NEIN, an der Cursorposition ist lediglich ein weißes Fadenkreuz zu sehen, während die Hand im unteren rechten Bildbereich des HD-Ausschnitts lokalisiert ist.",
+ "cross_stichproben": [
+  "NEIN, an der Cursorposition ist lediglich ein weißes Fadenkreuz zu sehen, während die Hand im unteren rechten Bildbereich des HD-Ausschnitts lokalisiert ist.",
+  "NEIN, an der Cursorposition ist lediglich ein weißes Fadenkreuz-Symbol zu sehen, während die Hand im unteren rechten Bildbereich positioniert ist.",
+  "NEIN, an der Cursorposition ist nur ein weißes Fadenkreuz zu sehen, keine Hand."
+ ],
+ "stichproben": 3,
+ "tokens": 3196,
+ "raumkatalog": "Zwei Figuren stehen im Innenraum eines Schiffes mit Kanone und Kugeln.",
+ "katalog_abgleich": {
+  "best_raum": "9",
+  "best_abstand": 0.1,
+  "raum_abstand": 0.1,
+  "zweiter": {
+   "raum": "12",
+   "abstand": 26.0
+  }
+ },
+ "magenta_anteil": 0.0,
+ "antwort": "An der Cursorposition im HD-Bild ist ein weißer X-förmiger Cursor zu sehen, keine Hand.",
+ "ja_nein": "nein",
+ "ja_nein_gegenprobe": "nein",
+ "regionen": [
+  [
+   162,
+   105,
+   60,
+   60
+  ],
+  [
+   190,
+   100,
+   50,
+   50
+  ],
+  [
+   162,
+   105,
+   60,
+   60
+  ]
+ ],
+ "status_text": "beide Modelle einig: nein",
+ "anzahl": null
+}
