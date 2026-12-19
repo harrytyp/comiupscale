@@ -1,0 +1,73 @@
+{
+ "status": "bestanden",
+ "issue": "63",
+ "raum": "72",
+ "frage": "Ist im rechten HD-Bild die Figur Mort im Fenster ohne eine grossflaechige deckend weisse Flaeche mit mehr als 500 zusammenhaengenden Pixeln dargestellt?",
+ "fenster": [
+  320,
+  400,
+  640,
+  480
+ ],
+ "zeit": "20261219-232132",
+ "ordner": "/opt/data/worktrees/comi-build/reports/vision_gate/63-20261219-232132",
+ "montage": "/opt/data/worktrees/comi-build/reports/vision_gate/63-20261219-232132/montage.png",
+ "primary": "xiaomi/mimo-v2.6-flash",
+ "primary_antwort": "```json\n{\"antwort\":\"Die Figur im HD-Bild ist stark zerstört und enthält keine grossflaechige deckend weisse Flaeche, sondern nur vereinzelte weisse Flecken und Konturen.\",\"ja_nein\":\"ja\",\"regionen\":[[380,100,120,180]],\"konfidenz\":0.85}\n```",
+ "primary_stichproben": [
+  "```json\n{\"antwort\":\"Die Figur im HD-Bild ist stark zerstört und enthält keine grossflaechige deckend weisse Flaeche, sondern nur vereinzelte weisse Flecken und Konturen.\",\"ja_nein\":\"ja\",\"regionen\":[[380,100,120,180]],\"konfidenz\":0.85}\n```",
+  "```json\n{\"antwort\":\"Die Figur im HD-Bild ist stark zerstört und weist große zusammenhängende weiße Flächen auf, insbesondere im Bereich des Oberkörpers und der Beine.\",\"ja_nein\":\"nein\",\"regionen\":[[340,100,140,180],[350,260,100,100]],\"konfidenz\":0.9}\n```",
+  "{\"antwort\":\"Die Figur im HD-Bild ist stark zerstört und enthält keine grossflaechige deckend weisse Flaeche, sondern dunkle, fleckige Artefakte.\",\"ja_nein\":\"ja\",\"regionen\":[[390,80,140,200]],\"konfidenz\":0.8}"
+ ],
+ "cross": "xiaomi/mimo-v2.6-pro",
+ "cross_antwort": "JA Im rechten HD-Bild ist die Figur Mort im Fensterbereich (oben links) dargestellt, ohne dass dort eine grossflächige deckend weisse Fläche mit mehr als 500 zusammenhängenden Pixeln zu sehen ist.",
+ "cross_stichproben": [
+  "JA Im rechten HD-Bild ist die Figur Mort im Fensterbereich (oben links) dargestellt, ohne dass dort eine grossflächige deckend weisse Fläche mit mehr als 500 zusammenhängenden Pixeln zu sehen ist.",
+  "JA Im rechten HD-Bild ist die Figur Mort im Fensterbereich (oben links) als dunkle Silhouette dargestellt, ohne eine grossflächige deckend weisse Fläche mit mehr als 500 zusammenhängenden Pixeln.",
+  "JA Im rechten HD-Bild ist die Figur Mort im Fensterbereich (oben links) ohne eine grossflächige deckend weisse Fläche dargestellt."
+ ],
+ "stichproben": 3,
+ "tokens": 5471,
+ "raumkatalog": "Ein Mann steht in einem gemütlichen, dunklen Zimmer mit Kamin und Dekorationen.",
+ "katalog_abgleich": {
+  "best_raum": "72",
+  "best_abstand": 5.3,
+  "raum_abstand": 5.3,
+  "zweiter": {
+   "raum": "12",
+   "abstand": 21.5
+  }
+ },
+ "magenta_anteil": 0.0,
+ "antwort": "Die Figur im HD-Bild ist stark zerstört und enthält keine grossflaechige deckend weisse Flaeche, sondern nur vereinzelte weisse Flecken und Konturen.",
+ "ja_nein": "ja",
+ "ja_nein_gegenprobe": "ja",
+ "regionen": [
+  [
+   380,
+   100,
+   120,
+   180
+  ],
+  [
+   340,
+   100,
+   140,
+   180
+  ],
+  [
+   350,
+   260,
+   100,
+   100
+  ],
+  [
+   390,
+   80,
+   140,
+   200
+  ]
+ ],
+ "status_text": "beide Modelle einig: ja",
+ "anzahl": null
+}
