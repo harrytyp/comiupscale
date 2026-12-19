@@ -1,0 +1,20 @@
+{
+  "issue": 60,
+  "title": "Sicht #60 Teil 6: X-Flaeche in Raum 29 vor dem ersten Klick (Aufnahme A)",
+  "room": 29,
+  "stand": "2026-12-19",
+  "fenster": [
+    128,
+    80,
+    360,
+    504
+  ],
+  "findings": [
+    "Aufnahme A (vor dem ersten Klick), frischer Lauf 2026-12-19: SICHT_OUT=reports/sicht/60-xclick SICHT_CMD_FILE=vorclick.cmds (room 29) SICHT_CMD_WARTE=9 SICHT_CMD_DELAY=2 SICHT_FRAMES=45 HD_TRACE_DRAW=1 HD_TRACE_ACTORS=1 bash /opt/data/projects/comi-hd/autopilot/sicht.sh 60 29 0. 47 h-/r-Paare, Abbruch nach 23 s, rc=0.",
+    "Trace/run.log: room 29 queued for frame 32 (F=32 ROOM CHANGE: entering room 29); sicht.sh waehlte h00012/r00012 (frame=37, t=185), also nach dem Warten auf Raum 29. Korrelation 0,977, mittlere Differenz 19,13, ausrichtung.txt beginnt mit sicher, meta.json:room 29, kein ersatzpaar.",
+    "X-Flaeche im Fenster 128,80,360,504 (hd.png 1280x960, 8bit.png auf 1280x960 skaliert, Luma, |dL|>150): groesste zusammenhaengende Flaeche 421 px, BBox (194,94)-(225,131), in allen 16 von sicht.sh geprueften Paaren (jedes dritte, frame=1..136) identisch; im 8-Bit-Bild fehlt das X. Summe der |dL|>150-Pixel im Fenster 716.",
+    "Trace run/hd_state.log: 139 Zeilen CURSOR_HD obj=105 von F=0 bis F=138, alle mit mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224) dst=(280,124); Aufnahme A enthaelt noch keinen Klick (vor Klick: 139 Zeilen, nach Klick: 0).",
+    "seq/, run/ und run.log vor dem Commit geloescht (Rohdumps nicht versioniert)."
+  ],
+  "questions": []
+}
