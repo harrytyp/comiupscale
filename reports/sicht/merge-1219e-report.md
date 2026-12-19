@@ -13,9 +13,9 @@ liefert Exitcode 2 wegen zwei Trailing-Whitespace-Zeilen in
 
 ```
 reports/sicht/60-zuordnung/index.html:32: trailing whitespace.
-+  
++
 reports/sicht/60-zuordnung/index.html:34: trailing whitespace.
-+  
++
 ```
 
 Erfolgskriterium verlangt `git diff --check` rc 0; damit kein `--no-ff`-Merge
