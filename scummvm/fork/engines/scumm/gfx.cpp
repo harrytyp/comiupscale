@@ -5315,9 +5315,18 @@ int step2_fgPixels = 0;
 								// den HD-Hintergrund angewendet. Damit bleibt der Schatten
 								// transparent und traegt keine eigene Farbe.
 								bool shadowApplied = false;
+								// Issue 29: Auf der Alpha-0-Schattenflaeche einer Figur mit
+								// ShadowMode 3 steht im 8-Bit-Paar ein dunkler Palettenindex
+								// gegen den sauberen Hintergrund (foregroundBelow). Fehlt der
+								// exakte Schattentabelleneintrag (shadowLevel < 0), bleibt dieser
+								// 8-Bit-Rest im Layer-Modell bisher stehen. Stattdessen wird der
+								// HD-Hintergrund mit dem Luma-Verhaeltnis von curP/cleanP
+								// abgedunkelt; ohne dunkelbaren Wert wird er wiederhergestellt.
+								const bool a0Schatten = layerModel && a->_shadowMode == 3 &&
+								                        maskY >= shadowMinY && foregroundBelow;
 								if ((layerModel || !keinShadowBlend) && havePair && _shadowPalette &&
 								    maskY >= shadowMinY && curP != cleanP &&
-								    (besitzer == (byte)ai || besitzer == (byte)255)) {
+								    (besitzer == (byte)ai || besitzer == (byte)255 || a0Schatten)) {
 									int shadowLevel = -1;
 									for (int lvl = 0; lvl < NUM_SHADOW_PALETTE; lvl++) {
 										if (_shadowPalette[(lvl << 8) + cleanP] == curP) {
@@ -5325,7 +5334,7 @@ int step2_fgPixels = 0;
 											break;
 										}
 									}
-									if (shadowLevel >= 0) {
+									if (shadowLevel >= 0 || a0Schatten) {
 										const byte *sc = _currentPalette + curP * 3;
 										const byte *cc = _currentPalette + cleanP * 3;
 										const int sl = 3 * sc[0] + 6 * sc[1] + sc[2];
@@ -5360,6 +5369,15 @@ int step2_fgPixels = 0;
 								if (shadowApplied) {
 									// Schon als transparente Abdunklung gezeichnet.
 									// Regel 2 (RENDER-RULES): Schatten dunkelt ab, malt nichts Eigenes.
+								} else if (a0Schatten) {
+									// Kein dunkelbarer Luma-Wert (sa == 0): den 8-Bit-Rest
+									// nicht stehen lassen, sondern den HD-Hintergrund holen.
+									const int bgRX = MIN(maskX + camX, bgBreite - 1);
+									const byte *bgPix = bgZeile + (size_t)bgRX * bgBpp;
+									dstRow[ox] = bgPix[0] | (bgPix[1] << 8) | (bgPix[2] << 16) | (0xFF << 24);
+									if (setztMaske)
+										maskDst[ox] = 1;
+									spyA0Bg++;
 								} else if (layerModel) {
 									// M2-Regel an dieser einen Stelle: maske8 ist die
 									// Clean-Differenz dieses Punktes, hdAlpha ist hier 0.
