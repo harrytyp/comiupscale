@@ -1,10 +1,25 @@
-# Issue #60 Teil 6: X-Flaeche in Raum 29 vor und nach dem ersten Klick (Zwischenstand)
+# Issue #60 Teil 6: X-Flaeche in Raum 29 vor und nach dem ersten Klick
 
-- Aufnahme A (vor Klick) abgeschlossen: frischer Lauf 2026-12-19, `sicht.sh 60 29 0`,
-  `SICHT_CMD_FILE=vorclick.cmds` (`room 29`), `SICHT_CMD_WARTE=9`, `SICHT_FRAMES=45`.
-  47 h-/r-Paare, Paar `h00012/r00012` (frame=37, nach `F=32 ROOM CHANGE: entering room 29`),
-  Korrelation 0,977, `ausrichtung.txt` beginnt `sicher`, kein `ersatzpaar`.
-  X-Flaeche im Fenster `128,80,360,504`: **421 px**, BBox `(194,94)-(225,131)`.
-  Trace: 139x `CURSOR_HD obj=105` (F=0..138), mpos `(104,56)`.
-  Vision-Gate: Exit 0 `bestanden`, beide Modelle einig `ja`.
-- Aufnahme B (nach erstem Klick) folgt in diesem Branch.
+## Aufnahme A (vor dem ersten Klick)
+- Frischer Lauf 2026-12-19, `SICHT_OUT="$PWD/reports/sicht/60-xclick"`, `SICHT_CMD_FILE="$PWD/reports/sicht/60-xclick/vorclick.cmds"` (`room 29`), `SICHT_CMD_WARTE=9`, `SICHT_CMD_DELAY=2`, `SICHT_FRAMES=45`, `HD_TRACE_DRAW=1 HD_TRACE_ACTORS=1 bash /opt/data/projects/comi-hd/autopilot/sicht.sh 60 29 0`.
+  47 h-/r-Paare, Abbruch nach 23 s, rc=0. `sicht.sh` waehlte `h00012/r00012` (frame=37, t=185); `run.log`/Trace belegen `ROOM 29 queued for frame 32` und `F=32 ROOM CHANGE: entering room 29`, das Paar liegt also nach dem Warten auf Raum 29. Korrelation 0,977, mittlere Differenz 19,13, `ausrichtung.txt` beginnt mit `sicher`, `meta.json:room` 29, kein `ersatzpaar`. Alle 16 von `sicht.sh` geprueften Paare (jedes dritte, frame=1..136) haben dieselbe X-Flaeche.
+- X-Flaeche im Fenster `128,80,360,504` (Luma, `|dL|>150`): groesste zusammenhaengende Flaeche **421 px**, BBox `(194,94)-(225,131)`, Summe `|dL|>150` 716 px; im 8-Bit-Bild fehlt das X.
+- Trace `run/hd_state.log`: **139** Zeilen `CURSOR_HD obj=105` (F=0..138), alle `mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224) dst=(280,124)`; vor Klick 139, nach Klick 0 (in A kein Klick).
+- Vision-Gate: `vision_gate.py gate --issue 60 --raum 29 --fenster 128,80,360,504 --frage "Ist im rechten HD-Bild im linken oberen Bereich ein helles X-foermiges Symbol sichtbar, das im linken 8-Bit-Bild fehlt?" --sicht reports/sicht/60-xclick` -> **Exit 0, Status bestanden**, beide Modelle einig `ja`. Belege `vision_gate/ergebnis.json`, `vision_gate/montage.png`.
+
+## Aufnahme B (nach dem ersten Klick)
+- Gleicher Ablauf, `SICHT_OUT="$PWD/reports/sicht/60-xclick/nachklick"`, `SICHT_CMD_FILE="$PWD/reports/sicht/60-xclick/nachklick/nachklick.cmds"` (Zeilen: `room 29`, Leerzeile, `click 104 56`), `SICHT_CMD_WARTE=9`, `SICHT_CMD_DELAY=2`, `SICHT_FRAMES=60`, gleiche Trace-Variablen, `sicht.sh 60 29 0`.
+  63 h-/r-Paare, Abbruch nach 25 s, rc=0. `run.log`: `ROOM 29 queued for frame 40` und `LEFT_CLICK 104 56` zwischen `CURSORBLIT 70` (t=13033) und `CURSORBLIT 71` (t=13229). `F=68` hat `userPut=1`, die erste `FRAMESTATE` mit `userPut=120` (t=13053) folgt direkt auf `F=68 step2info`; der Klick wirkt also ab **F=69**, die Szene bleibt Raum 29 (`F=40 ROOM CHANGE: entering room 29`).
+- Paarwahl: `sicht.sh`-Vorauswahl `h00015/r00015` war frame=46 (**vor** dem Klick). Wie in Teil 3/4 wurde aus derselben frischen Sequenz der erste Dump nach dem Klick gewaehlt: `h00023/r00023` (frame=70, t=350), da alle Nach-Klick-Paare dieselbe X-Flaeche zeigen. Korrelation 0,977, mittlere Differenz 19,17, `abweichung_pixel` 229113, `ausrichtung.txt` beginnt mit `sicher`, `meta.json:room` 29, kein `ersatzpaar`. Alle 13 von `sicht.sh` geprueften Nach-Klick-Paare (frames 73,82,...,181) und alle 8 Vor-Klick-Paare (frames 1..64) haben dieselbe X-Flaeche.
+- X-Flaeche nach dem Klick im selben Fenster `128,80,360,504` (Luma, `|dL|>150`): **421 px**, BBox `(194,94)-(225,131)`, Summe 716 px; im 8-Bit-Bild fehlt das X weiterhin.
+- Trace: **187** Zeilen `CURSOR_HD obj=105` (F=0..186), alle mit denselben Koordinaten. **Vor Klick (F=0..68): 69 Zeilen; nach Klick (F=69..186): 118 Zeilen**; kein Wechsel des Cursorobjekts. `run.log` bleibt `CURSORBLIT ... w=1 h=1 hash=4b95f515`.
+- Vision-Gate: gleicher Befehl mit `--sicht reports/sicht/60-xclick/nachklick` -> **Exit 0, Status bestanden**, beide Modelle einig `ja`. Belege `nachklick/vision_gate/ergebnis.json`, `nachklick/vision_gate/montage.png`.
+
+## Ergebnis, a/b/c und #35
+- X-Flaeche vor Klick **421 px**, nach Klick **421 px**; `CURSOR_HD obj=105` in B vor/nach Klick **69/118** Zeilen. Das X **verschwindet nach dem ersten Klick nicht**, sondern bleibt mit identischer Flaeche und BBox stehen.
+- Fuer die Frage a/b/c: Zu **a** passt, dass die Flaeche der HD-Systemcursor `obj=105` an `mpos=(104,56)` ist (Teil 5) und nach dem Klick unveraendert weitergezeichnet wird. Gegen **b** (Zwischenzustand/Fade) spricht, dass die Flaeche vor und nach dem Klick identisch 421 px misst und in allen geprueften Vor-/Nach-Klick-Paaren konstant bleibt; fuer **c** gibt es keinen anderen Befund.
+- Mit **#35** zusammen: Das dort beschriebene Muster "Cursor-Glitch am Start, verschwindet nach dem ersten Klick" tritt fuer diese X-Flaeche in Raum 29 nicht ein; das X bleibt nach dem Klick. Der X-Cursor in Raum 29 ist damit ein stehender HD-Mauszeiger (obj=105) und nicht das in #35 beschriebene klicktransiente Verhalten. Kein Code, kein Fix; Issue #60 bleibt OPEN.
+
+## Belege und Score
+- Belege in `reports/sicht/60-xclick/` (`8bit.png`, `hd.png`, `diff.png`, `ausrichtung.txt`, `messung.txt`, `meta.json`, `index.html`, `vision_gate/ergebnis.json`, `vision_gate/montage.png`, `trace_auszug.txt`, `vorclick.cmds`) und `reports/sicht/60-xclick/nachklick/` (gleiche Dateien plus `nachklick.cmds`, `sicht_cmd.log`); `seq/`, `run/` und `run.log` vor dem Commit geloescht.
+- Score-Lauf `/opt/data/local/comi-hd-repo/venv/bin/python3 /opt/data/scripts/score_projects.py`: am 2026-12-19T05:33:30Z `COMI: 12 offene Issues, 982 HD-Objekte, 0 fehlende State-Dateien` (Erwartung); erneut am 2026-12-19T05:42:42Z `COMI: 7 offene Issues, 982 HD-Objekte, 0 fehlende State-Dateien` (offene Issues waehrend der Lane anderswo gesenkt). Issue #60 bleibt OPEN.
