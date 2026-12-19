@@ -44,6 +44,9 @@ public:
 	/** Return whether the mouse cursor is visible. */
 	bool isVisible();
 
+	/** Return whether the current cursor's pixel format came from a real Surface. */
+	bool isCursorFormatAuthoritative() const;
+
 	/** Aktuelles Cursorsymbol als Rohdaten, fuer Aufnahmen und Tests (Issue #35). */
 	bool getCursorData(const byte **surface, const byte **mask, const byte **palette,
 	                   int *w, int *h, int *hotspotX, int *hotspotY, int *keyColor,
@@ -281,13 +284,14 @@ private:
 		int _hotspotY;
 		uint32 _keycolor;
 		bool _dontScale;
+		bool _formatAuthoritative;
 
 		uint _size;
 
 		// _surf set to default by Graphics::Surface default constructor
-		Cursor() : _mask(0), _visible(false), _hotspotX(0), _hotspotY(0), _keycolor(0), _dontScale(false), _size(0) {}
+		Cursor() : _mask(0), _visible(false), _hotspotX(0), _hotspotY(0), _keycolor(0), _dontScale(false), _formatAuthoritative(false), _size(0) {}
 
-		Cursor(const Surface &surf, int hotspotX, int hotspotY, uint32 keycolor, bool dontScale, const byte *mask);
+		Cursor(const Surface &surf, int hotspotX, int hotspotY, uint32 keycolor, bool dontScale, const byte *mask, bool formatAuthoritative);
 		~Cursor();
 	};
 
@@ -309,6 +313,8 @@ private:
 	bool _locked;
 
 	bool systemSupportsCursorMask(const byte *mask, uint width, uint height);
+	void pushCursorInternal(const Surface &surf, int hotspotX, int hotspotY, uint32 keycolor, bool dontScale, const byte *mask, bool formatAuthoritative);
+	void replaceCursorInternal(const Surface &surf, int hotspotX, int hotspotY, uint32 keycolor, bool dontScale, const byte *mask, bool formatAuthoritative);
 };
 /** @} */
 } // End of namespace Graphics

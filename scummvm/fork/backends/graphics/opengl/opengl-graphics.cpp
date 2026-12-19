@@ -30,6 +30,7 @@
 #include "graphics/opengl/debug.h"
 
 #include "common/array.h"
+#include "graphics/cursorman.h"
 #include "common/textconsole.h"
 #include "common/translation.h"
 #include "common/algorithm.h"
@@ -1099,8 +1100,13 @@ void OpenGLGraphicsManager::setMouseCursor(const void *buf, uint w, uint h, int 
 		// HACK: The engine reports _system->getScreenFormat() as the cursor
 		// format, but SCUMM cursors are always 8-bit CLUT8 even when the
 		// screen format has been changed to RGBA32 (HD mode). If the reported
-		// format doesn't match 1 byte per pixel, force CLUT8.
-		if (inputFormat.bytesPerPixel != 1)
+		// format doesn't match 1 byte per pixel, force CLUT8. Cursors handed
+		// over as a real Surface carry an authoritative format (e.g. the
+		// RGBA32 HD wait symbol), so keep their format when the upload path
+		// supports it.
+		if (inputFormat.bytesPerPixel != 1 &&
+		    (!CursorMan.isCursorFormatAuthoritative() ||
+		     (inputFormat.bytesPerPixel != 2 && inputFormat.bytesPerPixel != 4)))
 			inputFormat = Graphics::PixelFormat::createFormatCLUT8();
 	} else {
 		inputFormat = Graphics::PixelFormat::createFormatCLUT8();
@@ -1315,7 +1321,7 @@ void OpenGLGraphicsManager::setMouseCursor(const void *buf, uint w, uint h, int 
 	recalculateCursorScaling();
 
 	// HD cursor scaling: auto-detect from game screen size
-	if (_gameScreen && _gameScreen->getWidth() > 640) {
+	if (!_cursorDontScale && _gameScreen && _gameScreen->getWidth() > 640) {
 		int hdScale = _gameScreen->getWidth() / 640;
 		_cursorHotspotXScaled *= hdScale;
 		_cursorHotspotYScaled *= hdScale;
