@@ -1,0 +1,31 @@
+{
+  "issue": 63,
+  "title": "After Guybrush picks up the pin, Mort the Gravedigger that appears isn't rendered correctly",
+  "room": 30,
+  "szenen_room": 72,
+  "stand": "2026-12-19",
+  "fenster": [320, 400, 640, 480],
+  "hd_root": "/opt/data/cache/scratch/63-kandidat-hd",
+  "findings": [
+    "Frischer Lauf 2026-12-19 in der Build-Lane: SICHT_OUT=reports/sicht/63-kandidat, SICHT_CMD_FILE=reports/konform/issue63/kandidat-cmd.txt, sicht.sh 63 30 160; rc=0, 200 h/r-Paare in 110 s, seq danach geloescht.",
+    "Eigenes HD-Root /opt/data/cache/scratch/63-kandidat-hd: alle 8 Top-Level-Eintraege aus hd/ per Symlink uebernommen, costumes/ als Verzeichnis mit 25302 Symlinks; genau die 12 LFLF_0072_AKOS_0365_aframe_0..11.png zeigen auf hd_candidate63/costumes/, alle uebrigen auf hd/costumes/. git status --porcelain hd/ vor und nach dem Lauf leer; hd/ unveraendert.",
+    "HD-Pfad in run.log: 'HD path from sibling: ./hd!', 'HD mode enabled, scale=4, path=./hd!', 25302 HD costume frames; Prozess-CWD war /opt/data/cache/scratch/63-kandidat-lauf mit hd -> /opt/data/cache/scratch/63-kandidat-hd.",
+    "Ablauf im hd_state.log: F=0 ROOM CHANGE room 30, JEV INV count=0; F=119 obj=707 voodoo-pin-object where=1; F=138 ROOM CHANGE room 72, JEV INV count=1 objs=707, Mort actor i=4 costume=0365 room=72; F=138..178 DRAW kostuem actor=4 costume=0365 cel=0..11; F=150 costume HIT actor=4 costume=0365 cel=0; F=179 zurueck in room 30, Pin im Inventar (count=1).",
+    "Gewaehlter Frame: seq-Shot 00051 mit frames.txt '00051 frame=154 arm=0 t=770'; Logzeile 'F=154 DRAW kostuem actor=4 costume=0365 cel=0 hd=(1008,972) 8bit=(252,243) blit=576x624 sort=380' (Vorbild run63d F=256, ebenfalls Cel 0).",
+    "Paar h00051/r00051: Korrelation 0.851 -> ausrichtung.txt beginnt mit 'sicher'; mittlere Summen-Differenz 16.34, abweichende Pixel (>25) 119688 im Vollbild, davon 60944 (Mittel 35.51) im Fenster 320,400,640,480.",
+    "Weissblock-Messung im Fenster 320,400,640,480 (RGB alle Kanaele >=250): HD 1 px, 8-Bit 0 px. In der Mort-Box (HD 288x312@504,486; 8-Bit 144x156@252,243) ebenfalls HD 1 px gegen 8-Bit 0 px. Vergleich Produktionspack 8c54a8d9: HD 7105 px gegen 8-Bit 0 px -> Reduktion 7105 auf 1 px.",
+    "measure_mort63.py mit HD_ROOT=/opt/data/cache/scratch/63-kandidat-hd: 12/12 Dateien, 576x624, Anker/Blit 4.000, Maske IoU 0.9967 (unveraendert), Textur frame0 white=67 px innerhalb der 8-Bit-Silhouette statt 28811 (Produktionspack); die alte Produktions-Assertion 'white > 20000' schlaegt daher erwartungsgemaess fehl, alle uebrigen Pruefungen bestehen.",
+    "Meta fuehrt room=30 gemaess Auftrag (Ausloeser Pin in Raum 30); die Folge-Szene mit Mort ist laut Log Raum 72.",
+    "Vision-Gate: bis 2026-12-21T10:30:40Z RATE_LIMITED, Aufruf gemaess Briefing ausgelassen; keine Abnahme, kein ergebnis.json/montage.png, #63 bleibt OFFEN."
+  ],
+  "questions": [
+    {
+      "text": "Der Kandidatenpack-Lauf misst im Fenster 320,400,640,480 HD 1 px Weissblock gegen 8-Bit 0 px (vorher 7105 px). Das Vision-Gate ist bis 2026-12-21T10:30:40Z RATE_LIMITED und wurde nicht aufgerufen. Soll nach Ablauf das Gate nachgeholt und das Kandidatenpack uebernommen werden?",
+      "options": [
+        "a) Gate nach Ablauf nachholen; bei Exit 0 Kandidatenpack in eigenes Root/Produktionsentscheidung uebernehmen.",
+        "b) Kandidatenpack nur als Messbeleg archivieren, echte HD-Neuzeichnung fuer AKOS 0365 besorgen.",
+        "c) #63 ohne Kandidatenpack weiter offen halten."
+      ]
+    }
+  ]
+}

@@ -1863,7 +1863,7 @@ static void hdBuildScaledCursor(const byte *px, const byte *mask, const byte *pa
 	c.ready = true;
 }
 
-static void hdDrawCursorInto(Graphics::Surface *surf, int k, int mx, int my) {
+static void hdDrawCursorInto(Graphics::Surface *surf, int k, int mx, int my, const byte *fallbackPal) {
 	const byte *px = nullptr, *mask = nullptr, *pal = nullptr;
 	int cw = 0, ch = 0, hsx = 0, hsy = 0, key = -1, pstart = 0, pcount = 0, bpp = 1;
 	if (!CursorMan.getCursorData(&px, &mask, &pal, &cw, &ch, &hsx, &hsy, &key, &pstart, &pcount, &bpp)) {
@@ -1871,6 +1871,11 @@ static void hdDrawCursorInto(Graphics::Surface *surf, int k, int mx, int my) {
 		if (++miss % 30 == 1)
 			warning("CURSORDUMP: kein Cursor (%d. Aufruf)", miss);
 		return;
+	}
+	if (!pal && fallbackPal) {
+		pal = fallbackPal;
+		pstart = 0;
+		pcount = 256;
 	}
 	{ static int hit = 0; if (++hit % 30 == 1) warning("CURSORDUMP: da w=%d h=%d bpp=%d pal=%d vis=%d", cw, ch, bpp, pal ? 1 : 0, (int)CursorMan.isVisible()); }
 	if (!px || !cw || !ch || k < 1)
@@ -6069,7 +6074,7 @@ int step2_fgPixels = 0;
 	// ueberschrieben. Deshalb wird er hier mitgezeichnet; sonst fehlt er im fertigen Bild
 	// oder bleibt als Rest der vorigen Szene stehen (Issue #35).
 	if (_hdCursorObject == 0 && _hdComposite.getPixels())
-		hdDrawCursorInto(&_hdComposite, _hdScale, _mouse.x, _mouse.y);
+		hdDrawCursorInto(&_hdComposite, _hdScale, _mouse.x, _mouse.y, _currentPalette);
 
 	// Vor dem Blanken pruefen, ob es fuer das Cursorobjekt in diesem Raum eine Flaeche gibt.
 	// Fehlte sie, blieb der Systemcursor geblankt stehen und das Symbol war weg (Issue #35).
@@ -6616,7 +6621,7 @@ int step2_fgPixels = 0;
 			if (hdDbg(kHdDbgDumpCursor)) {
 				Graphics::Surface mitCursor;
 				mitCursor.copyFrom(_hdComposite);
-				hdDrawCursorInto(&mitCursor, 4, _mouse.x, _mouse.y);
+				hdDrawCursorInto(&mitCursor, 4, _mouse.x, _mouse.y, _currentPalette);
 				char cpath[512];
 				snprintf(cpath, sizeof(cpath), "%s/h%05d_cur.ppm", hdSeqDir, hdSeqNo);
 				hdWriteCompositeShotScaled(&mitCursor, cpath, 2);

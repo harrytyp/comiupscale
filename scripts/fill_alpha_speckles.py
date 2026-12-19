@@ -90,11 +90,12 @@ def repariere(img, max_hole):
     return out, len(treffer), int(kreis.sum())
 
 
-def repariere_nur_alpha(img, max_hole=64):
-    """Wie ``repariere``, aber nur der Alpha-Kanal wird geaendert (RGB bytegleich)."""
+def repariere_nur_alpha(img, max_hole=64, methode="median"):
+    """Wie ``repariere``, aber nur Alpha geglaettet geschlossen (RGB bytegleich)."""
     if img is None or img.ndim != 3 or img.shape[2] != 4:
         return img, 0, 0
-    alpha_neu, anzahl, px, _big, _mask = schliesse_kleine_alpha_inseln(img[:, :, 3], max_hole)
+    alpha_neu, anzahl, px, _big, _mask = schliesse_kleine_alpha_inseln(
+        img[:, :, 3], max_hole, methode)
     out = img.copy()
     out[:, :, 3] = alpha_neu
     return out, anzahl, px
@@ -151,6 +152,8 @@ def main():
                     help='Quelle direkt ueberschreiben (nur nach Sicherung)')
     ap.add_argument('--alpha-only', action='store_true',
                     help='nur Alpha fuellen, RGB bleibt bytegleich')
+    ap.add_argument('--method', choices=('median', 'mean'), default='median',
+                    help='Nachbarschaftswert beim Glaetten (Standard: median, kantenerhaltend)')
     ap.add_argument('--count', action='store_true',
                     help='nur messen (8er-Nachbarschaft, < max-hole px)')
     ap.add_argument('--min-file-px', type=int, default=0,
@@ -177,7 +180,7 @@ def main():
         dst = os.path.join(args.output, name)
         img = cv2.imread(src, cv2.IMREAD_UNCHANGED)
         if args.alpha_only:
-            neu, anzahl, px = repariere_nur_alpha(img, args.max_hole)
+            neu, anzahl, px = repariere_nur_alpha(img, args.max_hole, args.method)
         else:
             neu, anzahl, px = repariere(img, args.max_hole)
         if anzahl:
