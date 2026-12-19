@@ -1,0 +1,43 @@
+{
+ "status": "unklar",
+ "issue": "60",
+ "raum": "29",
+ "frage": "Ist im rechten HD-Bild oben links in einem senkrecht gestreiften Bereich ein Stundenglas-Wartesymbol sichtbar?",
+ "fenster": [
+  0,
+  0,
+  320,
+  240
+ ],
+ "zeit": "20261219-102635",
+ "ordner": "/opt/data/worktrees/comi-build/reports/vision_gate/60-20261219-102635",
+ "montage": "/opt/data/worktrees/comi-build/reports/vision_gate/60-20261219-102635/montage.png",
+ "primary": "xiaomi/mimo-v2.6-flash",
+ "primary_antwort": "[FEHLER] {\"error\": {\"message\": \"You've reached your weekly usage limit for your plan. Your limit resets at 2026-12-21T10:30:40.347Z. Please wait for the window to reset or upgrade your plan to continue.\", \"type\": \"rate_limit_error\", \"code\": \"RATE_LIMITED\"}}",
+ "primary_stichproben": [
+  "[FEHLER] {\"error\": {\"message\": \"You've reached your weekly usage limit for your plan. Your limit resets at 2026-12-21T10:30:40.347Z. Please wait for the window to reset or upgrade your plan to continue.\", \"type\": \"rate_limit_error\", \"code\": \"RATE_LIMITED\"}}",
+  "[FEHLER] {\"error\": {\"message\": \"You've reached your weekly usage limit for your plan. Your limit resets at 2026-12-21T10:30:40.347Z. Please wait for the window to reset or upgrade your plan to continue.\", \"type\": \"rate_limit_error\", \"code\": \"RATE_LIMITED\"}}",
+  "[FEHLER] {\"error\": {\"message\": \"You've reached your weekly usage limit for your plan. Your limit resets at 2026-12-21T10:30:40.347Z. Please wait for the window to reset or upgrade your plan to continue.\", \"type\": \"rate_limit_error\", \"code\": \"RATE_LIMITED\"}}"
+ ],
+ "cross": "xiaomi/mimo-v2.6-pro",
+ "cross_antwort": "[FEHLER] {\"error\": {\"message\": \"You've reached your weekly usage limit for your plan. Your limit resets at 2026-12-21T10:30:40.347Z. Please wait for the window to reset or upgrade your plan to continue.\", \"type\": \"rate_limit_error\", \"code\": \"RATE_LIMITED\"}}",
+ "cross_stichproben": [
+  "[FEHLER] {\"error\": {\"message\": \"You've reached your weekly usage limit for your plan. Your limit resets at 2026-12-21T10:30:40.347Z. Please wait for the window to reset or upgrade your plan to continue.\", \"type\": \"rate_limit_error\", \"code\": \"RATE_LIMITED\"}}",
+  "[FEHLER] {\"error\": {\"message\": \"You've reached your weekly usage limit for your plan. Your limit resets at 2026-12-21T10:30:40.347Z. Please wait for the window to reset or upgrade your plan to continue.\", \"type\": \"rate_limit_error\", \"code\": \"RATE_LIMITED\"}}",
+  "[FEHLER] {\"error\": {\"message\": \"You've reached your weekly usage limit for your plan. Your limit resets at 2026-12-21T10:30:40.347Z. Please wait for the window to reset or upgrade your plan to continue.\", \"type\": \"rate_limit_error\", \"code\": \"RATE_LIMITED\"}}"
+ ],
+ "stichproben": 3,
+ "tokens": 0,
+ "raumkatalog": "Aussenraum mit Figuren und Wasser, kein Menue oder Logo.",
+ "katalog_abgleich": {
+  "best_raum": "9",
+  "best_abstand": 44.5,
+  "raum_abstand": 67.0,
+  "zweiter": {
+   "raum": "55",
+   "abstand": 45.3
+  }
+ },
+ "magenta_anteil": 0.0,
+ "status_text": "primaeres Modell nicht erreichbar"
+}
