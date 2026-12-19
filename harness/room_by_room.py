@@ -80,7 +80,11 @@ def main():
     for raum in raeume:
         if raum in fertig:
             continue
-        ergebnis = messe(raum)
+        try:
+            ergebnis = messe(raum)
+        except Exception as exc:  # noqa: BLE001
+            print("Raum %-4s Fehler: %s" % (raum, exc), flush=True)
+            ergebnis = None
         if ergebnis is None:
             print("Raum %-4s keine Aufnahme" % raum, flush=True)
             with open(CSV, "a", newline="") as f:
