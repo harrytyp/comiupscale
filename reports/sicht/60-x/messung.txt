@@ -1,0 +1,9 @@
+basis=h00029.ppm/r00029.ppm
+korrelation=0.9751
+abweichung_pixel=241866
+wahl=groesste native HD-vs-8-Bit-Abweichung (r 640x480 auf h 1280x960), Plateau >=99,5% vom Max -> fruehester Frame nach Raumwechsel 30->29
+gewaehlt=idx=29 frame=88 t=440 (erster Plateau-Frame im eingeschwungenen Raum 29)
+plateau_idx_settled_raum29=29,35,41,47 (max_mae 6,6916)
+x_anteil_alle_raum29_frames=420 px |dL|>150, bbox hd (194,94)-(225,131), konstant in Start und eingeschwungenem Raum 29
+x_anteil_raum30_frames=0 (groesste |dL|>150-Flaeche 103 px bei hd (374,359)-(393,398), keine X-Flaeche im linken oberen Bereich)
+grund_der_wahl=X-Anteil in allen eingeschwungenen Raum-29-Frames gleich (420 px, X steht); deshalb dokumentierte Regel (groesste HD-vs-8-Bit-Abweichung, fruehester Plateau-Frame)
