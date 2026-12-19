@@ -1,0 +1,48 @@
+{
+ "status": "bestanden",
+ "issue": "60",
+ "raum": "29",
+ "frage": "Sind im rechten HD-Bild im Fenster oben links vier senkrechte Bildmuell-Streifen sichtbar?",
+ "fenster": [
+  0,
+  0,
+  320,
+  240
+ ],
+ "zeit": "20261219-065919",
+ "ordner": "/opt/data/worktrees/comi-w2/reports/vision_gate/60-20261219-065919",
+ "montage": "/opt/data/worktrees/comi-w2/reports/vision_gate/60-20261219-065919/montage.png",
+ "primary": "xiaomi/mimo-v2.6-flash",
+ "primary_antwort": "{\"antwort\":\"Im rechten HD-Bild ist im Fenster oben links kein Bereich mit vier senkrechten Bildmüll-Streifen zu sehen; dort befinden sich Blätter und Himmel.\",\"ja_nein\":\"nein\",\"regionen\":[],\"konfidenz\":0.85}",
+ "primary_stichproben": [
+  "{\"antwort\":\"Im rechten HD-Bild ist im Fenster oben links kein Bereich mit vier senkrechten Bildmüll-Streifen zu sehen; dort befinden sich Blätter und Himmel.\",\"ja_nein\":\"nein\",\"regionen\":[],\"konfidenz\":0.85}",
+  "{\"antwort\":\"Im rechten HD-Bild ist im oberen linken Bereich kein Fenster mit vier senkrechten Bildmüll-Streifen zu sehen; dort befinden sich nur Baumkronen und Himmel.\",\"ja_nein\":\"nein\",\"regionen\":[],\"konfidenz\":0.85}",
+  "{\"antwort\":\"Im rechten HD-Bild ist im Fenster oben links kein Bereich mit vier senkrechten Bildmüll-Streifen zu sehen; dort befinden sich nur Baumkronen und Himmel.\",\"ja_nein\":\"nein\",\"regionen\":[],\"konfidenz\":0.85}"
+ ],
+ "cross": "xiaomi/mimo-v2.6-pro",
+ "cross_antwort": "NEIN Im Fenster oben links sind keine senkrechten Bildmuell-Streifen sichtbar, sondern lediglich die Darstellung von Blaettern und Himmel.",
+ "cross_stichproben": [
+  "NEIN Im Fenster oben links sind keine senkrechten Bildmuell-Streifen sichtbar, sondern lediglich die Darstellung von Blaettern und Himmel.",
+  "NEIN, im Fenster oben links sind keine senkrechten Bildmuell-Streifen sichtbar, sondern nur die gruene Blattstruktur.",
+  "NEIN Im Fenster oben links sind keine senkrechten Bildmuell-Streifen sichtbar, sondern lediglich die Darstellung von Blaettern und Himmel."
+ ],
+ "stichproben": 3,
+ "tokens": 5219,
+ "raumkatalog": "Aussenraum mit Figuren und Wasser, kein Menue oder Logo.",
+ "katalog_abgleich": {
+  "best_raum": "29",
+  "best_abstand": 0.3,
+  "raum_abstand": 0.3,
+  "zweiter": {
+   "raum": "87",
+   "abstand": 44.3
+  }
+ },
+ "magenta_anteil": 0.0,
+ "antwort": "Im rechten HD-Bild ist im Fenster oben links kein Bereich mit vier senkrechten Bildmüll-Streifen zu sehen; dort befinden sich Blätter und Himmel.",
+ "ja_nein": "nein",
+ "ja_nein_gegenprobe": "nein",
+ "regionen": [],
+ "status_text": "beide Modelle einig: nein",
+ "anzahl": null
+}
