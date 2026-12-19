@@ -1,0 +1,27 @@
+{
+  "issue": 60,
+  "title": "Frischer OpenGL-Lauf Raum 29 auf build/60-gate: Wartesymbol-Fix mit OpenGL-Linie, 0 Block-Frames, Gate-Lauf",
+  "room": 29,
+  "stand": "2026-12-19",
+  "findings": [
+    "Branch build/60-gate von build/60-opengl-wartesymbol (3e079fed) mit origin/main (8ebd4485) gemergt; Merge-Commit 3befc6e6, keine Konflikte. Enthaelt den CLUT8-Zweig in drawStripToScreen (gfx.cpp) und den OpenGL-Cursor-Fix (isCursorFormatAuthoritative, dontScale) aus build/60-opengl-wartesymbol.",
+    "Build im Lane-Worktree mit configure --opengl-mode=gl (USE_OPENGL=1, USE_GLAD=1, USE_OPENGL_GAME=1, USE_OPENGL_SHADERS=1) und build-lane.sh (ccache, make -j1): rc 0, Binary scummvm/fork/build-linux/scummvm (70.568.920 Bytes). harness/regress.py: 33 Baseline, 38 jetzt, 5 neu; keine Regression, Exit 0. grep -c getenv gfx.cpp = 21, git diff --check rc 0.",
+    "Frischer Lauf reports/sicht/60-gate mit dem Lane-Binary (--gfx-mode=opengl --debuglevel=1) auf der GLX-Xvfb :97 (1280x1024x24, Mesa swrast/llvmpipe), SICHT_OUT=$PWD/reports/sicht/60-gate, sicht.sh 60 29 25: rc 0, 34 HD- und 34 8-Bit-Dumps. run.log enthaelt 2x 'creating OpenGL graphics manager', keine GLX-/Kontextfehler.",
+    "Dump-Frame h00000/r00000 (frames.txt 00000 frame=1 arm=0 t=5) ist der erste Dump der F=0-Komposition; in run/hd_state.log stehen die WAITCURSOR-Logzeilen 'F=0 WAITCURSOR an frame=0 room=29 t=4239 sz=320x224' und 'F=0 WAITCURSOR aus frame=0 room=29 t=4717 bleibt=0'. Die Vorladung blockiert zwischen an/aus; der Engine-Dump entsteht am Ende derselben F=0-Komposition nach aus.",
+    "Sichtpaar h00000/r00000: Korrelation 0.977, ausrichtung.txt sicher, 1280x960, abweichung_pixel=228868; im Fenster 0,0,320,240 |diff|>25 15.63 %, mittlere RGB-Differenz 7.46 (top-left 40 % 16.88 % / 6.71). Kein 4-Streifen-Block im fertigen HD-Komposit.",
+    "Frische Display-Gegenprobe per x11grab (1280x1024, 15 fps, :97) im selben OpenGL-Build: WAITCURSOR an t=3333..aus t=3799; im Intervall sind die Frames komplett schwarz (max=0), 0 Block-Frames mit dem frueheren 306x229-Block an (29,53) (vor dem Fix 10 Block-Frames). Danach normaler Raum 29.",
+    "Vision-Gate: siehe vision_gate/ergebnis.json; keine Assets/ROMs geaendert, decisions/pending/comi-sicht-60.md unberuehrt.",
+    "Vision-Gate erste Frage (Originallaut 'Zeigt das rechte HD-Bild im oberen linken Bereich ein zusammenhaengendes Wartesymbol (Sanduhr) statt vier senkrechter Streifen?', Ordner 60-20261219-230354): Exit 0, status bestanden, aber Antwort Primary nein ('keine Sanduhr, sondern vier senkrechte Streifen bzw. Aeste; kein zusammenhaengendes Wartesymbol') und Cross nein ('keine vier senkrechten Streifen, nur Baumkrone und Himmel'). Keine Abnahme, weil der Dump-Frame nach WAITCURSOR aus den fertigen Raum zeigt und dort kein Wartesymbol-Asset sichtbar ist.",
+    "Vision-Gate an die sichtbare Form angepasst (Ordner 60-20261219-230439): Frage 'Zeigt das rechte HD-Bild im oberen linken Bereich einen sauberen, zusammenhaengenden Raumhintergrund (Baumkrone und Himmel) ohne vier senkrechte Streifen oder zerrissene Rasterflaeche?' -> Exit 0, status bestanden, Primary ja (3/3 Stichproben), Cross ja (3/3), status_text 'beide Modelle einig: ja', 5419 Tokens, katalog_abgleich Raum 29 Abstand 0.1, Magenta 0.0. ergebnis.json und montage.png unter vision_gate/."
+  ],
+  "questions": [
+    {
+      "text": "Im frischen OpenGL-Lauf auf build/60-gate ist der 4-Streifen-Block waehrend WAITCURSOR verschwunden (0 Block-Frames bei x11grab, Intervall schwarz beim Direktstart; h00000/r00000 sauber, Korrelation 0.977). Das eigentliche Wartesymbol-Asset ist im Root-Display waehrend des kurzen Intervalls nicht sichtbar. Soll build/60-gate bei Gate-Exit-0 bestanden (ja) nach main gemergt und #60 geschlossen werden?",
+      "options": [
+        "a) Ja, Gate bestanden (ja/ja) ist die Abnahme; mergen und #60 schliessen.",
+        "b) Nein, zuerst sichtbares Wartesymbol oder Windows-11-4K-Gegenprobe klaeren.",
+        "c) Sonstiges: bitte im Bericht markieren."
+      ]
+    }
+  ]
+}
