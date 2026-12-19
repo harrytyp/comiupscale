@@ -1,0 +1,28 @@
+# Auszug aus run.log und run/hd_state.log, Aufnahme B (nach erstem Klick), Raum 29, 2026-12-19
+# CURSOR_HD obj=105 gesamt: 187 Zeilen (F=0..F=186), vor Klick F=0..68: 69, nach Klick F=69..186: 118
+# LEFT_CLICK wirkt ab F=69 (F=68 userPut=1, F=69 userPut=120; run.log LEFT_CLICK 104 56).
+# run.log:
+WARNING: JEV HARNESS: ROOM 29 queued for frame 40!
+WARNING: JEV HARNESS: ROOM 29!
+WARNING: JEV HARNESS: LEFT_CLICK 104 56!
+# hd_state.log:
+# hd_state.log ROOM CHANGE: 1 Zeilen
+F=0 ROOM CHANGE: entering room 29, 200 objects:
+# hd_state.log CURSOR_SET img=105: 2 Zeilen
+F=0 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+F=40 CURSOR_SET img=105 room=3 idx=1 mouse=(104,56)
+# hd_state.log CURSOR_ITEM obj=105: 2 Zeilen
+F=0 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)
+F=40 CURSOR_ITEM obj=105 room=3 img=1 pos=(104,56)
+# hd_state.log CURSOR_HD obj=105: 187 Zeilen
+F=0 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224) src=(0,0) dst=(280,124)
+F=1 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224) src=(0,0) dst=(280,124)
+...
+F=185 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224) src=(0,0) dst=(280,124)
+F=186 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224) src=(0,0) dst=(280,124)
+# Klick-Marker FRAMESTATE/step2info:
+FRAMESTATE t=12849 mx=104 my=56 userPut=1 inv=0 verb=0x0
+F=68 step2info: useClean=1 cleanValid=1 hdRoom=29 curRoom=29 xstart=0 vorlageAusschnitt=0 userPut=1
+F=68 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224) src=(0,0) dst=(280,124)
+FRAMESTATE t=13053 mx=104 my=56 userPut=120 inv=0 verb=0x0
+F=69 CURSOR_HD obj=105 mpos=(104,56) hotspot=(34,25) imgPos=(70,31) hdPos=(280,124) sz=(320x224) src=(0,0) dst=(280,124)
