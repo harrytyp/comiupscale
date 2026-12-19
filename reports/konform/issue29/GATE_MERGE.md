@@ -56,3 +56,25 @@ SICHT_OUT="$PWD/reports/sicht/29-gate" HD_ALPHA_SPY=1 HD_LAYER_MODEL=1 \
 
 - `grep -c getenv scummvm/fork/engines/scumm/gfx.cpp`: vorher (origin/main)
   21, nachher (Branch) 21; kein neuer Schalter, kein neues `-D`.
+
+## Merge nach main, Pruefung auf main, Issue-Abschluss
+
+- Merge in `main` (`/opt/data/local/comi-hd-repo`):
+  `git merge --no-ff build/29-gate` -> Merge-Commit `64f6fa3d`
+  (`Merge branch 'build/29-gate': Issue #29 Alpha-0-Schatten im Layer-Modell,
+  Vision-Gate bestanden (ja/ja)`), kein Push, kein Tag, kein Release.
+- Build auf `main` (`flock build.lock make -j1` in
+  `scummvm/fork/build-x11`) -> rc 0, `LINK scummvm`.
+- `harness/regress.py` auf `main` -> Exit 0: `Faelle: 33 Baseline, 38 jetzt,
+  5 neu`, `keine Regression`.
+- Fix-Inhalt auf `main` per `git grep`:
+  `HEAD:scummvm/fork/engines/scumm/gfx.cpp` enthaelt `a0Schatten` in den
+  Zeilen 5336, 5339, 5340, 5348, 5383; `grep -c getenv` = 21 (vorher/nachher
+  unveraendert).
+- Issue #29 mit englischem Kommentar geschlossen (Beleg: Paar
+  `reports/sicht/29-gate` `h00009/r00009`, Gate-Ordner
+  `reports/sicht/29-gate/vision_gate` (`29-20261219-225213`), Merge-Commit
+  `64f6fa3d`).
+- Score-Zeile `score_projects.py` (2026-12-19T22:54:24Z):
+  `COMI: 5 offene Issues, 982 HD-Objekte, 0 fehlende State-Dateien`
+  (#29 geschlossen; offen: 68, 63, 60, 40, 34).
