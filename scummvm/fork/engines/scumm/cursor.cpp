@@ -582,7 +582,13 @@ void ScummEngine_v7::updateCursor() {
 		mac_scaleCursor(cursor, hotspotX, hotspotY, width, height);
 
 #ifdef USE_RGB_COLOR
-	Graphics::PixelFormat format = _system->getScreenFormat();
+	// Issue #35: _grabbedCursor enthaelt bei 8-Bit-Spielen (COMI V8) einen
+	// Palettenindex je Pixel. Im HD-Modus ist das Screen-Format aber 32 Bit RGBA;
+	// damit wurden je vier Quellzeilen zu einer RGBA-Zeile gefaltet und als
+	// vierzelliges "Sheet" gezeichnet. 1-Byte-Cursor bleiben deshalb CLUT8.
+	Graphics::PixelFormat format = (_bytesPerPixel == 1)
+		? Graphics::PixelFormat::createFormatCLUT8()
+		: _system->getScreenFormat();
 	CursorMan.replaceCursor(cursor, width, height,
 							hotspotX, hotspotY,
 							transColor,
