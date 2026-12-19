@@ -1,0 +1,68 @@
+# Beleg frischer Lauf 2026-12-19: sicht.sh 60 29 (SDL_VIDEODRIVER=dummy)
+# Lauf 3 mit SICHT_CMD_WARTE=9 SICHT_CMD_DELAY=2 SICHT_FRAMES=45; Lauf 1/2 waren zu frueh (Wechsel vor ausreichend Rahmen).
+# Befehle (wechsel.cmds): room 30, Leerzeile, room 29
+# ROOM CHANGE aus run/hd_state.log:
+F=0 ROOM CHANGE: entering room 29, 200 objects:
+F=42 ROOM CHANGE: entering room 30, 200 objects:
+F=72 ROOM CHANGE: entering room 29, 200 objects:
+# ROOM/Hintergrund aus run.log:
+WARNING: HD: loaded bg for room 29 (2560x1920) scale=4 (room 640x480)!
+WARNING: JEV HARNESS: ROOM 30 queued for frame 42!
+WARNING: HD: loaded bg for room 30 (2560x1920) scale=4 (room 640x480)!
+WARNING: JEV HARNESS: ROOM 30!
+WARNING: JEV HARNESS: ROOM 29 queued for frame 72!
+WARNING: HD: loaded bg for room 29 (2560x1920) scale=4 (room 640x480)!
+WARNING: JEV HARNESS: ROOM 29!
+# Dump-Zuordnung aus seq/frames.txt (jeder 3. Frame):
+00000 frame=1 arm=0 t=5
+00001 frame=4 arm=0 t=20
+00002 frame=7 arm=0 t=35
+00003 frame=10 arm=0 t=50
+00004 frame=13 arm=0 t=65
+00005 frame=16 arm=0 t=80
+00006 frame=19 arm=0 t=95
+00007 frame=22 arm=0 t=110
+00008 frame=25 arm=0 t=125
+00009 frame=28 arm=0 t=140
+00010 frame=31 arm=0 t=155
+00011 frame=34 arm=0 t=170
+00012 frame=37 arm=0 t=185
+00013 frame=40 arm=0 t=200
+00014 frame=43 arm=0 t=215
+00015 frame=46 arm=0 t=230
+00016 frame=49 arm=0 t=245
+00017 frame=52 arm=0 t=260
+00018 frame=55 arm=0 t=275
+00019 frame=58 arm=0 t=290
+00020 frame=61 arm=0 t=305
+00021 frame=64 arm=0 t=320
+00022 frame=67 arm=0 t=335
+00023 frame=70 arm=0 t=350
+00024 frame=73 arm=0 t=365
+00025 frame=76 arm=0 t=380
+00026 frame=79 arm=0 t=395
+00027 frame=82 arm=0 t=410
+00028 frame=85 arm=0 t=425
+00029 frame=88 arm=0 t=440
+00030 frame=91 arm=0 t=455
+00031 frame=94 arm=0 t=470
+00032 frame=97 arm=0 t=485
+00033 frame=100 arm=0 t=500
+00034 frame=103 arm=0 t=515
+00035 frame=106 arm=0 t=530
+00036 frame=109 arm=0 t=545
+00037 frame=112 arm=0 t=560
+00038 frame=115 arm=0 t=575
+00039 frame=118 arm=0 t=590
+00040 frame=121 arm=0 t=605
+00041 frame=124 arm=0 t=620
+00042 frame=127 arm=0 t=635
+00043 frame=130 arm=0 t=650
+00044 frame=133 arm=0 t=665
+00045 frame=136 arm=0 t=680
+00046 frame=139 arm=0 t=695
+00047 frame=142 arm=0 t=710
+00048 frame=145 arm=0 t=725
+# Wechsel in r_i gegen r_(i-1), nativ 640x480:
+idx=13->14 (frame 40->43, 29->30) mae=76.91 corr=-0.1514
+idx=23->24 (frame 70->73, 30->29) mae=76.91 corr=-0.1511
