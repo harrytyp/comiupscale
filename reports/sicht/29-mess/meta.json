@@ -1,0 +1,33 @@
+{
+  "issue": 29,
+  "title": "Guybrush-Schatten in Raum 44: braune Flaeche statt transparenter Abdunklung",
+  "room": 44,
+  "stand": "2026-12-19, Lane sicht29-mess von origin/main (88d249be), frischer Lauf `sicht.sh 29 44 0` mit 32 HD/8-Bit-Frames. Paar h00018.ppm/r00018.ppm, Korrelation 0.979, ausrichtung sicher. Messfenster 520,520,240,180 (Figur/Schatten in HD und 8-Bit).",
+  "findings": [
+    "Braun-Kriterium wie in reports/sicht/29 (Branch sicht29-gate) uebernommen: deckend braun = R>G>B mit 40<=R<=80; Luma = 0.299*R+0.587*G+0.114*B; Fenster x=520..759, y=520..699 (240x180).",
+    "Frischer Lauf Raum 44: 32 HD- und 32 8-Bit-Frames; gewaehltes Paar h00018.ppm/r00018.ppm mit Korrelation 0.979 (ausrichtung.txt: sicher), meta.json:room=44, kein Ersatzpaar, seq/ entfernt.",
+    "Messung Frame 18 (gewaehltes Paar): HD 1337 von 43200 Pixeln deckend braun (3,09 %), 8-Bit 1003 von 43200 (2,32 %), Faktor HD/8-Bit 1,33; mittlere Luma HD 154,31 gegen 8-Bit 154,30 (Differenz 0,01).",
+    "Messung Frame 0 (Start) und Frame 31 (Ende): dieselben Werte (HD 1337/3,09 %, 8-Bit 1003/2,32 %, Luma 154,31/154,30); das Fenster um Figur und Schatten ist ueber alle 32 Frames pixelgleich, es gibt keine Figurenbewegung im Lauf.",
+    "Die alte Schatten-Einzelmessung (590..663,568..623) ergab HD 260/6,3 % gegen 8-Bit 172/4,2 % (Faktor 1,51), ebenfalls unter 2x.",
+    "Urteil Messung: kein messbarer Unterschied im Sinne der Schwelle HD >= 2x 8-Bit (Faktor 1,33), Luma praktisch identisch; damit ist die Braun-Pixel-Messung kein Beleg fuer einen deckend braunen HD-Schatten.",
+    "Vision-Gate mit dem gewaehlten Paar und Fenster 520,520,240,180: Exit 0 bestanden, beide Modelle einig ja (xiaomi/mimo-v2.6-flash und xiaomi/mimo-v2.6-pro); die Frage ist weich/offen formuliert und wird von einem schwachen Merkmal gestuetzt. Belege unter vision_gate/ergebnis.json und vision_gate/montage.png."
+  ],
+  "paare": [
+    {
+      "caption": "Raum 44, Guybrush-Schatten: frisches Paar h00018.ppm/r00018.ppm (links 8-Bit, rechts HD), Korrelation 0.979",
+      "8bit": "8bit.png",
+      "hd": "hd.png",
+      "diff": "diff.png"
+    }
+  ],
+  "questions": [
+    {
+      "text": "Raum 44, Issue #29: Die frische Braun-Pixel-Messung findet keinen messbaren Unterschied (Faktor HD/8-Bit 1,33, Luma 154,31 gegen 154,30). Wie soll mit #29 und dem schwachen Gate-Merkmal umgegangen werden?",
+      "options": [
+        "a) #29 als nicht messbar reproduzierbar schliessen, Gate-Frage nicht als Beleg werten.",
+        "b) #29 offen lassen und eine praezisere Sicht-/Messfrage fuer den Schatten formulieren.",
+        "c) Einen Code-Fix suchen, obwohl die frische Messung keine Abweichung zeigt."
+      ]
+    }
+  ]
+}
