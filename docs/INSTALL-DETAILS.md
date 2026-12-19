@@ -45,17 +45,23 @@ them in `hd/.patches`, so a texture update no longer pulls the full pack again.
 
 | Package | Release | Contents | Size |
 |---------|---------|----------|-----:|
-| `hd_assets_part1.zip` | [hd_assets_v1.0.7](https://github.com/harrytyp/comiupscale/releases/tag/hd_assets_v1.0.7) | backgrounds, objects, object layers, fonts, `object_map.json` | 880 MB |
+| `hd_assets_part1.zip` | [hd_assets_v1.0.7](https://github.com/harrytyp/comiupscale/releases/tag/hd_assets_v1.0.7) | backgrounds, objects, `objects_layers`, 5 fonts (`hd/fonts/FONT0..FONT4.NUT_chars.png`), `object_map.json` | 922,376,621 bytes (880 MiB) |
 | `hd_assets_part2.zip` | [hd_assets_v1.0.4](https://github.com/harrytyp/comiupscale/releases/tag/hd_assets_v1.0.4) | costumes | 1.4 GB |
 | `hd_assets_part3.zip` | [hd_assets_v1.0.4](https://github.com/harrytyp/comiupscale/releases/tag/hd_assets_v1.0.4) | costumes | 1.4 GB |
 | `hd_assets_part4.zip` | [hd_assets_v1.0.4](https://github.com/harrytyp/comiupscale/releases/tag/hd_assets_v1.0.4) | costumes | 1.4 GB |
 | Engine | [Releases](https://github.com/harrytyp/comiupscale/releases) | `scummvm` (Linux), `scummvm.exe` + `scummvm-win-bundle.zip` (Windows) | ~170 MB |
 
+Measured in the published archives on 2026-12-19 (`reports/konform/BEFUND_40_ASSETS.md`):
+`hd_assets_v1.0.7/hd_assets_part1.zip` has 1357 entries including the 5 fonts, while the older
+`hd_assets_v1.0.5/hd_assets_part1.zip` has 1352 entries and 0 fonts. `hd_assets_v1.0.4/hd_assets_part1.zip`
+has 920 entries and the same 5 fonts, so no separate v1.0.4 part 1 download is needed when using
+v1.0.7 part 1.
+
 Costumes are unchanged since v1.0.4; the installer still fetches them because the engine needs them.
 
 **Manual installation**, if you prefer downloads by hand:
 
-1. Download `hd_assets_part1.zip` from `hd_assets_v1.0.7` and the three costume parts from `hd_assets_v1.0.4`.
+1. Download `hd_assets_part1.zip` from `hd_assets_v1.0.7` (includes the five fonts) and the three costume parts from `hd_assets_v1.0.4`.
 2. Extract all four into the same folder. They merge into `hd/`.
 3. Copy the engine for your system from the latest release.
 4. Windows only: also copy `scummvm.ini` and `start_comi_hd.bat` from [`../release/windows/`](../release/windows/).
