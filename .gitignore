@@ -156,3 +156,11 @@ reports/**/before*/
 reports/**/after*/
 reports/**/experiments/
 reports/**/preview*
+
+# Repo cleanup 2026-12-20: local dev helpers and agent state at repo root
+# (never tracked; archived copies stay trackable via the negation below)
+/.reported*
+/opencode.json
+/cat
+/game
+!archive/repo-20261220/capture_*.py
