@@ -38,3 +38,16 @@ Keine Code-, Daten- oder Asset-Aenderung; kein neuer `getenv`-Schalter.
 
 Branch `m4-daten` (Kopf `63dcf350d`) auf `main` (`08178822`) per
 `--no-ff` gemergt, kein Push, kein Tag, kein Release.
+
+## Merge nachgezogen (21.12.2026 10:49 UTC, Lane `/opt/data/worktrees/comi-build`)
+
+Der fruehere Merge `4233e93c` war auf main nicht mehr enthalten
+(`git merge-base --is-ancestor fed81744 main` war falsch). Erneuter Merge:
+
+- Merge-Commit auf `main`: `0c897827` (`--no-ff m4-daten`, Eltern `08178822` und `fed81744`)
+- `git merge-base --is-ancestor fed81744 main` -> rc 0
+- `git merge-base --is-ancestor 63dcf350 main` -> rc 0
+- `git ls-tree main -- reports/konform/BEFUND_M4_BUILD.md` -> Blob `575e0394`
+- `grep -c getenv scummvm/fork/engines/scumm/gfx.cpp` -> 21
+- `git status --porcelain hd/` -> leer
+- kein Push, kein Tag, kein Release
