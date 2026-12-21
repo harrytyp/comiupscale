@@ -1,0 +1,48 @@
+{
+ "status": "bestanden",
+ "issue": "34",
+ "raum": "87",
+ "frage": "Zeigt das rechte HD-Bild im Fenster das Holzschild als zusammenhaengende, deckende Holztextur ohne vereinzelte schwarze Pixel oder schwarze Punktloecher?",
+ "fenster": [
+  300,
+  180,
+  560,
+  400
+ ],
+ "zeit": "20261221-111244",
+ "ordner": "/opt/data/worktrees/comi-build/reports/vision_gate/34-20261221-111244",
+ "montage": "/opt/data/worktrees/comi-build/reports/vision_gate/34-20261221-111244/montage.png",
+ "primary": "xiaomi/mimo-v2.6-flash",
+ "primary_antwort": "{\"antwort\":\"Das rechte HD-Bild zeigt die Holztextur im Fenster als zusammenhängende, deckende Fläche ohne vereinzelte schwarze Pixel oder Punktlocher; die dunklen Linien sind Teil der Holzmaserung.\",\"ja_nein\":\"ja\",\"regionen\":[],\"konfidenz\":0.85}",
+ "primary_stichproben": [
+  "{\"antwort\":\"Das rechte HD-Bild zeigt die Holztextur im Fenster als zusammenhängende, deckende Fläche ohne vereinzelte schwarze Pixel oder Punktlocher; die dunklen Linien sind Teil der Holzmaserung.\",\"ja_nein\":\"ja\",\"regionen\":[],\"konfidenz\":0.85}",
+  "{\"antwort\":\"Das rechte HD-Bild zeigt die Holztextur im Fenster als zusammenhängende, deckende Fläche ohne vereinzelte schwarze Pixel oder Punktlocher.\",\"ja_nein\":\"ja\",\"regionen\":[],\"konfidenz\":0.85}",
+  "{\"antwort\":\"Das rechte HD-Bild zeigt die Holztextur als zusammenhängende, deckende Fläche ohne vereinzelte schwarze Pixel oder Punktlocher.\",\"ja_nein\":\"ja\",\"regionen\":[],\"konfidenz\":0.85}"
+ ],
+ "cross": "xiaomi/mimo-v2.6-pro",
+ "cross_antwort": "JA, die Holztextur im rechten HD-Bild erscheint durchgehend und ohne schwarze Punktlöcher.",
+ "cross_stichproben": [
+  "JA, die Holztextur im rechten HD-Bild erscheint durchgehend und ohne schwarze Punktlöcher.",
+  "JA, die Holztextur im rechten HD-Bild erscheint durchgehend und ohne sichtbare schwarze Punktloecher.",
+  "JA, im rechten HD-Bild ist die Holztextur im Hintergrund durchgehend und ohne schwarze Punktloecher dargestellt."
+ ],
+ "stichproben": 3,
+ "tokens": 4239,
+ "raumkatalog": "Holzschild-Menü mit Piratensymbol vor dunklem Hintergrund.",
+ "katalog_abgleich": {
+  "best_raum": "87",
+  "best_abstand": 0.1,
+  "raum_abstand": 0.1,
+  "zweiter": {
+   "raum": "79",
+   "abstand": 29.7
+  }
+ },
+ "magenta_anteil": 0.0,
+ "antwort": "Das rechte HD-Bild zeigt die Holztextur im Fenster als zusammenhängende, deckende Fläche ohne vereinzelte schwarze Pixel oder Punktlocher; die dunklen Linien sind Teil der Holzmaserung.",
+ "ja_nein": "ja",
+ "ja_nein_gegenprobe": "ja",
+ "regionen": [],
+ "status_text": "beide Modelle einig: ja",
+ "anzahl": null
+}
