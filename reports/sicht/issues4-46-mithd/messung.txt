@@ -1,9 +1,0 @@
-Raum 25, Kamera x=344 (cam.txt sdX=344, cw=296x480), Front-Frame h00000
-Nahtspalte x=591->592 (1280er Massstab, =296 im 640er Fenster):
-  ohne HD (Fensterbild, HD-Pack nicht vorhanden -> HD deaktiviert): Zeilen |RGB-Sprung|>75 an der Naht = 578/960, Spaltenmittel 216.8
-  mit HD (h00000.ppm Komposit):                                   Zeilen |RGB-Sprung|>75 an der Naht = 436/960, Spaltenmittel 107.8
-Gleiche Bruchstelle: ja (Naht bei x=592 in beiden, Guybrush steht in beiden rechts der Naht in der Bildmitte)
-Links (Banjo-Spieler, x<592) Mittel-RGB ohne 107.7/110.9/87.8 gegen mit 168.5/189.5/149.0; Graukorrelation links 0.177, rechts 0.581, gesamt 0.333
-Zentrum (Guybrush-Fenster x620-760 y140-670): ohne dunkle Silhouette 35868 px (Summe<250), mit helle Hemdflaechen 32158 px (Summe>600)
-sicht.sh-Lauf mit HD (issues4-46-mithd in Haupt-Repo, nicht committet): Paar h00000/r00000 Korrelation 0.180 unsicher,
-weil der r-Dump bei Kamera 344 nur 296 Spalten schreibt (cw=296); massgebend sind die Vollbilder oben.

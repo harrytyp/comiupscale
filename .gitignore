@@ -167,3 +167,8 @@ reports/**/preview*
 
 # Local X11 build output (screenshot/headless runs)
 scummvm/fork/build-x11/
+
+# Generated data and archived working files (not source)
+/dumps/
+/reports/
+/archive/
