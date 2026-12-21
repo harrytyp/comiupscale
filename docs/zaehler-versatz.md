@@ -1,6 +1,6 @@
 # Offset between 8-bit and HD figure in room 44
 
-Stand 25.10.2026, measured on the fork binary with md5 `7dda6a1f26fc0bafca458ead80ac370a`
+Status 25.10.2026, measured on the fork binary with md5 `7dda6a1f26fc0bafca458ead80ac370a`
 (build from 10:07, i.e. the state **before** the hotspot fix). No build, no source change.
 
 ## Result
@@ -149,7 +149,7 @@ overlap).
 ```bash
 cd /opt/data/projects/comi-hd
 /opt/data/local/comi-hd-repo/.venv-upscale/bin/python harness/versatz_binary_patch.py
-bash harness/versatz_laeufe2.sh                      # mit und ohne HD_NO_ACTORS
+bash harness/versatz_laeufe2.sh                      # with and without HD_NO_ACTORS
 /opt/data/local/comi-hd-repo/venv/bin/python3 harness/versatz_schritte.py \
     work/raum44_versatz2/mit work/raum44_versatz2/ohne work/raum44_versatz2/markiert_schritte.png
 /opt/data/local/comi-hd-repo/venv/bin/python3 harness/versatz_fein.py \

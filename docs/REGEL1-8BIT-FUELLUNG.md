@@ -1,6 +1,6 @@
 # Rule 1 in the Costume Flash: Numbers for the Decision
 
-Task t_783d896a, stand 25.10.2026. No code and no image was changed.
+Task t_783d896a, status 25.10.2026. No code and no image was changed.
 All numbers below come from existing measurement runs, not from a new build.
 
 ## What is up for decision
@@ -25,12 +25,12 @@ Basis: `projects/comi-hd/work/raum44_alpha/hd_state_alpha_spy.log`, 80 frames,
 `/opt/data/tmp/keep8_geometrie.py`.
 
 ```
-Eintrag                     Kasten (Komposit)    Kasten (8 Bit)      keep8 gesamt   je Bild   % Bild
+Entry                       Box (composite)      Box (8-bit)         keep8 total    per frame  % frame
 ai=17 akos 253             712x1388 @ 0,532     x   0..178 y 133..480    930.147      2.907    0,24
 ai=1  akos 2  cel 22       260x671  @1156,576   x 289..354 y 144..312    748.240      2.338    0,19
 ai=4  akos 251 cel 11      616x432  @1568,896   x 392..546 y 224..332    108.000        338    0,03
 ai=4  akos 251 cel 8       204x220  @1944,724   x 486..537 y 181..236    166.240        520    0,04
-Summe                                                                  1.952.627      6.102    0,50
+Total                                                                  1.952.627      6.102    0,50
 ```
 
 The boxes do not intersect, not even with the 40 points margin that stage 2.6b
@@ -47,8 +47,8 @@ machinery there and changes nothing in the result.
 6,102 capture points per frame, 0.50 percent of the image. This includes the visible
 8-bit remainder at the foot: in the shadow window (capture y 584 to 622, x 676 to 794),
 after removing the HD shadow area, 36.9 percent of the points are 8 bit again
-(`docs/HD-LUECKEN.md`, section "Was offen bleibt: die 8-Bit-Ebene malt den Schatten
-weiter"; per frame 9,444 of the 15,296 shadow points).
+(`docs/HD-LUECKEN.md`, section "What open remains: The 8-bit-layer paints the shadow
+further"; per frame 9,444 of the 15,296 shadow points).
 
 Three risks, all three only to be clarified with one run:
 
@@ -80,12 +80,12 @@ took it back, with the reason that the Linux build cannot link
 (`libXcursor`, `libXss` missing). That is not reproducible in this environment:
 
 ```
-Test 1, mit den Verzeichnissen im LIBRARY_PATH:
+Test 1, with the directories in LIBRARY_PATH:
   LIBRARY_PATH=/opt/data/local/staging/usr/lib/x86_64-linux-gnu:/opt/data/local/comi-hd-repo/build/x11link
-  gcc -Wl,-t ... -lXcursor -lXss   -> rc=0, ld nimmt
-  staging/libXcursor.a und staging/libXss.a
+  gcc -Wl,-t ... -lXcursor -lXss   -> rc=0, ld takes
+  staging/libXcursor.a and staging/libXss.a
 
-Test 2, ohne LIBRARY_PATH:
+Test 2, without LIBRARY_PATH:
   gcc ... -lXcursor -lXss
   /usr/bin/ld: cannot find -lXcursor: No such file or directory
   /usr/bin/ld: cannot find -lXss: No such file or directory
@@ -111,7 +111,7 @@ bash /opt/data/tmp/build_fork_seq.sh && bash scripts/install_build.sh
 cd release/linux
 HD_KEEP8=0 HD_JUMP_ROOM=44 HD_FIXED_DELTA=20 HD_EXIT_AFTER=240 HD_DUMP_SEQ=1 HD_ALPHA_SPY=1 \
   timeout -k 5 120 ./scummvm --config=scummvm_video.ini --path=game comi
-HD_KEEP8=0 HD_JUMP_ROOM=89 ... (gleiches Muster, Sicht auf die Figur unter der Hand)
+HD_KEEP8=0 HD_JUMP_ROOM=89 ... (same pattern, check the figure under the hand)
 ```
 
 Evaluation: `harness/alpha_gegenprobe.py` (keep8 must go to 0, `a0bg` rise accordingly),
@@ -135,10 +135,10 @@ and vice versa. The numbers above therefore come from the existing
 ## Files
 
 ```
-Patch (nicht angewendet)   projects/comi-hd/patches/regel1_abschaltbar.patch
-Geometrie-Auswertung       /opt/data/tmp/keep8_geometrie.py
-Messgrundlage              projects/comi-hd/work/raum44_alpha/hd_state_alpha_spy.log
-Vorgaengerbefund           docs/HD-LUECKEN.md, "Alpha-Kanal im Kostuem-Blitz"
-Loecher-Risiko             docs/OFFENE-FEHLER.md, Punkt 4
-Schattenfenster            docs/HD-LUECKEN.md, "Was offen bleibt: die 8-Bit-Ebene ..."
+Patch (not applied)   projects/comi-hd/patches/regel1_abschaltbar.patch
+Geometry evaluation       /opt/data/tmp/keep8_geometrie.py
+Measurement basis              projects/comi-hd/work/raum44_alpha/hd_state_alpha_spy.log
+Predecessor finding           docs/HD-LUECKEN.md, "Alpha channel in the costume-flash: Checked, no blind rgb-write operation"
+Hole risk             docs/OFFENE-FEHLER.md, Punkt 4
+Shadow window            docs/HD-LUECKEN.md, "What open remains: The 8-bit-layer ..."
 ```

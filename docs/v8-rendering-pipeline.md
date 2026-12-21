@@ -1,6 +1,6 @@
 # COMI V8 Rendering Pipeline - Technical Documentation
 
-> **Stand:** July 2026  
+> **Status:** July 2026  
 > **Goal:** Understand all rendering mechanisms in Curse of Monkey Island (ScummVM V8),  
 > especially for the HD compositing extension (comiupscale).
 
@@ -12,28 +12,28 @@ Every frame runs through the following steps in `ScummEngine::scummLoop()` (scum
 
 ```
 scummLoop(delta)
-├── processInput()               ← Maus/Tastatur
-│   └── checkExecVerbs()         ← V8: Verb-Klicks abarbeiten
+├── processInput()               ← mouse/keyboard
+│   └── checkExecVerbs()         ← V8: process verb clicks
 ├── removeBlastObjects/Texts     ← V8-Reset
 ├── runAllScripts()              ← V8 script engine runs
 ├── restoreBlastObjectsRects()
-├── walkActors()                 ← Actor-Bewegung
-├── moveCamera()                 ← Kamerascrolling
-├── updateObjectStates()         ← States von Room-Objekten aktualisieren
+├── walkActors()                 ← actor movement
+├── moveCamera()                 ← camera scrolling
+├── updateObjectStates()         ← update states of room objects
 ├── scummLoop_handleDrawing()
-│   ├── redrawBGAreas()          ← Background + Room-Objekte zeichnen
-│   └── processDrawQue()         ← Draw-Queue abarbeiten (inkl. FLOBJs)
+│   ├── redrawBGAreas()          ← draw background + room objects
+│   └── processDrawQue()         ← process draw queue (incl. FLOBJs)
 ├── scummLoop_handleActors()
 │   ├── setActorRedrawFlags()
 │   ├── resetActorBgs()
-│   └── processActors()          ← Actors sortieren + zeichnen (AKOS)
-├── handleMouseOver()            ← Verb-Highlight
+│   └── processActors()          ← sort + draw actors (AKOS)
+├── handleMouseOver()            ← verb highlight
 ├── updatePalette()
 ├── drawDirtyScreenParts()       ← Dirty-Rects → Screen Blit + HD Composite
 │   ├── updateDirtyScreen(kVerbVirtScreen)  ← Verbs
 │   ├── updateDirtyScreen(kTextVirtScreen)  ← Text
-│   ├── updateDirtyScreen(kMainVirtScreen)  ← Haupt-Screen
-│   └── renderHDComposite()      ← HD-Overlay (nur bei _hdScale > 1)
+│   ├── updateDirtyScreen(kMainVirtScreen)  ← main screen
+│   └── renderHDComposite()      ← HD overlay (only when _hdScale > 1)
 └── scummLoop_handleSound()
 ```
 
@@ -53,8 +53,8 @@ scummLoop(delta)
 ```cpp
 // gfx.cpp ~1103
 redrawBGAreas()
-├── redrawBGStrip()              ← Hintergrund-Bitmap (SMAP/BMAP) Strips
-└── drawRoomObjects()            ← Room-Objekte (state != 0, non-FLOBJ)
+├── redrawBGStrip()              ← background bitmap (SMAP/BMAP) strips
+└── drawRoomObjects()            ← room objects (state != 0, non-FLOBJ)
 ```
 
 `drawRoomObjects()` (object.cpp ~620) iterates over all local objects in **reverse ID order** (highest ID = back):
@@ -125,13 +125,13 @@ FLOBJs are objects that exist as stand-alone `rtFlObject` resources, independent
 ```cpp
 // object.cpp ~1968-2036
 loadFlObject(uint object, uint room) {
-    // 1. Finde OBIM + OBCD im Room-Ressource
+    // 1. Find OBIM + OBCD in room resource
     findObjectInRoom(&foir, foImageHeader | foCodeHeader, object, room);
 
-    // 2. Allociere lokalen Object-Slot
+    // 2. Allocate local object slot
     objslot = findLocalObjectSlot();
 
-    // 3. Kopiere OBCD + OBIM in eine neue rtFlObject-Ressource
+    // 3. Copy OBCD + OBIM into a new rtFlObject resource
     flob_size = obcd_size + obim_size + 8;
     slot = findFlObjectSlot();
     flob = _res->createResource(rtFlObject, slot, flob_size);
@@ -148,7 +148,7 @@ loadFlObject(uint object, uint room) {
 
 **Structure of a FLOBJ resource:**
 ```
-Offset  Inhalt
+Offset  Content
 0x00    'FLOB' (4 Bytes Tag)
 0x04    size (big-endian uint32)
 0x08    OBCD (Object Code - V8 bytecode for script)
@@ -214,19 +214,19 @@ if (whereIsObject(object) == WIO_FLOBJECT)
 ```cpp
 // verbs.h
 struct VerbSlot {
-    Common::Rect curRect, oldRect;  // Bildschirmposition
-    uint16 verbid;                  // Verb-ID
-    uint8  color, hicolor, dimcolor, bkcolor, type;  // Text + Typ
-    uint8  charset_nr, curmode;     // Font + Modus (0=inaktiv, 1=aktiv, 2=gehighlighted)
-    uint16 saveid;                  // 0 = immer sichtbar
+    Common::Rect curRect, oldRect;  // screen position
+    uint16 verbid;                  // verb ID
+    uint8  color, hicolor, dimcolor, bkcolor, type;  // text + type
+    uint8  charset_nr, curmode;     // Font + mode (0=inactive, 1=active, 2=highlighted)
+    uint16 saveid;                  // 0 = always visible
     uint8  key;                     // keyboard shortcut
     bool   center;
     uint8  prep;
     uint16 imgindex;
     int16  origLeft;
     // HD-spezifisch:
-    int16  hd_obj_nr;               // Welches Objekt-Bild verwendet wird
-    int16  hd_room;                 // In welchem Raum das Objekt ist
+    int16  hd_obj_nr;               // which object image is used
+    int16  hd_room;                 // which room the object is in
 };
 ```
 
@@ -244,14 +244,14 @@ enum { kTextVerbType = 0, kImageVerbType = 1 };
 ```cpp
 // verbs.cpp ~1411
 void ScummEngine::setVerbObject(uint room, uint object, uint verb) {
-    // Finde OBIM + OBCD des Objekts im Raum
+    // Find OBIM + OBCD of the object in the room
     findObjectInRoom(&foir, foImageHeader | foCodeHeader, object, room);
 
-    // Kopiere OBIM in rtVerb-Ressource
+    // Copy OBIM into rtVerb resource
     byte *ptr = _res->createResource(rtVerb, verb, size);
     memcpy(ptr, foir.obim, size);
 
-    // HD: Merke welche Objekt-Nummer + Raum
+    // HD: remember which object number + room
     _verbs[verb].hd_obj_nr = object;
     _verbs[verb].hd_room = room;
 }
@@ -277,7 +277,7 @@ void ScummEngine::redrawVerbs() {
 // verbs.cpp ~1231
 void ScummEngine::drawVerbBitmap(int verb, int x, int y) {
     obim = getResourceAddress(rtVerb, verb);
-    // Strips zeichnen
+    // draw strips
     for (i = 0; i < imgw; i++)
         _gdi->drawBitmap(imptr, vs, tmp, ydiff, imgw * 8, imgh * 8, i, 1, flags);
 }
@@ -304,7 +304,7 @@ An AKOS resource contains everything in one blob:
 
 **Codec types** (`akos.h`):
 ```
-AKOS_BYLE_RLE_CODEC    = 1   ← COMI Standard
+AKOS_BYLE_RLE_CODEC    = 1   ← COMI default
 AKOS_CDAT_RLE_CODEC    = 5
 AKOS_RUN_MAJMIN_CODEC  = 16
 AKOS_TRLE_CODEC        = 32
@@ -315,14 +315,14 @@ AKOS_TRLE_CODEC        = 32
 ```cpp
 // akos.cpp ~309
 byte AkosRenderer::drawLimb(const Actor *a, int limb) {
-    // 1. Lade AKOS-Ressource
-    // 2. Bestimme aktuelle Animation (Chore) basierend auf facing + frame
-    // 3. Lese Sequenz-Befehle aus AKSQ
+    // 1. Load AKOS resource
+    // 2. Determine current animation (chore) based on facing + frame
+    // 3. Read sequence commands from AKSQ
     // 4. For each cel entry:
-    //    - Lese Cel-Info (width, height, relX, relY) aus AKCI
-    //    - Lese komprimierte Pixel aus AKCD via AKOF
-    //    - Dekomprimiere via Codec (z.B. byleRLEDecode)
-    //    - Schreibe in 8-Bit-Framebuffer
+    //    - Read cel info (width, height, relX, relY) from AKCI
+    //    - Read compressed pixels from AKCD via AKOF
+    //    - Decompress via codec (e.g. byleRLEDecode)
+    //    - Write into 8-bit framebuffer
 }
 ```
 
@@ -332,8 +332,8 @@ and positioned on top of each other via relative offsets (moveX, moveY).
 ### 5.3 AKOS Sequence Commands
 
 ```
-AKC_DrawMany                    = 0x4020  // Mehrere Cels gleichzeitig
-AKC_EmptyCel                    = 0x4001  // Leerer Frame
+AKC_DrawMany                    = 0x4020  // multiple cels at once
+AKC_EmptyCel                    = 0x4001  // empty frame
 AKC_GoToState / AKC_IfVarGoTo  = 0x4030..0x4031
 AKC_StartSound                  = 0x4015
 AKC_StartAnim / StartVarAnim    = 0x4080..0x4081
@@ -368,42 +368,42 @@ a->_hdRelY = (int16)READ_LE_UINT16(&costumeInfo->relY);
 renderHDComposite() [gfx.cpp ~1229]
 │
 ├── Step 1: HD-Background
-│   Kopieren des HD-Background-PNG in _hdComposite
+│   Copy the HD background PNG into _hdComposite
 │   (3-bpp RGB → 4-bpp RGBA)
 │
 ├── Step 2: 8-bit Content overlay
-│   Jedes 8-bit-Pixel, das != clean background, wird auf HD gemappt
+│   Every 8-bit pixel that != clean background is mapped to HD
 │   (via current palette) and blended into _hdComposite.
 │   Index 255 = AKOS transparent -> skip.
-│   Clean-Background-Diff: nur Vordergrundpixel.
+│   Clean background diff: only foreground pixels.
 │
 ├── Step 2.5: HD Object Textures
 │   For each local object (reverse ID order):
 │   - FLOBJ with state=0 -> gate via isLocked() (V8 only)
-│   - Non-FLOBJ state=0 → immer skippen
+│   - Non-FLOBJ state=0 → always skip
 │   - HD-Textur laden (hd/objects/obj{NR}_room{R}_state{S}.png)
 │   - culling: skip if no visible 8-bit pixels in the area
-│   - Alpha-Blit mit Alpha-Mask-Tracking
+│   - Alpha blit with alpha mask tracking
 │
 ├── Step 2.6: HD Costume Textures
 │   For each visible actor (z-sorted like processActors):
 │   - HD-Textur via _hdCurrentCel laden
 │   - RelX/RelY for position
-│   - Alpha-Blending (voll, halb, oder transparent)
-│   - alpha=0: HD-Background wiederherstellen oder darunter liegendes erhalten
+│   - Alpha-Blending (full, half, or transparent)
+│   - alpha=0: restore HD background or preserve underlying
 │   - Alpha-Mask-Update
 │
 ├── Step 2.6b: 8-bit UI Overlay (nach HD Costumes)
-│   Nur Pixel ausserhalb Actor-Bounding-Boxes:
+│   Only pixels outside actor bounding boxes:
 │   - if HD costume pixel (alpha mask=1) -> never overwrite
 │   - otherwise: overlay 8-bit foreground pixels
 │   -> keeps UI elements (title cards, text) above HD costumes
 │
 ├── Step 2.7: HD Font Characters
-│   Literarische Font-Chars aus _hdFontChars auf HD-Canvas
+│   Literal font chars from _hdFontChars onto HD canvas
 │
 ├── Step 2.8: HD Verb Overlay
-│   _hdVerbSurface (von drawVerbBitmap zwischengespeichert):
+│   _hdVerbSurface (cached from drawVerbBitmap):
 │   - only for "large" verbs (>90% HD canvas, e.g. inventory background)
 │   - Alpha-Blit direkt in HD
 │
@@ -429,8 +429,8 @@ The 8-bit renderer has **no explicit visibility signal** for FLOBJs:
 // gfx.cpp ~1411
 if (od.fl_object_index && (od.state & 0xF) == 0) {
     if (_game.version <= 6)
-        continue;          // V6: FLOBJs mit state=0 nie zeichnen
-    // V8: nur zeichnen wenn gelockt (hilft nicht)
+        continue;          // V6: never draw FLOBJs with state=0
+    // V8: draw only when locked (does not help)
     if (!_res->isLocked(rtFlObject, od.fl_object_index))
         continue;
 }
@@ -484,33 +484,33 @@ Complete sequence per frame (`scumm.cpp ~3080-3299`):
 
 ```
  1. processInput()
-      └── checkExecVerbs()           ← Verb-Klicks abarbeiten
+      └── checkExecVerbs()           ← process verb clicks
 
  2. removeBlastObjects()             ← Overlay-Queue reset
     removeBlastTexts()
 
  3. runAllScripts()                  ← V8-Script-Engine
-      └── o8_drawObject()            ← Kann Objekte in Draw-Queue setzen
+      └── o8_drawObject()            ← can put objects into draw queue
 
- 4. restoreBlastObjectsRects()       ← Overlay-Rects wiederherstellen
+ 4. restoreBlastObjectsRects()       ← restore overlay rects
     restoreBlastTextsRects()
 
- 5. walkActors()                     ← Actor-Bewegung
+ 5. walkActors()                     ← actor movement
     moveCamera()
 
- 6. updateObjectStates()             ← _objs[i].state aus _objectStateTable syncen
+ 6. updateObjectStates()             ← sync _objs[i].state from _objectStateTable
 
  7. scummLoop_handleDrawing():
     a. redrawBGAreas():
-       - redrawBGStrip()             ← Hintergrund Strips
-       - drawRoomObjects()           ← NUR non-FLOBJ objects (state!=0)
-    b. processDrawQue()              ← Queued objects (auch FLOBJs!)
-    c. redrawVerbs()                 ← Verb-Leiste (COMI: Verb-Coin)
+       - redrawBGStrip()             ← background strips
+       - drawRoomObjects()           ← ONLY non-FLOBJ objects (state!=0)
+    b. processDrawQue()              ← Queued objects (also FLOBJs!)
+    c. redrawVerbs()                 ← verb bar (COMI: verb coin)
 
  8. scummLoop_handleActors():
-    a. setActorRedrawFlags()         ← COMI: ALLE Actors redraw=true
-    b. resetActorBgs()               ← Hintergrund hinter Actors restaurieren
-    c. processActors()               ← Actors sortieren + zeichnen (AKOS)
+    a. setActorRedrawFlags()         ← COMI: ALL actors redraw=true
+    b. resetActorBgs()               ← restore background behind actors
+    c. processActors()               ← sort + draw actors (AKOS)
        └── drawActorCostume()
             └── AkosRenderer::drawLimb()
 
@@ -520,12 +520,12 @@ Complete sequence per frame (`scumm.cpp ~3080-3299`):
 
 11. drawDirtyScreenParts() (V6+):
     a. drawBlastObjects()            ← Screen-Overlays
-    b. processUpperActors()          ← V8: actors mit layer<0 (Inventory-Chest)
-    c. drawBlastTexts()              ← Untertitel
-    d. updateDirtyScreen(verbs)      ← Verb-VirtScreen blitten
-       updateDirtyScreen(text)       ← Text-VirtScreen blitten
-       updateDirtyScreen(main)       ← Haupt-VirtScreen blitten (coalesced strips)
-    e. renderHDComposite()           ← HD-Compositing (nur wenn _hdScale>1)
+    b. processUpperActors()          ← V8: actors with layer<0 (inventory chest)
+    c. drawBlastTexts()              ← subtitles
+    d. updateDirtyScreen(verbs)      ← blit verb VirtScreen
+       updateDirtyScreen(text)       ← blit text VirtScreen
+       updateDirtyScreen(main)       ← blit main VirtScreen (coalesced strips)
+    e. renderHDComposite()           ← HD compositing (only when _hdScale>1)
 
 12. scummLoop_handleSound()
 ```
@@ -554,15 +554,15 @@ The central 8-bit renderer:
 
 ```
 drawBitmap(ptr, vs, x, y, width, height, stripnr, numstrip, flag)
-├── SMAP (Strip-Map-Offset-Tabelle) lesen
+├── read SMAP (strip map offset table)
 │   V8: ptr itself is SMAP (no findResource needed)
-├── Z-Plane-Liste laden (getZPlanes)
+├── load Z-plane list (getZPlanes)
 ├── For each strip:
-│   ├── Dirty-Rect aktualisieren (tdirty/bdirty)
-│   ├── drawStrip(): RLE-Chunk dekomprimieren → FB
-│   ├── COMI: immer transpStrip=true
-│   └── decodeMask(): Z-Buffer-Masken updaten
-└── Z-Buffer: RLE-decodierte Masken pro Z-Plane
+│   ├── update dirty rect (tdirty/bdirty)
+│   ├── drawStrip(): decompress RLE chunk → FB
+│   ├── COMI: always transpStrip=true
+│   └── decodeMask(): update Z-buffer masks
+└── Z-buffer: RLE-decoded masks per Z-plane
     (important for actor clipping against objects)
 ```
 
@@ -600,14 +600,14 @@ if (_objs[i].fl_object_index) {
         _objs[i].obj_nr = 0;
         _objs[i].fl_object_index = 0;
     }
-    // Locked FLOBJs bleiben erhalten!
+    // Locked FLOBJs are preserved!
 }
 ```
 
 ### 12.3 Script Dispatch for FLOBJs (script.cpp ~453-459)
 
 ```cpp
-case WIO_FLOBJECT:   // V8-Script-Engine: Bytecode kommt aus FLOBJ-Ressource
+case WIO_FLOBJECT:   // V8 script engine: bytecode comes from FLOBJ resource
     idx = _objs[idx].fl_object_index;
     _scriptOrgPointer = getResourceAddress(rtFlObject, idx);
     _lastCodePtr = &_res->_types[rtFlObject][idx]._address;
@@ -619,7 +619,7 @@ case WIO_FLOBJECT:   // V8-Script-Engine: Bytecode kommt aus FLOBJ-Ressource
 const byte *ScummEngine::getOBIMFromObjectData(const ObjectData &od) {
     if (od.fl_object_index) {
         ptr = getResourceAddress(rtFlObject, od.fl_object_index);
-        ptr = findResource(MKTAG('O','B','I','M'), ptr); // Sucht 'OBIM' im FLOBJ-Blob
+        ptr = findResource(MKTAG('O','B','I','M'), ptr); // searches 'OBIM' in FLOBJ blob
     } else {
         ptr = getResourceAddress(rtRoom, _roomResource) + od.OBIMoffset;
     }
@@ -631,17 +631,17 @@ const byte *ScummEngine::getOBIMFromObjectData(const ObjectData &od) {
 
 ```cpp
 struct ObjectData {
-    uint32 OBIMoffset;         // Offset zum OBIM im Room
-    uint32 OBCDoffset;         // Offset zum OBCD im Room
+    uint32 OBIMoffset;         // offset to OBIM in room
+    uint32 OBCDoffset;         // offset to OBCD in room
     int16  walk_x, walk_y;
-    uint16 obj_nr;             // 0 = Slot frei
+    uint16 obj_nr;             // 0 = slot free
     int16  x_pos, y_pos;
     uint16 width, height;
     byte   actordir;
     byte   parent;
     byte   parentstate;
     byte   state;              // Synced from _objectStateTable via updateObjectStates()
-    byte   fl_object_index;    // 0 = Room-Objekt, >0 = FLOBJ-Slot in rtFlObject
+    byte   fl_object_index;    // 0 = room object, >0 = FLOBJ slot in rtFlObject
     byte   flags;
 };
 ```

@@ -107,92 +107,92 @@ Next step: apply the same rule in the room image path or rebuild the 8-bit scree
 loading the HD background. Setting `_bgNeedsRedraw` at load did
 not suffice.
 
-## Wichtig: das Ausblenden ist geloest — hier wird es nicht neu aufgemacht
+## Important: The hide is solved - here is it not new reopened
 
-Die Frage „ab wann blenden wir ein Objekt aus" ist bereits beantwortet und im Code gelöst:
-die Zeichenstufe misst die **tatsächlich sichtbaren Pixel** (`visiblePixels`, Stichprobe
-über jede vierte Zeile/Spalte). Geschlossenes Inventar (Objekt 114) hat rund 640 sichtbare
-Pixel, offen sechststellig; unter einem Drittel der Fläche gilt es als geschlossen und wird
-ausgeblendet. Diese Regel bleibt unangetastet.
+The question „from when blend we a object from" is already answered and in the Code solved:
+The drawing stage measures the **actually visible pixel** (`visiblePixels`, sample
+Over each fourth line/column). Closed inventory (object 114) has around 640 visible
+Pixel, open six-digit; under one third the surface applies it as closed and is
+Hidden. This rule remains untouched.
 
-Der Fehler liegt woanders: die **Fehlt-Maske** (`hdMissingMask`) wird aus der *deklarierten*
-Objektgröße gebaut, nicht aus den sichtbaren Pixeln. Für Objekt 114 heißt das 640x472 statt
-640 Pixel — die Maske deckt den ganzen Bildschirm, und die Vordergrundprüfung entscheidet
-nicht mehr am Bildinhalt.
+The error lies elsewhere: The **missing-mask** (`hdMissingMask`) is from the *declared*
+Object size built, not from the visible pixels. For object 114 means the 640x472 instead of
+640 pixel - the mask covers the whole screen, and the foreground check decides
+Not more on the image content.
 
-Beleg (`HD_SPY=1`, erster Lauf):
+Evidence (`HD_SPY=1`, first run):
 
 ```
 FG sx=0 sy=0 cur=242 clean=242 maske=1     <- gleicher Wert, trotzdem Vordergrund
 MASKE obj=114 w=640 h=472 rx=0 ry=0        <- deklarierte Groesse, nicht sichtbare Pixel
 ```
 
-Die beiden Versuche, das über Flächendeckung zu lösen, sind wieder zurückgenommen — sie
-hätten das gelöste Thema ein zweites Mal aufgemacht. Richtig ist, die Maske mit **derselben**
-Sichtbarkeitsprüfung zu bauen wie die Zeichenstufe.
+The both attempts, the over area coverage to solve, are again withdrawn - they
+Had the solved topic a second times reopened. Correct is, the mask with **the same**
+Visibility check to build how the drawing stage.
 
-## Wer die Fehlt-Maske fuellt
+## Who the missing-mask fills
 
-Mit `HD_SPY=1` protokolliert (`hd_maskobj.log`). In Raum 47 ist es **Objekt 114** — der
-Inventarhintergrund, geschlossen, aber mit 640x472 über dem ganzen Bild:
+With `HD_SPY=1` logged (`hd_maskobj.log`). In room 47 is it **object 114** - the
+Inventory background, closed, but with 640x472 over the whole image:
 
 ```
 MASKE obj=114 w=640 h=472 rx=0 ry=0 state=0
 ```
 
-Damit ist die Fehlt-Maske vollstaendig gesetzt, und die Vordergrundpruefung entscheidet
-nicht mehr anhand des Bildinhalts: die ersten protokollierten Pixel zeigen
-`cur=242 clean=242 maske=1` — gleicher Wert, trotzdem Vordergrund.
+So that is the missing-mask complete set, and the foreground check decides
+Not more using the image content: The first logged pixel show
+`cur=242 clean=242 maske=1` - Same value, nevertheless foreground.
 
-Die Ausnahme fuer flaeckendeckende Objekte (90 Prozent) steht im Code, wirkt aber noch
-nicht; die Protokollzeile gibt jetzt auch `visW x visH` aus, damit der naechste Lauf zeigt,
-an welcher Zahl die Bedingung scheitert.
+The exception for area-covering objects (90 percent) stands in the Code, acts but still
+Not; the log line gives now also `visW x visH` from, so that the next run shows,
+On which number the condition fails.
 
-## Drei Versuche, alle ohne Wirkung auf Raum 47
+## Three attempts, all without effect on room 47
 
-| Versuch | Ergebnis |
+| Attempt | result |
 |---|---|
-| Vollbild-Objekt in `drawObject` überspringen | greift in Raum 87, nicht in 47 (keine SKIP-Zeile) |
-| `_bgNeedsRedraw` nach dem Laden des HD-Hintergrunds | keine Änderung |
-| Vollbild-Objekt aus `hdMissingMask` ausschließen | keine Änderung (98,3 % / 97,37 % unverändert) |
+| Full-screen object in `drawObject` skip | takes effect in room 87, not in 47 (no skip-line) |
+| `_bgNeedsRedraw` After the load the hd-background's | no change |
+| Full-screen object from `hdMissingMask` exclude | no change (98,3 % / 97,37 % unchanged) |
 
-**Der offene Widerspruch**, der als Nächstes geklärt werden muss:
+**The open contradiction**, the as next clarified are must:
 
 ```
 Stichprobe der Vorlage gegen den Bildschirm:  0,8 % abweichend  (4800 Pixel, Raster 8)
 Schleife im Zeichenlauf:                     98,3 % Vordergrund (302080 von 307200)
 ```
 
-Beide Zahlen stammen aus demselben Build, demselben Frame, denselben Puffern — und sie
-widersprechen sich. Also unterscheiden sie sich in etwas, das ich noch nicht sehe: anderer
-Puffer, anderer Zeitpunkt im Frame oder eine andere Zeilenbasis.
+Both numbers come from from same Build, same frame, the same buffering - and they
+Contradict itself. So distinguish they itself in something, the i still not see: Other
+Buffer, other point in time in the frame or a other Zeilenbasis.
 
-Nächster Schritt: in der Schleife die ersten 20 abweichenden Pixel mit Koordinaten und
-beiden Farbindizes protokollieren. Damit ist in einem Lauf belegt, was dort wirklich
-verglichen wird, statt der dritten Hypothese zu folgen.
+Next step: In the loop the first 20 deviating pixel with coordinates and
+Both color indices log. So that is in one run proven, what there really
+Compared is, instead of the third hypothesis to follow.
 
-## Behoben: Maske benutzt jetzt dieselbe Sichtbarkeitsprüfung
+## Fixed: Mask uses now the same visibility check
 
-Die Fehlt-Maske prüft vor dem Eintrag, wie viele Pixel des Objektkastens sich tatsächlich
-vom sauberen Hintergrund unterscheiden (Stichprobe alle 4 Pixel). Unter einem Viertel gilt
-das Objekt als nicht sichtbar — dieselbe Regel, die die Zeichenstufe für das Ausblenden
-benutzt, nur eine Stelle weiter. Es ist damit **keine neue Regel**, sondern die vorhandene
-Entscheidung an der zweiten Stelle.
+The missing-mask checks before the entry, how many pixel the object box itself actually
+From the clean background distinguish (sample all 4 pixel). Under one quarter applies
+The object as not visible - the same rule, the the drawing stage for the hide
+Uses, only a spot further. It is so that **no new rule**, but the existing
+Decision on the second spot.
 
-Messung Raum 47 (gleicher Lauf, feste Zeit):
+Measurement room 47 (same run, fixed Zeit):
 
 ```
 vorher:  Vordergrund 98,3 %   Magenta 97,37 %
 nachher: Vordergrund  1,0 %   Magenta  0,00 %
 ```
 
-Das Bild ist durchgehend HD, kein Magenta mehr. Im letzten Bild einer Folge steigt der
-Magenta-Anteil wieder auf 97 Prozent — dort wechselt die Szene (Inventar/Übergang), das ist
-der nächste eigene Fall.
+The image is continuous HD, no Magenta more. In the last image one consequence rises the
+Magenta-share again on 97 percent - there changes the scene (inventory/transition), the is
+The next own Fall.
 
-## Messung nach dem Fix (alle scrollenden Räume, HD_TINT_8BIT)
+## Measurement after the Fix (all scrolling rooms, HD_TINT_8BIT)
 
-Anteil der Bildfläche, der noch aus der 8-Bit-Ebene kommt:
+Share the image area, the still from the 8-bit-layer comes:
 
 ```
 0,00 %  22, 40, 45, 46, 47, 48, 49, 50, 51, 53, 55, 60, 75, 79
@@ -203,14 +203,14 @@ Anteil der Bildfläche, der noch aus der 8-Bit-Ebene kommt:
 keine Aufnahme: 25, 42, 43
 ```
 
-Vor dem Fix: Raum 47 bei 97,37 Prozent. Die Oberdecks 44 bis 51 lagen zwischen 0 und
-3,4 Prozent statt bei 97.
+Before the Fix: Room 47 at 97,37 percent. The upper decks 44 until 51 lay between 0 and
+3,4 percent instead of at 97.
 
-Rohdaten: `docs/magenta-anteil-scrollende-raeume.csv`.
+Raw data: `docs/magenta-anteil-scrollende-raeume.csv`.
 
-## Restprozente nach dem Fix: fehlende Objekt-Assets, nicht Zeichenfehler
+## Remaining percentages after the Fix: Missing object-assets, not drawing error
 
-Raum 86 war der höchste Rest (8,5 Prozent Magenta). Auswertung der Fehlt-Maske:
+Room 86 was the highest remainder (8,5 percent Magenta). Evaluation the missing-mask:
 
 ```
 29 Objekte in der Maske   (105, 114, 115, 116, 1337, 1339, 1340, 1341, ...)
@@ -218,20 +218,20 @@ Raum 86 war der höchste Rest (8,5 Prozent Magenta). Auswertung der Fehlt-Maske:
 23 Objekte ohne HD-Bild
 ```
 
-Damit ist der Rest Klasse 1: die Objekte sind nicht vorhanden, nicht falsch gezeichnet. Für
-Räume 33, 44 und 41 gilt dasselbe Muster in kleinerem Umfang (4,5 / 3,4 / 1,2 Prozent).
+So that is the remainder class 1: The objects are not present, not wrong drawn. For
+Rooms 33, 44 and 41 applies the same pattern in smaller extent (4,5 / 3,4 / 1,2 percent).
 
-## Aufzeichnung auch ohne Sprung scharfschalten
+## Recording also without jump arm
 
-`_hdCaptureArmed` hing am Sprung (`HD_JUMP_ROOM`). Räume, die darüber nicht erreichbar sind
-(25, 42, 43, 86), lieferten deshalb **null** Bilder, obwohl der Lauf sauber durchlief
-(`rc=0`, 240 Bilder). Jetzt schaltet auch das erfolgreiche Laden eines HD-Hintergrunds die
-Aufzeichnung scharf, sofern `HD_JUMP_ROOM` gesetzt ist. Raum 86 liefert damit 80 Bilder.
+`_hdCaptureArmed` Hung on the jump (`HD_JUMP_ROOM`). Rooms, the above it not reachable are
+(25, 42, 43, 86), Delivered therefore **null** images, although the run clean ran through
+(`rc=0`, 240 images). Now switches also the successful load one hd-background's the
+Recording sharp, provided that `HD_JUMP_ROOM` set is. Room 86 delivers so that 80 images.
 
-## Klasse 2 gefunden: Assets vorhanden, Objekttabelle unvollständig
+## Class 2 found: Assets present, object table incomplete
 
-Arbeitsliste erzeugt (`docs/fehlende-objekte.txt`, je Raum die Objekte, die ohne HD-Bild
-gezeichnet werden). Erstes Ergebnis:
+Work list creates (`docs/fehlende-objekte.txt`, per room the objects, the without hd-image
+Drawn are). First result:
 
 ```
 Raum 15: 25 Objekte in der Fehlt-Maske, aber 21 HD-Assets vorhanden
@@ -239,43 +239,43 @@ config/object_map.json: 560 Einträge, obj 398/399/403 fehlen
 hd/objects/0015_bottomless-mug-object_0000.png  u. a. existieren
 ```
 
-Das ist **Klasse 2**: die Datei ist da, die Engine findet sie nicht, weil die Zuordnung
-Objektnummer → Name fehlt. Kein fehlendes Asset, kein Zeichenfehler — eine Lücke in der
-Tabelle.
+The is **class 2**: The file is there, the Engine finds they not, because the assignment
+Object number → name is missing. No missing Asset, no drawing error - a gap in the
+Table.
 
-`scripts/build_object_map.py` läuft derzeit nicht durch:
+`scripts/build_object_map.py` Runs currently not through:
 
 ```
 ImportError: cannot import name 'load_resource' from 'nutcracker.sputm.resource'
 ```
 
-Die Import-Pfade im Skript passen nicht zur installierten nutcracker-Version (die
-Extraktion selbst, `extract_all_raw.py`, benutzt andere Pfade und läuft). Das ist zu
-reparieren, bevor die Tabelle neu gebaut werden kann.
+The import-paths in the script fit not to the installed nutcracker-version (the
+Extraction itself, `extract_all_raw.py`, uses other paths and runs). The is to
+Repair, before the table new built are can.
 
-## Korrektur: es ist doch Klasse 1
+## Correction: It is yet class 1
 
-Die Vermutung, die Objekttabelle verhindere das Laden vorhandener Assets, war falsch. Für
-Raum 15 enthält `config/object_map.json` 19 Einträge, und die vorhandenen Bilder sind
-korrekt zugeordnet:
+The assumption, the object table prevent the load existing Assets, was wrong. For
+Room 15 contains `config/object_map.json` 19 entries, and the existing images are
+Correct assigned:
 
 ```
 412 -> bottomless-mug-object -> hd/objects/0015_bottomless-mug-object_0000.png
 ```
 
-Die Objekte in der Fehlt-Maske (398, 399, 403, 405, 406, ...) haben dagegen **kein** Bild —
-weder in der Tabelle noch im Verzeichnis. Sie fehlen in der Extraktion.
+The objects in the missing-mask (398, 399, 403, 405, 406, ...) have on the other hand **no** image -
+Neither in the table still in the directory. They are missing in the extraction.
 
-Damit gilt für alle Reste dasselbe: **Klasse 1, fehlende Objektbilder**. Die Tabelle ist in
-Ordnung; der Tabellenbauer war nur zusätzlich kaputt (Importpfad) und ist repariert.
+So that applies for all remainders the same: **class 1, missing object images**. The table is in
+Order; the table builder was only additional broken (import path) and is repairs.
 
-Der Unterschied zwischen „Assets vorhanden" und „Objekte in der Maske" kommt daher, dass die
-Zählung pauschal je Raum erfolgte: 21 Bilder für Raum 15 heisst nicht, dass die 25 gezeichneten
-Objekte versorgt sind — es sind verschiedene Objekte.
+The difference between „Assets present" and „objects in the mask" comes therefore, that the
+Count blanket per room occurred: 21 images for room 15 means not, that the 25 drawn
+Objects supplies are - it are different objects.
 
-## Werkzeug: DOBJ vollständig auslesen
+## Tool: DOBJ complete read out
 
-`scripts/dump_dobj.py` gibt das Objektverzeichnis aus (Nummer, Name, Raum, Zustand):
+`scripts/dump_dobj.py` Gives the object directory from (number, name, room, state):
 
 ```
 1401 DOBJ-Einträge
@@ -283,39 +283,39 @@ Objekte versorgt sind — es sind verschiedene Objekte.
  399  town-mudpuddle      room=15
 ```
 
-Damit ist belegbar, welche Objekte es im Spiel gibt. Objekt 398 existiert also — sein Bild
-fehlt in der Sammlung, nicht in den Spieldaten.
+So that is provable, which objects it in the game gives. Object 398 exists so - be image
+Is missing in the collection, not in the game data.
 
-## Extraktion: Räume mit und ohne Objekte
+## Extraction: Rooms with and without objects
 
-`extract_all_raw.py` meldet jetzt je Raum die Zahl der Objekte. Erste Messung:
+`extract_all_raw.py` Reports now per room the number the objects. First measurement:
 
 ```
 Room 47: mask index None (0/0 objects agree)  ->  0 Objekte
 Room 86: mask index None (3/6 objects agree)  ->  6 Objekte
 ```
 
-Raum 47 hat in den Spieldaten **keine** Objektbilder; sein Vollbild ist ein Raumbild.
-Raum 86 hat sechs, gezeichnet werden einundzwanzig.
+Room 47 has in the game data **no** object images; be full screen is a room image.
+Room 86 has six, drawn are twenty-one.
 
-Die Extraktion deckt nur einen Teil der Räume ab (40 von 94 hatten Objektdateien). Das ist
-die eigentliche Pipeline-Lücke: `read_objects` liefert für viele Räume nichts, und der
-Grund dafür ist noch nicht bestimmt.
+The extraction covers only one part the rooms from (40 from 94 had object files). The is
+The actual pipeline-gap: `read_objects` Delivers for many rooms nothing, and the
+Reason for it is still not certain.
 
-## Warum manche Räume keine Objektbilder liefern — untersucht
+## Why some rooms no object images deliver - examined
 
-Werkzeuge: `scripts/count_obim.py` (OBIM je Raum), `scripts/obim_struktur.py` (Aufbau je OBIM),
-`scripts/dump_dobj.py` (Objektverzeichnis, 1401 Einträge).
+Tools: `scripts/count_obim.py` (OBIM per room), `scripts/obim_struktur.py` (setup per OBIM),
+`scripts/dump_dobj.py` (Object directory, 1401 entries).
 
 ```
 Raum 15: 43 OBIM      Raum 86: 29 OBIM
 Raum 41:  0 OBIM      Raum 47:  0 OBIM
 ```
 
-Räume 41 und 47 haben **keine** Objektbilder in den Spieldaten — dort ist nichts zu holen,
-das Vollbild ist ein Raumbild.
+Rooms 41 and 47 have **no** object images in the game data - there is nothing to fetch,
+The full screen is a room image.
 
-Bei 15 und 86 haben viele OBIM **nur einen Kopf (IMHD) und kein Bild (IMAG)**:
+At 15 and 86 have many OBIM **only one head (IMHD) and no image (IMAG)**:
 
 ```
 OBIM 0: {'IMHD': 1, 'IMAG': 1}
@@ -323,51 +323,51 @@ OBIM 1: {'IMHD': 1}          <- kein Bild
 OBIM 2: {'IMHD': 1}          <- kein Bild
 ```
 
-Solche Objekte zeichnen ihr Bild aus einer anderen Quelle. Zwei Änderungen sind eingebaut,
-haben die Messung aber noch nicht bewegt:
+Such objects draw its image from one other source. Two changes are built in,
+Have the measurement but still not moves:
 
-1. `read_objects` im v8-Zweig liest zusätzlich `IMxx`-Blöcke, wenn kein `IMAG` da ist.
-2. `HdObjectManager::loadObject` sucht unter den anderen Räumen desselben Objekts weiter,
-   wenn der Pfad im aktuellen Raum fehlt.
+1. `read_objects` In the v8-branch reads additional `IMxx`-blocks, if no `IMAG` there is.
+2. `HdObjectManager::loadObject` Searches under the other rooms the same object's further,
+   If the path in the current room is missing.
 
-Messung danach: Raum 86 8,65 → 8,39 Prozent, Raum 15 0,86 → 0,99 Prozent. Also **nicht**
-die Lösung — die Bilder existieren offenbar auch unter anderen Raumschlüsseln nicht.
+Measurement afterwards: Room 86 8,65 → 8,39 percent, room 15 0,86 → 0,99 percent. So **not**
+The solution - the images exist evidently also under other room keys not.
 
-Nächster Ansatz: für ein konkretes Objekt (86, Nummer aus `hd_maskobj.log`) prüfen, ob es
-im Objektverzeichnis überhaupt einen Dateinamen hat, und ob dieser Name irgendwo in
-`hd/objects/` liegt. Damit ist entschieden, ob es ein Extraktions- oder ein Zuordnungsproblem
-ist — für genau dieses Objekt, nicht für den ganzen Raum.
+Next approach: For a concrete object (86, number from `hd_maskobj.log`) check, whether it
+In the object directory at all one file names has, and whether this name somewhere in
+`hd/objects/` Lies. So that is decided, whether it a extraction- or a assignment problem
+Is - for exactly this object, not for the whole room.
 
-## Die Objekttabelle war unvollständig — 560 von 1401
+## The object table was incomplete - 560 from 1401
 
-Der Grund, warum Objekte wie `1339 soggy-paper-cone` (Raum 86) nie ein HD-Bild bekommen
-konnten: `config/object_map.json` enthielt nur Objekte mit vorhandener Bilddatei — **560 von
-1401** Einträgen des Objektverzeichnisses. Für die übrigen 841 kannte die Engine nicht einmal
-den Namen, also konnte sie auch kein geteiltes Bild finden.
+The reason, why objects how `1339 soggy-paper-cone` (room 86) never a hd-image get
+Could: `config/object_map.json` Contained only objects with existing image file - **560 from
+1401** Entries the object directory. For the remaining 841 knew the Engine not once
+The names, so could they also no shared image find.
 
-Der Tabellenbauer nimmt jetzt **alle** DOBJ-Einträge auf (Name, Raum, Zustand), auch ohne
-Datei, und ergänzt Verweise auf geteilte Bilder (die `-icon`-Fassung in einem anderen Raum).
+The table builder takes now **all** dobj entries on (name, room, state), also without
+File, and added references on shared images (the `-icon`-version in one other room).
 
 ```
 object_map.json: 1401 Einträge   (vorher 560)
 841 Objekte ohne Bilddatei aufgenommen
 ```
 
-Wirkung auf die Messung: **keine.** Raum 86 8,65 → 8,72 Prozent, Raum 15 0,86, Raum 33 4,44,
-Raum 44 3,29 — alle im Bereich der Schwankung.
+Effect on the measurement: **no.** room 86 8,65 → 8,72 percent, room 15 0,86, room 33 4,44,
+Room 44 3,29 - all in the area the fluctuation.
 
-Damit ist belegt: die Objekte, die in 8 Bit gezeichnet werden, haben in den Spieldaten
-**kein eigenes Bild**, und die geteilte Icon-Fassung greift nur in Einzelfällen (ein Treffer).
-Für den Rest müsste das Bild aus einer anderen Quelle kommen — Kandidat sind die
-Inventar-/Icon-Objekte, die als eigene Objekte mit eigener Nummer geführt werden.
+So that is proven: The objects, the in 8 Bit drawn are, have in the game data
+**No own image**, and the shared icon-version takes effect only in individual cases (a hit).
+For the remainder would have to the image from one other source come - candidate are the
+Inventory-/icon-objects, the as own objects with own number kept are.
 
-## Zustands-Spiegelung: eingebaut, aber nicht die Ursache
+## State's-mirroring: Built in, but not the cause
 
-Zustand 1 ist in COMI die gespiegelte Fassung von Zustand 0. Fehlt das Bild für den
-gezeichneten Zustand, nimmt `HdObjectManager` jetzt das Basis-Bild und spiegelt es —
-in `getObjectSurface` (der Masken- und Zeichenpfad) **und** in `loadObject`.
+State 1 is in COMI the mirrored version from state 0. Is missing the image for the
+Drawn state, takes `HdObjectManager` now the basis-image and mirrors it -
+In `getObjectSurface` (the masks- and Zeichenpfad) **and** in `loadObject`.
 
-Betroffen sind 49 Objekte im Spiel, zum Beispiel:
+Affected are 49 objects in the game, to the example:
 
 ```
 275 cannon-treasure-door    Raum 9   Dateien [0]  fehlt [1]
@@ -375,103 +375,103 @@ Betroffen sind 49 Objekte im Spiel, zum Beispiel:
 1335 pepper-mill            Raum 86  Dateien [0]  fehlt [1]
 ```
 
-Messung danach: Raum 86 8,58 Prozent, Raum 15 0,99 Prozent — unverändert. Die Spiegelung ist
-trotzdem richtig (sie schließt eine echte Lücke), sie erklärt den Rest aber nicht.
+Measurement afterwards: Room 86 8,58 percent, room 15 0,99 percent - unchanged. The mirroring is
+Nevertheless correct (they closes a real gap), they explains the remainder but not.
 
-## Der Rest in Raum 86 ist ein einziges Objekt ohne Bild
+## The remainder in room 86 is a single object without image
 
-Die Magenta-Flächen im Bild wurden direkt geortet (`harness/magenta_orte.py`, 32er-Blöcke,
-Rückrechnung auf Raumpixel). Ergebnis: ein senkrechter Streifen bei x 560-600, y 176-352.
+The magenta-surfaces in the image were directly located (`harness/magenta_orte.py`, 32he-blocks,
+Back-calculation on room pixels). Result: A vertical strip at x 560-600, y 176-352.
 
-Bei Kamera 592 fällt das genau auf:
+At camera 592 falls the exactly on:
 
 ```
 1360  carnival-snowcone-sign  rx=1152 ry=248  224x120   ->  0 Assets
 ```
 
-Das ist der sichtbare Rest. Das Objekt hat kein Bild in der Sammlung. Bei den anderen
-Räumen liegt derselbe Fall vor (`1350 soda-jerk-object`, Raum 86, ebenfalls 0 Assets).
+The is the visible remainder. The object has no image in the collection. At the other
+Rooms lies the same Fall before (`1350 soda-jerk-object`, room 86, also 0 Assets).
 
-## Wie ScummVM das Objektbild holt (Code-Beleg)
+## How ScummVM the object image fetches (code-evidence)
 
-`getObjectImage` in `engines/scumm/object.cpp` (v8): `IMAG` → `WRAP` → `OFFS` + `BOMP/SMAP`.
-Fehlt der `IMAG`-Block, gibt die Funktion `nullptr` zurück und es wird **nichts** gezeichnet.
+`getObjectImage` In `engines/scumm/object.cpp` (v8): `IMAG` → `WRAP` → `OFFS` + `BOMP/SMAP`.
+Is missing the `IMAG`-Block, gives the function `nullptr` back and it is **nothing** drawn.
 
-Daraus folgen zwei Aussagen:
+From it follow two statements:
 
-1. Objekte, deren OBIM nur `IMHD` enthält, sind für das Bild unsichtbar — sie können keinen
-   8-Bit-Rest erzeugen. Die Magenta-Flächen stammen also von Objekten **mit** `IMAG`.
-2. Solche Objekte wiederum sind extrahierbar, und für Raum 86 wurden sechs erzeugt.
+1. Objects, whose OBIM only `IMHD` contains, are for the image invisible - they can no
+   8-Bit-remainder create. The magenta-surfaces come from so from objects **with** `IMAG`.
+2. Such objects again are extractable, and for room 86 were six creates.
 
-Damit bleibt ein Widerspruch offen: die Fehlt-Maske nennt 21 Objekte für Raum 86, die
-Extraktion erzeugt sechs — und mindestens eines der genannten (1360
-`carnival-snowcone-sign`) hat weder in der Sammlung noch unter seinem Namen ein Bild.
+So that remains a contradiction open: The missing-mask names 21 objects for room 86, the
+Extraction creates six - and at least one the named (1360
+`carnival-snowcone-sign`) has neither in the collection still under its names a image.
 
-Nächster Schritt: die sechs extrahierten Namen den 21 Masken-Objekten gegenüberstellen.
-Damit steht fest, ob die Maske Objekte nennt, die gar nicht gezeichnet werden (dann ist die
-Maske zu weit), oder ob Bilder unter einem anderen Namen entstehen (dann ist die
-Namensbildung das Problem).
+Next step: The six extracted names the 21 masks-objects compare.
+So that stands fixed, whether the mask objects names, the at all not drawn are (then is the
+Mask to far), or whether images under one other names arise (then is the
+Name formation the Problem).
 
-## Kurskorrektur: der Rest kommt nicht aus Objekten
+## Course correction: The remainder comes not from objects
 
-Drei Belege, unabhängig voneinander:
+Three evidence, independent from each other:
 
-1. `hd_missing.log` wird bei einem Raum-86-Lauf **gar nicht angelegt** — `HdObjectManager` meldet
-   kein einziges fehlendes Objekt.
-2. Die Extraktion gewinnt 6 Objekte aus 29 OBIM; die übrigen 23 haben nur `IMHD` und keinen
-   Bildblock (`obim_struktur.py`). Ohne Bildblock zeichnet ScummVM nichts (`getObjectImage`).
-3. Der HD-Hintergrund ist an jeder Kameraposition zu 99,8 Prozent deckend — es gibt kein Loch,
-   das man mit einem Alpha-Test finden könnte.
+1. `hd_missing.log` Is at one room-86-run **at all not created** - `HdObjectManager` reports
+   No single missing object.
+2. The extraction wins 6 objects from 29 OBIM; the remaining 23 have only `IMHD` and no
+   Image block (`obim_struktur.py`). Without image block draws ScummVM nothing (`getObjectImage`).
+3. The hd-background is on each camera position to 99,8 percent covering - it gives no hole,
+   The one with one Alpha-Test find could.
 
-Der Magenta-Streifen wandert außerdem mit der Kamera (x 560-608 im ersten Bild, x 192-240 im
-zweiten), nicht mit einem Objekt.
+The magenta-strip moves besides with the camera (x 560-608 in the first image, x 192-240 in the
+Second), not with one object.
 
-Damit gilt: die sichtbaren 8-Bit-Flächen entstehen im **Hintergrund-Pfad** von
-`renderHDComposite` — die HD-Ebene deckt dort nicht ab, obwohl das Bild deckend ist. Die
-früheren Schlüsse („fehlende Objekt-Assets") sind damit widerlegt; die Objekttabelle und die
-Zustands-Spiegelung bleiben trotzdem richtige Korrekturen, sie beheben nur etwas anderes.
+So that applies: The visible 8-bit-surfaces arise in the **background-path** from
+`renderHDComposite` - The hd-layer covers there not from, although the image covering is. The
+Earlier conclusions („missing object-assets") are so that refutes; the object table and the
+State's-mirroring remain nevertheless correct corrections, they fix only something other.
 
-Nächster Schritt: im Komposit je Bild die verwendeten Versätze mitschreiben (SD links, HD
-links, Skalierung) und mit der Lage des Streifens vergleichen. Damit ist die Stelle im Code
-benannt statt im Bild gesucht.
+Next step: In the composite per image the used offsets log (SD left, HD
+Left, scaling) and with the position the strip compare. So that is the spot in the Code
+Named instead of in the image searched.
 
-## Der Rest ist die Vordergrund-Ebene des Raums
+## The remainder is the foreground-layer the room's
 
-Die Signalfarbe sitzt auf `palFg` — den Vordergrund-Pixeln des Raumbilds. Und genau diese
-Ebene fehlt in der gesamten Kette:
+The signal color sits on `palFg` - the foreground-pixels the room image's. And exactly this
+Layer is missing in the whole chain:
 
 ```
 hd/              backgrounds, costumes, fonts, objects, objects_layers
 Roh-Extraktion   backgrounds, costumes, fonts, objects, objects_layers
 ```
 
-Kein `foreground`, kein `SMAP`, kein `PF`. Die HD-Hintergründe wurden aus dem *Hintergrund*
-hochskaliert; die Vordergrund-Ebene zeichnet ScummVM zur Laufzeit darüber, und im HD-Satz gibt
-es dafür nichts. Wo der Vordergrund leer ist, fällt es nicht auf — deshalb sehen die meisten
-Räume sauber aus. In Raum 86 ist er ein senkrechter Streifen, und der wandert mit der Kamera,
-weil er Teil des Raumbilds ist.
+No `foreground`, no `SMAP`, no `PF`. The hd-backgrounds were from the *background*
+Upscaled; the foreground-layer draws ScummVM to the runtime above it, and in the hd-sentence gives
+It for it nothing. Where the foreground empty is, falls it not on - therefore see the most
+Rooms clean from. In room 86 is he a vertical strip, and the moves with the camera,
+Because he part the room image's is.
 
-Das erklärt alle Beobachtungen auf einmal:
+The explains all observations on once:
 
-- `hd_missing.log` bleibt leer — es ist kein Objekt.
-- Die OBIM ohne Bildblock sind irrelevant — sie werden nicht gezeichnet.
-- Der HD-Hintergrund ist deckend — der Vordergrund liegt darüber, nicht darin.
-- Der Streifen wandert mit der Kamera — er gehört zum Raum, nicht zu einem Objekt.
+- `hd_missing.log` Remains empty - it is no object.
+- The OBIM without image block are irrelevant - they are not drawn.
+- The hd-background is covering - the foreground lies above it, not in it.
+- The strip moves with the camera - he belongs to the room, not to one object.
 
-Nächster Schritt: die Vordergrund-Ebene (PF/SMAP) extrahieren, hochskalieren und im Komposit
-über den HD-Hintergrund legen. Damit verschwindet der Rest — und zwar für alle Räume, nicht
-nur für Raum 86.
+Next step: The foreground-layer (PF/SMAP) extract, upscale and in the composite
+Over the hd-background place. So that disappears the remainder - and admittedly for all rooms, not
+Only for room 86.
 
-## Messung: die 8-Bit-Pixel stammen aus Objekten, und die Objekte haben keinen Bildblock
+## Measurement: The 8-bit-pixel come from from objects, and the objects have no image block
 
-Die Engine zählt jetzt selbst, wer die 8-Bit-Pixel malt (`HD_TINT_8BIT`, Zeile `quelle:` in
+The Engine counts now itself, who the 8-bit-pixel paints (`HD_TINT_8BIT`, line `quelle:` in
 `hd_fg.log`):
 
 ```
 fgVon8bit 21,9 %   Figur 5.363 (8,0 %)   Objekt 62.028 (92,0 %)   sonst 0
 ```
 
-Zuordnung der Magenta-Flächen zu den Maskenrechtecken (gleicher Lauf, gleiches Bild):
+Assignment the magenta-surfaces to the mask rectangles (same run, same image):
 
 ```
 obj 1341  104x184 bei (  8,224)  magenta 78,2 %   14.973 px
@@ -480,14 +480,14 @@ obj 1348   96x168 bei (192,160)  magenta 40,0 %    6.445 px
 obj 1339   72x48  bei (280,312)  magenta 50,1 %    1.733 px
 ```
 
-Diese Objekte sind **keine** FL-Objekte (`fl=0` an allen Maskeneinträgen), holen ihr Bild also
-laut `getOBIMFromObjectData` aus dem Raum selbst:
+This objects are **no** fl-objects (`fl=0` on all mask entries), fetch its image so
+According to `getOBIMFromObjectData` from the room itself:
 
 ```cpp
 ptr = getResourceAddress(rtRoom, _roomResource) + od.OBIMoffset;
 ```
 
-In Raum 86 haben aber 24 von 29 OBIM nur einen Kopf:
+In room 86 have but 24 from 29 OBIM only one head:
 
 ```
 1  snowcone-object        IMHD
@@ -497,17 +497,17 @@ In Raum 86 haben aber 24 von 29 OBIM nur einen Kopf:
 25 carnival-snowcone-sign IMHD
 ```
 
-Damit steht der Widerspruch fest und ist eng umrissen: die Objekte werden gezeichnet, haben
-im Raum aber keinen eigenen `IMAG`-Block. Der nächste Schritt ist ein einzelner Log-Eintrag an
-der Zeichenstelle — der aufgelöste OBIM-Zeiger und die dort gefundenen Tags für `obj=1341`.
-Damit ist belegt, ob ScummVM vorwärts in den nächsten OBIM läuft oder die Bilder aus einer
-anderen Struktur holt.
+So that stands the contradiction fixed and is narrow outlined: The objects are drawn, have
+In the room but no own `IMAG`-Block. The next step is a individual log-entry on
+The Zeichenstelle - the resolved obim-pointer and the there found Tags for `obj=1341`.
+So that is proven, whether ScummVM forward in the next OBIM runs or the images from one
+Other structure fetches.
 
-## Der Rest sind Figuren — bewiesen durch Abschalten
+## The remainder are figures - proven through disable
 
-Statt die Quelle aus Koordinatenkästen zu schließen (was in die Irre führte: 92 Prozent
-"Objekte" war reine Geometrie, weil die Kästen halbe Bildschirme groß sind), lassen sich
-Zeichenwege abschalten und messen:
+Instead of the source from coordinate boxes to close (what in the wrong led: 92 percent
+"objects" was pure geometry, because the boxes half screens large are), leave itself
+Drawing paths disable and measure:
 
 ```
 normal                     8,65 % magenta
@@ -516,60 +516,60 @@ HD_NO_ACTORS=1             0,00 %   alles weg
 HD_NO_ACTORS=1 HD_NO_OBJECTS=1  0,00 %
 ```
 
-Damit ist belegt: **jede verbleibende 8-Bit-Fläche gehört zu einer Figur.** Objekte,
-Hintergrund, Objekttabelle und Objektzustände sind als Ursache ausgeschlossen — jede dieser
-Vermutungen ist damit widerlegt, nicht nur bestritten.
+So that is proven: **each remaining 8-bit-surface belongs to one figure.** objects,
+Background, object table and object states are as cause excluded - each this
+Assumptions is so that refutes, not only disputed.
 
-`hasCostume()` meldet dabei keine Fehltreffer (das neue `hd_costume_miss.log` bleibt leer),
-also findet die Engine ein HD-Bild und legt einen Eintrag an. Die Figur wird trotzdem in
-8 Bit gezeichnet — der Fehler liegt damit **nach** der Eintragsbildung, beim Zeichnen des
-Eintrags (Laden der Fläche oder Deckungsprüfung), nicht bei der Suche.
+`hasCostume()` Reports in the process no miss (the new `hd_costume_miss.log` remains empty),
+So finds the Engine a hd-image and places one entry on. The figure is nevertheless in
+8 Bit drawn - the error lies so that **after** the entry formation, at the draw the
+Entry's (load the surface or coverage check), not at the search.
 
-Schalter: `HD_NO_OBJECTS` (object.cpp, `drawObject`), `HD_NO_ACTORS` (actor.cpp,
-`drawActorCostume`, nicht im Trefferpfad).
+Switch: `HD_NO_OBJECTS` (object.cpp, `drawObject`), `HD_NO_ACTORS` (actor.cpp,
+`drawActorCostume`, Not in the hit path).
 
-## Figur gefunden, Laden in Ordnung — der Fehler liegt in der Deckung
+## Figure found, load in order - the error lies in the coverage
 
-Zwei Wege, auf denen eine Figur stillschweigend in 8 Bit bleibt, sind jetzt protokolliert:
+Two ways, on those a figure silently in 8 Bit remains, are now logged:
 
-- `hasCostume()` ohne Treffer → `hd_costume_miss.log` — **bleibt leer**
-- `loadCostume()` schlägt fehl → `hd_costume_loadfail.log` — **bleibt leer**
+- `hasCostume()` Without hit → `hd_costume_miss.log` - **remains empty**
+- `loadCostume()` Fails fehl → `hd_costume_loadfail.log` - **remains empty**
 
-Beide Dateien entstehen bei einem Raum-86-Lauf nicht. Die Engine findet das HD-Bild also und
-lädt es. Trotzdem bleibt die Figur in 8 Bit sichtbar (Abschalttest: ohne Figuren 0,00 Prozent).
+Both files arise at one room-86-run not. The Engine finds the hd-image so and
+Loads it. Nevertheless remains the figure in 8 Bit visible (switch-off test: Without figures 0,00 percent).
 
-Damit ist die Ursache auf die **Deckung** eingegrenzt: die 8-Bit-Silhouette der Figur ist
-größer als die Fläche, die die HD-Textur überdeckt — oder die Reihenfolge im Komposit lässt
-magenta stehen, wo die HD-Figur nicht hinreicht. Das ist die letzte Stelle vor dem Ziel.
+So that is the cause on the **coverage** narrowed: The 8-Bit-Silhouette the figure is
+Larger as the surface, the the hd-texture overlaps - or the order in the composite leaves
+magenta stand, where the hd-figure not suffices. The is the last spot before the target.
 
-## Alpha-Löcher im Kostüm: gemessen, aber nicht die Ursache
+## Alpha-holes in the costume: Measured, but not the cause
 
-Die sichtbare Figur in Raum 86 ist `akos=438` (Datei `LFLF_0086_AKOS_0438_aframe_0.png`,
-672x544). Sie hat sehr viele durchsichtige Stellen **innerhalb** der Silhouette:
+The visible figure in room 86 is `akos=438` (file `LFLF_0086_AKOS_0438_aframe_0.png`,
+672x544). They has very many transparent spots **inside** the Silhouette:
 
 ```
 transparent gesamt   65,0 %
 Loecher innen        110.759 Pixel = 30,3 % der Bildflaeche
 ```
 
-Das schien die Erklärung: die Engine zeichnet die HD-Figur, an den Löchern bleibt die
-8-Bit-Figur stehen. `hdFillAlphaHoles` lief mit 3 Durchgängen und füllt einen Ring pro
-Durchgang — also auf 200 erhöht und gemessen:
+The seemed the explanation: The Engine draws the hd-figure, on the holes remains the
+8-Bit-figure stand. `hdFillAlphaHoles` Ran with 3 passes and fills one Ring per
+Pass - so on 200 increases and measured:
 
 ```
-Raum 86: 8,72 % magenta — unveraendert (vorher 8,65-8,74)
+Raum 86: 8,72 % magenta - unveraendert (vorher 8,65-8,74)
 Nebenwirkung: Lauf deutlich langsamer (80 -> 44 Bilder je Messung)
 ```
 
-Damit ist auch das widerlegt, und die Änderung wurde zurückgenommen. Die Löcher sind
-vorhanden, aber nicht die Ursache des 8-Bit-Rests.
+So that is also the refutes, and the change was withdrawn. The holes are
+Present, but not the cause the 8-Bit-Rests.
 
-Offen bleibt damit allein die Deckungsfrage im Komposit: das Rechteck, in das die HD-Figur
-geschrieben wird, gegen die Fläche der 8-Bit-Figur im selben Bild.
+Open remains so that alone the coverage question in the composite: The rectangle, in the the hd-figure
+Written is, against the surface the 8-bit-figure in the same image.
 
-## Zerlegung des Komposits in seine Stufen
+## Decomposition the composites in its stages
 
-Die Engine schreibt mit `HD_DUMP_STEPS=1` jeden Zwischenstand. Über Raum 86 gemessen:
+The Engine writes with `HD_DUMP_STEPS=1` each intermediate state. Over room 86 measured:
 
 ```
 1_hintergrund    0,00 % magenta
@@ -579,21 +579,21 @@ Die Engine schreibt mit `HD_DUMP_STEPS=1` jeden Zwischenstand. Über Raum 86 gem
 fertig           8,72 %
 ```
 
-Damit ist der Rest **quantifiziert**: der Kostüm-Schritt deckt 60 Prozent des 8-Bit-Vordergrunds
-ab und lässt 8,72 Punkte stehen. Der Objekt-Schritt trägt nichts bei — seine Pixel sind
-entweder schon vorher abgedeckt oder er zeichnet nicht über sie.
+So that is the remainder **quantifies**: The costume step covers 60 percent the 8-bit-foreground
+From and leaves 8,72 points stand. The object-step carries nothing at - its pixel are
+Either already earlier covered or he draws not over they.
 
-Zusammen mit dem Abschalttest (ohne Figuren: 0,00 Prozent) heißt das: die HD-Kostüme decken die
-8-Bit-Silhouette der Figur nur teilweise. Die verbleibenden 8,72 Prozent sind die Differenz
-zwischen 8-Bit-Figur und HD-Figur — Ausrichtung, Skalierung oder Form.
+Together with the switch-off test (without figures: 0,00 percent) means the: The hd-costumes cover the
+8-Bit-Silhouette the figure only partly. The remaining 8,72 percent are the difference
+Between 8-bit-figure and hd-figure - alignment, scaling or Form.
 
-## Die Kostümbilder sind da — sie werden nur nicht verwendet
+## The costume images are there - they are only not used
 
-Raum 86 hat HD-Kostüme für **AKOS 0423 bis 0438** (16 Kostüme, 823 Dateien). Trotzdem bekommen
-nur **zwei** Akteure einen HD-Eintrag (`ai=18` → akos 432, `ai=20` → akos 438). Die übrigen
-werden 8 Bit gezeichnet, obwohl ihr Bild vorliegt.
+Room 86 has hd-costumes for **AKOS 0423 until 0438** (16 costumes, 823 files). Nevertheless get
+Only **two** actors one hd-entry (`ai=18` → akos 432, `ai=20` → akos 438). The remaining
+Are 8 Bit drawn, although its image is present.
 
-Die Restflächen sind kompakt und hoch, nicht flach — also Figuren/Requisiten, keine Schatten:
+The remaining surfaces are compact and high, not flat - so figures/props, no shadow:
 
 ```
 Flaeche 55808   58x100 Bildschirmpixel   Fuellung 0,60
@@ -602,34 +602,34 @@ Flaeche 10964   31x47                    Fuellung 0,47
 Flaeche  6640   22x24                    Fuellung 0,79
 ```
 
-Der Ausfall ist damit im Sammelschritt der Einträge zu suchen (`gfx.cpp`, Schleife über
-`_actors` ab ~2700). Dort gibt es genau zwei stille Ausgänge, die keinen Eintrag erzeugen und
-nichts protokollieren:
+The failure is so that in the collection step the entries to search (`gfx.cpp`, loop over
+`_actors` From ~2700). There gives it exactly two silence outputs, the no entry create and
+Nothing log:
 
-- `sameCel && firstCel > 0` ist falsch **und** die Limb-Schleife findet nichts, weil
-  `_hdNumLimbs == 0` ist oder alle `_hdLimbCel[li] <= 0` sind.
-- `!a->_visible` bzw. `_costume == 0` (zählt `step26_noCostume`, ohne Nummer).
+- `sameCel && firstCel > 0` Is wrong **and** the limb-loop finds nothing, because
+  `_hdNumLimbs == 0` Is or all `_hdLimbCel[li] <= 0` are.
+- `!a->_visible` Or. `_costume == 0` (Counts `step26_noCostume`, without number).
 
-Der erste Fall ist der wahrscheinliche: ein Akteur ohne Limb-Daten erzeugt weder Eintrag noch
-Protokollzeile und bleibt damit vollständig in 8 Bit. Genau dort ist als Nächstes eine
-Protokollzeile mit `ai`, `_costume`, `_hdNumLimbs` und den Limb-Cels nötig — und für den Fall
-ohne Limb-Daten ein Rückfall auf das vollständige Kostümbild.
+The first Fall is the probable: A actor without limb-data creates neither entry still
+Log line and remains so that complete in 8 Bit. Exactly there is as next a
+Log line with `ai`, `_costume`, `_hdNumLimbs` and the limb-cels necessary - and for the Fall
+Without limb-data a fallback on the complete costume image.
 
-## Schatten in HD: der Rest fällt
+## Shadow in HD: The remainder falls
 
-Ursache war die Auslassung `if (a->_shadowMode != 0) continue;`. Die Sonde zeigt, dass genau
-die fehlenden Akteure diesen Wert tragen:
+Cause was the omission `if (a->_shadowMode != 0) continue;`. The probe shows, that exactly
+The missing actors this value tragen:
 
 ```
 ai=1   akos=399  sichtbar=1  schatten=3  limbs=2  cel0=13
 ai=12  akos=429  sichtbar=1  schatten=3  limbs=3  cel0=7
 ```
 
-Neu: Schatten werden gezeichnet, aber nicht mit ihrer Textur, sondern als abgedunkelte Fassung
-(RGB auf 45/40 Prozent, Deckkraft 150/255) auf einer eigenen Kopie — der Zwischenspeicher
-bleibt unberührt. Damit ist der Schatten scharf und vom Hintergrund unabhängig.
+New: Shadow are drawn, but not with its texture, but as darkened version
+(RGB on 45/40 percent, opacity 150/255) on one own copy - the cache
+Remains untouched. So that is the shadow sharp and from the background independent.
 
-Messung (magenta, Mitte des Laufs):
+Measurement (magenta, center the run's):
 
 ```
 Raum 86   8,65 -> 1,31 %     (max 1,91)
@@ -639,72 +639,72 @@ Raum 41   1,17 -> 0,00 %
 Raum 44   3,29 -> 7,14 %     <- Verschlechterung, offen
 ```
 
-Raum 44 ist der einzige Rückschritt: mit `HD_NO_ACTORS=1` fällt er auf 2,78 Prozent, die
-restlichen 4,36 Punkte stammen also von Akteuren — dort ist zu prüfen, ob viele Schattenakteure
-den Eintragspuffer (256) füllen und echte Figuren verdrängen.
+Room 44 is the single step back: With `HD_NO_ACTORS=1` falls he on 2,78 percent, the
+Remaining 4,36 points come from so from actors - there is to check, whether many shadow actors
+The entry buffer (256) fill and real figures displace.
 
-## Objekte ohne eigenes Bild gehören zum Raumbild
+## Objects without own image belong to the room image
 
-Viele OBIM tragen nur einen Kopf (IMHD) und kein Bild (IMAG). ScummVM zeichnet sie nicht —
-sie sind Teil des Raumbilds, und die HD-Ebene deckt sie bereits ab. Die Fehlt-Maske markierte
-sie trotzdem und erzeugte damit einen Rest, den es gar nicht gibt.
+Many OBIM tragen only one head (IMHD) and no image (IMAG). ScummVM draws they not -
+They are part the room image's, and the hd-layer covers they already from. The missing-mask marked
+They nevertheless and created so that one remainder, the it at all not gives.
 
-Jetzt wird vor dem Eintrag in die Maske geprüft, ob das Objekt in den Spieldaten ein Bild hat:
+Now is before the entry in the mask checked, whether the object in the game data a image has:
 
 ```cpp
 if (!getObjectImage(getOBIMFromObjectData(mod), mod.state & 0xF))
     continue;
 ```
 
-**Wirkung (magenta, Mitte des Laufs):**
+**Effect (magenta, center the run's):**
 
 ```
 Raum 86   1,31 -> 0,02 %
 Raum 44   7,14 -> 3,85 %
 ```
 
-Raum 44 hat danach noch 3,85 Prozent, davon 3,72 von Figuren (`HD_NO_ACTORS=1` → 0,13 Prozent).
-Die betroffenen Akteure tragen `schatten=3` (akos=2 und akos=253).
+Room 44 has afterwards still 3,85 percent, of it 3,72 from figures (`HD_NO_ACTORS=1` → 0,13 percent).
+The affected actors tragen `schatten=3` (akos=2 and akos=253).
 
-## Schatten: schwarz und durchsichtig, nicht abgedunkelte Figur
+## Shadow: Black and transparent, not darkened figure
 
-Die erste Fassung multiplizierte die Kostümfarben (RGB 45/40 Prozent) und behielt damit den
-Farbton der Figur — der Schatten wirkte bräunlich und wie ein Teil des Bildes. Richtig ist ein
-reiner Schatten: schwarz, Deckkraft aus der Alpha-Maske des Kostüms.
+The first version multiplied the costume colors (RGB 45/40 percent) and kept so that the
+Color tone the figure - the shadow acted brownish and how a part the image's. Correct is a
+Pure shadow: Black, opacity from the alpha-mask the costume's.
 
 ```cpp
 const uint32 a = (c >> 24) * 55 / 100;
 row[sx2] = (a << 24);      // schwarz, 55 Prozent der Maskendeckkraft
 ```
 
-Damit dunkelt der Schatten nur ab und trägt keine eigenen Farben. Messung: Raum 86 bleibt bei
-0,02-0,04 Prozent.
+So that darkens the shadow only from and carries no own colors. Measurement: Room 86 remains at
+0,02-0,04 percent.
 
-## Nur Modus 1 ist ein Schatten
+## Only Modus 1 is a shadow
 
-`_shadowMode` traegt nicht nur Schatten: Raum 44 fuehrt die Spielfigur (`akos=2`) mit dem
-Wert 3. Wer `!= 0` als Schatten behandelt, malt also echte Figuren schwarz zu — genau der
-Effekt, der als "braeunlicher Schatten" auffiel.
+`_shadowMode` Carries not only shadow: Room 44 leads the player figure (`akos=2`) with the
+Value 3. Who `!= 0` as shadow treated, paints so real figures black to - exactly the
+Effect, the as "brownish shadow" stood out.
 
-Mit `_shadowMode == 1`:
+With `_shadowMode == 1`:
 
 ```
 Raum 86   0,03 %
 Raum 44   3,87 %
 ```
 
-Raum 86 bleibt damit sauber, ohne dass Figuren abgedunkelt werden — die Abdunkelung war fuer
-die Abdeckung nie noetig. Raum 44 unveraendert; dort liegt der Rest woanders.
+Room 86 remains so that clean, without that figures darkened are - the darkening was for
+The coverage never necessary. Room 44 unchanged; there lies the remainder elsewhere.
 
-## Raum 44: der HD-Satz sass um den Kameraversatz zu weit links
+## Room 44: The hd-sentence sat around the camera offset to far left
 
-Gemessen mit dem eigenen Messplatz (Kopie der Release-Binary, deren Diagnosepfade auf einen
-eigenen Ordner zeigen, damit parallele Aufgaben sich die Aufnahmen nicht loeschen):
+Measured with the own measurement setup (copy the Release-Binary, whose diagnostic paths on one
+Own folder show, so that parallel tasks itself the captures not delete):
 `HD_TINT_8BIT=1`, `HD_FIXED_DELTA=20`, `HD_JUMP_ROOM=44`, `HD_DUMP_SEQ=1`, `HD_EXIT_AFTER=240`,
-magenta in der Mitte der Folge. Ausgangswert auf HEAD ca595c97: **3,87 Prozent** (80 Bilder,
-max 3,89), identisch mit dem Wert aus der Regressionsmessung.
+magenta in the center the consequence. Initial value on HEAD approx595c97: **3,87 percent** (80 images,
+max 3,89), identical with the value from the regression measurement.
 
-Drei Fassungen, gleiche Messung, nur die Zeichenposition der HD-Kostueme geaendert:
+Three versions, same measurement, only the drawing position the hd-costumes changed:
 
 ```
 unveraendert                                       3,87 %
@@ -712,38 +712,38 @@ Cel-Hotspot (relX/relY) ein zweites Mal addiert    3,40 %
 Kameraversatz sdLeft nicht mehr abgezogen          0,78 %
 ```
 
-Die letzte Fassung bleibt stehen. Sie ist in Raeumen ohne Kameraversatz wirkungslos
-(Gegenprobe: Raum 47 unveraendert 0,00 Prozent, Raum 9 0,02 Prozent wie vorher), weil dort
-`sdLeft = 0` gilt und der ausgerechnete Wert derselbe ist.
+The last version remains stand. They is in rooms without camera offset ineffective
+(Cross-check: Room 47 unchanged 0,00 percent, room 9 0,02 percent how earlier), because there
+`sdLeft = 0` Applies and the computed value the same is.
 
-Nachkontrolle mit der installierten Release-Binary (`release/linux/scummvm`, md5 gleich der
-Fork-Binary), zweiter unabhaengiger Lauf: Raum 44 **0,78 Prozent** (80 Bilder, max 0,78),
-Raum 47 **0,00 Prozent**. Beide Zeilen stehen in `reports/magenta/ergebnis.csv`.
+Recheck with the installed Release-Binary (`release/linux/scummvm`, md5 same the
+Fork-Binary), second more independent run: Room 44 **0,78 percent** (80 images, max 0,78),
+Room 47 **0,00 percent**. Both lines stand in `reports/magenta/ergebnis.csv`.
 
-Warum das die richtige Stelle ist: der Komposit uebernimmt die 8-Bit-Ebene spaltenweise 1:1
-(`hdXStart[sx] = sx * hdW / visW`, der Kameraversatz steckt in Schritt 1, also in der
-Hintergrundkopie). Die 8-Bit-Figur steht damit in Pufferkoordinaten, und der HD-Pfad durfte
-`sdLeft` nicht ein zweites Mal abziehen. In Raum 44 (Kamera 46) sass jedes HD-Kostuem 46
-Spielpixel zu weit links, die 8-Bit-Silhouette blieb rechts davon stehen.
+Why the the correct spot is: The composite takes over the 8-bit-layer column-wise 1:1
+(`hdXStart[sx] = sx * hdW / visW`, The camera offset lies in step 1, so in the
+Background copy). The 8-bit-figure stands so that in buffer coordinates, and the hd-path was allowed
+`sdLeft` Not a second times subtract. In room 44 (camera 46) sat each hd-costume 46
+Game pixels to far left, the 8-Bit-Silhouette remained right of it stand.
 
-Der Cel-Hotspot war dagegen schon enthalten: `entries[ei].drawX` ist `relX` plus der
-aufgelaufene Limb-Versatz aus dem AKOS-Kopf, und `drawY` entsprechend. Ein zweites Einrechnen
-verbessert Raum 44 nur auf 3,40 Prozent, also deutlich schlechter als die Kamera-Korrektur, und
-verschiebt die Figur zusaetzlich senkrecht. Deshalb verworfen.
+The cel-hotspot was on the other hand already contained: `entries[ei].drawX` Is `relX` plus the
+Accumulated limb-offset from the akos-head, and `drawY` corresponding. A second include
+Improved room 44 only on 3,40 percent, so clearly worse as the camera-correction, and
+Shifts the figure additional vertical. Therefore discarded.
 
-Was danach uebrig bleibt: 0,78 Prozent in Raum 44, verteilt auf mehrere kleine Flaechen. Das ist
-die Differenz zwischen 8-Bit-Silhouette und HD-Textur (Alpha-Raender, Skalierung), nicht mehr die
-Lage. Fuer die naechste Stufe gehoert dort die Deckungspruefung hin, nicht die Position.
+What afterwards remaining remains: 0,78 percent in room 44, distributed on several small surfaces. The is
+The difference between 8-Bit-Silhouette and hd-texture (alpha-edges, scaling), not more the
+Position. For the next stage belongs there the coverage check hin, not the position.
 
-Messwerkzeug: `harness/versatz_stufen.py` (Stufen 2 bis 4 eines Laufs, Kaesten und
-Kreuzkorrelation) und `harness/versatz_sichtung.py`. Ein Vergleich der Stufen ist nur im selben
-Lauf zulaessig, weil die Stufendumps jedes Bild ueberschrieben werden.
+Measurement tool: `harness/versatz_stufen.py` (Stages 2 until 4 one run's, boxes and
+Cross-correlation) and `harness/versatz_sichtung.py`. A comparison the stages is only in the same
+Run permissible, because the stage dumps each image overwritten are.
 
-## Alpha-Kanal im Kostuem-Blitz: geprueft, kein blinder RGB-Schreibvorgang
+## Alpha channel in the costume-flash: Checked, no blind rgb-write operation
 
-Verdacht: der Blit der HD-Kostueme schreibt RGB ohne den Alpha-Byte zu pruefen, deshalb
-stehen an durchsichtigen Stellen Farben der Textur im Bild. Der Code sagt etwas anderes.
-Die Zeichenschleife (`gfx.cpp:2987` bis `gfx.cpp:3058`) hat drei Zweige auf `alpha = pix >> 24`:
+Suspicion: The Blit the hd-costumes writes RGB without the Alpha-Byte to check, therefore
+Stand on transparent spots colors the texture in the image. The Code says something other.
+The Zeichenschleife (`gfx.cpp:2987` until `gfx.cpp:3058`) has three branches on `alpha = pix >> 24`:
 
 ```
 alpha >= 128    Bildpunkt wird geschrieben, Maske wird gesetzt          (2987)
@@ -751,23 +751,23 @@ alpha 1..127    mit dem, was darunter liegt, verrechnet                (2991)
 alpha == 0      HD-Hintergrund zurueck, Maske wird gesetzt             (3014)
 ```
 
-Der Alpha-Kanal wird also ausgewertet. Was an durchsichtigen Stellen trotzdem 8 Bit zeigt,
-sind zwei Regeln, die die 8-Bit-Ebene als Fuellung benutzen:
+The alpha channel is so evaluated. What on transparent spots nevertheless 8 Bit shows,
+Are two rules, the the 8-bit-layer as fill use:
 
-1. `alpha == 0`, wenn darunter 8-Bit-Vordergrund liegt (`foregroundBelow`), dann bleibt der
-   8-Bit-Punkt stehen (`gfx.cpp:3028` bis `3053`). Eingebaut fuer Raum 89, wo die Figur unter
-   der durchsichtigen Flaeche einer grossen HD-Hand steckt.
-2. Stufe 2.6b legt danach 8-Bit-Punkte erneut ueberall dort ab, wo die HD-Maske leer ist
-   (`gfx.cpp:3145` bis `3240`), und zwar in echten Palettenfarben.
+1. `alpha == 0`, If below 8-bit-foreground lies (`foregroundBelow`), then remains the
+   8-Bit-point stand (`gfx.cpp:3028` until `3053`). Built in for room 89, where the figure under
+   The transparent surface one large HD-Hand lies.
+2. Stage 2.6b places afterwards 8-bit-points again everywhere there from, where the hd-mask empty is
+   (`gfx.cpp:3145` Until `3240`), and admittedly in real palette colors.
 
-Punkt 2 ist der Grund, warum der Magenta-Anteil die sichtbare 8-Bit-Flaeche unterschaetzt:
-`HD_TINT_8BIT` faerbt nur die 8-Bit-Ebene der Stufe 2 und die Haengebleibsel aus Punkt 1.
-Die Stufe 2.6b schreibt echte Farben und wird von der Messung gar nicht erfasst.
+Point 2 is the reason, why the magenta-share the visible 8-bit-surface underestimated:
+`HD_TINT_8BIT` Tints only the 8-bit-layer the stage 2 and the hanging remnant from point 1.
+The stage 2.6b writes real colors and is from the measurement at all not captures.
 
-### Gegenprobe mit Zaehlern im Blit (`HD_ALPHA_SPY`)
+### Cross-check with counters in the Blit (`HD_ALPHA_SPY`)
 
-Neuer Schalter, nur Zaehler, keine Aenderung am Bild. Raum 44, Sprung per `HD_JUMP_ROOM`,
-80 Bilder (F=44 bis F=123), Aufruf:
+New switch, only counter, no change on the image. Room 44, jump per `HD_JUMP_ROOM`,
+80 images (F=44 until F=123), call:
 
 ```
 cd /opt/data/local/comi-hd-repo/release/linux
@@ -776,8 +776,8 @@ HD_JUMP_ROOM=44 HD_FIXED_DELTA=20 HD_EXIT_AFTER=240 HD_DUMP_SEQ=1 HD_TINT_8BIT=1
 python3 harness/alpha_gegenprobe.py <hd_state.log> <hd_seq>
 ```
 
-Je Bild werden fuenf Kostuem-Eintraege gezeichnet (akos 253 auf ai 17, 251 auf ai 4 zweimal,
-2 auf ai 1 zweimal). Summe ueber den Lauf, in Komposit-Pixeln (2560x1920):
+Per image are five costume-entries drawn (akos 253 on ai 17, 251 on ai 4 twice,
+2 on ai 1 twice). Total over the run, in composite-pixels (2560x1920):
 
 ```
 durchsichtige Kostuem-Punkte          86.463.507
@@ -786,40 +786,40 @@ durchsichtige Kostuem-Punkte          86.463.507
   HD-Kostuem liegt schon darunter         652.320
 ```
 
-Das sind je Bild 24.408 Komposit-Punkte, in der Aufnahme (1280x960) 6.102 Punkte, also
-**0,50 Prozent des Bildes**. Gemessenes Magenta im gleichen Lauf: Mitte 3,87 Prozent, max 3,92.
-Damit stammen **12,8 Prozent** des sichtbaren Magentas aus der Transparenz-Regel; die uebrigen
-87 Prozent sind 8-Bit-Punkte, an die kein gezeichnetes HD-Kostuem ueberhaupt heranreicht.
+The are per image 24.408 composite-points, in the capture (1280x960) 6.102 points, so
+**0,50 percent the image's**. Measured Magenta in the same run: Center 3,87 percent, max 3,92.
+So that come from **12,8 percent** the visible Magentas from the transparency-rule; the remaining
+87 percent are 8-bit-points, on the no drawn hd-costume at all reaches.
 
-Zusatz aus dem Protokoll: Stufe 2.6b legt je Bild **16.852** 8-Bit-Punkte in Palettenfarben
-neu ab (`step2.6b ui-overlay: pixels=16852`). Diese Punkte erscheinen im Magenta-Bild nicht,
-sind aber sichtbar. Genau das sind die braunen Stellen: Palettenbraun der 8-Bit-Ebene in
-Flaechen, die die HD-Textur durchsichtig laesst.
+Addition from the log: Stage 2.6b places per image **16.852** 8-bit-points in palette colors
+New from (`step2.6b ui-overlay: pixels=16852`). This points appear in the magenta-image not,
+Are but visible. Exactly the are the brown spots: Palette brown the 8-bit-layer in
+Surfaces, the the hd-texture transparent leaves.
 
-### Messung nach dem Diagnose-Build
+### Measurement after the diagnosis-build
 
 ```
 Raum 44, magenta_check.py   Bilder 80   Mitte 3,87 %   max 3,89 %
 ```
 
-Gleich wie vorher (3,87 / 3,89). Die Zaehler aendern das Bild nicht, der Befund ist also nicht
-durch die Instrumentierung entstanden.
+Same how earlier (3,87 / 3,89). The counter change the image not, the finding is so not
+Through the instrumentation emerged.
 
-### Was daraus folgt
+### What from it follows
 
-- Ein fehlender Alpha-Test ist **widerlegt**: 97 Prozent der durchsichtigen Texturpunkte
-  bekommen den HD-Hintergrund, nur 2,26 Prozent behalten 8 Bit.
-- Offen bleibt eine Entscheidung, keine Reparatur: die beiden Regeln, die 8 Bit als Fuellung
-  nehmen, abschaffen oder einschraenken. Regel 1 ist fuer Raum 89 noetig, Regel 2 fuellt
-  UI und Objekte ohne HD-Bild. Beide schreiben echte Palettenfarben, deshalb faellt es als
-  Braun auf und nicht als Magenta.
-- Moegliche, messbare Einschraenkung von Regel 1: den 8-Bit-Punkt nur stehen lassen, wenn er
-  zu einem **anderen** Akteur gehoert als dem, dessen Kostuem gerade gezeichnet wird (Daten
-  dafuer liegen vor: Position, Breite, `_top`, `_bottom` je Akteur). Wirkung hoechstens
-  0,50 Punkte in Raum 44, Risiko: Loecher in Figuren, deren Koerperteile sich in mehreren
-  Eintraegen ueberlappen. Ohne Sichtpruefung nicht eingebaut.
+- A missing Alpha-Test is **refutes**: 97 percent the transparent texture points
+  Get the hd-background, only 2,26 percent keep 8 Bit.
+- Open remains a decision, no repair: The both rules, the 8 Bit as fill
+  Take, remove or restrict. Rule 1 is for room 89 necessary, rule 2 fills
+  UI and objects without hd-image. Both write real palette colors, therefore falls it as
+  Brown on and not as Magenta.
+- Possible, measurable restriction from rule 1: The 8-bit-point only stand leave, if he
+  To one **other** actor belongs as the, whose costume straight drawn is (data
+  For it lie before: Position, width, `_top`, `_bottom` per actor). Effect at most
+  0,50 points in room 44, risk: Holes in figures, whose body parts itself in several
+  Entries overlap. Without visual check not built in.
 
-### Dateien
+### Files
 
 ```
 Screenshot ohne Marker   projects/comi-hd/reports/vergleich/raum44_hd_aktuell.png
@@ -831,19 +831,19 @@ Auswertung               projects/comi-hd/harness/alpha_gegenprobe.py
                          projects/comi-hd/harness/alpha_rechteck.py
 ```
 
-`alpha_rechteck.py` taugt nur als grobe Probe: die Rechtecke der Eintraege sind so gross, dass
-sie ein Drittel des Bildes abdecken (43,7 Prozent des Magentas liegt darin, 33,8 Prozent der
-Flaeche sind Rechteck). Eine Zuordnung "innen/aussen" ist damit nicht belastbar, deshalb steht
-die Aussage oben auf den Zaehlern im Blit, nicht auf den Rechtecken.
+`alpha_rechteck.py` Works only as rough sample: The rectangles the entries are so large, that
+They a third the image's cover (43,7 percent the Magentas lies in it, 33,8 percent the
+Surface are rectangle). A assignment "inside/outside" is so that not reliable, therefore stands
+The statement above on the counters in the Blit, not on the rectangles.
 
-## Nachmessung Raum 44: beide Zeichnungen teilen denselben Bezug
+## Re-measurement room 44: Both drawings parts the same reference
 
-Stand nach c45f93df, gemessen am 25.10. um 12:35 mit der ausgelieferten
-`release/linux/scummvm` (Binary vom 11:49, `gfx.cpp` seit 133450b2 unveraendert,
-HEAD c45f93df bringt nur Doku). Die Aufgabe ging von 46 Spielpixeln Versatz und
-3,87 Prozent Magenta aus; das ist der Stand VOR 133450b2. Hier steht, was danach gilt.
+Status after c45f93df, measured on the 25.10. Around 12:35 with the shipped
+`release/linux/scummvm` (Binary from the 11:49, `gfx.cpp` since 133450b2 unchanged,
+HEAD c45f93df brings only docs). The task went from 46 game pixels offset and
+3,87 percent Magenta from; the is the status before 133450b2. Here stands, what afterwards applies.
 
-Magenta-Anteil aus `harness/magenta_check.py 44`, Mitte der Folge:
+Magenta-share from `harness/magenta_check.py 44`, center the consequence:
 
 ```
 vor der Kamerakorrektur   3,87 %
@@ -851,57 +851,57 @@ Lauf 11:55                0,78 %
 dieser Lauf 12:35         0,95 %   (80 Bilder, max 0,95)
 ```
 
-Die Differenz 0,78 gegen 0,95 ist Bildraster, nicht Zeichnung: die Bildfolge haengt an
-der Zahl der Kompositionen, die ausgewerteten Bilder liegen also nicht an derselben
-Stelle. Beide Werte liegen weit unter 3,87.
+The difference 0,78 against 0,95 is image grid, not drawing: The image sequence depends on
+The number the compositions, the evaluated images lie so not on the same
+Spot. Both values lie far under 3,87.
 
-Ortsaufloesung des Rests (tinted Stufenlauf, `harness/magenta_rest_orte.py`):
+Spatial resolution the Rests (tinted stage run, `harness/magenta_rest_orte.py`):
 
 ```
-Stand vor der Korrektur (Binary 11:19)                    3,88 %
+Status before the correction (Binary 11:19)                    3,88 %
   Figur, breiter Saum     (344,100)-(400,311)   24.046 px
   zweite Figur            (534,181)-(591,269)   12.270 px
   Randstreifen rechts     (594,141)-(603,371)    9.132 px
   Fuesse                  (542,312)-(587,331)    1.116 px
 
-Stand jetzt (Binary 11:49)                                0,96 %
+Status now (Binary 11:49)                                0,96 %
   Randstreifen rechts     (594,140)-(603,371)    9.172 px
   Fuesse                  (338,292)-(377,311)    2.026 px
 ```
 
-Der Figurensaum ist weg. Vorher war er 56 Spielpixel breit (344 bis 400), die
-8-Bit-Figur stand also sichtbar neben dem HD-Kostuem. Jetzt bleibt am Koerper nichts
-und an den Fuessen 0,16 Prozentpunkte (Schattenkante, siehe Abschnitt zum Schatten).
+The figure seam is way. Earlier was he 56 game pixels wide (344 until 400), the
+8-Bit-figure stand so visible next to the hd-costume. Now remains on the body nothing
+And on the feet 0,16 percentage points (shadow edge, see section to the shadow).
 
-Geometrisch, im selben Lauf gemessen (`harness/versatz_stufen.py`, Stufenbilder 2x):
-8-Bit-Figur `(335,100)-(400,311)`, HD-Figur `(335,99)-(399,311)`. Kastenkanten also
-0 bis 0,5 Spielpixel auseinander, Schwerpunkt x 367,0 gegen 367,3 (2x) = 0,15
-Spielpixel. Der Schwerpunkt y weicht 2,9 Spielpixel ab, weil die HD-Textur eine andere
-Massenverteilung hat als die 8-Bit-Silhouette; die Kanten stimmen.
+Geometric, in the same run measured (`harness/versatz_stufen.py`, stage images 2x):
+8-Bit-figure `(335,100)-(400,311)`, hd-figure `(335,99)-(399,311)`. Box edges so
+0 until 0,5 game pixels apart, focus x 367,0 against 367,3 (2x) = 0,15
+Game pixels. The focus y deviates 2,9 game pixels from, because the hd-texture a other
+Mass distribution has as the 8-Bit-Silhouette; the edges match.
 
-Was uebrig bleibt, ist nicht die Figur: ein 9 Spielpixel breiter, 231 Pixel hoher
-Streifen am rechten Bildrand (594 bis 603). Er ist vor und nach der Korrektur gleich
-gross (9.132 gegen 9.172 px), war also vorher schon da und gehoert zur Kante der
-8-Bit-Vorlage im scrollenden Raum. Offen, eigene Aufgabe.
+What remaining remains, is not the figure: A 9 game pixels wider, 231 pixel high
+Strip on the right image edge (594 until 603). He is before and after the correction same
+Large (9.132 against 9.172 px), was so earlier already there and belongs to the edge the
+8-Bit-reference in the scrolling room. Open, own task.
 
-Gegenprobe `HD_NO_ACTORS=1`: damit fehlt die 8-Bit-Figur, und die Differenz der beiden
-8-Bit-Bilder ist die Figurenmaske (17 gemeinsame Bilder, `harness/versatz_raum44.py`).
-Sichtbild vorher/nachher: `projects/comi-hd/reports/vergleich/dopplung_raum44.png`
-(oben Binary 11:19, darunter Binary 11:49, gleicher Ausschnitt, unten das ganze Bild).
-Messlaeufe in `projects/comi-hd/work/raum44_nachmessung/{mit,ohne,tint}`, Werkzeuge
+Cross-check `HD_NO_ACTORS=1`: So that is missing the 8-bit-figure, and the difference the both
+8-Bit-images is the figure mask (17 common images, `harness/versatz_raum44.py`).
+Visual image earlier/afterwards: `projects/comi-hd/reports/vergleich/dopplung_raum44.png`
+(Above Binary 11:19, below Binary 11:49, same crop, below the whole image).
+Measurement runs in `projects/comi-hd/work/raum44_nachmessung/{mit,ohne,tint}`, tools
 `harness/versatz_raum44_lauf.py`, `harness/dopplung_raum44_bild.py`,
 `harness/magenta_rest_orte.py`.
 
 
-## Schatten unter Guybrush: HD-Flaeche weg, 8-Bit-Rest bleibt
+## Shadow under Guybrush: HD-surface way, 8-bit-remainder remains
 
-Aufgabe: die braune, strukturlose Schattenflaeche unter Guybrush soll verschwinden, Fuesse
-und Figur bleiben. Die Flaeche steckt in der HD-Kostuemtextur selbst (aus der 8-Bit-Vorlage
-mit hochskaliert), nicht im Hintergrund.
+Task: The brown, structureless shadow surface under Guybrush should disappear, feet
+And figure remain. The surface lies in the hd-costume texture itself (from the 8-bit-reference
+With upscaled), not in the background.
 
-### Wo die Flaeche herkommt
+### Where the surface comes from
 
-In der 8-Bit-Vorlage hat der Schatten eine eigene, dunkle, nicht schwarze Farbe:
+In the 8-bit-reference has the shadow a own, dark, not black color:
 
 ```
 LFLF_0001_AKOS_0002_aframe_*.png   (Roh-Extraktion work/extract-fix4/costumes)
@@ -909,26 +909,26 @@ Schattenfarbe  (83,43,43)          Figur (255,199,175)   Hintergrund (0,0,0)
 356 von 688 Frames haben die Farbe, 332 sind kleine Cels ohne Schatten
 ```
 
-Der Schatten ist eine breite, flache Flaeche direkt unter den Fuessen: Breite mindestens
-50 Prozent der Figurenbreite, Hoehe hoechstens 30 Prozent des Bildes, mindestens 30 Punkte.
-Genau diese Punkte, 4x auf die HD-Groesse gebracht, werden im HD-Bild auf Alpha 0 gesetzt.
-Alles andere bleibt unveraendert (Pixelgleichheit ausserhalb der Maske geprueft, RGB
-unberuehrt). Im HD-Original deckt sich die Maske 1:1 mit deckenden Pixeln, deren Farbe dort
-(153,51,4) ist, Streuung 7: eine flache Flaeche, wie beschrieben.
+The shadow is a width, flat surface directly under the feet: Width at least
+50 percent the figure width, height at most 30 percent the image's, at least 30 points.
+Exactly this points, 4x on the hd-size brought, are in the hd-image on Alpha 0 set.
+Everything other remains unchanged (pixel equality outside the mask checked, RGB
+Untouched). In the HD-Original covers itself the mask 1:1 with covering pixels, whose color there
+(153,51,4) is, scatter 7: A flat surface, how described.
 
-Werkzeug: `harness/schatten_entfernen.py` (nur Guybrush, LFLF_0001_AKOS_0002), Sicherung
-`hd/costumes_backup`, Zwischenstand des verunglueckten Alpha-Experiments vom 25.10. 11:24
-in `hd/costumes_defekt_20261025` (dort war die Figur mitgeloescht, 19.072 statt 158.266
-deckende Punkte).
+Tool: `harness/schatten_entfernen.py` (Only Guybrush, LFLF_0001_AKOS_0002), backup
+`hd/costumes_backup`, Intermediate state the failed Alpha-Experiments from the 25.10. 11:24
+In `hd/costumes_defekt_20261025` (there was the figure deleted too, 19.072 instead of 158.266
+Covering points).
 
-### Messung Raum 44 (80 Bilder je Lauf, feste Kamera)
+### Measurement room 44 (80 images per run, fixed camera)
 
 ```
 HD_JUMP_ROOM=44 HD_FIXED_DELTA=20 HD_EXIT_AFTER=240 HD_DUMP_SEQ=1 ./scummvm \
   --config=scummvm_video.ini --path=game comi
 ```
 
-Fenster am Fussbereich (Verbundbild 1280x960: y 584 bis 622, x 676 bis 794):
+Window on the foot area (combined image 1280x960: y 584 until 622, x 676 until 794):
 
 ```
                                    vorher              nachher
@@ -937,41 +937,41 @@ Schattenfarbe je Bild (Mittel)        2218 px             7 px
 8-Bit-Anteil im Fenster               0,1 %               36,9 %
 ```
 
-Die flache braune Flaeche ist damit in allen Bildern weg, die Fuesse sind unveraendert
-(Sichtpruefung und Pixelvergleich). Bild:
+The flat brown surface is so that in all images way, the feet are unchanged
+(Visual check and pixel comparison). Image:
 `projects/comi-hd/reports/vergleich/schatten_guybrush.png`.
 
-### Was offen bleibt: die 8-Bit-Ebene malt den Schatten weiter
+### What open remains: The 8-bit-layer paints the shadow further
 
-Nach dem Entfernen fuellt die 8-Bit-Ebene die Stelle: 36,9 Prozent des Fensters sind wieder
-8-Bit, sichtbar als grober, karierter Flicken (vorher 0,1 Prozent). Ursache gemessen mit
+After the remove fills the 8-bit-layer the spot: 36,9 percent the window's are again
+8-Bit, visible as rough, checked patching (earlier 0,1 percent). Cause measured with
 `HD_ALPHA_SPY=1`:
 
 ```
 ALPHASPY ai=1 akos=2 cel=22 schatten=3 a0=80286 a0bg=69781 a0keep8=9444 a0hd=1061
 ```
 
-Von 15.296 Schattenpunkten der Textur bleiben 9.444 stehen (`a0keep8`), weil im Zweig
-`alpha == 0` die Pruefung `foregroundBelow` die 8-Bit-Fassung **derselben** Figur als
-schutzwerten Vordergrund wertet (gfx.cpp, alpha==0-Zweig, Regel fuer Raum 89). Diese Regel
-ist fuer ein anderes HD-Kostuem gedacht, nicht fuer die eigene Figur.
+From 15.296 shadow points the texture remain 9.444 stand (`a0keep8`), because in the branch
+`alpha == 0` The check `foregroundBelow` the 8-bit-version **the same** figure as
+Protection values foreground evaluates (gfx.cpp, alpha==0-branch, rule for room 89). This rule
+Is for a other hd-costume intended, not for the own figure.
 
-Zwei Wege, beide noch nicht eingebaut:
+Two ways, both still not built in:
 
-1. **Regel einschraenken:** den 8-Bit-Punkt nur stehen lassen, wenn er zu einem anderen
-   Akteur gehoert. Risiko: Loecher in Figuren, deren HD-Textur innen durchsichtig ist
-   (bei akos 438 sind das 30 Prozent der Silhouette).
-2. **Marke im Asset:** Alpha 0 plus RGB 255,0,255 heisst "bewusst entfernt, immer
-   HD-Hintergrund zeigen", und der alpha==0-Zweig ueberspringt fuer diese Punkte die
-   foregroundBelow-Pruefung. Gebaut und wieder zurueckgenommen: der Linux-Build dieser
-   Umgebung kann nicht linken, weil libXcursor und libXss fehlen (`-lXcursor`, `-lXss`;
-   die Ersatzverweise liegen in `build/x11link`, fuer die beiden fehlt die Bibliothek
-   auf dem System). Der Code-Aenderung fehlt damit der Nachweis am laufenden Bild.
+1. **Rule restrict:** the 8-bit-point only stand leave, if he to one other
+   Actor belongs. Risk: Holes in figures, whose hd-texture inside transparent is
+   (At akos 438 are the 30 percent the Silhouette).
+2. **Mark in the Asset:** Alpha 0 plus RGB 255,0,255 means "deliberate removes, always
+   HD-background show", and the alpha==0-branch skips for this points the
+   ForegroundBelow-check. Built and again withdrawn: The Linux-Build this
+   Surroundings can not left, because libXcursor and libXss are missing (`-lXcursor`, `-lXss`;
+   The replacement references lie in `build/x11link`, for the both is missing the library
+   On the System). The code-change is missing so that the proof on the running image.
 
-Bis dahin gilt: die HD-Schattenflaeche ist weg, der Rest an dieser Stelle ist der
-8-Bit-Anteil, den auch die Dopplungen verursachen (eigene Aufgabe).
+Until there applies: The hd-shadow surface is way, the remainder on this spot is the
+8-Bit-share, the also the duplicates cause (own task).
 
-Dateien:
+Files:
 
 ```
 Aufnahmen vorher/nachher     projects/comi-hd/work/raum44_schatten/{vorher,nachher}
@@ -980,18 +980,18 @@ Zaehler im Blit              projects/comi-hd/work/raum44_schatten/nachher_spy/h
 Messung                      /opt/data/kanban/workspaces/t_778e21be/endmessung.json
 ```
 
-Hinweis zu den Kopien: der Messlauf liest `release/linux/hd`, die kanonische Ablage ist
-`hd/costumes` (Symlink auf `scummvm/fork/hd`). Beide sind aktualisiert. Die Kopie
-`game/hd` und der Windows-Satz enthalten weiterhin die alten Bilder.
+Note to the copies: The measurement run reads `release/linux/hd`, the canonical storage is
+`hd/costumes` (Symlink on `scummvm/fork/hd`). Both are updated. The copy
+`game/hd` And the windows-sentence contained still the old images.
 
-## Weisser Saum an den Texturen: im PNG vorhanden, im Spiel nur ueber den Vorwaerm-Pfad
+## White seam on the textures: In the PNG present, in the game only over the preheat-path
 
-Aufgabe: pruefen, ob die HD-Texturen einen weissen RGB-Saum an den Alphagrenzen tragen, und
-ihn entfernen. Ergebnis vorweg: die Texturen tragen ihn (7.507 von 25.302 Kostuemframes),
-die Engine entfernt ihn beim Einzelladen auch schon, aber der Pfad, der die Texturen beim
-Raumwechsel vorwaermt, hat die Bereinigung uebersprungen. Diese Luecke ist geschlossen.
+Task: Check, whether the hd-textures one white rgb-seam on the alpha boundaries tragen, and
+It remove. Result in advance: The textures tragen it (7.507 from 25.302 costume frames),
+The Engine removes it at the single loads also already, but the path, the the textures at the
+Room change preheats, has the cleanup skipped. This gap is closed.
 
-### Befund im Testrahmen
+### Finding in the test frame
 
 ```
 hd/costumes/LFLF_0001_AKOS_0002_aframe_10.png   (316x848, Guybrush)
@@ -1002,11 +1002,11 @@ Rand (a>0 mit Nachbar a<32) 9.443 px                     0,0 %
 haeufigste Farbe der durchsichtigen Punkte  (0,0,0), danach die Schattenfarbe (83,43,43)
 ```
 
-An genau diesem Rahmen gibt es also keinen weissen Saum: die Extraktion hat den Hintergrund
-dort auf Schwarz gesetzt (und der Schattenfix vom 25.10. hat die Schattenfarbe auf Alpha 0
-gelegt). Ein weisser Saum kann aus dieser Textur nicht kommen.
+On exactly this frame gives it so no white seam: The extraction has the background
+There on black set (and the shadow fix from the 25.10. Has the shadow color on Alpha 0
+Placed). A white seam can from this texture not come.
 
-### Befund ueber alle Kostuemframes
+### Finding over all costume frames
 
 ```
 harness/saum_scan_schnell.py, 25.302 Dateien in hd/costumes
@@ -1015,40 +1015,40 @@ weisse Saumpixel roh                          39.725.828
 Spitzenreiter  LFLF_0013_AKOS_0063_aframe_57    171.468
 ```
 
-Wo der Saum sitzt, ist der Hintergrund der Datei weiss (254,254,254) und der Ring um die
-Figur ebenfalls weiss: der Upscaler hat gegen Weiss freigestellt und den Rand mitgemischt.
-Beispiel LFLF_0011_AKOS_0051_aframe_0: 36.998 Randpixel, davon 97,8 % fast weiss, die
-durchsichtigen Punkte sind zu 100 % weiss.
+Where the seam sits, is the background the file white (254,254,254) and the Ring around the
+Figure also white: The Upscaler has against white cut out and the edge mixed in.
+Example LFLF_0011_AKOS_0051_aframe_0: 36.998 edge pixels, of it 97,8 % almost white, the
+Transparent points are to 100 % white.
 
-### Was die Engine schon tut
+### What the Engine already does
 
-`removeWhiteFringe()` (`hd_fringe.h`) loescht fast weisse Punkte am Rand (alle Kanaele >=190,
-Nachbar mit Alpha <32, zehn Durchgaenge) und laeuft an zwei Stellen: `hd_object_manager.cpp:119`
-und `hd_costume_manager.cpp:181`, jeweils in `loadPNG()`. Zusaetzlich schliesst
-`hdFillAlphaHoles()` Loecher in der Deckkraft (Objekte in `loadPNG`, Kostueme in
+`removeWhiteFringe()` (`hd_fringe.h`) deletes almost white points on the edge (all channels >=190,
+Neighbor with Alpha <32, ten passes) and runs on two spots: `hd_object_manager.cpp:119`
+And `hd_costume_manager.cpp:181`, respectively in `loadPNG()`. Additional closes
+`hdFillAlphaHoles()` Holes in the opacity (objects in `loadPNG`, costumes in
 `loadCostume`).
 
-### Die Luecke: der parallele Decoder
+### The gap: The parallel Decoder
 
-`hd_batch_decode.h` (Issue #14, Vorwaermen beim Raumwechsel) dekodiert nur PNG nach RGBA.
-`preloadCostumeRange()` (`hd_costume_manager.cpp:306`) und `preloadRoom()`
-(`hd_object_manager.cpp:442`) schrieben diese Rohflaechen direkt in den Texturspeicher, und
-der Zeichenweg nimmt Cache-Treffer ungeprueft (`gfx.cpp:2839`, `loadCostume` liefert bei
-Treffer den Zeiger auf den Cache-Eintrag). Damit wurden die vorgewaermten Frames mit weissem
-Saum und mit offenen Alpha-Loechern gezeichnet, waehrend derselbe Frame nach einem
-Einzelladen sauber war.
+`hd_batch_decode.h` (Issue #14, preheat at the room change) decoded only PNG after RGBA.
+`preloadCostumeRange()` (`hd_costume_manager.cpp:306`) and `preloadRoom()`
+(`hd_object_manager.cpp:442`) wrote this raw surfaces directly in the texture cache, and
+The drawing path takes cache-hit unchecked (`gfx.cpp:2839`, `loadCostume` delivers at
+Hit the pointer on the cache-entry). So that were the preheated frames with white
+Seam and with open alpha-holes drawn, while the same frame after one
+Single loads clean was.
 
-Fix (beide Stellen, gleiche Reihenfolge wie in `loadPNG`):
+Fix (both spots, same order how in `loadPNG`):
 
 ```cpp
 removeWhiteFringe(jobs[i].surface);
 hdFillAlphaHoles(jobs[i].surface, 3);
 ```
 
-### Messung im Spiel: alte gegen neue Binary
+### Measurement in the game: Old against new Binary
 
-Je Raum ein Verbundbild an derselben Stelle, `HD_JUMP_ROOM=<raum> HD_DUMP_STEPS=1
-HD_DUMP_AT=60`, gezaehlt werden geaenderte Pixel und davon die vorher fast weissen
+Per room a combined image on the same spot, `HD_JUMP_ROOM=<raum> HD_DUMP_STEPS=1
+HD_DUMP_AT=60`, counted are changed pixel and of it the earlier almost white
 (`harness/saum_schritte_vergleich.py`):
 
 ```
@@ -1060,13 +1060,13 @@ Raum   Stufe                 geaendert   davon vorher fast weiss
 30     Vordergrund/Objekte/Kostueme 524           336
 ```
 
-In Raum 30 verschwindet damit ein heller Rand an einer Figur, die aus der Objektschicht
-kommt; in Raum 44 sind es 552 Punkte, davon nur 10 fast weiss (dort vor allem geschlossene
-Alpha-Loecher). Raum 13 zeigt keinen Unterschied, weil die dort gezeichneten Frames schon
-vorher sauber geladen wurden. Die Kostuemframes selbst waren in allen drei Raeumen bereits
-durch `loadPNG` bereinigt; der sichtbare Unterschied kommt aus dem Vorwaerm-Pfad.
+In room 30 disappears so that a brighter edge on one figure, the from the object layer
+Comes; in room 44 are it 552 points, of it only 10 almost white (there before all closed
+Alpha-holes). Room 13 shows no difference, because the there drawn frames already
+Earlier clean loaded were. The costume frames itself were in all three rooms already
+Through `loadPNG` cleaned; the visible difference comes from the preheat-path.
 
-Bilder:
+Images:
 
 ```
 Vorher/Nachher Kopf (Raum 44)  projects/comi-hd/reports/vergleich/weisser_saum_vorher_nachher.png
@@ -1076,62 +1076,62 @@ Rohdaten je Frame              projects/comi-hd/reports/weisser-saum/scan_kostue
 Aufnahmen                      projects/comi-hd/work/saum/raum{44,13,30}_{vorher,nachher}
 ```
 
-### Was offen bleibt
+### What open remains
 
-1. Raum 44 zeigt an seinem Testrahmen keinen weissen Saum. Wenn dort einer zu sehen war,
-   kam er nicht aus dieser Textur. Sicher belegt ist der Saum fuer die 7.507 betroffenen
-   Frames und seine Entfernung an der Figur in Raum 30.
-2. Nach dem Filter bleibt in einer Stichprobe von 150 betroffenen Frames rechnerisch
-   13,3 Prozent der weissen Randpunkte stehen (roh 691.229, danach 92.237). Die Messgroesse
-   ueberschaetzt den Rest, weil das Loeschen der Randpunkte neue Nachbarschaft zu Weiss
-   schafft (Hemd, Haut, Segel werden mitgezaehlt); in Einzelfaellen steigt die Zahl dadurch
-   ueber den Rohwert. Nicht angefasst: eine Farbangleichung an deckende Nachbarn wuerde
-   echte weisse Motivteile falsch einfaerben.
-3. Die Ladezeitwirkung des zusaetzlichen Durchlaufs beim Vorwaermen ist nicht gemessen.
-4. `HD_JUMP_ROOM` liefert nur fuer die Raeume 44, 13 und 30 Bilder; 11, 21, 16, 82, 9 und 51
-   blieben leer, dort ist keine Messung moeglich.
+1. Room 44 shows on its test frame no white seam. If there one to see was,
+   Came he not from this texture. Safe proven is the seam for the 7.507 affected
+   Frames and its distance on the figure in room 30.
+2. After the Filter remains in one sample from 150 affected frames computationally
+   13,3 percent the white edge pixels stand (raw 691.229, afterwards 92.237). The measurement quantity
+   Overestimates the remainder, because the delete the edge pixels new neighborhood to white
+   Manages (shirt, skin, sails are counted too); in individual cases rises the number thereby
+   Over the raw value. Not touched: A color matching on covering neighbors would
+   Real white motif parts wrong tint.
+3. The load-time effect the additional run at the preheat is not measured.
+4. `HD_JUMP_ROOM` Delivers only for the rooms 44, 13 and 30 images; 11, 21, 16, 82, 9 and 51
+   Remained empty, there is no measurement possible.
 
-### Build-Hinweis
+### Build-note
 
-Der Linux-Build in dieser Umgebung linkt nur mit der SDL2-Variante ohne X11 und mit dem
-SONAME der ALSA-Bibliothek, weil die Entwicklungsverweise fuer Xcursor, Xss und asound
-fehlen. In `scummvm/fork/config.mk` steht deshalb in `LIBS`:
+The Linux-Build in this surroundings links only with the SDL2-variant without X11 and with the
+SONAME the alsa-library, because the development references for Xcursor, Xss and asound
+Are missing. In `scummvm/fork/config.mk` stands therefore in `LIBS`:
 
 ```
 -L.../build/install/sdl2-native.nox11/lib -Wl,-Bstatic -lSDL2 -Wl,-Bdynamic -l:libasound.so.2 ...
 ```
 
-## Dopplung bei anderen Figuren: vier Raeume gemessen, ein Zeichenweg
+## Duplicate at other figures: Four rooms measured, a drawing path
 
-Auftrag war die Beobachtung, der Kamerafix (133450b2) wirke nur bei Guybrush, andere
-Kostueme seien weiterhin gedoppelt oder falsch platziert. Gemessen wurde deshalb je Raum
-und je Akteur der Versatz zwischen der 8-Bit-Silhouette und der HD-Flaeche, zusaetzlich
-welchen Zeichenweg der Akteur nimmt.
+Task was the observation, the fixed camera (133450b2) act only at Guybrush, other
+Costumes are still doubled or wrong placed. Measured was therefore per room
+And per actor the offset between the 8-Bit-Silhouette and the hd-surface, additional
+Which drawing path the actor takes.
 
-### Messplatz
+### Measurement setup
 
-Ein Lauf je Raum mit der eigenen Binary-Kopie (`work/engine/scummvm-d67`, Aufnahmepfade
-auf `d67*` umgeschrieben, damit parallel laufende Aufgaben im selben Verzeichnis die
-Bilder nicht ueberschreiben, Werkzeug `harness/dopplung_binary.py`):
+A run per room with the own binary-copy (`work/engine/scummvm-d67`, capture paths
+On `d67*` rewritten, so that parallel running tasks in the same directory the
+Images not overwrite, tool `harness/dopplung_binary.py`):
 
 ```
 HD_JUMP_ROOM=<raum> HD_FIXED_DELTA=20 HD_EXIT_AFTER=120 HD_DUMP_STEPS=1
 HD_TRACE_DRAW=1 HD_TINT_8BIT=1
 ```
 
-Der feste Zeitschritt macht das Bild reproduzierbar, die Stufendumps liefern in einem
-Lauf Hintergrund (Stufe 1), eingefärbten 8-Bit-Vordergrund (Stufe 2), Objekte
-(Stufe 3) und Kostueme (Stufe 4). Ausgewertet mit `harness/dopplung_auswertung.py`
-(Kaesten und Deckung je Akteur), `harness/dopplung_versatz_je_akteur.py` (bester Versatz
-per Kreuzkorrelation) und `harness/dopplung_spiegel.py` (welcher Anker zum HD-Kasten
-passt). Sichtblaetter: `projects/comi-hd/reports/vergleich/dopplung_akteure_raum{9,15,44,86}.png`
-(drei Felder: 8-Bit eingefaerbt, HD-Kostueme mit Kaesten der Eintraege, Ueberlagerung).
+The fixed time step makes the image reproducible, the stage dumps deliver in one
+Run background (stage 1), colored 8-bit-foreground (stage 2), objects
+(Stage 3) and costumes (stage 4). Evaluated with `harness/dopplung_auswertung.py`
+(Boxes and coverage per actor), `harness/dopplung_versatz_je_akteur.py` (best offset
+per cross-correlation) and `harness/dopplung_spiegel.py` (which anchor to the hd-box
+Fits). Visual sheets: `projects/comi-hd/reports/vergleich/dopplung_akteure_raum{9,15,44,86}.png`
+(Three fields: 8-Bit tinted, hd-costumes with boxes the entries, overlay).
 
-### Ergebnis je Eintrag
+### Result per entry
 
-Versatz in Spielpixeln, bester Wert der Kreuzkorrelation der HD-Flaeche gegen die
-8-Bit-Silhouette; in Klammern die Deckung an dieser Stelle (Anteil der
-8-Bit-Silhouette, den die HD-Flaeche abdeckt).
+Offset in game pixels, best value the cross-correlation the hd-surface against the
+8-Bit-Silhouette; in brackets the coverage on this spot (share the
+8-Bit-Silhouette, the the hd-surface covers).
 
 ```
 Raum 9   (F=239, Kamera 0)
@@ -1164,107 +1164,107 @@ Raum 86  (F=119, Kamera 0)
   ai=20  akos 0438  komplett     cel0    dx  0     dy  0     (0,90)
 ```
 
-20 gueltige Eintraege: 18 liegen bei 0 bis 1 Spielpixel in x und y, einer bei 2 Pixeln,
-einer ist nicht belastbar (sein Fenster enthaelt die Silhouette des Nachbarn, daher der
-Ausreisser dx +44 bei nur 0,45 Deckung). Dieselbe Spanne gilt fuer die beiden nicht
-belastbaren Eintraege in x. Ein raum- oder figurenabhaengiger Unterschied ist nicht
-vorhanden: Guybrush (0002) verhaelt sich wie 0025, 0026, 0251, 0075, 0399, 0424, 0426,
-0437, 0438 und 0012, und die Starkverkleinerung in Raum 15 (Blit 13x33 HD-Punkte aus
-232x376, rund 5 Prozent) aendert nur 1 Spielpixel.
+20 valid entries: 18 lie at 0 until 1 game pixels in x and y, one at 2 pixels,
+One is not reliable (be window contains the Silhouette the neighbors, therefore the
+Outlier dx +44 at only 0,45 coverage). The same span applies for the both not
+Reliable entries in x. A room- or figure-dependent difference is not
+Present: Guybrush (0002) ratio itself how 0025, 0026, 0251, 0075, 0399, 0424, 0426,
+0437, 0438 and 0012, and the strong downscaling in room 15 (Blit 13x33 hd-points from
+232x376, around 5 percent) changes only 1 game pixels.
 
-Ein gespiegelter Eintrag kam in diesen Bildern nicht vor: bei allen Eintraegen liegt die
-linke Kante der HD-Flaeche exakt auf dem Anker fuer ungespiegelt (Abweichung 0,
-`harness/dopplung_spiegel.py`). Der Spiegelzweig ist mit dieser Messung also weder belegt
-noch widerlegt.
+A mirrored entry came in this images not before: At all entries lies the
+Left edge the hd-surface exact on the anchor for unmirrored (deviation 0,
+`harness/dopplung_spiegel.py`). The mirror branch is with this measurement so neither proven
+Still refutes.
 
-### Welchen Zeichenweg nehmen die anderen Figuren
+### Which drawing path take the other figures
 
-Alle Akteure laufen durch dieselbe Schleife in `renderHDComposite` (Schritt 2.6,
-`gfx.cpp:2660` bis `gfx.cpp:3095`). Es gibt keinen zweiten Zeichenweg fuer einzelne
-Kostueme oder Raeume, sondern zwei Unterfaelle, die je Akteur und Bild aus den
-AKOS-Daten entschieden werden:
+All actors run through the same loop in `renderHDComposite` (step 2.6,
+`gfx.cpp:2660` Until `gfx.cpp:3095`). It gives no second drawing path for individual
+Costumes or rooms, but two underlying cases, the per actor and image from the
+AKOS-data decided are:
 
-- **komplett:** alle Gliedmassen zeigen auf dasselbe Cel (`sameCel`, `gfx.cpp:2733`).
-  Dann genau ein Eintrag an der Position `pos.x + relX` (`gfx.cpp:2744` bis `2755`).
-- **gliedmassen:** verschiedene Cels, je Gliedmass ein Eintrag an der aufgelaufenen
-  Position aus dem AKOS-Kopf (`gfx.cpp:2756` bis `2776`).
-- **Rueckfall auf Cel 0** (`gfx.cpp:2778` bis `2794`): kein Gliedmass gefunden, das
-  Kostuem existiert aber. Dann wird Cel 0 an `_hdRelX` gezeichnet.
+- **Complete:** all limbs show on the same cel (`sameCel`, `gfx.cpp:2733`).
+  Then exactly a entry on the position `pos.x + relX` (`gfx.cpp:2744` until `2755`).
+- **Limbs:** different cels, per limb a entry on the accumulated
+  Position from the akos-head (`gfx.cpp:2756` until `2776`).
+- **Fallback on cel 0** (`gfx.cpp:2778` until `2794`): No limb found, the
+  Costume exists but. Then is cel 0 on `_hdRelX` drawn.
 
-Die Zeichenposition ist in beiden Unterfaellen dieselbe Rechnung (`gfx.cpp:2932`):
-`hdCX = (pos.x + drawX * sclX / 255) * hdW / visW`, gespiegelte Figuren zusaetzlich um
-die Blitbreite nach links versetzt (`gfx.cpp:2947`). HD-Objekte (Schritt 2.5) sind an
-diesen Stellen nicht im Spiel: in allen vier Raeumen ist die Differenz Stufe 3 gegen
-Stufe 2 null. Figuren, die als Raumobjekt gezeichnet werden, gibt es dort also nicht.
+The drawing position is in both underlying cases the same calculation (`gfx.cpp:2932`):
+`hdCX = (pos.x + drawX * sclX / 255) * hdW / visW`, Mirrored figures additional around
+The blit width after left offset (`gfx.cpp:2947`). HD-objects (step 2.5) are on
+This spots not in the game: In all four rooms is the difference stage 3 against
+Stage 2 null. Figures, the as room object drawn are, gives it there so not.
 
-### Zwei Befunde, die wie eine Dopplung aussehen, aber keine Position sind
+### Two findings, the how a duplicate look, but no position are
 
-**a) Der Rueckfall auf Cel 0 zeichnet ein Kostuem, das die 8-Bit-Ebene nicht zeichnet.**
-Raum 86, `ai=19`, `akos 0437`: das HD-Bild wird mit 72x60 HD-Punkten (18x15 Spielpixel)
-bei Spielpixel (552,240) gezeichnet; die 8-Bit-Silhouette hat dort 48 Punkte, die
-HD-Flaeche 614. Ein Bruchstueck ohne Gegenstueck im 8-Bit-Bild. Ursache ist der
-Rueckfall oben, wenn ein sichtbarer Akteur mit Kostuem in diesem Bild von AKOS gar nicht
-gezeichnet wurde.
+**a) the fallback on cel 0 draws a costume, the the 8-bit-layer not draws.**
+Room 86, `ai=19`, `akos 0437`: The hd-image is with 72x60 hd-points (18x15 game pixels)
+At game pixels (552,240) drawn; the 8-Bit-Silhouette has there 48 points, the
+HD-surface 614. A fragment without counterpart in the 8-bit-image. Cause is the
+Fallback above, if a visible actor with costume in this image from AKOS at all not
+Drawn was.
 
-**b) Durchsichtige Ueberlagerungskostueme vergroessern die gemessene HD-Flaeche.**
-`akos 0253` (Raum 44) und `akos 0083` (Raum 15) sind je 896x1388 HD-Punkte gross, also
-224x347 Spielpixel, und dabei zu 1 Prozent deckend und zu 7 bis 10 Prozent
-halbtransparent (`harness/kostuem_png_info.py`). Im Bild aendern sie ueber die ganze
-Flaeche Pixel, deshalb zaehlt die Differenz Stufe 4 gegen Stufe 3 dort 17.000 Punkte,
-waehrend die 8-Bit-Silhouette nur 3.000 bis 7.800 hat. Das ist keine zweite Figur,
-sondern eine kaum sichtbare Flaeche, die der Diff-Schwellwert mitnimmt.
+**b) transparent overlay costumes enlarge the measured hd-surface.**
+`akos 0253` (Room 44) and `akos 0083` (room 15) are per 896x1388 hd-points large, so
+224x347 game pixels, and in the process to 1 percent covering and to 7 until 10 percent
+Semi-transparent (`harness/kostuem_png_info.py`). In the image change they over the whole
+Surface pixel, therefore counts the difference stage 4 against stage 3 there 17.000 points,
+While the 8-Bit-Silhouette only 3.000 until 7.800 has. The is no second figure,
+But a hardly visible surface, the the diff-threshold value takes along.
 
-### Ein Code-Befund, der ausserhalb dieser Raeume wirkt
+### A code-finding, the outside this rooms acts
 
-Die 8-Bit-Ebene zeichnet ein Kostuem nach Pufferkoordinaten:
+The 8-bit-layer draws a costume after buffer coordinates:
 `bcr->_actorX = _pos.x - _vm->_virtscr[kMainVirtScreen].xstart` (`actor.cpp:2664`,
-zweite Stelle `actor.cpp:2671`). Der Komposit liest die Pufferspalte 1:1
-(`hdXStart[sx] = sx * hdW / visW`; der Kameraversatz steckt in Schritt 1, also in der
-Hintergrundkopie). Damit die HD-Flaeche deckungsgleich liegt, muss sie denselben
-Fensteranfang abziehen. Der HD-Pfad tut das seit 133450b2 nicht mehr (`gfx.cpp:2932`,
-Kommentar `gfx.cpp:2922` bis `2931`).
+Second spot `actor.cpp:2671`). The composite reads the buffer column 1:1
+(`hdXStart[sx] = sx * hdW / visW`; The camera offset lies in step 1, so in the
+Background copy). So that the hd-surface congruent lies, must they the same
+Window start subtract. The hd-path does the since 133450b2 not more (`gfx.cpp:2932`,
+Comment `gfx.cpp:2922` until `2931`).
 
-Beides ist nur gleich, solange `vs->xstart == 0` ist. Genau dieser Fall lag in Raum 44
-vor: dort stand `hdWindowLeft()` (aus der Kamera) auf 46, waehrend der Puffer mit
-`xstart = 0` lief; das Abziehen dieses Werts setzte die Figur 46 Spielpixel nach links,
-das Weglassen ist dort richtig. In Bildern mit laufendem Fenster (`xstart != 0`) fehlt
-die Subtraktion dagegen, und die Figur sitzt um `xstart` Spielpixel zu weit rechts. Die
-richtige Groesse ist deshalb nicht `hdWindowLeft()`, sondern `vs->xstart`, also genau
-das, was die 8-Bit-Ebene selbst benutzt.
+Both is only same, as long as `vs->xstart == 0` is. Exactly this Fall lag in room 44
+Before: There stand `hdWindowLeft()` (from the camera) on 46, while the buffer with
+`xstart = 0` Ran; the subtract this value set the figure 46 game pixels after left,
+The omit is there correct. In images with running window (`xstart != 0`) is missing
+The subtraction on the other hand, and the figure sits around `xstart` game pixels to far right. The
+Correct size is therefore not `hdWindowLeft()`, but `vs->xstart`, so exactly
+The, what the 8-bit-layer itself uses.
 
-Nachgewiesen ist dieser Fall hier nicht. Ein Sprunglauf landet mit `xstart = 0`; die
-erzwungene Kamerafahrt (`HD_SCROLL_TEST`) ergibt einen Zustand, in dem der Fensteranfang
-der Komposition und der des 8-Bit-Puffers auseinanderlaufen (Raum 15, F=159:
-`xstart = 368`, danach gelten 43 Prozent des Bildes als 8-Bit-Vordergrund, die
-Vordergrundpruefung erkennt also das halbe Bild falsch) — dieser Zustand ist kuenstlich
-und taugt nicht als Beleg. Der FIFO-Weg (`walk`, `JEV_CMD_FIFO`) hat den Ego nicht in
-Bewegung gesetzt (0 von 4 Kommandos ausgefuehrt, `r15w`). Eine Messung mit echtem
-Scrollen bleibt offen und gehoert zur Aufgabe "Positionierung raum- und
-figurenunabhaengig".
+Proven is this Fall here not. A jump run lands with `xstart = 0`; the
+Forced camera pan (`HD_SCROLL_TEST`) yields one state, in the the window start
+The composition and the the 8-bit-buffer's diverge (room 15, F=159:
+`xstart = 368`, Afterwards apply 43 percent the image's as 8-bit-foreground, the
+Foreground check recognizes so the half image wrong) - this state is artificial
+And works not as evidence. The fifo-way (`walk`, `JEV_CMD_FIFO`) has the Ego not in
+Movement set (0 from 4 commands executed, `r15w`). A measurement with real
+Scrollen remains open and belongs to the task "positioning room- and
+Figure-independent".
 
-### Grenzen dieser Messung
+### Limits this measurement
 
-- **Raum 3 ist so nicht messbar.** Der Sprung landet wieder in Raum 87 (Intro), im
-  Protokoll steht `room=0x480` und `xstart=65276`, und die 8-Bit-Ebene hat null
-  Vordergrundpunkte. Raum 3 ist der Startbildschirm, kein normaler Raum.
-- **Gespiegelte Figuren** kommen in den vier Aufnahmen nicht vor (siehe oben).
-- **Bewegte Figuren** sind nicht gemessen; die Stufendumps schreiben nur das letzte Bild
-  eines Laufs.
-- Die Deckungszahl ist bei Eintraegen, deren Fenster den Nachbarn mitfasst, zu niedrig
-  (0,38 und 0,45 oben) und taugt dort nicht als Fehlergroesse; der Versatz ist in diesen
-  Faellen ebenfalls nicht belastbar und als solcher gekennzeichnet.
+- **Room 3 is so not measurable.** the jump lands again in room 87 (Intro), in the
+  Log stands `room=0x480` and `xstart=65276`, and the 8-bit-layer has null
+  Foreground points. Room 3 is the start screen, no normal room.
+- **Mirrored figures** come in the four captures not before (see above).
+- **Moving figures** are not measured; the stage dumps write only the last image
+  One run's.
+- The coverage number is at entries, whose window the neighbors includes, to low
+  (0,38 and 0,45 above) and works there not as error size; the offset is in this
+  Cases also not reliable and as such marked.
 
-### Was daraus folgt
+### What from it follows
 
-Kein Fix an der Zeichenposition fuer diese vier Raeume: es gibt dort nichts zu
-verbessern, der Versatz liegt schon bei 0 bis 2 Spielpixeln, und die Karte verlangt einen
-Commit nur bei belegter Verbesserung. Der offene Kameraterm ist oben benannt und gehoert
-in die Positionierungsaufgabe, nicht in diese. Der Rueckfall auf Cel 0 (Befund a) ist ein
-Kandidat fuer eine eigene Aenderung: den Rueckfall nur zeichnen, wenn der Akteur in
-diesem Bild wirklich von AKOS gezeichnet wurde. Ohne Sichtpruefung nicht eingebaut, weil
-der Rueckfall fuer andere Faelle gedacht ist.
+No Fix on the drawing position for this four rooms: It gives there nothing to
+Improve, the offset lies already at 0 until 2 game pixels, and the map requires one
+Commit only at proven improvement. The open camera term is above named and belongs
+In the positioning task, not in this. The fallback on cel 0 (finding a) is a
+Candidate for a own change: The fallback only draw, if the actor in
+This image really from AKOS drawn was. Without visual check not built in, because
+The fallback for other cases intended is.
 
-### Dateien
+### Files
 
 ```
 Messlaeufe            projects/comi-hd/work/dopplung/r{9,15,44,86}/
@@ -1282,49 +1282,49 @@ Werkzeuge             projects/comi-hd/harness/dopplung_lauf.sh
                       projects/comi-hd/harness/kostuem_png_info.py
 ```
 
-### Nachtrag: der Rueckfall auf Cel 0 ist am Akteur belegt, und `cel <= 0` filtert einen gueltigen Cel
+### Addendum: The fallback on cel 0 is on the actor proven, and `cel <= 0` filters one valid cel
 
-Ein zweiter Lauf in Raum 86 mit `HD_SPY=1` (Ordner `work/dopplung/r86spy`, Protokoll
-`work/dumps/d67_actor_prob.log`, Auswertung `harness/dopplung_akteurprobe.py`) schreibt je
-Bild eine Zeile pro Akteur. Fuer `ai=19` steht in allen 120 Bildern:
+A second run in room 86 with `HD_SPY=1` (folder `work/dopplung/r86spy`, log
+`work/dumps/d67_actor_prob.log`, Evaluation `harness/dopplung_akteurprobe.py`) writes per
+Image a line per actor. For `ai=19` stands in all 120 images:
 
 ```
 AKTEUR ai=19 akos=437 sichtbar=1 schatten=3 limbs=0 cel0=0 cel1=0
 ```
 
-Der Akteur ist also sichtbar und hat ein Kostuem, AKOS zeichnet ihn aber nie (kein
-Gliedmass), und der HD-Pfad faellt deshalb auf Cel 0 zurueck. Die 8-Bit-Ebene zeichnet an
-dieser Stelle nichts (Befund a oben), das HD-Bild schon. Damit ist die Ursache belegt und
-nicht nur aus dem Code abgeleitet.
+The actor is so visible and has a costume, AKOS draws it but never (no
+Limb), and the hd-path falls therefore on cel 0 back. The 8-bit-layer draws on
+This spot nothing (finding a above), the hd-image already. So that is the cause proven and
+Not only from the Code derived.
 
-Beim Nachsehen faellt eine zweite Stelle auf: der Gliedmassen-Zweig ueberspringt Cels mit
-`if (cel <= 0) continue;` (`gfx.cpp:2760`). Der Cel-Index 0 ist aber gueltig, der Rueckfall
-zeichnet ihn selbst. Akteure, deren Gliedmassen alle auf Cel 0 zeigen, laufen deshalb
-nicht durch den Gliedmassen-Zweig, sondern durch den Rueckfall, und werden mit genau
-einem Bild gezeichnet. In Raum 86 betrifft das `ai=4` (`limbs=1 cel0=0`) und `ai=20`
-(`limbs=1 cel0=0`), in Raum 9 `ai=12`. Bei allen dreien liegt der HD-Kasten trotzdem
-deckungsgleich (dx 0, dy 0), der Rueckfall zeichnet also an der richtigen Stelle; der
-Unterschied liegt nur in der Zahl der Eintraege, nicht in der Lage.
+At the inspect falls a second spot on: The limbs-branch skips cels with
+`if (cel <= 0) continue;` (`gfx.cpp:2760`). The cel-index 0 is but valid, the fallback
+Draws it itself. Actors, whose limbs all on cel 0 show, run therefore
+Not through the limbs-branch, but through the fallback, and are with exactly
+One image drawn. In room 86 concerns the `ai=4` (`limbs=1 cel0=0`) and `ai=20`
+(`limbs=1 cel0=0`), In room 9 `ai=12`. At all three lies the hd-box nevertheless
+Congruent (dx 0, dy 0), the fallback draws so on the correct spot; the
+Difference lies only in the number the entries, not in the position.
 
-Was daraus folgt, unveraendert: den Rueckfall nur zeichnen, wenn der Akteur in diesem Bild
-wirklich von AKOS gezeichnet wurde (dann bleibt das Bruchstueck aus Raum 86 weg), und den
-Cel-Index 0 im Gliedmassen-Zweig zulassen (`cel < 0` statt `cel <= 0`). Beides ist eine
-Code-Aenderung ohne Messung am Bild und deshalb hier nicht eingebaut; sie gehoert in eine
-eigene Aufgabe mit Sichtpruefung.
+What from it follows, unchanged: The fallback only draw, if the actor in this image
+Really from AKOS drawn was (then remains the fragment from room 86 way), and the
+Cel-index 0 in the limbs-branch allow (`cel < 0` instead of `cel <= 0`). Both is a
+Code-change without measurement on the image and therefore here not built in; they belongs in a
+Own task with visual check.
 
-## Gegenpruefung (comi-pruef, 25.10.): Kriterium 2 nicht belegt
+## Cross-check (comi-check, 25.10.): Criterion 2 not proven
 
-Pruefung des Nachweises oben gegen die drei Kriterien der Karte `t_ff786911`. Ergebnis
-vorweg: die Code-Aenderung ist plausibel und am Objektpfad belegt, die Sichtpruefung an
-Figuren fehlt. Die Karte geht zurueck an comi-bau.
+Check the evidence above against the three criteria the map `t_ff786911`. Result
+In advance: The code-change is plausible and on the object path proven, the visual check on
+Figures is missing. The map goes back on comi-build.
 
-### Kriterium 1, weisse Randpixel je geprueftem Frame
+### Criterion 1, white edge pixels per checked frame
 
-Rohdaten nachgezaehlt (`reports/weisser-saum/scan_kostueme.csv`): 25.302 Frames, davon
-7.507 mit mehr als 50 weissen Saumpixeln, Summe roh 39.725.828. Deckt sich mit dem Bericht.
+Raw data recounted (`reports/weisser-saum/scan_kostueme.csv`): 25.302 frames, of it
+7.507 with more as 50 white seam pixels, total raw 39.725.828. Covers itself with the report.
 
-Stichprobe der 150 betroffenen Frames (seed 7) unabhaengig nachgerechnet, Ergebnis je Frame
-in `reports/weisser-saum/pruef_frames_150.csv`:
+Sample the 150 affected frames (seed 7) independent recomputed, result per frame
+In `reports/weisser-saum/pruef_frames_150.csv`:
 
 ```
 Saumpixel roh 691.229  -> nach Filter 92.237     13,3 %
@@ -1333,11 +1333,11 @@ Frames mit Rest > 500                            29
 Frames, in denen die Zahl nicht sinkt            77
 ```
 
-Die Kennzahl des Berichts zaehlt jeden fast weissen Punkt im Umkreis von drei Pixeln um
-Transparenz. Deshalb sinkt sie in 77 von 150 Frames gar nicht: das Loeschen legt die
-naechste Reihe frei. Eine zweite, engere Kennzahl wurde mitgemessen, naemlich fast weisser
-Punkt mit direktem Nachbarn alpha == 0, also die im Bild tatsaechlich an der Kante
-sichtbare Reihe:
+The metric the report counts each almost white point in the radius from three pixels around
+Transparency. Therefore sinks they in 77 from 150 frames at all not: The delete places the
+Next series free. A second, narrower metric was measured too, namely almost white
+Point with direct neighbors alpha == 0, so the in the image actually on the edge
+Visible series:
 
 ```
 Saumkante roh 297.180  -> nach Filter 12.244     4,1 %
@@ -1345,15 +1345,15 @@ Frames mit Saumkante 0 nachher                   67 von 150
 Frames mit Rest > 20                             35
 ```
 
-Damit ist die Wirkung des Filters an der Kante belegt: 95,9 Prozent der sichtbaren weissen
-Randpunkte verschwinden. Die Karte verlangt die Zahl je Frame, und in dieser Form liegt sie
-im Bericht nicht vor. Nachgemessen gilt "deutlich reduziert oder null" nicht fuer jeden
-Frame: 83 von 150 Frames behalten eine Saumkante, 35 davon mehr als 20 Punkte.
+So that is the effect the Filters on the edge proven: 95,9 percent the visible white
+Edge pixels disappear. The map requires the number per frame, and in this Form lies they
+In the report not before. Re-measured applies "clearly reduces or null" not for each
+Frame: 83 from 150 frames keep a seam edge, 35 of it more as 20 points.
 
-### Kriterium 2, Sichtpruefung an drei Figuren in zwei Raeumen
+### Criterion 2, visual check on three figures in two rooms
 
-Nicht erfuellt. Auswertung der Stufendumps der drei Raeume mit Aufnahmen
-(`harness/saum_schritte_vergleich.py`, hier wiederholt):
+Not fulfilled. Evaluation the stage dumps the three rooms with captures
+(`harness/saum_schritte_vergleich.py`, Here repeated):
 
 ```
 Raum   Stufe      geaendert   davon vorher fast weiss
@@ -1362,23 +1362,23 @@ Raum   Stufe      geaendert   davon vorher fast weiss
 13     alle Stufen       0               0
 ```
 
-Die 336 fast weissen Punkte in Raum 30 liegen in drei Flecken im oberen Bildbereich
-(x 330 bis 353, y 0 bis 39; x 690 bis 713, y 0 bis 19; x 440 bis 455, y 2 bis 17). Im Bild
-sind das die Kerzen auf dem haengenden Holzleuchter, also ein Raumobjekt. Die beiden
-Figuren des Raums, Guybrush oben links und die gruene Figur in der Mitte, aendern sich
-nicht. Der Satz im Bericht, dort verschwinde ein heller Rand "an einer Figur, die aus der
-Objektschicht kommt", ist damit falsch: es ist ein Objekt, keine Figur.
+The 336 almost white points in room 30 lie in three spots in the upper image area
+(x 330 until 353, y 0 until 39; x 690 until 713, y 0 until 19; x 440 until 455, y 2 until 17). In the image
+Are the the candles on the hanging wooden chandelier, so a room object. The both
+Figures the room's, Guybrush above left and the green figure in the center, change itself
+Not. The sentence in the report, there disappear a brighter edge "on one figure, the from the
+Object layer comes", is so that wrong: It is a object, no figure.
 
-In Raum 44 aendern sich 552 Punkte, davon 10 fast weiss. Der Bericht sagt selbst, dass der
-Testrahmen dort keinen weissen Saum traegt. Raum 13 zeigt ueber alle Stufen null
-Differenz.
+In room 44 change itself 552 points, of it 10 almost white. The report says itself, that the
+Test frame there no white seam carries. Room 13 shows over all stages null
+Difference.
 
-Ergebnis: keine einzige Figur mit belegtem weissem Rand vorher und sauberer Kante nachher.
-Verlangt sind drei Figuren in zwei Raeumen an Haaren, Haenden und Kleidungskanten.
+Result: No single figure with proven white edge earlier and cleaner edge afterwards.
+Requires are three figures in two rooms on hairs, hands and clothing edges.
 
-### Kriterium 3, Vorher-Nachher-Ausschnitt als PNG
+### Criterion 3, earlier-afterwards-crop as PNG
 
-Die Dateien sind vorhanden:
+The files are present:
 
 ```
 reports/vergleich/weisser_saum_vorher_nachher.png       Raum 44, Kopf
@@ -1386,28 +1386,28 @@ reports/vergleich/weisser_saum_raum30_vorher_nachher.png Raum 30, Objekt
 reports/vergleich/weisser_saum_raum13_vorher_nachher.png Raum 13
 ```
 
-Nur das Bild aus Raum 30 zeigt einen Unterschied, und dort an einem Objekt. Die beiden
-anderen Blaetter zeigen denselben Bildinhalt ohne sichtbare Aenderung, taugen also nicht
-als Nachweis. Keines der drei Blaetter nennt Frame oder Kameraposition, der gezeigte
-Unterschied laesst sich damit keinem Messlauf zuordnen. Fuer Raum 44 liegt nur ein
-gemessener Frame vor, und der unterscheidet sich in 10 fast weissen Punkten.
+Only the image from room 30 shows one difference, and there on one object. The both
+Other sheets show the same image content without visible change, work so not
+As proof. None the three sheets names frame or camera position, the shown
+Difference leaves itself so that no measurement run assign. For room 44 lies only a
+Measured frame before, and the distinguishes itself in 10 almost white points.
 
-### Was fuer die Freigabe fehlt
+### What for the release is missing
 
-1. Zahl der weissen Randpixel je Frame vorher und nachher als Tabelle, nicht nur als Summe
-   ueber 150 Frames. Die Datei `reports/weisser-saum/pruef_frames_150.csv` ist ein Anfang,
-   sie deckt aber nur die Textur, nicht das gezeichnete Bild.
-2. Drei Figuren in zwei Raeumen, je ein Ausschnitt an Haaren, Haenden und Kleidungskanten,
-   vorher mit sichtbarem weissem Rand und nachher ohne. Die Figuren in Raum 30 und 44
-   reichen dafuer, es fehlt die Aufnahme an einer Stelle, an der die HD-Textur die Figur
-   ueberhaupt ueber einen Vorwaermtreffer zeichnet.
-3. Die Raeume mit dem groessten Saum fehlen in der Messung: `LFLF_0013_AKOS_0063` (158.972
-   rohe Saumpunkte), `LFLF_0011_AKOS_0051` (36.998), `LFLF_0035_AKOS_0192`. Fuer Raum 11
-   gibt es gar keine Aufnahme, in Raum 13 landete ein anderes Kostuem im Bild.
-4. Der Satz zur Figur aus der Objektschicht in Raum 30 ist zu berichtigen, die geaenderten
-   Punkte sitzen auf dem Kerzenleuchter.
+1. Number the white edge pixels per frame earlier and afterwards as table, not only as total
+   Over 150 frames. The file `reports/weisser-saum/pruef_frames_150.csv` is a start,
+   They covers but only the texture, not the drawn image.
+2. Three figures in two rooms, per a crop on hairs, hands and clothing edges,
+   Earlier with visible white edge and afterwards without. The figures in room 30 and 44
+   Extend for it, it is missing the capture on one spot, on the the hd-texture the figure
+   At all over one preheat hit draws.
+3. The rooms with the largest seam are missing in the measurement: `LFLF_0013_AKOS_0063` (158.972
+   Raw seam points), `LFLF_0011_AKOS_0051` (36.998), `LFLF_0035_AKOS_0192`. For room 11
+   Gives it at all no capture, in room 13 landed a other costume in the image.
+4. The sentence to the figure from the object layer in room 30 is to correct, the changed
+   Points sit on the candle chandelier.
 
-Eigene Aufnahmen der Gegenprobe:
+Own captures the cross-check:
 
 ```
 reports/vergleich/saum30_vollbild_markiert.png   Raum 30, Saumstellen rot markiert
@@ -1416,16 +1416,16 @@ reports/vergleich/saum44_vollbild_markiert.png   Raum 44, Saumstellen rot markie
 reports/vergleich/saum44_alle_figuren.png        Raum 44, Figur 4x vorher/nachher
 ```
 
-## Objekt-Pfad Raum 44: kein HD-Objekt vorhanden, Kameraversatz beim Zeichnen richtig
+## Object-path room 44: No hd-object present, camera offset at the draw correct
 
-Auftrag war zu pruefen, ob der Objektpfad denselben Fehler traegt wie die Kostueme, also den
-Kameraversatz abzieht, obwohl das Komposit spaltengenau kopiert. Ergebnis vorweg: in Raum 44
-zeichnet der Objektschritt gar nichts, weil es fuer die drei Raumobjekte keine HD-Textur gibt.
-Der Abzug im Objektpfad ist gemessen richtig. Gefunden wurde ein anderer Fehler derselben
-Klasse: die Sichtbarkeitspruefung fuer Objekte liest Raumspalten, wo Pufferspalten noetig
-sind, und verwirft dadurch in scrollenden Raeumen HD-Objekte.
+Task was to check, whether the object path the same error carries how the costumes, so the
+Camera offset subtracts, although the composite column-exact copies. Result in advance: In room 44
+Draws the object step at all nothing, because it for the three room objects no hd-texture gives.
+The deduction in the object path is measured correct. Found was a other error the same
+Class: The visibility check for objects reads room columns, where buffer columns necessary
+Are, and discards thereby in scrolling rooms hd-objects.
 
-### Was Raum 44 an Objekten hat
+### What room 44 on objects has
 
 ```
 ROOM OBJ, Raum 44 (hd_state.log)
@@ -1434,24 +1434,24 @@ obj 849  pos=(600,168)  sz=352x304
 obj 850  pos=(512,168)  sz=88x144
 ```
 
-Keine HD-Textur fuer diese drei: `hd/object_map.json` hat 560 Eintraege, keiner nennt Raum 44,
-und `hd/objects` enthaelt keine Datei mit Praefix `0044`. Folge im Objektschritt:
+No hd-texture for this three: `hd/object_map.json` Has 560 entries, no names room 44,
+And `hd/objects` contains no file with prefix `0044`. Consequence in the object step:
 
 ```
 step2.5 objects: loaded=0 skipped=0 culled=1     (das eine ist das Inventarobjekt)
 Stufe 3 gegen Stufe 2: 0 von 307.200 Punkten verschieden, maximale Differenz 0
 ```
 
-Der Objektschritt schreibt in Raum 44 kein einziges Pixel, eine falsche Lage aus diesem Pfad
-kann dort also nicht entstehen. Magenta-Anteil Raum 44 (HD_TINT_8BIT, feste Kamera, drei
-Messpunkte im Lauf): 0,95 / 0,95 / 0,95 Prozent.
+The object step writes in room 44 no single pixel, a wrong position from this path
+Can there so not arise. Magenta-share room 44 (HD_TINT_8BIT, fixed camera, three
+Measurement points in the run): 0,95 / 0,95 / 0,95 percent.
 
-### Kamerafenster gemessen: Komposit beginnt bei Raumspalte 46, der 8-Bit-Puffer bei 0
+### Camera window measured: Composite begins at room column 46, the 8-bit-buffer at 0
 
-Sonde `HD_OFFSET_PROBE` in `renderHDComposite` (Umgebungsvariable, nach der Messung wieder
-entfernt): fuer jeden fuenften Punkt wird die Palettenfarbe des 8-Bit-Puffers mit dem
-HD-Hintergrund an derselben Spalte und an Spalte plus Kameraversatz verglichen. Raum 44,
-sdLeft=46, xstart=46, _screenStartStrip=5, 11.844 Stichproben je Bild:
+Probe `HD_OFFSET_PROBE` in `renderHDComposite` (environment variable, after the measurement again
+Removes): For each fifth point is the palette color the 8-bit-buffer's with the
+HD-background on the same column and on column plus camera offset compared. Room 44,
+sdLeft=46, xstart=46, _screenStartStrip=5, 11.844 samples per image:
 
 ```
 F=59   ohne Kameraversatz 10.061 Treffer   mit Kameraversatz 3.795
@@ -1460,42 +1460,42 @@ F=139  ohne 10.074                         mit 3.798
 F=199  ohne 10.060                         mit 3.796
 ```
 
-85 gegen 32 Prozent: die 8-Bit-Spalte sx zeigt denselben Rauminhalt wie die HD-Spalte sx,
-nicht wie sx+46.
+85 against 32 percent: The 8-bit-column sx shows the same room content how the hd-column sx,
+Not how sx+46.
 
-Vorlagenabgleich (sechs Ausschnitte aus `hd/backgrounds/0044_armsdlr.png`, Graustufen-NCC):
-jede Vorlage liegt im 8-Bit-Bild auf ihrer eigenen Raumspalte (40->40, 150->150, 300->300,
-420->420, 520->520, 600->600, NCC 0,81 bis 0,99), im Komposit dagegen 46 Spalten tiefer
-(150->104, 300->254, 420->374, 520->474, 600->554, NCC 0,99 bis 1,00). Damit ist beides
-gemessen: Kompositspalte c zeigt Raumspalte c+46, Pufferspalte c zeigt Raumspalte c. Das
-Fenster im HD-Hintergrund ist richtig, und die 8-Bit-Ebene wird in Schritt 2 um eine
-Kamerabreite zu weit rechts eingeklebt: waagerecht wird `vs->getBasePtr(0, ...)` gelesen,
-senkrecht dagegen korrekt `sy + sdTop`.
+Template comparison (six crops from `hd/backgrounds/0044_armsdlr.png`, grayscale-ncc):
+Each reference lies in the 8-bit-image on its own room column (40->40, 150->150, 300->300,
+420->420, 520->520, 600->600, NCC 0,81 until 0,99), in the composite on the other hand 46 columns deeper
+(150->104, 300->254, 420->374, 520->474, 600->554, NCC 0,99 until 1,00). So that is both
+Measured: Composite column c shows room column c+46, buffer column c shows room column c. The
+Window in the hd-background is correct, and the 8-bit-layer is in step 2 around a
+Camera width to far right pasted in: Horizontal is `vs->getBasePtr(0, ...)` read,
+Vertical on the other hand correct `sy + sdTop`.
 
-### Der Abzug im Objektpfad ist richtig
+### The deduction in the object path is correct
 
-Objekte werden mit `xPos = od.x_pos - sdLeft` gezeichnet (gfx.cpp, Objektschritt), Figuren
-seit 133450b2 mit `actorPos.x` ohne Abzug. Mit dem gemessenen Fenster (Komposit beginnt bei
-Raumspalte 46) sitzt ein HD-Objekt an Kompositspalte x-46 auf Raumspalte x, also dort, wo der
-HD-Hintergrund denselben Inhalt zeigt. Gegenprobe in Raum 61 (Hotelbar, Kamera per
-HD_SCROLL_TEST auf 56): die beiden gezeichneten HD-Objekte `hotelbar-hand` (obj 1005,
-pos 424,240) und `hotelbar-glass` (obj 1006, pos 380,248) ergeben gegenueber dem
-HD-Hintergrund null veraenderte Punkte (Stufe 2 gegen Stufe 3: 0 von 307.200, maximale
-Differenz 0). Sie liegen pixelgenau auf ihrer eigenen Darstellung im Hintergrund.
-Abzug entfernt (`xPos = od.x_pos`, Testbau): dieselbe Szene zeichnet 0 Objekte
-(`loaded=0 culled=14`). Das ist kein Beleg fuer eine bessere Lage, sondern ein Ausfall.
+Objects are with `xPos = od.x_pos - sdLeft` drawn (gfx.cpp, object step), figures
+Since 133450b2 with `actorPos.x` without deduction. With the measured window (composite begins at
+Room column 46) sits a hd-object on composite column x-46 on room column x, so there, where the
+HD-background the same content shows. Cross-check in room 61 (hotel bar, camera per
+HD_SCROLL_TEST on 56): The both drawn hd-objects `hotelbar-hand` (obj 1005,
+pos 424,240) and `hotelbar-glass` (obj 1006, pos 380,248) result opposite the
+HD-background null changed points (stage 2 against stage 3: 0 from 307.200, maximum
+Difference 0). They lie pixel-exact on its own representation in the background.
+Deduction removes (`xPos = od.x_pos`, test build): The same scene draws 0 objects
+(`loaded=0 culled=14`). The is no evidence for a better position, but a failure.
 
-### Gefundener Fehler: Sichtbarkeitspruefung liest Raumspalten statt Pufferspalten
+### Found error: Visibility check reads room columns instead of buffer columns
 
-Nachtrag 25.10.2026: dieser Abschnitt ist widerlegt, siehe "Objektweg Raum 61: die Spalten
-sind richtig, der CULL verwirft das Objekt" am Ende dieser Datei. Pufferspalte ist
-Raumspalte, beide Pruefungen lesen bereits die richtige Spalte; die vorgeschlagenen zwei
-Zeilen wuerden sie eine Kamerabreite daneben stellen.
+Addendum 25.10.2026: This section is refutes, see "object path room 61: The columns
+Are correct, the CULL discards the object" on the end this file. Buffer column is
+Room column, both checks read already the correct column; the proposed two
+Lines would they a camera width next to it spots.
 
-Die beiden Pruefungen vor dem Zeichnen (Kastenabgleich und Texturabgleich im Objektschritt)
-rechneten `od.x_pos + xx` und lasen damit 8-Bit-Punkte eine Kamerabreite neben dem Objekt.
-Das Zeichnen selbst und die Fehlt-Maske (Zeile 1734) rechnen richtig in Pufferspalten.
-Gemessen in Raum 61, gleiche Objekte, nur die Kamera anders:
+The both checks before the draw (box comparison and texture comparison in the object step)
+Calculated `od.x_pos + xx` and read so that 8-bit-points a camera width next to the object.
+The draw itself and the missing-mask (line 1734) compute correct in buffer columns.
+Measured in room 61, same objects, only the camera differently:
 
 ```
 Kamera 0  (sdLeft=0)   step2.5 objects: loaded=2 skipped=1 culled=11
@@ -1503,31 +1503,31 @@ Kamera 56 (sdLeft=56)  step2.5 objects: loaded=0 skipped=1 culled=8
 Kamera 56, Spalte auf od.x_pos - sdLeft korrigiert: loaded=2 skipped=1 culled=8
 ```
 
-Der Ausfall haengt allein an der Kameraposition. Sichtbar aendert die Korrektur in Raum 61
-nichts (die beiden Objekte sind im HD-Hintergrund enthalten, 0 veraenderte Punkte), in Raum 44
-ebenfalls nichts (keine HD-Objekte). Deshalb nicht committet; der Quellbaum enthielt waehrend
-der Messung ausserdem unfertige fremde Aenderungen. Der Eingriff, zwei Zeilen:
+The failure depends alone on the camera position. Visible changes the correction in room 61
+Nothing (the both objects are in the hd-background contained, 0 changed points), in room 44
+Also nothing (no hd-objects). Therefore not committed; the source tree contained while
+The measurement besides unfinished foreign changes. The intervention, two lines:
 
 ```cpp
 const int sx  = od.x_pos - sdLeft + xx;    // Kastenabgleich, vorher od.x_pos + xx
 const int sx8 = od.x_pos - sdLeft + xx;    // Texturabgleich, vorher od.x_pos + xx
 ```
 
-### Was offen bleibt, mit Messweg
+### What open remains, with measurement path
 
-1. Schritt 2 sollte die 8-Bit-Ebene waagerecht ab Pufferspalte `sdLeft` lesen, analog zu
-   `sy + sdTop` senkrecht. Das ist nach den obigen Zahlen die Ursache fuer Inhalte, die um
-   eine Kamerabreite neben dem HD-Hintergrund stehen: Figuren ohne HD-Kostuem, Schatten,
-   8-Bit-Reste von Objekten, in Raum 44 gerade auch die Kanonen und Bootsteile an den
-   Raendern. Eigene Aufgabe, weil die Aenderung alle Ebenen gleichzeitig verschiebt und eine
-   eigene Messreihe braucht (Fenster 46 in Raum 44, 56 in Raum 61 mit Kamera).
-2. Die drei Raumobjekte in Raum 44 haben keine HD-Textur; solange das so ist, kommen sie
-   allein aus dem HD-Hintergrund. Wer sie als eigene Ebene will, muss sie extrahieren.
-3. Der Satz in 133450b2, der Kameraversatz sei im Komposit schon erledigt und duerfe nicht
-   abgezogen werden, gilt fuer den Hintergrund, nicht fuer die 8-Bit-Ebene; die Messung oben
-   trennt die beiden Ebenen.
+1. Step 2 should the 8-bit-layer horizontal from buffer column `sdLeft` read, analog to
+   `sy + sdTop` Vertical. The is after the above numbers the cause for contents, the around
+   A camera width next to the hd-background stand: Figures without hd-costume, shadow,
+   8-Bit-remainders from objects, in room 44 straight also the cannons and boat parts on the
+   Edges. Own task, because the change all layers simultaneous shifts and a
+   Own measurement series needs (window 46 in room 44, 56 in room 61 with camera).
+2. The three room objects in room 44 have no hd-texture; as long as the so is, come they
+   Alone from the hd-background. Who they as own layer will, must they extract.
+3. The sentence in 133450b2, the camera offset be in the composite already done and may not
+   Subtracted are, applies for the background, not for the 8-bit-layer; the measurement above
+   Separates the both layers.
 
-### Dateien
+### Files
 
 ```
 Aufnahmen Raum 44 (vor jeder Aenderung)  /opt/data/kanban/workspaces/t_24d94474/raum44_vorher
@@ -1539,18 +1539,18 @@ Ausschnitt 1:1 um Objekt 849             projects/comi-hd/reports/vergleich/raum
 Messskripte                              projects/comi-hd/harness/objektpfad/
 ```
 
-Hinweis zum Stand: die Messungen liefen mit `release/linux/scummvm` (13:20, Stand HEAD) und
-mit Testbauten um 14:07 und 14:18. Der Quellbaum wurde ab 14:23 von einer anderen Aufgabe
-geaendert, der Binarystand in `scummvm/fork` ist deshalb nicht mehr HEAD.
+Note to the Stand: The measurements ran with `release/linux/scummvm` (13:20, Status HEAD) and
+With test builds around 14:07 and 14:18. The source tree was from 14:23 from one other task
+Changed, the binary state in `scummvm/fork` is therefore not more HEAD.
 
-Bildlegende zu `raum44_objektpositionen.png` (Aufnahme 1280x960, also 2x Spielpixel):
-gruen ist der Kasten, an dem der HD-Objektschritt zeichnen wuerde (Raumspalte minus
-Kameraversatz), rot derselbe Kasten um den Kameraversatz versetzt, also die Lage, die die
-8-Bit-Ebene im Komposit einnimmt. In Raum 44 bleibt der gruene Kasten leer, weil es keine
-HD-Textur gibt; die rote Lage zeigt den gemessenen Versatz von 46 Spielpixeln.
+Image caption to `raum44_objektpositionen.png` (capture 1280x960, so 2x game pixels):
+Green is the box, on the the hd-object step draw would (room column minus
+Camera offset), red the same box around the camera offset offset, so the position, the the
+8-Bit-layer in the composite takes. In room 44 remains the green box empty, because it no
+HD-texture gives; the red position shows the measured offset from 46 game pixels.
 
-Sonde zum Nachmessen (in `renderHDComposite` hinter der Berechnung von `sdLeft`/`sdTop`,
-nach der Messung wieder entfernen):
+Probe to the re-measure (in `renderHDComposite` behind the calculation from `sdLeft`/`sdTop`,
+After the measurement again remove):
 
 ```cpp
 if (getenv("HD_OFFSET_PROBE") && _hdBackgroundSurface.getPixels()) {
@@ -1584,15 +1584,15 @@ if (getenv("HD_OFFSET_PROBE") && _hdBackgroundSurface.getPixels()) {
 }
 ```
 
-## Schattenflaeche an allen Kostuemen: 814 Frames in 64 Saetzen
+## Shadow surface on all costumes: 814 frames in 64 set
 
-Aufgabe: die Regel aus dem Guybrush-Fall (Schattenflaeche in der Alphamaske auf 0) auf alle
-Kostuempngs unter `hd/costumes/` anwenden, nicht nur auf `LFLF_0001_AKOS_0002`.
+Task: The rule from the Guybrush-Fall (shadow surface in the alpha mask on 0) on all
+Costume PNGs under `hd/costumes/` apply, not only on `LFLF_0001_AKOS_0002`.
 
-### Vorgehen und Sicherung
+### Procedure and backup
 
 ```
-hd/costumes/                 25.302 PNG in 445 Saetzen  (Stand vor dem Lauf)
+hd/costumes/                 25.302 PNG in 445 Saetzen  (Status before the run)
 hd/costumes_backup2/         Sicherung, 25.302 Dateien, Groesse und mtime je Datei
                              geprueft, Stichprobe md5-gleich
 Werkzeug                     projects/comi-hd/harness/schatten_alle_kostueme.py
@@ -1601,15 +1601,15 @@ Nachpruefung                 projects/comi-hd/harness/schatten_nachpruefung.py
 Trefferliste                 kanban t_9f018d32 / treffer_scan_alle.csv
 ```
 
-Die Engine laedt aus `release/linux/hd/costumes` (eigene Kopie, 4,4 GB, nicht verlinkt).
-Dort wurde dieselbe Regel getrennt angewandt, damit die RGB-Staende der Kopie unberuehrt
-bleiben; die Alphawerte stimmen danach in beiden Verzeichnissen ueberein (geprueft).
+The Engine loads from `release/linux/hd/costumes` (own copy, 4,4 GB, not linked).
+There was the same rule getrennt applied, so that the rgb-states the copy untouched
+Remain; the alpha values match afterwards in both directories match (checked).
 
-### Welche Regel, und warum nicht die 8-Bit-Regel
+### Which rule, and why not the 8-bit-rule
 
-Die Regel aus dem Guybrush-Fall leitet die Schattenfarbe je Frame aus der 8-Bit-Vorlage ab
-(haeufigste dunkle Farbe im unteren Band). Ueber alle Frames mit Vorlage gemessen (13.831
-Frames, davon 9.302 mit Kandidatenfarbe) ist das nicht tragfaehig:
+The rule from the Guybrush-Fall leads the shadow color per frame from the 8-bit-reference from
+(Most frequent dark color in the lower volume). Over all frames with reference measured (13.831
+Frames, of it 9.302 with candidate color) is the not load-bearing:
 
 ```
 Frames, die dadurch ueber 20 % ihrer Figur verlieren   1.064  (11,4 %)
@@ -1619,7 +1619,7 @@ Beispiel LFLF_0051_AKOS_0258_aframe_50: die abgeleitete Farbe (155,50,2) sitzt i
   kein Schatten.
 ```
 
-Deshalb arbeitet der Rollout HD-only, ohne Vorlage, und mit Farbe plus Form:
+Therefore works the Rollout HD-only, without reference, and with color plus Form:
 
 ```
 1. unteres Band y >= 0,80 h, nur deckende Pixel (Alpha > 200)
@@ -1631,14 +1631,14 @@ Deshalb arbeitet der Rollout HD-only, ohne Vorlage, und mit Farbe plus Form:
    (gemessen: alle 814 uebernommenen Flaechen liegen in R 151..198, G 41..58, B 0..8)
 ```
 
-Punkt 4 trennt flache Bodenflaechen von Figurteilen, Punkt 5 trennt sie von Kostuemfarben.
-Ohne Punkt 5 bleiben 63 Treffer stehen, die kein Schatten sind, darunter
-`LFLF_0025_AKOS_0150_aframe_8` mit (69,126,40) und 60 Prozent der Figur (gruen),
-`LFLF_0053_AKOS_0269_aframe_36` mit (215,92,0) (orange) und
-`LFLF_0055_AKOS_0284_aframe_211` mit (255,227,99) (hellgelb). Mit Punkt 5 verliert kein
-einziger Frame mehr als 28,6 Prozent seiner Figur.
+Point 4 separates flat floor surfaces from figure parts, point 5 separates they from costume colors.
+Without point 5 remain 63 hit stand, the no shadow are, below
+`LFLF_0025_AKOS_0150_aframe_8` With (69,126,40) and 60 percent the figure (green),
+`LFLF_0053_AKOS_0269_aframe_36` With (215,92,0) (orange) and
+`LFLF_0055_AKOS_0284_aframe_211` With (255,227,99) (light yellow). With point 5 loses no
+Single frame more as 28,6 percent its figure.
 
-### Zahlen
+### Numbers
 
 ```
 Frames geprueft                       25.302
@@ -1650,7 +1650,7 @@ Anteil der Figur, der entfernt wurde  Median 0,101, p90 0,136, max 0,286
 Raeume mit den meisten Treffern      13 (96), 28 (76), 64 (67), 26 (56), 57 (54)
 ```
 
-Nachpruefung ueber alle 814 geaenderten Dateien (Pixelvergleich gegen `hd/costumes_backup2/`):
+Recheck over all 814 changed files (pixel comparison against `hd/costumes_backup2/`):
 
 ```
 RGB veraendert                             0 Dateien
@@ -1660,15 +1660,15 @@ zweiter Lauf der Regel auf der Datei        0 neue Treffer (idempotent)
 unterste deckende Zeile ueber der Fusszeile 0 Frames (Fuesse in allen 814 erhalten)
 ```
 
-Nebenbefund: `LFLF_0001_AKOS_0002_aframe_348` (Guybrush, Raum 1) trug die Schattenflaeche
-noch (Farbe 165/53/2), der frueherere Lauf hatte ihn nicht erfasst; er ist jetzt mit
-behandelt.
+Side finding: `LFLF_0001_AKOS_0002_aframe_348` (Guybrush, room 1) carried the shadow surface
+Still (color 165/53/2), the earlier run had it not captures; he is now with
+Treated.
 
-### Stichprobe: 20 Frames aus 16 Saetzen
+### Sample: 20 frames from 16 set
 
-`projects/comi-hd/reports/stichprobe_schatten/stichprobe.txt` (Zahlen je Frame) und
-`stichprobe20.png` (Sammelbild vorher|nachher, entfernte Flaeche gruen umrandet), Einzelbilder
-`*_vorher_nachher.png`. Deckkraft vorher/nachher zum Beispiel:
+`projects/comi-hd/reports/stichprobe_schatten/stichprobe.txt` (Numbers per frame) and
+`stichprobe20.png` (Collection image earlier|afterwards, removed surface green bordered), individual images
+`*_vorher_nachher.png`. Opacity earlier/afterwards to the example:
 
 ```
 LFLF_0013_AKOS_0064_aframe_71   174.977 -> 165.496   entfernt   9.481   5,4 %  Fuesse ja
@@ -1677,7 +1677,7 @@ LFLF_0035_AKOS_0192_aframe_17   170.580 -> 166.211   entfernt   4.369   2,6 %  F
 LFLF_0016_AKOS_0087_aframe_187   83.688 ->  73.009   entfernt  10.679  12,8 %  Fuesse ja
 ```
 
-### Aufnahmen aus drei Raeumen
+### Captures from three rooms
 
 ```
 projects/comi-hd/reports/vergleich/schatten_raum13_nachher.png   (96 Treffer im Raum)
@@ -1687,37 +1687,37 @@ Rohbilder      projects/comi-hd/work/schatten_aufnahme/raum{13,30,44}/h*.ppm
 Befehl         harness/schatten_aufnahme.sh 13 30 44
 ```
 
-### Was offen bleibt
+### What open remains
 
-1. Ein A/B im laufenden Spiel (unbehandelte gegen behandelte Texturen, Pixelvergleich der
-   Bildfolgen) ist nicht gelungen: zwei Laeufe desselben Raums zeigen 13 gegen 13 Bilder mit
-   Unterschieden ueber das ganze Bild, also nicht denselben Animationsstand. Die Aenderung
-   ist deshalb je Datei gemessen (Alpha, Fuesse, Idempotenz), die Aufnahmen oben zeigen den
-   Lauf mit behandelten Texturen, nicht den Vergleich.
-2. Die Regel findet nur Schatten in der gemessenen Farbfamilie. Ein anders gefaerbter
-   Schatten (dunkler in dunklen Raeumen) wird nicht angefasst; das ist die sichere Richtung
-   (lieber stehen lassen als Figur wegnehmen), aber es ist eine Luecke.
-3. 45,3 Prozent der Frames (11.471) haben keine 8-Bit-Vorlage in
-   `projects/comi-hd/work/extract-fix4/costumes`. Sie sind nur ueber die HD-Regel abgedeckt;
-   eine Gegenprobe gegen die Vorlage ist dort nicht moeglich.
-4. Der 8-Bit-Rest unter Guybrush (Abschnitt "Was offen bleibt: die 8-Bit-Ebene malt den
-   Schatten weiter") bleibt bestehen. Die HD-Textur ist jetzt in allen 64 Saetzen frei von
-   der Flaeche, gezeichnet wird an diesen Stellen weiterhin die 8-Bit-Fassung, solange die
-   Regel im `alpha == 0`-Zweig nicht eingeschraenkt ist.
+1. A A/B in the running game (untreated against treated textures, pixel comparison the
+   Image sequences) is not succeeded: Two runs the same room's show 13 against 13 images with
+   Distinguished over the whole image, so not the same animation state. The change
+   Is therefore per file measured (Alpha, feet, idempotency), the captures above show the
+   Run with treated textures, not the comparison.
+2. The rule finds only shadow in the measured color family. A differently colored
+   Shadow (darker in dark rooms) is not touched; the is the safe direction
+   (Rather stand leave as figure remove), but it is a gap.
+3. 45,3 percent the frames (11.471) have no 8-bit-reference in
+   `projects/comi-hd/work/extract-fix4/costumes`. They are only over the hd-rule covered;
+   A cross-check against the reference is there not possible.
+4. The 8-bit-remainder under Guybrush (section "what open remains: The 8-bit-layer paints the
+   Shadow further") remains exist. The hd-texture is now in all 64 set free from
+   The surface, drawn is on this spots still the 8-bit-version, as long as the
+   Rule in the `alpha == 0`-branch not limited is.
 
 
-## Gegenprobe Kanonen Raum 44: 46 Punkte waagerecht, 0 senkrecht (comi-pruef, 25.10.)
+## Cross-check cannons room 44: 46 points horizontal, 0 vertical (comi-check, 25.10.)
 
-Auftrag war, nach dem Fix im Objekt-Pfad zu pruefen, ob die 8-Bit-Kanone auf der HD-Kanone
-sitzt (Ziel 0 bis 1 Spielpunkt, also 0 bis 0,5 Kompositpunkte) und ob keine neue Dopplung
-entstanden ist. Ergebnis vorweg: der Objekt-Pfad ist in Raum 44 nicht die Stelle, an der
-etwas zu holen oder zu verderben ist, weil er dort nichts zeichnet. Die Kanone sitzt
-46 Spielpunkte daneben, und zwar waagerecht die Kamerabreite, senkrecht genau. Die Ursache
-ist Schritt 2 (offene Aufgabe `t_f072e2ac`), nicht der Objekt-Pfad.
+Task was, after the Fix in the object-path to check, whether the 8-bit-cannon on the hd-cannon
+Sits (target 0 until 1 game point, so 0 until 0,5 composite points) and whether no new duplicate
+Emerged is. Result in advance: The object-path is in room 44 not the spot, on the
+Something to fetch or to spoil is, because he there nothing draws. The cannon sits
+46 game points next to it, and admittedly horizontal the camera width, vertical exactly. The cause
+Is step 2 (open task `t_f072e2ac`), not the object-path.
 
-### Messaufbau
+### Measurement setup
 
-Ein Lauf, ein Bildstand, damit sich Stufen und 8-Bit-Puffer nicht auseinanderziehen:
+A run, a image state, so that itself stages and 8-bit-buffer not pull apart:
 
 ```
 Binary     projects/comi-hd/work/engine/scummvm-d67 (13:45, Objekt-Pfad unveraendert)
@@ -1727,11 +1727,11 @@ Aufnahme   kanban/workspaces/t_cf9ce439/vorher_ohne_tint (Stufen 1 bis 4, 54 r/h
            kanban/workspaces/t_cf9ce439/vorher (dito mit HD_TINT_8BIT=1, fuer die Ortskarte)
 ```
 
-Ohne `HD_TINT_8BIT`, weil die Einfaerbung die Palettenfarbe im Komposit veraendert und
-damit jeden exakten Farbvergleich unbrauchbar macht. Der erste Lauf mit Einfaerbung ergab
-deshalb 0 Prozent Farbgleichheit an allen Stellen; der zweite zeigt 100 Prozent.
+Without `HD_TINT_8BIT`, because the tinting the palette color in the composite changed and
+So that each exact color comparison unusable makes. The first run with tinting yielded
+Therefore 0 percent color equality on all spots; the second shows 100 percent.
 
-### Zahlen
+### Numbers
 
 ```
 Objektschritt (Stufe 2 gegen 3)              0 Punkte von 307.200
@@ -1754,50 +1754,50 @@ Ueberklebt je Kasten, richtige Stelle / eine Kamerabreite rechts
 Kostuemschritt (Stufe 4 gegen 3)             16.715 Punkte, dichteste Spalten 340..399
 ```
 
-Die drei Zeilen mit 100 Prozent und mit 0 Spalten sind der Kern: der Kompositpunkt bekommt
-die Farbe des Pufferpunkts derselben Spalte (also wird gelesen, wo geschrieben wird), und
-der Puffer fuehrt Raumspalten. Damit landet der 8-Bit-Inhalt auf Kompositspalte gleich
-Raumspalte, waehrend der HD-Hintergrund an dieser Stelle Raumspalte plus Kamera zeigt.
-Der Versatz ist die Kamerabreite: 46 Punkte waagerecht, 0 senkrecht, weil senkrecht
-`sy + sdTop` gelesen wird und `sdTop` in Raum 44 null ist.
+The three lines with 100 percent and with 0 columns are the core: The composite point gets
+The color the buffer point the same column (so is read, where written is), and
+The buffer leads room columns. So that lands the 8-bit-content on composite column same
+Room column, while the hd-background on this spot room column plus camera shows.
+The offset is the camera width: 46 points horizontal, 0 vertical, because vertical
+`sy + sdTop` Read is and `sdTop` in room 44 null is.
 
-### Sichtpruefung
+### Visual check
 
-`reports/vergleich/raum44_kanone_vorher.png`: oben der Komposit mit gruenem Kasten auf der
-HD-Kanone (466..554) und rotem Kasten eine Kamerabreite rechts (512..600), rechts daneben
-derselbe Ausschnitt ohne 8-Bit-Ebene. Im Komposit liegen zwei Fassungen derselben Stelle
-uebereinander, im reinen HD-Bild ist jede einmal da. `reports/vergleich/
-raum44_kanone_rand_vorher.png` zeigt denselben Vergleich am Kanonenrad am rechten Rand:
-links das Rad einmal, rechts das Rad plus eine versetzte, angeschnittene Kopie, dazu der
-Steinblock und das Gewaechs doppelt. Das ist die Dopplung, die die Karte meint, und sie
-kommt aus Schritt 2. `reports/vergleich/raum44_figur_vorher.png` zeigt den Figurenbereich
-(Spalten 300..440): die 8-Bit-Figur erscheint nur im Bild mit 8-Bit-Ebene, und zwar einmal
-und nicht als Doppelgaenger, weil das HD-Kostuem an derselben Stelle gezeichnet wird (siehe
-Punkt 3 unten).
+`reports/vergleich/raum44_kanone_vorher.png`: Above the composite with green box on the
+HD-cannon (466..554) and red box a camera width right (512..600), right next to it
+The same crop without 8-bit-layer. In the composite lie two versions the same spot
+On top of each other, in the pure hd-image is each once there. `reports/comparison/
+Room44_cannon_edge_earlier.png` shows the same comparison on the cannon wheel on the right edge:
+Left the wheel once, right the wheel plus a offset, clipped copy, in addition the
+Stone block and the plant double. The is the duplicate, the the map means, and they
+Comes from step 2. `reports/vergleich/raum44_figur_vorher.png` Shows the figure area
+(Columns 300..440): The 8-bit-figure appears only in the image with 8-bit-layer, and admittedly once
+And not as doppelganger, because the hd-costume on the same spot drawn is (see
+Point 3 below).
 
-### Berichtigung einer frueheren Messung
+### Correction one earlier measurement
 
-Der fruehere Befund in dieser Sache (dx = -1 Kompositpunkt, "in sich stimmig") war falsch.
-Damals wurde der r-Frame gegen den Komposit mit einem Suchradius von plus/minus 10 Punkten
-verglichen; der tatsaechliche Versatz ist 92 Kompositpunkte, also weit ausserhalb. Was als
-Versatz von 1 Punkt gemessen wurde, war das Rauschen der Farbunterschiede. Mit weiter Suche
-und exaktem Farbvergleich ist das Bild eindeutig.
+The earlier finding in this matter (dx = -1 composite point, "in itself consistent") was wrong.
+Then was the r-frame against the composite with one search radius from plus/minus 10 points
+Compared; the actual offset is 92 composite points, so far outside. What as
+Offset from 1 point measured was, was the noise the color differences. With further search
+And exact color comparison is the image eindeutig.
 
-### Was daraus fuer den naechsten Schritt folgt
+### What from it for the next step follows
 
-1. Der Objekt-Pfad braucht in Raum 44 keine Aenderung; er zeichnet dort null Punkte, und
-   wo er zeichnet (Raum 61), sitzt er nach der Messung von `t_24d94474` pixelgenau.
-2. Schritt 2 ist die Stelle (`t_f072e2ac`). Nach dem Umbau muss diese Messung den Versatz 0
-   zeigen, und zwar auf beiden Achsen.
-3. Zusatz, der beim Umbau mitgeprueft werden muss: Figur (8-Bit-Ebene) und HD-Kostuem
-   liegen heute beide auf denselben Kompositspalten 340..399, also beide 46 Punkte rechts
-   des Hintergrundinhalts. Sie fallen nur deshalb zusammen, weil beide den Kameraversatz
-   nicht abziehen. Wird die 8-Bit-Ebene kuenftig 46 Punkte weiter links eingeklebt, steht
-   das HD-Kostuem 46 Punkte rechts davon, solange der Kostuemweg den Abzug nicht wieder
-   zieht. Diese Wechselwirkung ist der Grund, warum der Kostuemweg in derselben Messreihe
-   mitlaufen muss.
+1. The object-path needs in room 44 no change; he draws there null points, and
+   Where he draws (room 61), sits he after the measurement from `t_24d94474` pixel-exact.
+2. Step 2 is the spot (`t_f072e2ac`). After the rebuild must this measurement the offset 0
+   Show, and admittedly on both axes.
+3. Addition, the at the rebuild checked too are must: Figure (8-bit-layer) and hd-costume
+   Lie today both on the same composite columns 340..399, so both 46 points right
+   The background content. They fall only therefore together, because both the camera offset
+   Not subtract. Is the 8-bit-layer future 46 points further left pasted in, stands
+   The hd-costume 46 points right of it, as long as the costume path the deduction not again
+   zieht. This interaction is the reason, why the costume path in the same measurement series
+   Run along must.
 
-### Dateien
+### Files
 
 ```
 Sichtbilder   projects/comi-hd/reports/vergleich/raum44_kanone_vorher.png
@@ -1814,19 +1814,19 @@ Messskripte   projects/comi-hd/harness/objektpfad/gegenprobe44.py      (Zahlen +
 Rohdaten      kanban/workspaces/t_cf9ce439/vorher_ohne_tint
 ```
 
-Nachher-Messung offen: sie braucht den Schritt-2-Umbau aus `t_f072e2ac`. Der Messweg oben
-ist dafuer unveraendert anwendbar, ein zweiter Lauf mit der neuen Binary genuegt.
+Afterwards-measurement open: They needs the step-2-rebuild from `t_f072e2ac`. The measurement path above
+Is for it unchanged applicable, a second run with the new Binary suffices.
 
-## Schritt 2 liest die 8-Bit-Ebene jetzt ab der Fensterspalte (Raum 44, 46 px)
+## Step 2 reads the 8-bit-layer now from the window column (room 44, 46 px)
 
-Der in "Objekt-Pfad Raum 44" offen gelassene Punkt 1 ist gebaut: die 8-Bit-Ebene wird in
-`renderHDComposite` waagerecht ab `sdLeft` gelesen, genau wie senkrecht ab `sdTop`. Vorher las
-jede Stelle ab Pufferspalte 0, das sichtbare Fenster beginnt aber bei `sdLeft` (Raum 44: 46).
+The in "object-path room 44" open left point 1 is built: The 8-bit-layer is in
+`renderHDComposite` Horizontal from `sdLeft` read, exactly how vertical from `sdTop`. Earlier read
+Each spot from buffer column 0, the visible window begins but at `sdLeft` (room 44: 46).
 
-### Beleg, dass Pufferspalte 0 die Raumspalte 0 ist
+### Evidence, that buffer column 0 the room column 0 is
 
-Drei Ausschnitte aus dem 8-Bit-Puffer (Spalten 0..119, 250..389, 500..639) wurden im
-HD-Raumbild gesucht, mit oertlicher Mittelwertfreiheit gegen den Helligkeitsverlauf:
+Three crops from the 8-bit-buffer (columns 0..119, 250..389, 500..639) were in the
+HD-room image searched, with local mean-freedom against the brightness gradient:
 
 ```
 Ausschnitt   0..119   bester Treffer Raumspalte   0  NCC 0,6591  (Nachbar +1: 0,4564)
@@ -1834,26 +1834,26 @@ Ausschnitt 250..389   bester Treffer Raumspalte 250  NCC 0,6380  (Nachbar -1: 0,
 Ausschnitt 500..639   bester Treffer Raumspalte 500  NCC 0,8486  (Nachbar -1: 0,6023)
 ```
 
-Zusaetzlich in-engine (Sonde mit vier Hypothesen, Raum 44, Bild 80, sdLeft=46, 11.625 Proben):
-Pufferspalte = Raumspalte 9.876 Treffer (85 Prozent), Spalte+46 3.720 (32 Prozent),
-Spalte+40 4.005 (34 Prozent), Spalte+6 7.111 (61 Prozent). Die 8-Bit-Ebene steht also in
-Raumspalten, das Fenster ist um den Kameraversatz dagegen versetzt.
+Additional in-engine (probe with four hypotheses, room 44, image 80, sdLeft=46, 11.625 samples):
+Buffer column = room column 9.876 hit (85 percent), column+46 3.720 (32 percent),
+Column+40 4.005 (34 percent), column+6 7.111 (61 percent). The 8-bit-layer stands so in
+Room columns, the window is around the camera offset on the other hand offset.
 
-### Was umgestellt ist
+### What converted is
 
-`sdX = sdLeft` und `visX = MIN(visW, vs->w - sdX)`. Ab `sdX` gelesen wird an allen Stellen, die
-das Fenster betreffen: Vorlagenaufnahme (`hdRefreshCleanBackground`), Selbstheilungspruefung der
-Vorlage, Vordergrundschleife (visRow/cleanRow), Objekt-Sichtbarkeit und Fehlt-Maske, die beiden
-Objektvergleiche, Inventarbereich, Figuren-Rueckfall, Schriftpruefung. Die Vorlage liegt damit
-in Fensterspalten, `_hdCleanXStart` bleibt der Fensteranfang im Raum (der Streifenweg in
-`drawRoomBackground` rechnet schon immer so). `hd_ref.ppm` ist jetzt das Fensterbild, also das,
-was der Bildschirm zeigt. Die rechten `sdLeft` Spalten haben keinen Pufferinhalt (der Puffer
-haelt Raumspalten 0..639, das Fenster braucht 46..685); dort bleibt der HD-Hintergrund stehen.
+`sdX = sdLeft` And `visX = MIN(visW, vs->w - sdX)`. From `sdX` read is on all spots, the
+The window concern: Template capture (`hdRefreshCleanBackground`), self-healing check the
+Reference, foreground loop (visRow/cleanRow), object-visibility and missing-mask, the both
+Object comparisons, inventory area, figures-fallback, font check. The reference lies so that
+In window columns, `_hdCleanXStart` remains the window start in the room (the strip path in
+`drawRoomBackground` Calculates already always so). `hd_ref.ppm` Is now the window image, so the,
+What the screen shows. The right `sdLeft` columns have no buffer content (the buffer
+Holds room columns 0..639, the window needs 46..685); there remains the hd-background stand.
 
-### Messwerte nach dem Umbau
+### Measurement values after the rebuild
 
-Eingeklebte Pixel sind die Pixel, die sich zwischen Stufe 1 und Stufe 2 unterscheiden. Geprueft
-wird, ob ihre Farbe an derselben Bildstelle der 8-Bit-Vorlage entspricht (Toleranz 24).
+Pasted-in pixel are the pixel, the itself between stage 1 and stage 2 distinguish. Checked
+Is, whether its color on the same image spot the 8-bit-reference corresponds (tolerance 24).
 
 ```
 Raum 44, Bild 80:   11.755 eingeklebt (3,8 Prozent), gleiche Bildstelle 11.755 von 11.755 (100,0 Prozent)
@@ -1865,22 +1865,22 @@ Raum 30:             208 abweichende Punkte (0,017 Prozent, Animationsphase; xst
 8-Bit-Anteil Raum 44 (HD_TINT_8BIT): 10,9 Prozent vorher, 3,8 Prozent nachher
 ```
 
-Der Rueckgang des 8-Bit-Anteils ist die Folge der Ausrichtung: vorher galt fast das ganze Bild
-als Vordergrund, weil die Vordergrundpruefung den Puffer gegen eine um 46 Spalten versetzte
-Vorlage stellte. Was jetzt noch eingeklebt wird, sitzt deckungsgleich (100 Prozent), und die
-HD-Ebene bleibt stehen, wo sie hingehoert.
+The decline the 8-bit-share is the consequence the alignment: Earlier applied almost the whole image
+As foreground, because the foreground check the buffer against a around 46 columns offset
+Reference placed. What now still pasted in is, sits congruent (100 percent), and the
+HD-layer remains stand, where they belongs.
 
-Aufnahmen und Messskripte: `projects/comi-hd/work/messung_schritt2/`,
-`projects/comi-hd/harness/objektpfad/` (ausschnitt_lage.py, deckung_ref.py, ab_vergleich.py,
-spaltenlage_raum.py).
+Captures and measurement scripts: `projects/comi-hd/work/messung_schritt2/`,
+`projects/comi-hd/harness/objektpfad/` (Crop_position.py, coverage_ref.py, from_comparison.py,
+Column position_room.py).
 
-## Beweisvideo Raum 44: 6,6 Prozent des Bildes sind 8 Bit, verteilt ueber das ganze Bild
+## Proof video room 44: 6,6 percent the image's are 8 Bit, distributed over the whole image
 
-Auftrag war, statt Einzelbildern einen laengeren Lauf aufzunehmen und je Bild den sichtbaren
-8-Bit-Anteil zu messen, weil die gelieferten Standbilder den Fehler nicht zeigten, den der
-Spieler sieht (Dopplungen links am Boot, falsch stehende Person rechts, Kanonen).
+Task was, instead of individual images one longer run record and per image the visible
+8-Bit-share to measure, because the delivered still images the error not showed, the the
+Player sees (duplicates left on the boat, wrong standing person right, cannons).
 
-### Messaufbau
+### Measurement setup
 
 ```
 Binary      release/linux/scummvm, 25.10. 13:20, sha256 25b2c5b5...
@@ -1893,18 +1893,18 @@ Umfang      200 Bilder, das ist die Obergrenze der Engine (hdSeqNo < 200), also 
 Werkzeug    harness/beweis_lauf.sh, harness/beweis_auswertung.py, harness/beweis_zahlen.py
 ```
 
-Je Bild liegen zwei Aufnahmen aus demselben Lauf vor: `h*.ppm` (HD-Komposit, 2 Dumppixel je
-Spielpixel) und `r*.ppm` (die 8-Bit-Ebene desselben Bildes in Palettenfarben). Damit wird der
-sichtbare 8-Bit-Anteil auf zwei Wegen gemessen:
+Per image lie two captures from same run before: `h*.ppm` (HD-composite, 2 dump pixels per
+Game pixels) and `r*.ppm` (the 8-bit-layer the same image's in palette colors). So that is the
+Visible 8-bit-share on two because of measured:
 
-1. Signalfarbe: `HD_TINT_8BIT` faerbt jedes Pixel der 8-Bit-Vordergrundebene magenta. Exakt.
-2. Palettenfarbe: die Stufe 2.6b schreibt danach 8-Bit-Punkte in echter Palettenfarbe ueber
-   den HD-Hintergrund. Diese Punkte sind nicht magenta. Erkannt wird die Flaeche, indem der
-   2x2-Block des Komposits mit dem Pixel der 8-Bit-Aufnahme verglichen wird; die Stufe
-   schreibt genau den Palettenwert dieses Pixels.
+1. Signal color: `HD_TINT_8BIT` Tints each pixel the 8-bit-foreground layer magenta. Exact.
+2. Palette color: The stage 2.6b writes afterwards 8-bit-points in real palette color over
+   The hd-background. This points are not magenta. Recognized is the surface, while the
+   2x2-Block the composites with the pixel the 8-bit-capture compared is; the stage
+   Writes exactly the palette value this Pixels.
 
-Gegenprobe der zweiten Groesse gegen den Engine-Zaehler im Protokoll (`step2.6b ui-overlay:
-pixels=`, 22 Zeilen im Lauf):
+Cross-check the second size against the engine-counter in the log (`step2.6b ui-overlay:
+pixels=`, 22 lines in the run):
 
 ```
 Engine-Zaehler            19.336 / 19.346 / 19.645 Punkte je Bild
@@ -1913,7 +1913,7 @@ auf das 8-Bit-Fenster
 aus den Bildern gezaehlt   17.424 im Mittel = 97,0 %
 ```
 
-### Zahlen (185 Bilder mit geladener HD-Ebene)
+### Numbers (185 images with loaded hd-layer)
 
 ```
 8-Bit sichtbar gesamt   min 6,37   median 6,58   max 6,73   Mittel 6,60  Prozent der Flaeche
@@ -1924,52 +1924,52 @@ Flaechen ueber 60 Spielpixel je Bild   41 bis 46
 groesste Einzelflaeche  9.132 Dumppunkte = 2.283 Spielpixel, Streifen x 594..603, y 141..371
 ```
 
-Die 15 Bilder vor dem Sprung (Bildnummern 0 bis 14) zeigen den dunklen Moment nach
-`startScene(44)`, in dem die HD-Ebene noch nicht geladen ist; dort ist das Bild die
-8-Bit-Fassung selbst (rund 70 Prozent Palettenfarbe) und die Zahl sagt nichts aus. Sie sind in
-der CSV als `hd_geladen=nein` markiert und in den Statistiken nicht enthalten.
+The 15 images before the jump (image numbers 0 until 14) show the dark Moment after
+`startScene(44)`, In the the hd-layer still not loaded is; there is the image the
+8-Bit-version itself (around 70 percent palette color) and the number says nothing from. They are in
+The CSV as `hd_geladen=nein` marked and in the statistics not contained.
 
-### Warum die Standbilder den Fehler nicht zeigten
+### Why the still images the error not showed
 
-Der sichtbare 8-Bit-Anteil ist nicht eine grosse Dopplung an einer Stelle, sondern ein
-Flickenmuster ueber das ganze Bild: 5,67 Punkte Palettenfarbe plus 0,92 Punkte Signalfarbe.
-Die groesste zusammenhaengende Flaeche ist der bekannte Randstreifen (x 594..603), der Rest
-sind 41 bis 46 kleine Flaechen auf Texturkanten: Takelage, Wellen, Figur, Theke, Banner,
-Schilder. In einem Standbild sieht das wie Textur aus, markiert ist es eindeutig. Der
-Kernbefund fuer die Messmethode: wer nur die Signalfarbe misst, sieht 0,92 Prozent und
-unterschaetzt den sichtbaren 8-Bit-Anteil um den Faktor 7.
+The visible 8-bit-share is not a large duplicate on one spot, but a
+Patch pattern over the whole image: 5,67 points palette color plus 0,92 points signal color.
+The largest contiguous surface is the known edge strip (x 594..603), the remainder
+Are 41 until 46 small surfaces on texture edges: Rigging, waves, figure, counter, banner,
+Signs. In one still image sees the how texture from, marked is it eindeutig. The
+Core finding for the measurement method: Who only the signal color measures, sees 0,92 percent and
+Underestimated the visible 8-bit-share around the factor 7.
 
-### Bezug zum Versatz von 46 Spalten
+### Reference to the offset from 46 columns
 
-Der Befund oben (Abschnitt "Gegenprobe Kanonen Raum 44") erklaert die Lage: Schritt 2 klebt
-die 8-Bit-Ebene spaltengenau in den Komposit, waehrend der HD-Hintergrund dort Raumspalte
-plus Kamera zeigt. In Raum 44 sind das 46 Spielpixel waagerecht, 0 senkrecht. Deshalb steht
-jede 8-Bit-Flaeche eine Kamerabreite neben ihrem HD-Gegenstueck, und deshalb sind es viele
-kleine Flaechen und nicht eine: nur wo die 8-Bit-Vorlage Struktur hat (Kanten, duenne
-Details), faellt die versetzte Kopie auf. Die Zahl hier ist der Ist-Stand vor dem Umbau von
-Schritt 2 (`t_f072e2ac`) und damit die Vorher-Zahl fuer dessen Nachmessung.
+The finding above (section "cross-check cannons room 44") explains the position: Step 2 sticks
+The 8-bit-layer column-exact in the composite, while the hd-background there room column
+plus camera shows. In room 44 are the 46 game pixels horizontal, 0 vertical. Therefore stands
+Each 8-bit-surface a camera width next to its hd-counterpart, and therefore are it many
+Small surfaces and not a: Only where the 8-bit-reference structure has (edges, thin
+Details), falls the offset copy on. The number here is the is-stand before the rebuild from
+Step 2 (`t_f072e2ac`) and so that the earlier-number for whose re-measurement.
 
-### Was die Zahlen nicht zeigen
+### What the numbers not show
 
-1. Der Sprunglauf haelt die Kamera bei 46 (in 22 der 24 `hdgeom`-Zeilen camX 184, xstart 46;
-   die zwei Zeilen davor gehoeren zum Zustand vor dem Sprung), der Vordergrund bleibt bei
-   32.534 bis 33.467 Punkten (10,6 bis 10,9 Prozent, davon 23.976 bis 25.414 Objekt, 8.038
-   sonst, 9 bis 520 Figur). Andere Kamerapositionen von Raum 44 werden mit diesem Verfahren
-   nicht erfasst. `HD_SCROLL_TEST` erzeugt laut frueherem Befund einen kuenstlichen Zustand
-   und bleibt aussen vor.
-2. Die Szene steht weitgehend: zwischen zwei Bildern aendern sich im Median 1,69 Prozent der
-   Punkte, der 8-Bit-Anteil bleibt dabei in dem engen Band 6,37 bis 6,73 Prozent. Acht Bilder
-   liegen bei 6,73 Prozent, die naechsten vier bei 6,72, es gibt also kein "schlimmstes"
-   Bild. Die drei Beispielbilder sind deshalb 20 Bilder (6 s Spielzeit) auseinandergelegt,
-   statt drei Mal denselben Zustand zu zeigen.
-3. Die Palettenfarbe ist nur im 8-Bit-Fenster pruefbar (594 von 640 Spalten). Im 46 Pixel
-   breiten Streifen rechts davon wird nur die Signalfarbe erfasst.
-4. Die Abschaltprobe (`HD_NO_ACTORS=1 HD_NO_OBJECTS=1`) taugt nicht als Anteilsmass: zwei
-   Laeufe mit identischer Einstellung unterscheiden sich schon in 1,07 Prozent der
-   8-Bit-Punkte, weil die Bewegungsphase nicht reproduzierbar ist. Sie wird deshalb nur als
-   Blinkvergleich fuers Auge verwendet, nicht als Zahl.
+1. The jump run holds the camera at 46 (in 22 the 24 `hdgeom`-lines camX 184, xstart 46;
+   The two lines before belong to the state before the jump), the foreground remains at
+   32.534 until 33.467 points (10,6 until 10,9 percent, of it 23.976 until 25.414 object, 8.038
+   Otherwise, 9 until 520 figure). Other camera positions from room 44 are with this procedure
+   Not captures. `HD_SCROLL_TEST` Creates according to earlier finding one artificial state
+   And remains outside before.
+2. The scene stands largely: Between two images change itself in the median 1,69 percent the
+   Points, the 8-bit-share remains in the process in the narrow volume 6,37 until 6,73 percent. Eight images
+   Lie at 6,73 percent, the next four at 6,72, it gives so no "worst"
+   Image. The three example images are therefore 20 images (6 s game time) laid apart,
+   Instead of three times the same state to show.
+3. The palette color is only in the 8-bit-window testable (594 from 640 columns). In the 46 pixel
+   Widths strip right of it is only the signal color captures.
+4. The switch-off test (`HD_NO_ACTORS=1 HD_NO_OBJECTS=1`) works not as share measure: Two
+   Runs with identical setting distinguish itself already in 1,07 percent the
+   8-Bit-points, because the movement phase not reproducible is. They is therefore only as
+   Blink comparison for eye used, not as number.
 
-### Dateien
+### Files
 
 ```
 Video, alle 200 Bilder, 20 fps       projects/comi-hd/reports/vergleich/raum44_beweis.mp4
@@ -1988,21 +1988,21 @@ Werkzeuge                            projects/comi-hd/harness/beweis_binary.py
                                      projects/comi-hd/harness/beweis_zahlen.py
 ```
 
-Die Markierung im Video: halbtransparentes Gelb auf jedem sichtbaren 8-Bit-Punkt, gelbe
-Kontur und rote Kaesten mit Nummer auf den acht groessten Flaechen, Kopfzeile mit beiden
-Anteilen, Fusszeile mit Spielpixel-Koordinaten der beiden groessten Flaechen.
+The marker in the Video: Semi-transparent yellow on each visible 8-bit-point, yellow
+Outline and red boxes with number on the eight largest surfaces, header line with both
+Shares, footer line with game pixels-coordinates the both largest surfaces.
 
-## Z-Reihenfolge im Komposit: Wasser hat keine eigene Ebene
+## Z-order in the composite: Water has no own layer
 
-Frage war, an welcher Stelle im Komposit eine Wassertextur ueber ein Objekt geschrieben wird.
-Ergebnis: es gibt keine Wasser-Ebene und keinen Zeichenschritt, der Wasser nach den Objekten
-malt. Wasser kommt ausschliesslich mit der 8-Bit-Ebene ins Bild, und die wird an genau zwei
-Stellen in das Komposit geschrieben: Schritt 2 (vor den Objekten) und Schritt 2.6b (nach
-Objekten und Kostuemen). Was tatsaechlich ueber HD-Inhalt liegt, ist die 8-Bit-Ebene aus
-Schritt 2, und in Raeumen, die breiter sind als der Bildschirm, liegt sie zusaetzlich um eine
-Kamerabreite falsch.
+Question was, on which spot in the composite a water texture over a object written is.
+Result: It gives no water-layer and no drawing step, the water after the objects
+Paints. Water comes exclusively with the 8-bit-layer into the image, and the is on exactly two
+Spots in the composite written: Step 2 (before the objects) and step 2.6b (after
+Objects and costumes). What actually over hd-content lies, is the 8-bit-layer from
+Step 2, and in rooms, the wider are as the screen, lies they additional around a
+Camera width wrong.
 
-### Reihenfolge, in der renderHDComposite schreibt (gfx.cpp)
+### Order, in the renderHDComposite writes (gfx.cpp)
 
 ```
 1  HD-Hintergrund, Fenster um camX/camY        1650 bis 1689   Stufendump 1_hintergrund
@@ -2018,20 +2018,20 @@ Kamerabreite falsch.
 3  Uebergabe an die Grafik                      3432
 ```
 
-Zwischen Schritt 2 und 2.5 gibt es keinen weiteren Schreiber, und nach 2.5 nur 2.6b als
-Pfad, der 8-Bit-Inhalt malt. Damit kann Wasser aus Schritt 2 keine Objekte ueberdecken,
-sondern nur den Hintergrund. Ein Wasser-punkt, der nach dem Objektschritt ins Bild kommt,
-kann ausschliesslich aus 2.6b stammen.
+Between step 2 and 2.5 gives it no further writer, and after 2.5 only 2.6b as
+Path, the 8-bit-content paints. So that can water from step 2 no objects cover,
+But only the background. A water-point, the after the object step into the image comes,
+Can exclusively from 2.6b come from.
 
-Nachtrag 25.10.2026: Schritt 2.6 schneidet seit `t_90713baf` je Bildpunkt an der Maskenebene
-des Akteurs ab (dieselbe Maske, die `bompApplyMask` im 8-Bit-Zeichner prueft). Die
-Zeilennummern oben sind dadurch verschoben, 2.6 beginnt jetzt bei `gfx.cpp:2755`. Siehe
-"Tiefenreihenfolge: HD-Kostuem schneidet an der Maskenebene des Akteurs ab" am Ende dieser
-Datei.
+Addendum 25.10.2026: Step 2.6 cuts since `t_90713baf` per pixel on the mask layer
+The actor's from (the same mask, the `bompApplyMask` in the 8-bit-renderer checks). The
+Zeilennummern above are thereby shifted, 2.6 begins now at `gfx.cpp:2755`. See
+"depth order: HD-costume cuts on the mask layer the actor's from" on the end this
+File.
 
-### Gemessen: kein Wasser nach dem Objektschritt
+### Measured: No water after the object step
 
-Drei Laeufe, je ein Bild, Stufendumps (`HD_DUMP_STEPS=1`), Vergleich der Stufen:
+Three runs, per a image, stage dumps (`HD_DUMP_STEPS=1`), comparison the stages:
 
 ```
 Raum 41 shipcom2  xstart 0    Schritt 1->2 48.008 Punkte (3,91 %), davon wasserfarben 35.936
@@ -2048,28 +2048,28 @@ Raum 44 armsdlr   xstart 46   Schritt 1->2 134.404 Punkte (10,94 %)
                               Schritt 2.6b      19.346 Punkte je Bild
 ```
 
-2.6b schreibt in den Schiffskarten also 13.519 beziehungsweise 15.206 Punkte je Bild und
-aendert gegenueber Stufe 3 nichts: dieselben Punkte, dieselben Farben wie in Schritt 2. Die
-8-Bit-Ebene kommt dort vollstaendig aus Schritt 2, also von VOR den Objekten. Eine
-Wassertextur ueber einem Objekt kann in diesen Raeumen nicht entstehen.
+2.6b writes in the ship maps so 13.519 respectively 15.206 points per image and
+Changes opposite stage 3 nothing: The same points, the same colors how in step 2. The
+8-Bit-layer comes there complete from step 2, so from before the objects. A
+Water texture over one object can in this rooms not arise.
 
-Zwei Unterschiede zwischen Schritt 2 und 2.6b bleiben im Code offen, beide ohne Messbeleg fuer
-eine sichtbare Wirkung:
+Two differences between step 2 and 2.6b remain in the Code open, both without measurement evidence for
+A visible effect:
 
-1. Schritt 2 ueberspringt Palettenindex 255 (`gfx.cpp:1859`), 2.6b hat diese Ausnahme nicht
-   (`gfx.cpp:3200 bis 3250`). Ein Punkt mit Index 255, der sich von der Vorlage
-   unterscheidet, wird also erst nach den Objekten gemalt. Raeume 41 und 43 zeigen dafuer
-   null Punkte, Raum 42 hat 3.679 Punkte Unterschied zwischen Stufe 3 und Stufe 4; ob sie
-   aus dieser Ausnahme oder aus den Kostuemen stammen, ist nicht getrennt gemessen.
-2. 2.6b ueberspringt den Kasten gezeichneter Figuren, 2.6 nicht.
+1. Step 2 skips palette index 255 (`gfx.cpp:1859`), 2.6b has this exception not
+   (`gfx.cpp:3200 bis 3250`). A point with index 255, the itself from the reference
+   Distinguishes, is so first after the objects painted. Rooms 41 and 43 show for it
+   null points, room 42 has 3.679 points difference between stage 3 and stage 4; whether they
+   From this exception or from the costumes come from, is not getrennt measured.
+2. 2.6b skips the box drawn figures, 2.6 not.
 
-### Der belegte Fall: die 8-Bit-Ebene deckt den HD-Hintergrund zu
+### The proven Fall: The 8-bit-layer covers the hd-background to
 
-`hdRefreshCleanBackground` (gfx.cpp:1399 bis 1415) erneuert die Vergleichsvorlage nur ueber
-`MIN(visW, vs->w - vs->xstart)` Spalten (`gfx.cpp:1406`). Rechts davon steht alte Vorlage,
-`_hdCleanValid` meldet trotzdem 1 (das `memset` in `gfx.cpp:1413` setzt `visW*visH` Bytes
-zusammenhaengend, nicht je Zeile). Schritt 2 erklaert diese Spalten damit zu Vordergrund und
-legt die 8-Bit-Ebene, Wasser eingeschlossen, ueber den HD-Hintergrund.
+`hdRefreshCleanBackground` (gfx.cpp:1399 until 1415) renewed the comparison reference only over
+`MIN(visW, vs->w - vs->xstart)` Columns (`gfx.cpp:1406`). Right of it stands old reference,
+`_hdCleanValid` Reports nevertheless 1 (the `memset` in `gfx.cpp:1413` sets `visW*visH` Bytes
+Contiguous, not per line). Step 2 explains this columns so that to foreground and
+Places the 8-bit-layer, water included, over the hd-background.
 
 ```
 Raum 42 shipcom3, xstart 332, Fenster deckt 308 von 640 Spalten
@@ -2081,37 +2081,37 @@ Raum 44 armsdlr, xstart 46
   Streifen (Vorlage alt)       88.320 Punkte, uebermalt 97,9 % (86.452), wasserfarben 0
 ```
 
-Raum 42 ist die Seeschlacht: 435.488 Punkte blockiges 8-Bit-Wasser ueber dem HD-Bild, und die
-Kante zwischen frischer und alter Vorlage ist im Bild als senkrechter Streifen zu sehen. Raum
-44 zeigt dieselbe Bauart bei kleinerem Versatz, dort liegt im Streifen Stein und Holz, kein
-Wasser.
+Room 42 is the sea battle: 435.488 points blocky 8-bit-water over the hd-image, and the
+Edge between fresh and alter reference is in the image as vertical strip to see. Room
+44 shows the same type at smaller offset, there lies in the strip stone and wood, no
+Water.
 
-### Was die Zahlen nicht zeigen
+### What the numbers not show
 
-1. Die Wasserfarbe wird ueber den Farbton erkannt (Blau deutlich ueber Rot). Das faengt auch
-   blaue Kleidung: die groesste zusammenhaengende Fundstelle in Raum 67 liegt auf Guybrushs
-   Hemd, nicht auf Wasser (Sichtpruefung des markierten Ausschnitts). Die Wasserzahlen sind
-   deshalb eine Obergrenze, und ein einzelner Fundpunkt beweist nichts; belastbar ist erst die
-   Zuordnung zu einem Zeichenschritt, und die kommt aus den Stufendumps, nicht aus der Farbe.
-2. Die Stufendumps sind 2x2 gemittelt (1280x960 aus 2560x1920). Feine 8-Bit-Anteile werden
-   dadurch kleiner gemessen als sie sind.
-3. Welche Szene der Nutzer genau gesehen hat, steht nicht in der Aufgabe. Gemessen sind Raum
-   42, 41, 43, 44 im Detail und 20 Wasserraeume im Ueberblick (Reihe in
-   `work/zorder/reihe.csv`, je ein Bild). In keiner dieser Reihen schrieb ein Schritt nach den
-   Objekten nennenswert Wasser auf ein Objekt (hoechster Wert 3.185 Punkte, Raum 78, dort
-   zeichnet eine Objekttextur in Bildschirmgroesse).
+1. The water color is over the color tone recognized (blue clearly over red). The catches also
+   Blue clothing: The largest contiguous location in room 67 lies on Guybrushs
+   Shirt, not on water (visual check the marked crop). The water numbers are
+   Therefore a upper limit, and a individual find point proves nothing; reliable is first the
+   Assignment to one drawing step, and the comes from the stage dumps, not from the color.
+2. The stage dumps are 2x2 averaged (1280x960 from 2560x1920). Fine 8-bit-shares are
+   Thereby smaller measured as they are.
+3. Which scene the user exactly seen has, stands not in the task. Measured are room
+   42, 41, 43, 44 in the Detail and 20 water rooms in the overview (series in
+   `work/zorder/reihe.csv`, Per a image). In no this rows wrote a step after the
+   Objects notable water on a object (highest value 3.185 points, room 78, there
+   Draws a object texture in screen size).
 
-### Was ein Fix messen muesste
+### What a Fix measure would have to
 
-Richtung: die Vorlage in `hdRefreshCleanBackground` ueber alle 640 Spalten fuellen (der
-8-Bit-Inhalt ist dort nachweislich richtig) oder die Spalten rechts von
-`vs->w - vs->xstart` als ungueltig markieren, damit Schritt 2 dort nichts uebermalt. Dazu das
-`memset` der Gueltigkeitsmaske je Zeile setzen. Messlatte: Streifenanteil in Raum 42 von 69,9
-auf unter 5 Prozent und in Raum 44 von 97,9 auf unter 5 Prozent, Magenta-Anteil Raum 44
-(jetzt 0,95 Prozent) unveraendert, und die vorher sauberen Raeume 41 und 43 erneut messen. Der
-erste Teil ist als Aufgabe t_f072e2ac bereits offen.
+Direction: The reference in `hdRefreshCleanBackground` over all 640 columns fill (the
+8-Bit-content is there demonstrably correct) or the columns right from
+`vs->w - vs->xstart` As invalid mark, so that step 2 there nothing painted over. In addition the
+`memset` The validity mask per line set. Benchmark: Strip share in room 42 from 69,9
+On under 5 percent and in room 44 from 97,9 on under 5 percent, magenta-share room 44
+(Now 0,95 percent) unchanged, and the earlier clean rooms 41 and 43 again measure. The
+First part is as task t_f072e2ac already open.
 
-### Dateien
+### Files
 
 ```
 Vorher/Nachher Raum 42 (Streifen)   projects/comi-hd/reports/vergleich/raum42_schiff_hd.png
@@ -2130,26 +2130,26 @@ Werkzeuge                           projects/comi-hd/harness/zorder_lauf.py     
                                     projects/comi-hd/harness/zorder_reihe.py     (Reihenmessung)
 ```
 
-Die Engine ist unveraendert; `git status` in den Quellen zeigt nur die Aenderungen der anderen
-Aufgaben. Die Aufnahmen laufen ueber `hd_dump_umleiten.so`, weil die Engine ihre Dumps fest
-nach `work/dumps/` schreibt und parallele Laeufe sich sonst dieselbe
-`hd_step_2_vordergrund.ppm` ueberschreiben (gemessen: zwei Laeufe, dieselbe Datei).
+The Engine is unchanged; `git status` in the sources shows only the changes the other
+Tasks. The captures run over `hd_dump_umleiten.so`, because the Engine its Dumps fixed
+After `work/dumps/` writes and parallel runs itself otherwise the same
+`hd_step_2_vordergrund.ppm` Overwrite (measured: Two runs, the same file).
 
-## Baseline der HD-Positionierung: fuenf Raeume vor der Aenderung
+## Baseline the hd-positioning: Five rooms before the change
 
-Stand 25.10.2026. Vermessen wurde der Versatz zwischen 8-Bit-Silhouette und HD-Kostuemflaeche
-in den Raeumen 3, 9, 15, 44 und 86, je Akteur, mit beiden Zeichenwegen, mit und ohne
-Skalierung, in gescrolltem und ungescrolltem Zustand. Dazu der magenta_check dieser Raeume.
-Es wurde kein Code geaendert; alle Zahlen gelten fuer die Release-Binary vom 25.10. 13:20
-(md5 33ad6cdd568f652ea5da6dec3b3a8803). Spaetere Commits stecken nicht darin, weder 627a8d62
-(13:47) noch 12f1a869 (15:25, "Read the 8-bit layer from the camera column in step 2").
-Die Baseline liegt damit vor genau der Aenderung, um die es geht.
+Status 25.10.2026. Measured was the offset between 8-Bit-Silhouette and hd-costume surface
+In the rooms 3, 9, 15, 44 and 86, per actor, with both drawing paths, with and without
+Scaling, in scrolled and unscrolled state. In addition the magenta_check this rooms.
+It was no Code changed; all numbers apply for the Release-Binary from the 25.10. 13:20
+(md5 33ad6cdd568f652ea5there6dec3b3a8803). Later Commits lie not in it, neither 627a8d62
+(13:47) still 12f1a869 (15:25, "Read the 8-bit layer from the camera column in step 2").
+The Baseline lies so that before exactly the change, around the it goes.
 
-### Messplatz
+### Measurement setup
 
-Ein Lauf je Raum mit einer Privatkopie der Release-Binary, deren Aufnahmepfade auf das Praefix
-`bl` umgeschrieben sind (`harness/baseline_binary.py`, gleiche Laenge der Pfade wegen
-Stringtisch). Damit schreiben parallele Messungen anderer Aufgaben nicht in dieselben Dateien.
+A run per room with one private copy the Release-Binary, whose capture paths on the prefix
+`bl` Rewritten are (`harness/baseline_binary.py`, same length the paths because of
+String table). So that write parallel measurements other tasks not in the same files.
 
 ```
 HD_JUMP_ROOM=<raum> HD_FIXED_DELTA=20 HD_EXIT_AFTER=120 HD_DUMP_STEPS=1
@@ -2157,27 +2157,27 @@ HD_TRACE_DRAW=1 HD_TINT_8BIT=1 HD_SPY=1
 Bild 119 ist der Dump; alle Werte gelten fuer dieses Bild.
 ```
 
-Der feste Zeitschritt macht den Lauf reproduzierbar: die Wiederholung von Raum 44 und Raum 9
-ergibt in allen zehn Eintraegen dieselben Werte bis auf die letzte Stelle
+The fixed time step makes the run reproducible: The repetition from room 44 and room 9
+Yields in all ten entries the same values until on the last spot
 (`harness/baseline_wiederholung_pruefen.py`, `reports/vergleich/baseline/versatz_wiederholung.csv`).
 
-Ausgewertet mit `harness/baseline_auswertung.py`:
+Evaluated with `harness/baseline_auswertung.py`:
 
-- HD-Flaeche = |Stufe 4 minus Stufe 3|, also genau die Pixel, die der Kostuem-Schritt setzt.
-- 8-Bit-Silhouette = Magenta in Stufe 2 (`HD_TINT_8BIT`).
-- Versatz per Kreuzkorrelation im Fenster des Eintrags, Suchradius 12 Spielpixel
-  (6 bei Kleinstfiguren), positiv = die HD-Flaeche muss nach rechts bzw. unten,
-  steht also links bzw. oberhalb der 8-Bit-Silhouette.
-- Belastbar ist ein Eintrag nur, wenn die HD-Flaeche zu mindestens 70 Prozent auf der
-  8-Bit-Silhouette landet und beide Flaechen hoechstens Faktor 4 auseinanderliegen.
-  Die zweite Zahl der Deckungsspalte ist die Gegenrichtung; sie ist bei Figuren mit
-  sehr kleiner HD-Flaeche niedrig, weil das Fenster dann nur wenige 8-Bit-Punkte hat.
+- HD-surface = |stage 4 minus stage 3|, so exactly the pixel, the the costume-step sets.
+- 8-Bit-Silhouette = Magenta in stage 2 (`HD_TINT_8BIT`).
+- Offset per cross-correlation in the window the entry's, search radius 12 game pixels
+  (6 at smallest figures), positive = the hd-surface must after right or. Below,
+  Stands so left or. Above the 8-Bit-Silhouette.
+- Reliable is a entry only, if the hd-surface to at least 70 percent on the
+  8-Bit-Silhouette lands and both surfaces at most factor 4 lie apart.
+  The second number the coverage column is the opposite direction; they is at figures with
+  Very smaller hd-surface low, because the window then only few 8-bit-points has.
 
-### Ergebnis je Raum, Figur und Zeichenweg
+### Result per room, figure and drawing path
 
-Versatz in Spielpixeln. Skalierung ist die Blitbreite gegen die Breite des Kostuem-PNG
-(100 Prozent = unskaliert). Scrollen nennt den Kameraanfang des Puffers (`xstart`) und die
-Raumbreite; `nein (0/640)` heisst also ungescrolltes Bild in einem 640 Punkte breiten Raum.
+Offset in game pixels. Scaling is the blit width against the width the costume-png
+(100 percent = unscaled). Scrollen names the camera start the buffer's (`xstart`) and the
+Room width; `nein (0/640)` means so unscrolled image in one 640 points widths room.
 
 ```
 Raum  Figur              Zeichenweg      Skalierung  Scrollen          dx     dy     Deckung HD/8Bit  belastbar
@@ -2207,50 +2207,50 @@ Raum  Figur              Zeichenweg      Skalierung  Scrollen          dx     dy
 86    ai=20 akos 0438    rueckfall-cel0  100,0 %     nein (0/1376)     +0,0   +0,0   0,90/0,80        ja
 ```
 
-15 von 17 Eintraegen sind belastbar. In x liegt der Versatz zwischen +0,0 und +0,5 Spielpixeln,
-in y zwischen +0,0 und +2,0. Getrennt nach Zeichenweg: gliedmassen 10, komplett 2,
-Rueckfall auf Cel 0 3. Ein Unterschied zwischen den Zeichenwegen ist nicht erkennbar:
-gliedmassen, komplett und der Rueckfall liegen alle im selben Band. Guybrush (akos 0002)
-hat in Raum 9 und Raum 44 denselben Betrag (+0,5/+0,5 und +0,5/+1,0), in Raum 15 als
-stark verkleinerte Figur ebenfalls (+0,5/0).
+15 from 17 entries are reliable. In x lies the offset between +0,0 and +0,5 game pixels,
+In y between +0,0 and +2,0. Getrennt after drawing path: Limbs 10, complete 2,
+Fallback on cel 0 3. A difference between the drawing paths is not recognizable:
+Limbs, complete and the fallback lie all in the same volume. Guybrush (akos 0002)
+Has in room 9 and room 44 the same amount (+0,5/+0,5 and +0,5/+1,0), in room 15 as
+Strong reduced figure also (+0,5/0).
 
-### Skalierung
+### Scaling
 
-Die gemessenen Skalierungen reichen von 3,9 bis 100,0 Prozent. Der kleinste Wert ist Guybrush in
-Raum 15: 13x33 HD-Punkte aus einem 332x856 grossen Kostuem, also 3,9 Prozent, und der Versatz
-bleibt dort bei dx +0,5 und dy 0. Ungeskaliert (100 Prozent) liegen die uebrigen Eintraege
-ebenfalls bei 0 bis +2 Punkten. Ein eigener Skalierungsfehler ist damit in dieser Messung
-nicht sichtbar.
+The measured scalings extend from 3,9 until 100,0 percent. The smallest value is Guybrush in
+Room 15: 13x33 hd-points from one 332x856 large costume, so 3,9 percent, and the offset
+Remains there at dx +0,5 and dy 0. Unscaled (100 percent) lie the remaining entries
+Also at 0 until +2 points. A own scaling error is so that in this measurement
+Not visible.
 
 ### Scrollen
 
-Nur Raum 44 liefert ein gescrolltes Bild: `xstart = 46` bei 952 Punkten Raumbreite. Raum 9 ist
-640 Punkte breit und kann nicht scrollen. Die Raeume 15 (2096) und 86 (1376) sind breit genug,
-aber der Sprung setzt den Ego so, dass das Fenster bei 0 steht; ein gescrolltes Bild dieser
-beiden Raeume ist mit dem Sprung nicht zu erzeugen. Das ist die offene Stelle dieser Baseline,
-nicht ein Messfehler: in Raum 44 aendert der gescrollte Zustand den Versatz nicht
-(dx 0 bis +0,5, wie in den ungescrollten Raeumen), der Kameraterm wirkt dort also heute nicht
-auf den Kostuemweg.
+Only room 44 delivers a scrolled image: `xstart = 46` At 952 points room width. Room 9 is
+640 points wide and can not scrollen. The rooms 15 (2096) and 86 (1376) are wide enough,
+But the jump sets the Ego so, that the window at 0 stands; a scrolled image this
+Both rooms is with the jump not to create. The is the open spot this Baseline,
+Not a measurement error: In room 44 changes the scrolled state the offset not
+(dx 0 until +0,5, how in the unscrolled rooms), the camera term acts there so today not
+On the costume path.
 
-### Sonderfaelle, die keine Position sind
+### Special cases, the no position are
 
-- **Raum 3 ist nicht messbar.** Es gibt keinen HD-Hintergrund (`hd/backgrounds` fuehrt
-  0001_logo, 0002_thx, 0004_chapter1, aber keine 0003); der Lauf meldet `HD: no bg for room 3!`,
-  die Raumgroesse steht als `0x480`, `xstart` als 65276, und der Ego steht mit y = -792
-  ausserhalb des Bildes. 8-Bit-Vordergrund 0,00 Prozent, HD-Flaeche 0,45 Prozent, kein
-  Eintrag mit beiden Flaechen.
-- **Durchsichtige Ueberlagerungskostueme** (`akos 0083` in Raum 15, `akos 0253` in Raum 44)
-  sind 896x1388 HD-Punkte gross und decken fast nichts. Das Verhaeltnis 8-Bit-Flaeche zu
-  HD-Flaeche ist dort 0,39 und 0,18; solche Eintraege werden nicht als Versatz gewertet.
-- **Der Rueckfall auf Cel 0** in Raum 86 (`ai=19`, `akos 0437`) zeichnet 72x60 HD-Punkte ohne
-  Gegenstueck im 8-Bit-Bild; die 8-Bit-Flaeche ist dort null.
-- **Gespiegelte Figuren** kommen in diesen fuenf Aufnahmen nicht vor; alle Eintraege liegen
-  auf dem Anker fuer ungespiegelt.
+- **Room 3 is not measurable.** it gives no hd-background (`hd/backgrounds` leads
+  0001_Logo, 0002_thx, 0004_chapter1, but no 0003); the run reports `HD: no bg for room 3!`,
+  The room size stands as `0x480`, `xstart` as 65276, and the Ego stands with y = -792
+  Outside the image's. 8-bit-foreground 0,00 percent, hd-surface 0,45 percent, no
+  Entry with both surfaces.
+- **Transparent overlay costumes** (`akos 0083` in room 15, `akos 0253` in room 44)
+  Are 896x1388 hd-points large and cover almost nothing. The ratio 8-bit-surface to
+  HD-surface is there 0,39 and 0,18; such entries are not as offset evaluated.
+- **The fallback on cel 0** in room 86 (`ai=19`, `akos 0437`) draws 72x60 hd-points without
+  Counterpart in the 8-bit-image; the 8-bit-surface is there null.
+- **Mirrored figures** come in this five captures not before; all entries lie
+  On the anchor for unmirrored.
 
-### magenta_check vor der Aenderung
+### magenta_check before the change
 
-`harness/baseline_magenta.py`, gleiche Binary-Kopie, eigener Aufnahmeordner, 240 Bilder je
-Raum, Mitte der Bilderfolge:
+`harness/baseline_magenta.py`, Same binary-copy, own capture folder, 240 images per
+Room, center the image sequence:
 
 ```
 Raum  jetzt      Referenz (Build 10:07)  Unterschied
@@ -2262,13 +2262,13 @@ Raum  jetzt      Referenz (Build 10:07)  Unterschied
 86    0,03 %    8,02 %                  -7,99 Punkte
 ```
 
-Raum 86 ist der groesste Sprung. Er kommt nicht aus dieser Messung, sondern aus der
-Release-Binary selbst: die Referenzwerte stammen vom Build 10:07 (HEAD ca595c97), die hier
-gemessene Binary ist vom 13:20 und enthaelt unter anderem 133450b2 (Kostueme in
-Pufferkoordinaten). Fuer Raum 3 sagt die Null nichts aus, weil dort nichts gezeichnet wird
-(siehe oben).
+Room 86 is the largest jump. He comes not from this measurement, but from the
+Release-Binary itself: The reference values come from from the Build 10:07 (HEAD approx595c97), the here
+Measured Binary is from the 13:20 and contains under other 133450b2 (costumes in
+Buffer coordinates). For room 3 says the Null nothing from, because there nothing drawn is
+(See above).
 
-### Dateien
+### Files
 
 ```
 Messlaeufe     projects/comi-hd/work/baseline/runs/raum{3,9,15,44,86}/
@@ -2289,19 +2289,19 @@ Bilder         projects/comi-hd/reports/vergleich/baseline/raum{3,9,15,44,86}_si
                projects/comi-hd/reports/vergleich/baseline/raum{3,9,15,44,86}_komposit.png
 ```
 
-## Nachmessung Schritt 2: 0 Punkte gegen den Hintergrund, 46 Punkte auf dem Kostuemweg (comi-pruef, 25.10.)
+## Re-measurement step 2: 0 points against the background, 46 points on the costume path (comi-check, 25.10.)
 
-Auftrag war, nach dem Umbau aus `t_f072e2ac` denselben Messlauf zu wiederholen: sitzt die
-8-Bit-Ebene jetzt auf dem HD-Hintergrund, auf beiden Achsen, und ist keine neue Dopplung
-entstanden. Ergebnis vorweg: der Versatz gegen den HD-Hintergrund ist weg (98,9 Prozent der
-eingeklebten Punkte lesen die Pufferspalte 46 statt 0), und der HD-Kostuemweg ist jetzt die
-Stelle, die 46 Punkte daneben liegt. Dazu kommt ein 8-Bit-Objekt am rechten Rand (Person,
-Objekt 849), das gar nicht mehr eingeklebt wird.
+Task was, after the rebuild from `t_f072e2ac` the same measurement run to repeat: Sits the
+8-Bit-layer now on the hd-background, on both axes, and is no new duplicate
+Emerged. Result in advance: The offset against the hd-background is way (98,9 percent the
+Pasted-in points read the buffer column 46 instead of 0), and the hd-costume path is now the
+Spot, the 46 points next to it lies. In addition comes a 8-bit-object on the right edge (person,
+Object 849), the at all not more pasted in is.
 
-### Messaufbau
+### Measurement setup
 
-Zwei Laeufe, je ein Bildstand, ohne `HD_TINT_8BIT` (die Einfaerbung macht jeden exakten
-Farbvergleich unbrauchbar):
+Two runs, per a image state, without `HD_TINT_8BIT` (the tinting makes each exact
+Color comparison unusable):
 
 ```
 Binary nachher  scummvm/fork/scummvm, 25.10. 15:25, sha256 769b848c... (Commit 12f1a869)
@@ -2314,19 +2314,19 @@ Aufnahme         work/nachmesse_schritt2/nachher_raum44, .../vorher_raum44
 Raum 44          hdgeom: scale=4 camX=184 camY=0 room=952x480 comp=2560x1920 xstart=46
 ```
 
-Beide Laeufe benutzen eine Kopie der Binary mit eigenen Aufnahmepfaden
-(`harness/objektpfad/na_nachmesse_binary.py`, Praefixe `k44` und `k4a`), weil die Pfade im
-Binary fest verdrahtet sind und im selben Verzeichnis parallel laufende Aufgaben sich sonst
-die Bilder loeschen. Zwei Fallen dabei: die Engine legt das seq-Verzeichnis nicht an und
-schreibt ohne es stillschweigend nichts, und die Stufendateien heissen nach dem Patchen
-`<praefix>stufe1_hintergrund.ppm` (der Unterstrich von `hd_step_` faellt weg).
+Both runs use a copy the Binary with own capture paths
+(`harness/objektpfad/na_nachmesse_binary.py`, Prefixes `k44` and `k4a`), because the paths in the
+Binary fixed wired are and in the same directory parallel running tasks itself otherwise
+The images delete. Two fall in the process: The Engine places the seq-directory not on and
+Writes without it silently nothing, and the stage files are called after the patching
+`<praefix>stufe1_hintergrund.ppm` (The underscored from `hd_step_` falls way).
 
-### Spaltenherkunft: 46, nicht 0
+### Column origin: 46, not 0
 
-`paste_herkunft.py` sucht s in 0..80 und vergleicht `s2[y,x]` mit `r[y,x-s]`. Nach dem Umbau
-liegt die Quelle rechts der Kompositspalte, das waere s = -46 und damit ausserhalb des
-Bereichs. Deshalb `harness/objektpfad/na_herkunft_bereich.py`, das direkt d sucht mit
-`s2[y,x] == r[y,x+d]` (d = Quellspalte minus Kompositspalte) und beide Achsen prueft:
+`paste_herkunft.py` Searches s in 0..80 and compares `s2[y,x]` with `r[y,x-s]`. After the rebuild
+Lies the source right the composite column, the would be s = -46 and so that outside the
+Range. Therefore `harness/objektpfad/na_herkunft_bereich.py`, the directly d searches with
+`s2[y,x] == r[y,x+d]` (d = source column minus composite column) and both axes checks:
 
 ```
                                    nachher                vorher
@@ -2338,16 +2338,16 @@ d = -46                           0,1 %                   3,4 %
 senkrecht bestes dy              0 (98,9 %)               0 (98,7 %)
 ```
 
-Drei Pufferbilder je Lauf (`r00039`, `r00038`, `r00036`); die Restluemmel unter 100 Prozent
-kommen daher, dass die Bildfolge jede dritte Komposition schreibt, die Stufen aber jedes
-Bild, die beiden Bilder also zwei Kompositionen auseinanderliegen. Exakt ohne diesen Abstand:
-Stufe 2 gegen `hd_ref` desselben Bildes 100,0 Prozent bei d = 0, und `hd_ref` gegen
-`r00039` 99,8 Prozent bei 46 Spalten Versatz. Die Kette ist damit geschlossen: der Komposit
-liest die Pufferspalte, die 46 Spalten rechts von seiner eigenen Spalte liegt.
+Three buffer images per run (`r00039`, `r00038`, `r00036`); the leftover junk under 100 percent
+Come therefore, that the image sequence each third composition writes, the stages but each
+Image, the both images so two compositions lie apart. Exact without this distance:
+Stage 2 against `hd_ref` the same image's 100,0 percent at d = 0, and `hd_ref` against
+`r00039` 99,8 percent at 46 columns offset. The chain is so that closed: The composite
+Reads the buffer column, the 46 columns right from its own column lies.
 
-### Ueberklebt je Kasten (gegenprobe44.py)
+### Pasted over per box (cross-check44.py)
 
-`harness/objektpfad/na_gegenprobe.py` mit denselben Kaesten und Kamera 46:
+`harness/objektpfad/na_gegenprobe.py` With the same boxes and camera 46:
 
 ```
                                      richtig        eine Kamerabreite rechts
@@ -2360,11 +2360,11 @@ Objektschritt (Stufe 2 gegen 3)          0 / 0 Punkte
 Kostuemschritt (Stufe 3 gegen 4)    25.184 / 18.439 Punkte
 ```
 
-Kanone und Figur sind die zwei Kaesten, die die Abnahme verlangt: richtig deutlich ueber dem
-Vorherwert, eine Kamerabreite rechts deutlich darunter. Der Kasten "Person rechts" erfuellt
-die Abnahme nicht, und zwar nicht wegen eines Versatzes: dort wird ueberhaupt nichts mehr
-eingeklebt (0,00 Prozent in beiden Lagen). Die Spaltenverteilung zeigt, dass der rechte Rand
-komplett leer ausgeht:
+Cannon and figure are the two boxes, the the acceptance requires: Correct clearly over the
+Previous value, a camera width right clearly below. The box "person right" fulfilled
+The acceptance not, and admittedly not because of one offset's: There is at all nothing more
+Pasted in (0,00 percent in both lay). The column distribution shows, that the right edge
+Complete empty goes out:
 
 ```
 Band                       nachher      vorher
@@ -2375,20 +2375,20 @@ Band                       nachher      vorher
 600..640 (Person +46)        0,00 %     93,18 %
 ```
 
-Die Person ist eine 8-Bit-Objektdarstellung ohne HD-Textur (Objekt 848/849/850 haben laut
-`t_cf9ce439` keine). Sie liegt in der Vergleichsvorlage, weil die Vorlage nach dem Zeichnen
-der Raumobjekte aufgenommen wird; mit nun ausgerichteter Vorlage gilt sie als Hintergrund und
-wird nicht mehr eingeklebt, und die Fehlt-Maske greift nicht, weil ihre Sichtbarkeitspruefung
-gegen dieselbe Vorlage laeuft (null Unterschied, also "nicht sichtbar"). Vorher wurde sie
-eingeklebt, weil die versetzte Vorlage fast das ganze Bild als Vordergrund auswies
-(8-Bit-Anteil 10,48 statt 3,71 Prozent).
-Im Sichtbild heisst das: vorher steht die Person da (46 Punkte zu weit rechts), nachher fehlt
-sie. Das ist keine Dopplung, aber eine Luecke an derselben Stelle.
+The person is a 8-bit-object rendering without hd-texture (object 848/849/850 have according to
+`t_cf9ce439` No). They lies in the comparison reference, because the reference after the draw
+The room objects recorded is; with now aligned reference applies they as background and
+Is not more pasted in, and the missing-mask takes effect not, because its visibility check
+Against the same reference runs (null difference, so "not visible"). Earlier was they
+Pasted in, because the offset reference almost the whole image as foreground showed
+(8-Bit-share 10,48 instead of 3,71 percent).
+In the visual image means the: Earlier stands the person there (46 points to far right), afterwards is missing
+They. The is no duplicate, but a gap on the same spot.
 
-### Kostuemweg: jetzt 46 Punkte daneben
+### Costume path: Now 46 points next to it
 
-`na_gegenprobe.py` vergleicht in der Region Spalten 250..470, Zeilen 150..400 die Spalten von
-8-Bit-Ebene (Stufe 2 gegen 1) und Kostuemschritt (Stufe 4 gegen 3):
+`na_gegenprobe.py` Compares in the region columns 250..470, lines 150..400 the columns from
+8-Bit-layer (stage 2 against 1) and costume step (stage 4 against 3):
 
 ```
                               nachher                     vorher
@@ -2399,19 +2399,19 @@ Ueberlappung bei dx=0            386 Punkte               1.696 Punkte (bester W
 Ueberlappung bester Versatz    5.145 bei dx=-46           -
 ```
 
-Die 8-Bit-Figur ist mit dem Umbau 46 Punkte nach links gewandert (Median 367 auf 321), der
-HD-Kostuemschritt bleibt an seiner Stelle (Median 387 auf 376, also 11 Punkte durch die andere
-Animationsphase, waehrend die 8-Bit-Figur 46 wandert). Beide Flaechen deckten sich vorher
-(Ueberlappung 1.696 Punkte bei dx=0, das war der beste Wert), jetzt decken sie sich erst bei
-46 Punkten Versatz (5.145 Punkte, bei dx=0 nur 386). Damit steht die im Auftrag genannte
-Gegenrichtung: der Kostuemweg
-muss den Kameraversatz wieder abziehen, sonst liegt das HD-Kostuem eine Kamerabreite neben
-der 8-Bit-Figur. Im Sichtbild `reports/vergleich/raum44_nachmesse_schritt2_figur.png` stehen
-zwei Guybrush nebeneinander, im Vorherbild einer.
+The 8-bit-figure is with the rebuild 46 points after left moved (median 367 on 321), the
+HD-costume step remains on its spot (median 387 on 376, so 11 points through the other
+Animation phase, while the 8-bit-figure 46 moves). Both surfaces covered itself earlier
+(Overlap 1.696 points at dx=0, the was the best value), now cover they itself first at
+46 points offset (5.145 points, at dx=0 only 386). So that stands the in the task named
+Opposite direction: The costume path
+Must the camera offset again subtract, otherwise lies the hd-costume a camera width next to
+The 8-bit-figure. In the visual image `reports/vergleich/raum44_nachmesse_schritt2_figur.png` stand
+Two Guybrush side by side, in the previous image one.
 
-### Raeume ohne Kameraversatz
+### Rooms without camera offset
 
-`na_herkunft_bereich.py`, neues Binary, dieselben Schalter:
+`na_herkunft_bereich.py`, new Binary, the same switch:
 
 ```
 Raum 13   eingeklebt  4.131 = 1,34 %   d=0: 86,2 %   d=+46: 0,7 %
@@ -2419,29 +2419,29 @@ Raum 30   eingeklebt  1.820 = 0,59 %   d=0: 97,7 %   d=+46: 0,0 %
 Raum 47   eingeklebt  2.870 = 0,93 %   d=0: 100,0 %  d=+46: 0,3 %
 ```
 
-Alle drei Raeume haben `xstart=0` und `camX=0` (`hdgeom`), lesen also ab Spalte 0 wie vorher.
-Raum 13 liegt mit 86,2 Prozent unter 100, weil die Bildfolge dort zwei Kompositionen hinter
-dem Stufenbild liegt (Animationsphase), nicht wegen eines Versatzes.
+All three rooms have `xstart=0` and `camX=0` (`hdgeom`), read so from column 0 how earlier.
+Room 13 lies with 86,2 percent under 100, because the image sequence there two compositions behind
+The stage image lies (animation phase), not because of one offset's.
 
-### Nebenbefund: der Komposit zeigt ein anderes Fenster als die 8-Bit-Ebene
+### Side finding: The composite shows a other window as the 8-bit-layer
 
-Beim Pruefen, welche Raumspalte in Pufferspalte 0 steht, kam heraus, dass der Komposit
-insgesamt 46 Spalten weiter rechts steht als der 8-Bit-Bildschirm:
+At the check, which room column in buffer column 0 stands, came out, that the composite
+Total 46 columns further right stands as the 8-bit-screen:
 
 ```
 Puffer (r00039) gegen HD-Raumbild 0044   Gipfel dx=0,   NCC 0,6076   (dx=46: 0,1732)
 Puffer gegen Kompositstufe 1             Gipfel dx=46,  NCC 0,8412   (dx=0:  0,2114)
 ```
 
-Pufferspalte 0 ist also Raumspalte 0, Kompositspalte 0 ist Raumspalte 46
-(`srcBgX = camX = 184` bei Faktor 4). Der Umbau hat die 8-Bit-Ebene an den HD-Hintergrund
-herangezogen, nicht den HD-Hintergrund an die 8-Bit-Ebene; im Spiel zeigt der HD-Modus damit
-ein um eine Kamerabreite anderes Fenster als der 8-Bit-Modus. Ob `hdWindowLeft` in diesem
-Zustand (Raumsprung per `HD_JUMP_ROOM`, `xstart` 46, `camX` 184) den richtigen Wert liefert,
-ist mit diesem Lauf nicht entschieden; die Pufferspalte 0 ist jedenfalls Raumspalte 0, gemessen
-an drei unabhaengigen Treffern (NCC 0,61 gegen 0,17).
+Buffer column 0 is so room column 0, composite column 0 is room column 46
+(`srcBgX = camX = 184` At factor 4). The rebuild has the 8-bit-layer on the hd-background
+Consulted, not the hd-background on the 8-bit-layer; in the game shows the HD-Modus so that
+A around a camera width other window as the 8-Bit-Modus. Whether `hdWindowLeft` in this
+State (room jump per `HD_JUMP_ROOM`, `xstart` 46, `camX` 184) the correct value delivers,
+Is with this run not decided; the buffer column 0 is anyway room column 0, measured
+On three independent hits (NCC 0,61 against 0,17).
 
-### Dateien
+### Files
 
 ```
 Laeufe          projects/comi-hd/work/nachmesse_schritt2/{nachher,vorher}_raum44,
@@ -2454,21 +2454,21 @@ Werkzeuge       harness/objektpfad/na_nachmesse_binary.py, na_nachmesse_lauf.sh,
                 na_puffer_shift.py, na_rand.py, na_sicht.py
 ```
 
-### Was offen bleibt
+### What open remains
 
-1. Kostuemweg (und damit auch der Objektweg, in Raum 44 nicht messbar weil ohne HD-Textur):
-   muss den Kameraversatz abziehen, sonst 46 Punkte Dopplung in der Gegenrichtung.
-2. Objekte ohne HD-Textur, die in der Vergleichsvorlage liegen (Person rechts, Objekt 849):
-   werden nicht mehr gezeichnet. Entweder HD-Textur oder die Fehlt-Maske muss ihre
-   Sichtbarkeit anders bestimmen als gegen die Vorlage, die sie selbst enthaelt.
-3. Fensterlage: ob der HD-Hintergrund um `camX` versetzt gehoert, ist mit diesem Lauf nicht
-   entschieden (siehe Nebenbefund).
+1. Costume path (and so that also the object path, in room 44 not measurable because without hd-texture):
+   Must the camera offset subtract, otherwise 46 points duplicate in the opposite direction.
+2. Objects without hd-texture, the in the comparison reference lie (person right, object 849):
+   Are not more drawn. Either hd-texture or the missing-mask must its
+   Visibility differently determine as against the reference, the they itself contains.
+3. Window position: Whether the hd-background around `camX` offset belongs, is with this run not
+   Decided (see side finding).
 
-## Universelle Kostuemposition: eine Formel, sdLeft und sdTop (t_29af929e, 25.10.2026)
+## Universal costume position: A formula, sdLeft and sdTop (t_29af929e, 25.10.2026)
 
-Stand: `12f1a869` plus die Aenderung dieser Karte. Der HD-Kostuemanker in Schritt 2.6
-(`gfx.cpp:2915-2976`) rechnet jetzt in Raumkoordinaten, mit demselben Fensteranfang wie
-Hintergrund, Objekte und 8-Bit-Ebene:
+Status: `12f1a869` plus the change this map. The hd-costume anchor in step 2.6
+(`gfx.cpp:2915-2976`) calculates now in room coordinates, with same window start how
+Background, objects and 8-bit-layer:
 
 ```
 vorher   drawY = pos.y - elevation - (_roomHeight > _screenHeight ? camera._cur.y : 0)
@@ -2478,20 +2478,20 @@ nachher  drawX = pos.x - sdLeft
          hdCX  = (drawX + limbDrawX * sclX / 255) * hdW / visW
 ```
 
-`sdLeft`/`sdTop` sind `gfx.cpp:1588` und `1603`, dieselben zwei Werte, aus denen die
-Hintergrundkopie (`1673-1686`, `srcBgX = camX`), die Objekte (`1751-1752`, `2274-2275`) und seit
-`12f1a869` die 8-Bit-Ebene (`1828`) lesen. Es kommt keine neue Groesse dazu; der Sonderfall
-`_roomHeight > _screenHeight` faellt weg, weil `sdTop` in normalen Raeumen 0 ist. Es gibt
-weiterhin genau eine Positionierungsstelle: beide Zeichenwege (complete-character ueber
-`_hdRelX/_hdRelY`, per-limb ueber `_hdLimbDrawX/Y`, dazu der Rueckfall auf Cel 0) fuellen nur
-`drawX/drawY` der Eintraege und laufen danach durch dieselbe Zeile. Keine Raum-, Figuren- oder
-Kostuemnummer steht in der Rechnung.
+`sdLeft`/`sdTop` Are `gfx.cpp:1588` and `1603`, the same two values, from those the
+Background copy (`1673-1686`, `srcBgX = camX`), the objects (`1751-1752`, `2274-2275`) and since
+`12f1a869` The 8-bit-layer (`1828`) read. It comes no new size in addition; the special case
+`_roomHeight > _screenHeight` Falls way, because `sdTop` in normal rooms 0 is. It gives
+Still exactly a positioning point: Both drawing paths (complete-character over
+`_hdRelX/_hdRelY`, per-limb over `_hdLimbDrawX/Y`, in addition the fallback on cel 0) fill only
+`drawX/drawY` The entries and run afterwards through the same line. No room-, figures- or
+Costume number stands in the calculation.
 
-### Messung vorher gegen nachher
+### Measurement earlier against afterwards
 
-Beide Laeufe aus demselben Objektbaum, nur `gfx.cpp` verschieden (`vorher` md5
-b1b2108c3f92344d87d7d6759864b206, `nachher` 8fa4b0d41d9094a283cad90cb58f5258), je Raum ein
-Lauf, Bild 119, Versatz per Kreuzkorrelation (`harness/baseline_auswertung.py`):
+Both runs from same object tree, only `gfx.cpp` different (`vorher` md5
+b1b2108c3f92344d87d7d6759864b206, `nachher` 8fa4b0d41d9094a283cad90cb58f5258), per room a
+Run, image 119, offset per cross-correlation (`harness/baseline_auswertung.py`):
 
 ```
 Raum  Lage                      vorher                                nachher
@@ -2504,7 +2504,7 @@ Raum  Lage                      vorher                                nachher
 40    1200x1200, Kamera laeuft  0 bel.                                1 bel. (nicht verwertbar, s. unten)
 ```
 
-Der Anker selbst im Protokoll des Zeichenschritts:
+The anchor itself in the log the Zeichenschritts:
 
 ```
 Raum 44, actor 1, costume 0002, cel 22:  hd=(1340,576) vorher  ->  hd=(1156,576) nachher
@@ -2514,7 +2514,7 @@ Raum 77, actor 9, costume 0380, cel 3:   hd=(536,4)    vorher  ->  hd=(536,964) 
                                            camera._cur.y war die Fenstermitte, sdTop ist der Anfang)
 ```
 
-Magenta-Anteil (8-Bit-Ebene, die durch die HD-Ebene durchscheint; kleiner ist besser):
+Magenta-share (8-bit-layer, the through the hd-layer shines through; smaller is better):
 
 ```
 Raum  vorher  nachher  Baseline 13:20
@@ -2524,22 +2524,22 @@ Raum  vorher  nachher  Baseline 13:20
 86    0,03    0,03     0,03
 ```
 
-Die 2,09 statt 0,95 in Raum 44 sind der Zustand nach `12f1a869`: solange beide Ebenen gemeinsam
-verschoben waren, verdeckte die Dopplung sich selbst.
+The 2,09 instead of 0,95 in room 44 are the state after `12f1a869`: As long as both layers together
+Shifted were, covered the duplicate itself itself.
 
-### Was diese Messung nicht belegt
+### What this measurement not proven
 
-- Raum 40: die beiden Laeufe landen in verschiedenen Kamerapositionen (`xstart` 0 gegen 241,
-  `camY` 24/92/0), der einzige belastbare Eintrag ist der Rueckfall auf Cel 0 bei einem Akteur
-  oberhalb des Fensters (`hd=(1116,-264)`), sein `dy` 9,0 ist nicht als Rechenfehler lesbar.
-  Fuer die senkrechte Haelfte traegt Raum 77.
-- Raum 3 bleibt nicht messbar (kein HD-Hintergrund, Raum 87 geladen), wie in der Baseline.
-- Gespiegelt und zugleich skaliert ist weiterhin nicht gemessen; die Aenderung beruehrt den
-  Spiegelanker (`2974`) nicht.
-- Je Raum ein Bild. Andere Momente, andere Kamera, Zwischensequenzen sind nicht abgedeckt.
-- Die Pufferkonvention (Pufferspalte = Raumspalte) ist weiter nur aus `12f1a869` belegt.
+- Room 40: The both runs land in different camera positions (`xstart` 0 against 241,
+  `camY` 24/92/0), The single reliable entry is the fallback on cel 0 at one actor
+  Above the window's (`hd=(1116,-264)`), be `dy` 9,0 is not as calculation error readable.
+  For the vertical half carries room 77.
+- Room 3 remains not measurable (no hd-background, room 87 loaded), how in the Baseline.
+- Mirrored and at the same time scaled is still not measured; the change touches the
+  Mirror anchor (`2974`) not.
+- Per room a image. Other moments, other camera, intermediate sequences are not covered.
+- The buffer convention (buffer column = room column) is further only from `12f1a869` proven.
 
-### Dateien
+### Files
 
 ```
 Werkzeuge   harness/positionierung_binary.py, positionierung_lauf.sh,
@@ -2550,30 +2550,30 @@ Bericht     projects/comi-hd/reports/positionierung-fix.md
 ```
 
 
-## Kostuemweg auf der 8-Bit-Figur: Gegenprobe und Referenzfrage (comi-bau, 25.10.)
+## Costume path on the 8-bit-figure: Cross-check and reference question (comi-build, 25.10.)
 
-Auftrag aus `t_e8142b29`: nach dem Umbau aus `12f1a869` lag der HD-Kostuemweg eine
-Kamerabreite neben der 8-Bit-Figur. Die Code-Aenderung ist inzwischen als `82ca6baa`
-committet (Karte `t_29af929e`, Abschnitt darueber); dieser Abschnitt ist die unabhaengige
-Gegenprobe dazu aus der Sicht der beiden sichtbaren Ebenen, plus die Entscheidung der in der
-Karte offenen Frage, welche Ebene die Referenz ist.
+Task from `t_e8142b29`: After the rebuild from `12f1a869` lag the hd-costume path a
+Camera width next to the 8-bit-figure. The code-change is meanwhile as `82ca6baa`
+Committed (map `t_29af929e`, section above it); this section is the independent
+Cross-check in addition from the sight the both visible layers, plus the decision the in the
+Map open question, which layer the reference is.
 
-Ergebnis vorweg: in Raum 44 decken sich 8-Bit-Figur und HD-Kostuem wieder bei dx = 0
-(1.685 Punkte Ueberlappung, im Sichtbild ein Guybrush), die Raeume 13, 30 und 47 bleiben bei
-d = 0, der 8-Bit-Anteil in Raum 44 bleibt bei 11.412 Punkten (3,71 Prozent).
+Result in advance: In room 44 cover itself 8-bit-figure and hd-costume again at dx = 0
+(1.685 points overlap, in the visual image a Guybrush), the rooms 13, 30 and 47 remain at
+d = 0, the 8-bit-share in room 44 remains at 11.412 points (3,71 percent).
 
-### Welche Ebene die Referenz ist
+### Which layer the reference is
 
-HD-Hintergrund und eingeklebte 8-Bit-Ebene zeigen an derselben Kompositspalte denselben
-Rauminhalt. Damit war der Kostuemweg die einzige Ebene mit falschem Ursprung, und der Abzug
-ist die richtige Richtung. Die Alternative aus der Karte (Fensterlage von Hintergrund und
-Schritt 2 korrigieren) ist damit widerlegt.
+HD-background and pasted-in 8-bit-layer show on the same composite column the same
+Room content. So that was the costume path the single layer with wrong origin, and the deduction
+Is the correct direction. The Alternative from the map (window position from background and
+Step 2 correct) is so that refutes.
 
-`harness/objektpfad/paste_auf_hintergrund.py` vergleicht die eingeklebten 8-Bit-Punkte
-(Stufe 2 gegen 1) mit dem HD-Hintergrund an derselben Kompositspalte und sucht den
-Spaltenversatz mit dem kleinsten Median-Farbabstand. Beide Ebenen zeigen dieselbe Szene, nur
-einmal in Palettenfarben; steht die 8-Bit-Ebene auf der falschen Raumstelle, waechst der
-Abstand.
+`harness/objektpfad/paste_auf_hintergrund.py` Compares the pasted-in 8-bit-points
+(Stage 2 against 1) with the hd-background on the same composite column and searches the
+Column offset with the smallest median-color distance. Both layers show the same scene, only
+Once in palette colors; stands the 8-bit-layer on the wrong room spot, grows the
+Distance.
 
 ```
 Raum 44, 11.412 eingeklebte Punkte   Median-Farbabstand (kleiner ist besser)
@@ -2582,25 +2582,25 @@ d = -6    98,0                       d = +50   112,0
 d = +6    95,0                       d = +70   108,0
 ```
 
-Der Umbau aus `12f1a869` ist damit gegen eine unabhaengige Groesse bestaetigt: die 8-Bit-Ebene
-sitzt auf dem Hintergrundinhalt, nicht eine Kamerabreite daneben. Die Pufferspalte traegt in
-diesem Zustand dieselbe Raumspalte wie die Kompositspalte (Pufferspalte 0 = Raumspalte 0,
-gemessen im Abschnitt "Nachmessung Schritt 2"), deshalb liest Schritt 2 ab `sdLeft`, und der
-Kostuemanker muss denselben Wert abziehen. Der 8-Bit-Zeichner rechnet genauso
-(`_actorX = _pos.x - xstart`, `actor.cpp:2572`); in Raum 44 steht `xstart` = `sdLeft` = 46
+The rebuild from `12f1a869` is so that against a independent size confirms: The 8-bit-layer
+Sits on the background content, not a camera width next to it. The buffer column carries in
+This state the same room column how the composite column (buffer column 0 = room column 0,
+Measured in the section "re-measurement step 2"), therefore reads step 2 from `sdLeft`, and the
+Costume anchor must the same value subtract. The 8-bit-renderer calculates just as
+(`_actorX = _pos.x - xstart`, `actor.cpp:2572`); In room 44 stands `xstart` = `sdLeft` = 46
 (`hdgeom`).
 
-Was die Messung nicht entscheidet: ob die Fensterlage in einem echten Spielverlauf mit
-laufender Kamera genauso aussieht. Der Sprunglauf hat einen Puffer, der 1:1 zum Raum steht,
-waehrend Objekt- und Figurenzeichnung `xstart` abziehen; dieser Zustand ist kuenstlich. Ein
-echter Spielverlauf mit scrollender Kamera fehlt weiterhin.
+What the measurement not decides: Whether the window position in one real game progress with
+Running camera just as looks. The jump run has one buffer, the 1:1 to the room stands,
+While object- and figure drawing `xstart` subtract; this state is artificial. A
+Real game progress with scrolling camera is missing still.
 
-### Raum 44, Kamera 46, beide Ebenen gegeneinander
+### Room 44, camera 46, both layers against each other
 
-`harness/objektpfad/na_gegenprobe.py` mit Kamera 46, Region Spalten 250 bis 470, Zeilen 150
-bis 400, dieselben Schalter wie in der Nachmessung. Der Vergleich ist ein anderer als der in
-`t_29af929e`: dort Kostuem gegen 8-Bit-Silhouette pixelweise je Figur, hier die beiden
-Differenzmasken (Stufe 2 gegen 1 und Stufe 4 gegen 3) gegeneinander.
+`harness/objektpfad/na_gegenprobe.py` With camera 46, region columns 250 until 470, lines 150
+Until 400, the same switch how in the re-measurement. The comparison is a other as the in
+`t_29af929e`: There costume against 8-Bit-Silhouette pixel-wise per figure, here the both
+Difference masks (stage 2 against 1 and stage 4 against 3) against each other.
 
 ```
                                    mit Fix        ohne Fix (nachher)
@@ -2614,32 +2614,32 @@ Kostuem mit 8-Bit darunter (5x5)   62,3 %         11,3 %
 8-Bit unter Kostuem                28,4 %          6,5 %
 ```
 
-Der Vorher-Stand (Lauf vor `12f1a869`) hatte 1.696 Punkte bei dx = 0. Die 11 Punkte Differenz
-sind die Animationsphase, die schon in der Nachmessung im Kostuemschritt stand (Spaltenmedian
-387 im Vorherlauf gegen 376 im Nachherlauf); die 8-Bit-Spalten sind in allen drei Laeufen
-dieselben. Ueber das ganze Bild statt nur der Figurenregion liegt der beste Versatz bei
-dx = +1 (3.948 gegen 3.832 Punkte bei dx = 0), also im Rahmen des einen Spielpixels, das die
-frueheren Messungen schon als Rest hatten.
+The earlier-stand (run before `12f1a869`) had 1.696 points at dx = 0. The 11 points difference
+Are the animation phase, the already in the re-measurement in the costume step stand (column median
+387 in the previous run against 376 in the subsequent run); the 8-bit-columns are in all three runs
+The same. Over the whole image instead of only the figure region lies the best offset at
+dx = +1 (3.948 against 3.832 points at dx = 0), so in the frame the one game pixels, the the
+Earlier measurements already as remainder had.
 
-Beleg, dass das Kostuem ueber der 8-Bit-Silhouette liegt und nicht darunter: in den Spalten
-280 bis 360 aendert der Kostuemschritt 2.859 der 6.741 8-Bit-Punkte (42 Prozent). Waere die
-Reihenfolge umgekehrt, waere dort 0.
+Evidence, that the costume over the 8-Bit-Silhouette lies and not below: In the columns
+280 until 360 changes the costume step 2.859 the 6.741 8-bit-points (42 percent). Would be the
+Order reverse, would be there 0.
 
-Die Punktzahl des Kostuemschritts (Stufe 4 gegen 3) faellt in Raum 44 von 25.184 auf 9.730.
-Das ist ein Artefakt der Maske, kein Verlust an Flaeche: gezaehlt wird nur, was sich aendert,
-und wo das Kostuem jetzt auf der 8-Bit-Silhouette liegt (Kostuem mit 8-Bit darunter 11,3 auf
-62,3 Prozent), ist der Farbunterschied klein. Die Lage beschreibt die Ueberlappung, und die
-ist bei dx = 0 am groessten.
+The score the costume step (stage 4 against 3) falls in room 44 from 25.184 on 9.730.
+The is a artifact the mask, no loss on surface: Counted is only, what itself changes,
+And where the costume now on the 8-Bit-Silhouette lies (costume with 8-Bit below 11,3 on
+62,3 percent), is the color difference small. The position describes the overlap, and the
+Is at dx = 0 on the largest.
 
-Sichtbild `reports/vergleich/raum44_kostfix_figur.png` (Komposit mit Fix, nur 8-Bit-Ebene,
-Komposit ohne Fix, HD-Hintergrund): ein Guybrush im Feld mit Fix, zwei im Feld ohne Fix.
-`reports/vergleich/raum44_kostfix_kanone_rand.png` zeigt denselben Kanonenkasten wie in der
-Nachmessung (28,5 Prozent richtig, 14,9 eine Kamerabreite rechts), also keine neue Baustelle
-am Rand.
+Visual image `reports/vergleich/raum44_kostfix_figur.png` (composite with Fix, only 8-bit-layer,
+Composite without Fix, hd-background): A Guybrush in the field with Fix, two in the field without Fix.
+`reports/vergleich/raum44_kostfix_kanone_rand.png` Shows the same cannon box how in the
+Re-measurement (28,5 percent correct, 14,9 a camera width right), so no new construction site
+On the edge.
 
-### Raeume ohne Kameraversatz
+### Rooms without camera offset
 
-`na_herkunft_bereich.py`, Binary mit eigener Kopie der Aenderung, dieselben Schalter:
+`na_herkunft_bereich.py`, Binary with own copy the change, the same switch:
 
 ```
 Raum 13   eingeklebt 4.131 = 1,34 %   d=0: 86,2 / 77,3 / 48,9 %   d=+46: 0,7 %
@@ -2647,28 +2647,28 @@ Raum 30   eingeklebt 1.840 = 0,60 %   d=0: 98,3 %                 d=+46: 0,0 %
 Raum 47   eingeklebt 2.870 = 0,93 %   d=0: 100,0 %                d=+46: 0,3 %
 ```
 
-Alle drei Raeume haben `camX = 0` und `xstart = 0`, die Aenderung ist dort wirkungslos. Die
-drei Zahlen fuer Raum 13 sind die drei ausgewerteten Pufferbilder; das erste ist mit 86,2
-Prozent genau der Wert aus der Nachmessung, die beiden anderen liegen zwei beziehungsweise
-drei Kompositionen daneben (Animationsphase).
+All three rooms have `camX = 0` and `xstart = 0`, the change is there ineffective. The
+Three numbers for room 13 are the three evaluated buffer images; the first is with 86,2
+Percent exactly the value from the re-measurement, the both other lie two respectively
+Three compositions next to it (animation phase).
 
-### Kontrolllauf mit der Binary aus dem Commit
+### Control run with the Binary from the Commit
 
-Die Zahlen oben stammen aus einer Binary mit eigener Kopie der Aenderung
-(`scummvm-k46`, Arbeitsbaum 15:58). Zur Kontrolle danach der Baum auf `82ca6baa`, neu
-gebaut (`scummvm/fork/scummvm`, 16:22, sha256 `b6ad6b62...`) und Raum 44 mit eigener
-Messbinary wiederholt (`kost_raum44_commit`): 8-Bit 5.926 Punkte, Kostuem 3.667 Punkte,
-Ueberlappung bei dx=0 1.685, bester 2D-Versatz dx=0 dy=0, Kostuem mit 8-Bit darunter 62,3
-Prozent, Kanonenkasten 28,5/14,9, Figur 42,2/5,0. Punktgleich mit dem Lauf aus der eigenen
-Kopie, die Aenderung im Commit ist also dieselbe Rechnung.
+The numbers above come from from one Binary with own copy the change
+(`scummvm-k46`, Work tree 15:58). To the check afterwards the tree on `82ca6baa`, new
+Built (`scummvm/fork/scummvm`, 16:22, sha256 `b6ad6b62...`) and room 44 with own
+Measurement binary repeated (`kost_raum44_commit`): 8-Bit 5.926 points, costume 3.667 points,
+Overlap at dx=0 1.685, best 2d-offset dx=0 dy=0, costume with 8-Bit below 62,3
+Percent, cannon box 28,5/14,9, figure 42,2/5,0. Point-identical with the run from the own
+Copy, the change in the Commit is so the same calculation.
 
-### Objektweg (Schritt 2.5)
+### Object path (step 2.5)
 
-Der Objektweg zeichnet mit `xPos = od.x_pos - sdLeft` (unveraendert seit `t_24d94474`); der
-Umbau aus `12f1a869` hat in diesem Pfad nur die 8-Bit-Lesestellen der beiden
-Sichtbarkeitspruefungen umgestellt. In Raum 61 mit `HD_SCROLL_TEST` und Kamera 56
-(`sdLeft` = 56, `xstart` = 56) zeichnet der Objektschritt trotzdem 0 Punkte, gemessen ueber
-die Stufe 3 gegen 2:
+The object path draws with `xPos = od.x_pos - sdLeft` (unchanged since `t_24d94474`); the
+Rebuild from `12f1a869` has in this path only the 8-bit-reading points the both
+Visibility checks converted. In room 61 with `HD_SCROLL_TEST` and camera 56
+(`sdLeft` = 56, `xstart` = 56) draws the object step nevertheless 0 points, measured over
+The stage 3 against 2:
 
 ```
 8-Bit-Ebene       17 Punkte, Quelle d=+56 (64,7 Prozent), d=0 0,0 Prozent
@@ -2676,24 +2676,24 @@ Objektschritt      0 Punkte
 Zeichenprotokoll   0 "DRAW objekt", 108 "SKIP obj=188/189 verdeckt"
 ```
 
-Damit ist der Objektweg in diesem Zustand nicht messbar, weder als Deckungs- noch als
-Versatzprobe. Dazu passt, dass beide Sichtbarkeitspruefungen heute dieselbe Pufferspalte
-lesen, eine Kamerabreite neben dem Objekt: Zeile 2440 rechnet `sx = od.x_pos - sdLeft + xx`
-und liest bei `getBasePtr(sdX + sx, ...)`, also Pufferspalte `sdX + od.x_pos - sdLeft + xx`,
-und im Sprunglauf ist `sdX == sdLeft`, damit bleibt `od.x_pos + xx`; Zeile 2469 rechnet
-`sx8 = od.x_pos + xx` und liest bei `getBasePtr(0, ...)`, also dieselbe Spalte. `t_24d94474`
-hat in Raum 61 bei Kamera 56 gemessen, dass mit `od.x_pos + xx` kein Objekt laedt und mit
-`od.x_pos - sdLeft + xx` zwei, und beide liegen dann pixelgenau im Hintergrund (0 veraenderte
-Punkte). Diese zwei Zeilen sind nicht committet; der Widerspruch zu meiner Hintergrundprobe
-(Pufferspalte = Raumspalte in Raum 44) ist erst mit der Strip-Ablage zu loesen (xstart gegen
-`xstart & ~7`), siehe Folgekarte zu diesem Befund.
+So that is the object path in this state not measurable, neither as Deckungs- still as
+Offset test. In addition fits, that both visibility checks today the same buffer column
+Read, a camera width next to the object: Line 2440 calculates `sx = od.x_pos - sdLeft + xx`
+And reads at `getBasePtr(sdX + sx, ...)`, so buffer column `sdX + od.x_pos - sdLeft + xx`,
+And in the jump run is `sdX == sdLeft`, so that remains `od.x_pos + xx`; line 2469 calculates
+`sx8 = od.x_pos + xx` And reads at `getBasePtr(0, ...)`, so the same column. `t_24d94474`
+Has in room 61 at camera 56 measured, that with `od.x_pos + xx` no object loads and with
+`od.x_pos - sdLeft + xx` Two, and both lie then pixel-exact in the background (0 changed
+Points). This two lines are not committed; the contradiction to my background sample
+(Buffer column = room column in room 44) is first with the strip-storage to solve (xstart against
+`xstart & ~7`), See follow-up map to this finding.
 
-### Senkrechte Achse
+### Vertical axis
 
-In den hohen Raeumen, die ich dafuer aufgenommen habe, gab es kein Bild mit HD-Kostuem und
-8-Bit-Figur zugleich, deshalb traegt hier die Messung aus `t_29af929e` (Raum 77, `sdTop` 507:
-Anker `hd=(536,4)` vorher, `hd=(536,964)` nachher, also 240 Spielpixel nach unten, Deckung
-0,89/0,94). Meine Laeufe, damit die Zahlen nicht als Luecke gelesen werden:
+In the high rooms, the i for it recorded have, gave it no image with hd-costume and
+8-Bit-figure at the same time, therefore carries here the measurement from `t_29af929e` (room 77, `sdTop` 507:
+Anchor `hd=(536,4)` earlier, `hd=(536,964)` afterwards, so 240 game pixels after below, coverage
+0,89/0,94). My runs, so that the numbers not as gap read are:
 
 ```
 Raum 79   Raum 640x2044, camY 832 (sdTop 208)   8-Bit 0 Punkte, Kostuem 0 Punkte
@@ -2701,10 +2701,10 @@ Raum 77   Raum 640x987,  camY 896 (sdTop 224)   8-Bit 10 Punkte, Kostuem 44 Punk
 Raum 82   Raum 640x997,  camY 864 (sdTop 216)   8-Bit 11.831 Punkte, Kostuem 0 Punkte
 ```
 
-In Raum 77 liegen die 9 gemeinsamen Punkte bei dx=0 dy=0; bei dieser Punktzahl ist das keine
-Messung, sondern nur kein Widerspruch.
+In room 77 lie the 9 common points at dx=0 dy=0; at this score is the no
+Measurement, but only no contradiction.
 
-### Messaufbau
+### Measurement setup
 
 ```
 Binary           scummvm/fork/scummvm, 25.10. 15:58, sha256 63502a42... (Arbeitsbaum auf
@@ -2719,13 +2719,13 @@ Raum 44          hdgeom: scale=4 camX=184 camY=0 room=952x480 comp=2560x1920 xst
 Raum 61          hdgeom: scale=4 camX=224 camY=0 room=1024x480 comp=2560x1920 xstart=56
 ```
 
-Die Laeufe sind mit einem Warteschritt gestartet, der auf fremde `scummvm`-Prozesse wartet
-(Projektregel: ein Prozess); waehrend der Messreihe lief zeitweise trotzdem ein zweiter
-Prozess einer anderen Aufgabe. Die Zahlen sind deshalb gegen die Nachmessung gestellt und
-stimmen dort ueberein, wo sie muessen (Raum 13 86,2 Prozent, Raum 47 100,0 Prozent,
-8-Bit-Anteil Raum 44 11.412 Punkte, Kanonenkasten 28,5/14,9).
+The runs are with one waiting step started, the on foreign `scummvm`-processes waits
+(Project rule: A process); while the measurement series ran zeitweise nevertheless a second
+Process one other task. The numbers are therefore against the re-measurement placed and
+Match there match, where they must (room 13 86,2 percent, room 47 100,0 percent,
+8-Bit-share room 44 11.412 points, cannon box 28,5/14,9).
 
-### Dateien
+### Files
 
 ```
 Laeufe          projects/comi-hd/work/nachmesse_schritt2/kost_raum44, kost_raum44_commit,
@@ -2740,26 +2740,26 @@ Werkzeuge       harness/objektpfad/{na_gegenprobe,na_herkunft_bereich,na_sicht,
                 kost_querschnitt}.py, na_nachmesse_binary.py, na_nachmesse_lauf.sh
 ```
 
-### Was offen bleibt
+### What open remains
 
-1. Objektweg: in Raum 61 wird bei Kamera 56 kein HD-Objekt gezeichnet, weil beide
-   Sichtbarkeitspruefungen noch in der alten Spalte lesen (`od.x_pos + xx`). Mit
-   `od.x_pos - sdLeft + xx` zeichnen zwei Objekte und liegen pixelgenau. Zwei Zeilen, eigener
-   Beleg noetig (Raum 61, Kamera 0 gegen Kamera 56).
-2. Fensterlage in einem echten Spielverlauf mit laufender Kamera: offen. Der Sprunglauf hat
-   einen Puffer, der 1:1 zum Raum steht, und `xstart` = `sdLeft`; ob das beim Scrollen im
-   Spiel auch gilt, entscheidet erst eine Aufnahme mit laufendem Ego.
+1. Object path: In room 61 is at camera 56 no hd-object drawn, because both
+   Visibility checks still in the old column read (`od.x_pos + xx`). With
+   `od.x_pos - sdLeft + xx` Draw two objects and lie pixel-exact. Two lines, own
+   Evidence necessary (room 61, camera 0 against camera 56).
+2. Window position in one real game progress with running camera: Open. The jump run has
+   One buffer, the 1:1 to the room stands, and `xstart` = `sdLeft`; whether the at the Scrollen in the
+   Game also applies, decides first a capture with running Ego.
 
-## Objektweg Raum 61: die Spalten sind richtig, der CULL verwirft das Objekt (t_8040c289)
+## Object path room 61: The columns are correct, the CULL discards the object (t_8040c289)
 
-Die Folgekarte zu Punkt 1 oben hat die fehlende Messung nachgeholt. Ergebnis: die beiden
-Sichtbarkeitspruefungen lesen die richtige Pufferspalte, die zwei Zeilen aus t_24d94474
-duerfen nicht angewendet werden. Der Ausfall in Raum 61 hat eine andere Ursache.
+The follow-up map to point 1 above has the missing measurement caught up. Result: The both
+Visibility checks read the correct buffer column, the two lines from t_24d94474
+May not applied are. The failure in room 61 has a other cause.
 
-### Pufferspalte ist Raumspalte, auch bei laufender Kamera
+### Buffer column is room column, also at running camera
 
-Rohpuffer (`r*.ppm`, Pufferspalte 0 = Bildspalte 0) gegen `0061_hotelbar.png` (auf 1x
-verkleinert), Graustufen-NCC, Kamera 56, zwei Laeufe (16:14 ohne Sonde, 16:47 mit Sonde):
+Raw buffer (`r*.ppm`, buffer column 0 = image column 0) against `0061_hotelbar.png` (on 1x
+Reduces), grayscale-ncc, camera 56, two runs (16:14 without probe, 16:47 with probe):
 
 ```
 Pufferspalte 120..280 -> Raumspalte 120  Versatz +0  NCC 0,989  (Nachbar -1/+1: 0,881/0,871)
@@ -2767,38 +2767,38 @@ Pufferspalte 300..460 -> Raumspalte 300  Versatz +0  NCC 0,775
 Pufferspalte 440..580 -> Raumspalte 440  Versatz +0  NCC 0,741
 ```
 
-Die HD-Objektdatei `0061_hotelbar-hand_0000.png` im Rohpuffer gesucht, ganzes Bild:
+The hd-object file `0061_hotelbar-hand_0000.png` in the raw buffer searched, whole image:
 
 ```
 bester Treffer  Pufferspalte 424  Zeile 240  NCC 0,915   (= od.x_pos, od.y_pos)
 Kontrolle       Pufferspalte 368  Zeile 240  NCC 0,191   (= od.x_pos - sdLeft, Spalte der Karte)
 ```
 
-Das 8-Bit-Objekt steht also auf Pufferspalte 424, seiner Raumspalte. `sx = od.x_pos - sdLeft
-+ xx` bei `getBasePtr(sdX + sx)` und `sx8 = od.x_pos + xx` bei `getBasePtr(0) + sx8` landen
-beide auf `od.x_pos + xx`, weil `sdX == sdLeft`; das ist die gemessene richtige Spalte.
+The 8-bit-object stands so on buffer column 424, its room column. `sx = od.x_pos - sdLeft
++ xx` bei `getBasePtr(sdX + sx)` und `sx8 = od.x_pos + xx` bei `getBasePtr(0) + sx8` land
+Both on `od.x_pos + xx`, because `sdX == sdLeft`; the is the measured correct column.
 
-### In-engine nachgemessen (Sonde HD_OBJCHK, wieder entfernt)
+### In-engine re-measured (probe HD_OBJCHK, again removes)
 
-Lauf 16:47, eigenes Binary aus `82ca6baa`, `HD_JUMP_ROOM=61 HD_SCROLL_TEST=1
-HD_FIXED_DELTA=20 HD_EXIT_AFTER=140`, Kamera 0 ab Bild 44, Kamera 56 ab Bild 90. Je Bild und
-Objekt die Zahlen der drei Instanzen, dazu die Spalte der Karte als Gegenprobe:
+Run 16:47, own Binary from `82ca6baa`, `HD_JUMP_ROOM=61 HD_SCROLL_TEST=1
+HD_FIXED_DELTA=20 HD_EXIT_AFTER=140`, camera 0 from image 44, camera 56 from image 90. Per image and
+Object the numbers the three instances, in addition the column the map as cross-check:
 
 ```
 Kamera 0   Objekt 1005 pos (424,240)  cull vis=336 thr=2  kasten diff=21/80  textur 93 %
 Kamera 56  dasselbe Objekt            cull vis=336 thr=2  kasten diff=21/80  textur 93 %  karte 55 %
 ```
 
-Kastenabgleich und Texturabgleich sind kamerafest (identische Zahlen bei sd=0 und sd=56). Die
-Spalte der Karte senkt den Texturabgleich im selben Bild von 93 auf 55 Prozent: sie liest
-nachweislich den falschen Bildinhalt. Dass sie in t_24d94474 "loaded=2" ergab, liegt allein
-daran, dass 55 Prozent ueber der Schwelle von 35 liegen.
+Box comparison and texture comparison are fixed camera (identical numbers at sd=0 and sd=56). The
+Column the map lowers the texture comparison in the same image from 93 on 55 percent: They reads
+Demonstrably the wrong image content. That they in t_24d94474 "loaded=2" yielded, lies alone
+On it, that 55 percent over the threshold from 35 lie.
 
-### Der Ausfall kommt aus dem CULL-Schritt
+### The failure comes from the cull-step
 
-Der CULL (gfx.cpp:2287) zaehlt im Objektkasten die Pufferpixel, die sich von
-`_hdCleanBackground` unterscheiden, und verwirft unter 2 Pixeln. Je Kameraposition, 140
-Bilder, Objekt 1005:
+The CULL (gfx.cpp:2287) counts in the object box the buffer pixel, the itself from
+`_hdCleanBackground` Distinguish, and discards under 2 pixels. Per camera position, 140
+Images, object 1005:
 
 ```
 sd=0     13 Bilder   0 culled  13 gezeichnet
@@ -2807,25 +2807,25 @@ sd=10..52 12 Bilder 10 culled   2 gezeichnet
 sd=56    68 Bilder  54 culled  14 gezeichnet
 ```
 
-Auf den verworfenen Bildern ist `sampled=80` (alle Stichproben hatten eine gueltige Vorlage)
-und `vis=0`: Puffer und Vorlage stimmen im ganzen Kasten ueberein, die Vorlage enthaelt das
-Objekt also selbst. Sie entsteht in `redrawBGAreas` nach `drawRoomObjects` ueber
-`hdRefreshCleanBackground()` und soll laut Kommentar dort den Hintergrund samt den
-Raumobjekten enthalten. Fuer ein Raumobjekt, dessen HD-Textur aus dem Hintergrund geschnitten
-ist, ist "kein Unterschied zur Vorlage" der Normalfall und kein Beweis fuer Unsichtbarkeit.
-Gezeichnet wird nur das Bild, in dem die Vorlage aus anderem Grund nicht mehr passt (1 von 5).
-Bei stillstehender Kamera laeuft `redrawBGAreas` nicht, die Vorlage bleibt die vom
-Raumbetreten, deshalb dort 0 culled.
+On the discarded images is `sampled=80` (all samples had a valid reference)
+And `vis=0`: Buffer and reference match in the whole box match, the reference contains the
+Object so itself. They arises in `redrawBGAreas` after `drawRoomObjects` over
+`hdRefreshCleanBackground()` And should according to comment there the background along with the
+Room objects contained. For a room object, whose hd-texture from the background cut
+Is, is "no difference to the reference" the normal case and no proof for invisibility.
+Drawn is only the image, in the the reference from other reason not more fits (1 from 5).
+At stationary camera runs `redrawBGAreas` not, the reference remains the from the
+Room entries, therefore there 0 culled.
 
-### Warum die Abnahme der Karte so nicht messbar ist
+### Why the acceptance the map so not measurable is
 
-Stufe 3 gegen Stufe 2 im letzten Bild: 0 von 1.228.800 Punkten verschieden. Die Texturen sind
-aus dem Hintergrund geschnitten, gezeichnet und nicht gezeichnet sehen im Komposit gleich aus.
-"0 veraenderte Punkte" belegt daher nichts. Und "0 DRAW objekt" ist die falsche Protokollzeile:
-`DRAW objekt` (gfx.cpp:2636) schreibt nur der Inventarpfad 2.5b, Raumobjekte schreiben `VERIFY`
-und zaehlen in `step2.5 objects: loaded=`.
+Stage 3 against stage 2 in the last image: 0 from 1.228.800 points different. The textures are
+From the background cut, drawn and not drawn see in the composite same from.
+"0 changed points" proven therefore nothing. And "0 DRAW object" is the wrong log line:
+`DRAW objekt` (gfx.cpp:2636) writes only the inventory path 2.5b, room objects write `VERIFY`
+And count in `step2.5 objects: loaded=`.
 
-### Dateien
+### Files
 
 ```
 Messskript offline  projects/comi-hd/harness/objektpfad/objekt_pufferspalte_raum61.py
@@ -2835,44 +2835,44 @@ Laufdaten           projects/comi-hd/work/nachmesse_objpfad_t8040/trace_k50
 Vergleichslauf      projects/comi-hd/work/nachmesse_schritt2/kost_raum61_trace
 ```
 
-Offen und als eigene Aufgabe gefuehrt: der CULL darf fuer Raumobjekte nicht aus "Puffer
-gleich Vorlage" auf Unsichtbarkeit schliessen. Kein Pixelunterschied, weil die Texturen aus
-dem Hintergrund kommen; sichtbar wird es erst bei Objekten mit eigener HD-Zeichnung.
+Open and as own task led: The CULL may for room objects not from "buffer
+Same reference" on invisibility close. No pixel difference, because the textures from
+The background come; visible is it first at objects with own hd-drawing.
 
-Nachtrag 25.10.2026: erledigt in `t_e6e97530`, siehe "Objekt-CULL greift nur noch bei FLOBJs"
-am Ende dieser Datei. Der letzte Satz oben ist dabei widerlegt: die Texturen dieser Objekte
-sind keine Ausschnitte des Hintergrunds (NCC 0,14 Kissen und 0,22 Hand gegen den Hintergrund),
-ihr Fehlen im HD-Bild war also nicht unsichtbar.
+Addendum 25.10.2026: Done in `t_e6e97530`, see "object-cull takes effect only still at FLOBJs"
+On the end this file. The last sentence above is in the process refutes: The textures this objects
+Are no crops the background's (NCC 0,14 cushion and 0,22 Hand against the background),
+Its are missing in the hd-image was so not invisible.
 
-## Unabhaengige Verifikation des Kostuemankers ueber fuenf Raeume (comi-pruef, 25.10.2026)
+## Independent verification the costume anchor over five rooms (comi-check, 25.10.2026)
 
-Karte `t_0eaca6e2`. Auftrag: den Fix aus `82ca6baa` unabhaengig pruefen, Raeume 3, 9, 15, 44
-und 86, beide Zeichenwege, scrollende und stehende Raeume, mit und ohne Skalierung, Zielwert
-0 bis 1 Spielpixel je Akteur, dazu `magenta_check` vorher und nachher.
+Map `t_0eaca6e2`. Task: The Fix from `82ca6baa` independent check, rooms 3, 9, 15, 44
+And 86, both drawing paths, scrolling and standing rooms, with and without scaling, target value
+0 until 1 game pixels per actor, in addition `magenta_check` earlier and afterwards.
 
-### Aufbau
+### Setup
 
-Nicht die Binaries der Umsetzung uebernommen, sondern selbst gebaut, in einem eigenen
-Arbeitsbaum `/opt/data/local/comi-hd-verify` (`git worktree add --detach ... 82ca6baa`), mit
-dem Objektbaum aus dem Bau der Umsetzung als Startpunkt:
+Not the Binaries the implementation taken over, but itself built, in one own
+Work tree `/opt/data/local/comi-hd-verify` (`git worktree add --detach ... 82ca6baa`), with
+The object tree from the build the implementation as starting point:
 
 ```
 nachher   Quellstand 82ca6baa (Fix in gfx.cpp:2918-2925)     md5 9ebd7e8a74b56cdf381b274234d8a5cd
 vorher    derselbe Baum, gfx.cpp aus 12f1a869 (ohne Fix)      md5 424a741de31348840e5ae7d666be501b
 ```
 
-Beide Binaries unterscheiden sich nur in `gfx.cpp`; jede bekam per
-`harness/positionierung_binary.py` ein eigenes Aufnahmepraefix (`vn`, `vv`, fuer die
-Magenta-Laeufe `mn`, `mv`), damit sich parallele Laeufe nicht in dieselben Dateien schreiben.
+Both Binaries distinguish itself only in `gfx.cpp`; each got per
+`harness/positionierung_binary.py` A own capture prefix (`vn`, `vv`, for the
+Magenta-runs `mn`, `mv`), so that itself parallel runs not in the same files write.
 
-Messung wie in der Umsetzung: ein Lauf je Raum (`HD_JUMP_ROOM`, `HD_FIXED_DELTA=20`,
-`HD_DUMP_STEPS=1`, `HD_TINT_8BIT=1`), Auswertung `harness/baseline_auswertung.py`
-(Kreuzkorrelation HD-Kostuemflaeche gegen 8-Bit-Silhouette). Alle Zahlen gelten fuer Bild 119.
-`dx`/`dy` in Spielpixeln, positiv heisst: die HD-Flaeche steht rechts beziehungsweise unterhalb
-der 8-Bit-Silhouette. "Deckung" ist der Anteil der HD-Flaeche, der nach dem Versatz auf der
-Silhouette liegt; belastbar ab 0,70.
+Measurement how in the implementation: A run per room (`HD_JUMP_ROOM`, `HD_FIXED_DELTA=20`,
+`HD_DUMP_STEPS=1`, `HD_TINT_8BIT=1`), Evaluation `harness/baseline_auswertung.py`
+(Cross-correlation hd-costume surface against 8-Bit-Silhouette). All numbers apply for image 119.
+`dx`/`dy` In game pixels, positive means: The hd-surface stands right respectively below
+The 8-Bit-Silhouette. "coverage" is the share the hd-surface, the after the offset on the
+Silhouette lies; reliable from 0,70.
 
-### Messtabelle nachher (Bild 119)
+### Measurement table afterwards (image 119)
 
 ```
 Raum  Fenster          ai  akos  cel  Zeichenweg        Blit       Skal%   dx   dy   Deckung
@@ -2897,13 +2897,13 @@ Raum  Fenster          ai  akos  cel  Zeichenweg        Blit       Skal%   dx   
 86    1376x480, x 0     1  0399   31  gliedmassen       259x402     67,4   0,5  0,0  0,98
 ```
 
-Alle 15 belastbaren Eintraege liegen zwischen 0,0 und 2,0 Spielpixeln, keiner darueber.
-Dreizehn davon liegen bei 0 bis 1 Pixel; zwei liegen darueber, und zwar in `dy`: Raum 44,
-ai 4, cel 8 mit 2,0 und Raum 15, ai 4, cel 68 mit 1,5. Beide sind der bekannte Rest der
-Rasterung: 2 Spielpixel sind 8 HD-Punkte, und die Kreuzkorrelation laeuft auf dem 2-fach
-gezoomten Komposit.
+All 15 reliable entries lie between 0,0 and 2,0 game pixels, no above it.
+Thirteen of it lie at 0 until 1 pixel; two lie above it, and admittedly in `dy`: Room 44,
+ai 4, cel 8 with 2,0 and room 15, ai 4, cel 68 with 1,5. Both are the known remainder the
+Rasterization: 2 game pixels are 8 hd-points, and the cross-correlation runs on the 2-compartment
+Zoomed composite.
 
-Abdeckung der geforderten Faelle:
+Coverage the required cases:
 
 ```
 beide Zeichenwege   komplett: 15 (ai 17), 86 (ai 5, ai 3); gliedmassen: 9, 15, 44, 86 (ai 1)
@@ -2913,11 +2913,11 @@ ohne Skalierung     9 (ai 12, ai 2), 15 (ai 4, ai 17), 44 (ai 4), 86 (ai 20, ai 
 Figuren             Guybrush (ai 1), ai 2, 3, 4, 5, 12, 17, 20
 ```
 
-Der einzige `komplett`-Fall im gescrollten Raum 44 (ai 17, akos 0253) ist nicht belastbar: die
-HD-Flaeche ist mit 712x1388 mehr als dreimal so gross wie die 8-Bit-Silhouette (Verhaeltnis
-0,28). Er steht in der Tabelle, traegt aber keine Aussage.
+The single `komplett`-Fall in the scrolled room 44 (ai 17, akos 0253) is not reliable: The
+HD-surface is with 712x1388 more as three times so large how the 8-Bit-Silhouette (ratio
+0,28). He stands in the table, carries but no statement.
 
-### Vorher gegen nachher
+### Earlier against afterwards
 
 ```
 Raum 44, Fenster 46 (gescrollt)      vorher                        nachher
@@ -2925,20 +2925,20 @@ ai 4, akos 0251, cel 8               dx 0,0  dy 12,0  Deck 0,12   dx 0,0  dy 2,0
 ai 1, akos 0002, cel 22              dx 0,0  dy  3,0  Deck 0,10   dx 0,5  dy 0,0  Deck 0,92
 ```
 
-Im Vorher-Lauf sind nur zwei Eintraege messbar, beide mit Deckung 0,10 bis 0,12: Kostuem und
-Silhouette liegen eine Fensterbreite auseinander, die Kreuzkorrelation findet keine gemeinsame
-Flaeche. Im Nachher-Lauf sind es drei belastbare Eintraege mit 0,92 bis 0,98. Das ist derselbe
-Befund wie in der Umsetzung, mit eigenem Lauf und eigener Binary.
+In the earlier-run are only two entries measurable, both with coverage 0,10 until 0,12: Costume and
+Silhouette lie a window width apart, the cross-correlation finds no common
+Surface. In the afterwards-run are it three reliable entries with 0,92 until 0,98. The is the same
+Finding how in the implementation, with own run and own Binary.
 
-Die Raeume 9, 15 und 86 stehen bei `xstart` 0. Dort ist der Fix rechnerisch wirkungslos
-(`sdLeft` = `sdTop` = 0), und beide Laeufe liefern dieselben Zahlen bis auf die letzte Stelle;
-das ist die Gegenprobe, dass die Aenderung nichts anderes verschiebt.
+The rooms 9, 15 and 86 stand at `xstart` 0. There is the Fix computationally ineffective
+(`sdLeft` = `sdTop` = 0), And both runs deliver the same numbers until on the last spot;
+The is the cross-check, that the change nothing other shifts.
 
-### Scrollende Raeume: was messbar ist und was nicht
+### Scrolling rooms: What measurable is and what not
 
-Der Fensteranfang ist in diesen Laeufen nur in Raum 44 von null verschieden (`xstart` 46). Um
-einen groesseren Versatz zu bekommen, zwei weitere Wege probiert, beide ohne verwertbares
-Ergebnis:
+The window start is in this runs only in room 44 from null different (`xstart` 46). Around
+One larger offset to get, two further ways tries, both without usable
+Result:
 
 ```
 Lauf                                   xstart  Ergebnis
@@ -2948,17 +2948,17 @@ Raum 15, HD_SCROLL_TEST, 260 Bilder       248  8-Bit 0,06 Prozent, keine Silhoue
 Raum 44, HD_SCROLL_TEST                   0    3 Eintraege 0..2 px, aber ohne Fensterversatz
 ```
 
-Sobald das Fenster weit verschoben ist, pastet der Komposit fast keine 8-Bit-Ebene mehr
-(0,06 bis 0,61 statt 1,92 bis 3,84 Prozent), die Magenta-Methode hat dann keine Silhouette
-mehr, gegen die sie korrelieren koennte. Das ist eine Grenze des Messaufbaus, kein Befund
-ueber den Fix: die 8-Bit-Ebene ist dort vollstaendig von HD bedeckt. Der gescrollte Fall
-stuetzt sich deshalb auf Raum 44 bei `xstart` 46, den einzigen in diesen fuenf Raeumen
-natuerlich verschobenen Fensteranfang.
+As soon as the window far shifted is, pastes the composite almost no 8-bit-layer more
+(0,06 until 0,61 instead of 1,92 until 3,84 percent), the magenta-method has then no Silhouette
+More, against the they correlate could. The is a limit the measurement setup, no finding
+Over the Fix: The 8-bit-layer is there complete from HD covers. The scrolled Fall
+Supports itself therefore on room 44 at `xstart` 46, the single in this five rooms
+Naturally shifted window start.
 
-### magenta_check vorher und nachher
+### magenta_check earlier and afterwards
 
-`harness/positionierung_magenta.py` (derselbe Ablauf wie `harness/magenta_check.py`, nur mit
-Binary und Aufnahmeordner als Parameter), 80 Bilder je Raum, Wert aus der Bildmitte:
+`harness/positionierung_magenta.py` (The same sequence how `harness/magenta_check.py`, only with
+Binary and capture folder as Parameter), 80 images per room, value from the image center:
 
 ```
 Raum  vorher  nachher
@@ -2969,23 +2969,23 @@ Raum  vorher  nachher
 86    0,03    0,03
 ```
 
-Raum 44 faellt von 2,09 auf 0,12 Prozent, die vier anderen Raeume stehen still. Im ersten
-Nachher-Lauf von Raum 9 stand als Maximum der drei Stichproben 3,91 Prozent; der
-Wiederholungslauf ueber alle 80 Bilder ergab Median, Mittel und Maximum 0,02 Prozent. Der
-Ausreisser ist damit einmalig und nicht reproduzierbar, und Raum 9 hat keinen
-Fensterversatz, aus dem er kommen koennte.
+Room 44 falls from 2,09 on 0,12 percent, the four other rooms stand still. In the first
+Afterwards-run from room 9 stand as maximum the three samples 3,91 percent; the
+Repeat run over all 80 images yielded median, medium and maximum 0,02 percent. The
+Outlier is so that one-time and not reproducible, and room 9 has no
+Window offset, from the he come could.
 
-### Raum 3
+### Room 3
 
-Raum 3 ist kein Raum mit HD-Material: `hd/backgrounds` hat `0001_logo`, `0002_thx`,
-`0004_chapter1`, aber kein `0003`, und `hd/costumes` enthaelt keinen Satz `LFLF_0003`. Der
-Sprung landet folgerichtig nicht in Raum 3, sondern im Startraum 87 (Protokoll:
-`geladener Raum 87`, `Roomgroesse 0x480`), es gibt dort keine HD-Flaeche und damit keinen
-Versatz zu messen. Zur Kontrolle dieselbe Binary mit den Nachbarraeumen: Raum 2 und Raum 4
-laden normal (je 152 Zeichenzeilen, vier Stufenbilder), nur Raum 3 nicht. Der Befund ist
-derselbe wie in der Baseline (`docs/HD-LUECKEN.md`, Abschnitt Baseline der HD-Positionierung).
+Room 3 is no room with hd-material: `hd/backgrounds` Has `0001_logo`, `0002_thx`,
+`0004_chapter1`, But no `0003`, and `hd/costumes` contains no sentence `LFLF_0003`. The
+Jump lands consistent not in room 3, but in the starting room 87 (log:
+`geladener Raum 87`, `Roomgroesse 0x480`), It gives there no hd-surface and so that no
+Offset to measure. To the check the same Binary with the neighboring rooms: Room 2 and room 4
+Load normal (per 152 Zeichenzeilen, four stage images), only room 3 not. The finding is
+The same how in the Baseline (`docs/HD-LUECKEN.md`, section Baseline the hd-positioning).
 
-### Sichtbilder
+### Visual images
 
 ```
 Basis projects/comi-hd/reports/vergleich/nachher/
@@ -3001,29 +3001,29 @@ raum86_komposit.png        Raum 86
 raum86_deckung.png         5 Akteure, beide Zeichenwege in einem Bild
 ```
 
-In den Deckungsbildern ist links die ganze Szene mit eingezeichneten Akteurkaesten zu
-sehen, danach je Akteur ein Feld: Die HD-Flaeche ist gruen, die 8-Bit-Silhouette rot und
-die Ueberlappung weiss eingezeichnet, ueber der auf 45 Prozent abgedunkelten Szene. Die
-erste Fassung dieser Bilder war bis auf die Beschriftung schwarz, Ursache und Neurechnung
-stehen im Abschnitt "Deckungsbilder: falscher Koordinatenraum" am Ende dieses Dokuments.
-Ein systematischer Versatz waere ein gruener und ein roter
-Saum an derselben Kante. Ueber jedem Feld stehen Raum, Akteur, Kostuem, Cel, Zeichenweg und
-die gemessenen dx/dy.
+In the coverage images is left the whole scene with drawn in actor boxes to
+See, afterwards per actor a field: The hd-surface is green, the 8-Bit-Silhouette red and
+The overlap white drawn in, over the on 45 percent darkened scene. The
+First version this images was until on the labeling black, cause and recalculation
+Stand in the section "coverage images: Wrong coordinate space" on the end this document.
+A systematic offset would be a green and a red
+Seam on the same edge. Over each field stand room, actor, costume, cel, drawing path and
+The measured dx/dy.
 
-### Ergebnis
+### Result
 
-Alle 15 belastbaren Eintraege in den Raeumen 9, 15, 44 und 86 liegen bei 0 bis 2 Spielpixeln;
-13 davon bei 0 bis 1, die zwei Ausnahmen bei 1,5 und 2,0 Pixeln in `dy`. Beide Zeichenwege,
-skalierte und unskalierte Kostueme, stehende und der eine gescrollte Raum sind darunter. Kein
-einziger Fall zeigt den Fensterversatz von 46 Pixeln, den der Vorher-Lauf in Raum 44 hat
-(Deckung dort 0,10 bis 0,12 gegen 0,92 bis 0,98 nachher). Raum 3 ist ohne HD-Hintergrund
-nicht messbar, tiefere Scrollstellungen sind mit der Magenta-Methode nicht messbar (die
-8-Bit-Ebene ist dort vollstaendig bedeckt). Der Zielwert 0 bis 1 Pixel ist damit in 13 von 15
-belastbaren Faellen erreicht und in keinem Fall um mehr als 1 Pixel verfehlt.
+All 15 reliable entries in the rooms 9, 15, 44 and 86 lie at 0 until 2 game pixels;
+13 of it at 0 until 1, the two exceptions at 1,5 and 2,0 pixels in `dy`. Both drawing paths,
+Scaled and unscaled costumes, standing and the a scrolled room are below. No
+Single Fall shows the window offset from 46 pixels, the the earlier-run in room 44 has
+(Coverage there 0,10 until 0,12 against 0,92 until 0,98 afterwards). Room 3 is without hd-background
+Not measurable, deeper scroll positions are with the magenta-method not measurable (the
+8-Bit-layer is there complete covers). The target value 0 until 1 pixel is so that in 13 from 15
+Reliable cases reaches and in no Fall around more as 1 pixel misses.
 
-### Entscheidung: committet
+### Decision: Committed
 
-Geprueft wurde die Karte Punkt fuer Punkt gegen die Rohzahlen in `work/verify/`:
+Checked was the map point for point against the raw numbers in `work/verify/`:
 
 ```
 Kriterium                       Befund
@@ -3043,30 +3043,30 @@ magenta_check keine Regression  Raum 44 2,09 auf 0,12 Prozent. Raeume 3, 9, 15, 
                                 max 0,02, derselbe Wert wie im Vorher-Lauf.
 ```
 
-Entscheidung: committet. Drei Gruende:
+Decision: Committed. Three reasons:
 
-1. Gegen 12f1a869 (8-Bit-Ebene liegt schon am Fensteranfang, Kostuem noch nicht) ist der
-   Fehler belegt weg: Raum 44 Deckung 0,10 bis 0,12 auf 0,92 bis 0,98, dy 3 bis 12 auf 0 bis
-   2, magenta 2,09 auf 0,12 Prozent.
-2. Gegen die Baseline-Binary von 13:20 (vor 12f1a869) ist magenta in Raum 44 ebenfalls
-   besser: 0,95 auf 0,12 Prozent. Die Baseline-Versatzwerte (dx 0 bis 0,5, dy 0 bis 2) sind
-   kein Gegenbeleg, weil dort HD-Flaeche und 8-Bit-Dump gemeinsam verschoben waren (der
-   8-Bit-Dump war bei xstart 46 rechts beschnitten); erst nachdem 12f1a869 die 8-Bit-Ebene
-   auf den Fensteranfang gezogen hat, wird der Versatz sichtbar.
-3. Raeume ohne Kamera liefern vorher und nachher dieselben Zahlen bis auf die letzte Stelle,
-   die Aenderung verschiebt also nichts anderes.
+1. Against 12f1a869 (8-bit-layer lies already on the window start, costume still not) is the
+   Error proven way: Room 44 coverage 0,10 until 0,12 on 0,92 until 0,98, dy 3 until 12 on 0 until
+   2, magenta 2,09 on 0,12 percent.
+2. Against the Baseline-Binary from 13:20 (before 12f1a869) is magenta in room 44 also
+   Better: 0,95 on 0,12 percent. The baseline-offset values (dx 0 until 0,5, dy 0 until 2) are
+   No counter-evidence, because there hd-surface and 8-Bit-Dump together shifted were (the
+   8-Bit-Dump was at xstart 46 right cropped); first after 12f1a869 the 8-bit-layer
+   On the window start pulled has, is the offset visible.
+3. Rooms without camera deliver earlier and afterwards the same numbers until on the last spot,
+   The change shifts so nothing other.
 
-Was der Commit nicht behauptet: 0 bis 1 px flaechendeckend. Zwei Eintraege liegen bei 1,5 und
-2,0 px, Raum 3 ist ohne HD-Material nicht messbar, und Scrollstellungen tiefer als xstart 46
-sind mit dieser Methode nicht messbar. Diese Grenzen bleiben offen.
+What the Commit not claims: 0 until 1 px area-covering. Two entries lie at 1,5 and
+2,0 px, room 3 is without hd-material not measurable, and scroll positions deeper as xstart 46
+Are with this method not measurable. This limits remain open.
 
-Inhalt des Commits: `docs/HD-LUECKEN.md` mit diesem Abschnitt und den sieben Abschnitten der
-Vorarbeiten, die aus demselben Grund uncommittet lagen. Der Fix selbst steckt schon in
-`82ca6baa` (main). Die drei fremden, uncommitteten Code-Aenderungen im Arbeitsbaum (`gfx.cpp`
-CULL fuer Raumobjekte, `hd_costume_manager.cpp`, `hd_object_manager.cpp`) gehoeren zu anderen
-Karten und bleiben unberuehrt.
+Content the Commits: `docs/HD-LUECKEN.md` With this section and the seven sections the
+Preliminary work, the from same reason uncommitted lay. The Fix itself lies already in
+`82ca6baa` (main). The three foreign, uncommitted code-changes in the work tree (`gfx.cpp`
+CULL for room objects, `hd_costume_manager.cpp`, `hd_object_manager.cpp`) belong to other
+Maps and remain untouched.
 
-### Dateien
+### Files
 
 ```
 Arbeitsbaum   /opt/data/local/comi-hd-verify (82ca6baa, detached)
@@ -3081,16 +3081,16 @@ Werkzeuge     projects/comi-hd/harness/verify_bilder.py, verify_vergleich.py,
 Sichtbilder   projects/comi-hd/reports/vergleich/nachher/
 ```
 
-## Vier Einzelbilder aus Raum 44: welche Stufe was zeigt (Aufgabe t_3e0c153d)
+## Four individual images from room 44: Which stage what shows (task t_3e0c153d)
 
-Die vier Bilder der Nutzerabnahme (`frage_A1..A4.png`) stammen aus einem Blatt, das
-`harness/objektpfad/na_sicht.py` aus zwei Laeufen gebaut hat: drei Felder aus dem Lauf
-`work/nachmesse_schritt2/nachher_raum44` (Fassung 12f1a869), ein Feld aus
-`work/nachmesse_schritt2/vorher_raum44` (Fassung davor). Es sind keine vier
-verschiedenen Bilder des Spiels, sondern vier Aufbaustufen aus zwei Fassungen derselben
-Szene, aufgenommen im letzten Bild des jeweiligen Laufs (F=119, Kamera 46). Genau das
-erklaert die unterschiedlichen Befunde, ohne dass sich Figur, Cel, Zeichenweg oder
-Bildzustand unterscheiden muessten.
+The four images the user acceptance (`frage_A1..A4.png`) come from from one sheet, the
+`harness/objektpfad/na_sicht.py` From two runs built has: Three fields from the run
+`work/nachmesse_schritt2/nachher_raum44` (Version 12f1a869), a field from
+`work/nachmesse_schritt2/vorher_raum44` (Version before). It are no four
+Different images the game, but four setup stages from two versions the same
+Scene, recorded in the last image the respective run's (F=119, camera 46). Exactly the
+Explains the different findings, without that itself figure, cel, drawing path or
+Image state distinguish would have to.
 
 ```
 Feld  Datei         Lauf              Stufe  Inhalt
@@ -3100,14 +3100,14 @@ A3    v4            vorher_raum44     4     wie A1, aber Fassung vor 12f1a869
 A4    n1            nachher_raum44    1     nur HD-Hintergrund
 ```
 
-### Die eine Ursache: der Anker der Kostueme
+### The a cause: The anchor the costumes
 
-Beide Zeichenwege (complete character und per-limb) laufen in Schritt 2.6 durch dieselbe
-Ankerzeile (`gfx.cpp`, `hdCX = (drawX + limbDrawX * sclX / 255) * hdW / visW` mit
-`drawX = pos.x - sdLeft`). Vor 12f1a869 klebte die 8-Bit-Ebene in Schritt 2 ab
-Pufferspalte 0, der HD-Hintergrund dagegen ab dem Fensteranfang `sdLeft` (in Raum 44 die
-46). Vor 82ca6baa fehlte `sdLeft` zusaetzlich im Kostuemanker. Damit gab es drei
-Zustaende, und die vier Felder zeigen genau diese drei:
+Both drawing paths (complete character and per-limb) run in step 2.6 through the same
+Anchor line (`gfx.cpp`, `hdCX = (drawX + limbDrawX * sclX / 255) * hdW / visW` with
+`drawX = pos.x - sdLeft`). Before 12f1a869 stuck the 8-bit-layer in step 2 from
+Buffer column 0, the hd-background on the other hand from the window start `sdLeft` (in room 44 the
+46). Before 82approx6baa was missing `sdLeft` additional in the costume anchor. So that gave it three
+States, and the four fields show exactly this three:
 
 ```
 Fassung                    8-Bit-Figur   HD-Kostuem    Versatz   Bild
@@ -3116,16 +3116,16 @@ vor 12f1a869                x 335         x 335          0        beide 46 Punkt
 ab 82ca6baa (jetzt)         x 289         x 289          0        eine Figur, an der richtigen Stelle
 ```
 
-Die richtige Stelle ist x 289 in Kompositkoordinaten: Raumspalte 335 minus Fensteranfang
-46. Sie folgt aus derselben Rechnung, mit der Hintergrund, Objekte und 8-Bit-Ebene
-eingeklebt werden.
+The correct spot is x 289 in composite coordinates: Room column 335 minus window start
+46. They follows from the same calculation, with the background, objects and 8-bit-layer
+Pasted in are.
 
-### Zahlen je Fall
+### Numbers per Fall
 
-Gemessen auf den Stufendumps des jeweiligen Laufs, Figurfenster 8-Bit-Pixel 270..450 x
-170..380, zusammenhaengende Flaechen ab 300 Punkten. "8-Bit-Figur" ist die Flaeche, die
-Stufe 2 gegenueber Stufe 1 hinzufuegt, "HD-Kostuem" die Flaeche, die Stufe 4 gegenueber
-Stufe 3 hinzufuegt.
+Measured on the stage dumps the respective run's, figure window 8-bit-pixel 270..450 x
+170..380, Contiguous surfaces from 300 points. "8-bit-figure" is the surface, the
+Stage 2 opposite stage 1 adds, "hd-costume" the surface, the stage 4 opposite
+Stage 3 adds.
 
 ```
 Lauf              Figur (8 Bit)                 HD-Kostuem                    Versatz   sichtbar
@@ -3137,13 +3137,13 @@ jetzt (82ca6baa)  19.967 Punkte x 289,0..354,5    3.881 Punkte x 289,0..340,0   
    F=139          Fusskante 311,5
 ```
 
-Die Ueberdeckung folgt aus den Kaesten und dem Rechteck, das der Lauf protokolliert
-(`blit=260x671` bei `8bit=(289,144)`, also 65 x 168 Achtbitpunkte). Die Spalte
-"HD-Kostuem" in der Tabelle oben ist die Menge der Punkte, deren Farbe sich zwischen
-Stufe 3 und Stufe 4 aendert. Liegt das Kostuem deckungsgleich auf der 8-Bit-Figur,
-aendern sich nur die Punkte, deren Farbe abweicht, deshalb faellt diese Flaeche in den
-Faellen A3 und jetzt kleiner aus als die Figur. Die Lage kommt deshalb aus dem
-protokollierten Rechteck, nicht aus der Farbflaeche.
+The overlap follows from the boxes and the rectangle, the the run logged
+(`blit=260x671` At `8bit=(289,144)`, so 65 x 168 8-bit points). The column
+"hd-costume" in the table above is the amount the points, whose color itself between
+Stage 3 and stage 4 changes. Lies the costume congruent on the 8-bit-figure,
+Change itself only the points, whose color deviates, therefore falls this surface in the
+Cases A3 and now smaller from as the figure. The position comes therefore from the
+Logged rectangle, not from the color area.
 
 ```
 Fall  Kostuemrechteck (8 Bit)   Figur (8 Bit)      Ueberdeckung der Figur
@@ -3152,19 +3152,19 @@ A3    x 335..400, y 144..312     x 335..400,5       65,0 von 65,5 Spalten = 99 P
 A2/A4 keine Stufe 2.6 im Dump   x 289..354,5       nicht anwendbar
 ```
 
-A2 ist damit kein Fehler, sondern die Stufe vor Schritt 2.6: der Dump entsteht, bevor
-irgendein HD-Kostuem gezeichnet wird, deshalb ist dort nur 8 Bit zu sehen, und zwar an
-der richtigen Stelle (x 289). A4 entsteht sogar vor Schritt 2 (8-Bit-Ebene), deshalb
-kann dort keine Figur stehen; der Dump in `gfx.cpp` liegt direkt hinter der
-Hintergrundkopie. Nur A1 und A3 zeigen einen echten Fehler, und beide sind derselbe:
-ein Anker ohne Fensterversatz.
+A2 is so that no error, but the stage before step 2.6: The Dump arises, before
+Some hd-costume drawn is, therefore is there only 8 Bit to see, and admittedly on
+The correct spot (x 289). A4 arises even before step 2 (8-bit-layer), therefore
+Can there no figure stand; the Dump in `gfx.cpp` lies directly behind the
+Background copy. Only A1 and A3 show one real error, and both are the same:
+A anchor without window offset.
 
-### Je Bild: Akteur, akos, cel, Zeichenweg, Positionen
+### Per image: Actor, akos, cel, drawing path, positions
 
-Lauf `jetzt`, Bild F=139, Kamera 46, Skalierung 4, Komposit 2560x1920. Die Zeilen
-kommen aus `HD_TRACE_DRAW=1` (`DRAW kostuem ...`), die Flurstufe aus dem Eintrag selbst.
-"Zeichenweg" ist `complete`, wenn der Akteur in diesem Bild genau einen Eintrag hat,
-sonst `per-limb` mit der Zahl der Eintraege.
+Run `jetzt`, image F=139, camera 46, scaling 4, composite 2560x1920. The lines
+Come from `HD_TRACE_DRAW=1` (`DRAW kostuem ...`), the corridor stage from the entry itself.
+"drawing path" is `complete`, if the actor in this image exactly one entry has,
+Otherwise `per-limb` with the number the entries.
 
 ```
 Aktor  akos  cel  Zeichenweg    HD-Position   8-Bit-Pos   Blit        Flaeche geladen
@@ -3174,54 +3174,54 @@ Aktor  akos  cel  Zeichenweg    HD-Position   8-Bit-Pos   Blit        Flaeche ge
 17     253   5    complete      (-184,532)    (-46,133)   712x1388    ja
 ```
 
-Summenzeile des Laufs: `step2.6 costumes: loaded=5 skipped=77 (noCostume=77 noCel=0
-noHdCostume=0 loadFail=0)` bei F=90 und F=120, `hd_costume_loadfail.log` wurde nicht
-angelegt, keine `off-screen`-Warnung in 140 Bildern. Beide Zeichenwege stehen im selben
-Bild in derselben Liste: die Spielfigur (akos 2) ueber zwei Glieder, die beiden anderen
-Akteure ueber je einen Eintrag. Ein Unterschied in der Positions- oder Deckungslogik
-zwischen den Wegen ist damit nicht zu sehen; es gibt nur die eine Ankerzeile.
+Sum row the run's: `step2.6 costumes: loaded=5 skipped=77 (noCostume=77 noCel=0
+noHdCostume=0 loadFail=0)` bei F=90 und F=120, `hd_costume_loadfail.log` was not
+Created, no `off-screen`-warning in 140 images. Both drawing paths stand in the same
+Image in the same list: The player figure (akos 2) over two limbs, the both other
+Actors over per one entry. A difference in the Positions- or coverage logic
+Between the because of is so that not to see; it gives only the a anchor line.
 
-Dieselben vier Felder in der Fassung 12f1a869 (Lauf `nachher_raum44`, Zeilen bei F=90,
-weil dieser Lauf ohne `HD_TRACE_DRAW` lief): ai=1 akos 2 cel 22 bei `(1340,576)`, also
-8-Bit x 335, cel 34 bei `(1408,396)`, Skalierung 200, Flaeche 332x856 und 152x260.
-Die Spielfigur hat dort dieselben Cels und denselben Zeichenweg wie im Lauf `jetzt`;
-nur der Anker liegt 46 Punkte anders. Die beiden Nebenakteure stehen in einer anderen
-Animationsphase (akos 251 mit cel 8 und 11 statt cel 32, akos 253 mit cel 16 statt
-cel 5), fuer den Versatz der Figur spielen sie keine Rolle.
+The same four fields in the version 12f1a869 (run `nachher_raum44`, lines at F=90,
+Because this run without `HD_TRACE_DRAW` ran): ai=1 akos 2 cel 22 at `(1340,576)`, so
+8-Bit x 335, cel 34 at `(1408,396)`, scaling 200, surface 332x856 and 152x260.
+The player figure has there the same cels and the same drawing path how in the run `jetzt`;
+Only the anchor lies 46 points differently. The both secondary actors stand in one other
+Animation phase (akos 251 with cel 8 and 11 instead of cel 32, akos 253 with cel 16 instead of
+Cel 5), for the offset the figure play they no role.
 
-Die Stufendumps werden in jedem Bild ueberschrieben, gehoeren also zum letzten Bild des
-Laufs; der Bildindex kommt aus den `F=`-Zeilen des Zustandsprotokolls. `HD_DUMP_SEQ`
-blieb in beiden Laeufen leer, weil die Aufnahme in diesem Zustand nicht scharf war
-(`_hdCaptureArmed`), fuer die Zuordnung wird es nicht gebraucht.
+The stage dumps are in each image overwritten, belong so to the last image the
+Run's; the image index comes from the `F=`-lines the state log. `HD_DUMP_SEQ`
+Remained in both runs empty, because the capture in this state not sharp was
+(`_hdCaptureArmed`), For the assignment is it not used.
 
-### Was die Hypothese nicht bestaetigt
+### What the hypothesis not confirms
 
-Die Vermutung war, je nach Zeichenweg (complete gegen per-limb) und je nach Zustand
-(cel, Skalierung) greife eine andere Positions- und Deckungslogik. Dagegen sprechen:
+The assumption was, per after drawing path (complete against per-limb) and per after state
+(Cel, scaling) grab a other Positions- and coverage logic. On the other hand speak:
 
-1. Die vier Felder sind Stufen derselben Szene, nicht vier Bilder mit wechselnden
-   Zustaenden. Figur, akos, Cel und Skalierung sind in allen Feldern dieselben.
-2. Der Versatz ist in A1 exakt 46 Punkte, also genau der Fensteranfang `sdLeft` und
-   nicht ein Cel- oder Gliedversatz von 3 bis 8 Punkten.
-3. Complete und per-limb laufen durch dieselbe Zeile; im Lauf `jetzt` liegen beide Wege
-   im selben Bild vor, und beide sitzen auf der 8-Bit-Figur.
+1. The four fields are stages the same scene, not four images with changing
+   States. Figure, akos, cel and scaling are in all fields the same.
+2. The offset is in A1 exact 46 points, so exactly the window start `sdLeft` and
+   Not a cel- or limb offset from 3 until 8 points.
+3. Complete and per-limb run through the same line; in the run `jetzt` lie both ways
+   In the same image before, and both sit on the 8-bit-figure.
 
-### Was hier nicht gemessen wurde
+### What here not measured was
 
-1. Nur Kameraposition 46. Andere Stellen in Raum 44 und die Raeume 40 bis 43, 77, 79, 82
-   mit senkrechtem Versatz sind nicht nachgemessen; der Anker ist derselbe, die Zahlen
-   fehlen.
-2. Gespiegelte und skalierte Akteure kommen in Raum 44 nicht vor (Skalierung 200 bei
-   der Spielfigur ist ungespiegelt). Der Zweig `mirror ? hdCX - blitW : hdCX` bleibt
-   ungemessen.
-3. Akteur 17 steht mit x -46 teilweise links ausserhalb; an ihm laesst sich kein
-   vollstaendiger Versatz ablesen.
-4. Der 8-Bit-Rest, der trotz deckendem Kostuem stehen bleibt (Alpha 0 mit 8-Bit-Inhalt
-   darunter, Stufe 2.6b ausserhalb der Akteurkaesten), ist ein eigener Befund und hier
-   nicht gemessen; Zahlen dazu in `docs/REGEL1-8BIT-FUELLUNG.md` (6.102 Punkte je Bild
-   aus Regel 1, 16.852 Punkte aus Stufe 2.6b).
+1. Only camera position 46. Other spots in room 44 and the rooms 40 until 43, 77, 79, 82
+   With vertical offset are not re-measured; the anchor is the same, the numbers
+   Are missing.
+2. Mirrored and scaled actors come in room 44 not before (scaling 200 at
+   The player figure is unmirrored). The branch `mirror ? hdCX - blitW : hdCX` remains
+   Unmeasured.
+3. Actor 17 stands with x -46 partly left outside; on it leaves itself no
+   More complete offset read off.
+4. The 8-bit-remainder, the despite covering costume stand remains (Alpha 0 with 8-bit-content
+   Below, stage 2.6b outside the actor boxes), is a own finding and here
+   Not measured; numbers in addition in `docs/REGEL1-8BIT-FUELLUNG.md` (6.102 points per image
+   From rule 1, 16.852 points from stage 2.6b).
 
-### Dateien
+### Files
 
 ```
 Bilder der Abnahme, markiert      projects/comi-hd/reports/vergleich/fall_A1.png
@@ -3239,29 +3239,29 @@ Lauf und Warten                   projects/comi-hd/harness/fall_lauf.sh, fall_wa
 Binary des Laufs                  projects/comi-hd/work/engine/scummvm-f44 (Fork-Bau 16:45, HEAD 82ca6baa)
 ```
 
-## Deckungsbilder: falscher Koordinatenraum, Raum 44 war schwarz (Aufgabe t_599ebbfa)
+## Coverage images: Wrong coordinate space, room 44 was black (task t_599ebbfa)
 
-### Befund
+### Finding
 
-`projects/comi-hd/reports/vergleich/nachher/raum44_deckung.png` ist bis auf die
-Beschriftungszeile schwarz. Nachgemessen an der ausgelieferten Datei: 288 x 446 Punkte,
-mittlere Helligkeit 4,36, nicht schwarze Punkte 15,74 Prozent, davon gruen 0, rot 0,
-weiss 0 und gelb 489 Punkte. Es sind also alle drei Felder leer, gezeichnet wurde nur der
-gelbe Text. Dasselbe Muster in kleinerem Umfang bei `raum09_deckung.png` (Helligkeit
-16,45), `raum15_deckung.png` (17,49) und `raum86_deckung.png` (22,29); brauchbar war
-keines der vier.
+`projects/comi-hd/reports/vergleich/nachher/raum44_deckung.png` Is until on the
+Label line black. Re-measured on the shipped file: 288 x 446 points,
+Average brightness 4,36, not black points 15,74 percent, of it green 0, red 0,
+White 0 and yellow 489 points. It are so all three fields empty, drawn was only the
+Yellow Text. The same pattern in smaller extent at `raum09_deckung.png` (brightness
+16,45), `raum15_deckung.png` (17,49) and `raum86_deckung.png` (22,29); usable was
+None the four.
 
-### Erste Ursache: hd_box und blit wurden nicht durch die Skala geteilt
+### First cause: hd_box and blit were not through the scale divided
 
-`gfx.cpp` protokolliert die HD-Position und den Blit in Kompositpunkten. Die Stufendumps
-sind um `skala = Dumpbreite / 640` kleiner, in diesen Laeufen Faktor 2 (Dump 1280 breit,
-Spiel 640). `harness/baseline_auswertung.py` rechnet das richtig (`hx = e["hx"] / skala`),
-`harness/verify_bilder.py` nicht: es hat `e["hd_box"]` und `e["blit"]` roh als
-Dumpkoordinaten benutzt. Damit lag jedes Fenster auf dem doppelten Ort und war doppelt so
-gross, traf also neben dem Akteur.
+`gfx.cpp` Logged the hd-position and the Blit in composite points. The stage dumps
+Are around `skala = Dumpbreite / 640` smaller, in this runs factor 2 (Dump 1280 wide,
+Game 640). `harness/baseline_auswertung.py` Calculates the correct (`hx = e["hx"] / skala`),
+`harness/verify_bilder.py` Not: It has `e["hd_box"]` and `e["blit"]` raw as
+Dump coordinates uses. So that lag each window on the double place and was double so
+Large, traf so next to the actor.
 
-Belegt an den drei belastbaren Akteuren aus `work/verify/runs/nach_raum44` (Dump 1280 x 960,
-skala 2, Rand 48 Punkte):
+Proven on the three reliable actors from `work/verify/runs/nach_raum44` (Dump 1280 x 960,
+Scale 2, edge 48 points):
 
 ```
 Akteur      box (roh)     Fenster wie im Skript    Maskenpunkte      Fenster geteilt   hd     8bit   beide
@@ -3270,34 +3270,34 @@ ai=1  cel=34  1224, 396      104 x 299              hd 0    8bit 0        155 x 
 ai=1  cel=22  1156, 576      172 x 432              hd 0    8bit 0        226 x 431   26027  25412  24052
 ```
 
-Ueber alle vier Raeume (15 belastbare Eintraege) blieben 11 Fenster ohne einen einzigen
-Maskenpunkt; die uebrigen vier trafen zufaellig einen Teil des Akteurs, was die Reste in
-Raum 9 und 86 erklaert.
+Over all four rooms (15 reliable entries) remained 11 window without one single
+Mask point; the remaining four met random one part the actor's, what the remainders in
+Room 9 and 86 explains.
 
-### Zweite Ursache: die Bauart war ohnehin kein Raumnachweis
+### Second cause: The type was anyway no room evidence
 
-Die Felder wurden auf einen schwarzen Grund gezeichnet, nur die beiden Masken und die
-Ueberlappung. Auch mit richtigen Fenstern zeigt so ein Bild eine Silhouette, nicht den
-Raum. Fuer ein Nachweisbild ist das die falsche Bauart, unabhaengig vom Rechenfehler.
+The fields were on one black reason drawn, only the both masks and the
+Overlap. Also with correct windows shows so a image a Silhouette, not the
+Room. For a evidence image is the the wrong type, independent from the calculation error.
 
-### Korrektur und Wiederholung
+### Correction and repetition
 
-`harness/verify_bilder.py` ist geaendert:
+`harness/verify_bilder.py` Is changed:
 
-1. `hd_box` und `blit` werden durch `skala` geteilt, bevor zugeschnitten wird.
-2. Das Blatt beginnt mit der ganzen Szene (Komposit Stufe 4, 640 breit), Akteurkaesten
-   gelb eingezeichnet und beschriftet. Damit steht der Raum mit Figuren und Objekten
-   im Bild.
-3. Je Akteur folgt ein Feld: die auf 45 Prozent abgedunkelte Szene, darueber die
-   HD-Flaeche gruen, die 8-Bit-Silhouette rot, die Ueberlappung weiss. Die Szene bleibt
-   unter den Masken erkennbar.
-4. Leere Fenster werden ausgelassen und gemeldet, statt als schwarze Felder zu erscheinen.
-5. Am Ende prueft das Skript die mittlere Helligkeit und endet mit Rueckgabewert 1, wenn
-   ein Bild unter 20 liegt.
+1. `hd_box` And `blit` are through `skala` divided, before tailored is.
+2. The sheet begins with the whole scene (composite stage 4, 640 wide), actor boxes
+   Yellow drawn in and labeled. So that stands the room with figures and objects
+   In the image.
+3. Per actor follows a field: The on 45 percent darkened scene, above it the
+   HD-surface green, the 8-Bit-Silhouette red, the overlap white. The scene remains
+   Under the masks recognizable.
+4. Empty window are omitted and reported, instead of as black fields to appear.
+5. On the end checks the script the average brightness and ends with return value 1, if
+   A image under 20 lies.
 
-Neu gerechnet aus denselben Laeufen; die Komposits sind in der Dateigroesse gleich den
-ausgelieferten (1.827.185 / 1.267.758 / 1.197.503 / 1.580.984 Bytes), die Laeufe sind also
-dieselben (Binary `work/verify/binary/scummvm-nach`, md5 9ebd7e8a, Arbeitsbaum 82ca6baa):
+New computed from the same runs; the composites are in the file size same the
+Shipped (1.827.185 / 1.267.758 / 1.197.503 / 1.580.984 Bytes), the runs are so
+The same (Binary `work/verify/binary/scummvm-nach`, md5 9ebd7e8a, work tree 82approx6baa):
 
 ```
 Bild                     Punkte      Helligkeit   Schwelle 20   Felder
@@ -3307,35 +3307,35 @@ raum86_deckung.png       2417 x 646     59,45       bestanden     Szene + 5 Akte
 raum15_deckung.png        966 x 494     99,63       bestanden     Szene + 2 Akteure
 ```
 
-Gegenprobe, dass die Masken wirklich auf den Akteuren liegen (Fenster wie im korrigierten
-Skript): fuer ai=1 cel=22 in Raum 44 liegen 24.052 Punkte gleichzeitig in beiden Masken,
-das sind 92,4 Prozent der HD-Flaeche und 94,7 Prozent der 8-Bit-Flaeche. In Raum 9 sind es
-bei ai=2 cel=5 50.208 von 51.003 (98,4 Prozent), in Raum 86 bei ai=5 cel=2 9.213 von
-10.522 (87,6 Prozent). Diese Werte passen zu den Deckungen in `versatz.json` (0,87 bis
-0,98), die aus derselben Messung stammen.
+Cross-check, that the masks really on the actors lie (window how in the corrected
+Script): For ai=1 cel=22 in room 44 lie 24.052 points simultaneous in both masks,
+The are 92,4 percent the hd-surface and 94,7 percent the 8-bit-surface. In room 9 are it
+At ai=2 cel=5 50.208 from 51.003 (98,4 percent), in room 86 at ai=5 cel=2 9.213 from
+10.522 (87,6 percent). This values fit to the coverages in `versatz.json` (0,87 until
+0,98), The from the same measurement come from.
 
-Die Zahlen der Verifikation selbst waren nie falsch: `baseline_auswertung.py` teilt die
-Rohkoordinaten durch die Skala, deshalb sind dx/dy und die Deckungswerte in `versatz.json`
-von diesem Fehler nicht betroffen. Falsch war allein das Bild, das aus denselben Dumps
-gezeichnet wurde.
+The numbers the verification itself were never wrong: `baseline_auswertung.py` Divides the
+Raw coordinates through the scale, therefore are dx/dy and the coverage values in `versatz.json`
+From this error not affected. Wrong was alone the image, the from the same Dumps
+Drawn was.
 
-### Kein neuer Spielaufruf
+### No new game call
 
-Waehrend dieser Arbeit lief bereits ein Messlauf einer anderen Karte (`scummvm-v44`,
-PID 956530, `timeout 400`). Es gilt ein Spielprozess gleichzeitig, deshalb wurde keine
-eigene Runde gestartet, sondern aus den dokumentierten Stufendumps neu gerechnet. Die
-Bilder sind damit eine Auswertung vorhandener Rohdaten, kein neuer Messlauf.
+While this work ran already a measurement run one other map (`scummvm-v44`,
+PID 956530, `timeout 400`). It applies a game process simultaneous, therefore was no
+Own round started, but from the documented stage dumps new computed. The
+Images are so that a evaluation existing raw data, no new measurement run.
 
-### Was hier nicht gemessen wurde
+### What here not measured was
 
-1. Raeume mit belastbaren Eintraegen sind 9, 15, 44 und 86. Raum 3 hat kein HD-Material
-   (Abschnitt oben), dort gibt es kein Deckungsbild, nur den Komposit.
-2. Das linke Feld ist der Komposit des Laufs, keine Videoaufnahme und kein Mitschnitt
-   mehrerer Bilder.
-3. Scrollstellungen tiefer als xstart 46 bleiben mit der Magenta-Methode nicht messbar
-   (8-Bit-Ebene vollstaendig bedeckt), das betrifft auch die Deckungsbilder.
+1. Rooms with reliable entries are 9, 15, 44 and 86. Room 3 has no hd-material
+   (Section above), there gives it no coverage image, only the composite.
+2. The left field is the composite the run's, no video capture and no recording
+   Several images.
+3. Scroll positions deeper as xstart 46 remain with the magenta-method not measurable
+   (8-Bit-layer complete covers), the concerns also the coverage images.
 
-### Dateien
+### Files
 
 ```
 Neu gerechnet   projects/comi-hd/reports/vergleich/nachher/raum{03_,09_,15_,44_,86_}*.png
@@ -3350,18 +3350,18 @@ Laufuebersicht  projects/comi-hd/harness/lauf_uebersicht.py
 Laeufe          projects/comi-hd/work/verify/runs/nach_raum{9,15,44,86}/
 ```
 
-## Objekt-CULL greift nur noch bei FLOBJs (t_e6e97530, comi-bau, 25.10.2026)
+## Object-CULL takes effect only still at FLOBJs (t_e6e97530, comi-build, 25.10.2026)
 
-Nachtrag zum Abschnitt darueber: die dort offen gelassene Frage ist mit Messung entschieden.
-Der Pixelvergleich gegen `_hdCleanBackground` laeuft nur noch fuer FLOBJs
-(`od.fl_object_index != 0`), also fuer Objekte, deren Bildschirmlage aus der Blast-Queue
-kommt. Fuer Raumobjekte entscheidet der Texturabgleich, der ohne Vorlage auskommt.
+Addendum to the section above it: The there open left question is with measurement decided.
+The pixel comparison against `_hdCleanBackground` runs only still for FLOBJs
+(`od.fl_object_index != 0`), So for objects, whose screen position from the Blast-Queue
+Comes. For room objects decides the texture comparison, the without reference gets by.
 
-### Messung: welche Pruefung verwirft in Raum 61 was
+### Measurement: Which check discards in room 61 what
 
-Sonde `HD_OBJCULL2` (temporaer, wieder entfernt), Lauf 17:00, Binary aus HEAD `82ca6baa` plus
-Sonde, `HD_JUMP_ROOM=61 HD_SCROLL_TEST=1 HD_FIXED_DELTA=20 HD_EXIT_AFTER=140`. Je Raumobjekt
-(fl==0) die drei Instanzen, gezaehlt ueber alle Bilder:
+Probe `HD_OBJCULL2` (temporary, again removes), run 17:00, Binary from HEAD `82ca6baa` plus
+Probe, `HD_JUMP_ROOM=61 HD_SCROLL_TEST=1 HD_FIXED_DELTA=20 HD_EXIT_AFTER=140`. Per room object
+(fl==0) the three instances, counted over all images:
 
 ```
 obj   Asset                       CULL  davon mit gueltiger  Kasten   gezeichnet
@@ -3376,31 +3376,31 @@ obj   Asset                       CULL  davon mit gueltiger  Kasten   gezeichnet
 1006  hotelbar-glass                96    64 /  0              0       32
 ```
 
-Zwei Aussagen stecken darin:
+Two statements lie in it:
 
-1. Der CULL verwirft die Raumobjekte auch dann, wenn die Vorlage im ganzen Kasten gueltig ist
-   (974, 977, 997, 1005, 1006). Das ist der Fehler aus der Karte.
-2. Der Kastenabgleich darunter hat denselben Fehler und ist nicht kleiner: er hat das
-   Rezeptbuch in 32 Bildern und das Portraet in 81 Bildern verworfen, beide mit
-   `diff=1` von 96 Stichproben. Deshalb ist er mit derselben Bedingung eingeschraenkt worden.
+1. The CULL discards the room objects also then, if the reference in the whole box valid is
+   (974, 977, 997, 1005, 1006). The is the error from the map.
+2. The box comparison below has the same error and is not smaller: He has the
+   Recipe book in 32 images and the portrait in 81 images discarded, both with
+   `diff=1` From 96 samples. Therefore is he with the same condition limited been.
 
-Ohne gueltige Vorlage (`sampled=0`) verwarf der CULL das Tor (973) und das Neon (1003). Beide
-stehen ausserhalb des Fensters: 736..792 und 792..904 Raumspalten, das Fenster zeigt bei
-Kamera 56 die Spalten 56..696. Sie bekommen keinen Blitbereich und bleiben unveraendert.
+Without valid reference (`sampled=0`) discarded the CULL the Tor (973) and the Neon (1003). Both
+Stand outside the window's: 736..792 and 792..904 room columns, the window shows at
+Camera 56 the columns 56..696. They get no blit area and remain unchanged.
 
-### Aenderung
+### Change
 
-Zwei Bedingungen in `renderHDComposite` (gfx.cpp, Objektschritt):
+Two conditions in `renderHDComposite` (gfx.cpp, object step):
 
 ```
 CULL            if (od.fl_object_index != 0) { ... }
 Kastenabgleich  if (od.fl_object_index != 0 && _hdCleanValid && ...) { ... }
 ```
 
-Der Texturabgleich (Schwelle 35 Prozent Treffer gegen die Palettenfarben des 8-Bit-Bildes)
-bleibt fuer alle Objekte aktiv, ebenso die Inventarerkennung.
+The texture comparison (threshold 35 percent hit against the palette colors the 8-bit-image's)
+Remains for all objects aktiv, likewise the inventory detection.
 
-### Abnahme
+### Acceptance
 
 ```
 Raum 61, 140 Bilder, Kamera 0 bis 56, Objekt 1005 hotelbar-hand
@@ -3411,11 +3411,11 @@ Kamera 56 (F=90..139) gezeichnet         10/50   50/50
 step2.5 loaded je Bild (ab F=90)             0       8
 ```
 
-Die Karte nennt 14 von 68 Bildern bei Kamera 56. In diesem Lauf beginnt Kamera 56 bei Bild 90
-und umfasst 50 Bilder; 10 davon wurden vorher gezeichnet, nicht 14. Gezaehlt wurde ueber
-`VERIFY obj=1005` (Debug-Build) und `step2.5 objects: loaded=`.
+The map names 14 from 68 images at camera 56. In this run begins camera 56 at image 90
+And includes 50 images; 10 of it were earlier drawn, not 14. Counted was over
+`VERIFY obj=1005` (Debug-Build) and `step2.5 objects: loaded=`.
 
-Was im gerenderten Bild passiert, am Beispiel Kissen (974), Bild 00030, Kamera 56:
+What in the rendered image happens, on the example cushion (974), image 00030, camera 56:
 
 ```
                               vorher          nachher
@@ -3424,13 +3424,13 @@ NCC Kasten gegen HD-Hintergrund 0,998           0,169
 bester Versatz der Textur          -            0 (NCC 0,954 gegen 0,810 bei 1 px)
 ```
 
-Vorher stand im Kasten also der HD-Hintergrund, das Kissen fehlte im HD-Bild. Die Annahme der
-Karte, die Objekttexturen seien aus dem Hintergrund geschnitten, trifft fuer diese Objekte
-nicht zu: Kissen 0,138 und Hand 0,217 NCC gegen den Hintergrund an derselben Stelle. Fuer die
-Hand aendert das Zeichnen erwartungsgemaess wenig (0,818 vorher, 0,825 nachher), fuer das
-Kissen viel. Tip-Jar 0,982 bei Versatz 0.
+Earlier stand in the box so the hd-background, the cushion was missing in the hd-image. The assumption the
+Map, the object textures are from the background cut, hits for this objects
+Not to: Cushion 0,138 and Hand 0,217 NCC against the background on the same spot. For the
+Hand changes the draw as expected little (0,818 earlier, 0,825 afterwards), for the
+Cushion many. Tip-Jar 0,982 at offset 0.
 
-### Gegenproben (unveraendert)
+### Cross-checks (unchanged)
 
 ```
 Raum 25, FLOBJs 105/114/115/116/188/189   CULL/RENDER/loaded/skipped/culled  vorher = nachher
@@ -3441,18 +3441,18 @@ Magenta-Anteil (HD_TINT_8BIT, Mitte)     13: 0,02  30: 0,09  44: 0,12  47: 0,00
 188/189 (Dialogpfeile)                   Texturabgleich verwirft 74 Bilder, vorher wie nachher
 ```
 
-### Was diese Messung nicht belegt
+### What this measurement not proven
 
-- Die Zahlen gelten fuer Raum 61 mit seinen sechs sichtbaren Raumobjekten. Andere Raeume mit
-  Raumobjekten, die eigene HD-Zeichnungen haben und im 8-Bit-Bild verdeckt sind, sind nicht
-  gemessen. Dort traegt allein der Texturabgleich.
-- Bild 00030 ist ein Bild aus der stehenden Kamera-Phase. Die Lage ist dort geprueft, nicht
-  waehrend einer Bewegung.
-- Der Vergleich der Komposits vorher/nachher ist nur ueber Objektkaesten ausgewertet; die
-  acht Bit-Ebene ist zwischen den Laeufen nicht bildgleich (Animationsphase), rund 50 bis 65
-  Punkte Unterschied im Rohpuffer.
+- The numbers apply for room 61 with its six visible room objects. Other rooms with
+  Room objects, the own hd-drawings have and in the 8-bit-image covers are, are not
+  Measured. There carries alone the texture comparison.
+- Image 00030 is a image from the standing camera-phase. The position is there checked, not
+  While one movement.
+- The comparison the composites earlier/afterwards is only over object boxes evaluated; the
+  Eight bit-layer is between the runs not image-identical (animation phase), around 50 until 65
+  Points difference in the raw buffer.
 
-### Dateien
+### Files
 
 ```
 Laufskripte   harness/objektpfad/cull_raum61_lauf.sh, cull_raum_lauf.sh
@@ -3466,32 +3466,32 @@ Binaries      work/engine/scummvm-vor (HEAD 82ca6baa), scummvm-nac (mit Aenderun
 Bericht       projects/comi-hd/reports/cull-nur-flobj-raum61.md
 ```
 
-Die Aenderung ist im Baum, nicht committet (Regel: committen erst nach Koljas Sichtpruefung).
-`release/linux/scummvm` ist unberuehrt.
+The change is in the tree, not committed (rule: Commit first after kolja's visual check).
+`release/linux/scummvm` Is untouched.
 
-## Tiefenreihenfolge: HD-Kostuem schneidet an der Maskenebene des Akteurs ab (t_90713baf, comi-bau, 25.10.2026)
+## Depth order: HD-costume cuts on the mask layer the actor's from (t_90713baf, comi-build, 25.10.2026)
 
-Befund am Bild D der Abnahme (Fall A1): die Lage der Figur stimmt, doppelt gezeichnet wird
-nichts mehr, aber der Fuss steht vor der Steinmauer. Im Original ist die Stelle verdeckt: die
-Mauer liegt dort davor. Die Frage war nicht die Zeichenreihenfolge der Akteure (die stimmt,
-Schritt 2.6 zeichnet nach `sortKey`, siehe oben), sondern der Bildpunktschnitt, den der
-8-Bit-Zeichner auf die Figur anwendet und der in Schritt 2.6 fehlte.
+Finding on the image D the acceptance (Fall A1): The position the figure matches, double drawn is
+Nothing more, but the foot stands before the stone wall. In the Original is the spot covers: The
+Wall lies there before. The question was not the Zeichenreihenfolge the actors (the matches,
+Step 2.6 draws after `sortKey`, see above), but the pixel cut, the the
+8-Bit-renderer on the figure applies and the in step 2.6 was missing.
 
-### Ursache
+### Cause
 
-`akos.cpp` schneidet jede Figur Bildpunkt fuer Bildpunkt an einer Maskenebene des Raums ab
-(`bompApplyMask`). Welche Ebene das ist, steht im Akteur: `_forceClip`, und bei 100 die
-Ebene aus `getMaskFromBox(_walkbox)`. Der 8-Bit-Zeichner malt also nur, was nicht auf dieser
-Ebene liegt; die Punkte dahinter bleiben stehen, im Raum 44 die Steinmauer.
+`akos.cpp` Cuts each figure pixel for pixel on one mask layer the room's from
+(`bompApplyMask`). Which layer the is, stands in the actor: `_forceClip`, And at 100 the
+Layer from `getMaskFromBox(_walkbox)`. The 8-bit-renderer paints so only, what not on this
+Layer lies; the points behind it remain stand, in the room 44 the stone wall.
 
-Schritt 2.6 (HD-Kostueme, `gfx.cpp`, ab Zeile 2755) kannte diese Maske nicht. Er malte das
-HD-Rechteck des Kostuems vollstaendig und zuletzt, nach den Objekten. Damit deckte der HD-Fuss
-den 8-Bit-Vordergrund zu, der nach dem Original davor gehoert.
+Step 2.6 (hd-costumes, `gfx.cpp`, from line 2755) knew this mask not. He painted the
+HD-rectangle the costume's complete and last, after the objects. So that covered the hd-foot
+The 8-bit-foreground to, the after the Original before belongs.
 
-### Aenderung
+### Change
 
-Die Ebenenwahl ist aus `prepareDrawActorCostume` in eine eigene Methode gewandert, damit beide
-Zeichner dieselbe Zahl benutzen:
+The layer selection is from `prepareDrawActorCostume` in a own method moved, so that both
+Renderer the same number use:
 
 ```
 Actor::getClipZPlane()      actor.cpp:2570   (Deklaration actor.h:143)
@@ -3500,7 +3500,7 @@ Actor::getClipZPlane()      actor.cpp:2570   (Deklaration actor.h:143)
 prepareDrawActorCostume     actor.cpp:2605   bcr->_zbuf = getClipZPlane()
 ```
 
-In Schritt 2.6 wird jetzt je Bildpunkt dieselbe Maske geprueft (`gfx.cpp:3092` bis `3140`):
+In step 2.6 is now per pixel the same mask checked (`gfx.cpp:3092` until `3140`):
 
 ```
 clipZ    = HD_NO_CLIPMASK ? 0 : a->getClipZPlane()
@@ -3509,24 +3509,24 @@ je Punkt getMaskBuffer(blitX/scale, (blitY+oy)/scale, clipZ)
 Bit gesetzt  ->  Punkt weglassen, Untergrund bleibt stehen
 ```
 
-Gezaehlt wird mit: je Kostuem eine Zeile `CLIP kostuem ai=.. akos=.. cel=.. z=.. geclippt=..
-von ..` (nur mit `HD_SPY`), und die Summe des Bildes in der Zeile `step2.6 costumes: ... maskiert=`
-(`gfx.cpp:3244` bis `3252`). Schalter `HD_NO_CLIPMASK=1` stellt den alten Zustand wieder her;
-dieselbe Binary faehrt also beide Seiten des Vergleichs.
+Counted is with: Per costume a line `CLIP costume ai=.. akos=.. Cel=.. z=.. Clipped=..
+From ..` (nur mit `HD_SPY`), und die Summe des Bildes in der Zeile `step2.6 costumes: ... Masked=`
+(`gfx.cpp:3244` Until `3252`). Switch `HD_NO_CLIPMASK=1` places the old state again her;
+The same Binary travels so both sides the comparison.
 
-### Messung
+### Measurement
 
-Binary `work/engine/scummvm-z2p` (HEAD `cbb44bee` plus die offenen Aenderungen aus
-`t_e6e97530` und dieser Aufgabe), `HD_JUMP_ROOM=44 HD_FIXED_DELTA=20 HD_EXIT_AFTER=140`,
-Raum 44, letztes Bild F=139. Zwei Laeufe, die sich nur im Schalter unterscheiden:
+Binary `work/engine/scummvm-z2p` (HEAD `cbb44bee` plus the open changes from
+`t_e6e97530` And this task), `HD_JUMP_ROOM=44 HD_FIXED_DELTA=20 HD_EXIT_AFTER=140`,
+Room 44, last image F=139. Two runs, the itself only in the switch distinguish:
 
 ```
 work/fall44/vorher   17:33   HD_NO_CLIPMASK=1   (alter Zustand)
 work/fall44/nachher  17:35   ohne               (mit Schnitt)
 ```
 
-Dass die beiden Laeufe dieselbe Szene zeigen, ist nicht angenommen, sondern geprueft. Die
-Stufendumps und die Masken sind byteweise gleich:
+That the both runs the same scene show, is not assumed, but checked. The
+Stage dumps and the masks are bytewise same:
 
 ```
 hd_ref.ppm (8-Bit-Bildschirm)     gleich
@@ -3537,10 +3537,10 @@ hd_mask_0..3.pgm                  gleich
 hd_step_4_kostueme.ppm            UNTERSCHIED   <- nur der Kostuemschritt
 ```
 
-Damit misst der Pixelvergleich genau eine Sache: was Schritt 2.6 anders zeichnet.
+So that measures the pixel comparison exactly a matter: What step 2.6 differently draws.
 
-Gezaehlt im Fenster um die Figur (8 Bit x 285 bis 392, y 95 bis 484; deckt Kopf, Koerper und
-Fuesse, rechts endet es an der Kante des naechsten Akteurs bei x=392):
+Counted in the window around the figure (8 Bit x 285 until 392, y 95 until 484; covers head, body and
+Feet, right ends it on the edge the next actor's at x=392):
 
 ```
                                 vorher      nachher
@@ -3557,20 +3557,20 @@ Mittelfarbe in den 500 Punkten  R 95 G101 B 92   R169 G143 B 89
                                 (dunkler Schuh)  (Mauerbraun)
 ```
 
-Der Kasten der Aenderung endet bei y8 311, also genau an der Fusskante: der Unterschied sitzt
-am Schuh und nirgends sonst an der Figur. Dass die Punkte vorher wirklich vor der Mauer standen
-und nicht zufaellig anders gefaerbt waren, zeigt die Mittelfarbe: vorher Schuhdunkel, nachher
-das Braun der Mauer daneben.
+The box the change ends at y8 311, so exactly on the foot edge: The difference sits
+On the shoe and nowhere otherwise on the figure. That the points earlier really before the wall stood
+And not random differently colored were, shows the mid color: Earlier shoe dark, afterwards
+The brown the wall next to it.
 
-Dass die Figur im Original dort gar nicht steht, sagt die 8-Bit-Ebene selbst: von 26.065
-8-Bit-Punkten im Fenster liegen nur 175 (0,7 Prozent) auf Ebene 1. Der 8-Bit-Zeichner malt die
-Figur dort also nicht.
+That the figure in the Original there at all not stands, says the 8-bit-layer itself: From 26.065
+8-Bit-points in the window lie only 175 (0,7 percent) on layer 1. The 8-bit-renderer paints the
+Figure there so not.
 
-Die Ebenen 1 und 2 sind im Figurenfenster deckungsgleich (0 Punkte Unterschied, im ganzen Bild
-478). Die Zuordnung "Figur zu Ebene 1" traegt deshalb auch dann, wenn eine andere Ebene
-gezogen wird.
+The layers 1 and 2 are in the figure window congruent (0 points difference, in the whole image
+478). The assignment "figure to layer 1" carries therefore also then, if a other layer
+Pulled is.
 
-Der Zaehler der Engine ueber alle 96 Bilder mit Kostuem (F=44 bis 139):
+The counter the Engine over all 96 images with costume (F=44 until 139):
 
 ```
 ai= 1 akos=0002 Ebene 1   je Bild 1680 von 174460 Punkten (1,0 %)   cels 22
@@ -3578,21 +3578,21 @@ ai= 4 akos=0251 Ebene 2   je Bild 40273 bis 40409 von 379392 (10,6 %)  cels 10, 
 ai=17 akos=0253 Ebene 3   je Bild 26447 bis 40711 von 988256 (4,1 %)  cels 0 bis 29
 ```
 
-Der Wert fuer die Spielfigur (ai=1) ist in allen 96 Bildern derselbe: 1680 Punkte des
-Kostuemrechtecks liegen auf ihrer Ebene. Der Zaehler nennt Punkte mit Deckkraft groesser null;
-im Bild F=139 aendern davon 500 das Bild ueberhaupt, 408 mit hartem Farbsprung, und diese 500
-liegen alle im Kasten y8 291..311, also am Fuss. Die restlichen 1180 sind nicht
-aufgeschluesselt (Punkte, deren Zeichenergebnis dem Untergrund gleicht; die Maske trifft auch
-halbdurchsichtige Saumstellen).
+The value for the player figure (ai=1) is in all 96 images the same: 1680 points the
+Costume rectangle lie on its layer. The counter names points with opacity larger null;
+In the image F=139 change of it 500 the image at all, 408 with hard color jump, and this 500
+Lie all in the box y8 291..311, so on the foot. The remaining 1180 are not
+Broken down (points, whose Zeichenergebnis the base equals; the mask hits also
+Semi-transparent seam spots).
 
-Im ganzen Bild aendern sich 21.397 Punkte (jede Differenz, dieselbe Schwelle wie die 500). 500
-davon liegen im Figurenfenster, weitere 8.180 auf Ebene 1 ausserhalb des Fensters und 12.717
-ausserhalb von Ebene 1. Die beiden letzten Gruppen gehoeren zu den anderen Akteuren, die jetzt
-auf ihren eigenen Ebenen 2 und 3 geschnitten werden; die Ebenen liegen fast deckungsgleich (im
-ganzen Bild 478 Punkte Unterschied). Ob dort richtig geschnitten wird, ist nicht einzeln
-geprueft.
+In the whole image change itself 21.397 points (each difference, the same threshold how the 500). 500
+Of it lie in the figure window, further 8.180 on layer 1 outside the window's and 12.717
+Outside from layer 1. The both last groups belong to the other actors, the now
+On their own layers 2 and 3 cut are; the layers lie almost congruent (in the
+Whole image 478 points difference). Whether there correct cut is, is not individually
+Checked.
 
-### Abnahme
+### Acceptance
 
 ```
 Bild   projects/comi-hd/reports/vergleich/z_raum44.png
@@ -3600,35 +3600,35 @@ Bild   projects/comi-hd/reports/vergleich/z_raum44.png
        Fusskante rot, Maske magenta; Zahlen unter der oberen Reihe
 ```
 
-Sichtpruefung des Bildes: vorher steht der schwarze Schuh ueber dem runden Mauerstein, nachher
-ist er an ihm abgeschnitten und der Stein ist ganz zu sehen. Der andere Fuss und der Rest der
-Figur sind unveraendert, die Figurpunkte sinken um genau die 407 Punkte.
+Visual check the image's: Earlier stands the black shoe over the rounds brick, afterwards
+Is he on it cut off and the stone is whole to see. The other foot and the remainder the
+Figure are unchanged, the figure points sink around exactly the 407 points.
 
-### Was diese Messung nicht belegt
+### What this measurement not proven
 
-1. Gemessen ist ein Bild (F=139) in einem Raum (44). Die 140 Bilder des Laufs sind gelaufen,
-   auf Stufen gedumpt ist nur das letzte.
-2. Der Schnitt wirkt jetzt in allen Raeumen auf alle Akteure. Andere Raeume sind nicht gemessen.
-   Eine Stelle, an der eine Figur vor einem Vordergrundobjekt steht und dort Punkte verliert,
-   die sie nach dem Original zeigen muesste, ist damit nicht ausgeschlossen; die Maske ist
-   dieselbe wie im 8-Bit-Zeichner, aber das HD-Kostuem ist groesser als die 8-Bit-Silhouette
-   und ragt an Stellen in die Maske, an denen der 8-Bit-Zeichner nichts zu schneiden hatte.
-3. Die 1180 maskierten Punkte ohne sichtbare Aenderung sind nicht aufgeschluesselt.
-4. Die beiden Laeufe sind nicht in allen Bildern in derselben Animationsphase: in 14 Bildern
-   (F=50, 51, 64, 65, 78 bis 81, 102 bis 117) steht ein anderer Cel-Index fuer den Kopf (34
-   gegen 415), und die Zeile `step2.6b ui-overlay` meldet 398 gegen 350 Punkte. Bei F=139 sind
-   die Cel-Indizes gleich, und die Stufen 1 bis 3 sind byteweise gleich; der Pixelvergleich ist
-   deshalb sauber, die uebrigen Bilder des Laufs taugen aber nicht als Paarvergleich.
-5. Nicht geprueft ist, ob der Schnitt die Figur an Stellen ausduennt, an denen sie stehen
-   bleibt, weil die HD-Zeichnung dort ueber die 8-Bit-Figur hinausgeht (breitere Schultern,
-   laengerer Mantel). Im Raum 44 liegt die Aenderung vollstaendig im Maskenbereich.
+1. Measured is a image (F=139) in one room (44). The 140 images the run's are run,
+   On stages dumped is only the last.
+2. The cut acts now in all rooms on all actors. Other rooms are not measured.
+   A spot, on the a figure before one foreground object stands and there points loses,
+   The they after the Original show would have to, is so that not excluded; the mask is
+   The same how in the 8-bit-renderer, but the hd-costume is larger as the 8-Bit-Silhouette
+   And protrudes on spots in the mask, on those the 8-bit-renderer nothing to cut had.
+3. The 1180 masked points without visible change are not broken down.
+4. The both runs are not in all images in the same animation phase: In 14 images
+   (F=50, 51, 64, 65, 78 until 81, 102 until 117) stands a other cel-index for the head (34
+   Against 415), and the line `step2.6b ui-overlay` reports 398 against 350 points. At F=139 are
+   The cel-indizes same, and the stages 1 until 3 are bytewise same; the pixel comparison is
+   Therefore clean, the remaining images the run's work but not as pair comparison.
+5. Not checked is, whether the cut the figure on spots thins out, on those they stand
+   Remains, because the hd-drawing there over the 8-bit-figure goes beyond (wider shoulders,
+   Longer coat). In the room 44 lies the change complete in the mask area.
 
-### Dateien
+### Files
 
 ```
 Aenderung      scummvm/fork/engines/scumm/actor.h:143, actor.cpp:2570 und 2605,
                gfx.cpp:3092 bis 3140 (Schnitt), 3244 bis 3252 (Zaehler)
-               (Zeilennummern nach Stand 25.10.2026 17:56; an derselben Datei arbeitet eine
+               (Zeilennummern nach Status 25.10.2026 17:56; an derselben Datei arbeitet eine
                weitere Aufgabe, die Nummern verschieben sich dadurch)
 Messlaeufe     projects/comi-hd/work/fall44/{vorher,nachher}/
 Binary         projects/comi-hd/work/engine/scummvm-z2p
@@ -3646,47 +3646,47 @@ Auswertung     projects/comi-hd/harness/z_auswertung.py   (messen, bild: Zahlen 
                                                            fertiges Bild)
 ```
 
-Die Aenderung ist im Baum, nicht committet (Regel: committen erst nach Koljas Sichtpruefung).
-`release/linux/scummvm` ist unberuehrt.
+The change is in the tree, not committed (rule: Commit first after kolja's visual check).
+`release/linux/scummvm` Is untouched.
 
-## Hohe Raeume, gescrollte Raeume und die zwei dy-Ausreisser (t_38e44d85, comi-bau, 25.10.2026)
+## High rooms, scrolled rooms and the two dy-outlier (t_38e44d85, comi-build, 25.10.2026)
 
-Nachtrag zur unabhaengigen Verifikation weiter oben. Dort blieben vier Punkte offen: hohe
-Raeume, die komplette Figur im gescrollten Raum, ein fuenfter messbarer Raum (Raum 3 hat kein
-HD-Material) und die zwei dy-Ausreisser (1,5 und 2,0 Spielpixel). Alle vier sind jetzt
-gemessen. Am Code aendert sich nichts, der Anker aus `82ca6baa` bleibt wie er ist.
+Addendum to the independent verification further above. There remained four points open: High
+Rooms, the complete figure in the scrolled room, a fifth measurable room (room 3 has no
+HD-material) and the two dy-outlier (1,5 and 2,0 game pixels). All four are now
+Measured. On the Code changes itself nothing, the anchor from `82ca6baa` remains how he is.
 
-### Messaufbau: 8-Bit-Maske ohne Magenta
+### Measurement setup: 8-bit-mask without Magenta
 
-Bisher galt: 8-Bit-Silhouette = Magenta in Stufe 2 (`HD_TINT_8BIT`), HD-Flaeche =
-|Stufe 4 - Stufe 3|. Das hat eine harte Grenze: ueberdeckt das HD-Kostuem die 8-Bit-Figur
-vollstaendig, ist kein Magenta mehr zu sehen, und genau dort stand bisher "eine Seite fast
-leer" (das war der Grund, warum tiefe Scrollstellungen und Raum 61 nicht messbar waren).
+So far applied: 8-Bit-Silhouette = Magenta in stage 2 (`HD_TINT_8BIT`), hd-surface =
+|Stage 4 - stage 3|. The has a hard limit: Overlaps the hd-costume the 8-bit-figure
+Complete, is no Magenta more to see, and exactly there stand so far "a side almost
+Empty" (the was the reason, why depth scroll positions and room 61 not measurable were).
 
-Jetzt: 8-Bit-Silhouette = |Stufe 2 - Stufe 1|, also die 8-Bit-Ebene selbst, unabhaengig
-davon, was spaeter daruebergelegt wird. Alles andere bleibt: Fenster um das Blit-Rechteck,
-Kreuzkorrelation, Umrechnung Kompositpunkt zu Spielpixel (Faktor Bildbreite/640).
-Zusaetzlich wird je Eintrag gezaehlt, wie viele Verschiebungen 98 Prozent des Maximums
-erreichen (`peak`). Das Zaehlraster haengt am Suchradius: `ST38_RADIUS` ist der Radius in
-Spielpixeln, das Werkzeug rechnet ihn mit dem Bildfaktor (in diesen Laeufen 2, also zwei
-Bildpunkte je Spielpixel) um, und gezaehlt wird ein Quadrat von
-(2 * Radius_in_Bildpunkten + 1)^2 Stellen. Standardradius 12 ergibt 49x49 = 2401 Stellen,
-Radius 40 ergibt 161x161 = 25921, Radius 350 ergibt 1401x1401 = 1.962.801. `peak` ist
-deshalb nur zusammen mit dem Radius lesbar: ein scharfer Gipfel (1 von 2401) heisst, die
-Lage ist eindeutig; ein grosses `peak` heisst, das Maximum ist flacher als ein Bildpunkt.
-Die 625 in den Tabellen weiter unten stammt aus `st38_profil.py`, das nicht skaliert und
-±12 Bildpunkte = 25x25 = 625 Stellen zaehlt; das ist ein engeres Raster und nicht mit der
-`peak`-Spalte von `st38_auswertung.py` zu verwechseln.
+Now: 8-Bit-Silhouette = |stage 2 - stage 1|, so the 8-bit-layer itself, independent
+Of it, what later overlaid is. Everything other remains: Window around the blit-rectangle,
+Cross-correlation, conversion composite point to game pixels (factor image width/640).
+Additional is per entry counted, how many shifts 98 percent the maximum
+Reach (`peak`). The count grid depends on the search radius: `ST38_RADIUS` Is the radius in
+Game pixels, the tool calculates it with the image factor (in this runs 2, so two
+Pixels per game pixels) around, and counted is a square from
+(2 * Radius_in_pixels + 1)^2 spots. Standard radius 12 yields 49x49 = 2401 spots,
+Radius 40 yields 161x161 = 25921, radius 350 yields 1401x1401 = 1.962.801. `peak` Is
+Therefore only together with the radius readable: A sharp peak (1 from 2401) means, the
+Position is eindeutig; a large `peak` means, the maximum is flatter as a pixel.
+The 625 in the tables further below comes from `st38_profil.py`, the not scaled and
+±12 pixels = 25x25 = 625 spots counts; the is a narrower grid and not with the
+`peak`-Column from `st38_auswertung.py` to confuse.
 
-Gegenprobe des neuen Werkzeugs an den alten Laeufen: Raum 9 alle Eintraege 0 bis 1 Spielpixel,
-Raum 44 ai 4 cel 8 dy 2,0, Raum 15 ai 4 cel 68 dy 1,5, alles wie in der Verifikation oben.
-Die Methode erfindet also keine neuen Zahlen, sie macht nur die vorher verdeckten Faelle
-messbar.
+Cross-check the new tool on the old runs: Room 9 all entries 0 until 1 game pixels,
+Room 44 ai 4 cel 8 dy 2,0, room 15 ai 4 cel 68 dy 1,5, everything how in the verification above.
+The method invents so no new numbers, they makes only the earlier covered cases
+Measurable.
 
-Ergebnis im Nachher-Stand, 18 belastbare Eintraege ueber sechs Raeume (9, 13, 15, 44, 77, 86):
-dx liegt ueberall zwischen 0,0 und 1,0, dy in 16 Faellen zwischen 0,0 und 1,0 und in zwei
-Faellen bei 1,5 und 2,0 (die beiden Plateaufaelle weiter unten). Dazu kommt der Eintrag aus
-dem gescrollten Raum 61.
+Result in the afterwards-stand, 18 reliable entries over six rooms (9, 13, 15, 44, 77, 86):
+dx lies everywhere between 0,0 and 1,0, dy in 16 cases between 0,0 and 1,0 and in two
+Cases at 1,5 and 2,0 (the both plateau cases further below). In addition comes the entry from
+The scrolled room 61.
 
 ```
 Auswertung      projects/comi-hd/harness/st38_auswertung.py   (Maske, Versatz, peak)
@@ -3701,22 +3701,22 @@ Lauf            projects/comi-hd/harness/st38_lauf.sh <raum> <n|v> <ziel> [VAR=W
 Walk            projects/comi-hd/harness/st38_walk.sh <raum> <n|v> <ziel> <x> <y>
 ```
 
-Die aeltere `hoch77.csv` (17:36) stammt aus einer Werkzeugfassung, die die 8-Bit-Maske noch
-nicht auf das Blit-Rechteck begrenzte: dort steht `flaeche_8bit` 7644 und `deckung_8` 0,39,
-mit dem jetzigen Werkzeug sind es 3236 und 0,92 (so auch in `tabelle.csv`). Ihre Zeilen sind
-durch `tabelle.csv` (Nachher) und `hoch77_vorher.csv` (Vorher) ersetzt.
+The older `hoch77.csv` (17:36) comes from one tool version, the the 8-bit-mask still
+Not on the blit-rectangle limited: There stands `flaeche_8bit` 7644 and `deckung_8` 0,39,
+With the current tool are it 3236 and 0,92 (so also in `tabelle.csv`). Its lines are
+Through `tabelle.csv` (afterwards) and `hoch77_vorher.csv` (earlier) replaces.
 
-Binaries: `scummvm-38n` (md5 81759d73) und `scummvm-38v` (md5 0260af89), Kopien von
-`scummvm-nach` (9ebd7e8a, Stand `82ca6baa`) und `scummvm-vor` (424a741d, `82ca6baa` mit
-`gfx.cpp` aus `12f1a869`) mit eigenen Aufnahmepfaden (Praefix 38n/38v). Noetig, weil
-mehrere Aufgaben gleichzeitig im selben Baum laufen und sonst in dieselben Dumpdateien
-schreiben.
+Binaries: `scummvm-38n` (md5 81759d73) and `scummvm-38v` (md5 0260af89), copies from
+`scummvm-nach` (9ebd7e8a, Stand `82ca6baa`) and `scummvm-vor` (424a741d, `82ca6baa` with
+`gfx.cpp` From `12f1a869`) with own capture paths (prefix 38n/38v). Necessary, because
+Several tasks simultaneous in the same tree run and otherwise in the same dump files
+Write.
 
-### Hohe Raeume: Raum 77 (987 Zeilen, Fenster sdTop 507)
+### High rooms: Room 77 (987 lines, window sdTop 507)
 
-Der Fix aendert in Raeumen, die hoeher sind als der Bildschirm, die senkrechte Semantik:
-vorher `camera._cur.y` (Fenstermitte), jetzt `sdTop` (Fensteranfang). Raum 77 ist ein solcher
-Raum mit HD-Material, der im Sprunglauf verwertbar ist (640x987, Hintergrund `0077_skulisle`).
+The Fix changes in rooms, the higher are as the screen, the vertical semantics:
+Earlier `camera._cur.y` (window center), now `sdTop` (window start). Room 77 is a such
+Room with hd-material, the in the jump run usable is (640x987, background `0077_skulisle`).
 
 ```
 Stand    Akteur                     Pfad        Blit     dx    dy    Deckung  peak
@@ -3725,72 +3725,72 @@ nachher  ai 9  akos 0380 cel 3      komplett    216x600   0,0    0,0    0,89    
 nachher  ai 1  akos 0002 cel 22     gliedmassen  33x87    0,5    0,5    0,87     5
 ```
 
-Vorher stand das HD-Kostuem 240 Spielpixel zu hoch, das Maximum ist dabei eindeutig
-(1 von 1.962.801 Verschiebungen erreicht 98 Prozent, `ST38_BAND=1 ST38_RADIUS=350`, Raster
-1401x1401), es ist also kein Plateau-Effekt. Nachher 0,0 in beiden Achsen, ebenfalls mit
-scharfem Maximum (1 von 25921 bei `ST38_RADIUS=40`, Raster 161x161; mit dem Standardradius
-12 waere es 1 von 2401). Die 240 sind der Unterschied zwischen `sdTop` 507 und dem Wert, den
-die alte Fassung abzog.
+Earlier stand the hd-costume 240 game pixels to high, the maximum is in the process eindeutig
+(1 from 1.962.801 shifts reaches 98 percent, `ST38_BAND=1 ST38_RADIUS=350`, grid
+1401x1401), it is so no plateau-effect. Afterwards 0,0 in both axes, also with
+Sharp maximum (1 from 25921 at `ST38_RADIUS=40`, grid 161x161; with the standard radius
+12 would be it 1 from 2401). The 240 are the difference between `sdTop` 507 and the value, the
+The old version subtracted.
 
-Der Vorher-Lauf hat gar keine belastbaren Eintraege im normalen Fenster, weil die 8-Bit-Figur
-240 Zeilen tiefer steht als die HD-Flaeche: mit dem Standardradius 12 kommt dort nur "eine
-Seite fast leer" heraus, es gibt also keinen `peak`-Wert. Gemessen wurde er deshalb mit
-erweitertem Suchfenster ueber die volle Bildhoehe und Radius 350, belegt in
-`work/verify/st38/hoch77_vorher.csv`. Der grosse Radius ist dabei keine Bequemlichkeit: bei
-`ST38_RADIUS=175` deckt das Fenster nur 1284 der 8624 Punkte der 8-Bit-Figur ab und die
-Korrelation liefert dy -86 bei Deckung 0,21, bei `ST38_RADIUS=225` sind es 2976 Punkte und
-dy -136 bei 0,71. Erst 350 enthalten die ganze Figur (8624 Punkte, Deckung 0,89).
+The earlier-run has at all no reliable entries in the normal window, because the 8-bit-figure
+240 lines deeper stands as the hd-surface: With the standard radius 12 comes there only "a
+Side almost empty" out, it gives so no `peak`-value. Measured was he therefore with
+Extended search window over the full image height and radius 350, proven in
+`work/verify/st38/hoch77_vorher.csv`. The large radius is in the process no convenience: At
+`ST38_RADIUS=175` Covers the window only 1284 the 8624 points the 8-bit-figure from and the
+Correlation delivers dy -86 at coverage 0,21, at `ST38_RADIUS=225` are it 2976 points and
+dy -136 at 0,71. First 350 contained the whole figure (8624 points, coverage 0,89).
 
-Sichtbild: `projects/comi-hd/reports/vergleich/raum77_hoch_vorher_nachher.png`
-(derselbe Ausschnitt, links HD-Figur hoch ueber der 8-Bit-Figur, rechts deckungsgleich).
+Visual image: `projects/comi-hd/reports/vergleich/raum77_hoch_vorher_nachher.png`
+(The same crop, left hd-figure high over the 8-bit-figure, right congruent).
 
-### Komplette Figur im gescrollten Raum: Raum 61 (xstart 210)
+### Complete figure in the scrolled room: Room 61 (xstart 210)
 
-`HD_FIX_CAMERA` taugt fuer diesen Nachweis nicht: die Kamera-Nachfuehrung der Engine
-ueberschreibt den Wert im selben Bild. In Raum 44 gesetzt auf 200 kam als xstart 8 heraus.
-Der Scroll entsteht nur, wenn der Ego laeuft, also ueber das FIFO-Kommando `walk`.
+`HD_FIX_CAMERA` Works for this proof not: The camera-tracking the Engine
+Overwrites the value in the same image. In room 44 set on 200 came as xstart 8 out.
+The Scroll arises only, if the Ego runs, so over the fifo-command `walk`.
 
-Lauf: Raum 61 (1024x480), `walk 600 200`, `HD_EXIT_AFTER=213`, Dump im Bild 212 bei
-xstart 210. Guybrush wird dort als ganze Figur gezeichnet (ein Eintrag, akos 0002,
-cel 670, Blit 304x957).
+Run: Room 61 (1024x480), `walk 600 200`, `HD_EXIT_AFTER=213`, Dump in the image 212 at
+xstart 210. Guybrush is there as whole figure drawn (a entry, akos 0002,
+Cel 670, Blit 304x957).
 
 ```
 Akteur                   Pfad      Blit     dx    dy   Deckung HD->8-Bit  8-Bit->HD  peak
 ai 1  akos 0002 cel 670  komplett  304x957   0,0   0,0   0,53              0,82       2
 ```
 
-Die Deckung "HD auf 8-Bit" ist hier niedriger als bei den kleinen Figuren, weil die
-HD-Flaeche groesser ist als die 8-Bit-Figur (Flaechenverhaeltnis 0,65); massgeblich ist,
-dass 82 Prozent der 8-Bit-Figur bei Verschiebung null bedeckt sind und der Gipfel mit
-2 von 25921 Verschiebungen eindeutig ist (`ST38_RADIUS=40`, Raster 161x161).
+The coverage "HD on 8-Bit" is here lower as at the small figures, because the
+HD-surface larger is as the 8-bit-figure (area ratio 0,65); decisive is,
+That 82 percent the 8-bit-figure at shift null covers are and the peak with
+2 from 25921 shifts eindeutig is (`ST38_RADIUS=40`, grid 161x161).
 
-Empfindlichkeit derselben Messung (Spalte "Deckung 8-Bit auf HD" aus
-`st38_empfindlich.py`, in Klammern derselbe Versatz als "Deckung HD auf 8-Bit"):
+Sensitivity the same measurement (column "coverage 8-Bit on HD" from
+`st38_empfindlich.py`, In brackets the same offset as "coverage HD on 8-Bit"):
 dx 0: 0,82 (0,53); dx -10: 0,62 (0,40); dx +10: 0,52 (0,33); dx -100: 0,59 (0,38);
 dx +100: 0,48 (0,31); dx -210: 0,30 (0,19); dx +210: 0,22 (0,14).
-Beide Richtungen sind getrennt angegeben, weil das Fenster um die Figur nicht symmetrisch
-liegt; die frueher hier genannte Zahl 0,22 gilt nur fuer +210.
-Ein Fehler in Groesse des Kameraversatzes waere an dieser Stelle also nicht zu uebersehen.
+Both directions are getrennt specified, because the window around the figure not symmetric
+Lies; the earlier here named number 0,22 applies only for +210.
+A error in size the camera offset would be on this spot so not to overlooked.
 
-Grenze: fuer diesen Raum gibt es kein sauberes Vorher/Nachher-Paar. Der Walk haengt an der
-Wanduhr, `HD_FIXED_DELTA` legt nur den Spielschritt fest, und der Vorher-Lauf landete bei
-xstart 274 mit einer anderen Pose (cel 675). Der Vorher/Nachher-Beleg fuer den gescrollten
-Fall bleibt deshalb Raum 44 (46 Spielpixel, siehe Verifikation oben); Raum 61 belegt die
-Lage im gescrollten Raum im Nachher-Stand.
+Limit: For this room gives it no clean earlier/afterwards-pair. The Walk depends on the
+Wall clock, `HD_FIXED_DELTA` places only the game step fixed, and the earlier-run landed at
+xstart 274 with one other Pose (cel 675). The earlier/afterwards-evidence for the scrolled
+Fall remains therefore room 44 (46 game pixels, see verification above); room 61 proven the
+Position in the scrolled room in the afterwards-stand.
 
-Die frueheren "scroll"-Laeufe mit `HD_SCROLL_TEST` sind fuer diese Frage unbrauchbar: in
-`work/verify/runs/nach_raum{15,44,86}_scroll` kommt kein belastbarer Eintrag heraus, meist
-steht "eine Seite fast leer", die 8-Bit-Ebene liegt dort nicht im selben Fenster wie die
-HD-Flaeche.
+The earlier "scroll"-runs with `HD_SCROLL_TEST` are for this question unusable: In
+`work/verify/runs/nach_raum{15,44,86}_scroll` Comes no reliable entry out, mostly
+Stands "a side almost empty", the 8-bit-layer lies there not in the same window how the
+HD-surface.
 
-Sichtbild: `projects/comi-hd/reports/vergleich/raum61_scroll_komplett.png`
-(rot 8-Bit, gruen HD, gelb Deckung: die Figur ist weitgehend gelb, an den Raendern
-bleiben rot/grune Saeume, weil HD- und 8-Bit-Umriss nicht identisch sind).
+Visual image: `projects/comi-hd/reports/vergleich/raum61_scroll_komplett.png`
+(Red 8-Bit, green HD, yellow coverage: The figure is largely yellow, on the edges
+Remain red/green seams, because HD- and 8-bit-outline not identical are).
 
-### Fuenfter Raum: Raum 13
+### Fifth room: Room 13
 
-Raum 3 hat kein HD-Material (`hd/backgrounds` ohne 0003), deshalb Raum 13 als Ersatz
-(640x480, Plankarten-Szene, 349 Kostuemdateien).
+Room 3 has no hd-material (`hd/backgrounds` without 0003), therefore room 13 as replacement
+(640x480, plan maps-scene, 349 costume files).
 
 ```
 Stand    Akteur                   Pfad         Blit        dx    dy   Deckung  peak
@@ -3800,13 +3800,13 @@ vorher   ai 17 akos 0063 cel 53   komplett     2508x1100   0,0   0,0   0,85     
 vorher   ai 1  akos 0064 cel 16   gliedmassen    26x67     1,0   0,0   0,98     4
 ```
 
-Vorher und nachher sind Punkt fuer Punkt identisch, wie es sein muss: Raum 13 hat
-xstart 0 und sdTop 0, der Fix darf dort nichts aendern. Damit sind nach dem Fix sechs
-Raeume mit belastbaren Zahlen gemessen (9, 13, 15, 44, 61, 86) plus Raum 77 als hoher Raum.
+Earlier and afterwards are point for point identical, how it be must: Room 13 has
+xstart 0 and sdTop 0, the Fix may there nothing change. So that are after the Fix six
+Rooms with reliable numbers measured (9, 13, 15, 44, 61, 86) plus room 77 as high room.
 
-Sichtbild: `projects/comi-hd/reports/vergleich/raum13_deckung.png`.
+Visual image: `projects/comi-hd/reports/vergleich/raum13_deckung.png`.
 
-### Die zwei dy-Ausreisser: Plateau, kein Versatz
+### The two dy-outlier: Plateau, no offset
 
 ```
 Fall                     Spitze        Verschiebungen mit >=98 %   Oberkante   Profil dy -3 .. +3
@@ -3814,35 +3814,35 @@ Raum 15 ai 4 cel 68      0,971 @ dy +1,5      46 von 625            0,0 Spielpix
 Raum 44 ai 4 cel  8      0,981 @ dy +2,0      74 von 625            0,0 Spielpixel  0,887 ... 0,981 ... 0,978
 ```
 
-In beiden Faellen liegt die Oberkante beider Flaechen exakt aufeinander, und die Deckung
-aendert sich zwischen dy 0 und dy 3 um weniger als drei Prozentpunkte. Der Gipfelwert ist
-also nicht aufloesbar; 1,5 und 2,0 sind die Mitte eines Plateaus, nicht ein Versatz.
+In both cases lies the top edge both surfaces exact on top of each other, and the coverage
+Changes itself between dy 0 and dy 3 around fewer as three percentage points. The peak value is
+So not resolvable; 1,5 and 2,0 are the center one Plateaus, not a offset.
 
-Die 625 in dieser Tabelle kommt aus `st38_profil.py`, das seinen Suchrand nicht skaliert und
-±12 Bildpunkte = 25x25 = 625 Stellen zaehlt. In `tabelle.csv` stehen fuer dieselben zwei
-Eintraege 137 und 44, weil diese Tabelle mit `ST38_RADIUS=40` erzeugt wurde (Raster
-161x161 = 25921 Stellen). Die Zahlen widersprechen sich nicht, sie zaehlen in verschiedenen
-Fenstern; fuer die Plateau-Aussage ist das enge Raster das aussagekraeftige, weil ein
-Plateau dort ueberhaupt erst auffaellt.
+The 625 in this table comes from `st38_profil.py`, the its search edge not scaled and
+±12 pixels = 25x25 = 625 spots counts. In `tabelle.csv` stand for the same two
+Entries 137 and 44, because this table with `ST38_RADIUS=40` creates was (grid
+161x161 = 25921 spots). The numbers contradict itself not, they count in different
+Windows; for the plateau-statement is the narrow grid the meaningful, because a
+Plateau there at all first stands out.
 
-Zum Vergleich ein echter Fehler in derselben Messung: Raum 77 vorher hat den Gipfel bei
-dy 240 mit 1 von 1.962.801 Verschiebungen (Radius 350, volle Bildhoehe), Raum 77 nachher bei
-0,0 mit 1 von 25921 (Radius 40, 161x161). Ein wirklicher Versatz sieht in dieser Auswertung
-scharf aus, ein Rasterunterschied flach.
+To the comparison a real error in the same measurement: Room 77 earlier has the peak at
+dy 240 with 1 from 1.962.801 shifts (radius 350, full image height), room 77 afterwards at
+0,0 with 1 from 25921 (radius 40, 161x161). A real offset sees in this evaluation
+Sharp from, a raster difference flat.
 
-Die Unterkante differiert in beiden Faellen um 6 Spielpixel, weil die 8-Bit-Figur dort
-Schatten und Anschnitt mitbringt, die das HD-Kostuem nicht hat. Das ist Form, nicht Lage,
-und geht in die Kreuzkorrelation als breiter Fuss ein.
+The bottom edge differs in both cases around 6 game pixels, because the 8-bit-figure there
+Shadow and cut brings along, the the hd-costume not has. The is Form, not position,
+And goes in the cross-correlation as wider foot a.
 
-Sichtbilder: `projects/comi-hd/reports/vergleich/raum15_ausreisser_dy.png`,
+Visual images: `projects/comi-hd/reports/vergleich/raum15_ausreisser_dy.png`,
 `projects/comi-hd/reports/vergleich/raum44_ausreisser_dy.png`.
 
 ### magenta_check
 
-Magenta wird hier aus Stufe 4 des Laufs gezaehlt (nach den HD-Kostuemen), das ist dasselbe
-Mass wie der magenta_check der frueheren Karten: sichtbare 8-Bit-Grafik im fertigen Komposit.
-Gegenprobe an Raum 44 mit derselben Rechnung: vorher 2,09, nachher 0,12, identisch mit der
-Verifikation oben.
+Magenta is here from stage 4 the run's counted (after the hd-costumes), the is the same
+Mass how the magenta_check the earlier maps: Visible 8-bit-graphic in the finished composite.
+Cross-check on room 44 with the same calculation: Earlier 2,09, afterwards 0,12, identical with the
+Verification above.
 
 ```
 Raum  vorher  nachher  Anmerkung
@@ -3854,26 +3854,26 @@ Raum  vorher  nachher  Anmerkung
 9, 15, 86      unveraendert 0,02 / 0,01 / 0,03 wie in der Verifikation
 ```
 
-### Was offen bleibt
+### What open remains
 
-1. Die komplette Figur im gescrollten Raum ist nur im Nachher-Stand gemessen; ein Paar
-   scheitert an der nicht reproduzierbaren Walk-Taktung.
-2. Raum 61 liefert nur einen verwertbaren Eintrag. Die uebrigen Akteure stehen dort an der
-   Bildkante oder sind so klein, dass unter 30 Punkten im Fenster liegen.
-3. Tiefere Scrollstellungen als xstart 210 sind ohne Walk nicht erreichbar, `HD_SCROLL_TEST`
-   bleibt untauglich.
-4. Raum 3 ist weiterhin ohne HD-Material und damit nicht messbar; Raum 13 ersetzt ihn.
+1. The complete figure in the scrolled room is only in the afterwards-stand measured; a pair
+   Fails on the not reproducible walk-clocking.
+2. Room 61 delivers only one usable entry. The remaining actors stand there on the
+   Image edge or are so small, that under 30 points in the window lie.
+3. Deeper scroll positions as xstart 210 are without Walk not reachable, `HD_SCROLL_TEST`
+   Remains unsuitable.
+4. Room 3 is still without hd-material and so that not measurable; room 13 replaces it.
 
-## Raum 44: Tiefenquelle sind die Maskenebenen, zwei Adressfehler behoben (t_e0e43766, comi-bau, 25.10.2026)
+## Room 44: Depth source are the mask layers, two address error fixed (t_e0e43766, comi-build, 25.10.2026)
 
-Auftrag war, die Zeichenreihenfolge im Komposit nicht pro Raum zu setzen, sondern aus den
-Spieldaten abzuleiten: was im 8-Bit-Bild vorne liegt, muss auch in HD vorne liegen.
+Task was, the Zeichenreihenfolge in the composite not per room to set, but from the
+Game data derive: What in the 8-bit-image front lies, must also in HD front lie.
 
-### Die Quelle der Tiefeninformation
+### The source the depth information
 
-Sie steht nicht in einer Objekttabelle und nicht in den sortKeys, sondern in den
-**Maskenebenen des Raums** (z-Puffer). Der 8-Bit-Zeichner schneidet jede Figur Punkt fuer
-Punkt an der Ebene ab, die ihr Walkbox zuweist:
+They stands not in one object table and not in the sortKeys, but in the
+**Mask layers the room's** (z-buffer). The 8-bit-renderer cuts each figure point for
+Point on the layer from, the its Walkbox assigns:
 
 ```
 Akteur   _zbuf           actor.cpp:2570  getClipZPlane() (aus _forceClip bzw. getMaskFromBox(_walkbox))
@@ -3883,19 +3883,19 @@ Adresse  bomp.cpp:256    maskbit = revBitMask((bd.x + clip.left) & 7)
          bomp.cpp:258    mask = maskPtr + bd.y*numStrips + (bd.x + clip.left)/8
 ```
 
-Damit ist "Kiste hinten, Figur davor, Kanonen ganz vorne" nicht zu raten: Kanonen und Mauer
-sind genau die Stellen, an denen die Ebene gesetzt ist. Der HD-Hintergrund braucht keine
-eigene Ordnung, er ist das Raumbild. Objekte mit HD-Textur bringt der Objektschritt (2.5)
-mit, Objekte ohne HD-Textur muessen aus der 8-Bit-Ebene kommen (`hdMissingMask`,
-gfx.cpp:1751). Tiefe und Reihenfolge kommen damit vollstaendig aus den Spieldaten, ohne
-Raumtabelle.
+So that is "box back, figure before, cannons whole front" not to guess: Cannons and wall
+Are exactly the spots, on those the layer set is. The hd-background needs no
+Own order, he is the room image. Objects with hd-texture brings the object step (2.5)
+With, objects without hd-texture must from the 8-bit-layer come (`hdMissingMask`,
+gfx.cpp:1751). Depth and order come so that complete from the game data, without
+Room table.
 
-### Fehler 1: die Maske wurde eine Maschinenspalte daneben gelesen
+### Error 1: The mask was a machine column next to it read
 
-Der Kostuemschnitt aus t_90713baf las die Ebene ueber `ScummEngine::getMaskBuffer(x,y,z)`.
-Die Funktion addiert `vs->xstart` und teilt die **Summe** ab (gfx.cpp:4381), drawBomp teilt
-getrennt: `xstart/8 + Spalte/8` (bomp.cpp:258). Bei `xstart = 46`, keinem Vielfachen von 8,
-liegt das bis zu eine Maschinenspalte daneben. Raum 44 hat genau diesen Versatz.
+The costume cut from t_90713baf read the layer over `ScummEngine::getMaskBuffer(x,y,z)`.
+The function adds `vs->xstart` and divides the **total** from (gfx.cpp:4381), drawBomp divides
+getrennt: `xstart/8 + Spalte/8` (bomp.cpp:258). At `xstart = 46`, no multiple from 8,
+Lies the until to a machine column next to it. Room 44 has exactly this offset.
 
 ```cpp
 // vorher  (gfx.cpp, Kostuemschritt)
@@ -3908,30 +3908,30 @@ maskOfs[ox] = (x8 >> 3) - ((blitX / scale) >> 3);
 maskBit[ox] = revBitMask(x8 & 7);
 ```
 
-Dieselbe Adressierung benutzt jetzt auch die Maskenaufnahme `hdDumpMaskPlanes`
-(HD_DUMP_MASK=1), sonst misst das Bild eine andere Ebene als der Zeichner liest, und der
-Stufendump wird mit `HD_DUMP_FULL=1` in voller Aufloesung geschrieben.
+The same addressing uses now also the mask capture `hdDumpMaskPlanes`
+(HD_DUMP_MASK=1), otherwise measures the image a other layer as the renderer reads, and the
+Stage dump is with `HD_DUMP_FULL=1` in full resolution written.
 
-### Fehler 2: der eigene 8-Bit-Saum galt als "Inhalt darunter"
+### Error 2: The own 8-bit-seam applied as "content below"
 
-Der Zweig fuer durchsichtige Kostuempunkte holt den HD-Hintergrund nur zurueck, wenn
-darunter kein 8-Bit-Vordergrund liegt (`foregroundBelow`). Die 8-Bit-Silhouette derselben
-Figur zaehlt dort als Vordergrund, deshalb blieb um jede Figur ein Saum aus 8-Bit-Pixeln
-stehen, sobald die HD-Silhouette ein paar Punkte daneben liegt. Neu ist eine Besitzerkarte:
-Schritt 2 merkt sich je 8-Bit-Punkt, welcher Akteur ihn mit seinem Rechteck abdeckt
-(`hdActorMap`, aus `getPos()`, `_width`, `_top`, `_bottom`, also aus Spieldaten). Gehoert der
-Punkt demselben Akteur, kommt der HD-Hintergrund zurueck; fremder Inhalt (andere Figur,
-Objekt ohne HD-Bild) bleibt stehen.
+The branch for transparent costume points fetches the hd-background only back, if
+Below no 8-bit-foreground lies (`foregroundBelow`). The 8-Bit-Silhouette the same
+Figure counts there as foreground, therefore remained around each figure a seam from 8-bit-pixels
+Stand, as soon as the HD-Silhouette a pair points next to it lies. New is a owner map:
+Step 2 notices itself per 8-bit-point, which actor it with its rectangle covers
+(`hdActorMap`, From `getPos()`, `_width`, `_top`, `_bottom`, so from game data). Belongs the
+Point same actor, comes the hd-background back; foreign content (other figure,
+Object without hd-image) remains stand.
 
-Schalter: `HD_NO_CLIPMASK=1` (Schnitt aus), `HD_NO_RING=1` (Saum-Ruecknahme aus),
-`HD_NO_ACTORMAP=1` (Besitzerkarte aus), `HD_DUMP_FULL=1` (Stufen in voller Aufloesung).
+Switch: `HD_NO_CLIPMASK=1` (Cut from), `HD_NO_RING=1` (seam-withdrawal from),
+`HD_NO_ACTORMAP=1` (Owner map from), `HD_DUMP_FULL=1` (stages in full resolution).
 
-### Messung: drei Laeufe, ein Bild, volle Aufloesung
+### Measurement: Three runs, a image, full resolution
 
-Alle Laeufe mit `HD_JUMP_ROOM=44 HD_FIXED_DELTA=20 HD_EXIT_AFTER=140 HD_DUMP_AT=100
-HD_DUMP_FULL=1 HD_DUMP_MASK=1 HD_TINT_8BIT=1`, gleiche Binary
-(`work/engine/scummvm-z44`, md5 b821ce49). Die Stufen 1 bis 3 sind zwischen "clip" und "neu"
-bytegleich (md5 ab7c39f6/b5b3c319), der Vergleich steht also auf demselben Bild.
+All runs with `HD_JUMP_ROOM=44 HD_FIXED_DELTA=20 HD_EXIT_AFTER=140 HD_DUMP_AT=100
+HD_DUMP_FULL=1 HD_DUMP_MASK=1 HD_TINT_8BIT=1`, same Binary
+(`work/engine/scummvm-z44`, md5 b821ce49). The stages 1 until 3 are between "clip" and "new"
+Byte-identical (md5 from7c39f6/b5b3c319), the comparison stands so on same image.
 
 ```
                                     alt        clip       neu
@@ -3943,34 +3943,34 @@ Kanonen/Kiste in Maske 2          26359          0          0    (Kostuem in Mas
   davon Schiff/Wasser                 0         80         80
 ```
 
-Zwei Aussagen stecken darin:
+Two statements lie in it:
 
-1. **Beide Tiefenfragen sind mit 0 beantwortet.** Kein Punkt des HD-Kostuems liegt mehr in
-   einer gesetzten Maske: der Fuss steht hinter der Mauer, die Kanonen samt Kiste stehen vor
-   dem sitzenden Piraten und vor der Spielfigur. Die Ordnung kommt allein aus `_zbuf`.
-2. **Der 8-Bit-Rest im Figurenfenster faellt um 33 Prozent** (6542 auf 4397 Punkte, volle
-   Aufloesung; das sind 409 auf 275 Achtbitpunkte). Er ist nicht null, weil das HD-Kostuem an
-   Kanten halbdurchsichtig ist und weil Schritt 2.6b die 8-Bit-Ebene ausserhalb der
-   Akteurkaesten bewusst wieder nachzeichnet.
+1. **Both depth questions are with 0 answered.** no point the hd-costume's lies more in
+   One set mask: The foot stands behind the wall, the cannons along with box stand before
+   The sitting pirates and before the player figure. The order comes alone from `_zbuf`.
+2. **The 8-bit-remainder in the figure window falls around 33 percent** (6542 on 4397 points, full
+   Resolution; the are 409 on 275 8-bit points). He is not null, because the hd-costume on
+   Edges semi-transparent is and because step 2.6b the 8-bit-layer outside the
+   Actor boxes deliberate again traces.
 
-Die 2370 Punkte im Kanonenfenster sind **kein** Fehler: die drei Raumobjekte 848/849/850
-(Kiste, Kanone) haben keine HD-Textur (Abschnitt "Objekt-Pfad Raum 44"), ihre 8-Bit-Fassung
-ist die einzige, die es gibt. Vorher lagen sie unter dem Kostuem des sitzenden Piraten, jetzt
-davor, wie im Original.
+The 2370 points in the cannon window are **no** error: The three room objects 848/849/850
+(Box, cannon) have no hd-texture (section "object-path room 44"), its 8-bit-version
+Is the single, the it gives. Earlier lay they under the costume the sitting pirates, now
+Before, how in the Original.
 
-### Was hier nicht gemessen wurde
+### What here not measured was
 
-1. Ein Bild, eine Kamera (46), ein Zeitpunkt (`HD_DUMP_AT=100`, Bild F=139). Andere Stellen
-   in Raum 44 und die Raeume 40 bis 43 sind nicht nachgemessen.
-2. Die Zahlen sind Punkte des Komposits (2560x1920), nicht Achtbitpunkte; fuer den Vergleich
-   mit frueheren Abschnitten durch 16 teilen.
-3. Ob das Auge den Rest von 4397 Punkten sieht, ist nicht geprueft; das Blatt zeigt ihn
-   magenta markiert.
-4. Belegt ist, dass der Zeichner jetzt dieselbe Adresse liest wie drawBomp, nicht dass jede
-   COMI-Maske dieselbe Bedeutung hat. Raeume mit `xstart` als Vielfaches von 8 waren vom
-   Adressfehler ohnehin nicht betroffen.
+1. A image, a camera (46), a point in time (`HD_DUMP_AT=100`, image F=139). Other spots
+   In room 44 and the rooms 40 until 43 are not re-measured.
+2. The numbers are points the composites (2560x1920), not 8-bit points; for the comparison
+   With earlier sections through 16 parts.
+3. Whether the eye the remainder from 4397 points sees, is not checked; the sheet shows it
+   magenta marked.
+4. Proven is, that the renderer now the same address reads how drawBomp, not that each
+   COMI-mask the same meaning has. Rooms with `xstart` as multiple from 8 were from the
+   Address error anyway not affected.
 
-### Dateien
+### Files
 
 ```
 Bild mit markierten Bereichen  projects/comi-hd/reports/vergleich/z_raum44_nachher.png
@@ -3985,57 +3985,57 @@ Auswertung                     harness/z44_nachweis.py (die zwei Nachweiszahlen 
 Binary                         projects/comi-hd/work/engine/scummvm-z44
 ```
 
-**Ueberschneidung:** der Maskenschnitt selbst stammt aus der parallel laufenden Karte
-t_90713baf (gleicher Arbeitsbaum, gleiche Datei gfx.cpp). Diese Karte hat dessen Adressierung
-korrigiert und den Saum ergaenzt. Die Aenderung ist im Baum, nicht committet.
+**Overlap:** the mask cut itself comes from the parallel running map
+t_90713baf (same work tree, same file gfx.cpp). This map has whose addressing
+Corrected and the seam adds. The change is in the tree, not committed.
 
-## Maskengenauigkeit Raum 44: der Fuss vor dem Mauerwerk (t_85c519f8)
+## Mask accuracy room 44: The foot before the masonry (t_85c519f8)
 
-Rueckmeldung war: der Fuss ist hinter der Mauer, aber die verdeckende Maske trifft die
-Konturen nicht, ein Rest des Fusses bleibt sichtbar. Gemessen an einem Bild (F=139, Kamera
-xstart=46, volle Aufloesung 2560x1920, `HD_FIXED_DELTA=20`, **ein** Binary mit Schalter, damit
-die beiden Laeufe bis auf den Schalter identisch sind).
+Feedback was: The foot is behind the wall, but the covering mask hits the
+Outlines not, a remainder the foot remains visible. Measured on one image (F=139, camera
+xstart=46, full resolution 2560x1920, `HD_FIXED_DELTA=20`, **a** Binary with switch, so that
+The both runs until on the switch identical are).
 
-### Die drei Verdachtsfaelle der Aufgabe, einzeln geprueft
+### The three suspect cases the task, individually checked
 
-1. **Weichzeichnung: nein.** Die Maske wird bitweise gelesen (`maskOfs`/`maskBit` je Spalte,
-   ein Bit je Achtbitpunkt) und durch ganzzahlige Skalierung auf 4x4-Bloecke abgebildet
-   (`gfx.cpp`, Kostuemschritt). Es gibt keinen Zwischenschritt, der glaetten koennte.
-2. **Versatz: nein.** Die 8-Bit-Spur in Achtbitpunkten um -3 bis +3 verschoben und die
-   Ueberdeckung mit den gemalten Kostuempunkten gezaehlt: bestes Ergebnis bei 0,0 mit 124.791
-   von 205.355 Punkten (60,8 Prozent), je ein Punkt daneben 121.366 (-1,0) und 119.426 (0,-1).
-   Die Maske ist ausserdem bitgleich zu `drawBomp` adressiert (Byte `xstart/8 + Spalte/8`,
-   Bit `revBitMask(Spalte & 7)`): in der alten Rechnung ueber `ScummEngine::getMaskBuffer`
-   lag das Ergebnis ab `(xstart & 7) + (Spalte & 7) >= 8` eine Maschinenspalte daneben.
-3. **Nur die Figur, nicht die Kostuemflaeche: ja, das ist die Ursache.** Das HD-Kostuem malt
-   Punkte, die keine Grundlage in der 8-Bit-Ebene haben: 205.355 gemalte Punkte, davon
-   **80.564 ohne 8-Bit-Punkt an derselben Stelle** (Toleranz 0) und **57.454 ohne 8-Bit-Punkt
-   im Quadrat von einem Punkt ringsum** (Toleranz 1, Regel der Engine). Die Maske deckt diese
-   Stellen nicht ab, weil dort gar kein Vordergrund steht, den der 8-Bit-Zeichner abschneidet:
-   es ist Mauerwerk, das im Hintergrund liegt und deshalb nicht in der Maske auftaucht. Der
-   Kostuem-Pixel malt also seine eigene Umgebung (Rand des Cel-Rechtecks, aufgenommener
-   Hintergrund) ueber das Mauerwerk.
+1. **Blurring: No.** the mask is bitwise read (`maskOfs`/`maskBit` per column,
+   A Bit per 8-bit point) and through integer scaling on 4x4-blocks shown
+   (`gfx.cpp`, Costume step). It gives no intermediate step, the smooth could.
+2. **Offset: No.** the 8-bit-trace in 8-bit points around -3 until +3 shifted and the
+   Overlap with the painted costume points counted: Best result at 0,0 with 124.791
+   From 205.355 points (60,8 percent), per a point next to it 121.366 (-1,0) and 119.426 (0,-1).
+   The mask is besides bit-identical to `drawBomp` addressed (Byte `xstart/8 + Spalte/8`,
+   Bit `revBitMask(Spalte & 7)`): In the old calculation over `ScummEngine::getMaskBuffer`
+   lag the result from `(xstart & 7) + (Spalte & 7) >= 8` a machine column next to it.
+3. **Only the figure, not the costume surface: Yes, the is the cause.** the hd-costume paints
+   Points, the no basis in the 8-bit-layer have: 205.355 painted points, of it
+   **80.564 without 8-bit-point on the same spot** (tolerance 0) and **57.454 without 8-bit-point
+   In the square from one point all around** (tolerance 1, rule the Engine). The mask covers this
+   Spots not from, because there at all no foreground stands, the the 8-bit-renderer cuts off:
+   It is masonry, the in the background lies and therefore not in the mask appears. The
+   Costume-pixel paints so its own surroundings (edge the cel-rectangle, recorded
+   Background) over the masonry.
 
-### Verworfene Ursache: die Auffuellung der Alpha-Loecher
+### Discarded cause: The filling the alpha-holes
 
-`hdFillAlphaHoles` fuellte jeden durchsichtigen Punkt mit zwei deckenden Nachbarn, an jeder
-Treppenstufe einer schraegen Kontur also auch den Punkt ausserhalb, mit drei Durchgaengen bis
-zu drei Punkte Zuwachs. Als eigene Fix-Fassung gebaut (Flutfuellung, nur von innen
-umschlossene Loecher): 911 auf **901** Punkte auf Mauerwerk, 3.014 HD-Punkte im ganzen Bild
-geaendert. Damit ist die Auffuellung als Hauptursache **ausgeschlossen**, nicht die Erklaerung.
+`hdFillAlphaHoles` Filled each transparent point with two covering neighbors, on each
+Stair step one slanted outline so also the point outside, with three passes until
+To three points increase. As own fix-version built (flood fill, only from inside
+Enclosed holes): 911 on **901** points on masonry, 3.014 hd-points in the whole image
+Changed. So that is the filling as main cause **excluded**, not the explanation.
 
-### Fix (im Arbeitsbaum, nicht committet)
+### Fix (in the work tree, not committed)
 
-- Schritt 2 schreibt je Achtbitpunkt mit, ob der 8-Bit-Zeichner dort gemalt hat
-  (`hdFg8Map`, Ablage als `hd_fg_8bit.pgm` bei `HD_DUMP_MASK=1`).
-- Schritt 2.6 schneidet das Kostuem daran ab: `HD_CLIP_8BIT=1`, Toleranz in Achtbitpunkten
-  ueber `HD_CLIP8_TOL` (Standard 1). Ohne die Umgebungsvariable verhaelt sich der Build wie
-  bisher, deshalb sind beide Fassungen derselbe Build. Geprueft wird auf Vorhandensein
-  (`getenv("HD_CLIP_8BIT") != nullptr`), also schaltet auch `HD_CLIP_8BIT=0` den Schnitt ein;
-  zum Abschalten die Variable weglassen.
-- Die Zaehlung steht als `sil8` in der Zeile `CLIP kostuem` (`hd_state.log`).
+- Step 2 writes per 8-bit point with, whether the 8-bit-renderer there painted has
+  (`hdFg8Map`, Storage as `hd_fg_8bit.pgm` at `HD_DUMP_MASK=1`).
+- Step 2.6 cuts the costume on it from: `HD_CLIP_8BIT=1`, Tolerance in 8-bit points
+  Over `HD_CLIP8_TOL` (Standard 1). Without the environment variable ratio itself the Build how
+  So far, therefore are both versions the same Build. Checked is on presence
+  (`getenv("HD_CLIP_8BIT") != nullptr`), So switches also `HD_CLIP_8BIT=0` the cut a;
+  To the disable the Variable omit.
+- The count stands as `sil8` in the line `CLIP kostuem` (`hd_state.log`).
 
-### Zahlen
+### Numbers
 
 ```
 Ausschnitt Fuss/Mauer (8-Bit x 290..344, y 278..321; Aufruf halboffen
@@ -4055,53 +4055,53 @@ Spielerfigur akos=2, F=139
 Stufen 1, 2, 3 und die 8-Bit-Referenz: 0 abweichende Punkte zwischen beiden Laeufen
 ```
 
-Was die Toleranz 1 stehen laesst, steht in den Ausschnittszahlen: streng gemessen (Toleranz 0)
-malt das Kostuem nach dem Schnitt noch **639** Punkte ohne 8-Bit-Punkt an genau derselben
-Stelle, vorher 981. Diese 639 Punkte liegen hoechstens einen Achtbitpunkt neben einem
-8-Bit-Punkt; der Schnitt mit Toleranz 1 entfernt damit genau die 342 Punkte, die weiter weg
-lagen (981 - 639 = 342, dieselbe Zahl, die vor dem Schnitt bei Toleranz 1 uebrig blieb).
-Bei `HD_CLIP8_TOL=0` blieben diese 639 Punkte auf dem Stand von Schritt 3, also auf dem
-Komposit vor den Kostuemen: nachgemessen an denselben Punkten
-(`maske_toleranz0_untergrund.py`) ist das 386-mal HD-Hintergrund/Objektschicht und 253-mal
-das hochskalierte 8-Bit-Bild. Ein durchgehender Punkt breiter 8-Bit-Rand waere es also nicht;
-wie die Fassung mit Toleranz 0 aussieht, ist nicht Gegenstand dieser Messung.
+What the tolerance 1 stand leaves, stands in the crop numbers: Strict measured (tolerance 0)
+Paints the costume after the cut still **639** points without 8-bit-point on exactly the same
+Spot, earlier 981. This 639 points lie at most one 8-bit point next to one
+8-Bit-point; the cut with tolerance 1 removes so that exactly the 342 points, the further way
+Lay (981 - 639 = 342, the same number, the before the cut at tolerance 1 remaining remained).
+At `HD_CLIP8_TOL=0` remained this 639 points on the Stand from step 3, so on the
+Composite before the costumes: Re-measured on the same points
+(`maske_toleranz0_untergrund.py`) is the 386-times hd-background/object layer and 253-times
+The upscaled 8-bit-image. A continuous point wider 8-bit-edge would be it so not;
+How the version with tolerance 0 looks, is not object this measurement.
 
-Mit der Regel der Engine (Toleranz 1 = Quadrat von einem Achtbitpunkt ringsum) ist die Zahl
-null, im Ausschnitt wie im ganzen Bild; das Ziel der Aufgabe ist damit erreicht. Eine Fassung
-mit `HD_CLIP8_TOL=0` ist fuer die Abnahme nicht noetig. Die frueher an dieser Stelle behauptete
-Nebenwirkung dieser Fassung (ein Punkt breiter 8-Bit-Rand um jede Figur) ist in dieser
-allgemeinen Form nicht belegt; was an den 639 Punkten stuende, steht im Absatz darueber.
+With the rule the Engine (tolerance 1 = square from one 8-bit point all around) is the number
+null, in the crop how in the whole image; the target the task is so that reaches. A version
+With `HD_CLIP8_TOL=0` is for the acceptance not necessary. The earlier on this spot claimed
+Side effect this version (a point wider 8-bit-edge around each figure) is in this
+General Form not proven; what on the 639 points would stand, stands in the paragraph above it.
 
-Die frueheren Zahlen dieser Liste (367, 25, 58.462, 1.008) waren ein Messfehler, kein
-Engine-Verhalten: `scipy.ndimage.binary_dilation` nimmt ohne `structure` einen Kreuz-Kern mit
-vier Nachbarn, der beim Aufweiten die Ecken auslaesst. Die Engine prueft ein volles Quadrat
-(`gfx.cpp`, Schritt 2.6: `dy` und `dx` je `-clip8Tol..+clip8Tol`). Die drei Auswerteskripte
-(`maske_silhouette.py`, `maske_blatt2.py`, `maske_ausschnitt_zaehlung.py`) laufen jetzt mit
-demselben Quadrat und liefern die Zahlen oben. Alle drei importieren `scipy.ndimage` hart:
-fehlt scipy, brechen sie mit `ImportError` ab, statt still ohne Aufweitung zu rechnen und
-Toleranz-0-Zahlen unter dem Etikett "Toleranz 1" auszugeben. In den beiden Skripten, die die
-Toleranz als Argument nehmen (`maske_silhouette.py`, `maske_ausschnitt_zaehlung.py`), wird sie
-nicht ungeprueft an `binary_dilation` weitergereicht: `iterations=0` heisst bei scipy nicht
-"keine Aufweitung", sondern "aufweiten bis keine Aenderung mehr" und erlaubt damit jeden
-Bildpunkt; bei Toleranz 0 wird die Aufweitung deshalb uebersprungen. `maske_blatt2.py` hat die
-Toleranz als feste Konstante 1. Die Vorgabe ist in `maske_silhouette.py` Toleranz 0 (strenge
-Fassung), in `maske_ausschnitt_zaehlung.py` Toleranz 1; die Zahlen oben sind alle mit
-ausdruecklichem Argument erzeugt.
+The earlier numbers this list (367, 25, 58.462, 1.008) were a measurement error, no
+Engine-behavior: `scipy.ndimage.binary_dilation` Takes without `structure` one cross-core with
+Four neighbors, the at the widen the corners omits. The Engine checks a full square
+(`gfx.cpp`, Step 2.6: `dy` And `dx` per `-clip8Tol..+clip8Tol`). The three evaluation scripts
+(`maske_silhouette.py`, `maske_blatt2.py`, `maske_ausschnitt_zaehlung.py`) run now with
+Same square and deliver the numbers above. All three import `scipy.ndimage` hart:
+Is missing scipy, break they with `ImportError` from, instead of still without dilation to compute and
+Tolerance-0-numbers under the label "tolerance 1" output. In the both scripts, the the
+Tolerance as argument take (`maske_silhouette.py`, `maske_ausschnitt_zaehlung.py`), is they
+Not unchecked on `binary_dilation` passed on: `iterations=0` Means at scipy not
+"no dilation", but "widen until no change more" and allows so that each
+Pixel; at tolerance 0 is the dilation therefore skipped. `maske_blatt2.py` Has the
+Tolerance as fixed constant 1. The specification is in `maske_silhouette.py` tolerance 0 (strict
+Version), in `maske_ausschnitt_zaehlung.py` tolerance 1; the numbers above are all with
+Explicit argument creates.
 
-### Grenzen dieser Messung
+### Limits this measurement
 
-1. Ein Bild, eine Kamera (46), ein Zeitpunkt (F=139) in Raum 44. Andere Stellen des Raums und
-   andere Raeume sind nicht nachgemessen.
-2. Die Zahlen sind Punkte des Komposits (2560x1920), nicht Achtbitpunkte; fuer den Vergleich
-   mit frueheren Abschnitten durch 16 teilen.
-3. Massstab ist die Regel der Engine (Quadrat, Toleranz 1). Mit dem Kreuz-Kern von scipy
-   waeren es 367 im Ausschnitt und 1.008 im Bild; dieser Kern bildet die Engine nicht ab.
-4. Der Arbeitsbaum enthaelt zu diesem Zeitpunkt auch die unversionierte Objektordnungs-
-   Aenderung einer parallel laufenden Karte (object.cpp, scumm.h, gfx.cpp). Die Messung haengt
-   nicht davon ab, weil beide Laeufe dasselbe Binary benutzen und sich nur im Schalter
-   unterscheiden.
+1. A image, a camera (46), a point in time (F=139) in room 44. Other spots the room's and
+   Other rooms are not re-measured.
+2. The numbers are points the composites (2560x1920), not 8-bit points; for the comparison
+   With earlier sections through 16 parts.
+3. Scale is the rule the Engine (square, tolerance 1). With the cross-core from scipy
+   Would be it 367 in the crop and 1.008 in the image; this core forms the Engine not from.
+4. The work tree contains to this point in time also the unversioned object order-
+   Change one parallel running map (object.cpp, scumm.h, gfx.cpp). The measurement depends
+   Not of it from, because both runs the same Binary use and itself only in the switch
+   Distinguish.
 
-### Dateien
+### Files
 
 ```
 Bild                      projects/comi-hd/reports/vergleich/maske_fuss_vorher_nachher.png
@@ -4127,15 +4127,15 @@ Kopfzeile Bahn 2          "rot = 342 im Ausschnitt (57.454 im ganzen Bild)",
                           die roten Punkte im Bild sind immer die des Ausschnitts
 ```
 
-## HD-Objekte in der Reihenfolge der 8-Bit-Zeichenwarteschlange (t_ab8b98de, comi-bau, 25.10.2026)
+## HD-objects in the order the 8-Bit-Zeichenwarteschlange (t_from8b98de, comi-build, 25.10.2026)
 
-Auftrag war, die HD-Objektschicht in der Reihenfolge zu zeichnen, in der die 8-Bit-Engine ihre
-Objekte zeichnet, statt in einer eigenen festen Ordnung (Hintergrund, Objekte, Figuren).
+Task was, the hd-object layer in the order to draw, in the the 8-Bit-Engine its
+Objects draws, instead of in one own fixed order (background, objects, figures).
 
-### Die 8-Bit-Engine sortiert nicht nach Tiefe
+### The 8-Bit-Engine sorted not after depth
 
-Die Tiefe eines Objekts ist die Position seines **letzten** Zeichenaufrufs. Zwei Stellen rufen
-`drawObject`, und beide zaehlen:
+The depth one object's is the position its **last** Zeichenaufrufs. Two spots call
+`drawObject`, And both count:
 
 ```
 drawRoomObjects   object.cpp:644   absteigender Index (COMI, version 8), nur Objekte mit
@@ -4145,11 +4145,11 @@ processDrawQue    object.cpp:1244  in der Reihenfolge von _drawObjectQue, gefuel
                                    (object.cpp:1759)
 ```
 
-Ein Objekt, das ein Skript mit `setObjectState` anfasst, wird also nach allen Raumobjekten
-gezeichnet und liegt damit oben, auch wenn sein Index der hoechste ist. Genau dort ist die
-Indexordnung falsch, und nur dort. Eine Tiefentabelle gibt es in den Spieldaten nicht.
+A object, the a script with `setObjectState` touches, is so after all room objects
+Drawn and lies so that above, also if be index the highest is. Exactly there is the
+Index order wrong, and only there. A depth table gives it in the game data not.
 
-### Umsetzung
+### Implementation
 
 ```
 object.cpp  hdStampObjectDraw(obj)     nach den Sichtbarkeitspruefungen, direkt vor dem Malen
@@ -4162,15 +4162,15 @@ Spur        HD_TRACE_DRAW=1            "8BITDRAW oi=.. nr=.. state=.." je Aufruf
                                        mit Zeichenaufrufen
 ```
 
-### Pruefmittel fuer den Zustandswechsel (HD_QUEUE_TEST=<Objektnummer>)
+### Test tool for the state change (HD_QUEUE_TEST=<Objektnummer>)
 
-In einem Sprunglauf laufen die Raumskripte nicht, deshalb bleiben fast alle Raumobjekte auf
-`state=0`. Was ein Skript mit `setObjectState` tut, loest deshalb der Hauptlauf aus: das Objekt
-kommt in die Zeichen-Warteschlange und wird von `processDrawQue` zuletzt gezeichnet. Ohne dieses
-Mittel gaebe es nur den Fall "alle Objekte in Indexordnung", und der unterscheidet die beiden
-Ordnungen nicht.
+In one jump run run the room scripts not, therefore remain almost all room objects on
+`state=0`. What a script with `setObjectState` does, solves therefore the main run from: The object
+Comes in the sign-queue and is from `processDrawQue` last drawn. Without this
+Medium would give it only the Fall "all objects in index order", and the distinguishes the both
+Orders not.
 
-### Messung Raum 61, zwei Laeufe derselben Binary
+### Measurement room 61, two runs the same Binary
 
 ```
 Binary    projects/comi-hd/work/engine/scummvm-zqueue (md5 e57ff8df2a93d3b1ceb26521a6f19bfe)
@@ -4180,68 +4180,68 @@ Pruefung  projects/comi-hd/harness/zqueue_pruef.py
 Bilder    projects/comi-hd/harness/zqueue_pixel.py, zqueue_zoom61.py
 ```
 
-Gezeichnet werden sechs Raumobjekte: 997 (oi 8), 977 (11), 974 (28), 996 (33), 1005 (42),
-1006 (43). Die Spur je Bild:
+Drawn are six room objects: 997 (oi 8), 977 (11), 974 (28), 996 (33), 1005 (42),
+1006 (43). The trace per image:
 
 ```
 8-Bit  43, 42, 33, 28, 11, 8    drawRoomObjects, absteigender Index
 dann   43                       processDrawQue, Pruefobjekt 1006
 ```
 
-| Messung | neue Ordnung | alte Ordnung |
+| Measurement | new order | old order |
 | --- | --- | --- |
-| Bilder mit mindestens zwei gezeichneten Objekten | 92 | 92 |
-| davon Zug um Zug wie in 8 Bit | 92 | 19 |
-| abweichend | 0 | 73 |
-| Objektpunkte (Schritt 3 gegen 2) | 29106 | 29106 |
-| Punkte, in denen sich beide Ordnungen unterscheiden | 80 | 80 |
-| davon naeher an der 8-Bit-Vorlage | 64 | 16 |
+| Images with at least two drawn objects | 92 | 92 |
+| Of it pass around pass how in 8 Bit | 92 | 19 |
+| Deviating | 0 | 73 |
+| Object points (step 3 against 2) | 29106 | 29106 |
+| Points, in those itself both orders distinguish | 80 | 80 |
+| Of it closer on the 8-bit-reference | 64 | 16 |
 
-Die Naehe zur Vorlage ist nur eine Plausibilitaetsprobe, das Schichtkriterium ist die Spur:
-stimmt die Reihenfolge Zug um Zug, kann kein Objektpunkt in einer anderen Ebene liegen.
-Falsch geschichtete Punkte: vorher 80, nachher 0. Ohne Pruefobjekt stimmen 19 von 19 Bildern.
-Ohne jeden Schalter ist die neue Ordnung die Vorgabe: der Lauf mit `env -u HD_OBJ_QUEUE`
-(`harness/zqueue_ohne_schalter.sh`) meldet in allen 19 Bildern `QORDER .. alt=0`, also die
-Stempelordnung und keine Abweichung.
+The proximity to the reference is only a plausibility check, the layer criterion is the trace:
+Matches the order pass around pass, can no object point in one other layer lie.
+Wrong layered points: Earlier 80, afterwards 0. Without test object match 19 from 19 images.
+Without each switch is the new order the specification: The run with `env -u HD_OBJ_QUEUE`
+(`harness/zqueue_ohne_schalter.sh`) reports in all 19 images `QORDER .. alt=0`, so the
+Stamp order and no deviation.
 
-Der sichtbare Unterschied ist klein, weil sich Objekt 1006 nur auf 80 Punkten mit anderen
-Objekten ueberlappt. Bilder: `reports/vergleich/q61_vorher_nachher.png` (neu, alt,
-Unterschiedspunkte) und `reports/vergleich/q61_zoom_vorher_nachher.png` (Ausschnitt sechsfach).
+The visible difference is small, because itself object 1006 only on 80 points with other
+Objects overlaps. Images: `reports/vergleich/q61_vorher_nachher.png` (New, alt,
+Difference points) and `reports/vergleich/q61_zoom_vorher_nachher.png` (crop sixfold).
 
-### Raum 44: keine HD-Objekte, also nichts zu ordnen
+### Room 44: No hd-objects, so nothing to order
 
-`object_map.json` hat 0 Eintraege fuer Raum 44, `hd/objects` 0 Dateien mit Praefix `0044_`,
-`objects_layers` ebenso. Die drei Raumobjekte 848, 849, 850 stehen auf `state=0`, deshalb
-zeichnet `drawRoomObjects` sie nicht: 0 Zeichenaufrufe im ganzen Lauf, 0 QORDER-Zeilen mit
-einem gezeichneten Objekt. Punkte der Objektschicht (Schritt 3 gegen 2): 0. Punkte der
-Kostuemschicht (Schritt 4 gegen 3): 50979.
+`object_map.json` Has 0 entries for room 44, `hd/objects` 0 files with prefix `0044_`,
+`objects_layers` Likewise. The three room objects 848, 849, 850 stand on `state=0`, therefore
+Draws `drawRoomObjects` they not: 0 Zeichenaufrufe in the whole run, 0 qorder-lines with
+One drawn object. Points the object layer (step 3 against 2): 0. Points the
+Costume layer (step 4 against 3): 50979.
 
-Kanonen, Kiste, Boot und Wasser in Raum 44 sind also Malerei des HD-Hintergrunds, die Personen
-kommen aus der Kostuemschicht. Ein Vorher/Nachher der Objektschicht kann es dort nicht geben,
-und die frueheren Tiefenfehler in Raum 44 koennen nicht an der Objektordnung gelegen haben.
-Bild: `reports/vergleich/zqueue_raum44.png`, links das fertige Komposit mit beschrifteten
-Flaechen (Boot, Wasser, Kiste, Kanonen, Person, Pirat), rechts die Objektschicht allein: leer.
+Cannons, box, boat and water in room 44 are so painting the hd-background's, the persons
+Come from the costume layer. A earlier/afterwards the object layer can it there not give,
+And the earlier depth error in room 44 can not on the object order located have.
+Image: `reports/vergleich/zqueue_raum44.png`, Left the finished composite with labeled
+Surfaces (boat, water, box, cannons, person, pirate), right the object layer alone: Empty.
 
-### Grenzen
+### Limits
 
-Die Raeume 15, 40, 41, 42, 43, 77 und 86 haben im Sprunglauf 0 Zeichenaufrufe (alle
-Raumobjekte `state=0`), dort ist die Ordnung nicht messbar. Fuer eine Aussage ueber alle Raeume
-braucht es Spielstaende mit laufenden Raumskripten; `release/linux/saves` ist leer. Der
-Nachweis steht damit auf einem Raum mit wirklich gezeichneten Objekten und auf dem Pruefmittel,
-das den Fall "Objekt kommt per Skript nach oben" nachstellt.
+The rooms 15, 40, 41, 42, 43, 77 and 86 have in the jump run 0 Zeichenaufrufe (all
+Room objects `state=0`), there is the order not measurable. For a statement over all rooms
+Needs it game states with running room scripts; `release/linux/saves` is empty. The
+Proof stands so that on one room with really drawn objects and on the test tool,
+The the Fall "object comes per script after above" replicates.
 
-## Saum um Kostueme und Wasser: Teilalpha wurde deckend geschrieben (t_10358d65, comi-bau, 25.10.2026)
+## Seam around costumes and water: Partial alpha was covering written (t_10358d65, comi-build, 25.10.2026)
 
-Nutzerbefund an `pier_check.png` (Raum 44): um die Figuren und um die animierte Wasserflaeche liegt
-ein harter Saum, und vom Fuss ist noch etwas zu viel sichtbar.
+User finding on `pier_check.png` (room 44): Around the figures and around the animated water surface lies
+A hard seam, and from the foot is still something to many visible.
 
-### Befund: mehr als die Haelfte aller Randpunkte ging deckend ins Bild
+### Finding: More as the half of all edge pixels went covering into the image
 
-Der Kostuemschritt schrieb jeden Punkt mit `alpha >= 128` als **voll deckend** ins Komposit
-(`gfx.cpp`, Schritt 2.6). Ein Randpunkt mit Deckkraft 130 bis 254 ist aber kein deckender Punkt: er
-traegt die Randfarbe der hochskalierten Textur (bei diesen Figuren fast Schwarz, beim Wasser Weiss)
-und wurde mit genau dieser Farbe hart ins Bild gesetzt. Gemessen im selben Bild (F=139, Raum 44,
-Komposit 2560x1920):
+The costume step wrote each point with `alpha >= 128` as **voll covering** into the composite
+(`gfx.cpp`, Step 2.6). A edge point with opacity 130 until 254 is but no covering point: He
+Carries the edge color the upscaled texture (at this figures almost black, at the water white)
+And was with exactly this color hart into the image set. Measured in the same image (F=139, room 44,
+Composite 2560x1920):
 
 ```
 Punkte mit 0 < alpha < 255 im Kostuemschritt     46.830 je Bild
@@ -4249,18 +4249,18 @@ davon deckend geschrieben (alpha >= 128)         25.264  (54 Prozent)
 davon geblendet (alpha < 128)                    21.566
 ```
 
-Dieselbe Schwelle stand im Objektschritt (Schritt 2.5, `gfx.cpp`) und in den UI-Schritten; in
-Raum 44 zeichnet sie nichts (0 HD-Objekte), dort ist nur der Kostuemweg betroffen.
+The same threshold stand in the object step (step 2.5, `gfx.cpp`) and in the ui-steps; in
+Room 44 draws they nothing (0 hd-objects), there is only the costume path affected.
 
-### Der Fix
+### The Fix
 
-Deckend wird nur noch geschrieben, wenn `alpha == 255` ist; jeder Punkt mit `0 < alpha < 255` wird
-geblendet (Quelle mal Alpha plus Ziel mal Rest). Betroffen sind beide Stellen, die Szenenflaechen
-schreiben: Kostueme (`gfx.cpp`, Schritt 2.6) und Objekte (Schritt 2.5). Die Zaehler
-`randdeckend`/`randhalb` stehen im Zustandsprotokoll
-(`step2.6 costumes: ... randdeckend=... randhalb=...` und `step2.5 objects: ...`).
+Covering is only still written, if `alpha == 255` is; each point with `0 < alpha < 255` is
+Blended (source times Alpha plus target times remainder). Affected are both spots, the scene surfaces
+Write: Costumes (`gfx.cpp`, step 2.6) and objects (step 2.5). The counter
+`randdeckend`/`randhalb` Stand in the state log
+(`step2.6 costumes: ... randdeckend=... randhalb=...` And `step2.5 objects: ...`).
 
-### Messung vorher/nachher (zwei Laeufe derselben Quelle, nur diese Aenderung)
+### Measurement earlier/afterwards (two runs the same source, only this change)
 
 ```
 Lauf                randdeckend   randhalb   geaenderte Punkte im Bild
@@ -4268,13 +4268,13 @@ vorher (Zaehler)       25.264       21.566   -
 nachher (Fix)               0       46.830   21.170 von 4.915.200 (0,43 Prozent)
 ```
 
-Die Aenderung liegt genau auf den Konturen: 4.367 Punkte auf der halben Aufloesung, markiert in
-`projects/comi-hd/work/saum/bilder/vorher_markiert.png` als lila Kontur um die Spielfigur, um den
-sitzenden Piraten und als Punktmuster auf der Wasserflaeche links am Bildrand. Kiste, Fass und
-Kanonen sind **nicht** markiert, sie sind Malerei des HD-Hintergrunds.
+The change lies exactly on the outlines: 4.367 points on the half resolution, marked in
+`projects/comi-hd/work/saum/bilder/vorher_markiert.png` As purple outline around the player figure, around the
+Sitting pirates and as point pattern on the water surface left on the image edge. Box, Fass and
+Cannons are **not** marked, they are painting the hd-background's.
 
-An den Stellen der staerksten Aenderung war der Punkt vorher fast schwarz und ist nachher die
-geblendete Hintergrundfarbe:
+On the spots the strongest change was the point earlier almost black and is afterwards the
+Blended background color:
 
 ```
 Feld (1152,832)  vorher RGB (3,1,1)     nachher (80,46,31)    Figur ueber Holz
@@ -4282,13 +4282,13 @@ Feld (0,896)     vorher RGB (11,2,1)    nachher (34,57,75)    Wasserflaeche link
 Feld (1216,960)  vorher RGB (0,0,0)     nachher (86,65,29)    Figur ueber Stein
 ```
 
-Der Saum war also ein harter dunkler Ring (beim Wasser ein harter heller Ring) aus den
-Teilalpha-Punkten der Textur — kein 8-Bit-Rest und keine Maskenkante.
+The seam was so a hard darker Ring (at the water a hard brighter Ring) from the
+Partial alpha-points the texture - no 8-bit-remainder and no mask edge.
 
-### Ausschnitte (4-fach, vorher links, nachher rechts)
+### Crops (4-compartment, earlier left, afterwards right)
 
-`projects/comi-hd/reports/vergleich/saum_vorher_nachher.png`, vier Zeilen zu je 160x120
-Kompositpunkten:
+`projects/comi-hd/reports/vergleich/saum_vorher_nachher.png`, Four lines to per 160x120
+Composite points:
 
 ```
 Zeile                         geaenderte Punkte (>8)   stark (>60)   groesste Aenderung
@@ -4298,15 +4298,15 @@ Kanonenrand unten rechts (1960..2120, ...)    0              0              0
 Fuss an der Mauer (1156..1316, 1160..1280)   171             60            111
 ```
 
-### Kanonen: kein zu knapper Beschnitt nachweisbar
+### Cannons: No to tight crop demonstrable
 
-In Raum 44 gibt es keine HD-Objekte (`hd/objects` 0 Dateien mit Praefix `0044_`), der Objektschritt
-meldet in jedem Bild `loaded=0`, und die drei Raumobjekte 848..850 haben `state=0`. Kanonen, Kiste,
-Boot und Wasser sind Malerei des HD-Hintergrunds `hd/backgrounds/0044_armsdlr.png`. Damit kann ein
-zu knappes Objekt- oder Kostuemrechteck die Kanone nicht beschneiden: der Kanonenrand aendert sich
-durch den Fix in 0 Punkten.
+In room 44 gives it no hd-objects (`hd/objects` 0 files with prefix `0044_`), the object step
+Reports in each image `loaded=0`, and the three room objects 848..850 have `state=0`. Cannons, box,
+Boat and water are painting the hd-background's `hd/backgrounds/0044_armsdlr.png`. So that can a
+To tight object- or costume rectangle the cannon not crop: The cannon edge changes itself
+Through the Fix in 0 points.
 
-Zwei Gegenproben zum Beschnitt:
+Two cross-checks to the crop:
 
 ```
 Komposit gegen Hintergrunddatei (Versatz 184 Punkte = sdLeft 46 x Skalierung 4):
@@ -4316,31 +4316,31 @@ Raumfenster: Raum 952 Punkte breit, Fenster 640; das Rad rechts ist am FENSTERRA
   angeschnitten (Raumspalte 686), nicht von einem Rechteck. Nach rechts scrollen zeigt es.
 ```
 
-Was am Kanonenrand auffiel, ist damit kein Rendererbeschnitt. Falls der Nutzer dort weiter etwas
-vermisst, gehoert die Stelle benannt (Bildpunkt), weil sie in der Hintergrundtextur selbst liegt
-und nicht in einem der Zeichenschritte.
+What on the cannon edge stood out, is so that no renderer crop. Falls the user there further something
+Missing, belongs the spot named (pixel), because they in the background texture itself lies
+And not in one the Zeichenschritte.
 
-### Fuss
+### Foot
 
-Der Fussbereich aendert sich mit dem Fix in 171 Punkten (60 davon stark): der harte Ring um Fuss
-und Schattenband war Teil desselben Saums. Die Verdecksungsmaske aus t_85c519f8 ist unveraendert
-(Schnitt 1.775 Punkte des Kostuems je Bild, wie vorher). Ob danach noch Fussflaeche vor der Mauer
-steht, ist mit diesem Lauf **nicht** entschieden: der Bereich wurde nicht gegen die 8-Bit-Vorlage
-gezaehlt.
+The foot area changes itself with the Fix in 171 points (60 of it strong): The hard Ring around foot
+And shadow band was part the same seam. The coverage mask from t_85c519f8 is unchanged
+(Cut 1.775 points the costume's per image, how earlier). Whether afterwards still foot surface before the wall
+Stands, is with this run **not** decided: The area was not against the 8-bit-reference
+Counted.
 
-### Was hier nicht gemessen wurde
+### What here not measured was
 
-1. Nur Raum 44, nur F=139, nur Kameraposition 46. Die Aenderung wirkt in jedem Raum mit
-   Kostuemen und Objekten; andere Raeume sind nicht nachgemessen.
-2. Die UI-Schritte (Verbtafel, Inventarsymbole, Cursor) haben dieselbe Schwelle und wurden NICHT
-   umgestellt: sie zeichnen Bedienflaechen, keine Szenenflaechen, und waren nicht Gegenstand des
-   Befunds.
-3. Ob der helle Rand der Wassertextur zusaetzlich aus der Pipeline kommt (Randfarbe Weiss,
-   `semi`-Punkte im Cel `LFLF_0044_AKOS_0251` mit Mittelwert 165 gegen 60 im Inneren), ist offen:
-   mit korrektem Blenden ist er weich, aber noch vorhanden. Ein Bereinigen der Randfarbe im
-   Rohbild waere der naechste Schritt.
+1. Only room 44, only F=139, only camera position 46. The change acts in each room with
+   Costumes and objects; other rooms are not re-measured.
+2. The ui-steps (verb panel, inventory icons, Cursor) have the same threshold and were not
+   Converted: They draw control surfaces, no scene surfaces, and were not object the
+   Finding.
+3. Whether the bright edge the water texture additional from the Pipeline comes (edge color white,
+   `semi`-Points in the cel `LFLF_0044_AKOS_0251` with mean value 165 against 60 in the inner), is open:
+   With correct blend is he soft, but still present. A clean up the edge color in the
+   Raw image would be the next step.
 
-### Dateien
+### Files
 
 ```
 Lauf vorher (nur Zaehler)   projects/comi-hd/work/saum/zaehler/  (Stufen 1..4 in voller

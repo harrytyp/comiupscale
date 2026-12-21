@@ -1,4 +1,4 @@
-# HD Fonts — Pipeline & Rendering (Issue #17)
+# HD Fonts - Pipeline & Rendering (Issue #17)
 
 Status: **FIXED** on `main` (commit `74caeac0`). This document describes how
 the HD fonts work end-to-end: extraction, upscaling, and the runtime
@@ -11,7 +11,7 @@ COMI (SCUMM v8) renders ALL text through the **Nut path**
 (`CharsetRendererNut` → `NutRenderer`), not the classic charset renderer.
 The HD fork intercepts every glyph, records it, and re-draws it from HD
 font sheets on top of the composite (Step 2.7 in `gfx.cpp`). The 8-bit
-draw is skipped — the HD glyph replaces it.
+draw is skipped - the HD glyph replaces it.
 
 Files involved:
 
@@ -25,12 +25,12 @@ Files involved:
 
 ## 1. Extraction (inside `extract_all_raw.py`)
 
-**`decode_nut`'s `create_char_grid` is BROKEN for FONT0** — it produces
+**`decode_nut`'s `create_char_grid` is BROKEN for FONT0** - it produces
 sheets with NO glyphs, only black placeholder rectangles on the
 blue/magenta checkerboard (the black boxes are the glyph bounding boxes,
 not the glyphs). Verified in BOTH the 1x `chars.png` and the waifu-upscaled
 sheets. The 8-bit game text still renders fine because
-`NutRenderer::loadFont` decodes the NUT FRME/FOBJ chunks directly — only
+`NutRenderer::loadFont` decodes the NUT FRME/FOBJ chunks directly - only
 the chars.png grid pipeline loses FONT0's glyphs.
 
 **Fix:** extract glyphs directly from the NUT frames:
@@ -41,7 +41,7 @@ from nutcracker.graphics import image as nut_image
 chars = [ctx.screen for ctx in generate_frames(header, frames, DECODE_FRAME_IMAGE)]
 ```
 
-### NUT glyph encoding (CRITICAL — outline vs fill)
+### NUT glyph encoding (CRITICAL - outline vs fill)
 
 Each glyph frame is a palette image with exactly three indices:
 
@@ -76,12 +76,12 @@ is_fill = (pa == 1)
 r_out = np.where(is_fill, 255, np.where(is_outline, 0, r_arr))
 ```
 
-### Frame size vs alpha bbox — keep the FULL frame
+### Frame size vs alpha bbox - keep the FULL frame
 
 Cropping each glyph to its alpha bounding box destroys proportions: COMI
 glyphs are ~13×27 (frame header `x2=17, y2=27`) but the ink bbox is only
 ~16×18. **Keep the full frame size and paste at the cell origin (no
-padding)** — the transparent rows above the ink are the glyph's baseline
+padding)** - the transparent rows above the ink are the glyph's baseline
 positioning. Cropping them makes the text top-aligned instead of sitting
 on the text baseline.
 
@@ -98,8 +98,8 @@ FONT1 == FONT2 (identical MD5, both NUT and sheet).
 
 ## 2. Upscaling (CPU, offline)
 
-`scripts/upscale_fonts_esrgan.py` — 4x upscale with **spandrel** +
-`realesr-animevideov3` (the light anime model, 2.4 MB — fast on CPU,
+`scripts/upscale_fonts_esrgan.py` - 4x upscale with **spandrel** +
+`realesr-animevideov3` (the light anime model, 2.4 MB - fast on CPU,
 ideal for COMI's cartoon fonts):
 
 ```bash
@@ -115,10 +115,10 @@ python scripts/upscale_fonts_esrgan.py extracted/fonts hd/fonts /tmp/esrgan_mode
 
 Key facts:
 
-- **Do NOT use `realesrgan`/`basicsr` pip packages** — their builds FAIL on
+- **Do NOT use `realesrgan`/`basicsr` pip packages** - their builds FAIL on
   Python 3.13 (`KeyError: '__version__'` in the setup `get_version`).
   Use `spandrel` (loads the same `.pth` files).
-- `RealESRGAN_x4plus.pth` (67 MB) needs `torchvision::nms` — torch AND
+- `RealESRGAN_x4plus.pth` (67 MB) needs `torchvision::nms` - torch AND
   torchvision must be installed and version-matched (torch 2.8.0+cpu +
   torchvision 0.23.0+cpu). Full RRDB x4plus is far too slow on CPU;
   `realesr-animevideov3` finishes 896×896 → 3584×3584 in seconds.
@@ -128,19 +128,19 @@ Key facts:
 
 ## 3. Runtime rendering (`hd_font_manager.cpp`)
 
-User directive (binding): **"einfach nur zeichnen"** — the sheets are
+User directive (binding): **"einfach nur zeichnen"** - the sheets are
 already the final HD resolution. `drawChar` must blit the glyph 1:1 with
 alpha. NO rescaling, NO nearest-neighbour sampling, NO LANCZOS in the
-renderer — any renderer-side resampling makes the text look "fetter und
+renderer - any renderer-side resampling makes the text look "fetter und
 unscharf" (blocky NN) or "verschmiert" (LANCZOS).
 
-### Glyph bounding box — alpha threshold 128
+### Glyph bounding box - alpha threshold 128
 
 The LANCZOS alpha upscale leaves **faint alpha noise across the whole
-cell** (thousands of pixels with alpha 1–50). A naive `alpha > 0` scan
+cell** (thousands of pixels with alpha 1-50). A naive `alpha > 0` scan
 finds a bounding box spanning the FULL cell (224 px wide) and draws a
 giant smeared box. **Use `alpha > 128`** for both the bbox scan and the
-blit — only solid glyph pixels (alpha > 128) count; the noise is skipped:
+blit - only solid glyph pixels (alpha > 128) count; the noise is skipped:
 
 ```cpp
 byte pa = (p >> src.format.aShift) & 0xFF;
@@ -149,11 +149,11 @@ if (pa > 128) { /* update bbox */ }
 if (a < 128) continue;   // skip faint noise in the blit
 ```
 
-### Vertical placement — draw from cell top, no offset
+### Vertical placement - draw from cell top, no offset
 
 Because the pipeline keeps the frame's transparent top padding, the ink
 sits at the correct baseline position already. Draw from the cell TOP
-(`y`) down to the bottom-most ink pixel — **no `+minY` offset** (that was
+(`y`) down to the bottom-most ink pixel - **no `+minY` offset** (that was
 the top-aligned bug: cropping the bbox and adding minY moved glyphs up).
 
 ```cpp
@@ -162,7 +162,7 @@ int glyphH = maxY + 1;          // cell top -> bottom ink
 // blit srcX+minX+sx, srcY+sy -> x+sx, y+sy
 ```
 
-### Tinting — outline stays black, fill gets the text color
+### Tinting - outline stays black, fill gets the text color
 
 The pipeline encodes outline=black / fill=white. At draw time:
 
@@ -177,18 +177,18 @@ a = 255;
 ```
 
 The tint color comes from the game palette (`col` → `_currentPalette`).
-This happens in **gfx.cpp Step 2.7**, NOT in HdFontManager — the palette
+This happens in **gfx.cpp Step 2.7**, NOT in HdFontManager - the palette
 accessors (`_currentPalette`, `getPalettePtr`) are protected, and
 `HdFontManager` cannot reach them. `gfx.cpp` is a friend of the engine.
 
-**Do NOT tint everything with the text color** — the outline must stay
+**Do NOT tint everything with the text color** - the outline must stay
 black or the glyph becomes a fat solid blob with a fake double-edge look
 (this was a long debugging arc: "doppelter Rand").
 
-## 4. The hook (`charset.cpp`) — CRITICAL pitfalls
+## 4. The hook (`charset.cpp`) - CRITICAL pitfalls
 
 The hook lives in `CharsetRendererNut::drawCharV7` (NOT
-`NutRenderer::drawCharV7` — NutRenderer is a separate class with no
+`NutRenderer::drawCharV7` - NutRenderer is a separate class with no
 `_curId`, and the Windows/MinGW build fails on member access into the
 incomplete HdFontManager type; Linux-only green is not proof).
 
@@ -199,17 +199,17 @@ if (nut)
     return nut->getCharWidth(chr);   // real 8-bit advance, in 8-bit px
 ```
 
-- **`string_v7.cpp:173` does `x += _gr->drawCharV7(...)`** — the return
+- **`string_v7.cpp:173` does `x += _gr->drawCharV7(...)`** - the return
   value IS the horizontal advance. Returning `1` stacks every letter on
   top of each other. Returning the 8-bit draw call double-draws. Return
   `getCharWidth(chr)`.
-- **Do NOT multiply by `_scale`** — the caller advances in 8-bit coords;
+- **Do NOT multiply by `_scale`** - the caller advances in 8-bit coords;
   Step 2.7 scales positions to HD separately (`hdX = x * hdW / visW`).
 - The old Classic hook (`CharsetRendererClassic::drawChar`, charset.cpp
-  ~1391) also pushes HdFontChar — harmless for COMI (never reaches it),
+  ~1391) also pushes HdFontChar - harmless for COMI (never reaches it),
   but both push if a game uses both renderers.
 
-## 5. Step 2.7 (gfx.cpp) — position + tint
+## 5. Step 2.7 (gfx.cpp) - position + tint
 
 ```cpp
 int hdX = fi->x * hdW / MAX(1, visW);
@@ -232,18 +232,18 @@ if (_hdFontManager->drawChar(fi->fontSlot, fi->chr, _hdComposite, hdX, hdY, tR, 
 - Headless screenshot: temporary frame-triggered PPM dump in gfx.cpp
   (Frames 120/240/360 → `/tmp/hd_shot_*.ppm`), convert with Pillow, send
   via `MEDIA:` for the user to judge ("ich sage dir die Wahrheit").
-- The `_hdComposite` surface is **BGRA** (rShift=0, bShift=16) — PPM
+- The `_hdComposite` surface is **BGRA** (rShift=0, bShift=16) - PPM
   export must swap: `pr = px & 0xFF; pb = (px >> 16) & 0xFF`.
 - Check the sheets themselves first (user: "Assets sehen gut aus, nur
-  dieses ganze Post Processing ist kacke") — isolate asset quality from
+  dieses ganze Post Processing ist kacke") - isolate asset quality from
   renderer issues before touching the renderer.
-- Font slots are selected by the game via `_curId` (0–4) — the hook uses
+- Font slots are selected by the game via `_curId` (0-4) - the hook uses
   the same `_curId`, so the right sheet is loaded automatically.
 
 ## Known limitations
 
 - The archive.org OST only covers the state cues (1xxx); sequence cues
   (2xxx) keep the original bundle music (additive override, automatic
-  fallback) — see `docs/CD_QUALITY_MUSIC.md`.
-- Cutscene/video text uses a different path (SMUSH) — HD fonts apply to
+  fallback) - see `docs/CD_QUALITY_MUSIC.md`.
+- Cutscene/video text uses a different path (SMUSH) - HD fonts apply to
   in-game text only.
