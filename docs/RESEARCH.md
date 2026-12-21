@@ -4,7 +4,7 @@ After extensive research across GitHub, here's what exists.
 
 ---
 
-## 1. MMUCS (haywirephoenix/MMUCS) — ⭐ Actively Developed ⚡
+## 1. MMUCS (haywirephoenix/MMUCS) - ⭐ Actively Developed ⚡
 
 **This is the most relevant finding by far.**
 
@@ -16,7 +16,7 @@ After extensive research across GitHub, here's what exists.
 ### What it is
 
 MMUCS (Modular Media Unpacker Content Studio) is a **Godot-powered SCUMM V8
-content explorer and visualizer** — built specifically for modding **The Curse
+content explorer and visualizer** - built specifically for modding **The Curse
 of Monkey Island** (COMI).
 
 > From the README: *"I originally built MMUCS to aid my own pursuit of modding
@@ -42,7 +42,7 @@ of Monkey Island** (COMI).
 
 | Feature | Status |
 |---------|--------|
-| Export functionality | ⏳ "decoding is done" — just needs UI |
+| Export functionality | ⏳ "decoding is done" - just needs UI |
 | SCUMM Runner (full game engine) | ⏳ Planned |
 | Script decoder | ⏳ Planned |
 | AKOS animations playable | ⏳ "instructions are decoded" |
@@ -53,8 +53,8 @@ of Monkey Island** (COMI).
 MMUCS already does what we need:
 1. **Reads LA files** and renders rooms, objects, AKOS animations
 2. **Specifically targets COMI** (SCUMM V8)
-3. **Uses Godot** — a modern engine that renders at any resolution natively
-4. **Has indexed rendering** — correct palette display, no color issues
+3. **Uses Godot** - a modern engine that renders at any resolution natively
+4. **Has indexed rendering** - correct palette display, no color issues
 5. **Is actively developed** (v0.1.0 → v0.3.0 in one week!)
 
 **The game-changer:** Since MMUCS is a Godot application (not ScummVM), it
@@ -69,18 +69,18 @@ downloaded from the releases page.
 
 ---
 
-## 2. NUTcracker (BLooperZ/nutcracker) — ★62 stars
+## 2. NUTcracker (BLooperZ/nutcracker) - ★62 stars
 
 This is the tool we're already using. Key findings from its issues:
 
 **AKOS Support Issue (#13):** The AKOS decoder was added in Oct 2022 specifically
 for a "remaster" project. The issue author "haywirephoenix" (same person behind
-MMUCS) was doing exactly what we're doing — extracting AKOS costumes for
+MMUCS) was doing exactly what we're doing - extracting AKOS costumes for
 upscaling. Key details:
 - AKOS had color palette issues (red channel used for transparency)
 - Some AKOS frames triggered an assertion error (removed assert from `akos.py`)
 - The developer (BLooperZ) acknowledged AKOS was "in development"
-- The issue is **closed as completed** — so the decoder is now stable
+- The issue is **closed as completed** - so the decoder is now stable
 
 **NUTcracker's `sputm room encode` + `sputm build`** is the reimport pipeline
 we've already documented, and there is NO built-in coordinate scaling.
@@ -99,9 +99,9 @@ engine reads resources in the original format and there's no mechanism for
 loading higher-resolution replacements.
 
 The only realistic paths for HD COMI are:
-1. **Patch original game files** (our approach — needs coordinate scaling)
-2. **Use MMUCS** (Godot replacement — no coordinate issues, but not a complete game yet)
-3. **Modify ScummVM C++ source** (engine fork — complex but could be complete)
+1. **Patch original game files** (our approach - needs coordinate scaling)
+2. **Use MMUCS** (Godot replacement - no coordinate issues, but not a complete game yet)
+3. **Modify ScummVM C++ source** (engine fork - complex but could be complete)
 
 ---
 
@@ -118,12 +118,12 @@ The only realistic paths for HD COMI are:
 
 ## Implications for Our Project
 
-1. **MMUCS is the most promising path forward** — it's a Godot-based SCUMM V8
+1. **MMUCS is the most promising path forward** - it's a Godot-based SCUMM V8
    viewer/runner built specifically for COMI modding. It can already render rooms
    and AKOS animations at any resolution. With export functionality coming, it
    might be the ideal platform for an HD remaster.
 
-2. **No coordinate-patching shortcuts exist** for native ScummVM — we'd be
+2. **No coordinate-patching shortcuts exist** for native ScummVM - we'd be
    writing the first SCUMM V8 coordinate scaler ourselves.
 
 3. **NUTcracker + MMUCS together** could be the complete pipeline:

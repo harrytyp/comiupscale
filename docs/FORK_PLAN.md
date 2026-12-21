@@ -1,4 +1,4 @@
-# ScummVM HD Fork — Technical Plan
+# ScummVM HD Fork - Technical Plan
 
 ## Overview
 
@@ -53,23 +53,23 @@ All coordinate reads/writes through the engine go through `_hdScale`.
 
 ```
 New files:
-  engines/scumm/hd_asset_manager.h     — HD asset manager header
-  engines/scumm/hd_asset_manager.cpp   — HD asset manager impl
+  engines/scumm/hd_asset_manager.h     - HD asset manager header
+  engines/scumm/hd_asset_manager.cpp   - HD asset manager impl
 
 Modified files:
-  engines/scumm/scumm.h                — add _hdScale, HDAssetManager ptr
-  engines/scumm/scumm.cpp              — init HD assets, set resolution
-  engines/scumm/room.cpp               — HD background loading
-  engines/scumm/room_scumm.cpp         — room scaling
-  engines/scumm/actor.h / actor.cpp    — coordinate * _hdScale
-  engines/scumm/boxes.cpp              — walkbox * _hdScale
-  engines/scumm/object.cpp             — object coords * _hdScale
-  engines/scumm/costume.cpp            — costume draw pos * _hdScale
-  engines/scumm/verb.cpp               — verb UI * _hdScale
-  engines/scumm/camera.cpp             — camera * _hdScale
-  engines/scumm/smush/smush_player.cpp — video positioning
-  engines/scumm/script_v8.cpp          — V8 opcode handlers for coords
-  graphics/surface.h / surface.cpp     — optional: HD surface support
+  engines/scumm/scumm.h                - add _hdScale, HDAssetManager ptr
+  engines/scumm/scumm.cpp              - init HD assets, set resolution
+  engines/scumm/room.cpp               - HD background loading
+  engines/scumm/room_scumm.cpp         - room scaling
+  engines/scumm/actor.h / actor.cpp    - coordinate * _hdScale
+  engines/scumm/boxes.cpp              - walkbox * _hdScale
+  engines/scumm/object.cpp             - object coords * _hdScale
+  engines/scumm/costume.cpp            - costume draw pos * _hdScale
+  engines/scumm/verb.cpp               - verb UI * _hdScale
+  engines/scumm/camera.cpp             - camera * _hdScale
+  engines/scumm/smush/smush_player.cpp - video positioning
+  engines/scumm/script_v8.cpp          - V8 opcode handlers for coords
+  graphics/surface.h / surface.cpp     - optional: HD surface support
 ```
 
 ### hd_manifest.json Format
@@ -100,7 +100,7 @@ Place a `hd_manifest.json` in the game directory next to COMI.LA0.
 ```
 
 Alternatively, for simplicity: scan `hd/` directory for `bg_*.png` files
-and match by numeric ID. No manifest needed for backgrounds — the manifest
+and match by numeric ID. No manifest needed for backgrounds - the manifest
 becomes useful later for per-object and per-costume overrides.
 
 ### Smush Video (Cutscenes)
@@ -109,7 +109,7 @@ SMUSH video is rendered separately from the room engine. Two options:
 1. Replace SMUSH videos with pre-upscaled versions (container format)
 2. Scale the SMUSH render surface within the fork
 
-Option 1 is simpler — replace `.SAN` files in the game data with 4x versions.
+Option 1 is simpler - replace `.SAN` files in the game data with 4x versions.
 Ubertrout's upscaled cutscenes are at archive.org/details/COMI_4k.
 
 ## Build Setup (Windows)
@@ -188,4 +188,4 @@ The v6 → v8 gap:
 ### Key insight from Happy-Ferret
 The core architecture (HD manifest + load-time swap + coordinate scaling)
 is sound and validated. The per-asset complexity (costumes, objects)
-is independent of the architecture — each can be tackled separately.
+is independent of the architecture - each can be tackled separately.

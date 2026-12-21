@@ -6,7 +6,7 @@ inside the game engine.
 
 ---
 
-## 1. RMHD — Room Header
+## 1. RMHD - Room Header
 
 **Location:** `ROOM/RMHD` in each `LFLF_{room}` chunk  
 **Size:** 32 bytes  
@@ -30,7 +30,7 @@ struct RoomHeaderV8 {
 
 ---
 
-## 2. BOXD — Walkbox Definitions
+## 2. BOXD - Walkbox Definitions
 
 **Location:** `ROOM/BOXD` in each room  
 **Size:** 8 + 4 + (numBoxes × 52) bytes  
@@ -52,7 +52,7 @@ struct BoxV8 {                            // 52 bytes each
 
 The count is stored as `uint32` right after the chunk header (8 bytes).
 
-**Must scale:** All 8 coordinate fields (`ulx`, `uly`, `urx`, `ury`, `lrx`, `lry`, `llx`, `lly`) → multiply by 4. Coordinate value `-32000` (0xFFFF8300) indicates an inactive box — do NOT scale these.
+**Must scale:** All 8 coordinate fields (`ulx`, `uly`, `urx`, `ury`, `lrx`, `lry`, `llx`, `lly`) → multiply by 4. Coordinate value `-32000` (0xFFFF8300) indicates an inactive box - do NOT scale these.
 
 **Example:** Box `(209,142)-(233,142)-(287,1)-(259,1)` would become `(836,568)-(932,568)-(1148,4)-(1036,4)`
 
@@ -60,18 +60,18 @@ The count is stored as `uint32` right after the chunk header (8 bytes).
 
 ---
 
-## 3. BOXM — Walkbox Connectivity Matrix
+## 3. BOXM - Walkbox Connectivity Matrix
 
 **Location:** `ROOM/BOXM` in each room  
 **Format:** A matrix of 0xFF-terminated byte sequences. Each box's entry lists the indices of adjacent/reachable boxes, ending with 0xFF.
 
 **Example from room 1:** `00 00 00 FF 01 01 01 FF`
 
-**Does it need scaling?** No — it contains box indices, not coordinates. Only the number of entries matters, and it stays the same.
+**Does it need scaling?** No - it contains box indices, not coordinates. Only the number of entries matters, and it stays the same.
 
 ---
 
-## 4. SCAL — Scale Data
+## 4. SCAL - Scale Data
 
 **Location:** `ROOM/SCAL` in each room  
 **Size:** 8 + (numScaleSlots × ?) bytes  
@@ -81,7 +81,7 @@ The count is stored as `uint32` right after the chunk header (8 bytes).
 
 ---
 
-## 5. OBIM → IMHD — Object Image Headers
+## 5. OBIM → IMHD - Object Image Headers
 
 **Location:** `ROOM/OBIM_{id}/IMHD`  
 **Size:** Variable (V8 format is ~80+ bytes)  
@@ -108,7 +108,7 @@ struct IMHDv8 {
 
 ---
 
-## 6. OBCD → CDHD — Object Code Headers
+## 6. OBCD → CDHD - Object Code Headers
 
 **Location:** `ROOM/RMSC/OBCD/CDHD`  
 **Format:** Contains object code header data including bounding boxes and flags for scripted object behavior.
@@ -117,7 +117,7 @@ May contain coordinate data for object interaction boxes. Needs further investig
 
 ---
 
-## 7. SCRP — Room Scripts (Bytecode)
+## 7. SCRP - Room Scripts (Bytecode)
 
 **Location:** `ROOM/SCRP_{id}`  
 **Size:** Variable, thousands of bytes per room  
@@ -142,7 +142,7 @@ others are runtime values pushed onto the stack.
 | `ROOM_SCREEN` | x, y | Room screen coordinates |
 | `ROOM_SCALE` | y1, y2, scale, ? | Room scale parameters |
 
-Most of these take their coordinates via **stack operations** — the X and Y
+Most of these take their coordinates via **stack operations** - the X and Y
 values are pushed as separate `pushWord`/`pushByte` instructions before the
 opcode call. This makes naive binary patching impossible.
 
@@ -151,12 +151,12 @@ opcode call. This makes naive binary patching impossible.
 2. Understanding which push operations feed into coordinate-consuming opcodes
 3. A bytecode rewriter that multiplies coordinate values by 4
 
-This is essentially a **script compiler/decompiler** — a major engineering
+This is essentially a **script compiler/decompiler** - a major engineering
 effort comparable to what the ScummVM team built for `descumm`.
 
 ---
 
-## 8. MAXS — Maximum Values Table
+## 8. MAXS - Maximum Values Table
 
 **Location:** Top-level chunk in LA0  
 **Format:** Contains game-wide maximum values including maximum X/Y dimensions, maximum number of objects, etc.
@@ -175,7 +175,7 @@ effort comparable to what the ScummVM team built for `descumm`.
 | **SCAL** (scale table) | Low | ~1 hour | Mostly unused in COMI, verify per room |
 | **IMHD** (object positions) | Low | ~2 hours | Multiply x/y/width/height for ~600 objects across 93 rooms |
 | **OBCD/CDHD** (code headers) | Medium | ~4 hours | Needs reverse engineering per room |
-| **SCRP** (scripts) | **Very High** | **Weeks–months** | Full bytecode analysis, disassembler, rewriter needed |
+| **SCRP** (scripts) | **Very High** | **Weeks-months** | Full bytecode analysis, disassembler, rewriter needed |
 | **MAXS** (max values) | Low | ~30 min | Simple scaling |
 
 ### The Script Problem

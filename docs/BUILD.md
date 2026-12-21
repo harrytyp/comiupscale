@@ -1,4 +1,4 @@
-# COMI-HD — Build Guide
+# COMI-HD - Build Guide
 
 The build system is in the `build/` directory. See [`build/BUILD.md`](../build/BUILD.md)
 for the complete build documentation.
@@ -20,9 +20,9 @@ bash build/build-all.sh windows
 ```
 
 **Build artifacts appear in `build/out/`:**
-- `build/out/scummvm` — Linux binary
-- `build/out/scummvm.exe` — Windows binary
+- `build/out/scummvm` - Linux binary
+- `build/out/scummvm.exe` - Windows binary
 
 The build system downloads all dependencies (LLVM MinGW toolchain, SDL2 source,
-zlib, libpng) from their official sources — no system packages beyond the
+zlib, libpng) from their official sources - no system packages beyond the
 basic C++ compiler are needed. See `build/BUILD.md` for details.

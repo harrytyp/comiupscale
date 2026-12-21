@@ -1,4 +1,4 @@
-# COMI Upscaled — Project Plan
+# COMI Upscaled - Project Plan
 
 ## Goal
 A playable 4x HD version of Curse of Monkey Island (SCUMM V8) via a
@@ -13,16 +13,16 @@ into the game's binary format. The engine renders at 4x native resolution,
 scaling coordinates at runtime. Original game data stays untouched.
 
 ### Why not reimport?
-- SCRP bytecodes push coordinates on a stack — binary patching 93 rooms
+- SCRP bytecodes push coordinates on a stack - binary patching 93 rooms
   of V8 bytecode requires a full disassembler/rewriter
 - RMHD/BOXD/IMHD coordinate patching is possible but pointless if scripts
   don't match
 - The reimport pipeline exists (NUTcracker room encode + build) but doesn't
-  scale anything — it encodes whatever you give it at original dimensions
+  scale anything - it encodes whatever you give it at original dimensions
 
 ### Why not MMUCS?
 - MMUCS is a viewer, not a game engine (no SCUMM Runner yet)
-- This produces a real ScummVM fork — works with the full game
+- This produces a real ScummVM fork - works with the full game
 
 ## Asset Inventory (extracted, 38,689 PNGs)
 - Backgrounds: 40 (35 standard 640x480, 5 panoramic up to 2096x480)
@@ -47,8 +47,8 @@ scaling coordinates at runtime. Original game data stays untouched.
 
 ### Phase 3: ScummVM Engine Modifications
 Core changes in `engines/scumm/`:
-- `HDAssetManager` — loads HD textures, falls back to originals
-- `room.cpp` — intercept room background load, swap with 4x HD PNG
+- `HDAssetManager` - loads HD textures, falls back to originals
+- `room.cpp` - intercept room background load, swap with 4x HD PNG
 - Internal resolution: 640x480 → 2560x1920 (4x)
 - Coordinate scaling: actor positions, walkboxes, object coords all *4
 - Render scaling: costume drawing, screen shake, effects
@@ -62,7 +62,7 @@ Core changes in `engines/scumm/`:
 
 ### Phase 5: Polish
 - Object HD sprites (600 objects)
-- Costume scaling (bottomless work — Happy-Ferret calls it "MASSIVE undertaking")
+- Costume scaling (bottomless work - Happy-Ferret calls it "MASSIVE undertaking")
 - UI/element scaling
 - Cutscene rendering at HD (SMUSH video)
 
@@ -108,13 +108,13 @@ Core changes in `engines/scumm/`:
 ```
 
 ## Key Decisions
-- **4x scale** (2560x1920) — clean integer multiple of 640x480
-- **Anime model** (realesrgan-x4plus-anime) — best for COMI's hand-drawn art
-- **External HD assets** — no game file patching, `hd/` directory next to game data
-- **C++ ScummVM fork** — the only practical path for native HD gameplay
+- **4x scale** (2560x1920) - clean integer multiple of 640x480
+- **Anime model** (realesrgan-x4plus-anime) - best for COMI's hand-drawn art
+- **External HD assets** - no game file patching, `hd/` directory next to game data
+- **C++ ScummVM fork** - the only practical path for native HD gameplay
 
 ## Reference People
-- **Happy-Ferret** (Mark Bauermeister) — has working ScummVM fork with HD
+- **Happy-Ferret** (Mark Bauermeister) - has working ScummVM fork with HD
   backgrounds for SCUMM v6. Patreon: patreon.com/HappyFerret
-- **Laserschwert** — did early ESRGAN upscales of COMI assets (2020)
-- **haywirephoenix** — MMUCS creator, SCUMM V8 modding
+- **Laserschwert** - did early ESRGAN upscales of COMI assets (2020)
+- **haywirephoenix** - MMUCS creator, SCUMM V8 modding

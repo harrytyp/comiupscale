@@ -55,7 +55,7 @@ All 38,689 PNGs at 4×:
   --with-sdl-prefix=/tmp/mingw_prefix
 ```
 
-Trap: engine name is `scumm-7-8` (hyphen), not `scumm_7_8`. Underscore is silently ignored by configure → only builds v0–6.
+Trap: engine name is `scumm-7-8` (hyphen), not `scumm_7_8`. Underscore is silently ignored by configure → only builds v0-6.
 
 Make produces `scummvm.exe` (~88 MB). Bundled: `SDL2.dll`, `zlib1.dll`.
 
@@ -88,13 +88,13 @@ Four-step compositing onto a 2560×1920 RGBA surface:
              copyRectToScreen() → display
 ```
 
-**Step 1** — `HDAssetManager::loadBackground(room, surf)` loads `hd/backgrounds/bg_NNNN.png` from disk. Converted from RGB→RGBA for compositing. If no HD background exists, the 8-bit framebuffer is software-upscaled (nearest-neighbor + palette lookup) as fallback.
+**Step 1** - `HDAssetManager::loadBackground(room, surf)` loads `hd/backgrounds/bg_NNNN.png` from disk. Converted from RGB→RGBA for compositing. If no HD background exists, the 8-bit framebuffer is software-upscaled (nearest-neighbor + palette lookup) as fallback.
 
-**Step 2** — `HDObjectManager` draws HD object PNGs at their scaled screen coordinates. Objects from OBIMs with `img_count > 0` are rendered alpha-blended over the background. Objects without image data (trigger volumes, hotspots) are skipped.
+**Step 2** - `HDObjectManager` draws HD object PNGs at their scaled screen coordinates. Objects from OBIMs with `img_count > 0` are rendered alpha-blended over the background. Objects without image data (trigger volumes, hotspots) are skipped.
 
-**Step 3** — `HDCostumeManager` tracks visible actors in the current frame, loads the corresponding HD costume frame PNG (`hd/costumes/LFLF_NNNN_AKOS_NNNN_aframe_NNN.png`) by matching AKOS index + frame number. Alpha-blended at 4× scaled position.
+**Step 3** - `HDCostumeManager` tracks visible actors in the current frame, loads the corresponding HD costume frame PNG (`hd/costumes/LFLF_NNNN_AKOS_NNNN_aframe_NNN.png`) by matching AKOS index + frame number. Alpha-blended at 4× scaled position.
 
-**Step 4** — `HDFontManager` intercepts `drawChar()` calls. HD font glyphs (`hd/fonts/font_NN/`) replace the 8-bit bitmap font characters. Dialogue and UI text rendered at HD resolution.
+**Step 4** - `HDFontManager` intercepts `drawChar()` calls. HD font glyphs (`hd/fonts/font_NN/`) replace the 8-bit bitmap font characters. Dialogue and UI text rendered at HD resolution.
 
 ### Coordinate scaling
 
@@ -102,7 +102,7 @@ SD coordinates ↦ HD coordinates via `_hdScale` (= `hdBackground.w / _screenWid
 
 ### HDAssetManager (patches/hd_asset_manager.cpp)
 
-Reads PNGs from the `hd/` subdirectory (configurable via `hd_path` in scummvm.ini). Uses ScummVM's `PNGDecoder`. Caches nothing — disk reads per frame (ponytail: add LRU cache if frame-rate becomes a problem).
+Reads PNGs from the `hd/` subdirectory (configurable via `hd_path` in scummvm.ini). Uses ScummVM's `PNGDecoder`. Caches nothing - disk reads per frame (ponytail: add LRU cache if frame-rate becomes a problem).
 
 ### Files
 

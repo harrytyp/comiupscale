@@ -31,7 +31,7 @@ SD-rendered 8-bit costume output AFTER it was correctly processed by the AKOS.
 
 **Pros:** Full animation, correct position, correct transparency (palette index 
 0 handling), works for ALL costumes, immediate result
-**Cons:** No RealESRGAN crispness — same 4x pixel-art quality as the background 
+**Cons:** No RealESRGAN crispness - same 4x pixel-art quality as the background 
 compositing (step 2)
 
 ### Phase 2: Add RealESRGAN frames back (when available)
@@ -39,7 +39,7 @@ Once all frames are extracted and upscaled:
 1. For each actor, record which AKSQ cel index is being displayed
 2. On the next frame, pre-load the HD PNG for that cel
 3. Composite the HD PNG over the upscaled SD output
-4. Only applies to cels where HD PNG exists — all others use SD upscale
+4. Only applies to cels where HD PNG exists - all others use SD upscale
 
 ## Implementation order
 1. Replace hasCostume/loadCostume calls with SD interception
@@ -49,6 +49,6 @@ Once all frames are extracted and upscaled:
 
 ## Key code locations
 - gfx.cpp, line ~1414: Current HD costume overlay loop (Step 2.6)
-- akos.cpp, line 93: `costumeDecodeData` — AKSQ processing
-- actor.cpp, line 2522: `drawActorCostume` — SD rendering entry point
-- base-costume.h, line 160: `drawCostume` — draws to virtual screen
+- akos.cpp, line 93: `costumeDecodeData` - AKSQ processing
+- actor.cpp, line 2522: `drawActorCostume` - SD rendering entry point
+- base-costume.h, line 160: `drawCostume` - draws to virtual screen
