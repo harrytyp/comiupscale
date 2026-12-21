@@ -1,38 +1,38 @@
-# Pruefung vor jeder Auslieferung
+# Verification before every release
 
-Ein Aufruf, vier Punkte, Rueckgabewert 0 nur wenn alles stimmt:
+One call, four checks, exit code 0 only when everything passes:
 
     bash scripts/verify_release.sh
 
-| Punkt | Was geprueft wird | Schwelle |
-|-------|-------------------|----------|
-| 1 | Linux-Engine vorhanden und startfaehig | muss starten |
-| 1b | Windows-Binary juenger als die Engine-Quellen | Datum |
-| 2 | HD-Assets gegen `docs/asset-manifest.txt` | 26661 Dateien (26662 Manifestzeilen mit Kopfzeile, 26661 Pfade), keine Abweichung; prueft `scripts/asset_manifest.py --check` |
-| 3 | Texture-Packs enthalten jede Datei genau einmal | fehlt 0, doppelt 0, fremd 0 |
-| 4 | Raumvergleich, neuestes `gleicher_frame.csv` unter `reports/*/` (`/opt/data/projects/comi-hd/reports/*/gleicher_frame.csv`) | kein Raum ueber 10 Prozent, Mittel unter 1 Prozent |
+| Check | What is checked | Threshold |
+|-------|-----------------|-----------|
+| 1 | Linux engine present and able to start | must start |
+| 1b | Windows binary newer than the engine sources | date |
+| 2 | HD assets against `docs/asset-manifest.txt` | 26661 files (26662 manifest lines with header, 26661 paths), no deviation; runs `scripts/asset_manifest.py --check` |
+| 3 | Texture packs contain every file exactly once | missing 0, duplicate 0, foreign 0 |
+| 4 | Room comparison, newest `gleicher_frame.csv` under `reports/*/` (`/opt/data/projects/comi-hd/reports/*/gleicher_frame.csv`) | no room above 10 percent, mean below 1 percent |
 
-## Raumvergleich selbst messen
+## Measure the room comparison yourself
 
-    bash harness/make_save.sh                      # Spielstand anlegen, einmalig
+    bash harness/make_save.sh                      # create savegame, one time
     ./venv/bin/python3 harness/final_sweep.py $(ls -d reports/sd/*/ | xargs -n1 basename)
 
-Ergebnis: `gleicher_frame.csv` mit `abweichung` und `ueber40_prozent` je Raum. Gemessen wird
-das 8-Bit-Bild gegen die HD-Komposition **desselben Frames**, der Raum wird ueber den
-Spielstand und `startScene` angesprungen.
+Result: `gleicher_frame.csv` with `abweichung` and `ueber40_prozent` per room. Measured is
+the 8-bit image against the HD composition **of the same frame**, the room is entered via the
+savegame and `startScene`.
 
-Einzelnen Raum untersuchen:
+Investigate a single room:
 
-    ./venv/bin/python3 harness/steps_room.py 25        # Abweichung je Aufbaustufe
-    ./venv/bin/python3 harness/steps_diff.py 25        # was eine Stufe aendert
+    ./venv/bin/python3 harness/steps_room.py 25        # deviation per build step
+    ./venv/bin/python3 harness/steps_diff.py 25        # what a step changes
 
-## Was gemessen wird und was nicht
+## What is measured and what is not
 
-Gemessen wird, ob die HD-Ebene zeigt, was die Engine im 8-Bit-Bild zeigt. Nicht gemessen wird,
-ob die HD-Kunst selbst gut aussieht; das ist eine andere Frage und braucht Augen.
+Measured is whether the HD layer shows what the engine shows in the 8-bit image. Not measured is
+whether the HD art itself looks good; that is a different question and needs eyes.
 
-## Aufnahmen
+## Captures
 
-`projects/comi-hd/work/dumps/` (nicht /tmp, das kann jederzeit verloren gehen). Der
-Aufnahmelauf beendet sich selbst ueber `HD_EXIT_AFTER`, damit keine halben Dateien entstehen.
-`harness/dumps.py` prueft jede Datei gegen ihre Kopfzeile, bevor verglichen wird.
+`projects/comi-hd/work/dumps/` (not /tmp, that can be lost at any time). The
+capture run terminates itself via `HD_EXIT_AFTER`, so no partial files are left.
+`harness/dumps.py` checks every file against its header before comparing.

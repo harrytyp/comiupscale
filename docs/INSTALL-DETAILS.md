@@ -1,11 +1,11 @@
-# COMI-HD — Installationsdetails
+# COMI-HD - Installation Details
 
-Dieses Dokument enthält die Detailabschnitte aus dem früheren `README.md`
-(Spiel besorgen, Download-Pakete, manuelle Installation, Cutscenes, Selbstbau,
-Steuerung, Konfiguration, technische Details, Repository-Struktur,
-Danksagungen und Lizenz). Der Nutzerweg steht im Launcher und in
-[`LAUNCHER.md`](LAUNCHER.md); die Kurzfassung mit den drei Wegen steht in
-[`../README.md`](../README.md). Probleme und bekannte Fehler stehen in
+This document contains the detailed sections from the earlier `README.md`
+(getting the game, download packages, manual installation, cutscenes, building
+from source, controls, configuration, technical details, repository structure,
+acknowledgments and license). The user path is in the launcher and in
+[`LAUNCHER.md`](LAUNCHER.md); the summary with the three paths is in
+[`../README.md`](../README.md). Problems and known issues are in
 [`FAQ.md`](FAQ.md).
 
 ## Path A: Quick Start (Download & Play)
@@ -16,8 +16,8 @@ You need a **legal copy of "The Curse of Monkey Island"**.
 
 | Source | Link | Price |
 |--------|------|:-----:|
-| **Steam** | https://store.steampowered.com/app/730820/ | ~€5 |
-| **GOG** | https://www.gog.com/en/game/the_curse_of_monkey_island | ~€5, DRM-free |
+| **Steam** | https://store.steampowered.com/app/730820/ | ~EUR5 |
+| **GOG** | https://www.gog.com/en/game/the_curse_of_monkey_island | ~EUR5, DRM-free |
 
 Copy these files into a `game/` folder:
 - `COMI.LA0`, `COMI.LA1`, `COMI.LA2`, `RESOURCE/`
@@ -69,14 +69,14 @@ Costumes are unchanged since v1.0.4; the installer still fetches them because th
 **Final folder structure:**
 ```
 your-game-folder/
-├── game/              ← your COMI game data (COMI.LA0, etc.)
-├── hd/                ← HD textures (from release ZIPs)
-├── scummvm.exe        ← from GitHub Releases
-├── SDL2.dll           ← Windows: built with audio support
-├── zlib1.dll          ← Windows: from MinGW
-├── scummvm.ini        ← from release/windows/
-├── start_comi_hd.bat  ← from release/windows/
-└── playback_comi_hd.bat
+|--- game/              <- your COMI game data (COMI.LA0, etc.)
+|--- hd/                <- HD textures (from release ZIPs)
+|--- scummvm.exe        <- from GitHub Releases
+|--- SDL2.dll           <- Windows: built with audio support
+|--- zlib1.dll          <- Windows: from MinGW
+|--- scummvm.ini        <- from release/windows/
+|--- start_comi_hd.bat  <- from release/windows/
+`--- playback_comi_hd.bat
 ```
 
 ### Checking and repairing an install
@@ -115,7 +115,7 @@ entries and leaves existing valid files untouched.
 
 ### 3. 4K Cutscenes (Optional)
 For 4K upscaled cutscenes by **ubertrout** (~6 GB):
-📥 https://archive.org/details/COMI_4k
+https://archive.org/details/COMI_4k
 Extract into `hd/videos/` as `<SAN>.mp4` (the game looks up `<hd_path>/videos/<SAN>.mp4` and skips
 archive.org's `.ia.mp4` side files). `setup.sh`, `scripts/install.sh --holen` and the express
 wizard download these videos automatically; `scripts/install.sh --trocken` shows the plan without
@@ -147,7 +147,7 @@ python scripts/extract_all_raw.py /path/to/COMI --outdir extracted/
 python scripts/extract_akos.py /path/to/COMI/COMI.LA0 extracted/
 ```
 
-> **Note:** This repo includes a **custom NUTcracker fork** at `tools/nutcracker/` with AKOS costume decoder support added specifically for COMI HD. The original NUTcracker does not support AKOS decoding. See [`SCRIPT_INVENTORY.md`](SCRIPT_INVENTORY.md) for details on all extraction scripts.
+> **Note:** This repo includes a **custom NUTcracker fork** at `tools/nutcracker/` with AKOS costume decoder support added specifically for COMI HD. The original NUTcracker does not support AKOS decoding. See [`SCRIPT_INVENTORY.md`](../archive/docs-20261220/SCRIPT_INVENTORY.md) for details on all extraction scripts.
 
 See `scripts/full_pipeline.sh` for the full automated extraction pipeline:
 ```bash
@@ -174,7 +174,7 @@ python scripts/batch_upscale_costumes.py --input extracted/ --output hd/ --model
 bash scripts/full_pipeline.sh --game /path/to/COMI --skip-build
 ```
 
-The build uses the `realesrgan-x4plus-anime` model (or `realesrgan-x4plus` for photorealism). Each asset is upscaled 4× independently.
+The build uses the `realesrgan-x4plus-anime` model (or `realesrgan-x4plus` for photorealism). Each asset is upscaled 4x independently.
 
 The PyTorch route (`scripts/upscale_esrgan.py`) expects the weights in `models/<model>.pth` and writes
 `upscale_manifest.json` next to its output, recording the model name, the SHA256 of the weights and the mask
@@ -238,14 +238,14 @@ Result: `build/install/sdl2-mingw/bin/SDL2.dll` (7.4 MB, with directsound/wasapi
 
 ```
 your-game-folder/
-├── game/              ← your COMI game data
-├── hd/                ← your upscaled HD textures (from step B2)
-├── scummvm.exe        ← from build/out/ (step B3)
-├── SDL2.dll           ← built with audio (step B3)
-├── zlib1.dll          ← from MinGW (build/install/mingw-prefix/bin/)
-├── scummvm.ini        ← from release/windows/scummvm.ini
-├── start_comi_hd.bat  ← from release/windows/
-└── playback_comi_hd.bat
+|--- game/              <- your COMI game data
+|--- hd/                <- your upscaled HD textures (from step B2)
+|--- scummvm.exe        <- from build/out/ (step B3)
+|--- SDL2.dll           <- built with audio (step B3)
+|--- zlib1.dll          <- from MinGW (build/install/mingw-prefix/bin/)
+|--- scummvm.ini        <- from release/windows/scummvm.ini
+|--- start_comi_hd.bat  <- from release/windows/
+`--- playback_comi_hd.bat
 ```
 
 ## Controls
@@ -273,16 +273,16 @@ Key options in `scummvm.ini` under `[comi]`:
 ### ScummVM Fork
 - **Base:** ScummVM (custom fork)
 - **HD Asset Manager:** Loads external textures from `hd/` directory
-- **Coordinate Scaling:** Automatic SD→HD coordinate mapping at runtime
+- **Coordinate Scaling:** Automatic SD->HD coordinate mapping at runtime
 - **Engine Support:** SCUMM v0-v6, v7 & v8 (COMI, Full Throttle, The Dig, etc.)
 - **Build:** LLVM MinGW cross-compile (Windows) + GCC (Linux)
 
 ### HD Assets
 - **Upscaling:** RealESRGAN `x4plus_anime_6B` model
-- **Backgrounds:** Original ROOM/IMAG → PNG → 4x upscale → PNG
-- **Costumes:** AKOS → PNG frames → 4x upscale → PNG
+- **Backgrounds:** Original ROOM/IMAG -> PNG -> 4x upscale -> PNG
+- **Costumes:** AKOS -> PNG frames -> 4x upscale -> PNG
 - **Objects:** 600 foreground + 234 layer textures
-- **Videos:** HNM → MP4 → 4x upscale (Topaz) → MP4
+- **Videos:** HNM -> MP4 -> 4x upscale (Topaz) -> MP4
 
 ### HD Pack Manifest
 An HD pack is a directory with `backgrounds/`, `objects/` and optionally `costumes/`, `fonts/`,
@@ -308,19 +308,19 @@ original animation.
 
 ```
 comiupscale/
-├── README.md                  ← This file
-├── build/                     ← Build system (self-contained)
-│   ├── BUILD.md               ← Detailed build guide
-│   └── build-all.sh           ← Main build script
-├── release/windows/           ← Config files, launchers
-├── scummvm/fork/              ← Modified ScummVM source
-│   └── engines/scumm/         ← HD rendering engine
-├── scripts/                   ← Extraction, upscaling, testing
-│   ├── full_pipeline.sh       ← End-to-end: extract → upscale → build
-│   ├── extract_akos.py        ← AKOS costume extraction
-│   ├── upscale_esrgan.py      ← RealESRGAN batch upscale
-│   └── ...
-└── docs/                      ← Technical documentation
+|--- README.md                  <- This file
+|--- build/                     <- Build system (self-contained)
+|   |--- BUILD.md               <- Detailed build guide
+|   `--- build-all.sh           <- Main build script
+|--- release/windows/           <- Config files, launchers
+|--- scummvm/fork/              <- Modified ScummVM source
+|   `--- engines/scumm/         <- HD rendering engine
+|--- scripts/                   <- Extraction, upscaling, testing
+|   |--- full_pipeline.sh       <- End-to-end: extract -> upscale -> build
+|   |--- extract_akos.py        <- AKOS costume extraction
+|   |--- upscale_esrgan.py      <- RealESRGAN batch upscale
+|   `--- ...
+`--- docs/                      <- Technical documentation
 ```
 
 ## Documentation Index
@@ -328,7 +328,7 @@ comiupscale/
 | File | Contents |
 |------|----------|
 | [`build/BUILD.md`](../build/BUILD.md) | Detailed build guide (prerequisites, steps, troubleshooting) |
-| [`scripts/full_pipeline.sh`](../scripts/full_pipeline.sh) | End-to-end automation: extract → upscale → build → play |
+| [`scripts/full_pipeline.sh`](../scripts/full_pipeline.sh) | End-to-end automation: extract -> upscale -> build -> play |
 | [`v8-rendering-pipeline.md`](v8-rendering-pipeline.md) | COMI V8 Rendering Pipeline: FLOBJs, AKOS, Verb-System, HD-Compositing |
 | [`HD_MANIFEST_SPEC.md`](HD_MANIFEST_SPEC.md) | HD manifest format for custom asset mapping |
 | [`TEXTURE_MASK_PIPELINE.md`](TEXTURE_MASK_PIPELINE.md) | Texture pipeline and the object mask: where the mask lives, the rule that separates mask from artwork, the fix step and its verification |

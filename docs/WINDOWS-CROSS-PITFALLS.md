@@ -1,93 +1,91 @@
-# Windows-Cross-Build — die Fallen und warum sie zu sind
+# Windows Cross-Build - the Pitfalls and Why They Are Closed
 
-Jeder Fehler hier sieht gleich aus: `Checking for SDL... no`, `Error 1` oder `expected int or
-identifier, got -`. Die Ursache ist jedes Mal eine andere. Diese Datei ist die Reihenfolge, in der
-man sie abarbeitet, damit niemand sie neu suchen muss.
+Every error here looks the same: `Checking for SDL... no`, `Error 1` or `expected int or
+identifier, got -`. The cause is different every time. This file is the order in which
+one works through them, so nobody has to search anew.
 
-## 1. Zuerst das Log behalten
+## 1. First keep the log
 
-`configure` und `make` schreiben ihre vollständige Ausgabe nach
-`scummvm/fork/build-windows/configure.log` und `build-windows/make.log`. Ein `| tail -5` im Skript
-verschluckt genau die Zeile, die den Grund nennt — bei fünf verschiedenen Fehlern war das der
-Fall.
+`configure` and `make` write their full output to
+`scummvm/fork/build-windows/configure.log` and `build-windows/make.log`. A `| tail -5` in the script
+swallows exactly the line that names the reason - that was the case with five different errors.
 
-Der eigentliche Grund steht fast immer in **`config.log`**, nicht in `configure.log`. Dort ist der
-Test-Compile mit Compiler-Aufruf und Fehlerausgabe protokolliert; `configure.log` sagt nur „no".
+The actual reason is almost always in **`config.log`**, not in `configure.log`. There the
+test compile with compiler invocation and error output is logged; `configure.log` only says "no".
 
-## 2. Prüfen, welcher Compiler läuft
+## 2. Check which compiler runs
 
-Steht im `config.log` ein `g++` ohne `x86_64-w64-mingw32-`-Präfix, war es der Host-Compiler.
-Symptom: `unrecognized command-line option '-mwindows'`. `configure` wählt den Cross-Compiler nicht
-zuverlässig selbst, deshalb setzt `_build-scummvm-windows.sh` `CC` und `CXX` explizit.
+If `config.log` contains a `g++` without `x86_64-w64-mingw32-` prefix, it was the host compiler.
+Symptom: `unrecognized command-line option '-mwindows'`. `configure` does not select the cross compiler
+reliably by itself, which is why `_build-scummvm-windows.sh` sets `CC` and `CXX` explicitly.
 
-## 3. SDL2 liegt NICHT im mingw-prefix
+## 3. SDL2 is NOT in the mingw prefix
 
-Es baut nach `build/install/sdl2-mingw`. Alle vier Stellen müssen stimmen:
+It builds to `build/install/sdl2-mingw`. All four places must be right:
 
-- `PKG_CONFIG_PATH` (sonst „Checking for SDL... no")
-- `CPPFLAGS` mit `-I…/include/SDL2` (sonst scheitert der Test-Compile)
-- `LDFLAGS` mit `-L…/lib` (sonst scheitert der Test-Link)
-- `--with-sdl-prefix` in den Configure-Argumenten
+- `PKG_CONFIG_PATH` (otherwise "Checking for SDL... no")
+- `CPPFLAGS` with `-I.../include/SDL2` (otherwise the test compile fails)
+- `LDFLAGS` with `-L.../lib` (otherwise the test link fails)
+- `--with-sdl-prefix` in the configure arguments
 
-## 4. pkg-config für Cross-Builds
+## 4. pkg-config for cross builds
 
-`configure` benennt das Werkzeug um: bei einem Host ungleich Build-Host sucht es
-`x86_64-w64-mingw32-pkg-config` (Zeile ~3973). Das gibt es nicht, Ergebnis: `pkg-config... no` und
-danach `SDL... no`. Lösung: ein Wrapper im Shim-Verzeichnis
+`configure` renames the tool: when host differs from build host it searches
+`x86_64-w64-mingw32-pkg-config` (line ~3973). That does not exist, result: `pkg-config... no` and
+then `SDL... no`. Solution: a wrapper in the shim directory
 
 ```sh
 #!/bin/sh
 exec pkg-config "$@"
 ```
 
-plus `PKG_CONFIG_LIBDIR` auf die beiden Prefixe, damit pkg-config nicht in die Host-Bibliotheken
-greift.
+plus `PKG_CONFIG_LIBDIR` to the two prefixes, so pkg-config does not reach into the host libraries.
 
-## 5. Zeilenenden
+## 5. Line endings
 
-`Makefile.common` und `dists/scummvm.rc` hatten CRLF. GNU make unter Linux verzeiht das, macOS und
-MSYS2 nicht:
+`Makefile.common` and `dists/scummvm.rc` had CRLF. GNU make under Linux forgives that, macOS and
+MSYS2 do not:
 
-- `Makefile.common`: die Fortsetzung `\` + CR bricht die `sed`-Zeile ab
+- `Makefile.common`: the continuation `\` + CR breaks the `sed` line
   (`unterminated 's' command`)
-- `dists/scummvm.rc`: `llvm-rc` meldet `expected int or identifier, got -`
+- `dists/scummvm.rc`: `llvm-rc` reports `expected int or identifier, got -`
 
-`.gitattributes` hält `.rc`, `.rh`, `.manifest`, `.sh` auf LF und `.bat` auf CRLF.
+`.gitattributes` keeps `.rc`, `.rh`, `.manifest`, `.sh` on LF and `.bat` on CRLF.
 
-## 6. `sed`-Regeln nicht mit `-` entschärfen
+## 6. Do not defuse `sed` rules with `-`
 
-`-$(QUIET)sed …` ruft auf manchen Hosts ein Programm namens `-sed` auf (Error 127), weil der
-Fehler-Ignorier-Strich vor der Variablen expansionsteht. Tragfähig ist `{ … ; } || :`.
+`-$(QUIET)sed ...` calls a program named `-sed` on some hosts (Error 127), because the
+error-ignore dash stands before the variable expansion. Viable is `{ ... ; } || :`.
 
-Der Trenner `:` in `s:…:…:` kollidiert außerdem mit dem Doppelpunkt in `[[:space:]]`. `|` als
-Trenner funktioniert überall.
+The separator `:` in `s:...:...:` also collides with the colon in `[[:space:]]`. `|` as
+separator works everywhere.
 
-## 7. Nicht-ASCII im VERSIONINFO-Block
+## 7. Non-ASCII in the VERSIONINFO block
 
-`llvm-rc` verweigert `\xA9` in einem Nicht-Unicode-String:
+`llvm-rc` refuses `\xA9` in a non-Unicode string:
 
 ```
 Non-ASCII 8-bit codepoint (169) can't occur in a non-Unicode string
 ```
 
-Deshalb steht dort `Copyright (C)` statt `Copyright ©`.
+Therefore it says `Copyright (C)` instead of `Copyright ©`.
 
-## 8. macOS: falscher Preprocessor für Ressourcen
+## 8. macOS: wrong preprocessor for resources
 
-`llvm-windres` nimmt auf macOS Apples `/usr/bin/clang`, der für Darwin vorverarbeitet. `llvm-rc`
-kann die Ausgabe nicht lesen (`expected int or identifier, got -`). Der Preprocessor muss deshalb
-explizit auf den MinGW-clang zeigen:
+`llvm-windres` uses Apple's `/usr/bin/clang` on macOS, which preprocesses for Darwin. `llvm-rc`
+cannot read the output (`expected int or identifier, got -`). The preprocessor must therefore
+point explicitly to the MinGW clang:
 
 ```sh
 make WINDRES="$LLVM_TOOLCHAIN/x86_64-w64-mingw32-windres \
   --preprocessor=$LLVM_TOOLCHAIN/x86_64-w64-mingw32-gcc --preprocessor-arg=-E"
 ```
 
-Als **Make-Variable**, nicht als Umgebungsvariable: `config.mk` schreibt
-`WINDRES := x86_64-w64-mingw32-windres` und überschreibt eine exportierte Variable.
+As a **make variable**, not as an environment variable: `config.mk` writes
+`WINDRES := x86_64-w64-mingw32-windres` and overrides an exported variable.
 
-## 9. Der Weg über den fertigen Stand
+## 9. The path via the finished state
 
-`config.log` und `make.log` liegen nach einem Lauf im Klon. Wer einen neuen Fehler sieht: erst
-`config.log` nach dem letzten Test-Compile lesen, dann `make.log` nach der Zeile vor `Error 1`.
-Alles andere ist Raten.
+`config.log` and `make.log` are in the clone after a run. If you see a new error: first
+read `config.log` for the last test compile, then `make.log` for the line before `Error 1`.
+Everything else is guessing.

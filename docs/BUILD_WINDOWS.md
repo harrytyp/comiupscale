@@ -1,10 +1,10 @@
-# Windows-Binary bauen
+# Building the Windows binary
 
-Das ausgelieferte `release/windows/scummvm.exe` ist aelter als die Engine-Aenderungen. In dieser
-Umgebung gibt es keinen Cross-Compiler (kein mingw), deshalb muss es auf Windows oder in einer CI
-gebaut werden. Der Linux-Weg ist davon unabhaengig.
+The shipped `release/windows/scummvm.exe` is older than the engine changes. In this
+environment there is no cross-compiler (no mingw), so it has to be built on Windows or in a CI.
+The Linux path is independent of this.
 
-## Auf Windows (MSYS2, empfohlen)
+## On Windows (MSYS2, recommended)
 
     pacman -S mingw-w64-x86_64-toolchain mingw-w64-x86_64-SDL2 mingw-w64-x86_64-libpng \
               mingw-w64-x86_64-zlib mingw-w64-x86_64-freetype mingw-w64-x86_64-make git
@@ -12,19 +12,19 @@ gebaut werden. Der Linux-Weg ist davon unabhaengig.
     ./configure --host=mingw32 --enable-release
     make -j"$(nproc)"
 
-Ergebnis: `scummvm/fork/scummvm.exe`. Danach
+Result: `scummvm/fork/scummvm.exe`. Then
 
     cp scummvm.exe ../../release/windows/
 
-und in `release/windows` pruefen, dass es startet.
+and check in `release/windows` that it starts.
 
-## In einer CI
+## In a CI
 
-Ein Windows-Runner mit MSYS2 erledigt dasselbe in einem Schritt; die Befehle oben sind die
-vollstaendige Kette. Wichtig: danach `scripts/verify_release.sh` laufen lassen, damit das
-Binary nicht wieder altert.
+A Windows runner with MSYS2 does the same in one step; the commands above are the
+complete chain. Important: run `scripts/verify_release.sh` afterwards so the
+binary does not age again.
 
-## Was das Tor prueft
+## What the gate checks
 
-`scripts/verify_release.sh` vergleicht das Datum von `release/windows/scummvm.exe` mit dem
-juengsten Commit der Engine-Quellen. Ist das Binary aelter, meldet das Tor einen offenen Punkt.
+`scripts/verify_release.sh` compares the date of `release/windows/scummvm.exe` with the
+newest commit of the engine sources. If the binary is older, the gate reports an open item.

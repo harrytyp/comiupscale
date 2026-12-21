@@ -1,51 +1,51 @@
 # Project Structure & Architecture
 
-## One Repo — Full Fork Source
+## One Repo - Full Fork Source
 
 **`harrytyp/comiupscale`** on GitHub contains the full ScummVM fork source
-with pre-configured build config. Clone, build, run — no patch step needed.
+with pre-configured build config. Clone, build, run - no patch step needed.
 
 ```
 comiupscale/
-├── scummvm/                       ← All fork-related
-│   ├── fork/                      ← ScummVM source tree with HD changes
-│   │   ├── engines/scumm/hd_*.cpp/.h  ← HD managers
-│   │   ├── engines/scumm/gfx.cpp      ← HD composite rendering
-│   │   ├── engines/scumm/scumm.cpp/h  ← Manager init, state
-│   │   ├── engines/scumm/charset.cpp  ← Font recording hook
-│   │   ├── engines/scumm/module.mk    ← Build entries
-│   │   ├── config.h                  ← PRE-CONFIGURED (tracked)
-│   │   ├── config.mk                 ← PRE-CONFIGURED (tracked)
-│   │   └── ...full ScummVM tree...
-│   └── patches/                  ← HD patch files for reference
-├── config/                        ← Configuration (tracked)
-│   ├── hd_manifest.json           ← HD asset catalog
-│   ├── object_map.json            ← DOBJ object→filename mapping
-│   └── upscale/                   ← Batch upscale scripts
-├── docs/                          ← All documentation
-├── launcher/                      ← COMI HD Launcher (Rust 2024 + Rune, Paket comi-hd-launcher)
-├── scripts/                       ← Pipeline scripts
-├── setup_wizard/                  ← MI3-themed setup wizard (Python package)
-├── setup.py                       ← Wizard entry point
-├── setup.sh                       ← Quick-start script
-├── tests/                         ← Test files
-├── tools/                         ← Third-party tools
-│   ├── nutcracker/                ← Export tool (Python source)
-│   ├── fonts/                     ← Font-Sheet-Builder (Python)
-│   ├── nutcracker-Windows_X64/    ← nicht mehr im Repo (heute tools/nutcracker/)
-│   └── realesrgan-ncnn-vulkan-*  ← nicht mehr im Repo (kein Ersatz in tools/)
-├── assets/                        ← User-generated (untracked, gitignored)
-│   ├── extracted/                 ← Original 640×480 PNGs
-│   └── upscaled/                  ← 4K upscaled PNGs (backgrounds, objects,
-│                                      costumes, fonts, cutscenes)
-├── game/                          ← Game runtime data (untracked, gitignored)
-│   ├── COMI.LA0/1/2              ← Game archives
-│   ├── RESOURCE/                  ← Original SAN cutscenes, NUT fonts, BUN audio
-│   └── hd/                       ← HD deploy target (generated)
-├── dumps/                         ← Raw COMI resource dumps (untracked)
-├── README.md
-├── requirements.txt               ← Python deps (numpy, pillow, typer)
-└── .gitignore
+|--- scummvm/                       <- All fork-related
+|   |--- fork/                      <- ScummVM source tree with HD changes
+|   |   |--- engines/scumm/hd_*.cpp/.h  <- HD managers
+|   |   |--- engines/scumm/gfx.cpp      <- HD composite rendering
+|   |   |--- engines/scumm/scumm.cpp/h  <- Manager init, state
+|   |   |--- engines/scumm/charset.cpp  <- Font recording hook
+|   |   |--- engines/scumm/module.mk    <- Build entries
+|   |   |--- config.h                  <- PRE-CONFIGURED (tracked)
+|   |   |--- config.mk                 <- PRE-CONFIGURED (tracked)
+|   |   `--- ...full ScummVM tree...
+|   `--- patches/                  <- HD patch files for reference
+|--- config/                        <- Configuration (tracked)
+|   |--- hd_manifest.json           <- HD asset catalog
+|   |--- object_map.json            <- DOBJ object->filename mapping
+|   `--- upscale/                   <- Batch upscale scripts
+|--- docs/                          <- All documentation
+|--- launcher/                      <- COMI HD Launcher (Rust 2024 + Rune, package comi-hd-launcher)
+|--- scripts/                       <- Pipeline scripts
+|--- setup_wizard/                  <- MI3-themed setup wizard (Python package)
+|--- setup.py                       <- Wizard entry point
+|--- setup.sh                       <- Quick-start script
+|--- tests/                         <- Test files
+|--- tools/                         <- Third-party tools
+|   |--- nutcracker/                <- Export tool (Python source)
+|   |--- fonts/                     <- Font-Sheet-Builder (Python)
+|   |--- nutcracker-Windows_X64/    <- no longer in the repo (now tools/nutcracker/)
+|   `--- realesrgan-ncnn-vulkan-*  <- no longer in the repo (no replacement in tools/)
+|--- assets/                        <- User-generated (untracked, gitignored)
+|   |--- extracted/                 <- Original 640x480 PNGs
+|   `--- upscaled/                  <- 4K upscaled PNGs (backgrounds, objects,
+|                                      costumes, fonts, cutscenes)
+|--- game/                          <- Game runtime data (untracked, gitignored)
+|   |--- COMI.LA0/1/2              <- Game archives
+|   |--- RESOURCE/                  <- Original SAN cutscenes, NUT fonts, BUN audio
+|   `--- hd/                       <- HD deploy target (generated)
+|--- dumps/                         <- Raw COMI resource dumps (untracked)
+|--- README.md
+|--- requirements.txt               <- Python deps (numpy, pillow, typer)
+`--- .gitignore
 ```
 
 ### What's Tracked in Git
@@ -58,7 +58,7 @@ comiupscale/
 | `config/` | HD manifest + object map + upscale configs |
 | `scripts/` | Pipeline (upscale, alpha fixup, deploy, object map) |
 | `docs/` | All project documentation |
-| `launcher/` | COMI HD Launcher (Rust 2024 + Rune, Paket `comi-hd-launcher`) |
+| `launcher/` | COMI HD Launcher (Rust 2024 + Rune, package `comi-hd-launcher`) |
 | `setup_wizard/` + `setup.py` | MI3-themed setup wizard |
 | `setup.sh` | Quick-start entry point |
 | `requirements.txt` | Python dependencies (numpy, pillow, typer) |
@@ -70,7 +70,7 @@ comiupscale/
 
 | Path | Contents | How to generate |
 |------|----------|-----------------|
-| `assets/extracted/` | Original 640×480 PNGs | `nutcracker sputm room decode` |
+| `assets/extracted/` | Original 640x480 PNGs | `nutcracker sputm room decode` |
 | `assets/upscaled/` | 4K upscaled versions | `realesrgan-ncnn-vulkan` |
 | `game/` | Game data + HD deploy | Copy from GOG/Steam/disc |
 | `dumps/` | Raw resource dumps | `nutcracker rpdump` |
@@ -86,7 +86,7 @@ comiupscale/
 git clone git@github.com:harrytyp/comiupscale.git
 cd comiupscale/scummvm/fork
 
-# 3. Build (no ./configure needed — config is tracked)
+# 3. Build (no ./configure needed - config is tracked)
 mingw32-make -j12
 
 # 4. Run (point at game directory)

@@ -1,11 +1,11 @@
-# COMI-HD — FAQ und Probleme
+# COMI-HD - FAQ and Troubleshooting
 
-Dieses Dokument enthält die Problemtabelle und die bekannten Fehler aus dem
-früheren `README.md`. Die Installationswege stehen in
-[`../README.md`](../README.md), die Details in
-[`INSTALL-DETAILS.md`](INSTALL-DETAILS.md), der Launcher in
-[`LAUNCHER.md`](LAUNCHER.md). Die offene Fehlerliste aus der Sichtprüfung steht
-in [`OFFENE-FEHLER.md`](OFFENE-FEHLER.md).
+This document contains the troubleshooting table and the known issues from the
+earlier `README.md`. The installation paths are in
+[`../README.md`](../README.md), the details in
+[`INSTALL-DETAILS.md`](INSTALL-DETAILS.md), the launcher in
+[`LAUNCHER.md`](LAUNCHER.md). The open issue list from the visual review is in
+[`OFFENE-FEHLER.md`](OFFENE-FEHLER.md).
 
 ## Troubleshooting
 

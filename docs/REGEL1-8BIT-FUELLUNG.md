@@ -1,27 +1,27 @@
-# Regel 1 im Kostuem-Blitz: Zahlen fuer die Entscheidung
+# Rule 1 in the Costume Flash: Numbers for the Decision
 
-Aufgabe t_783d896a, Stand 25.10.2026. Es wurde kein Code und kein Bild geaendert.
-Alle Zahlen unten kommen aus vorhandenen Messlaeufen, nicht aus einem neuen Build.
+Task t_783d896a, stand 25.10.2026. No code and no image was changed.
+All numbers below come from existing measurement runs, not from a new build.
 
-## Was zur Entscheidung steht
+## What is up for decision
 
-Der Kostuem-Blitz wertet den Alpha-Byte aus. Sichtbar bleibt 8 Bit an durchsichtigen
-Stellen trotzdem, aus zwei Regeln, die die 8-Bit-Ebene als Fuellung nehmen:
+The costume flash evaluates the alpha byte. 8 bits still remain visible at transparent
+spots, due to two rules that use the 8-bit layer as fill:
 
-- Regel 1, `gfx.cpp:3049`: Alpha 0 und darunter 8-Bit-Vordergrund
-  (`foregroundBelow`) heisst, der 8-Bit-Punkt bleibt stehen. Eingebaut fuer Raum 89
-  (Figur unter der durchsichtigen Flaeche der HD-Hand).
-- Regel 2, Stufe 2.6b ab `gfx.cpp:3157`: legt 8 Bit in Palettenfarben neu ab, ueberall
-  wo die HD-Maske leer ist und der Punkt ausserhalb der Kaesten bereits gezeichneter
-  Akteure liegt (16.852 Punkte je Bild in Raum 44).
+- Rule 1, `gfx.cpp:3049`: alpha 0 and below plus 8-bit foreground
+  (`foregroundBelow`) means the 8-bit point stays. Built in for room 89
+  (figure under the transparent area of the HD hand).
+- Rule 2, stage 2.6b from `gfx.cpp:3157`: places 8 bit in palette colors anew, everywhere
+  where the HD mask is empty and the point lies outside the boxes of already drawn
+  actors (16,852 points per frame in room 44).
 
-Vorschlag aus der Vorgaengeraufgabe: Regel 1 nur greifen lassen, wenn der 8-Bit-Punkt
-zu einem **anderen** Akteur gehoert als dem, dessen Kostuem gerade gezeichnet wird.
+Proposal from the predecessor task: apply rule 1 only when the 8-bit point
+belongs to a **different** actor than the one whose costume is currently drawn.
 
-## Neue Messung: in Raum 44 gibt es keinen anderen Akteur im Kasten
+## New measurement: in room 44 there is no other actor in the box
 
-Grundlage: `projects/comi-hd/work/raum44_alpha/hd_state_alpha_spy.log`, 80 Bilder,
-5 Kostuem-Eintraege je Bild (400 Zeilen, `HD_ALPHA_SPY=1`). Auswertung:
+Basis: `projects/comi-hd/work/raum44_alpha/hd_state_alpha_spy.log`, 80 frames,
+5 costume entries per frame (400 lines, `HD_ALPHA_SPY=1`). Evaluation:
 `/opt/data/tmp/keep8_geometrie.py`.
 
 ```
@@ -33,52 +33,51 @@ ai=4  akos 251 cel 8       204x220  @1944,724   x 486..537 y 181..236    166.240
 Summe                                                                  1.952.627      6.102    0,50
 ```
 
-Die Kaesten schneiden sich nicht, auch nicht mit den 40 Punkten Rand, die Stufe 2.6b
-als Sicherheitsabstand nimmt: zwischen dem rechten Rand von ai=17 (x 178) und dem
-linken Rand von ai=1 (x 289) liegen 111 Achtbitpunkte.
+The boxes do not intersect, not even with the 40 points margin that stage 2.6b
+takes as safety distance: between the right edge of ai=17 (x 178) and the
+left edge of ai=1 (x 289) lie 111 eight-bit points.
 
-Damit liegen **100 Prozent** der 1.952.627 keep8-Punkte in einem Kasten, in dem kein
-anderer Akteur steht. Fuer Raum 44 ist die vorgeschlagene Einschraenkung also nicht
-eine Abschwaechung von Regel 1, sondern **Regel 1 aus**. Die Akteur-Pruefung kostet
-dort Maschinerie und aendert nichts am Ergebnis.
+Thus **100 percent** of the 1,952,627 keep8 points lie in a box in which no
+other actor stands. For room 44 the proposed restriction is therefore not
+a weakening of rule 1, but **rule 1 off**. The actor check costs
+machinery there and changes nothing in the result.
 
-## Was abgeschaltet wird, und was daran weh tut
+## What is switched off, and what hurts about it
 
-6.102 Aufnahmepunkte je Bild, 0,50 Prozent des Bildes. Darin steckt der sichtbare
-8-Bit-Rest am Fuss: im Schattenfenster (Aufnahme y 584 bis 622, x 676 bis 794) sind
-nach dem Entfernen der HD-Schattenflaeche 36,9 Prozent der Punkte wieder 8 Bit
-(`docs/HD-LUECKEN.md`, Abschnitt "Was offen bleibt: die 8-Bit-Ebene malt den Schatten
-weiter"; je Bild 9.444 der 15.296 Schattenpunkte).
+6,102 capture points per frame, 0.50 percent of the image. This includes the visible
+8-bit remainder at the foot: in the shadow window (capture y 584 to 622, x 676 to 794),
+after removing the HD shadow area, 36.9 percent of the points are 8 bit again
+(`docs/HD-LUECKEN.md`, section "Was offen bleibt: die 8-Bit-Ebene malt den Schatten
+weiter"; per frame 9,444 of the 15,296 shadow points).
 
-Drei Risiken, alle drei nur mit einem Lauf zu klaeren:
+Three risks, all three only to be clarified with one run:
 
-1. **Raum 89.** Ist die Figur unter der Hand ein anderer Akteur, bleibt sie mit der
-   Einschraenkung stehen. Ist sie ein Objekt der 8-Bit-Ebene und kein Akteur, faellt
-   sie weg. Genau dafuer wurde Regel 1 eingebaut.
-2. **Die linke Bildhaelfte in Raum 44.** 48 Prozent der keep8-Punkte (930.147) liegen
-   im Kasten von ai=17 (akos 253, 712x1388, linke Kante). Was dort in 8 Bit steht,
-   ist nicht gemessen; vermutlich das Schiff. Wird Regel 1 abgeschaltet, holt der
-   Zweig dort den HD-Hintergrund zurueck. Ob das richtig aussieht, entscheidet die
-   Sicht, nicht die Zahl.
-3. **Loecher in zusammenhaengenden HD-Flaechen.** `docs/OFFENE-FEHLER.md` Punkt 4
-   beschreibt, dass die Rueckholung des HD-Hintergrunds im `alpha == 0`-Zweig Loecher
-   in eine geschlossene HD-Flaeche stanzt (Segel). Jede Abschwaechung von Regel 1
-   schickt mehr Punkte in genau diesen Zweig, macht dieses Risiko also groesser und
-   nicht kleiner.
+1. **Room 89.** If the figure under the hand is another actor, it remains with the
+   restriction. If it is an object of the 8-bit layer and not an actor, it drops
+   out. That is exactly why rule 1 was built in.
+2. **The left image half in room 44.** 48 percent of the keep8 points (930,147) lie
+   in the box of ai=17 (akos 253, 712x1388, left edge). What stands there in 8 bit
+   is not measured; probably the ship. If rule 1 is switched off, the
+   branch brings back the HD background there. Whether that looks right is decided by
+   sight, not the number.
+3. **Holes in contiguous HD areas.** `docs/OFFENE-FEHLER.md` point 4
+   describes that the recovery of the HD background in the `alpha == 0` branch stamps holes
+   into a closed HD area (sails). Every weakening of rule 1 sends more points into exactly this branch,
+   thus makes this risk larger and not smaller.
 
-## Zwei Wege, ein Vergleich
+## Two paths, one comparison
 
-**A, Regel 1 abschalten oder einschraenken.** Ein Schalter, ein Patch, eine Messung.
-Der Patch liegt fertig bereit (unten), default aus, also ohne Wirkung, solange die
-Variable nicht gesetzt ist. Fuer Raum 44 ist "abgeschaltet" dasselbe wie "nur bei
-fremdem Akteur", siehe oben. Die Akteur-Pruefung gehoert erst dazu, wenn Raum 89 sie
-verlangt.
+**A, switch rule 1 off or restrict it.** One switch, one patch, one measurement.
+The patch is ready (below), default off, so without effect as long as
+the variable is not set. For room 44 "switched off" is the same as "only for
+foreign actor", see above. The actor check only belongs in when room 89
+demands it.
 
-**B, Marke im Asset.** Alpha 0 plus RGB 255,0,255 heisst "bewusst entfernt, immer
-HD-Hintergrund zeigen". Steuert je Bildpunkt im Asset statt ueber Kaesten und ist
-deshalb genauer, kostet aber Asset-Pflege. Die Schwesteraufgabe hat das gebaut und
-wieder zurueckgenommen, mit der Begruendung, der Linux-Build koenne nicht linken
-(`libXcursor`, `libXss` fehlen). Das ist in dieser Umgebung nicht reproduzierbar:
+**B, mark in the asset.** Alpha 0 plus RGB 255,0,255 means "deliberately removed, always
+show HD background". Controls per pixel in the asset instead of via boxes and is
+therefore more precise, but costs asset maintenance. The sister task built this and
+took it back, with the reason that the Linux build cannot link
+(`libXcursor`, `libXss` missing). That is not reproducible in this environment:
 
 ```
 Test 1, mit den Verzeichnissen im LIBRARY_PATH:
@@ -92,18 +91,18 @@ Test 2, ohne LIBRARY_PATH:
   /usr/bin/ld: cannot find -lXss: No such file or directory
 ```
 
-Die Bibliotheken liegen also als statische Archive in `staging`; die `.so`-Zeiger in
-`build/x11link` sind tot, deshalb braucht der Linker den `LIBRARY_PATH`. Der bewaehrte
-Bauweg `/opt/data/tmp/build_fork_seq.sh` setzt genau diese Variable; ein `make scummvm`
-ohne sie scheitert mit dem Fehlerbild aus Test 2. Das ist eine Umgebungsfrage, keine
-fehlende Bibliothek. Weg B ist damit pruefbar.
+The libraries thus exist as static archives in `staging`; the `.so` pointers in
+`build/x11link` are dead, therefore the linker needs the `LIBRARY_PATH`. The proven
+build path `/opt/data/tmp/build_fork_seq.sh` sets exactly this variable; a `make scummvm`
+without it fails with the error image from test 2. That is an environment question, not a
+missing library. Path B is therefore testable.
 
-**C, stehen lassen.** Kostet weiter den 8-Bit-Rest am Fuss und die braunen Stellen,
-die Regel 1 und Stufe 2.6b in echten Palettenfarben schreiben.
+**C, leave it.** Continues to cost the 8-bit remainder at the foot and the brown spots
+that rule 1 and stage 2.6b write in real palette colors.
 
-## Empfehlung
+## Recommendation
 
-Erst A als reiner Schalter messen, nicht gleich die Akteur-Pruefung bauen. Zwei Laeufe:
+First measure A as a pure switch, do not build the actor check right away. Two runs:
 
 ```
 cd /opt/data/local/comi-hd-repo
@@ -115,25 +114,25 @@ HD_KEEP8=0 HD_JUMP_ROOM=44 HD_FIXED_DELTA=20 HD_EXIT_AFTER=240 HD_DUMP_SEQ=1 HD_
 HD_KEEP8=0 HD_JUMP_ROOM=89 ... (gleiches Muster, Sicht auf die Figur unter der Hand)
 ```
 
-Auswertung: `harness/alpha_gegenprobe.py` (keep8 muss auf 0 gehen, `a0bg` entsprechend
-steigen), `harness/magenta_check.py` und ein Bildpaar mit und ohne `HD_KEEP8=0`.
+Evaluation: `harness/alpha_gegenprobe.py` (keep8 must go to 0, `a0bg` rise accordingly),
+`harness/magenta_check.py` and an image pair with and without `HD_KEEP8=0`.
 
-- Raum 89 haelt und Raum 44 wird besser: A einbauen, ohne Akteur-Pruefung.
-  Weniger Code als der Vorschlag aus der Vorgaengeraufgabe, gleiche Wirkung.
-- Raum 89 bricht: A ist tot, dann Weg B mit der Marke im Asset weiterverfolgen.
+- Room 89 holds and room 44 gets better: install A, without actor check.
+  Less code than the proposal from the predecessor task, same effect.
+- Room 89 breaks: A is dead, then pursue path B with the mark in the asset.
 
-Ohne diese zwei Bilder ist keine der drei Varianten zu verantworten; alle drei
-verschieben sichtbare Bildpunkte.
+Without these two images none of the three variants can be justified; all three
+shift visible pixels.
 
-## Was hier nicht gemacht wurde
+## What was not done here
 
-Kein Build, kein Lauf. Im selben Arbeitsbaum laufen zwei weitere Aufgaben, eine davon
-in Raum 44 (`t_93c795bd`, magenta Randstreifen), und laut `AGENTS.md` darf nur ein
-scummvm-Prozess gleichzeitig laufen. Ein eigener Build haette deren Messung
-zerstoert und umgekehrt. Die Zahlen oben stammen deshalb aus dem vorhandenen
-`HD_ALPHA_SPY`-Lauf, die Geometrie ist daraus gerechnet, nicht neu gemessen.
+No build, no run. Two other tasks run in the same worktree, one of them
+in room 44 (`t_93c795bd`, magenta edge strips), and according to `AGENTS.md` only one
+scummvm process may run at a time. An own build would have destroyed their measurement
+and vice versa. The numbers above therefore come from the existing
+`HD_ALPHA_SPY` run, the geometry is computed from it, not newly measured.
 
-## Dateien
+## Files
 
 ```
 Patch (nicht angewendet)   projects/comi-hd/patches/regel1_abschaltbar.patch

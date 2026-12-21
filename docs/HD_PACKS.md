@@ -1,23 +1,23 @@
-# HD-Packs: Manifest, Auswahl im ScummVM-Menü, Validierung
+# HD packs: manifest, selection in the ScummVM menu, validation
 
-Spezifikation. Stand 2026-11-21. Nichts davon ist gebaut, das ist die Grundlage für die C++-Arbeit.
+Specification. Status 2026-11-21. None of this is built; this is the basis for the C++ work.
 
-## Ziel
+## Goal
 
-Der Spieler soll HD-Packs im normalen ScummVM-Menü sehen, umschalten und pruefen koennen, ohne
-Dateien zu verschieben und ohne README zu lesen. Das Spiel soll ausserdem merken, wenn ein Pack
-fehlt oder unvollstaendig ist, und das sagen statt still in 8 Bit zu fallen.
+The player should be able to see HD packs in the normal ScummVM menu, switch between them and check them,
+without moving files and without reading the README. The game should also notice when a pack
+is missing or incomplete, and say so instead of silently falling back to 8-bit.
 
-## Nicht-Ziele
+## Non-goals
 
-- Kein Rust-Rewrite der Pipeline. Extraktion (NUTcracker) und Upscaling (RealESRGAN/torch) bleiben
-  Python. Eine Neuimplementierung kostet Monate und aendert am Ergebnis nichts.
-- Kein zweiter Updater. ScummVM ist die Oberflaeche, die der Spieler ohnehin sieht.
-- Keine Aenderung an `release/linux/hd/` (verbindliche Asset-Ablage) und kein Veroeffentlichen ohne Freigabe.
+- No Rust rewrite of the pipeline. Extraction (NUTcracker) and upscaling (RealESRGAN/torch) stay
+  Python. A reimplementation costs months and changes nothing about the result.
+- No second updater. ScummVM is the surface the player sees anyway.
+- No change to `release/linux/hd/` (binding asset storage) and no publishing without approval.
 
-## Pack-Format
+## Pack format
 
-Ein Pack ist ein Verzeichnis mit `hd.json` und den Unterordnern `backgrounds/`, `objects/`,
+A pack is a directory with `hd.json` and the subfolders `backgrounds/`, `objects/`,
 `objects_layers/`, `costumes/`, `fonts/`, `videos/`.
 
 ```json
@@ -36,102 +36,102 @@ Ein Pack ist ein Verzeichnis mit `hd.json` und den Unterordnern `backgrounds/`, 
 }
 ```
 
-Pflichtfelder fuer die Anzeige: `name`, `title`, `version`, `scale`. Alles andere ist optional und
-wird, wenn vorhanden, geprueft. Ohne `hd.json` gilt ein Verzeichnis als "unbekannt" und wird
-angeboten, aber markiert.
+Required fields for display: `name`, `title`, `version`, `scale`. Everything else is optional and
+is checked if present. Without `hd.json`, a directory counts as "unknown" and is
+offered, but marked.
 
-## Fundstellen und Vorrang
+## Locations and precedence
 
-1. `--hd-pack=<name>` oder `[<domain>] hd_pack=<name>` (Name im Suchpfad)
-2. `[<domain>] hd_path=<pfad>` (bestehend)
-3. Pack-Verzeichnisse unter `<gamedir>/packs/*` und `~/.local/share/scummvm/packs/*`
-4. Geschwisterverzeichnis `<gamedir>/../hd` (bestehendes Verhalten als Rueckfall)
+1. `--hd-pack=<name>` or `[<domain>] hd_pack=<name>` (name in the search path)
+2. `[<domain>] hd_path=<pfad>` (existing)
+3. Pack directories under `<gamedir>/packs/*` and `~/.local/share/scummvm/packs/*`
+4. Sibling directory `<gamedir>/../hd` (existing behavior as fallback)
 
-## Fehler, der zuerst behoben werden muss
+## Bug that must be fixed first
 
-Gemessen am 2026-11-21: `hd_path` in der ini wird ignoriert, weil `ScummEngine::init()` den Pfad
-aufloest, bevor die Config-Domain aktiv ist. Im Log stand `HD path from game-dir sibling: ./hd`,
-obwohl die ini einen anderen Pfad nannte. Ein Pack-Umschalter kann ohne diesen Fix nicht wirken.
+Measured on 2026-11-21: `hd_path` in the ini is ignored because `ScummEngine::init()` resolves the path
+before the config domain is active. The log showed `HD path from game-dir sibling: ./hd`,
+although the ini named a different path. A pack switcher cannot work without this fix.
 
-Loesung: Aufloesung spaeter, wenn der Raum zum ersten Mal geladen wird (in `room.cpp` vor
-`hasBackground`), dort ist `ConfMan.getActiveDomainName()` gesetzt. Ergebnis cachen, bei
-Raumwechsel nicht neu aufloesen. Alternativ in `loadGFX`, wenn die Domain sicher steht.
+Solution: resolve later, when the room is loaded for the first time (in `room.cpp` before
+`hasBackground`); there `ConfMan.getActiveDomainName()` is set. Cache the result, do not
+re-resolve on room change. Alternatively in `loadGFX`, when the domain is safely set.
 
-## Menue
+## Menu
 
-Ort: bestehender Reiter "Graphics" in `gui/options.cpp`, `addGraphicControls()`. Nur
-Standard-Widgets, damit keine Theme-Datei angefasst werden muss.
+Location: existing "Graphics" tab in `gui/options.cpp`, `addGraphicControls()`. Only
+standard widgets, so no theme file has to be touched.
 
-| Element | Typ | Config-Key | Wirkung |
+| Element | Type | Config key | Effect |
 |---|---|---|---|
-| "HD assets" | Checkbox | `hd_enabled` | schaltet die HD-Schicht aus (reiner 8-Bit-Betrieb) |
-| "HD pack" | Popup | `hd_pack` | Liste der gefundenen Packs mit Version |
-| "Rescan packs" | Button | - | liest die Verzeichnisse neu ein |
-| Statuszeile | StaticText | - | "esrgan-anime 1.0.5, 93 Raeume, 982 Objekte" oder Fehlertext |
+| "HD assets" | Checkbox | `hd_enabled` | switches off the HD layer (pure 8-bit mode) |
+| "HD pack" | Popup | `hd_pack` | list of found packs with version |
+| "Rescan packs" | Button | - | re-reads the directories |
+| Status line | StaticText | - | "esrgan-anime 1.0.5, 93 rooms, 982 objects" or error text |
 
-Verhalten: Wechsel von `hd_pack` laedt beim naechsten Raumwechsel neu, kein Neustart. Ist
-`hd_enabled` aus, wird keine HD-Textur geladen, das Spiel laeuft wie Original-ScummVM.
+Behavior: changing `hd_pack` reloads on the next room change, no restart. If
+`hd_enabled` is off, no HD texture is loaded, the game runs like original ScummVM.
 
-## Validierung
+## Validation
 
-Beim Oeffnen des Menues und beim Laden eines Packs:
+When opening the menu and when loading a pack:
 
-1. `hd.json` lesen. Fehlt sie, Status "unbekanntes Pack".
-2. Pflichtordner zaehlen: `backgrounds` mindestens 1, `objects` mindestens 1.
-3. `engine_min` gegen die laufende Version pruefen. Zu alt: Warnung, Laden verweigert.
-4. Abdeckung: Zahl der Hintergruende gegen `rooms` vergleichen. Abweichung: Warnung.
-5. Pruefsummen, falls vorhanden: nur ueber die Manifest-Datei selbst, nicht ueber 5 GB Assets.
+1. Read `hd.json`. If missing, status "unknown pack".
+2. Count required folders: `backgrounds` at least 1, `objects` at least 1.
+3. Check `engine_min` against the running version. Too old: warning, loading refused.
+4. Coverage: compare number of backgrounds against `rooms`. Deviation: warning.
+5. Checksums, if present: only over the manifest file itself, not over 5 GB of assets.
 
-Bei Fehler: Dialog mit Klartext und Pfad, kein stiller Rueckfall. Das ist die Klasse Fehler aus
-Issue #32 (frisches Setup, unklare Versionen) und #25 (Raum ohne Hintergrund, keine Meldung).
+On error: dialog with plain text and path, no silent fallback. That is the class of bug from
+Issue #32 (fresh setup, unclear versions) and #25 (room without background, no message).
 
 ## Videos
 
-Aus dem Code (`hd_video_player.cpp`), nicht geraten: Videos werden ueber den **SAN-Basisnamen**
-des Spiels gesucht, als `<SAN>.mp4` im Ordner `videos/` des Packs. Es gibt keine Sprachsuffixe;
-Sprachfassungen unterscheiden sich ueber die Spieldaten, nicht ueber die Dateinamen. Gesucht wird
-in drei Schreibweisen (Original, klein, gross), plus eine Umbenennungstabelle
-(`SINKSHP` → `SINKSHIP`), weil manche archive.org-Dateien anders heissen.
+From the code (`hd_video_player.cpp`), not guessed: videos are looked up via the **SAN base name**
+of the game, as `<SAN>.mp4` in the pack's `videos/` folder. There are no language suffixes;
+language versions differ via the game data, not via the file names. Three spellings are searched
+(original, lower case, upper case), plus a rename table
+(`SINKSHP` -> `SINKSHIP`), because some archive.org files are named differently.
 
-Konsequenz fuer Manifest und Pruefung:
+Consequence for manifest and check:
 
-- Feld `videos.files` (Anzahl mp4) und `videos.naming: "san"`, keine Sprachliste. Die Sprachliste
-  aus der ersten Fassung dieser Spec war falsch.
-- Pruefung: Ordner `videos/` vorhanden, mindestens eine mp4, Dateinamen ohne Sprachsuffix
-  (Muster wie `_de`, `-es` gelten als verdaechtig und werden gemeldet).
-- Rueckfall: fehlt die passende mp4, spielt der Fork das Originalvideo. Das ist kein Fehler,
-  sondern der Normalfall bei einem Pack ohne Videos.
+- Field `videos.files` (number of mp4) and `videos.naming: "san"`, no language list. The language list
+  from the first draft of this spec was wrong.
+- Check: folder `videos/` present, at least one mp4, file names without language suffix
+  (patterns like `_de`, `-es` count as suspicious and are reported).
+- Fallback: if the matching mp4 is missing, the fork plays the original video. That is not an error,
+  but the normal case for a pack without videos.
 
-Betrifft Issue #21 (spanische Fassung): dort fehlen schlicht die mp4s fuer die SAN-Namen dieser
-Fassung, und der Rueckfall greift.
+Affects Issue #21 (Spanish version): the mp4s for the SAN names of that version
+are simply missing, and the fallback applies.
 
-## Kommandozeile
+## Command line
 
-`--hd-pack=<name>` und `--hd-path=<pfad>` fuer Skripte und Messlaeufe. Das brauchen die
-Konformitaetslaeufe ohnehin, weil sie mit wechselnden Packs arbeiten.
+`--hd-pack=<name>` and `--hd-path=<pfad>` for scripts and measurement runs. The
+conformance runs need this anyway because they work with changing packs.
 
-## Testplan
+## Test plan
 
-1. Pack im Menue waehlen, Spiel starten, Konformitaetslauf gegen Pack: Kontrollraeume 47 und 52
-   muessen pixelgenau bleiben.
-2. Pack-Verzeichnis umbenennen: beim Start klare Meldung, Spiel laeuft in 8 Bit weiter.
-3. `hd.json` mit falscher `engine_min`: Laden verweigert, Meldung nennt beide Versionen.
-4. `hd_enabled` aus: keine HD-Textur geladen, Bild identisch zum Original.
-5. Pack-Wechsel im Menue ohne Neustart: naechster Raum laedt aus dem neuen Pack (Logzeile mit
-   Packname).
+1. Select pack in the menu, start game, conformance run against pack: control rooms 47 and 52
+   must remain pixel-exact.
+2. Rename pack directory: clear message on start, game continues in 8-bit.
+3. `hd.json` with wrong `engine_min`: loading refused, message names both versions.
+4. `hd_enabled` off: no HD texture loaded, image identical to the original.
+5. Pack change in the menu without restart: next room loads from the new pack (log line with
+   pack name).
 
-## Aufwand, grob
+## Effort, rough
 
-- Lazy-Pfadaufloesung: klein, eine Funktion, hoher Nutzen (blockiert alles andere).
-- Manifest lesen und validieren: klein bis mittel.
-- Menue-Reiter mit vier Widgets: mittel, ueberwiegend Copy-Paste-Muster aus `addGraphicControls`.
-- Videos: mittel, weil Sprachzuordnung und Rueckfall geprueft werden muessen.
-- Mehrere Packs parallel: faellt beim Manifest fast gratis ab, ist nur Verzeichnislogik.
+- Lazy path resolution: small, one function, high value (blocks everything else).
+- Read and validate manifest: small to medium.
+- Menu tab with four widgets: medium, mostly copy-paste patterns from `addGraphicControls`.
+- Videos: medium, because language mapping and fallback must be checked.
+- Multiple packs in parallel: almost free with the manifest, just directory logic.
 
-## Reihenfolge
+## Order
 
-1. Lazy-Pfadaufloesung, damit `hd_path`/`hd_pack` ueberhaupt wirken.
-2. Manifest und Validierung, ohne GUI (nur Log und Dialog beim Start).
-3. Menue: Checkbox, Popup, Statuszeile.
-4. Videos und Sprachrueckfall.
-5. Pack-Verwaltung fuer mehrere Packs samt Rescan.
+1. Lazy path resolution, so that `hd_path`/`hd_pack` work at all.
+2. Manifest and validation, without GUI (only log and dialog on start).
+3. Menu: checkbox, popup, status line.
+4. Videos and language fallback.
+5. Pack management for multiple packs including rescan.

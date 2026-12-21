@@ -116,108 +116,108 @@ removed real violet from the logo and from room object textures.
   (border share 100%), which is not a magenta entry, so `mask_index.py` skips them
   on purpose.
 
-## Wurzelfix: die Maske entsteht bei der Extraktion (Issue #23)
+## Root fix: the mask is created during extraction (Issue #23)
 
-Der Reparaturschritt oben arbeitet auf fertigen Assets. Die Ursache lag davor: die Extraktion
-schrieb die Maske als Palettenindex ohne Transparenz, der Upscaler las das Bild als
-undurchsichtiges RGB und skalierte die Maskenfarbe als Bildinhalt mit. Das ist jetzt an beiden
-Stellen behoben.
+The repair step above works on finished assets. The cause lay before that: the extraction
+wrote the mask as a palette index without transparency, the upscaler read the image as
+opaque RGB and scaled the mask color along as image content. That is now fixed in both
+places.
 
-**Extraktion** (`scripts/extract_all_raw.py`, Regel in `scripts/mask_detect.py`): Die Maske wird
-als tRNS ins Paletten-PNG geschrieben, der Index aber nicht geraten, sondern je Raum gemessen:
+**Extraction** (`scripts/extract_all_raw.py`, rule in `scripts/mask_detect.py`): the mask is
+written as tRNS into the palette PNG, but the index is not guessed; it is measured per room:
 
-- Der Maskeneintrag ist der Paletteneintrag, der mindestens 60 % der Randpixel und 15 % der
-  Bildflaeche stellt.
-- Er muss von mindestens 80 % der Objektbilder des Raums gestellt werden.
-- Seine Farbe muss einer gemessenen Maskenfarbe entsprechen: (227,0,195) Magenta im Systemraum,
-  (107,199,27) Gruen im Schiff, (141,47,255) Violett, (0,255,0) Gruen.
-- Ohne diese Mehrheit passiert nichts. Eine falsch gesetzte Maske schneidet Grafik weg, das ist
-  der teurere Fehler. Grund fuer die Farbsicherung: eine reine Randregel traefe den Logoraum,
-  dessen blauer Rand Grafik ist.
+- The mask entry is the palette entry that covers at least 60 % of the border pixels and 15 % of the
+  image area.
+- It must cover at least 80 % of the room's object images.
+- Its color must match a measured mask color: (227,0,195) magenta in the system room,
+  (107,199,27) green in the ship, (141,47,255) violet, (0,255,0) green.
+- Without this majority nothing happens. A wrongly set mask cuts away graphics, that is
+  the more expensive error. Reason for the color guard: a pure border rule would hit the logo room,
+  whose blue border is graphics.
 
-Die Entscheidung je Raum landet in `mask_indices.json` neben den Rohbildern, mit Stimmenzahl.
+The decision per room lands in `mask_indices.json` next to the raw images, with vote count.
 
-**Upscaler** (`scripts/upscale_esrgan.py`): Maskierte Quellen bekommen die Maskenfarbe vor dem
-Skalieren aus der Nachbarschaft ergaenzt (`cv2.inpaint`, 3 px), damit kein Saum ins Motiv gezogen
-wird. Das Alpha wird danach binaer und kantentreu uebernommen (INTER_NEAREST), weil das Spiel nur
-harte Masken kennt. Beide Wege werden unterstuetzt: cv2 liefert die tRNS als vierten Kanal, PIL
-ueber den Palettenindex, damit die Stufe unabhaengig vom Leser funktioniert.
+**Upscaler** (`scripts/upscale_esrgan.py`): masked sources get the mask color filled in
+from the neighborhood (`cv2.inpaint`, 3 px) before scaling, so no fringe is pulled into the motif.
+The alpha is then taken over binary and edge-true (INTER_NEAREST), because the game only
+knows hard masks. Both paths are supported: cv2 delivers the tRNS as fourth channel, PIL
+via the palette index, so the step works independently of the reader.
 
-**Test** (`scripts/test_root_fix.py`, laeuft ohne GPU):
+**Test** (`scripts/test_root_fix.py`, runs without GPU):
 
-    python3 scripts/test_root_fix.py [--sheet /pfad/blatt.png]
+    python3 scripts/test_root_fix.py [--sheet /path/sheet.png]
 
-Gemessen an den Rohbildern und den freigegebenen HD-Texturen:
+Measured on the raw images and the approved HD textures:
 
-- Maskenerkennung: Raum 3 Index 255 Magenta 60/60, Raum 39 Index 255 Violett 60/60,
-  Raum 55 Index 5 Gruen 3/3, Logoraum ohne Mehrheit -> keine Maske.
-- tRNS-Rundlauf: Transparenz gelesen, Maske korrekt.
-- Abgleich mit den freigegebenen HD-Texturen in Raum 3: 60 Dateien, groesste Abweichung 0,089 %,
-  also Reproduktion des freigegebenen Zustands.
-- Fuellroutine: Magenta 3755 -> 0 und 3307 -> 0 Pixel.
+- Mask detection: room 3 index 255 magenta 60/60, room 39 index 255 violet 60/60,
+  room 55 index 5 green 3/3, logo room without majority -> no mask.
+- tRNS round trip: transparency read, mask correct.
+- Comparison with the approved HD textures in room 3: 60 files, largest deviation 0.089 %,
+  thus reproduction of the approved state.
+- Fill routine: magenta 3755 -> 0 and 3307 -> 0 pixels.
 
-Nicht in dieser Umgebung ausgefuehrt: `cv2.inpaint` und der ESRGAN-Schritt selbst, hier fehlen
-cv2 und torch. Geprueft wurde die Fuellogik ueber die Referenzimplementierung, der GPU-Lauf
-gehoert auf die Maschine mit dem Modell.
+Not executed in this environment: `cv2.inpaint` and the ESRGAN step itself, cv2 and torch
+are missing here. The fill logic was checked via the reference implementation, the GPU run
+belongs on the machine with the model.
 
-## Upscaler: Modellpfad und Herkunft (Nachtrag 25.09.)
+## Upscaler: model path and provenance (addendum 25.09.)
 
-Koljas Beobachtung, die Objekttexturen saehen nicht nach dem richtigen Upscaler aus, ist messbar.
-Vergleich der ausgelieferten Textur gegen eine billige Lanczos-Vergroesserung, Abweichung und
-Detailverhaeltnis (Laplace-Varianz, sichtbare Flaeche, Maskenrand 3 px ausgespart):
+Kolja's observation that the object textures do not look like the right upscaler is measurable.
+Comparison of the shipped texture against a cheap Lanczos enlargement, deviation and
+detail ratio (Laplacian variance, visible area, mask edge 3 px left out):
 
     0003_anchor-icon_0000.png          Abweichung 31,5/255   Detailverhaeltnis 31,3
     0003_system-cursor-icon_0000.png   Abweichung 38,9/255   Detailverhaeltnis 13,8
     0009_ramrod-object_0000.png        Abweichung  9,0/255   Detailverhaeltnis 34,8
 
-Die Objekte sind also nicht einfach interpoliert, es lief ein Modell. Im direkten Bildvergleich
-wirkt die ausgelieferte Fassung aber *weicher* als Lanczos, mit geglaetteten, teils
-nachgezeichneten Strukturen. Das passt zu einem stark entrauschenden Modell, nicht zum
-dokumentierten `x4plus_anime_6B`.
+So the objects are not simply interpolated, a model ran. In direct image comparison,
+however, the shipped version looks *softer* than Lanczos, with smoothed, partly
+redrawn structures. That fits a strongly denoising model, not the documented
+`x4plus_anime_6B`.
 
-**Was gefehlt hat:** Aus einer PNG laesst sich nicht ablesen, womit sie erzeugt wurde. Der Pfad im
-Skript zeigte auf `/tmp/RealESRGAN_x4plus_anime_6B.pth`, also auf ein Verzeichnis, das nach einem
-Neustart leer ist (aktuell existiert dort keine `.pth`). Damit war der Lauf nicht reproduzierbar.
+**What was missing:** from a PNG one cannot read with which model it was produced. The path in the
+script pointed to `/tmp/RealESRGAN_x4plus_anime_6B.pth`, i.e. to a directory that is empty after a
+restart (currently no `.pth` exists there). The run was therefore not reproducible.
 
-**Behoben in `scripts/upscale_esrgan.py`:**
+**Fixed in `scripts/upscale_esrgan.py`:**
 
-- Der Modellpfad kommt aus dem Projekt: `models/<Modell>.pth`, uebersteuerbar mit
-  `COMI_MODELS_DIR`, `COMI_UPSCALE_MODEL`, `COMI_MODEL_PATH`. Fehlt die Datei, bricht das Skript
-  mit einer Anleitung ab statt mit einem torch-Fehler.
-- Das Skript hat eine Kommandozeile: `--input`, `--output`, `--limit`, `--pattern`.
-- Jeder Lauf schreibt `upscale_manifest.json` neben die Ergebnisse: Modellname, Pfad, SHA256 der
-  Gewichte, Architekturparameter, Maskenbehandlung, Start und Ende, Dateizahl.
+- The model path comes from the project: `models/<model>.pth`, overridable with
+  `COMI_MODELS_DIR`, `COMI_UPSCALE_MODEL`, `COMI_MODEL_PATH`. If the file is missing, the script
+  aborts with an instruction instead of a torch error.
+- The script has a command line: `--input`, `--output`, `--limit`, `--pattern`.
+- Every run writes `upscale_manifest.json` next to the results: model name, path, SHA256 of the
+  weights, architecture parameters, mask handling, start and end, file count.
 
     python3 scripts/upscale_esrgan.py --input raw/objects --output hd/objects --limit 8
 
-Fuer die bereits ausgelieferten Pakete gibt es keine Herkunftsangabe, sie entstanden vor dieser
-Aenderung. Ein Neuaufbau mit dem dokumentierten Modell braucht die Gewichte und torch plus cv2,
-beides ist in dieser Umgebung nicht vorhanden.
+For the already shipped packages there is no provenance note, they were created before this
+change. A new build with the documented model needs the weights and torch plus cv2,
+both are not present in this environment.
 
-## Die Pipeline im Ueberblick (Stand 25.09.)
+## The Pipeline at a Glance (stand 25.09.)
 
-Alles liegt im Repo, nichts muss aus dem Gedaechtnis rekonstruiert werden:
+Everything is in the repo, nothing must be reconstructed from memory:
 
-| Stufe | Datei | Was sie tut |
-|-------|-------|-------------|
-| 1 Extraktion | `scripts/export_all.sh`, `scripts/extract_all_raw.py` | Rohbilder aus COMI.LA0/1/2, Maske als tRNS (siehe unten) |
-| 2 Upscale Hintergruende | `config/upscale/batch_upscale.sh` | RealESRGAN-NCNN-Vulkan, Modell `realesrgan-x4plus-anime` |
-| 3 Upscale Objekte und Ebenen | `config/upscale/upscale_objects.sh` | dieselbe Ablage und dasselbe Modell, 600 Objekte + 234 Ebenen |
-| 4 Alpha und Maske | `scripts/add_object_alpha_v7.py` (historisch), jetzt Extraktion plus `scripts/fix_mask_alpha.py` | Maske reproduzierbar aus der Quelle |
-| 5 Paket | `scripts/build_texture_pack.py` | ZIP fuer das Release, Tabelle in der Release-Notiz |
-| 6 Orchestrierung | `scripts/full_pipeline.sh`, `setup_wizard/pipeline.py` | Extract, Upscale, Build, Platzieren in einem Lauf |
+| Stage | File | What it does |
+|-------|------|-------------|
+| 1 Extraction | `scripts/export_all.sh`, `scripts/extract_all_raw.py` | Raw images from COMI.LA0/1/2, mask as tRNS (see below) |
+| 2 Upscale backgrounds | `config/upscale/batch_upscale.sh` | RealESRGAN NCNN Vulkan, model `realesrgan-x4plus-anime` |
+| 3 Upscale objects and layers | `config/upscale/upscale_objects.sh` | same layout and same model, 600 objects + 234 layers |
+| 4 Alpha and mask | `scripts/add_object_alpha_v7.py` (historic), now extraction plus `scripts/fix_mask_alpha.py` | mask reproducible from the source |
+| 5 Package | `scripts/build_texture_pack.py` | ZIP for the release, table in the release note |
+| 6 Orchestration | `scripts/full_pipeline.sh`, `setup_wizard/pipeline.py` | extract, upscale, build, place in one run |
 
-Das vorgeschriebene Modell ist `realesrgan-x4plus-anime` (so in `config/upscale/upscale_objects.sh`,
-`config/upscale/batch_upscale.sh`, `scripts/full_pipeline.sh` und im README). Das ist die NCNN-Route,
-nicht das PyTorch-Skript `scripts/upscale_esrgan.py`; das ist ein Ersatzweg und erwartet die Gewichte
+The prescribed model is `realesrgan-x4plus-anime` (as in `config/upscale/upscale_objects.sh`,
+`config/upscale/batch_upscale.sh`, `scripts/full_pipeline.sh` and in the README). That is the NCNN route,
+not the PyTorch script `scripts/upscale_esrgan.py`; that is a substitute path and expects the weights
 in `models/`.
 
-**Bekannte Luecke:** Die Tool-Binaries fehlen in einem frischen Klon, weil `.gitignore` sie
-ausnimmt (`tools/realesrgan-ncnn-vulkan/`, `tools/nutcracker-Windows_X64/`). Auf diesem System
-existiert kein NCNN-Binary und keine `.param`-Datei, die Stufe 2 und 3 sind hier also nicht
-ausfuehrbar. `scripts/fetch_upscaler.sh` schliesst das: es holt `realesrgan-ncnn-vulkan` v0.2.0
-fuer Windows oder Linux nach `tools/`, prueft die Pruefsumme gegen
-`scripts/upscaler_checksum.txt` und listet die Modelle auf.
+**Known gap:** the tool binaries are missing in a fresh clone because `.gitignore` excludes them
+(`tools/realesrgan-ncnn-vulkan/`, `tools/nutcracker-Windows_X64/`). On this system
+no NCNN binary and no `.param` file exist, so stages 2 and 3 are not
+executable here. `scripts/fetch_upscaler.sh` closes this: it fetches `realesrgan-ncnn-vulkan` v0.2.0
+for Windows or Linux into `tools/`, checks the checksum against
+`scripts/upscaler_checksum.txt` and lists the models.
 
     bash scripts/fetch_upscaler.sh --windows
     bash scripts/fetch_upscaler.sh --linux

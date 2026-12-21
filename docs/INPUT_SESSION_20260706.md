@@ -1,44 +1,44 @@
-# Input Session Log — 6. Juli 2026
+# Input Session Log - July 6, 2026
 
-> Extrahiert aus `hd_state.log` (v0.0.54)
-> Room 9 (Cannon Room), Frames 92–215
+> Extracted from `hd_state.log` (v0.0.54)
+> Room 9 (Cannon Room), frames 92-215
 
 ---
 
 ## Timeline
 
-| Frame | Event | Beschreibung |
+| Frame | Event | Description |
 |-------|-------|-------------|
-| 92–102 | — | Normales Gameplay, Inventar zu, `visible~53K` |
-| **103** | `KEY 0x1b` | **Escape** — Cutscene überspringen |
-| 104–119 | — | Normales Gameplay, `visible~57K` |
-| **120** | `MOUSE RCLICK pos=(405,337)` | **Rechtsklick — Inventar öffnet sich!** ✅ |
-| 121–149 | — | Inventar OFFEN, `RENDER`, `visible~258K`, `invActive=1` |
-| **150** | `MOUSE LCLICK pos=(168,201)` | **Linksklick** — vermutlich Item ausgewählt |
-| 151–182 | — | Inventar OFFEN, `RENDER` |
-| **183** | — | **Inventar schließt sich** (automatisch?), `CULL`, `visible~57K` |
-| 184–206 | — | Normales Gameplay, `visible~61K` |
-| **207** | `MOUSE RCLICK pos=(364,243)` | **Rechtsklick** — Inventar öffnet sich NICHT sofort |
-| 208–210 | — | Übergang, `visible~59K`, `invActive=0` |
-| **211** | `MOUSE RCLICK pos=(364,243)` | **2. Rechtsklick** — Inventar jetzt offen ✅ |
-| 212–215 | — | Inventar OFFEN, `RENDER` |
+| 92-102 | - | Normal gameplay, inventory closed, `visible~53K` |
+| **103** | `KEY 0x1b` | **Escape** - skip cutscene |
+| 104-119 | - | Normal gameplay, `visible~57K` |
+| **120** | `MOUSE RCLICK pos=(405,337)` | **Right click - inventory opens!** ✅ |
+| 121-149 | - | Inventory OPEN, `RENDER`, `visible~258K`, `invActive=1` |
+| **150** | `MOUSE LCLICK pos=(168,201)` | **Left click** - probably item selected |
+| 151-182 | - | Inventory OPEN, `RENDER` |
+| **183** | - | **Inventory closes** (automatically?), `CULL`, `visible~57K` |
+| 184-206 | - | Normal gameplay, `visible~61K` |
+| **207** | `MOUSE RCLICK pos=(364,243)` | **Right click** - inventory does NOT open immediately |
+| 208-210 | - | Transition, `visible~59K`, `invActive=0` |
+| **211** | `MOUSE RCLICK pos=(364,243)` | **2nd right click** - inventory now open ✅ |
+| 212-215 | - | Inventory OPEN, `RENDER` |
 
 ---
 
-## Wichtige Beobachtungen
+## Important Observations
 
-### 1. Inventar-Gegenstände
-- Frame 120: `step2.5 objects: loaded=7 skipped=0 culled=2` — **7 HD Texturen geladen**
-- Frame 210: `step2.5 objects: loaded=2 skipped=0 culled=7` — **7 FLOBJs geculled** (Inventar zu)
+### 1. Inventory Objects
+- Frame 120: `step2.5 objects: loaded=7 skipped=0 culled=2` - **7 HD textures loaded**
+- Frame 210: `step2.5 objects: loaded=2 skipped=0 culled=7` - **7 FLOBJs culled** (inventory closed)
 - Frame 120&150: `step2.6b ui-overlay: pixels=0`
 - Frame 210: `step2.6b ui-overlay: pixels=24112`
 
-### 2. Cursor-Detection funktioniert ✅
-- Bei Inventar zu: `visible~53K–61K`, `invActive=0` → CULL
-- Bei Inventar offen: `visible~258K`, `invActive=1` → RENDER
-- Einzige Verzögerung: 1 Frame Delay beim Öffnen (Frame 207→211)
+### 2. Cursor Detection Works ✅
+- Inventory closed: `visible~53K-61K`, `invActive=0` -> CULL
+- Inventory open: `visible~258K`, `invActive=1` -> RENDER
+- Only delay: 1 frame delay on opening (frame 207->211)
 
-### 3. Offene Fragen
-- **Warum `culled=2` bei offenem Inventar?** Welche 2 FLOBJs wurden geculled?
-- **Welche 7 wurden geladen?** Enthalten die Inventar-Icons?
-- **`step2.6b ui-overlay: 24112`** bei Frame 210 — was ist das?
+### 3. Open Questions
+- **Why `culled=2` with inventory open?** Which 2 FLOBJs were culled?
+- **Which 7 were loaded?** Do they include the inventory icons?
+- **`step2.6b ui-overlay: 24112`** at frame 210 - what is that?

@@ -1,18 +1,18 @@
-# Fehlende HD-Texturen: vier Ursachenklassen und der aktuelle Befund
+# Missing HD Textures: Four Cause Classes and the Current Finding
 
-Ziel: im fertigen Bild keine 8-Bit-Grafik mehr. Dafür muss jede sichtbare 8-Bit-Textur
-einer Ursache zugeordnet werden können. Diese vier Klassen sind zu unterscheiden:
+Goal: no more 8-bit graphics in the finished image. For that, every visible 8-bit texture
+must be assigned to a cause. These four classes are to be distinguished:
 
-| Klasse | Erkennungsmerkmal | Werkzeug |
+| Class | Identifying feature | Tool |
 |---|---|---|
-| 1 fehlt | keine Datei im Asset-Verzeichnis | `hd_missing.log`, `NOMAP`/`MISSING` |
-| 2 wird nicht geladen | Datei vorhanden, Engine fragt sie nie an | `hd_spy.log` + Verzeichnisvergleich |
-| 3 falsche Position | HD gezeichnet, aber versetzt | 8-Bit- und HD-Kasten je Bild vergleichen |
-| 4 scrollt/skaliert falsch | Versatz oder Maßstab driftet über die Bildfolge | Vergleich über die Folge, `shift_probe.py` |
+| 1 missing | no file in the asset directory | `hd_missing.log`, `NOMAP`/`MISSING` |
+| 2 not loaded | file present, engine never requests it | `hd_spy.log` + directory comparison |
+| 3 wrong position | HD drawn, but offset | compare 8-bit and HD box per image |
+| 4 scrolls/scales wrong | offset or scale drifts over the image sequence | comparison over the sequence, `shift_probe.py` |
 
-## Befund vom 24.10.2026
+## Finding of 24.10.2026
 
-**Klasse 1 ist flächendeckend.** Vergleich der Asset-Verzeichnisse:
+**Class 1 is across the board.** Comparison of the asset directories:
 
 ```
 94 Räume mit HD-Hintergrund
@@ -22,26 +22,26 @@ einer Ursache zugeordnet werden können. Diese vier Klassen sind zu unterscheide
    40, 41, 42, 44, 45, 46, 47, 48, 49, 50, 57, 79, 88, 89, 90, 93, 94
 ```
 
-**Klasse 2 in den Schiffsszenen.** Die Texturspur (`HD_SPY=1`) zeigt für Raum 47:
+**Class 2 in the ship scenes.** The texture trace (`HD_SPY=1`) shows for room 47:
 
 ```
 216 × AKOS nr=254 frame=8      (Figur)
   1 × OBJ  nr=1367 state=1 x=0 y=0 w=640 h=480
 ```
 
-Ein einzelnes Objekt deckt den ganzen Bildschirm ab und wird in 8 Bit gezeichnet. Die
-Engine fragt dafür **kein** HD-Bild an (`hd_missing.log` bleibt leer), weil Vollbild-Objekte
-im Objektpfad als „nicht zum Laufzeit-Kompositing geeignet" gelten. In Räumen wie 40–50 ist
-der Raumhintergrund selbst ein solches Objekt: das HD-Bild ist geladen, wird aber in 8 Bit
-überzeichnet.
+A single object covers the whole screen and is drawn in 8 bit. The
+engine requests **no** HD image for it (`hd_missing.log` stays empty), because full-screen objects
+count as "not suitable for runtime compositing" in the object path. In rooms such as 40-50 the
+room background itself is such an object: the HD image is loaded but overdrawn in 8 bit
+in return.
 
-Nachweis der Sichtbarkeit: mit `HD_TINT_8BIT=1` sind 97,4 Prozent des Bildes magenta, und
-der Vordergrundzähler meldet 302080 von 307200 Pixeln (98,3 Prozent).
+Proof of visibility: with `HD_TINT_8BIT=1`, 97.4 percent of the image is magenta, and
+the foreground counter reports 302080 of 307200 pixels (98.3 percent).
 
-## Die Quelle der Pipeline ist selbst unvollständig
+## The Source of the Pipeline Is Itself Incomplete
 
-Alle Objekt-Texturen entstehen aus `/opt/data/dist/comi-original-assets.zip`
-(`reupscale_objects.sh` liest ausschließlich daraus). In diesem ZIP liegen:
+All object textures are created from `/opt/data/dist/comi-original-assets.zip`
+(`reupscale_objects.sh` reads exclusively from it). In this ZIP lie:
 
 ```
 objects/  ->  1365 Bilder
@@ -51,25 +51,25 @@ Raum 0041 ->     0 Bilder
 Raum 0089 ->     0 Bilder
 ```
 
-Die 29 Räume fehlen also nicht erst beim Hochskalieren, sondern schon in der Rohsammlung.
-Der Fehler sitzt im Schritt, der dieses ZIP erzeugt, nicht im Upscaler und nicht in der
-Engine. Solange das ZIP unvollständig ist, kann kein noch so guter Fix am Renderer die
-Räume reparieren.
+The 29 rooms are therefore missing not at upscaling but already in the raw collection.
+The error sits in the step that produces this ZIP, not in the upscaler and not in the
+engine. As long as the ZIP is incomplete, no fix on the renderer, however good, can repair the
+rooms.
 
-Reihenfolge zum Beheben:
+Order for fixing:
 
-1. ZIP für die 29 Räume ergänzen (Objekte aus den Spieldaten extrahieren)
+1. Complete the ZIP for the 29 rooms (extract objects from the game data)
 2. `bash scripts/reupscale_objects.sh --objects`
 3. `python scripts/build_object_map.py`
-4. `python scripts/check_texture_packs.py` und `python scripts/rebuild_texture_packs.py`
-5. Messung wiederholen (`HD_TINT_8BIT=1`), Magenta-Anteil vergleichen
+4. `python scripts/check_texture_packs.py` and `python scripts/rebuild_texture_packs.py`
+5. Repeat measurement (`HD_TINT_8BIT=1`), compare magenta share
 
-## Nächste Schritte
+## Next Steps
 
-1. **Objekte für die 29 Räume extrahieren** und in die Textur-Packs aufnehmen
-   (Pipeline, nicht Einzelfall). Danach `config/object_map.json` neu bauen.
+1. **Extract objects for the 29 rooms** and include them in the texture packs
+   (pipeline, not individual case). Afterwards rebuild `config/object_map.json`.
 
-   Ablauf je Raum, so wie die vorhandenen Objekte entstanden sind:
+   Procedure per room, as the existing objects were created:
 
    ```
    nutcracker sputm room decode COMI.LA0 <raum>     # legt <raum>/OBJS/*.png an
@@ -78,34 +78,34 @@ Reihenfolge zum Beheben:
    python scripts/check_texture_packs.py            # Pack vollstaendig?
    ```
 
-   `scripts/full_pipeline.sh` extrahiert in Zeile 95 nur die Hintergründe (`bg_<raum>.png`).
-   Die Objekt-Extraktion fehlt dort als Schritt — sie muss in die Pipeline, nicht als
-   Handarbeit daneben. Genau diese Lücke erklärt die 29 Räume ohne Objekt-Assets.
-2. **Vollbild-Objekte als Hintergrund behandeln**: Ist ein Objekt so groß wie der
-   Bildschirm und existiert eine HD-Fassung, darf die 8-Bit-Version nicht darüber
-   gezeichnet werden. Das ist eine Regel in der Zeichenlogik.
-3. Klassen 3 und 4 danach prüfen; sie brauchen Bildfolgen, keine Einzelbilder.
+   `scripts/full_pipeline.sh` extracts only the backgrounds in line 95 (`bg_<room>.png`).
+   Object extraction is missing there as a step - it must go into the pipeline, not as
+   manual work alongside. Exactly this gap explains the 29 rooms without object assets.
+2. **Treat full-screen objects as background**: if an object is as large as the
+   screen and an HD version exists, the 8-bit version must not be drawn over it.
+   That is a rule in the drawing logic.
+3. Check classes 3 and 4 afterwards; they need image sequences, not single images.
 
-## Warum frühere Messungen das nicht fanden
+## Why Earlier Measurements Did Not Find This
 
-Verglichen wurden Hintergründe, nie die einzelnen Texturen. Ein Vollbild-Objekt, das den
-HD-Hintergrund überdeckt, sieht in jeder Kennzahl „unauffällig" aus, weil das Bild ja zum
-Original passt — nur eben in der falschen Auflösung.
+Backgrounds were compared, never the individual textures. A full-screen object that
+covers the HD background looks "conspicuous" in every metric, because the image matches the
+original - just at the wrong resolution.
 
-## Versuch: Vollbild-Objekt nicht über HD zeichnen
+## Attempt: Do Not Draw Full-Screen Object Over HD
 
-Regel eingebaut (`object.cpp`): deckt ein Objekt mindestens den Bildschirm ab und ist ein
-HD-Hintergrund für den Raum geladen, wird es nicht gezeichnet; jeder Fall landet in
+Rule built in (`object.cpp`): if an object covers at least the screen and an
+HD background is loaded for the room, it is not drawn; every case lands in
 `work/dumps/hd_fullcover.log`.
 
-Ergebnis: die Regel greift in Raum 87 (`SKIP room=87 obj=1367`), **nicht in Raum 47**.
-Dort bleibt der Vordergrund bei 98,3 Prozent, und es erscheint keine SKIP-Zeile — das
-Vollbild wird also nach dem Raumsprung nicht über `drawObject` gezeichnet, sondern über
-den Raumbild-Pfad (`redrawBGStrip`/Raumzeichnung).
+Result: the rule takes effect in room 87 (`SKIP room=87 obj=1367`), **not in room 47**.
+There the foreground remains at 98.3 percent, and no SKIP line appears - the
+full screen is thus not drawn via `drawObject` after the room jump, but via
+the room image path (`redrawBGStrip`/room drawing).
 
-Nächster Schritt: dieselbe Regel im Raumbild-Pfad anwenden oder den 8-Bit-Bildschirm nach
-dem Laden des HD-Hintergrunds neu aufbauen. `_bgNeedsRedraw` beim Laden zu setzen hat
-nicht gereicht.
+Next step: apply the same rule in the room image path or rebuild the 8-bit screen after
+loading the HD background. Setting `_bgNeedsRedraw` at load did
+not suffice.
 
 ## Wichtig: das Ausblenden ist geloest — hier wird es nicht neu aufgemacht
 

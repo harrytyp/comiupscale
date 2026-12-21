@@ -1,81 +1,81 @@
-# Textur-Updates: der Prozess
+# Texture updates: the process
 
-Verbindlich für jede Änderung an ausgelieferten Texturen (Hintergründe, Objekte, Objektebenen,
-Kostüme, Schriften). Ziel: der Nutzer lädt nie ein Paket neu, das er schon hat, und jede Änderung
-kommt über den Updater an, ohne dass jemand Dateien von Hand kopiert.
+Binding for every change to shipped textures (backgrounds, objects, object layers,
+costumes, fonts). Goal: the user never downloads a pack again that they already have, and every change
+arrives via the updater without anyone copying files by hand.
 
-## Regeln
+## Rules
 
-1. **Kein Paket neu bauen, wenn sich nur Dateien ändern.** Ein Änderungspaket enthält genau die
-   geänderten Dateien, meist wenige Kilobyte bis Megabyte. 922 MB Upload für zwei Dateien ist ein
-   Fehler, nicht Gründlichkeit.
-2. **Ganze Pakete nur bei einem Schnitt:** neuer Basispack, neue Ordnerstruktur, oder wenn sich
-   mehr als etwa ein Drittel aller Dateien ändert. Dann eine neue Version im
-   `scripts/assets_manifest.txt` eintragen und die Änderungspakete darauf aufbauen.
-3. **Jedes Änderungspaket wird geprüft, bevor es als fertig gilt:** Download in ein leeres Ziel,
-   Prüfsummenvergleich der getauschten Dateien, zweiter Lauf zeigt „angewendet: 0".
-4. **Prüfsummen sind Pflicht.** Das ZIP trägt eine `SHA256SUMS`, und das Manifest trägt die
-   SHA-256 des ZIP selbst. `patch_apply.sh` bricht bei Abweichung ab.
-5. **Sichtprüfung gehört dazu.** Jede Texturänderung bekommt eine HTML in Originalauflösung mit
-   Vorher/Nachher aus dem laufenden Spiel, nicht nur ein Datei-Diff. Ablauf:
+1. **Do not rebuild a pack when only files change.** A change package contains exactly the
+   changed files, usually a few kilobytes to megabytes. 922 MB upload for two files is an
+   error, not thoroughness.
+2. **Full packs only at a cut:** new base pack, new folder structure, or when
+   more than about a third of all files change. Then record a new version in
+   `scripts/assets_manifest.txt` and build the change packages on top of it.
+3. **Every change package is checked before it counts as done:** download into an empty target,
+   compare checksums of the swapped files, second run reports "angewendet: 0".
+4. **Checksums are mandatory.** The ZIP carries a `SHA256SUMS`, and the manifest carries the
+   SHA-256 of the ZIP itself. `patch_apply.sh` aborts on deviation.
+5. **Visual review is part of it.** Every texture change gets an HTML at original resolution with
+   before/after from the running game, not just a file diff. Procedure:
    `skills/comi-hd/references/visual-review-html.md`.
-6. **Nichts löschen.** Alte Releases und Assets bleiben liegen, solange Kolja sie nicht freigibt.
-7. **Pipeline zuerst.** Tritt derselbe Fehler bei mehreren Dateien auf, wird die Ursache in der
-   Pipeline behoben und ein Prüfschritt ergänzt, nicht jede Datei einzeln gereppt.
+6. **Nothing gets deleted.** Old releases and assets stay in place until Kolja approves.
+7. **Pipeline first.** If the same bug occurs in several files, the cause is fixed in the
+   pipeline and a check step is added, not every file repped individually.
 
-## Ablauf in fünf Schritten
+## Procedure in five steps
 
 ```bash
-# 1. Datei(en) im Release-Verzeichnis ersetzen (und im Produktionspack, wenn beides getrennt ist)
-cp neu.png release/linux/hd/costumes/…
+# 1. Replace file(s) in the release directory (and in the production pack if the two are separate)
+cp neu.png release/linux/hd/costumes/...
 
-# 2. Manifest der ausgelieferten Assets fortschreiben
+# 2. Update the manifest of shipped assets
 .venv-upscale/bin/python scripts/asset_manifest.py
 
-# 3. Änderungspaket bauen, Release anlegen, Manifest fortschreiben (ein Befehl)
+# 3. Build change package, create release, update manifest (one command)
 bash scripts/release_patch.sh hd_assets_v1.0.10 \
-     --notiz "Kurz, was getauscht wurde und welches Issue" \
+     --notiz "Short note on what was swapped and which issue" \
      -- costumes/LFLF_0013_AKOS_0063_aframe_9.png costumes/LFLF_0013_AKOS_0063_aframe_10.png
 
-# 4. Gegenprobe in ein leeres Ziel
+# 4. Counter-check into an empty target
 T=$(mktemp -d)
 bash scripts/install.sh --aktualisieren --ziel "$T"
-md5sum "$T/hd/costumes/<datei>" release/linux/hd/costumes/<datei>   # muss gleich sein
-bash scripts/install.sh --aktualisieren --ziel "$T"                 # muss "angewendet: 0" melden
+md5sum "$T/hd/costumes/<datei>" release/linux/hd/costumes/<datei>   # must be identical
+bash scripts/install.sh --aktualisieren --ziel "$T"                 # must report "angewendet: 0"
 
-# 5. Commit und Push
+# 5. Commit and push
 git add scripts/patches_manifest.txt docs/asset-manifest.txt
-git commit -m "assets: <was> getauscht (<issue>)"
+git commit -m "assets: <what> swapped (<issue>)"
 ```
 
-## Wer was liest
+## Who reads what
 
-- Nutzerweg ist der Launcher (`launcher/`, `docs/LAUNCHER.md`). Er führt den
-  HD-Versionskatalog `hd_versions.json` mit Rezepten und die Update-/Patch-Dienste
+- The user path is the launcher (`launcher/`, `docs/LAUNCHER.md`). It runs the
+  HD version catalog `hd_versions.json` with recipes and the update/patch services
   (`launcher/src/services/catalog.rs:436`, `launcher/src/services/catalog.rs:1048`,
   `launcher/src/services/patch.rs:386`, `launcher/src/services/updater.rs:1005`).
-  Auf diesem Stand sind die Screens Setup, Packs und Update noch nicht an echte
-  Läufe verdrahtet (`reports/launcher/phase32-bericht.md:97-100`,
+  At this state, the Setup, Packs and Update screens are not yet wired to real
+  runs (`reports/launcher/phase32-bericht.md:97-100`,
   `reports/launcher/phase51-report.md:82-86`,
   `reports/launcher/phase52-report.md:100-102`,
   `reports/launcher/phase53-report.md:93-95`).
-- Bis diese Screens verdrahtet sind, bleibt die dokumentierte Gegenprobe der
-  bestehende Entwickler-Wrapper `scripts/install.sh` (deprecated, aber
-  funktionsfähig; `scripts/install.sh:2-4`): `--holen` installiert,
-  `--aktualisieren` zieht nur Änderungspakete. Die Knöpfe **Texturen holen** und
-  **Texturen aktualisieren** gehören zur ebenfalls deprecated Entwickler-GUI
-  `setup_wizard/gui.py` (`reports/launcher/phase83-report.md:12-13`) und rufen
-  dieselben Befehle auf (`scripts/install.sh:40-43`).
-- Angewendete Pakete stehen in `<ziel>/hd/.patches`, damit nichts doppelt geladen wird.
-- Fehlt ein Änderungspaket im Manifest, kommt es nie an. Die Zeile ist der Auslieferungsschalter.
-- Eine neue Texturversion wird im Launcher-Katalog nur `complete: true`, wenn ihr
-  Rezept in `scripts/patches_manifest.txt` steht und
-  `scripts/generate_release_catalog.py` alle Assets prüft; sonst bleibt sie als
-  `complete: false` sichtbar (`reports/launcher/phase54-report.md:12-26`,
+- Until these screens are wired, the documented counter-check remains the
+  existing developer wrapper `scripts/install.sh` (deprecated, but
+  functional; `scripts/install.sh:2-4`): `--holen` installs,
+  `--aktualisieren` pulls only change packages. The buttons **Texturen holen** and
+  **Texturen aktualisieren** belong to the also deprecated developer GUI
+  `setup_wizard/gui.py` (`reports/launcher/phase83-report.md:12-13`) and call
+  the same commands (`scripts/install.sh:40-43`).
+- Applied packages are listed in `<ziel>/hd/.patches`, so nothing is loaded twice.
+- If a change package is missing from the manifest, it never arrives. That line is the delivery switch.
+- A new texture version becomes `complete: true` in the launcher catalog only if its
+  recipe is in `scripts/patches_manifest.txt` and
+  `scripts/generate_release_catalog.py` checks all assets; otherwise it remains visible as
+  `complete: false` (`reports/launcher/phase54-report.md:12-26`,
   `reports/launcher/phase54-report.md:132-135`).
 
-## Grenzen
+## Limits
 
-- Änderungspakete ersetzen nur Dateien. Gelöschte Dateien entfernt der Updater nicht.
-- Für Videos und Musik gilt derselbe Weg, sie liegen aber in eigenen Paketen.
-- Ein Änderungspaket ist kein Rollback. Zurück geht es nur über ein neues Paket mit dem alten Stand.
+- Change packages only replace files. Deleted files are not removed by the updater.
+- The same path applies to videos and music, but they live in their own packages.
+- A change package is not a rollback. Going back works only via a new package with the old state.

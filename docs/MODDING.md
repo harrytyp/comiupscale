@@ -1,36 +1,36 @@
-# Eigene HD-Upscales einbauen und pruefen
+# Adding and checking your own HD upscales
 
-Der Fork laedt seine HD-Bilder aus dem Ordner `hd/` neben dem Spiel. Alles, was dort liegt,
-ersetzt das jeweilige 8-Bit-Bild. Eigene Upscales sind deshalb nur eine Frage von Ordnernamen
-und Dateinamen.
+The fork loads its HD images from the `hd/` folder next to the game. Everything stored there
+replaces the respective 8-bit image. Your own upscales are therefore only a question of folder
+names and file names.
 
-## Aufbau
+## Layout
 
-    hd/backgrounds/NNNN_name.png              Hintergrund eines Raums
-    hd/costumes/LFLF_NNNN_AKOS_NNNN_aframe_N.png   Kostuem, NNNN = Raum, AKOS = Kostuemnummer
-    hd/objects/NNNN_name_NNNN.png             Raumobjekt
-    hd/objects_layers/NNNN_name_NNNN.png      Objektschicht
-    hd/fonts/                                 Schriften
+    hd/backgrounds/NNNN_name.png              background of a room
+    hd/costumes/LFLF_NNNN_AKOS_NNNN_aframe_N.png   costume, NNNN = room, AKOS = costume number
+    hd/objects/NNNN_name_NNNN.png             room object
+    hd/objects_layers/NNNN_name_NNNN.png      object layer
+    hd/fonts/                                 fonts
 
-Die Namen entsprechen der Extraktion (`nutcracker sputm room decode`), damit sich eigene
-Upscales ohne Umbenennen einsetzen lassen.
+The names match the extraction (`nutcracker sputm room decode`), so your own
+upscales can be used without renaming.
 
-## Pruefen statt raten
+## Check instead of guessing
 
     python3 scripts/validate_hd_mod.py --dir /pfad/zu/meinem/hd
     python3 scripts/validate_hd_mod.py --dir /pfad/zu/meinem/hd --referenz release/linux/hd
 
-Geprueft werden Ordnernamen, Dateinamen, PNG-Format und Lesbarkeit. Mit `--referenz` kommt
-dazu, welche Dateien gegenueber dem vollstaendigen Satz fehlen, also ob der Mod vollstaendig
-ist. Rueckgabewert 0 heisst: keine Fehler.
+Folder names, file names, PNG format and readability are checked. With `--referenz`, the check
+also reports which files are missing compared to the complete set, i.e. whether the mod is
+complete. Exit code 0 means: no errors.
 
-## Masstaebe
+## Scales
 
-Der Hintergrund wird mit dem Faktor 4 hochskaliert (640x480 wird 2560x1920), Kostueme und
-Objekte ebenfalls 4x. Ein anderer Faktor funktioniert, solange alle Bilder eines Raums
-denselben Faktor haben; gemischt geht nicht.
+The background is upscaled by a factor of 4 (640x480 becomes 2560x1920), costumes and
+objects likewise 4x. A different factor works as long as all images of a room have the
+same factor; mixed does not work.
 
-## Wenn ein Bild fehlt
+## If an image is missing
 
-Fehlt ein Bild im HD-Ordner, zeichnet die Engine an dieser Stelle die 8-Bit-Fassung. Das ist
-kein Fehler, sondern der Rueckfall. Wirklich fehlend ist nur, was auch im Original fehlt.
+If an image is missing in the HD folder, the engine draws the 8-bit version at that spot. That is
+not an error, but the fallback. Only what is missing in the original too is really missing.

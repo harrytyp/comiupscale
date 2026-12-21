@@ -1,150 +1,150 @@
-# Versatz zwischen 8-Bit- und HD-Figur in Raum 44
+# Offset between 8-bit and HD figure in room 44
 
-Stand 25.10.2026, gemessen auf dem Fork-Binary mit md5 `7dda6a1f26fc0bafca458ead80ac370a`
-(Bau von 10:07, also der Stand **vor** dem Hotspot-Fix). Kein Build, keine Quellaenderung.
+Stand 25.10.2026, measured on the fork binary with md5 `7dda6a1f26fc0bafca458ead80ac370a`
+(build from 10:07, i.e. the state **before** the hotspot fix). No build, no source change.
 
-## Ergebnis
+## Result
 
-Die HD-Zeichnung der Spielfigur steht in Raum 44 **46 Spielpixel links** der 8-Bit-Zeichnung
-derselben Figur. Senkrecht ist kein Versatz messbar (0 bis 1 Pixel). Die zweite Figur im Bild
-(Kostuem 0251) zeigt denselben Versatz. Beide Silhouetten sind gleich gross, es ist also eine
-reine Verschiebung und keine Skalierung.
+The HD drawing of the player figure in room 44 stands **46 game pixels left** of the 8-bit drawing
+of the same figure. Vertically no offset is measurable (0 to 1 pixel). The second figure in the image
+(costume 0251) shows the same offset. Both silhouettes are the same size, so it is a
+pure shift and not a scaling.
 
-| Groesse | 8-Bit-Figur | HD-Figur | Differenz |
+| Quantity | 8-bit figure | HD figure | Difference |
 |---|---|---|---|
-| Kasten, Spielpixel | x 335 bis 400, y 100 bis 311 | x 289 bis 353, y 99 bis 311 | **-46,0 / -1,0** |
-| Ausdehnung, Spielpixel | 65 x 211 | 64 x 212 | 1 x 1 |
-| Flaeche, Stufendump 1280x960 | 26908 px | 29093 px | 2185 px |
-| beste Ueberlagerung | - | HD-Maske um **+46,5 / 0,0** Spielpixel verschieben | 25962 von 31452 px deckungsgleich (82,5 %) |
+| Bounding box, game pixels | x 335 to 400, y 100 to 311 | x 289 to 353, y 99 to 311 | **-46.0 / -1.0** |
+| Extent, game pixels | 65 x 211 | 64 x 212 | 1 x 1 |
+| Area, step dump 1280x960 | 26908 px | 29093 px | 2185 px |
+| best overlay | - | shift HD mask by **+46.5 / 0.0** game pixels | 25962 of 31452 px congruent (82.5 %) |
 
-Umgerechnet: **92 Dumppixel** (Stufendumps, 2x Spielpixel) oder **184 Pixel** in der
-HD-Komposition (2560x1920, 4x Spielpixel), jeweils nach links.
+Converted: **92 dump pixels** (step dumps, 2x game pixels) or **184 pixels** in the
+HD composition (2560x1920, 4x game pixels), each to the left.
 
-Zweite Figur im Bild, gleiche Messung: Ueberlagerung **+46,0 / +0,5 Spielpixel**, 13551 von
-17313 px deckungsgleich (78,3 %). Der Kasten dieser Figur taugt nicht als Mass, weil ihre
-8-Bit-Flaeche am Rand der 594 Pixel breiten Aufnahme abgeschnitten ist und ihre HD-Flaeche
-zwei Gliedmassen in einem Kasten zusammenfasst.
+Second figure in the image, same measurement: overlay **+46.0 / +0.5 game pixels**, 13551 of
+17313 px congruent (78.3 %). The bounding box of this figure is not usable as a measure because its
+8-bit area is cut off at the edge of the 594 pixel wide capture and its HD area
+combines two limbs in one bounding box.
 
-Sichtbar wird der Versatz als doppelte Figur: die Vereinigung beider Zeichnungen
-(Stufe 4 minus Stufe 1) ist **111 Spielpixel breit**, die Figur selbst 65. Tafel:
+The offset becomes visible as a double figure: the union of both drawings
+(step 4 minus step 1) is **111 game pixels wide**, the figure itself 65. Plate:
 `/opt/data/projects/comi-hd/work/raum44_versatz2/bilder/raum44_doppelte_figur.png`
-(links nur HD-Figur, rechts beide Zeichnungen).
+(left only HD figure, right both drawings).
 
-## Vorgehen (Vorgabe aus `HANDOFF-doppelasset.md`, Schritt 1 bis 5)
+## Procedure (specification from `HANDOFF-doppelasset.md`, steps 1 to 5)
 
-### Schritt 1: Frame-Nummerierung in `work/dumps/hd_seq`
+### Step 1: Frame numbering in `work/dumps/hd_seq`
 
-Ein Lauf schreibt je Aufnahme zwei Bilder im selben Codeblock (`gfx.cpp`, `HD_DUMP_SEQ`):
-`h000NN.ppm` (HD-Komposition, 1280x960) und `r000NN.ppm` (8-Bit-Bildschirm). Die Indizes
-gehoeren also paarweise zusammen. Gemessen ueber drei Laeufe (normal, `HD_NO_ACTORS=1`, mit
-`HD_TINT_8BIT=1`), jeweils 80 Paare:
+One run writes two images per capture in the same code block (`gfx.cpp`, `HD_DUMP_SEQ`):
+`h000NN.ppm` (HD composition, 1280x960) and `r000NN.ppm` (8-bit screen). The indices
+therefore belong together in pairs. Measured over three runs (normal, `HD_NO_ACTORS=1`, with
+`HD_TINT_8BIT=1`), 80 pairs each:
 
-| Indizes | Raum | r-Bild | Bedeutung |
+| Indices | Room | r image | Meaning |
 |---|---|---|---|
-| 0 bis 14 | 87 (Startraum) | 640x480, 921615 Byte | vor dem Sprung, bildschirmbreit |
-| 15 bis 79 | 44 | 594x480, 855375 Byte | `594 = 640 - xstart(46)` |
+| 0 to 14 | 87 (start room) | 640x480, 921615 bytes | before the jump, screen width |
+| 15 to 79 | 44 | 594x480, 855375 bytes | `594 = 640 - xstart(46)` |
 
-Damit ist die frueher benutzte Annahme, `h00040.ppm` sei das 40. Bild des Laufs, irrig: die
-Indizes zaehlen nur die Aufnahmen (jedes dritte Bild), und in einem nicht geraeumten Ordner
-liegen Reste frueherer Laeufe mit anderen Bildbreiten. Die r-Bilder sind in Raum 44 **kein
-Vollbild**: Raum 44 ist laut Protokoll 952x480 gross
-(`HD: loaded bg for room 44 (3808x1920) scale=4 (room 952x480)`), das Fenster ist 640 breit,
-und `xstart` steht im Protokoll 202 Mal auf **46**. Die r-Aufnahme enthaelt deshalb nur die
-linken 594 der 640 sichtbaren Spalten. Fuer Positionen ist sie in diesem Raum nur brauchbar,
-solange die Figur links von Spalte 594 steht.
+Thus the earlier assumption that `h00040.ppm` is the 40th image of the run is wrong: the
+indices only count the captures (every third frame), and in an uncleared folder there are
+remnants of earlier runs with different image widths. The r images in room 44 are **not
+full screen**: room 44 is 952x480 large according to the log
+(`HD: loaded bg for room 44 (3808x1920) scale=4 (room 952x480)`), the window is 640 wide,
+and `xstart` is **46** in the log 202 times. The r capture therefore contains only the
+left 594 of the 640 visible columns. For positions it is only usable in this room
+as long as the figure stands to the left of column 594.
 
-**Falle, die den ersten Anlauf unbrauchbar machte:** die Engine schreibt auf feste Pfade in
-`work/dumps`. Parallel laufende Aufgaben (Regressionslauf ueber 25 Raeume) haben dieselben
-Dateien ueberschrieben; im ersten Versuch lagen 42 und 64 Bilder mit gemischten Breiten in den
-Ordnern. Fuer die Messung wurden deshalb Binary-Kopien mit gepatchten Aufnahmepfaden benutzt
-(`harness/versatz_binary_patch.py`, gleiche Textlaenge, sonst verschiebt sich der Stringtisch).
+**Pitfall that made the first attempt unusable:** the engine writes to fixed paths in
+`work/dumps`. Parallel tasks (regression run over 25 rooms) overwrote the same
+files; in the first attempt there were 42 and 64 images with mixed widths in the
+folders. For the measurement, binary copies with patched capture paths were therefore used
+(`harness/versatz_binary_patch.py`, same text length, otherwise the string table shifts).
 
-### Schritt 2 und 3: zwei Laeufe, Differenz
+### Step 2 and 3: two runs, difference
 
 ```
 HD_JUMP_ROOM=44 HD_FIXED_DELTA=20 HD_DUMP_SEQ=1 HD_DUMP_STEPS=1 HD_EXIT_AFTER=240 HD_TRACE_DRAW=1
-HD_JUMP_ROOM=44 ... zusaetzlich HD_NO_ACTORS=1
+HD_JUMP_ROOM=44 ... additionally HD_NO_ACTORS=1
 ```
 
-Beide Laeufe enden bei Bild 240, die Stufendumps stammen aus Bild 239 (Protokoll: F von 0 bis
-239, 920 bzw. 392 `DRAW kostuem`-Zeilen). Kontrolle, dass beide Laeufe denselben Zustand zeigen:
-Stufe 1 (Hintergrund) ist in beiden **0 Pixel** unterschiedlich, Stufe 2 und 3 unterscheiden
-sich in genau 46861 Pixeln (der 8-Bit-Figur), Stufe 4 in 166598 Pixeln.
+Both runs end at frame 240, the step dumps come from frame 239 (log: F from 0 to
+239, 920 or 392 `DRAW kostuem` lines). Check that both runs show the same state:
+step 1 (background) differs in **0 pixels** in both, steps 2 and 3 differ
+in exactly 46861 pixels (the 8-bit figure), step 4 in 166598 pixels.
 
-Die Differenz wurde auf den **Stufenbildern** gebildet, nicht auf den r-Bildern: 8-Bit-Figur
-ist `hd_step_2_vordergrund` (mit Figuren) minus `hd_step_2_vordergrund` (ohne Figuren),
-also 46861 px = 3,81 Prozent des Bildes. Damit liegen 8-Bit- und HD-Zeichnung von vornherein
-im selben Koordinatensystem.
+The difference was computed on the **step images**, not on the r images: 8-bit figure
+is `hd_step_2_vordergrund` (with figures) minus `hd_step_2_vordergrund` (without figures),
+i.e. 46861 px = 3.81 percent of the image. Thus 8-bit and HD drawing are in the same
+coordinate system from the start.
 
-### Schritt 4: HD-Flaeche
+### Step 4: HD area
 
-- `hd_step_4_kostueme` minus `hd_step_1_hintergrund` (Aufgabenstellung): **189640 px**. Darin
-  stecken Hintergrundobjekte, 8-Bit-Vordergrund und Kostueme; die Spielfigur bildet mit der
-  8-Bit-Figur einen gemeinsamen Block von 54207 px, 111 Spielpixel breit.
-- `hd_step_4_kostueme` minus `hd_step_3_objekte` (nur der Kostuemschritt): **66420 px**, darin
-  die Spielfigur mit 29093 px und die zweite Figur mit 23819 px.
+- `hd_step_4_kostueme` minus `hd_step_1_hintergrund` (task statement): **189640 px**. This
+  contains background objects, 8-bit foreground and costumes; the player figure forms with the
+  8-bit figure a common block of 54207 px, 111 game pixels wide.
+- `hd_step_4_kostueme` minus `hd_step_3_objekte` (only the costume step): **66420 px**, therein
+  the player figure with 29093 px and the second figure with 23819 px.
 
-### Schritt 5: beide Flaechen ins gleiche Koordinatensystem
+### Step 5: both areas into the same coordinate system
 
-Nicht mehr noetig: beide Masken kommen aus derselben Komposition, der Faktor ist 2 (Dumppixel
-je Spielpixel) beziehungsweise 4 zur Komposition. Der Versatz wurde zweifach bestimmt, ueber
-den Kasten und ueber die Verschiebung, die die HD-Maske am besten auf die 8-Bit-Maske legt
-(Suche ueber plus/minus 120 Dumppixel, Bewertung: Anzahl deckungsgleicher Pixel).
+No longer needed: both masks come from the same composition, the factor is 2 (dump pixels
+per game pixel) or 4 relative to the composition. The offset was determined twice, via
+the box and via the shift that best lays the HD mask onto the 8-bit mask
+(search over plus/minus 120 dump pixels, score: number of congruent pixels).
 
-Gegenprobe mit einem unabhaengigen Verfahren (Lauf mit `HD_TINT_8BIT=1`, das den
-8-Bit-Vordergrund magenta einfaerbt): 8-Bit-Figur magenta bei Spielpixel 335 bis 400,
-HD-Kostuem 289 bis 354. Also **ebenfalls 46 Pixel**, gleiche Richtung.
+Cross-check with an independent method (run with `HD_TINT_8BIT=1`, which colors the
+8-bit foreground magenta): 8-bit figure magenta at game pixel 335 to 400,
+HD costume 289 to 354. So **also 46 pixels**, same direction.
 
-## Richtung: welche Zeichnung liegt falsch
+## Direction: which drawing is wrong
 
-Belegt ist nur die Relativlage. Was dazu aus den Daten folgt:
+Only the relative position is proven. What follows from the data:
 
-- Die Engine zeichnet das HD-Kostuem genau dorthin, wo ihre Formel es berechnet. Die
-  `DRAW kostuem`-Spur nennt fuer die Spielfigur zwei Gliedmassen, `hd=(1224,396)` (oberes,
-  geteilt durch 4 also Spielpixel 306,99) und `hd=(1156,576)` (unteres, Spielpixel 289,144).
-  Der gemessene HD-Kasten beginnt genau bei 289. Die HD-Zeichnung folgt ihrem Code.
-- Der Betrag **46 ist genau der Kamera-Fensteranfang `xstart` dieses Bildes** (Protokoll:
-  `xstart=46`, Raumbreite 952, Fenster 640). Das ist der auffaelligste Zahlenzusammenhang:
-  die HD-Zeichenposition rechnet in `renderHDComposite` mit `drawX = actorPos.x - sdLeft`,
-  `sdLeft` kommt aus `hdWindowLeft()` und ist hier 46. Entweder wird das Fenster auf der
-  HD-Seite einmal zu viel abgezogen, oder die 8-Bit-Ebene wird beim Zusammensetzen mit dem
-  Fensteranfang gelesen. Die Messung allein entscheidet das nicht.
-- Der Hintergrund ist ebenfalls nicht deckungsgleich: Kantenkorrelation zwischen dem
-  8-Bit-Bildschirm und `hd_step_1_hintergrund` ergibt das Maximum bei **+40 Spielpixel**
-  (Korrelation 0,38; bei 0 nur 0,10; Raster 4 Pixel). Das ist nah an 46, aber nicht genau
-  genug, um es gleichzusetzen. Ob das HD-Hintergrundbild von Raum 44 selbst versetzt ist
-  oder die Ebene versetzt gelesen wird, ist eine eigene Messung.
+- The engine draws the HD costume exactly where its formula computes it. The
+  `DRAW kostuem` trace names two limbs for the player figure, `hd=(1224,396)` (upper,
+  divided by 4 thus game pixel 306,99) and `hd=(1156,576)` (lower, game pixel 289,144).
+  The measured HD box starts exactly at 289. The HD drawing follows its code.
+- The amount **46 is exactly the camera window start `xstart` of this image** (log:
+  `xstart=46`, room width 952, window 640). That is the most conspicuous numeric connection:
+  the HD drawing position computes in `renderHDComposite` with `drawX = actorPos.x - sdLeft`,
+  `sdLeft` comes from `hdWindowLeft()` and is 46 here. Either the window is subtracted once too
+  often on the HD side, or the 8-bit layer is read with the window start when composing.
+  The measurement alone does not decide this.
+- The background is also not congruent: edge correlation between the
+  8-bit screen and `hd_step_1_hintergrund` yields the maximum at **+40 game pixels**
+  (correlation 0.38; at 0 only 0.10; grid 4 pixels). That is close to 46, but not exactly
+  enough to equate them. Whether the HD background image of room 44 is itself offset
+  or the layer is read offset is a separate measurement.
 
-Fuer die Bestaetigung der Richtung fehlt ein Versuch mit bewegtem Fenster: laeuft die Figur
-(Raumwechsel oder Kamerafahrt), dann muss der Versatz entweder mit `xstart` wandern (dann ist
-es das Fenster) oder konstant bleiben (dann ist es der Cel-Hotspot aus `_hdLimbDrawX`).
+To confirm the direction, a test with a moving window is missing: if the figure runs
+(room change or camera pan), the offset must either move with `xstart` (then it is
+the window) or stay constant (then it is the cel hotspot from `_hdLimbDrawX`).
 
-## Offene Punkte
+## Open points
 
-1. **Versuch mit bewegtem Fenster** (siehe oben), damit die Ursache feststeht.
-2. **Zweite Figur**: ihr 8-Bit-Kasten ist am Rand der 594-Spalten-Aufnahme abgeschnitten.
-   Fuer sie ist nur der Ueberlagerungswert belastbar, nicht der Kasten.
-3. **Hintergrund von Raum 44**: Versatz des HD-Hintergrundbildes gegen das Raumbild messen
-   (eigene Messung, nicht Teil dieser Aufgabe).
+1. **Test with moving window** (see above), so the cause is settled.
+2. **Second figure**: its 8-bit box is cut off at the edge of the 594-column capture.
+   Only the overlay value is reliable for it, not the box.
+3. **Background of room 44**: measure offset of the HD background image against the room image
+   (separate measurement, not part of this task).
 
-## Werkzeuge und Dateien
+## Tools and files
 
-| Datei | Zweck |
+| File | Purpose |
 |---|---|
-| `harness/versatz_binary_patch.py` | Binary-Kopien mit eigenen Aufnahmepfaden (kein Streit um `work/dumps`) |
-| `harness/versatz_laeufe2.sh` | die beiden Messlaeufe, feste Zeitbasis, gleiche Bildzahl |
-| `harness/versatz_lauf_tint.sh` | Lauf mit `HD_TINT_8BIT=1` fuer die Gegenprobe |
-| `harness/versatz_schritte.py` | 8-Bit-Figur aus der Laufdifferenz, HD-Flaeche aus den Stufen |
-| `harness/versatz_fein.py` | Feinmessung je Figur (Ueberlagerung, Kaesten) |
-| `harness/versatz_tint.py` | Gegenprobe mit `HD_TINT_8BIT=1` |
-| `harness/versatz_hintergrund.py` | Kantenkorrelation 8-Bit-Bildschirm gegen HD-Hintergrund |
+| `harness/versatz_binary_patch.py` | Binary copies with own capture paths (no fight over `work/dumps`) |
+| `harness/versatz_laeufe2.sh` | the two measurement runs, fixed time base, same frame count |
+| `harness/versatz_lauf_tint.sh` | run with `HD_TINT_8BIT=1` for the cross-check |
+| `harness/versatz_schritte.py` | 8-bit figure from the run difference, HD area from the steps |
+| `harness/versatz_fein.py` | fine measurement per figure (overlay, boxes) |
+| `harness/versatz_tint.py` | cross-check with `HD_TINT_8BIT=1` |
+| `harness/versatz_hintergrund.py` | edge correlation 8-bit screen against HD background |
 
-Daten: `work/raum44_versatz2/{mit,ohne,tint}` (Bilder, Stufen, Protokolle, `versatz_*.json`).
-Tafeln: `work/raum44_versatz2/bilder/raum44_doppelte_figur.png`,
-`work/raum44_versatz2/markiert_schritte.png` (rot 8-Bit-Figur, blau HD-Kostuem, gruen
-Ueberdeckung).
+Data: `work/raum44_versatz2/{mit,ohne,tint}` (images, steps, logs, `versatz_*.json`).
+Plates: `work/raum44_versatz2/bilder/raum44_doppelte_figur.png`,
+`work/raum44_versatz2/markiert_schritte.png` (red 8-bit figure, blue HD costume, green
+overlap).
 
-## Nachvollziehen
+## Reproduce
 
 ```bash
 cd /opt/data/projects/comi-hd
