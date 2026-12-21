@@ -14,6 +14,12 @@ rune = { git = "https://github.com/anomalyco/rune", rev = "10bb7a6ce9b1091a23865
 
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
 
+# Rune's Win32 jump-list code (platform/win32/jump_list.rs) uses PROPVARIANT, which
+# windows 0.62 gates behind Win32_System_Variant. Rune's own manifest omits the feature
+# (its workspace gets it via rune-update); enable it here so the launcher build resolves it.
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = ["Win32_System_Variant"] }
+
 [patch.crates-io]
 wgpu = { git = "https://github.com/anomalyco/rune", rev = "10bb7a6ce9b1091a23865652ffe6fefdb19ce8fd" }
 wgpu-hal = { git = "https://github.com/anomalyco/rune", rev = "10bb7a6ce9b1091a23865652ffe6fefdb19ce8fd" }
