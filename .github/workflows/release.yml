@@ -135,22 +135,80 @@ jobs:
         run: |
           mkdir -p dist/artifacts/windows-x64
           python - <<'PY'
-          import os, zipfile
+          import os, sys, zipfile
+          dll_candidates = [
+              "build/install/sdl2-native/bin/SDL2.dll",
+              "build/install/sdl2-mingw/bin/SDL2.dll",
+              "build/out/SDL2.dll",
+          ]
+          dll = next((p for p in dll_candidates if os.path.isfile(p)), None)
+          if not os.path.isfile("build/out/scummvm.exe"):
+              sys.exit("missing build/out/scummvm.exe")
+          if dll is None:
+              sys.exit("missing SDL2.dll in any of: " + ", ".join(dll_candidates))
           with zipfile.ZipFile("dist/artifacts/windows-x64/comi-hd-engine-windows-x64.zip", "w", zipfile.ZIP_DEFLATED) as z:
               z.write("build/out/scummvm.exe", "scummvm.exe")
-              dll = "build/install/sdl2-mingw/bin/SDL2.dll"
-              if os.path.exists(dll):
-                  z.write(dll, "SDL2.dll")
+              z.write(dll, "SDL2.dll")
+          print(f"engine zip: scummvm.exe + {dll}")
           PY
       - uses: actions/upload-artifact@v4
         with:
           name: engine-windows-x64
           path: dist/artifacts/windows-x64/
 
+  pipeline-package:
+    name: Pipeline package
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pipeline-ZIPs bauen (Python-Code, identisch je Plattform)
+        run: |
+          python3 - <<'PY'
+          import zipfile
+          from pathlib import Path
+          platforms = ["linux-x64", "macos-arm64", "windows-x64"]
+          include_files = ["setup.py", "setup.sh", "docs/ASSET_PIPELINE.md"]
+          include_dirs = ["setup_wizard", "scripts", "tools/music_map"]
+          entries = []
+          for rel in include_files:
+              if Path(rel).is_file():
+                  entries.append((Path(rel), rel))
+          for root in include_dirs:
+              for path in sorted(Path(root).rglob("*")):
+                  if not path.is_file():
+                      continue
+                  rel = path.as_posix()
+                  if "__pycache__" in path.parts or rel.endswith((".pyc", ".pyo")):
+                      continue
+                  entries.append((path, rel))
+          if not any(rel == "setup_wizard/bridge.py" for _, rel in entries):
+              raise SystemExit("pipeline package: setup_wizard/bridge.py missing")
+          for platform in platforms:
+              out = Path("dist/artifacts") / platform / f"comi-hd-pipeline-{platform}.zip"
+              out.parent.mkdir(parents=True, exist_ok=True)
+              with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+                  for path, rel in entries:
+                      z.write(path, rel)
+              print(f"pipeline zip: {out} ({out.stat().st_size} bytes, {len(entries)} entries)")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-linux-x64
+          path: dist/artifacts/linux-x64/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-macos-arm64
+          path: dist/artifacts/macos-arm64/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-windows-x64
+          path: dist/artifacts/windows-x64/
+
   release:
     name: Manifest, Katalog und Release
     needs:
       - launcher-build
+      - pipeline-package
       - engine-linux-x64
       - engine-macos-arm64
       - engine-windows-x64
@@ -187,6 +245,18 @@ jobs:
         with:
           name: engine-windows-x64
           path: dist/artifacts/windows-x64
+      - uses: actions/download-artifact@v4
+        with:
+          name: pipeline-linux-x64
+          path: dist/artifacts/linux-x64
+      - uses: actions/download-artifact@v4
+        with:
+          name: pipeline-macos-arm64
+          path: dist/artifacts/macos-arm64
+      - uses: actions/download-artifact@v4
+        with:
+          name: pipeline-windows-x64
+          path: dist/artifacts/windows-x64
 
       - name: SHA256SUMS.txt und release.json erzeugen
         run: |
@@ -202,16 +272,7 @@ jobs:
             --ref "$TAG" \
             --built-at "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
-      - name: hd_versions.json aus GitHub-Releases und Rezept erzeugen
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          python3 scripts/generate_release_catalog.py \
-            --repo "${{ github.repository }}" \
-            --assets-manifest scripts/assets_manifest.txt \
-            --output dist/hd_versions.json
-
-      - name: engine_versions.json aus GitHub-Releases erzeugen
+      - name: hd_versions.json und engine_versions.json aus GitHub-Releases und Rezept erzeugen
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

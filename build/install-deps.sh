@@ -39,7 +39,7 @@ if [ "$(uname -s)" = "Darwin" ] && command -v brew >/dev/null; then
 elif [ -n "${MSYSTEM:-}" ] && command -v pacman >/dev/null; then
     pm="pacman"
     pkgs="mingw-w64-x86_64-gcc mingw-w64-x86_64-cmake mingw-w64-x86_64-pkgconf \
-mingw-w64-x86_64-SDL2 mingw-w64-x86_64-zlib mingw-w64-x86_64-libpng unzip"
+mingw-w64-x86_64-SDL2 mingw-w64-x86_64-zlib mingw-w64-x86_64-libpng make curl unzip"
 elif command -v apt-get >/dev/null; then pm="apt"; pkgs="$APT_PKGS"
 elif command -v dnf >/dev/null; then pm="dnf"; pkgs="$DNF_PKGS"
 elif command -v pacman >/dev/null; then pm="pacman"; pkgs="$PAC_PKGS"

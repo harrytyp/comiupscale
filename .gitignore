@@ -164,3 +164,6 @@ reports/**/preview*
 /cat
 /game
 !archive/repo-20261220/capture_*.py
+
+# Local X11 build output (screenshot/headless runs)
+scummvm/fork/build-x11/
