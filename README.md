@@ -1,85 +1,113 @@
-# COMI-HD: Curse of Monkey Island HD Upscale
+# COMI-HD: The Curse of Monkey Island in 4x HD
 
-![COMI-HD Screenshot](docs/screenshots/room9.png)
-*Room 9 (Cannon Gallery) with HD textures, 4x upscale*
+![COMI-HD: Room 9 with HD textures](docs/screenshots/game-hd.png)
 
----
+COMI-HD is a ScummVM fork that renders The Curse of Monkey Island in 4x HD
+(2560x1920) from the original game files. The repository contains no game data;
+you need your own legal copy of the game.
 
-## Overview
+## Download the Launcher
 
-COMI-HD is a **ScummVM fork** that renders Curse of Monkey Island (COMI / SCUMM v8) in **4x HD**. It loads external HD textures (backgrounds, costumes, objects, fonts, videos) from an `hd/` directory and scales coordinates at runtime. No original game file patching is required.
+- Windows (x64, start the EXE):
+  https://github.com/harrytyp/comiupscale/releases/latest/download/launcher-windows-x64.exe
+- Linux (x64):
+  https://github.com/harrytyp/comiupscale/releases/latest/download/launcher-linux-x64
+- macOS (arm64):
+  https://github.com/harrytyp/comiupscale/releases/latest/download/launcher-macos-arm64
+- Checksums and release metadata (`SHA256SUMS.txt`, `release.json`) are in the
+  same release.
 
-### Features
-- ⚡ **4x HD** (2560×1920), AI-upscaled textures via RealESRGAN
-- 🎭 **25,302 costume frame files**, HD characters in full detail (`hd/costumes`)
-- 🖼️ **134 background PNGs**, every room upscaled (`hd/backgrounds/*.png`)
-- 🎬 **HD videos**, optional AI-upscaled cutscenes downloaded into `hd/videos/` (not in the repo); playback needs `ffmpeg` in `PATH` or `[comi] ffmpeg_path` in `scummvm.ini`, otherwise cutscenes silently fall back to 8-bit
-- 🎵 **CD-quality music**, replace the compressed in-game music with the lossless soundtrack (optional)
-- 🔧 **No patching**, original game files remain untouched
+Note: the `v0.1.0` release tag is not pushed yet, so the links may return 404
+for a few hours until the release is published.
 
----
+## Three ways to get COMI-HD running
 
-## Choose Your Path
+### 1. Windows / Launcher (quick start)
 
-There are three ways to get COMI-HD running. Pick the one that suits you:
-
-### 🚀 1. Launcher / Exe-Start (Quick Start)
-
-The user path is the one-click Launcher in `launcher/`; screens,
-services, updates, repair, bug report and limits are documented in
-[`docs/LAUNCHER.md`](docs/LAUNCHER.md).
-
-1. Get the game: a **legal copy of "The Curse of Monkey Island"** (Steam or GOG,
-   see [`docs/INSTALL-DETAILS.md`](docs/INSTALL-DETAILS.md)). Copy
-   `COMI.LA0`, `COMI.LA1`, `COMI.LA2` and `RESOURCE/` into a `game/` folder.
-2. Install the HD textures and engine through the Launcher (or the wiring in
-   [`docs/LAUNCHER.md`](docs/LAUNCHER.md)); the manual downloads, packages,
-   folder structure and repair commands are in
+1. Get a legal copy of the game (Steam or GOG) and copy `COMI.LA0`, `COMI.LA1`,
+   `COMI.LA2` and `RESOURCE/` into a `game/` folder. Details:
    [`docs/INSTALL-DETAILS.md`](docs/INSTALL-DETAILS.md).
-3. Start the game: **Windows** double-click `start_comi_hd.bat`; **Linux**
-   `chmod +x scummvm && ./start_comi_hd.sh` (details in
-   [`docs/INSTALL-DETAILS.md`](docs/INSTALL-DETAILS.md)).
+2. Start the launcher EXE from the download above. It installs the engine, HD
+   textures and updates. Launcher details:
+   [`docs/LAUNCHER.md`](docs/LAUNCHER.md).
 
-Optional: 4K cutscenes, see
-[`docs/INSTALL-DETAILS.md`](docs/INSTALL-DETAILS.md) (playback requires
-`ffmpeg` in `PATH` or `[comi] ffmpeg_path` in `scummvm.ini`; without it
-cutscenes silently fall back to 8-bit); CD-quality music, see
-[`docs/CD_QUALITY_MUSIC.md`](docs/CD_QUALITY_MUSIC.md).
+### 2. Build everything yourself
 
-### 🛠️ 2. Selbstbau (Build Everything Yourself)
+One command: `bash build/build-all.sh` (artifacts in `build/out/`).
 
-Extract the original assets, upscale them with RealESRGAN and build the ScummVM
-fork from source:
+- [`docs/BUILD.md`](docs/BUILD.md)
+- [`build/BUILD.md`](build/BUILD.md)
+- [`docs/BUILD_MATRIX.md`](docs/BUILD_MATRIX.md)
+- [`docs/ASSET_PIPELINE.md`](docs/ASSET_PIPELINE.md)
 
-- Extraction, upscaling and the full pipeline:
-  [`docs/ASSET_PIPELINE.md`](docs/ASSET_PIPELINE.md) and
-  [`docs/INSTALL-DETAILS.md`](docs/INSTALL-DETAILS.md).
-- Build guide: [`build/BUILD.md`](build/BUILD.md),
-  [`docs/BUILD.md`](docs/BUILD.md) and
-  [`docs/BUILD_MATRIX.md`](docs/BUILD_MATRIX.md). One command:
-  `bash build/build-all.sh`; artifacts appear in `build/out/`.
-- Controls, configuration, technical details, repository structure and the full
-  documentation index: [`docs/INSTALL-DETAILS.md`](docs/INSTALL-DETAILS.md).
+### 3. FAQ / problems
 
-### ❓ 3. FAQ / Probleme
+- [`docs/FAQ.md`](docs/FAQ.md)
+- [`docs/OFFENE-FEHLER.md`](docs/OFFENE-FEHLER.md)
+- [`docs/INSTALL-DETAILS.md`](docs/INSTALL-DETAILS.md)
+- [`docs/LAUNCHER.md`](docs/LAUNCHER.md)
 
-- Troubleshooting table and known issues:
-  [`docs/FAQ.md`](docs/FAQ.md)
-- Open defects from visual review:
-  [`docs/OFFENE-FEHLER.md`](docs/OFFENE-FEHLER.md)
-- Launcher limits and platform capability matrix:
-  [`docs/LAUNCHER.md`](docs/LAUNCHER.md)
-- Texture updates and release process:
-  [`docs/RELEASE-PROCESS.md`](docs/RELEASE-PROCESS.md)
+## HD vs classic
 
----
+Same scene in room 9, classic 640x480:
+
+![Classic 640x480](docs/screenshots/game-classic.png)
+
+Same scene in 4x HD (shown at 1280x960):
+
+![HD 4x](docs/screenshots/game-hd.png)
+
+## Features
+
+- 4x HD rendering (2560x1920)
+- HD characters: 25,302 costume frame files
+- HD backgrounds: 134 rooms
+- 982 HD objects
+- Optional CD-quality music:
+  [`docs/CD_QUALITY_MUSIC.md`](docs/CD_QUALITY_MUSIC.md)
+- Optional HD videos: playback needs `ffmpeg` in `PATH` or `[comi] ffmpeg_path`
+  in `scummvm.ini`; without it cutscenes silently fall back to 8-bit
+- No patching: original game files remain untouched
+
+## Other Curse of Monkey Island HD projects
+
+COMI-HD is not the only fan project working on an HD Curse of Monkey Island. Two
+others exist with different approaches. They are independent; no code or assets
+are shared with this repository.
+
+### scummvm-ai-upscale
+
+- Repository: https://github.com/fleccy/scummvm-ai-upscale (GPL-3.0, last
+  release v0.12.0 on 2026-11-18, Windows and Linux builds)
+- Approach: real-time AI upscaling on the GPU while the game runs (ncnn/ONNX
+  models), no pre-baked texture pack. Room backgrounds get a second, heavier
+  pass that is cached on disk. True 16:9 widescreen (848x480 game screen).
+  The Dig, the Indiana Jones games, Loom and Sam & Max are experimental.
+- Difference to COMI-HD: COMI-HD ships fixed 4x textures (2560x1920) rendered
+  from the original data with RealESRGAN and needs no upscaling at runtime, so
+  it runs on any hardware and works offline. This project adds HD character
+  frames and backgrounds at a fixed 4x scale, plus optional CD-quality music.
+
+### The Curse of Monkey Island Remastered (thecurseofmonkeyisland.com)
+
+- Website: https://thecurseofmonkeyisland.com/ (fan project, no public
+  repository, alpha 2.5.3 on 2026-12-15)
+- Approach: retouched HD backgrounds with widescreen framing, redrawn character
+  frames, higher-resolution interface, 15 HD cutscenes and 11 text languages
+  (5 with original voice recordings). Distribution through its own launcher
+  with Steam/GOG ownership verification and signed delta updates. Original
+  iMUSE music.
+- Difference to COMI-HD: that project is closed source and distributes the full
+  remastered game through its launcher. COMI-HD distributes no game data, keeps
+  the original game files untouched, is GPL-3.0 and fully buildable from source,
+  and keeps the original 4:3 frame with 4x textures instead of a widescreen
+  presentation.
 
 ## License
 
 Everything in this repository is GNU General Public License v3; game data and
-game art remain the property of LucasArts / Disney. Details, acknowledgments and
-the full license section are in
-[`docs/INSTALL-DETAILS.md`](docs/INSTALL-DETAILS.md) and
-[`LICENSING.md`](LICENSING.md).
+game art remain the property of LucasArts / Disney. Details and the full
+license section are in [`LICENSING.md`](LICENSING.md) and
+[`docs/INSTALL-DETAILS.md`](docs/INSTALL-DETAILS.md).
 
 *COMI-HD is a fan project. Not affiliated with LucasArts, Disney, or ScummVM.*
