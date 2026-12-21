@@ -17,8 +17,7 @@ you need your own legal copy of the game.
 - Checksums and release metadata (`SHA256SUMS.txt`, `release.json`) are in the
   same release.
 
-Note: the `v0.1.0` release tag is not pushed yet, so the links may return 404
-for a few hours until the release is published.
+The launcher installs the engine and the HD texture packages, and updates both.
 
 ## Three ways to get COMI-HD running
 
